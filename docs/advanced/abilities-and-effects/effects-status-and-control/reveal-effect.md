@@ -2,31 +2,29 @@
 
 # RevealEffect
 
-**Inherits:** [AreaEffect](/advanced/abilities-and-effects/effects-area/area-effect) < [CollisionEffect](/advanced/abilities-and-effects/effects-base/collision-effect) < [CompositeEffect](/advanced/abilities-and-effects/effects-composite/composite-effect) < [Effect](/advanced/abilities-and-effects/effects-base/effect) < `DatabaseResource` < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
+**Inherits:** [Effect](/advanced/abilities-and-effects/effects-base/effect) < `DatabaseResource` < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-RevealEffect reveals stealthed targets in area and prevents stealth application
+RevealEffect reveals its target: a stealthed target becomes visible at once, and, with prevent_stealth and a duration, it cannot
+
+## Description
+
+RevealEffect reveals its target: a stealthed target becomes visible at once, and, with prevent_stealth and a duration, it cannot go into stealth again while the effect lasts.
+
+It is not an area. To reveal everything in a shape, make it a child effect of an Area effect (with gain_on_enter and remove_on_exit on the area, an entity is revealed while it is inside); to reveal one target (a hunter's mark), use it alone or in a projectile.
 
 ## Properties
 
 | | | |
 |---|---|---|
 | `bool` | [prevent_stealth](#prop-prevent-stealth) | `true` |
-| `float` | [reveal_range](#prop-reveal-range) | `10.0` |
 
 ## Methods
 
 | | |
 |---|---|
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
-| `Array[Entity]` | [get_revealed_targets](#method-get-revealed-targets)( `effect_instance: EffectInstance` ) |
-| `bool` | [is_entity_revealed](#method-is-entity-revealed)( `effect_instance: EffectInstance, entity: Entity` ) |
-| `void` | [force_reveal_all](#method-force-reveal-all)( `effect_instance: EffectInstance` ) |
-| `int` | [get_revealed_count](#method-get-revealed-count)( `effect_instance: EffectInstance` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
-| `void` | [set_prevent_stealth](#method-set-prevent-stealth)( `prevent: bool` ) |
-| `void` | [set_reveal_range](#method-set-reveal-range)( `range: float` ) |
 | `String` | [get_effect_description](#method-get-effect-description)() |
-| `String` | [get_detailed_description](#method-get-detailed-description)( `effect_instance: EffectInstance` ) |
 | `String` | [get_editor_description](#method-get-editor-description)() |
 
 ## Property descriptions
@@ -35,53 +33,21 @@ RevealEffect reveals stealthed targets in area and prevents stealth application
 
 ### bool prevent_stealth = true {#prop-prevent-stealth}
 
-Prevent new stealth while in area
-
-### float reveal_range = 10.0 {#prop-reveal-range}
-
-Range for tooltip display (uses shape for actual detection)
+Keep the target from going into stealth again while the effect lasts (needs a duration; an immediate reveal only reveals once)
 
 ## Method descriptions
 
 ### void specific_effect_logic( effect_instance: EffectInstance ) {#method-specific-effect-logic}
 
-Override to implement reveal logic
-
-### Array[Entity] get_revealed_targets( effect_instance: EffectInstance ) {#method-get-revealed-targets}
-
-Get all currently revealed targets
-
-### bool is_entity_revealed( effect_instance: EffectInstance, entity: Entity ) {#method-is-entity-revealed}
-
-Check if a specific entity is being revealed
-
-### void force_reveal_all( effect_instance: EffectInstance ) {#method-force-reveal-all}
-
-Force reveal all targets in area (useful for manual triggering)
-
-### int get_revealed_count( effect_instance: EffectInstance ) {#method-get-revealed-count}
-
-Get count of entities currently being revealed
+Reveals the target and, for a lasting effect, keeps it from hiding
 
 ### void on_apply_finished( effect_instance: EffectInstance ) {#method-on-apply-finished}
 
-Override cleanup to remove stealth prevention
-
-### void set_prevent_stealth( prevent: bool ) {#method-set-prevent-stealth}
-
-Set whether to prevent stealth in area
-
-### void set_reveal_range( range: float ) {#method-set-reveal-range}
-
-Set reveal range for tooltip display
+*No description yet.*
 
 ### String get_effect_description() {#method-get-effect-description}
 
-Get effect description for tooltips
-
-### String get_detailed_description( effect_instance: EffectInstance ) {#method-get-detailed-description}
-
-Get detailed description for debugging
+*No description yet.*
 
 ### String get_editor_description() {#method-get-editor-description}
 
