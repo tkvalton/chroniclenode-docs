@@ -707,6 +707,12 @@ export const groups = [
         "file": "editor_components/editors/settings/controller_logic_editor.gd"
       },
       {
+        "name": "DeathCurrencyLossEditor",
+        "base": "VBoxContainer",
+        "path": "addons\\chroniclenode\\editor_components\\editors\\settings\\death_currency_loss_editor.gd",
+        "file": "editor_components/editors/settings/death_currency_loss_editor.gd"
+      },
+      {
         "name": "GameplayConfigEditor",
         "base": "ConfigEditor",
         "path": "addons\\chroniclenode\\editor_components\\editors\\settings\\gameplay_config_editor.gd",
