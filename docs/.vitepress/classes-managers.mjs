@@ -95,6 +95,12 @@ export const groups = [
         "file": "runtime_classes/utility/interface_overview.gd"
       },
       {
+        "name": "MountSaves",
+        "base": "RefCounted",
+        "path": "addons\\chroniclenode\\runtime_classes\\utility\\mount_saves.gd",
+        "file": "runtime_classes/utility/mount_saves.gd"
+      },
+      {
         "name": "PlayerUtility",
         "base": "RefCounted",
         "path": "addons\\chroniclenode\\runtime_classes\\utility\\player_utility.gd",
