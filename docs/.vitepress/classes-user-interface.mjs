@@ -485,6 +485,12 @@ export const groups = [
         "file": "ui_scenes/in_game/tooltips/tooltip_effect.gd"
       },
       {
+        "name": "TooltipEntity",
+        "base": "TooltipBase",
+        "path": "addons\\chroniclenode\\ui_scenes\\in_game\\tooltips\\tooltip_entity.gd",
+        "file": "ui_scenes/in_game/tooltips/tooltip_entity.gd"
+      },
+      {
         "name": "TooltipItem",
         "base": "TooltipBase",
         "path": "addons\\chroniclenode\\ui_scenes\\in_game\\tooltips\\items\\tooltip_item.gd",
