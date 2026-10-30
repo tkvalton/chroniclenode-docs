@@ -857,6 +857,24 @@ export const groups = [
         "file": "data_classes/effects/status_and_control/effect_clear.gd"
       },
       {
+        "name": "FlightClasses",
+        "base": "RefCounted",
+        "path": "addons\\chroniclenode\\data_classes\\effects\\status_and_control\\flight_classes.gd",
+        "file": "data_classes/effects/status_and_control/flight_classes.gd"
+      },
+      {
+        "name": "FlightEffect",
+        "base": "Effect",
+        "path": "addons\\chroniclenode\\data_classes\\effects\\status_and_control\\effect_flight.gd",
+        "file": "data_classes/effects/status_and_control/effect_flight.gd"
+      },
+      {
+        "name": "FlightLogic",
+        "base": "Resource",
+        "path": "addons\\chroniclenode\\data_classes\\effects\\status_and_control\\flight_logic\\flight_logic.gd",
+        "file": "data_classes/effects/status_and_control/flight_logic/flight_logic.gd"
+      },
+      {
         "name": "ImmunityEffect",
         "base": "Effect",
         "path": "addons\\chroniclenode\\data_classes\\effects\\status_and_control\\effect_immunity.gd",
@@ -867,6 +885,12 @@ export const groups = [
         "base": "Effect",
         "path": "addons\\chroniclenode\\data_classes\\effects\\status_and_control\\effect_interrupt.gd",
         "file": "data_classes/effects/status_and_control/effect_interrupt.gd"
+      },
+      {
+        "name": "LandEffect",
+        "base": "Effect",
+        "path": "addons\\chroniclenode\\data_classes\\effects\\status_and_control\\effect_land.gd",
+        "file": "data_classes/effects/status_and_control/effect_land.gd"
       },
       {
         "name": "ResurrectEffect",
