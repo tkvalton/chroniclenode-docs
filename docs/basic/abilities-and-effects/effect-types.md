@@ -99,7 +99,7 @@ A conditional effect applies its child effects only when a condition is true. Th
 | [**Health Conditional**](/advanced/abilities-and-effects/effects-conditional/health-conditional-effect) (`HealthConditionalEffect`) | Depends on the health percentage of the target or the caster |
 | [**Distance Conditional**](/advanced/abilities-and-effects/effects-conditional/distance-conditional-effect) (`DistanceConditionalEffect`) | Depends on the distance between the caster and the target |
 | [**Effect Conditional**](/advanced/abilities-and-effects/effects-conditional/effect-conditional-effect) (`EffectConditionalEffect`) | Depends on whether an entity has an effect, lacks it, or has an exact number of its stacks |
-| [**Random Chance Conditional**](/advanced/abilities-and-effects/effects-conditional/random-chance-conditional-effect) (`RandomChanceConditionalEffect`) | Applies on a percentage chance, with optional modes that smooth out long streaks of bad luck |
+| [**Random Chance Conditional**](/advanced/abilities-and-effects/effects-conditional/random-chance-conditional-effect) (`RandomChanceConditionalEffect`) | Applies on a chance (0 to 1: `0.25` is 25 %), with optional modes that smooth out long streaks of bad luck |
 
 ## Projectiles and shots
 
@@ -161,7 +161,7 @@ Movement effects move an entity. The *Directional* types push it in a direction.
 
 ## Proc effects
 
-A proc effect waits for something to happen to its holder, and then applies its child effects, with a chance.
+A proc effect waits for something to happen to its holder, and then applies its child effects, with a chance (**Success chance**, 0 to 1 like every chance of the toolkit: `0.25` is 25 %).
 
 | Type | What it triggers on |
 |---|---|

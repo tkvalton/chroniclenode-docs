@@ -66,19 +66,19 @@ An ability is melee when its range is at most this (Attack style: Automatic)
 
 ### float get_chance( attacker: Entity, target: Entity, ranged: bool, effect_instance: EffectInstance = null ) {#method-get-chance}
 
-The chance to hit (percent, 0 to 100) of an attack of `attacker` on `target`. `ranged` picks the base chance; `effect_instance` (can be null) names the ability and the effects, for the filters of the stat effects
+The chance to hit (0 to 1) of an attack of `attacker` on `target`. `ranged` picks the base chance; `effect_instance` (can be null) names the ability and the effects, for the filters of the stat effects
 
 ### float get_accuracy( attacker: Entity, target: Entity, effect_instance: EffectInstance = null ) {#method-get-accuracy}
 
-The points of hit chance the attacker's stats add
+The hit chance (0 to 1) the attacker's stats add
 
 ### float get_evasion( target: Entity, attacker: Entity, effect_instance: EffectInstance = null ) {#method-get-evasion}
 
-The points of hit chance the target's stats take away
+The hit chance (0 to 1) the target's stats take away
 
 ### float get_level_gap_change( attacker: Entity, target: Entity ) {#method-get-level-gap-change}
 
-The change of the chance because of the levels (points, negative when the target is stronger), as the game settings say: nothing, points per level, a table or a formula
+The change of the chance because of the levels (0 to 1, negative when the target is stronger), as the game settings say: nothing, points per level, a table or a formula
 
 ### float level_gap_change( settings: GameplayConfig, attacker_level: int, target_level: int ) {#method-level-gap-change}
 

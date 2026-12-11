@@ -18,7 +18,7 @@ One line of a loot table: an item, an amount of a currency, or another loot tabl
 | `int` | [min_quantity](#prop-min-quantity) | `1` |
 | `int` | [max_quantity](#prop-max-quantity) | `1` |
 | `bool` | [can_duplicate](#prop-can-duplicate) | `false` |
-| `float` | [chance](#prop-chance) | `100.0` |
+| `float` | [chance](#prop-chance) | `1.0` |
 | `int` | [min_level](#prop-min-level) | `0` |
 | `int` | [max_level](#prop-max-level) | `0` |
 
@@ -74,9 +74,9 @@ The most that drops.
 
 The same item can be picked again in the same roll
 
-### float chance = 100.0 {#prop-chance}
+### float chance = 1.0 {#prop-chance}
 
-The chance (percent) that the entry gives anything once it is picked (a guaranteed entry of 50 gives half the time)
+The chance (0 to 1: 0.25 = 25 %) that the entry gives anything once it is picked (a guaranteed entry of 0.5 gives half the time)
 
 ### int min_level = 0 {#prop-min-level}
 

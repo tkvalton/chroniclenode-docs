@@ -8,7 +8,7 @@ A spawn table is a database record (`spawn_table`, `res://src/data/spawn_tables/
 
 | Piece | What it does |
 |---|---|
-| [`SpawnTableDefinition`](/advanced/world/spawning/spawn-table-definition) | The record: `entries`. `pick_index(rng)`, `roll(rng)`, `roll_many(count, rng)`, `get_total_weight()`, `get_chances()` (percent for each line) and `get_problems()` |
+| [`SpawnTableDefinition`](/advanced/world/spawning/spawn-table-definition) | The record: `entries`. `pick_index(rng)`, `roll(rng)`, `roll_many(count, rng)`, `get_total_weight()`, `get_chances()` (the chance of each line, 0 to 1) and `get_problems()` |
 | [`SpawnEntry`](/advanced/world/spawning/spawn-entry) | One line, a sub-resource of the table: `kind` (`NPC`, `INTERACTABLE`, `DROPPED_ITEM`, `DROPPED_CURRENCY`, `LOOT_TABLE`, `SPAWN_TABLE`, `NOTHING`), `weight`, `target_id`, the NPC fields (`level_min`, `level_max`, `group_min`, `group_max`, `encounter_mode`) and the amount (`amount_min`, `amount_max`). `database_for_kind(kind)` says which database the target is in. `pick_group_size`, `pick_level` and `pick_amount` take a number between the two ends |
 | [`SpawnTablesEditor`](/advanced/editor/world/spawn-tables-editor) | The editor of the Database (a `ResourceEditor`): the rows of the lines are built in code under *Basic Properties*; a change writes to the line and saves the table |
 

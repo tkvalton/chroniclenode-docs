@@ -4,7 +4,7 @@
 
 **Inherits:** [StatEffect](/advanced/entity-stats/stat-effects/stat-effect) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-Changes the chance to hit. **Accuracy** raises the chance of the attacks of the entity that has the stat; **Evasion** lowers the chance of the attacks that are aimed at it. The value (from the formula slots, like any per-point effect) is a number of **points of hit chance**: 0.1 per point of the stat is a tenth of a percent. Both only matter when the project uses the hit system and the ability can miss (see HitRules). The effect can be limited with the hit filters (melee or ranged, a school, some abilities) and with conditions, like any stat effect. See docs/systems/entity-stats.md, section 32.
+Changes the chance to hit. **Accuracy** raises the chance of the attacks of the entity that has the stat; **Evasion** lowers the chance of the attacks that are aimed at it. The value (from the formula slots, like any per-point effect) is **hit chance, 0 to 1** (the one chance scale of the toolkit): 0.001 per point of the stat is a tenth of a percent. Both only matter when the project uses the hit system and the ability can miss (see HitRules). The effect can be limited with the hit filters (melee or ranged, a school, some abilities) and with conditions, like any stat effect. See docs/systems/entity-stats.md, section 32.
 
 ## Properties
 

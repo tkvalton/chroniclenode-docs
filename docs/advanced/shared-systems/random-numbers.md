@@ -23,9 +23,9 @@ Each system rolls on a stream of its own, so the rolls of one system never move 
 ## Using it
 
 ```gdscript
-if RandomStream.combat().chance_percent(crit_chance):    # 0 to 100
+if RandomStream.combat().chance(crit_chance):            # every chance is 0 to 1
     crit = true
-if RandomStream.loot().chance(0.25):                     # 0 to 1
+if RandomStream.loot().chance(0.25):                     # 25 %
     drop_bonus()
 var amount: int = RandomStream.loot().int_range(2, 5)    # 2, 3, 4 or 5
 var target: Entity = RandomStream.behaviour().pick(enemies)
@@ -35,12 +35,12 @@ RandomStream.combat().shuffle(targets)
 
 | Function | What it does |
 |---|---|
-| `chance(p)`, `chance_percent(p)` | True with a probability (0 to 1, or 0 to 100). 0 or less is never, 1 / 100 or more is always |
-| `luck_roll(percent, mode, failures, step, cap, guarantee_after)` | A chance that smooths out bad luck (`LuckMode`: pure random, pity timer, streak breaker, both). You keep the count of failures in a row |
-| `int_range(low, high)`, `float_range(low, high)` | Both ends included; a high below the low counts as the low |
-| `int_between(a, b)`, `float_between(a, b)` | The ends in either order |
-| `spread(value, variance)`, `jitter(amount)`, `jitter_xz(amount)` | value plus or minus up to variance; -amount to +amount; a ground offset |
-| `angle()`, `point_in_circle(radius)` | 0 to TAU; an evenly spread point in a circle on the ground |
+| `chance(p)` | True with a probability from 0 to 1 (0.25 is 25 %). 0 or less is never, 1 or more is always |
+| `luck_roll(chance, mode, failures, step, cap, guarantee_after)` | A chance that smooths out bad luck (`LuckMode`: pure random, pity timer, streak breaker, both), all 0 to 1. The cap only limits how far pity raises the chance: it never lowers it. You keep the count of failures in a row, one count per user |
+| `int_range(low, high)`, `float_range(low, high)` | Both ends included; ends given the wrong way round are swapped |
+| `int_between(a, b)`, `float_between(a, b)` | The same, under the older names |
+| `spread(value, variance)`, `jitter(amount)`, `jitter_xz(amount)` | value plus or minus up to variance; -amount to +amount; a ground offset within `amount`, round and evenly spread |
+| `angle()`, `point_in_circle(radius)`, `direction_xz()` | 0 to TAU; an evenly spread point in a circle on the ground (the one helper for every random point in a circle); a ground direction of length 1 |
 | `dice(count, sides)` | The sum of the dice |
 | `pick(items, fallback)`, `pick_index(size)` | A random item (the fallback, or -1, when the list is empty) |
 | `shuffle(array)` | Shuffles in place on the stream (`Array.shuffle()` uses Godot's global generator) |

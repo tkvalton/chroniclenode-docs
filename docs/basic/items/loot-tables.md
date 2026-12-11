@@ -22,7 +22,7 @@ An entry has a **type**: **Item** (**Add Loot Entry**), **Currency** (**Add curr
 
 | Field | What it does | Default |
 |---|---|---|
-| **Chance** | Once the entry is picked, the chance (in percent) that it gives anything. A guaranteed entry with `50` gives half the time | `100` |
+| **Chance** | Once the entry is picked, the chance (0 to 1, like every chance) that it gives anything. A guaranteed entry with `0.5` gives half the time | `1` |
 | **Lowest / highest item level** | The levels of loot the entry drops at (`0` = no limit) ([Level bands](#level-bands)) | `0` |
 
 ### Guaranteed entries

@@ -4,7 +4,7 @@
 
 **Inherits:** [StatEffect](/advanced/entity-stats/stat-effects/stat-effect) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-Effect that rolls a percentage chance to set trigger tags in calculations Examples: Critical Strike, Dodge, Parry, Block Always rolls when the calculation runs - no separate trigger type needed
+Effect that rolls a chance (0 to 1, from the formula) to set trigger tags in calculations Examples: Critical Strike, Dodge, Parry, Block Always rolls when the calculation runs - no separate trigger type needed
 
 ## Properties
 

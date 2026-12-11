@@ -80,7 +80,7 @@ The **stat effects** of the skill are in the right column: **Add stat effect** a
 | You want | Setup |
 |---|---|
 | **Swords that hit harder** | A proficiency *Swords*: weapon class Sword. One Calculation Modifier Effect on Damage Done, percentage increase, Linear `0.5` |
-| **Better hit chance with a weapon** | A **Hit Chance Effect**, Side *Accuracy*, Linear `0.1`: a tenth of a percent more chance to hit for every level |
+| **Better hit chance with a weapon** | A **Hit Chance Effect**, Side *Accuracy*, Linear `0.001` (chances are 0 to 1): a tenth of a percent more chance to hit for every level |
 | **Plate that hurts less once you are used to it** | A proficiency *Heavy Armor*: armor classes Plate and Mail. A Calculation Modifier Effect on Damage Taken, percentage decrease, Linear `0.2` |
 | **Heavy armor only for the trained** | *Level needed to equip* `10` on Heavy Armor. Warriors get a Proficiency reward of 10 levels at level 1; a mage has to train |
 | **Lockpicking** | A proficiency with no weapon, armor or school. A reward or an interaction gives it experience; a [requirement](/basic/shared-systems/requirements) on a lock asks for the level |

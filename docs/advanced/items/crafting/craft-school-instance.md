@@ -197,11 +197,11 @@ How much of the craft time is left: 1.0 normally, less with faster crafting (nev
 
 ### Dictionary get_extra_output() {#method-get-extra-output}
 
-The chance (percent, up to 100) of a craft making more than it should, and how many more
+The chance (0 to 1) of a craft making more than it should, and how many more
 
 ### float get_material_save_chance() {#method-get-material-save-chance}
 
-The chance (percent, up to 100) of a finished craft giving the materials back
+The chance (0 to 1) of a finished craft giving the materials back
 
 ### float get_skill_gain_bonus() {#method-get-skill-gain-bonus}
 

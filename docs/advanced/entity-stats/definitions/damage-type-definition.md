@@ -16,7 +16,7 @@ A damage type is a label, plus one optional job: it can **apply effects** to who
 |---|---|---|
 | `Color` | [color](#prop-color) | `Color.WHITE` |
 | `Array[int]` | [applied_effects](#prop-applied-effects) | `[]` |
-| `float` | [apply_chance](#prop-apply-chance) | `100.0` |
+| `float` | [apply_chance](#prop-apply-chance) | `1.0` |
 | `bool` | [apply_on_periodic_hits](#prop-apply-on-periodic-hits) | `false` |
 
 ## Methods
@@ -39,9 +39,9 @@ The color that stands for this in the interface
 
 The effects (Effect ids) put on the target whenever a hit of this damage type lands: a burn for Fire, a poison for Poison. Empty (default) = the damage type applies nothing. Each effect follows its own stacking rules, so a burn that refreshes stays one burn however often it is hit
 
-### float apply_chance = 100.0 {#prop-apply-chance}
+### float apply_chance = 1.0 {#prop-apply-chance}
 
-The chance (0 to 100) that the effects are applied when a hit lands. 100 = always
+The chance (0 to 1: 0.25 = 25 %) that the effects are applied when a hit lands. 1 = always
 
 ### bool apply_on_periodic_hits = false {#prop-apply-on-periodic-hits}
 

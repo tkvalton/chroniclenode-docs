@@ -43,7 +43,7 @@ Is the tag forced (and not forbidden)?
 
 ### float chance_bonus( tag: String, kind: int = -1 ) {#method-chance-bonus}
 
-Percentage points added to the chance of the tag
+What is added to the chance of the tag (0 to 1)
 
 ### float magnitude( tag: String, base_magnitude: float, kind: int = -1 ) {#method-magnitude}
 

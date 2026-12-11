@@ -12,7 +12,7 @@ A RandomStream IS a Godot RandomNumberGenerator (it extends it), so it has seed,
 
 Streams: each system rolls on its own named stream (RandomStream.combat(), .loot(), .spawns(), ...), so the rolls of one system do not move the results of another. A test (or, later, a replay) seeds them all at once with seed_all(), and save_states() / load_states() keep and restore where each stream is. Streams start from a random seed, like Godot's global random functions, so a game that never seeds them plays as before.
 
-Use: if RandomStream.combat().chance_percent(crit_chance): ... var amount: int = RandomStream.loot().int_range(entry.min_quantity, entry.max_quantity) var line: int = RandomStream.world().weighted_index(weights) var clip: String = RandomStream.visual().pick(clips, "") A function that takes a generator from its caller turns it into a stream with RandomStream.of(rng, RandomStream.LOOT). Identifiers (database ids, item instance ids) and seeded-by-input generators (terrain scatter, garbled speech) do not use the streams: see docs/systems/random-numbers.md.
+Use: if RandomStream.combat().chance(crit_chance): ...   (every chance of the toolkit is 0 to 1: 0.25 is a 25 % chance) var amount: int = RandomStream.loot().int_range(entry.min_quantity, entry.max_quantity) var line: int = RandomStream.world().weighted_index(weights) var clip: String = RandomStream.visual().pick(clips, "") A function that takes a generator from its caller turns it into a stream with RandomStream.of(rng, RandomStream.LOOT). Identifiers (database ids, item instance ids) and seeded-by-input generators (terrain scatter, garbled speech) do not use the streams: see docs/systems/random-numbers.md.
 
 Gotcha for this file: inside a script that extends RandomNumberGenerator a bare randf() / randi() / randi_range() calls Godot's GLOBAL generator (the global functions win over the inherited methods). Every engine call here is written self.randf() and so on; keep it that way.
 
@@ -40,10 +40,8 @@ Gotcha for this file: inside a script that extends RandomNumberGenerator a bare 
 | `Array[StringName]` | [stream_names](#method-stream-names)() *static* |
 | `PackedFloat32Array` | [clean_weights](#method-clean-weights)( `weights: Variant` ) *static* |
 | `bool` | [chance](#method-chance)( `probability: float` ) |
-| `bool` | [chance_percent](#method-chance-percent)( `percent: float` ) |
-| `float` | [roll_percent](#method-roll-percent)() |
-| `float` | [luck_chance](#method-luck-chance)( `percent: float, mode: int, failures: int, pity_step: float, pity_max: float` ) *static* |
-| `bool` | [luck_roll](#method-luck-roll)( `percent: float, mode: int, failures: int, pity_step: float, pity_max: float, guarantee_after: int` ) |
+| `float` | [luck_chance](#method-luck-chance)( `base_chance: float, mode: int, failures: int, pity_step: float, pity_max: float` ) *static* |
+| `bool` | [luck_roll](#method-luck-roll)( `base_chance: float, mode: int, failures: int, pity_step: float, pity_max: float, guarantee_after: int` ) |
 | `int` | [int_range](#method-int-range)( `low: int, high: int` ) |
 | `float` | [float_range](#method-float-range)( `low: float, high: float` ) |
 | `float` | [float_between](#method-float-between)( `a: float, b: float` ) |
@@ -53,6 +51,7 @@ Gotcha for this file: inside a script that extends RandomNumberGenerator a bare 
 | `Vector3` | [jitter_xz](#method-jitter-xz)( `amount: float` ) |
 | `float` | [angle](#method-angle)() |
 | `Vector3` | [point_in_circle](#method-point-in-circle)( `radius: float` ) |
+| `Vector3` | [direction_xz](#method-direction-xz)() |
 | `int` | [dice](#method-dice)( `count: int, sides: int` ) |
 | `int` | [pick_index](#method-pick-index)( `size: int` ) |
 | `Variant` | [pick](#method-pick)( `items: Variant, fallback: Variant = null` ) |
@@ -163,39 +162,31 @@ Weights for rand_weighted: negative and not-a-number weights count as 0 (rand_we
 
 ### bool chance( probability: float ) {#method-chance}
 
-True with a probability from 0 to 1. 0 or less is never, 1 or more is always. Takes one draw whatever the probability
+True with a probability from 0 to 1 (the one chance scale of the toolkit: 0.25 is a 25 % chance). 0 or less is never, 1 or more is always. Takes one draw whatever the probability
 
-### bool chance_percent( percent: float ) {#method-chance-percent}
+### float luck_chance( base_chance: float, mode: int, failures: int, pity_step: float, pity_max: float ) {#method-luck-chance}
 
-True with a chance in percent (0 to 100). 0 or less is never, 100 or more is always. Takes one draw whatever the chance
+The chance of a roll that smooths out bad luck, after `failures` failures in a row (all 0 to 1). Pity modes add `pity_step` per failure, up to `pity_max`. The cap only limits how far pity raises the chance: a cap below the base chance never lowers it (0.5 with a cap of 0.3 stays 0.5)
 
-### float roll_percent() {#method-roll-percent}
+### bool luck_roll( base_chance: float, mode: int, failures: int, pity_step: float, pity_max: float, guarantee_after: int ) {#method-luck-roll}
 
-A roll from 0 to 100, for a caller that shows the number it rolled (a roll below the chance succeeds)
-
-### float luck_chance( percent: float, mode: int, failures: int, pity_step: float, pity_max: float ) {#method-luck-chance}
-
-The chance of a roll that smooths out bad luck, after `failures` failures in a row (percent). Pity modes add `pity_step` per failure, up to `pity_max`
-
-### bool luck_roll( percent: float, mode: int, failures: int, pity_step: float, pity_max: float, guarantee_after: int ) {#method-luck-roll}
-
-A chance roll that smooths out bad luck (see LuckMode). The caller keeps the count of failures in a row: back to 0 on a success, one more on a failure. Streak modes succeed without a roll once `failures` reaches `guarantee_after`
+A chance roll that smooths out bad luck (see LuckMode), chance 0 to 1. The caller keeps the count of failures in a row (back to 0 on a success, one more on a failure), per user: a shared resource must not keep it. Streak modes succeed without a roll once `failures` reaches `guarantee_after`
 
 ### int int_range( low: int, high: int ) {#method-int-range}
 
-A whole number from `low` to `high`, both included. A `high` below `low` counts as `low`
+A whole number from `low` to `high`, both included. Ends given the wrong way round are swapped (int_range(5, 2) is 2 to 5)
 
 ### float float_range( low: float, high: float ) {#method-float-range}
 
-A number from `low` to `high`. A `high` below `low` counts as `low`
+A number from `low` to `high`. Ends given the wrong way round are swapped
 
 ### float float_between( a: float, b: float ) {#method-float-between}
 
-A number between two ends given in either order (equal ends give that number)
+The same as float_range (the ends in either order); kept for the callers that use the name
 
 ### int int_between( a: int, b: int ) {#method-int-between}
 
-A whole number between two ends given in either order, both included
+The same as int_range (the ends in either order, both included); kept for the callers that use the name
 
 ### float spread( value: float, variance: float ) {#method-spread}
 
@@ -207,7 +198,7 @@ A number from -amount to +amount
 
 ### Vector3 jitter_xz( amount: float ) {#method-jitter-xz}
 
-An offset on the ground: x and z each from -amount to +amount (a square, not a circle), y = 0
+An offset on the ground within `amount` of the origin, spread evenly over the circle (y = 0). Round, not square: it never reaches past `amount` (a square offset reached 1.41 x on the diagonals). The same as point_in_circle
 
 ### float angle() {#method-angle}
 
@@ -215,7 +206,11 @@ An angle from 0 to TAU (radians)
 
 ### Vector3 point_in_circle( radius: float ) {#method-point-in-circle}
 
-A point on the ground inside a circle of `radius` around the origin, spread evenly over the circle (y = 0)
+A point on the ground inside a circle of `radius` around the origin, spread evenly over the circle (y = 0). The distance is the square root of a draw times the radius: a plain draw times the radius bunches the points towards the centre. Every random point in a circle or a disc of the toolkit comes from here (scale x and z for an ellipse: point_in_circle(1.0) * extents)
+
+### Vector3 direction_xz() {#method-direction-xz}
+
+A direction on the ground (length 1, y = 0), every direction as likely
 
 ### int dice( count: int, sides: int ) {#method-dice}
 

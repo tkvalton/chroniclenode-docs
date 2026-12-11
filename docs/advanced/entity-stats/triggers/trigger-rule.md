@@ -4,7 +4,7 @@
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-A rule on an effect that changes how one tag behaves whenever that effect is used, whatever the stats of the user say: "this attack always crits", "this attack cannot be dodged", "+30 % chance to crit", "+50 % crit damage". `Effect.trigger_rules` holds them; the calculation phases of the hit collect them before they roll. "Never" beats "always" when rules disagree. See docs/systems/entity-stats.md, section 24.1.
+A rule on an effect that changes how one tag behaves whenever that effect is used, whatever the stats of the user say: "this attack always crits", "this attack cannot be dodged", "+30 % chance to crit" (a chance bonus of 0.3), "+50 % crit damage". `Effect.trigger_rules` holds them; the calculation phases of the hit collect them before they roll. "Never" beats "always" when rules disagree. See docs/systems/entity-stats.md, section 24.1.
 
 ## Properties
 
@@ -46,7 +46,7 @@ Normal (rolled as usual), always (fires without a roll) or never (does not fire;
 
 ### float chance_bonus = 0.0 {#prop-chance-bonus}
 
-Added to the chance of the tag, in percentage points (+30 = 30 more percent)
+Added to the chance of the tag, 0 to 1 (+0.3 = 30 percentage points more)
 
 ### float magnitude_bonus = 0.0 {#prop-magnitude-bonus}
 

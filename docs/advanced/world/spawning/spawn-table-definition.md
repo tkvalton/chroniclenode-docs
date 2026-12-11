@@ -37,7 +37,7 @@ The sum of the weights of the lines that can come up.
 
 ### Array[float] get_chances() {#method-get-chances}
 
-The chance (percent) of every line, in the order of the lines: 0 for a line that cannot come up (weight 0, or a target that does not exist). They add up to 100 (or all 0 for an empty table).
+The chance (0 to 1) of every line, in the order of the lines: 0 for a line that cannot come up (weight 0, or a target that does not exist). They add up to 1 (or all 0 for an empty table).
 
 ### int pick_index( rng: RandomNumberGenerator = null ) {#method-pick-index}
 

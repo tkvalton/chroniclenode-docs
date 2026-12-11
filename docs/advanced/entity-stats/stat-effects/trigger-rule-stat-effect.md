@@ -4,7 +4,7 @@
 
 **Inherits:** [StatEffect](/advanced/entity-stats/stat-effects/stat-effect) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-A stat effect that changes how a trigger tag behaves for everything the entity does, from the stat's points: "+1 % crit damage per point of Critical Damage", "+0.1 % chance to every trigger per point of Luck", "cannot crit while this stat has points". The same thing an effect's TriggerRule does for one effect, but for the entity.
+A stat effect that changes how a trigger tag behaves for everything the entity does, from the stat's points: "+1 % crit damage per point of Critical Damage", "+0.1 % chance to every trigger per point of Luck" (a chance bonus of 0.001 per point: chances are 0 to 1), "cannot crit while this stat has points". The same thing an effect's TriggerRule does for one effect, but for the entity.
 
 ## Description
 
@@ -48,7 +48,7 @@ The options of tag kind filter: any, avoid, mitigate, boost.
 
 The options of bonus kind: chance bonus, magnitude bonus, magnitude more, force always, force never.
 
-- **CHANCE_BONUS** = `0` - Adds percentage points to the chance of the tag
+- **CHANCE_BONUS** = `0` - Adds to the chance of the tag, 0 to 1 (0.001 per point = a tenth of a percent per point)
 - **MAGNITUDE_BONUS** = `1` - Adds to the magnitude of the tag (crit: +1 per point = +1 % crit damage)
 - **MAGNITUDE_MORE** = `2` - Multiplies the magnitude: the value is a percentage (25 = 25 % more)
 - **FORCE_ALWAYS** = `3` - While the stat has points the tag always fires (no number needed)

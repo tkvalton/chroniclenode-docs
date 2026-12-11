@@ -157,13 +157,13 @@ Configuration for gameplay rules and mechanics
 | `int` | [combat_log_events_per_fight](#prop-combat-log-events-per-fight) | `2000` |
 | `bool` | [use_hit_system](#prop-use-hit-system) | `false` |
 | `float` | [melee_range](#prop-melee-range) | `5.0` |
-| `float` | [base_melee_hit_chance](#prop-base-melee-hit-chance) | `95.0` |
-| `float` | [base_ranged_hit_chance](#prop-base-ranged-hit-chance) | `95.0` |
-| `float` | [minimum_hit_chance](#prop-minimum-hit-chance) | `5.0` |
-| `float` | [maximum_hit_chance](#prop-maximum-hit-chance) | `100.0` |
+| `float` | [base_melee_hit_chance](#prop-base-melee-hit-chance) | `0.95` |
+| `float` | [base_ranged_hit_chance](#prop-base-ranged-hit-chance) | `0.95` |
+| `float` | [minimum_hit_chance](#prop-minimum-hit-chance) | `0.05` |
+| `float` | [maximum_hit_chance](#prop-maximum-hit-chance) | `1.0` |
 | `LevelGapMode` | [level_gap_mode](#prop-level-gap-mode) | `LevelGapMode.NONE` |
 | `bool` | [glancing_hits_enabled](#prop-glancing-hits-enabled) | `false` |
-| `float` | [glancing_chance](#prop-glancing-chance) | `30.0` |
+| `float` | [glancing_chance](#prop-glancing-chance) | `0.3` |
 | `float` | [glancing_reduction](#prop-glancing-reduction) | `40.0` |
 | `bool` | [glancing_other_effects_apply](#prop-glancing-other-effects-apply) | `true` |
 | `AudioPreloadMode` | [audio_preload_mode](#prop-audio-preload-mode) | `AudioPreloadMode.BACKGROUND` |
@@ -1083,21 +1083,21 @@ Do attacks have to hit? Off (default): no attack ever misses, whatever the abili
 
 An ability with Attack style: Automatic is melee when its range is at most this many metres, ranged beyond that
 
-### float base_melee_hit_chance = 95.0 {#prop-base-melee-hit-chance}
+### float base_melee_hit_chance = 0.95 {#prop-base-melee-hit-chance}
 
-The chance to hit (percent) of a melee attack before the stats, the level gap and the limits are applied. 95 = a flat 5 % chance to miss
+The chance to hit (0 to 1) of a melee attack before the stats, the level gap and the limits are applied. 0.95 = a flat 5 % chance to miss
 
-### float base_ranged_hit_chance = 95.0 {#prop-base-ranged-hit-chance}
+### float base_ranged_hit_chance = 0.95 {#prop-base-ranged-hit-chance}
 
 The same for ranged attacks
 
-### float minimum_hit_chance = 5.0 {#prop-minimum-hit-chance}
+### float minimum_hit_chance = 0.05 {#prop-minimum-hit-chance}
 
-The chance to hit never goes below this (percent): a target is never untouchable. 0 = it can be impossible to hit
+The chance to hit never goes below this (0 to 1): a target is never untouchable. 0 = it can be impossible to hit
 
-### float maximum_hit_chance = 100.0 {#prop-maximum-hit-chance}
+### float maximum_hit_chance = 1.0 {#prop-maximum-hit-chance}
 
-The chance to hit never goes above this (percent): 95 = even the most accurate attacker misses one time in twenty. 100 = no limit
+The chance to hit never goes above this (0 to 1): 0.95 = even the most accurate attacker misses one time in twenty. 1 = no limit
 
 ### LevelGapMode level_gap_mode = LevelGapMode.NONE {#prop-level-gap-mode}
 
@@ -1107,9 +1107,9 @@ How the levels of the two entities change the chance to hit. The settings of the
 
 When a hit roll fails, a share of the failures become glancing hits instead of misses: the attack lands, but weaker
 
-### float glancing_chance = 30.0 {#prop-glancing-chance}
+### float glancing_chance = 0.3 {#prop-glancing-chance}
 
-The share (percent) of the failed hit rolls that become glancing hits. 30 = three failures in ten are glancing, seven are misses
+The share (0 to 1) of the failed hit rolls that become glancing hits. 0.3 = three failures in ten are glancing, seven are misses
 
 ### float glancing_reduction = 40.0 {#prop-glancing-reduction}
 
