@@ -239,6 +239,12 @@ export const groups = [
         "file": "editor_components/editors/assets/skeletons_editor.gd"
       },
       {
+        "name": "TextureStreamingPanel",
+        "base": "VBoxContainer",
+        "path": "addons\\chroniclenode\\editor_components\\editors\\assets\\texture_streaming_panel.gd",
+        "file": "editor_components/editors/assets/texture_streaming_panel.gd"
+      },
+      {
         "name": "VFXDatabaseEditor",
         "base": "VBoxContainer",
         "path": "addons\\chroniclenode\\editor_components\\editors\\assets\\vfx_database_editor.gd",
@@ -2037,6 +2043,12 @@ export const groups = [
         "base": "RefCounted",
         "path": "addons\\chroniclenode\\editor_components\\utility\\skeleton_scene_converter.gd",
         "file": "editor_components/utility/skeleton_scene_converter.gd"
+      },
+      {
+        "name": "TextureStreamingScan",
+        "base": "RefCounted",
+        "path": "addons\\chroniclenode\\editor_components\\utility\\texture_streaming_scan.gd",
+        "file": "editor_components/utility/texture_streaming_scan.gd"
       },
       {
         "name": "ToolbarIcons",
