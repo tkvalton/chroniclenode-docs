@@ -733,6 +733,18 @@ export const groups = [
     ]
   },
   {
+    "text": "Random numbers",
+    "slug": "random-numbers",
+    "classes": [
+      {
+        "name": "RandomStream",
+        "base": "RandomNumberGenerator",
+        "path": "addons\\chroniclenode\\runtime_classes\\utility\\random_stream.gd",
+        "file": "runtime_classes/utility/random_stream.gd"
+      }
+    ]
+  },
+  {
     "text": "Formulas",
     "slug": "formulas",
     "classes": [

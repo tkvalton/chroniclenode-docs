@@ -10,9 +10,11 @@ They have no id and no file of their own, and they are saved with their owner.
 | [Rewards](/advanced/shared-systems/rewards) | [`Reward`](/advanced/shared-systems/rewards/reward) | `apply_to_player(player)` | `Array[Reward]` |
 | [Groups](/advanced/shared-systems/groups) | [`GroupDefinition`](/advanced/shared-systems/groups/group-definition) | (a database resource; the others store its id) | `Array[int]` of group ids |
 | [Text tokens](/advanced/shared-systems/text-tokens) | [`TextTokens`](/advanced/shared-systems/text-tokens/text-tokens) (static) | a resolver callable, to add a token | Plain text with `<tokens>` |
+| [Random numbers](/advanced/shared-systems/random-numbers) | [`RandomStream`](/advanced/shared-systems/random-numbers/random-stream) (extends `RandomNumberGenerator`) | (nothing: call its functions) | Not stored (a stream per system, made when first used) |
 | [Formulas](/advanced/shared-systems/formulas) | [`CalculationFormula`](/advanced/shared-systems/formulas/calculation-formula), [`DiminishingReturns`](/advanced/shared-systems/diminishing-returns/diminishing-returns) | `evaluate(points)`, `apply(points)` | One resource in a slot |
 
 Groups are the exception that proves the rule: a group has an id and a file because many things point at the same one.
+Random numbers are not resources at all: [`RandomStream`](/advanced/shared-systems/random-numbers) is the generator every system rolls its chances on.
 
 ## How a type gets into an editor
 

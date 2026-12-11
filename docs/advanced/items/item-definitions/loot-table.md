@@ -77,7 +77,7 @@ Generate loot based on the table configuration. `looter` (the entity that gets i
 
 ### Dictionary roll_drops( context: Dictionary = &#123;&#125; ) {#method-roll-drops}
 
-The drops of one roll: &#123;"items": [&#123;"item_id", "quantity", "item_level", "min_quality_tier", "magic_find"&#125;], "currency": &#123;currency id: amount&#125;&#125;. Context (all optional): `looter` (an entity), `item_level` (the level of the items, 1 when missing), `rng` (a RandomNumberGenerator), `level_resolver` (a Callable that gets the LootLevelSource of a nested table and the level it inherits, and returns its level), `depth`
+The drops of one roll: &#123;"items": [&#123;"item_id", "quantity", "item_level", "min_quality_tier", "magic_find"&#125;], "currency": &#123;currency id: amount&#125;&#125;. Context (all optional): `looter` (an entity), `item_level` (the level of the items, 1 when missing), `rng` (a RandomNumberGenerator; the loot stream when missing), `level_resolver` (a Callable that gets the LootLevelSource of a nested table and the level it inherits, and returns its level), `depth`
 
 ### void add_loot_entry( item_id: int, weight: int = 10, min_qty: int = 1, max_qty: int = 1, can_dup: bool = false ) {#method-add-loot-entry}
 
