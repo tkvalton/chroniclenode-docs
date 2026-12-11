@@ -2045,6 +2045,12 @@ export const groups = [
         "file": "editor_components/utility/skeleton_scene_converter.gd"
       },
       {
+        "name": "TerrainSourceImports",
+        "base": "RefCounted",
+        "path": "addons\\chroniclenode\\editor_components\\utility\\terrain_source_imports.gd",
+        "file": "editor_components/utility/terrain_source_imports.gd"
+      },
+      {
         "name": "TextureStreamingScan",
         "base": "RefCounted",
         "path": "addons\\chroniclenode\\editor_components\\utility\\texture_streaming_scan.gd",

@@ -125,6 +125,36 @@ Each [terrain detail level](/basic/game-settings/terrain-settings) chooses which
 
 An array holds **every** texture in use, so one texture with an ORM texture makes the whole ORM array (the others get a plain white layer). Use the maps on the textures that need them (the ones that meet at visible borders, or that you walk on and look at close), and keep plain grass and distant rock to the colour and the normal texture. On a low-end card, keep the parallax depth at 0.
 
+## Source imports
+
+The terrain **never draws your image files**. When a world loads it reads each map once, makes it the **Library texture size** of the [Terrain Settings](/basic/game-settings/terrain-settings), makes its own smaller copies for the distance and compresses the result itself. So how the files are imported only changes the **size of your project and your export**, and how close the terrain gets to your picture:
+
+- a file **imported bigger** than the Library texture size is stored big and then shrunk anyway;
+- **mipmaps** on the import are never used (the terrain makes its own);
+- **VRAM compressed** compresses the picture twice (on import, then again on the graphics card).
+
+The editor checks each texture. The **Source imports** row at the top of the Texture maps says what is wrong (for example *imported at 2048 x 2048, 4 times the pixels it needs*, or *VRAM compressed; recommended: Lossless*) and fixes it in one click:
+
+| Button | What it does |
+|---|---|
+| **Fit this texture's files** | Sets the import of each map of this texture: **size limit** = the Library texture size, **no mipmaps**, the recommended compression; and reimports. The image files themselves are not changed |
+| **Fit all terrain textures** | The same for every terrain texture. A file that something else draws too (a world asset's material) is left alone |
+
+The same fit is in **Terrain Settings** (*Fit source textures*) and on the [Texture streaming page of Build Size](/basic/assets/build-size#texture-streaming) (*Fit ticked / Fit all terrain sources*). A file **more than twice** the Library texture size is imported at half its size, not straight down: Godot's import filter makes fine detail shimmer when it shrinks a picture more than twice, the terrain's own filter does not.
+
+**Which compression.** The **Source imports** choice of a texture:
+
+| Choice | What it does |
+|---|---|
+| **Recommended** (default) | Every map **Lossless**: the terrain gets your picture exactly. At the Library texture size and without mipmaps it is already small |
+| **Lossless** | The same, chosen by hand |
+| **Lossy** | The **albedo and emission** as WebP (quality 0.9): about a seventh of the size of lossless, a little softer. Normal, roughness, ORM, height and subsurface maps stay lossless |
+| **Keep as imported** | The fit leaves the files of this texture alone (no warnings): for a look you tuned by hand |
+
+Why: measured on 73 terrain textures, **normal maps** lose the most with lossy or VRAM compression (some are visibly wrong in the lighting), so they always stay lossless; roughness, ORM, height and subsurface are numbers and small anyway. A lossy albedo at 0.9 is as close to the original as a VRAM-compressed one, at a fraction of the size: choose **Lossy** for big libraries where download size matters. **VRAM compressed is never recommended** for a terrain source.
+
+In the demo, fitting the 73 source textures took them from **193.9 MB to 70.6 MB** imported, with the ground looking the same.
+
 ## Dragging files in
 
 You do not have to click through the file browser for every map. **Drag files from the FileSystem dock**:
@@ -168,7 +198,7 @@ Whether walking on this ground shows the footprints of the entities that have a 
 
 ## Tips
 
-- Keep the library textures all the same size; the library resizes them to the size in the Terrain Settings anyway.
+- Keep the library textures all the same size; the library resizes them to the size in the Terrain Settings anyway. Use **Fit** (see [Source imports](#source-imports)) so the project does not store them bigger than that.
 - Give a texture a **surface type** even when you do not need footsteps yet: it is the name effects and spawners will ask for.
 - A texture with no albedo is shown as a problem at the top of the editor and would paint grey.
 - All the maps of a texture should be the same size; the library resizes them to the size in the Terrain Settings anyway.

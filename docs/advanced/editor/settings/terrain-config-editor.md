@@ -9,4 +9,5 @@ The Terrain Settings tab (Game Settings): the TerrainConfig of the project. What
 ## Constants
 
 - `String` **CONFIG_PATH** = `TerrainConfig.CONFIG_PATH`
+- `const` **SourceImports** = `preload("res://addons/chroniclenode/editor_components/utility/terrain_source_...`
 

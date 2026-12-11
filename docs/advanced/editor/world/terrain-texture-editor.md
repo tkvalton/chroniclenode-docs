@@ -24,6 +24,11 @@ Files can be **dragged from the FileSystem dock** onto the Albedo, Normal, Rough
 | `Button` | [source_show_button](#var-source-show-button) |  |
 | `Button` | [source_reload_button](#var-source-reload-button) |  |
 | `Button` | [source_delete_button](#var-source-delete-button) |  |
+| `VBoxContainer` | [imports_box](#var-imports-box) |  |
+| `Label` | [imports_label](#var-imports-label) |  |
+| `OptionButton` | [imports_choice](#var-imports-choice) |  |
+| `Button` | [imports_fit_button](#var-imports-fit-button) |  |
+| `Button` | [imports_fit_all_button](#var-imports-fit-all-button) |  |
 | `Dictionary` | [detile_boxes](#var-detile-boxes) | `{}  # (DetileSlider)` |
 | `TerrainDetilePreview` | [detile_preview](#var-detile-preview) |  |
 | `Dictionary` | [sections](#var-sections) | `{}` |
@@ -40,6 +45,7 @@ Files can be **dragged from the FileSystem dock** onto the Albedo, Normal, Rough
 ## Constants
 
 - `PackedStringArray` **IMAGE_EXTENSIONS** = `TerrainTextureFiles.IMAGE_EXTENSIONS`
+- `const` **SourceImports** = `preload("res://addons/chroniclenode/editor_components/utility/terrain_source_...`
 
 ## Variable descriptions
 
@@ -80,6 +86,26 @@ Files can be **dragged from the FileSystem dock** onto the Albedo, Normal, Rough
 *No description yet.*
 
 ### Button source_delete_button {#var-source-delete-button}
+
+*No description yet.*
+
+### VBoxContainer imports_box {#var-imports-box}
+
+How the map files of the texture are imported (TerrainSourceImports): the warnings, the choice of compression and the fit buttons, under the folder row
+
+### Label imports_label {#var-imports-label}
+
+*No description yet.*
+
+### OptionButton imports_choice {#var-imports-choice}
+
+*No description yet.*
+
+### Button imports_fit_button {#var-imports-fit-button}
+
+*No description yet.*
+
+### Button imports_fit_all_button {#var-imports-fit-all-button}
 
 *No description yet.*
 
