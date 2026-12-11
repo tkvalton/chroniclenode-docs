@@ -13,7 +13,7 @@ A damage type can put [effects](/basic/abilities-and-effects/effects) on whoever
 | Field | What it does | Default |
 |---|---|---|
 | **Applied effects** | The effects put on the target when a hit of this type lands. Empty = the damage type applies nothing | none |
-| **Apply chance** | The chance (0 to 100) that they are applied when a hit lands | `100` |
+| **Apply chance** | The chance (0 to 1: `0.25` is 25 %) that they are applied when a hit lands | `1` |
 | **Apply on periodic hits** | Do the ticks of a damage-over-time effect apply them too? | off |
 
 The effects are applied only when the hit **landed** and did damage: a dodged, immune or redirected hit applies nothing, and neither does the hit that kills. A hit caused by one of the type's own effects (the burn itself) never applies them again, so a burn does not burn the burn.
@@ -37,6 +37,6 @@ To make fire burn: make an effect *Burning* (a Damage effect of type *Fire* with
 | **Armor** that only works against weapons | A Calculation Modifier Effect on Damage Taken with Damage Type *Physical* |
 | **Fire resistance** | Same, with Damage Type *Fire*, from a stat called Fire Resistance |
 | **True damage** that ignores armor | A damage type nothing resists, such as *True* |
-| **Fire that burns** | Applied effects: *Burning*, apply chance `100` |
-| **Poison that sometimes weakens** | Applied effects: *Weakened*, apply chance `25` |
+| **Fire that burns** | Applied effects: *Burning*, apply chance `1` |
+| **Poison that sometimes weakens** | Applied effects: *Weakened*, apply chance `0.25` |
 | **Fire immunity for a lava golem** | An [immunity](/basic/abilities-and-effects/immunities) to the damage type *Fire* in the golem's stats data |

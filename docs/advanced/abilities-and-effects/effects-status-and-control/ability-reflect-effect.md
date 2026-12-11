@@ -14,7 +14,7 @@ It is an interception, not a reaction: when an ability is about to apply its eff
 
 | | | |
 |---|---|---|
-| `float` | [reflect_chance](#prop-reflect-chance) | `100.0` |
+| `float` | [reflect_chance](#prop-reflect-chance) | `1.0` |
 | `int` | [charges](#prop-charges) | `1` |
 | `Array[int]` | [ability_schools](#prop-ability-schools) | `[]` |
 | `bool` | [only_hostile](#prop-only-hostile) | `true` |
@@ -32,9 +32,9 @@ It is an interception, not a reaction: when an ability is about to apply its eff
 
 *Reflect*
 
-### float reflect_chance = 100.0 {#prop-reflect-chance}
+### float reflect_chance = 1.0 {#prop-reflect-chance}
 
-Chance (percent) that a qualifying ability is reflected
+Chance (0 to 1: 0.25 = 25 %) that a qualifying ability is reflected
 
 ### int charges = 1 {#prop-charges}
 

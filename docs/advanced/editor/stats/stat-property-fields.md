@@ -20,7 +20,7 @@ Every builder adds its rows to `container` and calls `on_changed` (no arguments)
 
 | | |
 |---|---|
-| `SpinBox` | [add_float](#method-add-float)( `container: Container, label_text: String, value: float, on_changed: Callable` ) *static* |
+| `SpinBox` | [add_float](#method-add-float)( `container: Container, label_text: String, value: float, on_changed: Callable, step: float = 0.01` ) *static* |
 | `SpinBox` | [add_int](#method-add-int)( `container: Container, label_text: String, value: int, on_changed: Callable` ) *static* |
 | `CheckBox` | [add_bool](#method-add-bool)( `container: Container, label_text: String, value: bool, on_changed: Callable` ) *static* |
 | `LineEdit` | [add_string](#method-add-string)( `container: Container, label_text: String, value: String, on_changed: Callable` ) *static* |
@@ -58,9 +58,9 @@ The editors give the catalogs to the builders once, so a long list of ids can be
 
 ## Method descriptions
 
-### SpinBox add_float( container: Container, label_text: String, value: float, on_changed: Callable ) {#method-add-float}
+### SpinBox add_float( container: Container, label_text: String, value: float, on_changed: Callable, step: float = 0.01 ) {#method-add-float}
 
-*No description yet.*
+`step`: the smallest change the field keeps (a SpinBox rounds its value to the step, so a field for per-point chances, 0 to 1, needs 0.0001)
 
 ### SpinBox add_int( container: Container, label_text: String, value: int, on_changed: Callable ) {#method-add-int}
 

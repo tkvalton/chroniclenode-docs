@@ -10,7 +10,7 @@ Make tables in **Database > World > Spawn Tables**. Give a table a name (*Forest
 |---|---|---|
 | **What** (the menu at the left) | **NPC**, **Interactable**, **Dropped item**, **Dropped money**, **Loot table roll** (what a loot table gives, lying on the ground), **Another spawn table**, or **Nothing** | NPC |
 | **Weight** | How likely the line is next to the others. A line with weight `3` comes up three times as often as one with weight `1`. `0` = never | `1` |
-| **Chance** (shown) | The chance that the line comes up, worked out from the weights. They add up to 100 % | |
+| **Chance** (shown) | The chance that the line comes up, worked out from the weights and shown in percent. They add up to 100 % | |
 | **Makes** | The NPC, the interactable, the item, the currency, the loot table or the table. Not used by *Nothing* | none |
 
 An **NPC** line has more:

@@ -4,16 +4,16 @@
 
 **Inherits:** [ConditionalEffect](/advanced/abilities-and-effects/effects-base/conditional-effect) < [CompositeEffect](/advanced/abilities-and-effects/effects-composite/composite-effect) < [Effect](/advanced/abilities-and-effects/effects-base/effect) < [DatabaseResource](/advanced/data-and-database/database-classes/database-resource) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-Applies child effects based on a percentage chance, with optional advanced RNG modes to smooth out bad luck streaks.
+Applies child effects based on a chance from 0 to 1 (0.25 = 25 %), with optional advanced RNG modes to smooth out bad luck streaks.
 
 ## Properties
 
 | | | |
 |---|---|---|
-| `float` | [chance_percent](#prop-chance-percent) | `25.0` |
+| `float` | [chance](#prop-chance) | `0.25` |
 | `RngMode` | [rng_mode](#prop-rng-mode) | `RngMode.PURE_RANDOM` |
-| `float` | [pity_increase_percent](#prop-pity-increase-percent) | `5.0` |
-| `float` | [pity_max_chance](#prop-pity-max-chance) | `100.0` |
+| `float` | [pity_increase](#prop-pity-increase) | `0.05` |
+| `float` | [pity_max_chance](#prop-pity-max-chance) | `1.0` |
 | `int` | [streak_max_failures](#prop-streak-max-failures) | `5` |
 
 ## Methods
@@ -40,9 +40,9 @@ The options of rng mode: pure random, pity timer, streak breaker, weighted strea
 
 *Condition Settings*
 
-### float chance_percent = 25.0 {#prop-chance-percent}
+### float chance = 0.25 {#prop-chance}
 
-Base percentage chance (0–100) for the effect to trigger
+Base chance (0 to 1: 0.25 = 25 %) for the effect to trigger
 
 *RNG Mode*
 
@@ -52,13 +52,13 @@ How the chance is rolled: purely random, or a mode that evens out bad luck strea
 
 *Pity Timer Settings*
 
-### float pity_increase_percent = 5.0 {#prop-pity-increase-percent}
+### float pity_increase = 0.05 {#prop-pity-increase}
 
-Chance increase per consecutive failure (used by PITY_TIMER and WEIGHTED_STREAK)
+Chance increase per consecutive failure, 0 to 1 (0.05 = 5 percentage points; used by PITY_TIMER and WEIGHTED_STREAK)
 
-### float pity_max_chance = 100.0 {#prop-pity-max-chance}
+### float pity_max_chance = 1.0 {#prop-pity-max-chance}
 
-Maximum chance the pity timer can reach (used by PITY_TIMER and WEIGHTED_STREAK)
+The most the pity timer can raise the chance to, 0 to 1 (used by PITY_TIMER and WEIGHTED_STREAK). It never lowers the base chance
 
 *Streak Breaker Settings*
 
@@ -74,7 +74,7 @@ What the effect does to its target when it is applied.
 
 ### float get_current_chance( effect_instance: EffectInstance ) {#method-get-current-chance}
 
-Returns the effective chance for this instance (accounts for pity / streak state). Useful for debugging and UI display.
+Returns the effective chance for this instance, 0 to 1 (accounts for pity / streak state). Useful for debugging and UI display.
 
 ### void reset_rng_state( effect_instance: EffectInstance ) {#method-reset-rng-state}
 

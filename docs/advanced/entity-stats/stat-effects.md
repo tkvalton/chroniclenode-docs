@@ -47,7 +47,7 @@ The fields `value_per_point`, `use_scaling`, `scaling_mode`, `scaling_threshold`
 
 ## Trigger effects and rules
 
-[`CalculationTriggerStatEffect`](/advanced/entity-stats/stat-effects/calculation-trigger-stat-effect) rolls its tag with the value of the formula as the chance in percent (`get_effective_trigger_chance`, kept between 0 and 100).
+[`CalculationTriggerStatEffect`](/advanced/entity-stats/stat-effects/calculation-trigger-stat-effect) rolls its tag with the value of the formula as the chance, 0 to 1 like every chance of the toolkit (`get_effective_trigger_chance`, kept between 0 and 1: `0.01` per point is 1 % per point).
 
 [`TriggerRuleStatEffect`](/advanced/entity-stats/stat-effects/trigger-rule-stat-effect) has `applies_to` (`RuleSide`: `OWNER`, `OPPONENT_ACTING_ON_ME`, `OPPONENT_DEFENDING_AGAINST_ME`) `target_calculations` (the calculations the rule works in, as numbers; empty = all) and, when no tag is chosen, `tag_kind` (`TagKindFilter`: any, avoid, mitigate, boost). The two enums are in that class; `CalculationBase` uses plain numbers for the sides because the class needs `CalculationBase` and the compiler does not allow the cycle.
 

@@ -12,10 +12,10 @@ Base class for all proc effects with shared RNG and consumption logic
 
 | | | |
 |---|---|---|
-| `float` | [success_chance](#prop-success-chance) | `100.0` |
+| `float` | [success_chance](#prop-success-chance) | `1.0` |
 | `RngMode` | [rng_mode](#prop-rng-mode) | `RngMode.PURE_RANDOM` |
-| `float` | [pity_increase_percent](#prop-pity-increase-percent) | `5.0` |
-| `float` | [pity_max_chance](#prop-pity-max-chance) | `100.0` |
+| `float` | [pity_increase](#prop-pity-increase) | `0.05` |
+| `float` | [pity_max_chance](#prop-pity-max-chance) | `1.0` |
 | `int` | [streak_max_failures](#prop-streak-max-failures) | `5` |
 | `float` | [procedure_cooldown](#prop-procedure-cooldown) | `0.0` |
 | `bool` | [consumed_on_proc](#prop-consumed-on-proc) | `false` |
@@ -45,9 +45,9 @@ The options of rng mode: pure random, pity timer, streak breaker, weighted strea
 
 *Success Chance Settings*
 
-### float success_chance = 100.0 {#prop-success-chance}
+### float success_chance = 1.0 {#prop-success-chance}
 
-Base percentage chance for the proc to trigger when the event occurs
+Base chance (0 to 1: 0.25 = 25 %) for the proc to trigger when the event occurs
 
 ### RngMode rng_mode = RngMode.PURE_RANDOM {#prop-rng-mode}
 
@@ -55,13 +55,13 @@ RNG mode that controls how success chance is calculated over time
 
 *Pity Timer Settings*
 
-### float pity_increase_percent = 5.0 {#prop-pity-increase-percent}
+### float pity_increase = 0.05 {#prop-pity-increase}
 
-How much to increase chance per consecutive failure (for PITY_TIMER and WEIGHTED_STREAK modes)
+How much the chance grows per consecutive failure, 0 to 1 (0.05 = 5 percentage points; for PITY_TIMER and WEIGHTED_STREAK modes)
 
-### float pity_max_chance = 100.0 {#prop-pity-max-chance}
+### float pity_max_chance = 1.0 {#prop-pity-max-chance}
 
-Maximum chance the pity timer can reach before capping out
+The most the pity timer can raise the chance to, 0 to 1. It never lowers the base chance
 
 *Streak Breaker Settings*
 

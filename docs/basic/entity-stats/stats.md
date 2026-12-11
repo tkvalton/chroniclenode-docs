@@ -120,10 +120,10 @@ The demo project comes with a TBC-style set of stats. Everything in it is an ord
 | **Strength** that adds attack power | A Multiplier Effect with Target Stat *Attack Power*, Add, **Linear** `2` per point. Attack Power itself is a Multiplier Effect on *Weapon Damage* |
 | **Stamina** that adds health | A Pool Modifier Effect on *Health*, property max value, Add, **Linear** `1` per point |
 | **Dodge** | A Calculation Trigger Effect on **Damage Taken** with Trigger Kind **Avoid**, a **Hyperbolic** formula for the chance (max `75`, K `300`) |
-| **Critical Strike Chance** | A Calculation Trigger Effect with a *Critical Strike* tag, a **Linear** chance of `1` per point (1 point is 1 %). **Critical Strike Rating** is a Multiplier Effect that adds `0.05` Critical Strike Chance per point behind a **Soft cap** of `400` points |
+| **Critical Strike Chance** | A Calculation Trigger Effect with a *Critical Strike* tag, a **Linear** chance of `0.01` per point (1 point is 1 %: chances are 0 to 1, the stat's points show as a percent). **Critical Strike Rating** is a Multiplier Effect that adds `0.05` Critical Strike Chance per point behind a **Soft cap** of `400` points |
 | **Accuracy** or **evasion** | A Hit Chance Effect, Side *Accuracy* or *Evasion*, a Linear formula of `0.1`. See [Stat recipes](/basic/entity-stats/stat-recipes#hit-chance) |
 | **A mastery** | A Calculation Modifier Effect on Damage Done with **Only these abilities** (or **Only these effects**): the damage of the abilities the stat names goes up. For a talent or a passive, use the [Ability Boost](/basic/abilities-and-effects/effect-types) effect |
-| **Expertise** | A Trigger Rule Effect that changes the rolls of *whoever defends against the owner*, for the tags of kind Avoid, Chance bonus, Linear `-0.25`. See [Stat recipes](/basic/entity-stats/stat-recipes#expertise) |
+| **Expertise** | A Trigger Rule Effect that changes the rolls of *whoever defends against the owner*, for the tags of kind Avoid, Chance bonus, Linear `-0.0025`. See [Stat recipes](/basic/entity-stats/stat-recipes#expertise) |
 | **Life steal** | A Pool Restoration Effect on *Health*, trigger **damage dealt**, scaling **percent of damage** |
 | **Damage against Undead** | A Calculation Modifier Effect with the Condition *opponent has the [entity type](/basic/types-and-groups/entity-types) Undead* |
 

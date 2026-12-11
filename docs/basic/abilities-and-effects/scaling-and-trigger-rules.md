@@ -65,7 +65,7 @@ A **trigger rule** on an effect overrides that for hits and heals *caused by thi
 |---|---|---|
 | **Tag** | The [trigger tag](/basic/entity-stats/trigger-tags) the rule is about. Empty means every tag (a "luck" bonus to all chances) | none |
 | **Force** | **Normal**: roll as usual, only the bonuses apply. **Always**: the tag always fires, with no roll, even for an entity with no stat that rolls it. **Never**: the tag never fires. *Never* beats *Always* | Normal |
-| **Chance bonus** | Added to the chance, in percentage points (`30` is 30 more percent) | `0` |
+| **Chance bonus** | Added to the chance, 0 to 1 like every chance (`0.3` is 30 percentage points more) | `0` |
 | **Magnitude bonus** | Added to the tag's magnitude. A critical strike with `+50` is a +150 % crit instead of +100 % | `0` |
 | **Magnitude multiplier** | The magnitude is multiplied by this after the bonuses ("more": `1.25` is 25 % more) | `1` |
 
@@ -75,9 +75,9 @@ A **trigger rule** on an effect overrides that for hits and heals *caused by thi
 |---|---|
 | An attack that **always crits** | Tag *Critical Strike*, **Force** Always |
 | An attack that **cannot be dodged** | Tag *Dodge*, **Force** Never |
-| **+30 % crit chance** for this ability | Tag *Critical Strike*, **Chance bonus** `30` |
+| **+30 % crit chance** for this ability | Tag *Critical Strike*, **Chance bonus** `0.3` |
 | **+50 % crit damage** | Tag *Critical Strike*, **Magnitude bonus** `50` |
-| **Luck**: a bonus to every chance | No tag, **Chance bonus** `5` (not allowed together with Force Always) |
+| **Luck**: a bonus to every chance | No tag, **Chance bonus** `0.05` (not allowed together with Force Always) |
 
 The rules on an effect and the rules of the stats on the entity are all collected when the hit is worked out.
 

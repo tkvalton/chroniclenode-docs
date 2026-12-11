@@ -27,11 +27,11 @@ The chance to hit is the base chance, **plus the accuracy of the attacker, minus
 
 | Stat | Effect |
 |---|---|
-| **Accuracy** | A **Hit Chance Effect**, Side *Accuracy*, Linear `0.1` per point: every point is a tenth of a percent more chance to hit |
-| **Evasion** | A **Hit Chance Effect**, Side *Evasion*, Linear `0.1` per point: every point is a tenth of a percent less chance for attackers to hit you |
+| **Accuracy** | A **Hit Chance Effect**, Side *Accuracy*, Linear `0.001` per point: every point is a tenth of a percent more chance to hit |
+| **Evasion** | A **Hit Chance Effect**, Side *Evasion*, Linear `0.001` per point: every point is a tenth of a percent less chance for attackers to hit you |
 | **Defense** (the demo) | Dodge and block chances, an *Evasion* effect and a lower chance to be critically hit, all in one stat |
 
-The value is a number of **points of hit chance**, so the formulas are the same as everywhere else: a Linear formula, a soft cap with [diminishing returns](/basic/shared-systems/formulas), a maximum.
+The value is **hit chance from 0 to 1**, like every chance of the toolkit (`0.001` is a tenth of a percent), so the formulas are the same as everywhere else: a Linear formula, a soft cap with [diminishing returns](/basic/shared-systems/formulas), a maximum.
 
 | Variation | How |
 |---|---|
@@ -40,7 +40,7 @@ The value is a number of **points of hit chance**, so the formulas are the same 
 | **Accuracy against bosses only** | An Accuracy effect with a [condition](/basic/shared-systems/conditions) on the opponent |
 | **Weapon skill raises the chance to hit** | An Accuracy effect on a [proficiency](/basic/entity-stats/proficiencies). The level of the skill is its points, and it only works while the weapon is held |
 | **The levels decide, as in World of Warcraft** | Not a stat: the **Level gap mode** of the Hit Rules |
-| **A flat 5 % miss for everyone** | Not a stat: the base chances are `95` |
+| **A flat 5 % miss for everyone** | Not a stat: the base chances are `0.95` |
 | **An attack that never misses** | **Hit rule: Always hits** on the [ability](/basic/abilities-and-effects/abilities#hit-roll) |
 
 An accuracy above what the chance needs does nothing: the chance never goes above the **maximum hit chance** of the Hit Rules.
@@ -61,8 +61,8 @@ A **Trigger Rule Effect** on the stat:
 | Tags of kind | **Avoid** (or pick one **Tag**, such as *Dodge*, and nothing else is changed) |
 | Works in | **Damage Taken** (so your own miss chance is left alone) |
 | Changes the rolls of | **Whoever defends against the owner** |
-| What it does | **Chance bonus (%)** |
-| Formula | Linear, `-0.25` per point |
+| What it does | **Chance bonus (0 to 1)** |
+| Formula | Linear, `-0.0025` per point |
 
 Each point takes a quarter of a percent off every avoid chance of whoever you hit. Choose the tag to decide what expertise ignores: *Dodge* only, or all avoidance. To make an attack ignore a share of the target's **stat points** instead, use the *Points ignored by tag* of a [Calculation Modifier Effect](/basic/entity-stats/stats#the-effect-types) (armor penetration).
 
@@ -72,10 +72,10 @@ Defense makes you harder to hit and to hurt: more dodge and block, a lower chanc
 
 | Effect | Settings |
 |---|---|
-| A **Calculation Trigger Effect** | Target Calculations *Damage Taken*, Tag *Dodge*, Linear `0.1` per point |
-| A **Calculation Trigger Effect** | Target Calculations *Damage Taken*, Tag *Block*, Linear `0.1` per point |
-| A **Hit Chance Effect** | Side *Evasion*, Linear `0.1`: attackers hit you less often (only when the [hit system](/basic/game-settings/hit-rules#hit-rules) is on) |
-| A **Trigger Rule Effect** | Tags of kind *Boost*, Changes the rolls of **Whoever acts on the owner**, Chance bonus, Linear `-0.1`: attackers crit you less |
+| A **Calculation Trigger Effect** | Target Calculations *Damage Taken*, Tag *Dodge*, Linear `0.001` per point |
+| A **Calculation Trigger Effect** | Target Calculations *Damage Taken*, Tag *Block*, Linear `0.001` per point |
+| A **Hit Chance Effect** | Side *Evasion*, Linear `0.001`: attackers hit you less often (only when the [hit system](/basic/game-settings/hit-rules#hit-rules) is on) |
+| A **Trigger Rule Effect** | Tags of kind *Boost*, Changes the rolls of **Whoever acts on the owner**, Chance bonus, Linear `-0.001`: attackers crit you less |
 
 A *Trigger Rule Effect* that changes the rolls of the **owner** is for your own rolls (your crit chance). One that changes the rolls of **whoever acts on the owner** is for the attackers and healers that target you. One that changes the rolls of **whoever defends against the owner** is for the targets of your attacks (expertise).
 
@@ -84,7 +84,7 @@ A *Trigger Rule Effect* that changes the rolls of the **owner** is for your own 
 | Effect | Settings |
 |---|---|
 | A **Calculation Modifier Effect** | Target Calculations *Damage Taken*, **Hit filters: Direct or periodic = Only ticks over time**, Percentage decrease, Linear `0.2`: less damage from bleeds, burns and poisons |
-| A **Trigger Rule Effect** | Tags of kind *Boost*, **Whoever acts on the owner**, Chance bonus, Linear `-0.1`: a lower chance to be critically hit |
+| A **Trigger Rule Effect** | Tags of kind *Boost*, **Whoever acts on the owner**, Chance bonus, Linear `-0.001`: a lower chance to be critically hit |
 | A **Gain Modifier Effect** | Channel **Resource drain taken**, Percentage decrease, Linear `0.3`: less mana burned |
 
 ## Bonus damage and healing power

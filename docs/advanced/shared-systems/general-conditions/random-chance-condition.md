@@ -4,31 +4,26 @@
 
 **Inherits:** [EntityCondition](/advanced/shared-systems/condition-bases/entity-condition) < [Condition](/advanced/shared-systems/condition-bases/condition) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-Checks if a random roll succeeds based on percentage chance. Supports multiple RNG modes including pity timers for bad luck protection.
+Checks if a random roll succeeds, with a chance from 0 to 1 (0.25 = 25 %). Supports multiple RNG modes including pity timers for bad luck protection.
 
 ## Properties
 
 | | | |
 |---|---|---|
-| `float` | [chance_percent](#prop-chance-percent) | `50.0` |
+| `float` | [chance](#prop-chance) | `0.5` |
 | `RngMode` | [rng_mode](#prop-rng-mode) | `RngMode.PURE_RANDOM` |
-| `float` | [pity_increase_percent](#prop-pity-increase-percent) | `5.0` |
-| `float` | [max_pity_chance](#prop-max-pity-chance) | `100.0` |
+| `float` | [pity_increase](#prop-pity-increase) | `0.05` |
+| `float` | [max_pity_chance](#prop-max-pity-chance) | `1.0` |
 | `int` | [max_failures](#prop-max-failures) | `5` |
-
-## Variables
-
-| | | |
-|---|---|---|
-| `int` | [consecutive_failures](#var-consecutive-failures) | `0` |
 
 ## Methods
 
 | | |
 |---|---|
 | `bool` | [evaluate](#method-evaluate)( `argument: Variant = null` ) |
-| `float` | [get_current_chance](#method-get-current-chance)() |
-| `void` | [reset_pity_timer](#method-reset-pity-timer)() |
+| `int` | [get_failures](#method-get-failures)( `user: Variant = null` ) |
+| `float` | [get_current_chance](#method-get-current-chance)( `user: Variant = null` ) |
+| `void` | [reset_pity_timer](#method-reset-pity-timer)( `user: Variant = null` ) |
 | `String` | [get_description](#method-get-description)() |
 | `String` | [get_function_description](#method-get-function-description)() |
 
@@ -45,9 +40,9 @@ The options of rng mode: pure random, pity timer, streak breaker, weighted strea
 
 ## Property descriptions
 
-### float chance_percent = 50.0 {#prop-chance-percent}
+### float chance = 0.5 {#prop-chance}
 
-The chance of success, in percent
+The chance of success, 0 to 1 (0.5 = a 50 % chance)
 
 ### RngMode rng_mode = RngMode.PURE_RANDOM {#prop-rng-mode}
 
@@ -55,13 +50,13 @@ How luck is smoothed out: pure random, a growing chance after failures, or a gua
 
 *Pity Timer Settings*
 
-### float pity_increase_percent = 5.0 {#prop-pity-increase-percent}
+### float pity_increase = 0.05 {#prop-pity-increase}
 
-How much to increase chance per failure (only for PITY_TIMER and WEIGHTED_STREAK)
+How much the chance grows per failure, 0 to 1 (0.05 = 5 percentage points; only for PITY_TIMER and WEIGHTED_STREAK)
 
-### float max_pity_chance = 100.0 {#prop-max-pity-chance}
+### float max_pity_chance = 1.0 {#prop-max-pity-chance}
 
-Maximum chance the pity timer can reach
+The most the pity timer can raise the chance to, 0 to 1. It never lowers the chance: a cap below the chance above leaves the chance as it is
 
 *Streak Breaker Settings*
 
@@ -69,25 +64,23 @@ Maximum chance the pity timer can reach
 
 Maximum failures before guaranteed success (only for STREAK_BREAKER and WEIGHTED_STREAK)
 
-## Variable descriptions
-
-### int consecutive_failures = 0 {#var-consecutive-failures}
-
-Internal state - tracks consecutive failures for this specific condition instance
-
 ## Method descriptions
 
 ### bool evaluate( argument: Variant = null ) {#method-evaluate}
 
 Is the condition met?
 
-### float get_current_chance() {#method-get-current-chance}
+### int get_failures( user: Variant = null ) {#method-get-failures}
 
-Get current effective chance (for debugging/UI)
+The failures in a row of this user (the argument given to evaluate)
 
-### void reset_pity_timer() {#method-reset-pity-timer}
+### float get_current_chance( user: Variant = null ) {#method-get-current-chance}
 
-Reset the failure counter (useful for combat state transitions)
+Get current effective chance of a user, 0 to 1 (for debugging/UI)
+
+### void reset_pity_timer( user: Variant = null ) {#method-reset-pity-timer}
+
+Reset the failure counter of one user, or of every user when none is given (useful for combat state transitions)
 
 ### String get_description() {#method-get-description}
 
