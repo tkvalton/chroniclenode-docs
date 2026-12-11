@@ -10,7 +10,10 @@ These are decided once, when you start a terrain, because the painting is made w
 |---|---|
 | **Stored slots** | How many different textures one chunk (16 m) can hold: 4, 6 or 8. **8** keeps the borders between chunks seamless in ordinary painting; 4 is cheaper but shows seams. Lowering it later drops the weakest texture of every chunk that has more |
 | **Weight map resolution** | The fineness of the painting per tile (a tile is 256 m): 256, 512 or 1024 pixels. 512 is a texel every 0.5 m. Changing it later resamples the painting |
-| **Library texture size** | The size every [terrain texture](/basic/assets/terrain-textures) is made at: 512, 1024 or 2048 |
+| **Library texture size** | The size every [terrain texture](/basic/assets/terrain-textures) is made at: 512, 1024 or 2048. It is the **largest**: a detail level can make them smaller (its *Texture size*, below) |
+| **Release source textures** | In the game, once the terrain has made its texture arrays, let go of the source textures (on). Each loaded source keeps its own full copy on the graphics card that the terrain never draws. They are loaded again from their files when the arrays are made again (another detail level, a texture painted for the first time). The editor always keeps them |
+
+Under the Library texture size, **Check** looks at how the source textures are imported and **Fit source textures** fixes them in one click (see [Source imports](/basic/assets/terrain-textures#source-imports)). Fit again after raising the Library texture size.
 
 ## Saving while editing
 
@@ -70,6 +73,7 @@ What each level the player can pick means in your game, one row per level:
 | **Slots drawn** | How many of the textures of a chunk are drawn (the strongest first); never more than the slots stored |
 | **Detail reach** | Scales how far each level of ground detail reaches: below 1 coarser sooner (cheaper), above 1 sharper further away (more triangles) |
 | **Sharpness bias** | 0 full-size textures, 1 half size |
+| **Texture size** | The size the terrain textures are made at on this level: **Full**, **Half** or **Quarter** of the Library texture size (never below 256). Each step down takes a quarter of the video memory. It only shows close up: a level with a sharpness bias of 1 already draws the half size a few metres away. Defaults: **Low** and **Medium** half, **High** and **Ultra** full. A player who changes the terrain detail to a level of another size gets the textures made again (a short pause) |
 | **Resident textures** | How many library textures stay on the graphics card at once |
 | **Detail distance (m)** | How far the ground keeps its full detail. The bump of the normal textures and all but the strongest 3 textures of a chunk **fade out smoothly** between 45 percent of this distance and the distance itself; beyond it the ground is drawn flat from the strongest textures. A bigger distance looks better (no visible edge near you) and costs more |
 | **Shadows** | Does the terrain cast shadows |
