@@ -41,7 +41,7 @@ The chance (percent) of every line, in the order of the lines: 0 for a line that
 
 ### int pick_index( rng: RandomNumberGenerator = null ) {#method-pick-index}
 
-The position of the line that comes up (-1 when nothing can: an empty table, or no line with a weight and a target).
+The position of the line that comes up (-1 when nothing can: an empty table, or no line with a weight and a target). Without a generator it rolls on the spawns stream.
 
 ### SpawnEntry roll( rng: RandomNumberGenerator = null, depth: int = 0 ) {#method-roll}
 

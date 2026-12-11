@@ -16,7 +16,7 @@ A table of weathers for a place that has a weather of its own, not the same all 
 
 | | |
 |---|---|
-| `WeatherTableEntry` | [pick](#method-pick)( `rng: RandomNumberGenerator` ) |
+| `WeatherTableEntry` | [pick](#method-pick)( `rng: RandomNumberGenerator = null` ) |
 | `float` | [chance_of](#method-chance-of)( `entry: WeatherTableEntry` ) |
 | `PackedStringArray` | [validate](#method-validate)() |
 
@@ -28,9 +28,9 @@ The lines of the table
 
 ## Method descriptions
 
-### WeatherTableEntry pick( rng: RandomNumberGenerator ) {#method-pick}
+### WeatherTableEntry pick( rng: RandomNumberGenerator = null ) {#method-pick}
 
-Picks a line by weight (null when the table has no line that can come up)
+Picks a line by weight (null when the table has no line that can come up). Without a generator it rolls on the world stream
 
 ### float chance_of( entry: WeatherTableEntry ) {#method-chance-of}
 

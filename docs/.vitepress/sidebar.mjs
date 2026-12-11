@@ -365,6 +365,7 @@ const advancedShared = {
     sharedSystem('Rewards', 'rewards', ['rewards']),
     sharedSystem('Groups', 'groups', ['groups']),
     sharedSystem('Text tokens', 'text-tokens', ['text-tokens']),
+    sharedSystem('Random numbers', 'random-numbers', ['random-numbers']),
     sharedSystem('Formulas', 'formulas', ['formulas', 'formula-support', 'diminishing-returns']),
   ],
 }

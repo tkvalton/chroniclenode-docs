@@ -81,6 +81,7 @@ const SYSTEMS = {
       { text: 'Conditions: spawner', slug: 'spawner-conditions', dirs: [['data_classes/conditions/spawner', true]] },
       { text: 'Groups', slug: 'groups', dirs: [['data_classes/groups', true]] },
       { text: 'Text tokens', slug: 'text-tokens', dirs: [['runtime_classes/utility/text_tokens.gd', false], ['runtime_classes/utility/effect_text_util.gd', false]] },
+      { text: 'Random numbers', slug: 'random-numbers', dirs: [['runtime_classes/utility/random_stream.gd', false]] },
       {
         text: 'Formulas',
         slug: 'formulas',

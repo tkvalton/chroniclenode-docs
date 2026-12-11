@@ -18,7 +18,7 @@ Runtime instance of a craft school for a specific entity Contains learned recipe
 | `bool` | [is_unlocked](#var-is-unlocked) | `false` |
 | `int` | [current_tier](#var-current-tier) | `0` |
 | `Array[int]` | [chosen_specializations](#var-chosen-specializations) | `[]` |
-| `Variant` | [rng](#var-rng) | `RandomNumberGenerator.new()` |
+| `RandomStream` | [rng](#var-rng) | `RandomStream.split(RandomStream.LOOT)` |
 | `CraftingJob` | [active_craft_job](#var-active-craft-job) | `null` |
 | `Array[CraftingJob]` | [craft_queue](#var-craft-queue) | `[]` |
 | `int` | [original_craft_total](#var-original-craft-total) | `0` |
@@ -129,7 +129,7 @@ The tier the crafter is in (a number from 0, the first tier)
 
 The ids of the specializations the crafter has chosen
 
-### rng = RandomNumberGenerator.new() {#var-rng}
+### RandomStream rng = RandomStream.split(RandomStream.LOOT) {#var-rng}
 
 The chance rolls of a craft (skill-ups, extra output, getting the materials back). A test can seed it
 

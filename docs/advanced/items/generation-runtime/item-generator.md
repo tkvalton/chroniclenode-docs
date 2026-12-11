@@ -12,7 +12,7 @@ Makes an item with a roll: its quality, its affixes (and so its stats and effect
 
 1. the item level L (the context's `item_level`, else the item's own) 2. the quality: the one of the item, or one rolled from the qualities it can have (drop weights, magic find, the quality's lowest item level) 3. the budget of the item, minus what its written stats and effects cost 4. the affixes: how many of each kind the quality says, picked by weight from the pool of the item (no two of an exclusive group) 5. the effects of the effect affixes are paid from the budget first, then the stat affixes share what is left 6. the name, the extra sockets, and the custom rules of the quality
 
-Context keys (all optional): `item_level` int, `magic_find` float (percent), `quality_id` int (forces a quality), `min_quality_tier` int, `rng` RandomNumberGenerator. See docs/systems/ability-ranks-and-item-generation.md.
+Context keys (all optional): `item_level` int, `magic_find` float (percent), `quality_id` int (forces a quality), `min_quality_tier` int, `rng` RandomNumberGenerator (the loot stream when missing). See docs/systems/ability-ranks-and-item-generation.md.
 
 ## Methods
 
@@ -54,5 +54,5 @@ The roll as data:&#123;"item_level", "quality_id", "scale_factor", "stat_bonuses
 
 ### int weighted_index( weights: Array[float], rng: RandomNumberGenerator ) {#method-weighted-index}
 
-An index picked by weight (0 when every weight is 0)
+An index picked by weight (0 when every weight is 0). A plain RandomNumberGenerator is turned into a stream (RandomStream.of)
 
