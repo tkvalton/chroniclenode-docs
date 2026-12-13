@@ -4,7 +4,7 @@
 
 **Inherits:** `EditorContextMenuPlugin`
 
-The Optimise entry of the FileSystem dock's right-click menu on a folder: it opens Assets &gt; Build Size &gt; Import profiles on that folder and previews what an Import profile would change and save there (nothing changes until it is applied on the page). Added by the toolkit's plugin.
+The Optimise entry of the FileSystem dock's right-click menu on a folder: it opens Assets &gt; Build Size &gt; Import profiles on that folder, where the developer chooses a profile and previews what it would change and save there (no profile is chosen for you, and nothing changes until it is applied on the page). Added by the toolkit's plugin.
 
 ## Variables
 

@@ -8,7 +8,9 @@ An Import profile: how the sounds and textures of a project should be imported t
 
 ## Description
 
-Three strengths ship with the toolkit (files in FOLDER, made again when missing): **Safe** (QOA on short sounds only, textures at most 4096), **Balanced** (the default: QOA and mono for effects and interface sounds, Ogg Vorbis recommended for music, voice and long ambience, props at 1024, characters and equipment at 2048, 3D textures VRAM compressed with mip levels, the interface lossless) and **Small** (Balanced with every 3D texture at 1024 and voice at 24 kHz). A project can edit them or add its own. See docs: Assets &gt; Build Size &gt; Import profiles.
+Three strengths ship with the toolkit (files in FOLDER, made again when missing): **Safe** (QOA on short sounds only, textures at most 4096), **Balanced** (QOA and mono for effects and interface sounds, Ogg Vorbis recommended for music, voice and long ambience, props at 1024, characters and equipment at 2048, 3D textures VRAM compressed with mip levels, the interface lossless) and **Small** (Balanced with every 3D texture at 1024 and voice at 24 kHz). A project can edit them or add its own. See docs: Assets &gt; Build Size &gt; Import profiles.
+
+A profile is a tool you choose, never a default: none is chosen for you and nothing applies one on its own. An asset's import changes only when the developer chooses a profile on the page, previews it and presses Apply ticked (the page starts with no profile chosen).
 
 ## Properties
 
@@ -37,7 +39,6 @@ Three strengths ship with the toolkit (files in FOLDER, made again when missing)
 
 - `String` **FOLDER** = `"res://src/data/config_data/import_profiles/"` - Where the profiles are saved
 - `Dictionary` **SHIPPED** = `{"safe": "Safe", "balanced": "Balanced", "small": "Small"}` - The shipped strengths: file name (without .tres) -&gt; name
-- `String` **DEFAULT_FILE** = `"balanced"`
 - `Dictionary` **AUDIO_KINDS** = `{"music": "Music", "ambience": "Ambience", "voice": "Voice", "sfx": "Sound ef...` - The kinds of sound a rule can be for (key -&gt; name)
 - `Dictionary` **TEXTURE_KINDS** = `{"characters": "Characters", "equipment": "Equipment", "world_assets": "World...` - The kinds of texture a rule can be for (key -&gt; name). They follow the groups of the Texture streaming scan (TextureStreamingScan), plus the interface and the rest
 - `Dictionary` **SCAN_GROUP_KINDS** = `{"Characters": "characters", "Equipment": "equipment", "World assets": "world...` - The group of the Texture streaming scan -&gt; the kind of texture
@@ -76,7 +77,7 @@ Safe: QOA on short sounds only (under 8 s, any kind), textures at most 4096, not
 
 ### ImportProfile make_balanced() {#method-make-balanced}
 
-Balanced (the default): the table of docs/systems/build-size-plan.md, section 7
+Balanced: the table of docs/systems/build-size-plan.md, section 7
 
 ### ImportProfile make_small() {#method-make-small}
 

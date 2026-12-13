@@ -6,6 +6,10 @@
 
 The Import profiles page of the Build Size tab: choose an Import profile (Safe, Balanced, Small or the project's own; ImportProfile), edit its rules per kind of sound and texture, and preview what it would change in the whole project, a folder or an album: each file with how it is imported now and after, its size now and the estimated size, and the totals of the ticked rows (after a preview the changes that save are ticked; one that makes the file bigger on disk is left for you to tick). *Apply ticked* rewrites their `.import` files (the uid stays) and reimports them; the old files are kept in the editor's project metadata, so *Restore* brings each one back exactly. WAVs a rule wants as Ogg Vorbis are only listed as recommendations (Godot cannot convert them). Terrain sources and streamed textures are left alone. The Optimise buttons of the Music Albums tab and of the FileSystem dock's folders open this page on their album or folder (open_scope).
 
+## Description
+
+The page starts with no profile chosen ("Choose a profile..."): Preview and Apply stay off until the developer picks Safe, Balanced, Small or their own. Nothing changes an asset's import unless a profile is chosen, previewed and applied. The choice is kept while the editor runs, never saved as a default.
+
 ## Variables
 
 | | | |
@@ -19,7 +23,7 @@ The Import profiles page of the Build Size tab: choose an Import profile (Safe, 
 | | |
 |---|---|
 | `void` | [reload_profiles](#method-reload-profiles)( `folder: String = ImportProfile.FOLDER` ) |
-| `void` | [set_profiles](#method-set-profiles)( `list: Array[ImportProfile], selected: int = 0` ) |
+| `void` | [set_profiles](#method-set-profiles)( `list: Array[ImportProfile], selected: int = -1` ) |
 | `ImportProfile` | [current_profile](#method-current-profile)() |
 | `bool` | [select_profile](#method-select-profile)( `profile_name: String` ) |
 | `Error` | [save_profile](#method-save-profile)() |
@@ -46,6 +50,8 @@ The Import profiles page of the Build Size tab: choose an Import profile (Safe, 
 - `String` **AUDIO_COMPRESS_TEXT** = `"Keep,None,IMA-ADPCM,QOA"`
 - `String` **TEXTURE_MODE_TEXT** = `"Keep,Lossless,Lossy,VRAM compressed"`
 - `String` **MIPMAPS_TEXT** = `"Keep,On,Off"`
+- `String` **CHOOSE_TEXT** = `"Choose a profile..."` - The first item of the profile list: no profile is chosen until the developer picks one
+- `String` **NO_PROFILE_STATUS** = `"Choose a profile (Safe, Balanced, Small or your own), then press Preview the...`
 
 ## Variable descriptions
 
@@ -67,13 +73,13 @@ path -&gt; the text of its `.import` file before a profile changed it (for tests
 
 Reads the profiles of the project (the shipped ones are written first when missing) and keeps the chosen one
 
-### void set_profiles( list: Array[ImportProfile], selected: int = 0 ) {#method-set-profiles}
+### void set_profiles( list: Array[ImportProfile], selected: int = -1 ) {#method-set-profiles}
 
-Uses these profiles instead of the files (tests)
+Uses these profiles instead of the files (tests); `selected` is the index in the list, -1 for none
 
 ### ImportProfile current_profile() {#method-current-profile}
 
-*No description yet.*
+The chosen profile, or null while none is chosen
 
 ### bool select_profile( profile_name: String ) {#method-select-profile}
 
@@ -97,7 +103,7 @@ The scope the controls say (or the files open_scope was given)
 
 ### void open_scope( scope: Dictionary, run_preview: bool = true ) {#method-open-scope}
 
-Shows the page on a folder (&#123;"folder": ...&#125;), an album (&#123;"album": a SoundAlbum or DynamicMusic&#125;) or the whole project (&#123;&#125;) and previews it (the Optimise buttons)
+Shows the page on a folder (&#123;"folder": ...&#125;), an album (&#123;"album": a SoundAlbum or DynamicMusic&#125;) or the whole project (&#123;&#125;) and previews it when a profile is chosen; else it asks for one (the Optimise buttons; no profile is chosen for you)
 
 ### void preview( context: Dictionary = &#123;&#125; ) {#method-preview}
 

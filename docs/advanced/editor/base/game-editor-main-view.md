@@ -177,7 +177,7 @@ Opens a definition in its own editor of the Database: the category and the tab a
 
 ### void open_import_profiles( scope: Dictionary ) {#method-open-import-profiles}
 
-Goes to Assets &gt; Build Size &gt; Import profiles and previews a folder (&#123;"folder": "res://..."&#125;), an album (&#123;"album": a SoundAlbum or DynamicMusic&#125;) or the whole project (&#123;&#125;): the Optimise buttons of the Music Albums tab and of the FileSystem dock's folders
+Goes to Assets &gt; Build Size &gt; Import profiles on a folder (&#123;"folder": "res://..."&#125;), an album (&#123;"album": a SoundAlbum or DynamicMusic&#125;) or the whole project (&#123;&#125;), previewed once a profile is chosen (none is chosen for you): the Optimise buttons of the Music Albums tab and of the FileSystem dock's folders
 
 ### void make_floating() {#method-make-floating}
 

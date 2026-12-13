@@ -58,12 +58,14 @@ The [Import profiles](#import-profiles) page applies these settings to many file
 
 The **Import profiles** page changes the import settings of many sounds and pictures at once, by kind: the advice of the tables above, applied for you. You see what it would change and save **before** anything changes, you choose the files, and every change can be undone.
 
+It is **optional**, and nothing is chosen for you: the page starts with *Choose a profile...*, and **nothing changes an asset's import unless you choose a profile, preview it and press Apply ticked**. Adding assets to your project never changes how they are imported; until you use this page, they keep the import settings you gave them.
+
 ### The three strengths
 
 | Strength | Sounds | Pictures |
 |---|---|---|
 | **Safe** | WAVs shorter than 8 seconds compressed with QOA. Nothing is made mono | At most 4096 pixels; the compression is not changed |
-| **Balanced** (the default) | Effects and interface sounds: QOA and mono. Ambience: QOA, Ogg Vorbis recommended from 8 seconds. Voice: QOA, mono, 32 kHz, Ogg Vorbis recommended. Music: left as it is, Ogg Vorbis recommended | Characters and equipment at most 2048, world assets at most 1024, the three VRAM compressed with mipmaps. VFX and other pictures at most 2048 (compression kept). Interface: no limit, lossless |
+| **Balanced** | Effects and interface sounds: QOA and mono. Ambience: QOA, Ogg Vorbis recommended from 8 seconds. Voice: QOA, mono, 32 kHz, Ogg Vorbis recommended. Music: left as it is, Ogg Vorbis recommended | Characters and equipment at most 2048, world assets at most 1024, the three VRAM compressed with mipmaps. VFX and other pictures at most 2048 (compression kept). Interface: no limit, lossless |
 | **Small** | Like Balanced, with voice at 24 kHz | Like Balanced, with every 3D picture at most 1024 |
 
 Some files are never changed by a profile:
@@ -86,7 +88,7 @@ If you would rather keep a kind of sound as WAV, set its *Ogg Vorbis from* to *n
 
 ### Preview, apply, restore
 
-1. Choose a profile and what to look at: the **whole project**, **a folder** or **a music album**, and press **Preview the saving**.
+1. Choose a profile (**Preview the saving** and **Apply ticked** stay off until you do) and what to look at: the **whole project**, **a folder** or **a music album**, and press **Preview the saving**. The page keeps your choice while the editor is open; it is never saved as a default.
 2. Each row shows the file, its kind, how it is imported **now** and **after**, its imported size now and the **estimated** size after, and a note. A sound's estimate is exact, and so is a VRAM compressed picture's; a lossless picture's is within about a third. The totals count the ticked rows.
 3. The changes that save are ticked. A change that makes a file **bigger** on disk is shown but not ticked: a lossless picture made VRAM compressed can take more room in the build, yet it takes far less on the graphics card (the note gives the video memory before and after). Tick it if video memory matters more to you.
 4. Read the **warnings**: an interface picture that would be VRAM compressed (it would look blurry), a normal map made lossy or with its normal map setting off, a picture made more than twice smaller by the importer (fine detail may shimmer; a smaller picture made in a paint program looks better).
@@ -97,8 +99,10 @@ The **Show** filter picks changes, recommendations, unchanged files or the files
 
 ### Optimise buttons
 
-- **Audio > Music Albums**: the **Optimise...** button of an album opens the page with its tracks previewed.
-- **FileSystem dock**: right-click a folder > **Optimise imports (Build Size)...** opens the page with that folder previewed.
+- **Audio > Music Albums**: the **Optimise...** button of an album opens the page on its tracks.
+- **FileSystem dock**: right-click a folder > **Optimise imports (Build Size)...** opens the page on that folder.
+
+If you have not chosen a profile yet, the page asks for one and previews nothing; once you have, it previews at once. Either way nothing changes until you press **Apply ticked**.
 
 ## Texture streaming
 
