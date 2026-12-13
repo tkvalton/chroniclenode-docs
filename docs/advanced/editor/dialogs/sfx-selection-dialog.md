@@ -19,6 +19,7 @@ Modular SFX selection dialog that works with any SFXSelection class type Uses st
 |---|---|---|
 | `Button` | [remove_sfx_button](#var-remove-sfx-button) |  |
 | `AudioStreamPlayer` | [audio_player](#var-audio-player) |  |
+| `RandomStyleField` | [variation_field](#var-variation-field) | `null` |
 | `SFXSelection` | [current_selection](#var-current-selection) |  |
 | `bool` | [is_loading](#var-is-loading) | `false` |
 | `Array[String]` | [available_sfx_types](#var-available-sfx-types) | `[ ... ]` |
@@ -54,6 +55,10 @@ Set this before calling popup() to specify which SFX selection type to edit
 *No description yet.*
 
 ### AudioStreamPlayer audio_player {#var-audio-player}
+
+*No description yet.*
+
+### RandomStyleField variation_field = null {#var-variation-field}
 
 *No description yet.*
 

@@ -25,7 +25,7 @@ The one way to speak a sound: a voice line of a conversation, a Speak interactio
 
 ### bool play( hub: GameHost.SystemHub, selection: SFXSelection, speaker: Variant = null, position: Variant = null ) {#method-play}
 
-Plays the sound. `speaker` is an Entity, an InteractableObject or null; `position` is a Vector3 or null (used when there is no speaker). Returns true when something played
+Plays the sound. `speaker` is an Entity, an InteractableObject or null; `position` is a Vector3 or null (used when there is no speaker). Returns true when something played. A voice line is never varied; any other sound (an emote's sound) varies as its kind (its own sound variation, its list's or its row's)
 
 ### void stop( hub: GameHost.SystemHub, speaker: Variant = null ) {#method-stop}
 

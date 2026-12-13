@@ -7,6 +7,7 @@ The **Audio** category of the editor is everything you hear: the files of the ga
 | [Sound Library](/basic/audio/sound-library) | Music, ambience, voices, footsteps, ability and world sounds, as files; the Import button, the folders, the interface sounds | `src/data/audio/` |
 | [Music Albums](/basic/audio/music-albums) | Collections of tracks with an order, pauses and fades; the **sound sources** (a track, an album or a Dynamic Music) that worlds, zones, weather, encounters, events and menus play; the music of the menus | `src/data/audio/albums/sound_albums/` |
 | [Entity Voices](/basic/audio/entity-voices) | The voices of creatures lined up with the calls the game makes (hit, death, dodge ...): which files each voice has, what is missing, import and play | `src/data/audio/entity_voices/` |
+| [Sound variation](/basic/audio/sound-variation) | How repeated sounds change from play to play: pitch, volume, which file, copies at once. Presets, the rows of the Gameplay Config, a folder's or a sound's own | `src/data/config_data/sound_variations.tres` |
 | [Dynamic Music](/basic/audio/dynamic-music) | Music that changes with the game: parts with a tempo, layers, states, transitions and stingers; boss phases and events change its state | `src/data/audio/dynamic_music/` |
 
 Three more pages belong here, although they are about sound in the world:

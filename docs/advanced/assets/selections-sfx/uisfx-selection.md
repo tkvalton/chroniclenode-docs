@@ -19,6 +19,7 @@ Specialized SFX selection for the interface sounds (click, loot, level up, equip
 | `Array[String]` | [get_available_audio_types](#method-get-available-audio-types)() |
 | `Array[String]` | [get_available_files](#method-get-available-files)() |
 | `AudioStream` | [get_sound_resource](#method-get-sound-resource)() |
+| `String` | [get_sound_category](#method-get-sound-category)() |
 
 ## Property descriptions
 
@@ -39,4 +40,8 @@ The sound files the library has for the sound now (for the editor list).
 ### AudioStream get_sound_resource() {#method-get-sound-resource}
 
 The sound this selection points to, or null when it is not set.
+
+### String get_sound_category() {#method-get-sound-category}
+
+The category of the audio library the sound comes from
 

@@ -18,6 +18,8 @@ Specialized SFX selection for entity voice sound effects (combat barks, reaction
 |---|---|
 | `Array[String]` | [get_available_actions](#method-get-available-actions)() |
 | `AudioStream` | [get_sound_resource](#method-get-sound-resource)() |
+| `String` | [get_sound_category](#method-get-sound-category)() |
+| `String` | [get_sound_list_key](#method-get-sound-list-key)() |
 
 ## Property descriptions
 
@@ -34,4 +36,12 @@ The actions a voice can have.
 ### AudioStream get_sound_resource() {#method-get-sound-resource}
 
 The sound this selection points to, or null when it is not set.
+
+### String get_sound_category() {#method-get-sound-category}
+
+The category of the audio library the sound comes from
+
+### String get_sound_list_key() {#method-get-sound-list-key}
+
+No list of its own: the speaker's voice is the list ("voices/&lt;entity type&gt;/&lt;voice&gt;"), known when it plays
 

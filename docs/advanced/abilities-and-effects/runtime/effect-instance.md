@@ -79,9 +79,9 @@ Emitted when the effect is started
 
 Emitted when the effect has ended or been removed
 
-### sfx_at_position_requested( audio: AudioStream, position: Vector3, volume_db: float, pitch_scale: float ) {#signal-sfx-at-position-requested}
+### sfx_at_position_requested( audio: AudioStream, position: Vector3, volume_db: float, pitch_scale: float, variation: SoundVariation, kind: String, list_key: String ) {#signal-sfx-at-position-requested}
 
-Emitted when SFX needs to be played at a position (for Vector3 targets)
+Emitted when SFX needs to be played at a position (for Vector3 targets), with how it varies (its sound variation, kind and list)
 
 ### external_inventory_requested( inventory: InventoryComponent, owner: Variant, active: bool ) {#signal-external-inventory-requested}
 

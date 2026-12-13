@@ -68,7 +68,7 @@ Unified interactable object class - uses InteractableDefinition + Interactions A
 | `bool` | [play_animation](#method-play-animation)( `anim_name: String` ) |
 | `bool` | [has_animation](#method-has-animation)( `anim_name: String` ) |
 | `Array[String]` | [get_available_animations](#method-get-available-animations)() |
-| `void` | [play_sound_stream](#method-play-sound-stream)( `stream: AudioStream` ) |
+| `void` | [play_sound_stream](#method-play-sound-stream)( `stream: AudioStream, volume_db: float = 0.0, variation: SoundVariation = null, kind: String = "", list_key: String = ""` ) |
 | `Node3D` | [get_attachment_point_node](#method-get-attachment-point-node)( `location: VFXSelection.VfxLocation` ) |
 | `int` | [get_unique_id](#method-get-unique-id)() |
 | `int` | [get_object_id](#method-get-object-id)() |
@@ -360,9 +360,9 @@ Does the rig of the object have this animation?
 
 The names of the animations of the rig of the object.
 
-### void play_sound_stream( stream: AudioStream ) {#method-play-sound-stream}
+### void play_sound_stream( stream: AudioStream, volume_db: float = 0.0, variation: SoundVariation = null, kind: String = "", list_key: String = "" ) {#method-play-sound-stream}
 
-Plays a sound from the object.
+Plays a sound from the object. `variation`, `kind` (a category of the library or a row of the sound variations) and `list_key`: how it varies; none of them = exactly as given
 
 ### Node3D get_attachment_point_node( location: VFXSelection.VfxLocation ) {#method-get-attachment-point-node}
 

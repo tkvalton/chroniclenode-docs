@@ -242,7 +242,7 @@ const basicSystems = [
         ],
       },
     ],
-    after: [page('Sound layers', '/basic/world/sound-layers'), page('3D sounds', '/basic/world/3d-sounds'), page('Audio zones', '/basic/world/audio-zones')],
+    after: [page('Sound variation', '/basic/audio/sound-variation'), page('Sound layers', '/basic/world/sound-layers'), page('3D sounds', '/basic/world/3d-sounds'), page('Audio zones', '/basic/world/audio-zones')],
   }),
   system('Game Settings', 'game-settings', [
     ['Game Settings', 'settings', 'settings'],

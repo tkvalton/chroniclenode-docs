@@ -6,6 +6,10 @@
 
 The pools of players of the sound effects, taken out of AudioManager: 3D players for sounds at a place (hits, footsteps, voices), 2D players for sounds from nowhere and a few players of the interface bus. A sound takes a player that is free (the first one when all are busy: it is cut); a request for a 3D player is set up with its volume, pitch, reach, bus and the RemoteTransform3D that moves it with its owner. AudioManager makes the pool and passes the calls on (play_sfx_at_position, request_3d_audio_player ...), so the callers did not change.
 
+## Description
+
+**Sound variation.** Every sound of the pool can carry a variation, a kind and a list (SoundVariations.resolve says which variation it plays with: its own, its list's, its row's; none for dialogue, music and ambience, and for a sound with neither a kind nor a list). The pool changes the pitch and the volume of each play (SoundVariation.vary on the audio stream, a state per list: pitch = the sound's pitch x (1 + change), volume = its volume + change) and keeps the copies of one list under the variation's limit: a new copy over the limit stops the oldest copy of the same list (its owners hear "finished", as if it had ended). The pitch a player plays with is kept on it (meta "played_pitch"), so the time scale of the game multiplies it instead of replacing it (AudioManager.update_entity_sfx_time_scale).
+
 ## Variables
 
 | | | |
@@ -22,14 +26,21 @@ The pools of players of the sound effects, taken out of AudioManager: 3D players
 | `AudioStreamPlayer3D` | [get_available_3d_player](#method-get-available-3d-player)() |
 | `AudioStreamPlayer` | [get_available_2d_player](#method-get-available-2d-player)() |
 | `AudioStreamPlayer` | [get_available_ui_player](#method-get-available-ui-player)() |
-| `bool` | [play_at_position](#method-play-at-position)( `audio: AudioStream, position: Vector3, volume_db: float = 0.0, pitch_scale: float = 1.0` ) |
-| `bool` | [play_global](#method-play-global)( `audio: AudioStream, volume_db: float = 0.0, pitch_scale: float = 1.0` ) |
+| `bool` | [play_at_position](#method-play-at-position)( `audio: AudioStream, position: Vector3, volume_db: float = 0.0, pitch_scale: float = 1.0, variation: SoundVariation = null, kind: String = "", list_key: String = ""` ) |
+| `bool` | [play_global](#method-play-global)( `audio: AudioStream, volume_db: float = 0.0, pitch_scale: float = 1.0, variation: SoundVariation = null, kind: String = "", list_key: String = ""` ) |
+| `bool` | [play_ui](#method-play-ui)( `audio: AudioStream, volume_db: float, variation: SoundVariation = null, kind: String = "", list_key: String = ""` ) |
 | `AudioStreamPlayer3D` | [request_3d_audio_player](#method-request-3d-audio-player)( `request: AudioPlayerRequest` ) |
 | `void` | [stop_audio_from_requester](#method-stop-audio-from-requester)( `requester_id: String` ) |
 | `void` | [return_3d_audio_player](#method-return-3d-audio-player)( `player: AudioStreamPlayer3D` ) |
+| `Dictionary` | [vary_sound](#method-vary-sound)( `audio: AudioStream, volume_db: float, pitch_scale: float, variation: SoundVariation = null, kind: String = "", list_key: String = ""` ) |
+| `Array` | [copies_of](#method-copies-of)( `list_key: String` ) |
+| `void` | [set_played_pitch](#method-set-played-pitch)( `player: Node, pitch: float` ) *static* |
+| `float` | [played_pitch_of](#method-played-pitch-of)( `player: Node` ) *static* |
 
 ## Constants
 
+- `StringName` **PLAYED_PITCH_META** = `&"played_pitch"` - The meta of a player with the pitch it plays with, before the time scale of the game
+- `StringName` **LIST_META** = `&"sound_list"` - The meta of a player with the list its copy counts in (only for a variation with a limit)
 - `int` **SFX_3D_POOL_SIZE** = `50`
 - `int` **SFX_2D_POOL_SIZE** = `20`
 - `int` **UI_AUDIO_POOL_SIZE** = `5`
@@ -66,13 +77,17 @@ Get available 2D audio player from pool
 
 Get available UI audio player from pool
 
-### bool play_at_position( audio: AudioStream, position: Vector3, volume_db: float = 0.0, pitch_scale: float = 1.0 ) {#method-play-at-position}
+### bool play_at_position( audio: AudioStream, position: Vector3, volume_db: float = 0.0, pitch_scale: float = 1.0, variation: SoundVariation = null, kind: String = "", list_key: String = "" ) {#method-play-at-position}
 
-Play SFX at a 3D position
+Play SFX at a 3D position. `variation`, `kind` and `list_key`: how it varies (see the top of the class); none of them = exactly as asked
 
-### bool play_global( audio: AudioStream, volume_db: float = 0.0, pitch_scale: float = 1.0 ) {#method-play-global}
+### bool play_global( audio: AudioStream, volume_db: float = 0.0, pitch_scale: float = 1.0, variation: SoundVariation = null, kind: String = "", list_key: String = "" ) {#method-play-global}
 
-Play SFX globally (2D)
+Play SFX globally (2D). `variation`, `kind` and `list_key`: how it varies; none of them = exactly as asked
+
+### bool play_ui( audio: AudioStream, volume_db: float, variation: SoundVariation = null, kind: String = "", list_key: String = "" ) {#method-play-ui}
+
+Plays an interface sound on a player of the interface bus (`volume_db`: the volume of the interface sounds and the sound's own). Its pitch is 1, changed by its variation (the Interface row is Off by default)
 
 ### AudioStreamPlayer3D request_3d_audio_player( request: AudioPlayerRequest ) {#method-request-3d-audio-player}
 
@@ -85,4 +100,20 @@ Stop all audio from a specific requester (for exclusive playback)
 ### void return_3d_audio_player( player: AudioStreamPlayer3D ) {#method-return-3d-audio-player}
 
 Manual cleanup for a specific player (when stopping mid-playback)
+
+### Dictionary vary_sound( audio: AudioStream, volume_db: float, pitch_scale: float, variation: SoundVariation = null, kind: String = "", list_key: String = "" ) {#method-vary-sound}
+
+How a sound plays: &#123;"volume_db", "pitch_scale", "variation" (the one it plays with, null = exact), "copies_key" (the list its copy counts in, "" = no limit), "max_at_once"&#125;. Rolls on the audio stream with the state of the list (a sound without a list: of its file)
+
+### Array copies_of( list_key: String ) {#method-copies-of}
+
+The players that play a copy of a list now, oldest first
+
+### void set_played_pitch( player: Node, pitch: float ) {#method-set-played-pitch}
+
+Keeps the pitch a player plays with (before the time scale of the game)
+
+### float played_pitch_of( player: Node ) {#method-played-pitch-of}
+
+The pitch a player plays with before the time scale of the game: the one kept, else its pitch now (kept from now on)
 

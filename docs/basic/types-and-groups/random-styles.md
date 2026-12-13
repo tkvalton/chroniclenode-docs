@@ -1,10 +1,10 @@
 # Random styles
 
-A **random style** says *how* a random roll is made. A 25 % chance can be rolled fresh every time, or it can get likelier after each miss so a player never waits too long. A loot line can come up by its weight, or from a shuffled bag so every line drops once before any drops twice. A random amount can be even, mostly in the middle, or a roll of dice. Random places can fall anywhere in a circle, or keep a distance apart.
+A **random style** says *how* a random roll is made. A 25 % chance can be rolled fresh every time, or it can get likelier after each miss so a player never waits too long. A loot line can come up by its weight, or from a shuffled bag so every line drops once before any drops twice. A random amount can be even, mostly in the middle, or a roll of dice. Random places can fall anywhere in a circle, or keep a distance apart. A repeated sound can vary a little in pitch and volume each time it plays.
 
 Every place in the editors that rolls something a designer cares about has a **style field**. Leave it on **Default** and the roll works as it always did. Pick a style to change how it feels, without changing the numbers.
 
-## The four families
+## The five families
 
 | Family | What it rolls | Styles that come with ChronicleNode | Default |
 |---|---|---|---|
@@ -12,6 +12,7 @@ Every place in the editors that rolls something a designer cares about has a **s
 | **Pick** | Which item of a list | Uniform, Weighted, Shuffle bag, No repeats | Weighted (by the weights of the list) |
 | **Value** | A number between a least and a most | Flat range, Bell curve, Dice | Flat range |
 | **Placement** | Points in a circle on the ground | Even circle, Poisson-disk spacing | Even circle |
+| **Sound** | The pitch and volume of one play of a sound, which file of its list plays, and how many copies of one list play at once | Off, Varied | The setting of the sound's list, else the row of its kind: see [Sound variation](/basic/audio/sound-variation) |
 
 ### Chance styles
 
@@ -60,7 +61,7 @@ Under a chance style the field shows the **real average chance**: how often the 
 | **Pick style**, **Item count style** of a loot table; **Quantity style** of a loot line | Pick, Value | Items > Loot Tables; an inline loot table (an NPC's loot rules) has the same, with **Chance style** and **Quantity style** of a line under its **Styles** button |
 | **Pick style** of a spawn table; **Spread together**, **Spread amount** of a line | Pick, Value | Entities > Spawn Tables |
 | **Pick style** of a music album (True random and Weighted orders) | Pick | Audio > Music Albums |
-| **Voice pick style** | Pick | Game Settings > Gameplay Config > General > Voices |
+| **Sound variation** rows (Footsteps and motion, Entity voices, Impacts, Effects and abilities, World, Interface) | Sound | Game Settings > Gameplay Config > General > Sound variation |
 | **Placement style** of a spawner (Volume mode, round shape) | Placement | The Unique Object panel of the spawner |
 | **Scatter style** of a group formation | Placement | The encounter reactions of a placed NPC group |
 | **Placement style** of the Area: random targets effect | Placement | Abilities & Effects > Effects |
@@ -70,7 +71,8 @@ Under a chance style the field shows the **real average chance**: how often the 
 | **Weapon damage style** (a weapon hit between its least and most damage) | Value | Game Settings > Gameplay Config > Combat > Damage Results |
 | **Durability loss chance style** | Chance | Game Settings > Gameplay Config > Items & Inventory > Durability |
 | **Death item loss chance style** | Chance | Game Settings > Gameplay Config > Combat > Death & Revival |
-| **Sound pick style** (a random sound file: ability sounds, footsteps), **Voiceline pick style** (a random voiceline of a character) | Pick | Game Settings > Gameplay Config > General > Voices |
+| **Voiceline pick style** (a random voiceline of a character) | Pick | Game Settings > Gameplay Config > General > Voices |
+| **Sound variation** of a list of sounds (an SFX type, the footsteps of a surface, a voice); **Variation** of a sound selection | Sound | Audio > Sound Library; Audio > Entity Voices; the sound selection window |
 | **Reflect chance style** of an Ability Reflect effect; **Base success chance style** of a lockpick or pickpocket effect | Chance | Abilities & Effects > Effects |
 | **Spread style** of an amount (damage, healing, stat modifier effects) | Value | Abilities & Effects > Effects, the amount |
 | **Apply chance style** of a damage type | Chance | Types & Groups > Damage Types |
@@ -96,7 +98,7 @@ A style chosen in a field belongs to that field: its settings are kept there. To
 
 A field that picks a preset **refers** to it: change the preset and every field that uses it changes. **Used by** lists them. To change one place only, click **Copy here to change it** in the field: it gets a copy with its own settings.
 
-The demo project has three presets: **Crit PRD** (True PRD for critical strikes and procs; the Critical Strike Chance stat's trigger uses it), **Rare drop pity** (a pity timer for rare loot lines) and **Bark no-repeat** (an NPC never says the same line twice in a row).
+ChronicleNode ships four **Sound** presets, used by the rows of [Sound variation](/basic/audio/sound-variation#the-rows-and-the-presets) by default: **Footstep**, **Impact**, **Voice** and **Subtle**. The demo project has three more presets: **Crit PRD** (True PRD for critical strikes and procs; the Critical Strike Chance stat's trigger uses it), **Rare drop pity** (a pity timer for rare loot lines) and **Bark no-repeat** (an NPC never says the same line twice in a row).
 
 ## Example: a rare drop that never takes too long
 

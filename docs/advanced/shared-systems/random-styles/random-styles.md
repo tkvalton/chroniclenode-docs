@@ -4,7 +4,7 @@
 
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 
-Finds the random styles and their presets. A style is found by its class: every script class of the project (in addons or not) whose base chain reaches one of the four family bases, and that is not abstract, is a style of that family. ClassDB does not know script class names in Godot 4.8, so the list comes from `ProjectSettings.get_global_class_list()`. The result is cached; in the editor the cache is cleared when the script classes change (a new or renamed script). Presets are the styles saved in the database (type "random_style", `src/data/random_styles/`). See docs/systems/random-styles.md.
+Finds the random styles and their presets. A style is found by its class: every script class of the project (in addons or not) whose base chain reaches one of the family bases, and that is not abstract, is a style of that family (the base of the Sound family, SoundVariation, is also its plain style, Varied). ClassDB does not know script class names in Godot 4.8, so the list comes from `ProjectSettings.get_global_class_list()`. The result is cached; in the editor the cache is cleared when the script classes change (a new or renamed script). Presets are the styles saved in the database (type "random_style", `src/data/random_styles/`). See docs/systems/random-styles.md.
 
 ## Methods
 
@@ -32,8 +32,9 @@ Finds the random styles and their presets. A style is found by its class: every 
 - `StringName` **PICK** = `&"PickStyle"`
 - `StringName` **VALUE** = `&"ValueStyle"`
 - `StringName` **PLACEMENT** = `&"PlacementStyle"`
-- `Array[StringName]` **FAMILIES** = `[CHANCE, PICK, VALUE, PLACEMENT]` - The four families, in the order the editor shows them
-- `Array[StringName]` **BASES** = `[&"RandomStyle", CHANCE, PICK, VALUE, PLACEMENT]` - The base classes (never a style themselves)
+- `StringName` **SOUND** = `&"SoundVariation"` - How a sound varies each play (pitch, volume, which file, copies at once): see SoundVariation and docs/systems/sound-variation.md
+- `Array[StringName]` **FAMILIES** = `[CHANCE, PICK, VALUE, PLACEMENT, SOUND]` - The families, in the order the editor shows them
+- `Array[StringName]` **BASES** = `[&"RandomStyle", CHANCE, PICK, VALUE, PLACEMENT]` - The base classes (never a style themselves). SoundVariation is not one: the base of the Sound family is also its plain style (Varied)
 - `String` **DATABASE_TYPE** = `"random_style"` - The database type of the presets
 - `Array[StringName]` **ORDER** = `[` - The toolkit's own styles first, in this order; the others follow by name
 - `Array[StringName]` **LEGACY_LUCK_KEYS** = `[&"rng_mode", &"pity_increase", &"max_pity_chance", &"pity_max_chance", &"max...` - The names of the luck settings that the chance users had before the styles (rng_mode and its settings). Loading a file that still has them turns them into an inline style (see chance_style_from_legacy)
@@ -58,11 +59,11 @@ The family of a style, a style script, or a property's class name ("" when it is
 
 ### StringName family_of_property( property: Dictionary ) {#method-family-of-property}
 
-The family a property holds, from its property info: an exported ChanceStyle, PickStyle, ValueStyle or PlacementStyle ("" for anything else)
+The family a property holds, from its property info: an exported ChanceStyle, PickStyle, ValueStyle, PlacementStyle or SoundVariation ("" for anything else)
 
 ### String family_label( family: StringName ) {#method-family-label}
 
-The name of a family for people ("Chance", "Pick", "Value", "Placement")
+The name of a family for people ("Chance", "Pick", "Value", "Placement", "Sound")
 
 ### String default_name( family: StringName ) {#method-default-name}
 

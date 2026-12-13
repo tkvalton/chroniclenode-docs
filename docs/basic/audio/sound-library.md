@@ -51,11 +51,18 @@ Choose **sounds** in the editors with a [sound selection](/basic/abilities-and-e
 | **Settings > Validate Database** | Checks every file and lists the ones that cannot be read |
 | **Play**, **Pause**, **Stop** and the time bar | Listen to the selected file |
 | The label | The selected file and its category |
+| **Sound variation** | For a folder, a footstep surface or a voice: how its sounds vary, see [below](#sound-variation) |
 
 ## Sounds of an entity
 
 - **Voice.** An NPC, character or class has a voice: an [entity type](/basic/types-and-groups/entity-types) and a variant. Choose it in the editor ([NPCs](/basic/entities/npcs), Audio). The game plays files from `entity_voices/<type>/<variant>/<action>/` when the entity attacks, is hurt, dies, and so on.
 - **Footsteps.** The same entity type is used for `motion/`: when it walks, the game looks for a file for the surface it stands on (`stone`, `grass`, `wood`) and the movement (`walk`, `run`). A world's terrain provider tells it the surface; on the toolkit's own terrain it is the **surface type** of the [terrain texture](/basic/assets/terrain-textures) the entity stands on, so name the folders like your surface types (`grass`, `rock`, `sand`, `snow`). The game times the steps by the distance walked (see [Footsteps](/basic/game-settings/gameplay-config#footsteps)); an animation can call for a step itself instead. A [movement volume](/basic/world/movement-volumes#footsteps-in-the-volume) can say what the ground sounds like inside it (shallow water, mud), and swimming makes `swim` sounds.
+
+## Sound variation
+
+Select a type folder (*Impact / sword*), a footstep surface (or one of its movements) or a voice, and under its label the editor shows **Sound variation of ...**: a drop-down with the [sound variation](/basic/audio/sound-variation) of that list, for every sound in it (all the movements of a surface, all the calls of a voice). **Default** uses the row of its kind in [Gameplay Config > General > Sound variation](/basic/game-settings/gameplay-config#sound-variation) and says what that row plays. A choice is saved at once in `src/data/config_data/sound_variations.tres`. Music, ambience and voice lines have no variation.
+
+If a folder with a setting is renamed or deleted outside the editor, the bottom bar warns about the settings whose folder is gone; **Forget them** takes them away.
 
 ## Choosing a track in the editor
 

@@ -28,9 +28,13 @@ Configuration for gameplay rules and mechanics
 | `int` | [footprint_limit](#prop-footprint-limit) | `96` |
 | `float` | [footprint_view_distance](#prop-footprint-view-distance) | `40.0` |
 | `float` | [footstep_swim_interval](#prop-footstep-swim-interval) | `1.3` |
-| `PickStyle` | [voice_pick_style](#prop-voice-pick-style) |  |
-| `PickStyle` | [sound_pick_style](#prop-sound-pick-style) |  |
 | `PickStyle` | [voiceline_pick_style](#prop-voiceline-pick-style) |  |
+| `SoundVariation` | [sound_variation_footsteps](#prop-sound-variation-footsteps) |  |
+| `SoundVariation` | [sound_variation_voices](#prop-sound-variation-voices) |  |
+| `SoundVariation` | [sound_variation_impacts](#prop-sound-variation-impacts) |  |
+| `SoundVariation` | [sound_variation_effects](#prop-sound-variation-effects) |  |
+| `SoundVariation` | [sound_variation_world](#prop-sound-variation-world) |  |
+| `SoundVariation` | [sound_variation_interface](#prop-sound-variation-interface) |  |
 | `bool` | [developer_commands](#prop-developer-commands) | `false` |
 | `bool` | [fog_of_war_enabled](#prop-fog-of-war-enabled) | `true` |
 | `int` | [fog_layers](#prop-fog-layers) | `2` |
@@ -219,6 +223,7 @@ Configuration for gameplay rules and mechanics
 | `bool` | [has_custom_experience](#method-has-custom-experience)( `level: int` ) |
 | `GameplayConfig` | [create_default](#method-create-default)() *static* |
 | `Dictionary` | [style_state](#method-style-state)( `style_property: StringName, user: Variant` ) |
+| `Dictionary` | [get_style_default](#method-get-style-default)( `property: StringName` ) |
 | `GameplayConfig` | [get_config](#method-get-config)() *static* |
 | `Array[String]` | [get_input_setup_warnings](#method-get-input-setup-warnings)() |
 
@@ -519,17 +524,35 @@ The time in seconds between two swim sounds (a stroke) while swimming and moving
 
 *Voices*
 
-### PickStyle voice_pick_style {#prop-voice-pick-style}
-
-How an entity's voice picks the sound of a call (a bark, an attack shout) from the files it has: none = any file, each time on its own (the same may come twice in a row); No repeats = never the last one; Shuffle bag = every file before any comes again. Each entity keeps its own, per call
-
-### PickStyle sound_pick_style {#prop-sound-pick-style}
-
-How a random sound file is picked from the files of its kind (the sounds of an ability or an effect, the footsteps of a surface) and a track from the old track list of a sound layer: none = any file, each time on its own (the same may come twice in a row); No repeats = never the last one. Each list of sounds keeps its own
-
 ### PickStyle voiceline_pick_style {#prop-voiceline-pick-style}
 
 How a random voiceline of a character is picked (a voiceline played without a file name): none = any line, each time on its own; No repeats = never the last one. Each speaker keeps its own, per character
+
+*Sound variation*
+
+### SoundVariation sound_variation_footsteps {#prop-sound-variation-footsteps}
+
+Footsteps and motion: how the footsteps (and the other motion sounds) vary each play (pitch, volume, which file, copies at once). Default = the Footstep preset (±6 % pitch, ±2 dB, No repeats). A list of the library or a sound can have its own (see docs/systems/sound-variation.md)
+
+### SoundVariation sound_variation_voices {#prop-sound-variation-voices}
+
+Entity voices: the barks and calls of the entities (hit, pain, death, attack, the voice sound of an ability); never the voice lines of dialogue. Default = the Voice preset (±2 % pitch, ±1 dB, No repeats)
+
+### SoundVariation sound_variation_impacts {#prop-sound-variation-impacts}
+
+Impacts: the sounds of hits (the impact sounds of the library). Default = the Impact preset (±8 % pitch, ±2 dB, No repeats, 3 at once)
+
+### SoundVariation sound_variation_effects {#prop-sound-variation-effects}
+
+Effects and abilities: the cast, casting, shoot and status effect sounds. Default = the Subtle preset (±3 % pitch, ±1 dB, No repeats)
+
+### SoundVariation sound_variation_world {#prop-sound-variation-world}
+
+World: the environmental and interactable sounds (doors, chests, switches, traps), spawns, loops and any category of your own. Default = the Subtle preset
+
+### SoundVariation sound_variation_interface {#prop-sound-variation-interface}
+
+Interface: the sounds of the menus, buttons and windows. Default = Off (each sound exactly as it is)
 
 *Developer*
 
@@ -1338,6 +1361,10 @@ The config of a project that has none yet: the third person camera with WASD and
 ### Dictionary style_state( style_property: StringName, user: Variant ) {#method-style-state}
 
 The state of a user (an attacker, an entity, a weapon) for the style of a property of this config (&#123;&#125; when the property holds no style)
+
+### Dictionary get_style_default( property: StringName ) {#method-get-style-default}
+
+What a style field of this config does with no style, for the editor's Default item: a sound variation row uses its shipped preset (&#123;&#125; for the others)
 
 ### GameplayConfig get_config() {#method-get-config}
 

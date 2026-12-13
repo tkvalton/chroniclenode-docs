@@ -19,6 +19,8 @@ Specialized SFX selection for loop sound effects Note: Loop SFX has a flat struc
 | `Array[String]` | [get_available_audio_names](#method-get-available-audio-names)() |
 | `Array[String]` | [get_available_files](#method-get-available-files)() |
 | `AudioStream` | [get_sound_resource](#method-get-sound-resource)() |
+| `String` | [get_sound_category](#method-get-sound-category)() |
+| `String` | [get_sound_list_key](#method-get-sound-list-key)() |
 
 ## Property descriptions
 
@@ -39,4 +41,12 @@ The sound files the database has for the settings now (for the editor list).
 ### AudioStream get_sound_resource() {#method-get-sound-resource}
 
 The sound this selection points to, or null when it is not set.
+
+### String get_sound_category() {#method-get-sound-category}
+
+The category of the audio library the sound comes from
+
+### String get_sound_list_key() {#method-get-sound-list-key}
+
+The list of the sound ("sfx/loop/&lt;name&gt;")
 

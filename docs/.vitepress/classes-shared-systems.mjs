@@ -791,6 +791,12 @@ export const groups = [
         "file": "data_classes/random_styles/pick/no_repeat_pick.gd"
       },
       {
+        "name": "OffSoundVariation",
+        "base": "SoundVariation",
+        "path": "addons\\chroniclenode\\data_classes\\random_styles\\sound\\off_sound_variation.gd",
+        "file": "data_classes/random_styles/sound/off_sound_variation.gd"
+      },
+      {
         "name": "PickStyle",
         "base": "RandomStyle",
         "path": "addons\\chroniclenode\\data_classes\\random_styles\\pick_style.gd",
@@ -843,6 +849,12 @@ export const groups = [
         "base": "ChanceStyle",
         "path": "addons\\chroniclenode\\data_classes\\random_styles\\chance\\soft_hard_pity_chance.gd",
         "file": "data_classes/random_styles/chance/soft_hard_pity_chance.gd"
+      },
+      {
+        "name": "SoundVariation",
+        "base": "RandomStyle",
+        "path": "addons\\chroniclenode\\data_classes\\random_styles\\sound_variation.gd",
+        "file": "data_classes/random_styles/sound_variation.gd"
       },
       {
         "name": "StreakBreakerChance",

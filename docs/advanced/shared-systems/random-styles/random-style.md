@@ -4,9 +4,9 @@
 
 **Inherits:** [DatabaseResource](/advanced/data-and-database/database-classes/database-resource) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-**Inherited by:** [ChanceStyle](/advanced/shared-systems/random-styles/chance-style), [PickStyle](/advanced/shared-systems/random-styles/pick-style), [PlacementStyle](/advanced/shared-systems/random-styles/placement-style), [ValueStyle](/advanced/shared-systems/random-styles/value-style)
+**Inherited by:** [ChanceStyle](/advanced/shared-systems/random-styles/chance-style), [PickStyle](/advanced/shared-systems/random-styles/pick-style), [PlacementStyle](/advanced/shared-systems/random-styles/placement-style), [SoundVariation](/advanced/shared-systems/random-styles/sound-variation), [ValueStyle](/advanced/shared-systems/random-styles/value-style)
 
-The base of the **random styles**: how a random roll is made, as a resource of its own. Each style belongs to one of four families, and each family has a base class that says what a roll gives:
+The base of the **random styles**: how a random roll is made, as a resource of its own. Each style belongs to one of five families, and each family has a base class that says what a roll gives:
 
 ## Description
 
@@ -14,6 +14,7 @@ The base of the **random styles**: how a random roll is made, as a resource of i
 - PickStyle: an item of a list (Uniform, Weighted, Shuffle bag, No repeats)
 - ValueStyle: a number (Flat range, Bell curve, Dice)
 - PlacementStyle: a point in a circle (Even circle, Poisson-disk spacing)
+- SoundVariation: the volume and pitch of one play of a sound, the file of its list and how many copies play at once (Off, Varied; see SoundVariations)
 
 **Write your own.** `class_name MyStyle extends ChanceStyle` (or one of the other family bases), override the roll of the family and the three texts below, and the editors list it at once (they find every class that extends a family base, wherever its script is). Its exported variables are its settings.
 

@@ -20,7 +20,7 @@ In this guide you follow a sound from the library to the speaker: the four ways 
 
 ### Sound selections: by name, picked at random
 
-A sound selection stores a **category** and a **type**, for instance *Impact / sword_hit*. When the sound is needed the game picks **one of the files** of that folder at random. Add three hit files to the folder and you get three variations, with nothing more to set. A selection can also name **one particular file**, and has its own volume and pitch.
+A sound selection stores a **category** and a **type**, for instance *Impact / sword_hit*. When the sound is needed the game picks **one of the files** of that folder at random. Add three hit files to the folder and you get three variations, with nothing more to set. A selection can also name **one particular file**, and has its own volume and pitch. Each play also changes a little in pitch and volume, and never repeats the same file twice in a row, with its [sound variation](/basic/audio/sound-variation).
 
 Because the game looks sounds up by name, **the folder names matter**: rename a folder and the selections that named it no longer find it. The [Sound Library](/basic/audio/sound-library) page lists what each category is for.
 

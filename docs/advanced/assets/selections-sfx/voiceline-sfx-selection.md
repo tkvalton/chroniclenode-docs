@@ -20,6 +20,7 @@ Specialized SFX selection for voiceline sound effects (dialogue/conversation) St
 | `Array[String]` | [get_available_characters](#method-get-available-characters)() |
 | `Array[String]` | [get_available_files](#method-get-available-files)() |
 | `AudioStream` | [get_sound_resource](#method-get-sound-resource)() |
+| `String` | [get_sound_category](#method-get-sound-category)() |
 
 ## Property descriptions
 
@@ -44,4 +45,8 @@ The sound files the database has for the settings now (for the editor list).
 ### AudioStream get_sound_resource() {#method-get-sound-resource}
 
 The sound this selection points to, or null when it is not set.
+
+### String get_sound_category() {#method-get-sound-category}
+
+The category of the audio library the sound comes from (dialogue: never varied)
 

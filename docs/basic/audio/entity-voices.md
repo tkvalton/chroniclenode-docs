@@ -23,7 +23,7 @@ src/data/audio/entity_voices/
 - A **voice** is one of them: *Male_01*, *Orc_Grunt*. The NPC or character editor's **Voice audio** setting picks the kind and the voice.
 - A **call** is a folder named for what happens. Put several files in it for variety.
 
-Which file of a call plays is random. **Gameplay Config > General > Voices > Voice pick style** (a [pick style](/basic/types-and-groups/random-styles)) changes how: none = any file each time, the same may come twice in a row; *No repeats* (or the demo preset *Bark no-repeat*) = never the last one or two; *Shuffle bag* = every file before any comes again. Each entity keeps its own, per call. The same style picks the file when a voice comes straight from the library (the character creation preview, an ability's entity voice sound): each speaker keeps its own there too.
+Which file of a call plays, and how much its pitch and volume change, is the voice's [sound variation](/basic/audio/sound-variation): the **Sound variation** of the voice in this tab, else the **Entity voices** row of Gameplay Config > General > Sound variation (by default the *Voice* preset: ±2% pitch, ±1 dB, never the same file twice in a row). Each entity keeps its own memory of the files, per call; so does a speaker when a voice comes straight from the library (the character creation preview, an ability's entity voice sound).
 
 ## The calls
 
@@ -71,6 +71,7 @@ Folders of a voice that are not calls of the game appear in **Your own calls**.
 | **Tools menu** | **Create a kind of creature...**, **Create a voice...**, **Rename the voice...** (renames the folder and gives the new name to every NPC, character and player class that has the voice, and to the character creation profiles that offer it, so none is left with a voice that is gone), **Copy the voice...** (a new voice that starts with the folders and files of this one), **Check all the voices** (lists the voices that lack a required call) |
 | The list on the left | The kinds of creature with the number of voices; a mark when a voice lacks a required call |
 | **Voice** | The voices of the kind; **New voice...** makes one |
+| **Sound variation** | The [sound variation](/basic/audio/sound-variation) of the voice, for all its calls. Default = the Entity voices row of the Gameplay Config (the drop-down says what it plays). Renaming or copying the voice takes it along |
 | The tree | The calls by group, with how many **files** each has, its **status** (*has files*, *uses Hit*, *none (silent)*, *missing* for a required call, *your call*) and **when it plays**. Select a call to work on it |
 | **Import files...** | Copy sound files from anywhere on your computer into the folder of the selected call (it is made) |
 | **Add a call...** | A folder for a call of your own |

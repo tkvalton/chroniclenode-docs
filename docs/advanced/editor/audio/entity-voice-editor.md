@@ -4,7 +4,7 @@
 
 **Inherits:** [VBoxContainer](https://docs.godotengine.org/en/stable/classes/class_vboxcontainer.html)
 
-The Entity Voices tab (Audio &gt; Entity Voices): the voices of the audio library (entity_voices/&lt;kind of creature&gt;/&lt;voice&gt;/&lt;call&gt;/) lined up with the voice calls of the toolkit (VoiceCalls), as the Animations tab lines up the animations of an entity type. On the left the kinds of creature; on the right the voice, a tree of its calls (hit, death, dodge ...) with how many files each has and what a missing one does (it uses another call, or it is silent), and for the selected call its files, a player, Import and the folder; the warnings of the voice and who uses it. See docs: Audio &gt; Entity Voices.
+The Entity Voices tab (Audio &gt; Entity Voices): the voices of the audio library (entity_voices/&lt;kind of creature&gt;/&lt;voice&gt;/&lt;call&gt;/) lined up with the voice calls of the toolkit (VoiceCalls), as the Animations tab lines up the animations of an entity type. On the left the kinds of creature; on the right the voice, a tree of its calls (hit, death, dodge ...) with how many files each has and what a missing one does (it uses another call, or it is silent), and for the selected call its files, a player, Import and the folder; the warnings of the voice and who uses it. See docs: Audio &gt; Entity Voices. Under the voice, its **Sound variation** (every call): Default = the Entity voices row of Gameplay Config &gt; General &gt; Sound variation (SoundVariationOverrides, key "voices/&lt;kind of creature&gt;/&lt;voice&gt;"; renaming or copying the voice takes it along).
 
 ## Variables
 
@@ -13,11 +13,13 @@ The Entity Voices tab (Audio &gt; Entity Voices): the voices of the audio librar
 | `String` | [selected_type](#var-selected-type) | `""` |
 | `String` | [selected_variant](#var-selected-variant) | `""` |
 | `String` | [selected_call](#var-selected-call) | `""` |
+| `RandomStyleField` | [variation_field](#var-variation-field) | `null` |
 
 ## Methods
 
 | | |
 |---|---|
+| `void` | [refresh_variation](#method-refresh-variation)() |
 | `void` | [refresh_database](#method-refresh-database)() |
 | `PackedStringArray` | [get_warning_texts](#method-get-warning-texts)() |
 | `Dictionary` | [import_files](#method-import-files)( `paths: PackedStringArray, call_name: String = ""` ) |
@@ -48,7 +50,15 @@ The kind of creature that is open, its voice, and the call (the name of the fold
 
 *No description yet.*
 
+### RandomStyleField variation_field = null {#var-variation-field}
+
+The sound variation of the voice (built in code under the voice row)
+
 ## Method descriptions
+
+### void refresh_variation() {#method-refresh-variation}
+
+Shows the setting of the voice that is open (hidden with no voice)
 
 ### void refresh_database() {#method-refresh-database}
 

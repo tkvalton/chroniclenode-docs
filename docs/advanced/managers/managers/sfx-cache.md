@@ -4,7 +4,7 @@
 
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 
-The loaded gameplay sounds (abilities, footsteps, voices), taken out of AudioManager. The cache is a plain dictionary that AudioManager owns (`gameplay_sfx_cache`): category -&gt; type -&gt; [streams], "footsteps" -&gt; entity type -&gt; surface -&gt; movement -&gt; [streams], "voices" -&gt; entity type -&gt; voice -&gt; call -&gt; [streams]. This class fills it from the audio library (DatabaseAudio) and looks sounds up in it.
+The loaded gameplay sounds (abilities, footsteps, voices), taken out of AudioManager. The cache is a plain dictionary that AudioManager owns (`gameplay_sfx_cache`): category -&gt; type -&gt; [streams], "footsteps" -&gt; entity type -&gt; surface -&gt; movement -&gt; [streams], "voices" -&gt; entity type -&gt; voice -&gt; call -&gt; [streams]. This class fills it from the audio library (DatabaseAudio) and looks sounds up in it. A sound is picked with the pick of the sound variation it plays with (SoundVariations.pick_file: its own, its list's or its row's; one state per list of files).
 
 ## Methods
 
@@ -13,11 +13,10 @@ The loaded gameplay sounds (abilities, footsteps, voices), taken out of AudioMan
 | `void` | [load_all](#method-load-all)( `cache: Dictionary` ) *static* |
 | `void` | [load_footsteps](#method-load-footsteps)( `cache: Dictionary` ) *static* |
 | `void` | [load_voices](#method-load-voices)( `cache: Dictionary` ) *static* |
-| `AudioStream` | [find_sfx](#method-find-sfx)( `cache: Dictionary, category: String, type: String` ) *static* |
-| `AudioStream` | [find_footstep](#method-find-footstep)( `cache: Dictionary, entity_type: String, surface: String, movement: String` ) *static* |
-| `AudioStream` | [find_voice](#method-find-voice)( `cache: Dictionary, voice: String, action: String, pick_style: PickStyle = null, state: Dictionary = {}` ) *static* |
+| `AudioStream` | [find_sfx](#method-find-sfx)( `cache: Dictionary, category: String, type: String, variation: SoundVariation = null` ) *static* |
+| `AudioStream` | [find_footstep](#method-find-footstep)( `cache: Dictionary, entity_type: String, surface: String, movement: String, variation: SoundVariation = null` ) *static* |
+| `AudioStream` | [find_voice](#method-find-voice)( `cache: Dictionary, voice: String, action: String, variation: SoundVariation = null, state: Dictionary = {}` ) *static* |
 | `bool` | [has_voice](#method-has-voice)( `cache: Dictionary, voice: String, action: String` ) *static* |
-| `Variant` | [pick_sound](#method-pick-sound)( `list: Array, user: Variant, fallback: Variant = null, rng: RandomStream = null` ) *static* |
 
 ## Constants
 
@@ -37,23 +36,19 @@ Loads the footstep sounds into the cache
 
 Loads the voice sounds into the cache
 
-### AudioStream find_sfx( cache: Dictionary, category: String, type: String ) {#method-find-sfx}
+### AudioStream find_sfx( cache: Dictionary, category: String, type: String, variation: SoundVariation = null ) {#method-find-sfx}
 
-A random sound of a category and type, or null
+A random sound of a category and type, or null (`variation`: the sound's own, else the list's or the category's row)
 
-### AudioStream find_footstep( cache: Dictionary, entity_type: String, surface: String, movement: String ) {#method-find-footstep}
+### AudioStream find_footstep( cache: Dictionary, entity_type: String, surface: String, movement: String, variation: SoundVariation = null ) {#method-find-footstep}
 
-A random footstep of an entity type, a surface and a movement, or null
+A random footstep of an entity type, a surface and a movement, or null (`variation`: the sound's own, else the surface's list's or the Footsteps and motion row)
 
-### AudioStream find_voice( cache: Dictionary, voice: String, action: String, pick_style: PickStyle = null, state: Dictionary = &#123;&#125; ) {#method-find-voice}
+### AudioStream find_voice( cache: Dictionary, voice: String, action: String, variation: SoundVariation = null, state: Dictionary = &#123;&#125; ) {#method-find-voice}
 
-A random sound of a call of a voice ("entity type/variant"), or null. With a pick style (Gameplay Config &gt; Voices) and the caller's state, the style picks
+A random sound of a call of a voice ("entity type/variant"), or null. It is picked with the variation the voice plays with (`variation`, else the voice's list's, else the Entity voices row), with the caller's `state` (one per entity and call)
 
 ### bool has_voice( cache: Dictionary, voice: String, action: String ) {#method-has-voice}
 
 Does the voice have a sound for this call?
-
-### Variant pick_sound( list: Array, user: Variant, fallback: Variant = null, rng: RandomStream = null ) {#method-pick-sound}
-
-A random item of a list of sounds (files or streams): the sound pick style of the Gameplay Config (General &gt; Sounds), with one state per `user` (the list's key); none = exactly the old pick on `rng` (the audio stream when null)
 

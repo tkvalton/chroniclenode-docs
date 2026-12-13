@@ -14,7 +14,7 @@ The **Gameplay Config** holds the rules of your game that are not about one thin
 | | Leveling, Kill Experience, NPC Level Scaling | [Leveling and experience](/basic/game-settings/leveling-and-experience) |
 | **Combat** | Death & Revival, Threat, Damage Results, Pools | [Combat](/basic/game-settings/gameplay-combat) |
 | | Hit Rules (what can miss, accuracy and evasion, melee and ranged) | [Hit Rules](/basic/game-settings/hit-rules) |
-| **General** | [Quests](/basic/events-and-quests/quests), Fog of War, Footsteps, Voices, Developer, Save/Load Rules, Breath | [below](#general) |
+| **General** | [Quests](/basic/events-and-quests/quests), Fog of War, Footsteps, Voices, Sound variation, Developer, Save/Load Rules, Breath | [below](#general) |
 | **Items & Inventory** | Item Generation, Inventory Styles, Items and inventory, Durability, Dropped Items | [below](#items-inventory) |
 | **Visuals** | Rig Markers, Outline Materials, Targeting Visuals, Tactical View Visuals, Target Textures | [below](#visuals) |
 | **Audio** | Music and ambience: how the world loads its tracks, the default fade, the combat music fade and end delay | [below](#audio) |
@@ -90,9 +90,24 @@ If an animation calls for a footstep itself (a *Call Method* track on the walk o
 
 | Field | What it does | Default |
 |---|---|---|
-| **Voice pick style** | How an entity's [voice](/basic/audio/entity-voices) picks the file of a call, a [pick style](/basic/types-and-groups/random-styles): none = any file each time; *No repeats* = never the last one; *Shuffle bag* = every file before any comes again. Also used for a voice file taken straight from the library. Each entity keeps its own, per call | none |
-| **Sound pick style** | How a random sound file is picked (the sounds of an ability or an effect, the footsteps of a surface, the old track list of a sound layer), a [pick style](/basic/types-and-groups/random-styles): none = any file each time; *No repeats* = never the last one. Each list of sounds keeps its own | none |
 | **Voiceline pick style** | How a random voiceline of a character is picked (a voiceline played without a file name): none = any line each time; *No repeats* = never the last one. Each speaker keeps its own, per character | none |
+
+Which file of an entity's voice or of a sound effect plays is set by the [sound variation](/basic/audio/sound-variation) below.
+
+### Sound variation
+
+How repeated sounds change from play to play: a little higher or lower, a little louder or quieter, which file of the list plays, and how many copies of one list can play at once. Each row is a [sound variation](/basic/audio/sound-variation) style for one kind of sound. A row left on **Default** uses its shipped preset (Types & Groups > [Random Styles](/basic/types-and-groups/random-styles)); the drop-down's Default item says which and what it plays. A list of the [Sound Library](/basic/audio/sound-library#sound-variation) or a sound's own setting wins over its row.
+
+| Row | The sounds it covers | Default |
+|---|---|---|
+| **Footsteps and motion** | footsteps, jumps, landings, swim strokes (`motion`) | *Footstep*: ±6% pitch, ±2 dB, No repeats |
+| **Entity voices** | the grunts and shouts of an entity's [voice](/basic/audio/entity-voices) (`entity_voices`) | *Voice*: ±2% pitch, ±1 dB, No repeats |
+| **Impacts** | hits (`impact`) | *Impact*: ±8% pitch, ±2 dB, No repeats, 3 at once |
+| **Effects and abilities** | casting, cast, shoot and status effect sounds | *Subtle*: ±3% pitch, ±1 dB, No repeats |
+| **World** | environmental, interactable, spawn and loop sounds, and any category you add | *Subtle* |
+| **Interface** | interface sounds (`ui_sfx`) | Off: each click exactly the same |
+
+Set a row to **Off** to play its sounds exactly as they are. Voice lines, music and ambience are never varied.
 
 ### Developer
 

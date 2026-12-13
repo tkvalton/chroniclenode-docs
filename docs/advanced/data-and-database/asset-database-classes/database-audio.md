@@ -26,10 +26,10 @@ SFX_CATEGORIES lists the categories (music, ambience, UI, voices, voicelines, fo
 | `String` | [get_category_display_name](#method-get-category-display-name)( `category: String` ) *static* |
 | `Array[String]` | [get_available_types](#method-get-available-types)( `category: String` ) *static* |
 | `Array[String]` | [get_available_files](#method-get-available-files)( `category: String, type: String = ""` ) *static* |
-| `AudioStream` | [get_random_sfx_audio](#method-get-random-sfx-audio)( `category: String, type: String` ) *static* |
+| `AudioStream` | [get_random_sfx_audio](#method-get-random-sfx-audio)( `category: String, type: String, variation: SoundVariation = null` ) *static* |
 | `AudioStream` | [get_specific_sfx_audio](#method-get-specific-sfx-audio)( `category: String, type: String, file_name: String` ) *static* |
-| `AudioStream` | [get_random_footsteps_audio](#method-get-random-footsteps-audio)( `entity_type: String, surface: String, movement: String` ) *static* |
-| `AudioStream` | [get_random_voice_audio](#method-get-random-voice-audio)( `entity_type: String, voice_variant: String, action: String, speaker: Variant = null` ) *static* |
+| `AudioStream` | [get_random_footsteps_audio](#method-get-random-footsteps-audio)( `entity_type: String, surface: String, movement: String, variation: SoundVariation = null` ) *static* |
+| `AudioStream` | [get_random_voice_audio](#method-get-random-voice-audio)( `entity_type: String, voice_variant: String, action: String, speaker: Variant = null, variation: SoundVariation = null` ) *static* |
 | `Array[String]` | [get_available_footstep_entities](#method-get-available-footstep-entities)() *static* |
 | `Array[String]` | [get_available_surfaces](#method-get-available-surfaces)( `entity_type: String` ) *static* |
 | `Array[String]` | [get_available_movements](#method-get-available-movements)( `entity_type: String, surface: String` ) *static* |
@@ -118,21 +118,21 @@ Get available types for a category
 
 Get available files for a category and type
 
-### AudioStream get_random_sfx_audio( category: String, type: String ) {#method-get-random-sfx-audio}
+### AudioStream get_random_sfx_audio( category: String, type: String, variation: SoundVariation = null ) {#method-get-random-sfx-audio}
 
-Get random audio from SFX category
+A random file of a sound of a category and type, picked with the variation the sound plays with (its own `variation`, else its list's, else the row of the category: see SoundVariations.resolve), one pick state per list; a sound that is not varied takes any file on its own, exactly as before
 
 ### AudioStream get_specific_sfx_audio( category: String, type: String, file_name: String ) {#method-get-specific-sfx-audio}
 
 Get specific audio file by name from SFX category
 
-### AudioStream get_random_footsteps_audio( entity_type: String, surface: String, movement: String ) {#method-get-random-footsteps-audio}
+### AudioStream get_random_footsteps_audio( entity_type: String, surface: String, movement: String, variation: SoundVariation = null ) {#method-get-random-footsteps-audio}
 
-Get random footsteps audio
+A random footstep of a kind of entity, a surface and a movement, picked with the variation the footsteps play with (`variation`, else the setting of the surface's list, else the Footsteps and motion row), one pick state per movement
 
-### AudioStream get_random_voice_audio( entity_type: String, voice_variant: String, action: String, speaker: Variant = null ) {#method-get-random-voice-audio}
+### AudioStream get_random_voice_audio( entity_type: String, voice_variant: String, action: String, speaker: Variant = null, variation: SoundVariation = null ) {#method-get-random-voice-audio}
 
-Get random voice audio (`speaker`: who speaks, for the state of the voice pick style of the Gameplay Config)
+A random file of a call of a voice, picked with the variation the voice plays with (`variation`, else the setting of the voice's list, else the Entity voices row). `speaker`: who speaks, for the state of the pick (one per speaker, voice and call)
 
 ### Array[String] get_available_footstep_entities() {#method-get-available-footstep-entities}
 

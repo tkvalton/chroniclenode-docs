@@ -22,6 +22,8 @@ Specialized SFX selection for motion sound effects (footsteps, movement)
 | `Array[String]` | [get_available_surfaces](#method-get-available-surfaces)() |
 | `Array[String]` | [get_available_movements](#method-get-available-movements)() |
 | `AudioStream` | [get_sound_resource](#method-get-sound-resource)() |
+| `String` | [get_sound_category](#method-get-sound-category)() |
+| `String` | [get_sound_list_key](#method-get-sound-list-key)() |
 
 ## Property descriptions
 
@@ -54,4 +56,12 @@ The movements the database has footsteps for, for the entity type and surface ch
 ### AudioStream get_sound_resource() {#method-get-sound-resource}
 
 The sound this selection points to, or null when it is not set.
+
+### String get_sound_category() {#method-get-sound-category}
+
+The category of the audio library the sound comes from
+
+### String get_sound_list_key() {#method-get-sound-list-key}
+
+The list of the sound: the footsteps of the kind of entity on the surface, every movement ("footsteps/&lt;entity type&gt;/&lt;surface&gt;")
 

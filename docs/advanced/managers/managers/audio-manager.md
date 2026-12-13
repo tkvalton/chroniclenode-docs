@@ -32,7 +32,11 @@ USAGE:
 - Startup: _init() runs automatically
 - Gameplay: Call initialize_gameplay() when entering game
 - Music: setup_audio_for_state("main_menu" ...) for a menu, start_world_sound(world) for a world; zones, weather and events set their layers
-- SFX: get_sfx(category, type) then play_sfx_at_position() or play_sfx_global()
+- SFX: get_sfx(category, type) then play_sfx_at_position() or play_sfx_global(); a sound selection: play_sfx_selection_at_position() / play_sfx_selection_global()
+- Sound variation: the play calls take an optional variation, kind and list (SoundVariations.resolve: the sound's own, its list's, its row's); a raw stream with
+
+none of them plays exactly as given. Dialogue (voice lines), music and ambience are never varied. See docs/systems/sound-variation.md
+
 - 3D Audio: Create RT_Audio3DRequest and call play_3d_audio_from_request()
 
 VOLUME CONTROL: Separate volume controls via setters: music_volume_db, ambience_volume_db, ui_sfx_volume_db
@@ -120,25 +124,27 @@ VOLUME CONTROL: Separate volume controls via setters: music_volume_db, ambience_
 | `String` | [get_ui_sound_name](#method-get-ui-sound-name)( `sound: UISound` ) *static* |
 | `AudioStreamPlayer` | [get_available_ui_player](#method-get-available-ui-player)() |
 | `bool` | [play_ui_sound](#method-play-ui-sound)( `sound: UISound, volume_modifier: float = 0.0` ) |
-| `bool` | [play_ui_effect](#method-play-ui-effect)( `display_name: String, volume_modifier: float = 0.0` ) |
+| `bool` | [play_ui_effect](#method-play-ui-effect)( `display_name: String, volume_modifier: float = 0.0, variation: SoundVariation = null` ) |
 | `Array[String]` | [get_available_ui_sfx_types](#method-get-available-ui-sfx-types)() |
 | `AudioStreamPlayer3D` | [get_available_3d_player](#method-get-available-3d-player)() |
 | `AudioStreamPlayer` | [get_available_2d_player](#method-get-available-2d-player)() |
 | `AudioStreamPlayer3D` | [request_3d_audio_player](#method-request-3d-audio-player)( `request: AudioPlayerRequest` ) |
 | `void` | [stop_audio_from_requester](#method-stop-audio-from-requester)( `requester_id: String` ) |
 | `void` | [return_3d_audio_player](#method-return-3d-audio-player)( `player: AudioStreamPlayer3D` ) |
-| `AudioStream` | [get_sfx](#method-get-sfx)( `category: String, type: String` ) |
+| `AudioStream` | [get_sfx](#method-get-sfx)( `category: String, type: String, variation: SoundVariation = null` ) |
 | `bool` | [has_voice](#method-has-voice)( `voice: String, action: String` ) |
-| `AudioStream` | [get_footstep](#method-get-footstep)( `entity_type: String, surface: String, movement: String` ) |
-| `AudioStream` | [get_voice](#method-get-voice)( `voice: String, action: String, pick_state: Dictionary = {}` ) |
-| `bool` | [play_sfx_at_position](#method-play-sfx-at-position)( `audio: AudioStream, position: Vector3, volume_db: float = 0.0, pitch_scale: float = 1.0` ) |
+| `AudioStream` | [get_footstep](#method-get-footstep)( `entity_type: String, surface: String, movement: String, variation: SoundVariation = null` ) |
+| `AudioStream` | [get_voice](#method-get-voice)( `voice: String, action: String, pick_state: Dictionary = {}, variation: SoundVariation = null` ) |
+| `bool` | [play_sfx_at_position](#method-play-sfx-at-position)( `audio: AudioStream, position: Vector3, volume_db: float = 0.0, pitch_scale: float = 1.0, variation: SoundVariation = null, kind: String = "", list_key: String = ""` ) |
+| `bool` | [play_sfx_selection_at_position](#method-play-sfx-selection-at-position)( `selection: SFXSelection, position: Vector3, stream: AudioStream = null` ) |
+| `bool` | [play_sfx_selection_global](#method-play-sfx-selection-global)( `selection: SFXSelection, stream: AudioStream = null` ) |
 | `bool` | [play_voice_global](#method-play-voice-global)( `audio: AudioStream, volume_db: float = 0.0` ) |
 | `void` | [stop_voice_global](#method-stop-voice-global)() |
 | `bool` | [play_voice_selection_global](#method-play-voice-selection-global)( `hub: GameHost.SystemHub, selection: SFXSelection` ) |
 | `bool` | [play_voice_selection_at_position](#method-play-voice-selection-at-position)( `hub: GameHost.SystemHub, selection: SFXSelection, position: Vector3` ) |
-| `bool` | [play_sfx_global](#method-play-sfx-global)( `audio: AudioStream, volume_db: float = 0.0, pitch_scale: float = 1.0` ) |
-| `bool` | [play_sfx_at_position_by_name](#method-play-sfx-at-position-by-name)( `category: String, type: String, position: Vector3, volume_db: float = 0.0, pitch_scale: float = 1.0` ) |
-| `bool` | [play_sfx_global_by_name](#method-play-sfx-global-by-name)( `category: String, type: String, volume_db: float = 0.0, pitch_scale: float = 1.0` ) |
+| `bool` | [play_sfx_global](#method-play-sfx-global)( `audio: AudioStream, volume_db: float = 0.0, pitch_scale: float = 1.0, variation: SoundVariation = null, kind: String = "", list_key: String = ""` ) |
+| `bool` | [play_sfx_at_position_by_name](#method-play-sfx-at-position-by-name)( `category: String, type: String, position: Vector3, volume_db: float = 0.0, pitch_scale: float = 1.0, variation: SoundVariation = null` ) |
+| `bool` | [play_sfx_global_by_name](#method-play-sfx-global-by-name)( `category: String, type: String, volume_db: float = 0.0, pitch_scale: float = 1.0, variation: SoundVariation = null` ) |
 | `void` | [update_entity_sfx_time_scale](#method-update-entity-sfx-time-scale)( `time_scale: float` ) |
 | `void` | [stop_all_audio](#method-stop-all-audio)() |
 | `void` | [pause_all_audio](#method-pause-all-audio)() |
@@ -495,9 +501,9 @@ Get available UI audio player from pool
 
 Play UI effect using enum
 
-### bool play_ui_effect( display_name: String, volume_modifier: float = 0.0 ) {#method-play-ui-effect}
+### bool play_ui_effect( display_name: String, volume_modifier: float = 0.0, variation: SoundVariation = null ) {#method-play-ui-effect}
 
-Enhanced UI effect playing with database integration (modular approach)
+Enhanced UI effect playing with database integration (modular approach). Its sound variation is the Interface row's (Off by default) or its list's
 
 ### Array[String] get_available_ui_sfx_types() {#method-get-available-ui-sfx-types}
 
@@ -523,25 +529,33 @@ Stop all audio from a specific requester (for exclusive playback)
 
 Manual cleanup for a specific player (when stopping mid-playback)
 
-### AudioStream get_sfx( category: String, type: String ) {#method-get-sfx}
+### AudioStream get_sfx( category: String, type: String, variation: SoundVariation = null ) {#method-get-sfx}
 
-Get random SFX audio from cache
+Get random SFX audio from cache (picked with the sound's variation: `variation`, else its list's, else its category's row)
 
 ### bool has_voice( voice: String, action: String ) {#method-has-voice}
 
 Does the voice ("entity type/variant") have files for this action?
 
-### AudioStream get_footstep( entity_type: String, surface: String, movement: String ) {#method-get-footstep}
+### AudioStream get_footstep( entity_type: String, surface: String, movement: String, variation: SoundVariation = null ) {#method-get-footstep}
 
-Get random footstep audio from cache
+Get random footstep audio from cache (picked with the footsteps' variation: `variation`, else the surface's list's, else the Footsteps and motion row)
 
-### AudioStream get_voice( voice: String, action: String, pick_state: Dictionary = &#123;&#125; ) {#method-get-voice}
+### AudioStream get_voice( voice: String, action: String, pick_state: Dictionary = &#123;&#125;, variation: SoundVariation = null ) {#method-get-voice}
 
-Get random voice audio from cache. `pick_state` (the caller's, one per entity and call) is used by the voice pick style of the Gameplay Config
+Get random voice audio from cache, picked with the voice's variation (`variation`, else the voice's list's, else the Entity voices row). `pick_state`: the caller's, one per entity and call
 
-### bool play_sfx_at_position( audio: AudioStream, position: Vector3, volume_db: float = 0.0, pitch_scale: float = 1.0 ) {#method-play-sfx-at-position}
+### bool play_sfx_at_position( audio: AudioStream, position: Vector3, volume_db: float = 0.0, pitch_scale: float = 1.0, variation: SoundVariation = null, kind: String = "", list_key: String = "" ) {#method-play-sfx-at-position}
 
-Play SFX at a 3D position
+Play SFX at a 3D position. `variation`, `kind` (a category of the library or a row) and `list_key` ("sfx/impact/sword"): how the sound varies (its own, its list's, its kind's row); none of them = exactly as asked
+
+### bool play_sfx_selection_at_position( selection: SFXSelection, position: Vector3, stream: AudioStream = null ) {#method-play-sfx-selection-at-position}
+
+Plays a sound selection at a point of the world with its volume, pitch and variation. `stream`: the file when it is already picked (else the selection picks one)
+
+### bool play_sfx_selection_global( selection: SFXSelection, stream: AudioStream = null ) {#method-play-sfx-selection-global}
+
+Plays a sound selection from nowhere (2D) with its volume, pitch and variation. `stream`: the file when it is already picked (else the selection picks one)
 
 ### bool play_voice_global( audio: AudioStream, volume_db: float = 0.0 ) {#method-play-voice-global}
 
@@ -559,21 +573,21 @@ Plays a voice line selection heard from nowhere on the Voice bus and shows its s
 
 Plays a voice line selection from a point of the world (3D, on the Voice bus) and shows its subtitle. Does nothing for a selection that is not a voice line. Returns true when something played.
 
-### bool play_sfx_global( audio: AudioStream, volume_db: float = 0.0, pitch_scale: float = 1.0 ) {#method-play-sfx-global}
+### bool play_sfx_global( audio: AudioStream, volume_db: float = 0.0, pitch_scale: float = 1.0, variation: SoundVariation = null, kind: String = "", list_key: String = "" ) {#method-play-sfx-global}
 
-*No description yet.*
+Play SFX globally (2D). `variation`, `kind` and `list_key`: how the sound varies; none of them = exactly as asked
 
-### bool play_sfx_at_position_by_name( category: String, type: String, position: Vector3, volume_db: float = 0.0, pitch_scale: float = 1.0 ) {#method-play-sfx-at-position-by-name}
+### bool play_sfx_at_position_by_name( category: String, type: String, position: Vector3, volume_db: float = 0.0, pitch_scale: float = 1.0, variation: SoundVariation = null ) {#method-play-sfx-at-position-by-name}
 
-Play SFX by category/type at position
+Play SFX by category/type at position (varied as its list, else its category's row; `variation`: its own)
 
-### bool play_sfx_global_by_name( category: String, type: String, volume_db: float = 0.0, pitch_scale: float = 1.0 ) {#method-play-sfx-global-by-name}
+### bool play_sfx_global_by_name( category: String, type: String, volume_db: float = 0.0, pitch_scale: float = 1.0, variation: SoundVariation = null ) {#method-play-sfx-global-by-name}
 
-Play SFX by category/type globally
+Play SFX by category/type globally (varied as its list, else its category's row; `variation`: its own)
 
 ### void update_entity_sfx_time_scale( time_scale: float ) {#method-update-entity-sfx-time-scale}
 
-Update pitch scale for time scaling
+Update pitch scale for time scaling: each sound of the entities and the world plays at its own pitch (the one it was played with, varied or not) times the time scale; 0 pauses them
 
 ### void stop_all_audio() {#method-stop-all-audio}
 

@@ -60,6 +60,7 @@ Before 2026-12-13 a chance with bad-luck protection was an enum (`rng_mode`: pur
 | [FlatRangeValue](/advanced/shared-systems/random-styles/flat-range-value) | Every number of the range is as likely as any other (the default: a field with no style rolls this way). |
 | [IndependentChance](/advanced/shared-systems/random-styles/independent-chance) | Each roll on its own: a 25 % chance is 25 % every time, whatever came before. |
 | [NoRepeatPick](/advanced/shared-systems/random-styles/no-repeat-pick) | Never the same item as last time (or as the last few times), by weight otherwise. |
+| [OffSoundVariation](/advanced/shared-systems/random-styles/off-sound-variation) | Off: the sound plays exactly as it is, as the toolkit played it before the sound variations: its own pitch and volume, any file of the list each time on its own (the same draw as before), no limit of copies. |
 | [PickStyle](/advanced/shared-systems/random-styles/pick-style) | The family of the pick styles: which item of a list comes up. |
 | [PityTimerChance](/advanced/shared-systems/random-styles/pity-timer-chance) | The chance grows by a step after each failure in a row, up to a cap, and goes back to the base chance after a success. |
 | [PlacementStyle](/advanced/shared-systems/random-styles/placement-style) | The family of the placement styles: random points in a circle on the ground (y = 0) around the origin. |
@@ -69,6 +70,7 @@ Before 2026-12-13 a chance with bad-luck protection was an enum (`rng_mode`: pur
 | [RandomStyleStates](/advanced/shared-systems/random-styles/random-style-states) | The states of the users of one random style: &#123;user key: state Dictionary&#125;. |
 | [ShuffleBagPick](/advanced/shared-systems/random-styles/shuffle-bag-pick) | A bag: every item goes in once, the picks take items out without putting them back, and the bag is filled again when it is empty. |
 | [SoftHardPityChance](/advanced/shared-systems/random-styles/soft-hard-pity-chance) | The gacha style: the chance stays flat until the soft start, then grows by a step each roll, and the roll at the hard cap is always a success. |
+| [SoundVariation](/advanced/shared-systems/random-styles/sound-variation) | The family of the **sound variations**, and its plain style (Varied): how a sound that plays again and again changes each time, so a footstep, a sword hit or a bark does not sound the same every time. |
 | [StreakBreakerChance](/advanced/shared-systems/random-styles/streak-breaker-chance) | The chance stays the same, but after a number of failures in a row the next roll is a success for certain (it takes no draw). |
 | [TruePrdChance](/advanced/shared-systems/random-styles/true-prd-chance) | True pseudo-random distribution (the Dota style): the roll after n failures in a row has the chance C x (n + 1), and C is worked out from the chance P so that the share of successes in the long run is P. |
 | [UniformPick](/advanced/shared-systems/random-styles/uniform-pick) | Every item that can come up is as likely as the others: the weights only say whether an item can come up (above 0) or not. |

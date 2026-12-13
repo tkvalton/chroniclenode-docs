@@ -299,6 +299,18 @@ export const groups = [
         "file": "data_classes/audio/sound_source_holder.gd"
       },
       {
+        "name": "SoundVariationOverrides",
+        "base": "Resource",
+        "path": "addons\\chroniclenode\\data_classes\\audio\\sound_variation_overrides.gd",
+        "file": "data_classes/audio/sound_variation_overrides.gd"
+      },
+      {
+        "name": "SoundVariations",
+        "base": "RefCounted",
+        "path": "addons\\chroniclenode\\data_classes\\audio\\sound_variations.gd",
+        "file": "data_classes/audio/sound_variations.gd"
+      },
+      {
         "name": "VoiceCalls",
         "base": "RefCounted",
         "path": "addons\\chroniclenode\\data_classes\\audio\\voice_calls.gd",
