@@ -20,6 +20,7 @@ A placed spawner: what the world keeps about one Spawner node in one world. It h
 | `float` | [max_slope](#prop-max-slope) | `45.0` |
 | `bool` | [only_walkable](#prop-only-walkable) | `true` |
 | `Color` | [paint_color](#prop-paint-color) | `Color(1.0, 0.55, 0.2, 1.0)` |
+| `PlacementStyle` | [placement_style](#prop-placement-style) |  |
 | `int` | [max_alive](#prop-max-alive) | `1` |
 | `float` | [respawn_min](#prop-respawn-min) | `60.0` |
 | `float` | [respawn_max](#prop-respawn-max) | `60.0` |
@@ -106,6 +107,10 @@ NPCs only appear where they can walk (there is baked navigation there). A world 
 ### Color paint_color = Color(1.0, 0.55, 0.2, 1.0) {#prop-paint-color}
 
 The colour of the spawner on the ground while you paint it (a Painted spawner only)
+
+### PlacementStyle placement_style {#prop-placement-style}
+
+In a round shape: how the places are spread over it. None = anywhere, evenly over the area; Poisson-disk spacing = kept a distance apart from the places used last
 
 *How often*
 

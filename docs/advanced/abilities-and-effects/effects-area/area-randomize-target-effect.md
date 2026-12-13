@@ -17,6 +17,7 @@ AreaRandomizeTargetEffect with pure raycast collision detection Supports entity 
 | `bool` | [select_targets_over_time](#prop-select-targets-over-time) | `false` |
 | `DistributionMode` | [distribution_mode](#prop-distribution-mode) | `DistributionMode.EQUALLY_SPACED` |
 | `float` | [minimum_interval](#prop-minimum-interval) | `0.5` |
+| `PlacementStyle` | [placement_style](#prop-placement-style) |  |
 | `float` | [position_spread_radius](#prop-position-spread-radius) | `1.0` |
 | `bool` | [avoid_obstacles](#prop-avoid-obstacles) | `true` |
 | `int` | [max_position_attempts](#prop-max-position-attempts) | `10` |
@@ -87,6 +88,10 @@ How to distribute over time
 Minimum time between selections (for random mode)
 
 *Position Settings*
+
+### PlacementStyle placement_style {#prop-placement-style}
+
+How the random places are spread in a round area (sphere, cylinder): none = anywhere, evenly; Poisson-disk spacing = kept a distance apart from the places this effect picked last
 
 ### float position_spread_radius = 1.0 {#prop-position-spread-radius}
 

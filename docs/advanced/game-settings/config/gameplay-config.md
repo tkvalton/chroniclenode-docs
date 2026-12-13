@@ -28,6 +28,7 @@ Configuration for gameplay rules and mechanics
 | `int` | [footprint_limit](#prop-footprint-limit) | `96` |
 | `float` | [footprint_view_distance](#prop-footprint-view-distance) | `40.0` |
 | `float` | [footstep_swim_interval](#prop-footstep-swim-interval) | `1.3` |
+| `PickStyle` | [voice_pick_style](#prop-voice-pick-style) |  |
 | `bool` | [developer_commands](#prop-developer-commands) | `false` |
 | `bool` | [fog_of_war_enabled](#prop-fog-of-war-enabled) | `true` |
 | `int` | [fog_layers](#prop-fog-layers) | `2` |
@@ -69,6 +70,7 @@ Configuration for gameplay rules and mechanics
 | `float` | [dropped_items_lifetime](#prop-dropped-items-lifetime) | `0.0` |
 | `DroppedItemsLabelMode` | [dropped_items_label_mode](#prop-dropped-items-label-mode) | `DroppedItemsLabelMode.HOVER_AND_TARGET` |
 | `float` | [dropped_items_scatter_radius](#prop-dropped-items-scatter-radius) | `1.0` |
+| `PlacementStyle` | [dropped_items_placement_style](#prop-dropped-items-placement-style) |  |
 | `int` | [dropped_items_max_in_world](#prop-dropped-items-max-in-world) | `0` |
 | `bool` | [droped_items_saved_to_map](#prop-droped-items-saved-to-map) | `true` |
 | `PackedScene` | [dropped_items_scene](#prop-dropped-items-scene) |  |
@@ -507,6 +509,12 @@ How far from the camera the marks on the ground are drawn, in metres
 
 The time in seconds between two swim sounds (a stroke) while swimming and moving
 
+*Voices*
+
+### PickStyle voice_pick_style {#prop-voice-pick-style}
+
+How an entity's voice picks the sound of a call (a bark, an attack shout) from the files it has: none = any file, each time on its own (the same may come twice in a row); No repeats = never the last one; Shuffle bag = every file before any comes again. Each entity keeps its own, per call
+
 *Developer*
 
 ### bool developer_commands = false {#prop-developer-commands}
@@ -682,6 +690,10 @@ When the name of a dropped item is shown above it
 ### float dropped_items_scatter_radius = 1.0 {#prop-dropped-items-scatter-radius}
 
 How far from where they come from several dropped items are scattered
+
+### PlacementStyle dropped_items_placement_style {#prop-dropped-items-placement-style}
+
+How the items of one drop are spread in that circle: none = a ring round where they come from; Even circle = anywhere in it; Poisson-disk spacing = kept a distance apart
 
 ### int dropped_items_max_in_world = 0 {#prop-dropped-items-max-in-world}
 

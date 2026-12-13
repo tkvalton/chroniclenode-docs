@@ -19,6 +19,7 @@ The list is on the left (with **New**; right-click for **Duplicate**, **Delete**
 |---|---|---|---|
 | **Album** | **Kind** | Music or Combat Music | Music |
 | | **Order** | **In order**: from the top of the list. **Shuffle**: every track plays once, in a new random order, before any plays again (the last track of a round is never the first of the next). **True random**: any track, the same one may come twice in a row. **Weighted**: any track, by its weight | Shuffle |
+| | **Pick style** | True random and Weighted only: how the next track is picked, a [random style](/basic/types-and-groups/random-styles). None = each pick on its own; *No repeats* = never one of the last tracks; *Shuffle bag* = every track (by weight) before any comes again | none |
 | | **Loop the album** | When every track has played, start again (on) or stop (off: the music of the place below takes over) | on |
 | | **Shortest pause**, **Longest pause** | The silence between two tracks: a random time between the two (0 = the next track follows at once) | 0 |
 | | **Volume** | How loud the album is, on top of the volume of each track | 0 dB |

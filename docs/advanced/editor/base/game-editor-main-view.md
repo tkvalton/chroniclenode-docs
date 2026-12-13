@@ -11,6 +11,7 @@ Main container for the unified game editor system
 | | | |
 |---|---|---|
 | `BuildSizeEditor` | [build_size_editor](#var-build-size-editor) |  |
+| `RandomStylesEditor` | [random_styles_editor](#var-random-styles-editor) |  |
 | `SkeletonsEditor` | [skeleton_database_editor](#var-skeleton-database-editor) |  |
 | `InteractableScenesEditor` | [interactable_scenes_editor](#var-interactable-scenes-editor) |  |
 | `ResourceManager  # For ResourceManager-based editors` | [resource_manager](#var-resource-manager) |  |
@@ -78,6 +79,10 @@ Main container for the unified game editor system
 ### BuildSizeEditor build_size_editor {#var-build-size-editor}
 
 The Build Size tab (made in code: it has no scene).
+
+### RandomStylesEditor random_styles_editor {#var-random-styles-editor}
+
+The Random Styles tab of Types &amp; Groups (its scene is added in code)
 
 ### SkeletonsEditor skeleton_database_editor {#var-skeleton-database-editor}
 

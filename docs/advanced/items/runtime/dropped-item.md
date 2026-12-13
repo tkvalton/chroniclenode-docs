@@ -45,7 +45,7 @@ A dropped item comes from the player (dragging an item out of the bag), from loo
 | `DroppedItem` | [drop_currency](#method-drop-currency)( `hub: GameHost.SystemHub, p_currency_id: int, amount: int, position: Vector3, launch: bool = true` ) *static* |
 | `int` | [new_placement_id](#method-new-placement-id)( `container: Node` ) *static* |
 | `DroppedItem` | [make_node](#method-make-node)() *static* |
-| `Vector3` | [scatter_position](#method-scatter-position)( `origin: Vector3, index: int, count: int, radius: float, rng: RandomNumberGenerator = null` ) *static* |
+| `Vector3` | [scatter_position](#method-scatter-position)( `origin: Vector3, index: int, count: int, radius: float, rng: RandomNumberGenerator = null, style: PlacementStyle = null, state: Dictionary = {}` ) *static* |
 | `void` | [activate](#method-activate)( `hub: GameHost.SystemHub, launch: bool = false, velocity: Vector3 = Vector3.ZERO, restoring: bool = false` ) |
 | `void` | [set_item_instance](#method-set-item-instance)( `instance: ItemInstance` ) |
 | `void` | [set_currency](#method-set-currency)( `p_currency_id: int, amount: int` ) |
@@ -189,7 +189,7 @@ A placement id that no other dropped item in the container has (a random positiv
 
 The scene a dropped item is made from: the one of the Gameplay Config, else the one of the toolkit
 
-### Vector3 scatter_position( origin: Vector3, index: int, count: int, radius: float, rng: RandomNumberGenerator = null ) {#method-scatter-position}
+### Vector3 scatter_position( origin: Vector3, index: int, count: int, radius: float, rng: RandomNumberGenerator = null, style: PlacementStyle = null, state: Dictionary = &#123;&#125; ) {#method-scatter-position}
 
 A spot around an origin for the item number `index` of `count` that drop together: the first stays at the origin, the others are scattered in a ring
 

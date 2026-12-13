@@ -1325,6 +1325,12 @@ export const groups = [
         "file": "editor_components/3d_scene_tools/placed_pick_gizmo.gd"
       },
       {
+        "name": "RandomStyleInspectorPlugin",
+        "base": "EditorInspectorPlugin",
+        "path": "addons\\chroniclenode\\editor_components\\inspector_plugins\\random_style_inspector_plugin.gd",
+        "file": "editor_components/inspector_plugins/random_style_inspector_plugin.gd"
+      },
+      {
         "name": "RiverEditBar",
         "base": "PanelContainer",
         "path": "addons\\chroniclenode\\editor_components\\3d_scene_tools\\river_edit_bar.gd",
@@ -1863,6 +1869,12 @@ export const groups = [
         "base": "RefCounted",
         "path": "addons\\chroniclenode\\editor_components\\factory\\property_control_node_factory.gd",
         "file": "editor_components/factory/property_control_node_factory.gd"
+      },
+      {
+        "name": "RandomStyleField",
+        "base": "ConfigField",
+        "path": "addons\\chroniclenode\\editor_components\\controls\\config_fields\\random_style_field.gd",
+        "file": "editor_components/controls/config_fields/random_style_field.gd"
       },
       {
         "name": "ResourceField",

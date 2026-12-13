@@ -15,7 +15,7 @@ The loaded gameplay sounds (abilities, footsteps, voices), taken out of AudioMan
 | `void` | [load_voices](#method-load-voices)( `cache: Dictionary` ) *static* |
 | `AudioStream` | [find_sfx](#method-find-sfx)( `cache: Dictionary, category: String, type: String` ) *static* |
 | `AudioStream` | [find_footstep](#method-find-footstep)( `cache: Dictionary, entity_type: String, surface: String, movement: String` ) *static* |
-| `AudioStream` | [find_voice](#method-find-voice)( `cache: Dictionary, voice: String, action: String` ) *static* |
+| `AudioStream` | [find_voice](#method-find-voice)( `cache: Dictionary, voice: String, action: String, pick_style: PickStyle = null, state: Dictionary = {}` ) *static* |
 | `bool` | [has_voice](#method-has-voice)( `cache: Dictionary, voice: String, action: String` ) *static* |
 
 ## Constants
@@ -44,9 +44,9 @@ A random sound of a category and type, or null
 
 A random footstep of an entity type, a surface and a movement, or null
 
-### AudioStream find_voice( cache: Dictionary, voice: String, action: String ) {#method-find-voice}
+### AudioStream find_voice( cache: Dictionary, voice: String, action: String, pick_style: PickStyle = null, state: Dictionary = &#123;&#125; ) {#method-find-voice}
 
-A random sound of a call of a voice ("entity type/variant"), or null
+A random sound of a call of a voice ("entity type/variant"), or null. With a pick style (Gameplay Config &gt; Voices) and the caller's state, the style picks
 
 ### bool has_voice( cache: Dictionary, voice: String, action: String ) {#method-has-voice}
 

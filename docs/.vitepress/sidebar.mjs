@@ -183,6 +183,7 @@ const basicSystems = [
     ['Entity Tags', 'entity-tags', 'ui_tags'],
     ['Groups', 'groups', 'groups'],
     ['Socket', 'socket', 'socket'],
+    ['Random Styles', 'random-styles', 'random_styles'],
   ]),
   system('Items', 'items', [
     ['Items', 'items', 'items'],
@@ -366,6 +367,7 @@ const advancedShared = {
     sharedSystem('Groups', 'groups', ['groups']),
     sharedSystem('Text tokens', 'text-tokens', ['text-tokens']),
     sharedSystem('Random numbers', 'random-numbers', ['random-numbers']),
+    sharedSystem('Random styles', 'random-styles', ['random-styles']),
     sharedSystem('Formulas', 'formulas', ['formulas', 'formula-support', 'diminishing-returns']),
   ],
 }

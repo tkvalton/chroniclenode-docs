@@ -35,6 +35,7 @@ The spawner gets an id and a record in the database ([`UniqueSpawnerData`](/adva
 | **Spawn at start** | Whether the first thing appears at once when the spawner starts working (a player comes near), or only after a respawn time | on |
 | **Max slope** | *Volume* and *Painted*: the steepest ground (degrees) a thing may appear on | 45 |
 | **Only walkable** | *Volume* and *Painted*: NPCs only appear where they can walk (baked navigation). A world with no baked navigation ignores this | on |
+| **Placement style** | *Volume* with a round shape only: how the places are spread over it, a [placement style](/basic/types-and-groups/random-styles). None = anywhere, evenly over the area; *Poisson-disk spacing* = kept a least distance (metres) from the places it used last | none |
 | **Paint colour** | *Painted*: the colour of the spawner on the ground while you paint it (a colour of its own is chosen when the spawner is made). Only a Painted spawner shows it in the panel | |
 | **Activation radius** | The spawner only works while a player of the party is this close (metres). For a *Volume* spawner the distance is counted from its shape, for a *Painted* one from every chunk. `0` = it works everywhere (a painted spawner then works 80 m round the players) | 80 |
 | **Only between hours** | The spawner only makes things between two hours of the game clock (a night spawner for undead). *From hour* and *To hour* (0 to 24) may cross midnight: 20 to 6 | off |

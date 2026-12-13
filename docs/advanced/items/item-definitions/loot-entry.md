@@ -17,8 +17,10 @@ One line of a loot table: an item, an amount of a currency, or another loot tabl
 | `int` | [weight](#prop-weight) | `10` |
 | `int` | [min_quantity](#prop-min-quantity) | `1` |
 | `int` | [max_quantity](#prop-max-quantity) | `1` |
+| `ValueStyle` | [quantity_style](#prop-quantity-style) |  |
 | `bool` | [can_duplicate](#prop-can-duplicate) | `false` |
 | `float` | [chance](#prop-chance) | `1.0` |
+| `ChanceStyle` | [chance_style](#prop-chance-style) |  |
 | `int` | [min_level](#prop-min-level) | `0` |
 | `int` | [max_level](#prop-max-level) | `0` |
 
@@ -29,6 +31,8 @@ One line of a loot table: an item, an amount of a currency, or another loot tabl
 | `bool` | [fits_level](#method-fits-level)( `item_level: int` ) |
 | `int` | [get_target_id](#method-get-target-id)() |
 | `String` | [get_key](#method-get-key)() |
+| `bool` | [roll_chance](#method-roll-chance)( `rng: RandomStream, looter: Variant = null` ) |
+| `void` | [reset_style_states](#method-reset-style-states)( `looter: Variant = null` ) |
 
 ## Enumerations
 
@@ -70,6 +74,10 @@ The least that drops.
 
 The most that drops.
 
+### ValueStyle quantity_style {#prop-quantity-style}
+
+How the quantity spreads between the least and the most: none = each number as likely; Bell curve = mostly the middle; Dice = a roll of dice (its own range)
+
 ### bool can_duplicate = false {#prop-can-duplicate}
 
 The same item can be picked again in the same roll
@@ -77,6 +85,10 @@ The same item can be picked again in the same roll
 ### float chance = 1.0 {#prop-chance}
 
 The chance (0 to 1: 0.25 = 25 %) that the entry gives anything once it is picked (a guaranteed entry of 0.5 gives half the time)
+
+### ChanceStyle chance_style {#prop-chance-style}
+
+How the chance is rolled: none = each roll on its own (Independent); a style or a preset smooths out luck (a rare drop with a pity timer, a True PRD ...). The style keeps its state per looter
 
 ### int min_level = 0 {#prop-min-level}
 
@@ -99,4 +111,12 @@ What the entry points at, for a check that it points at something
 ### String get_key() {#method-get-key}
 
 Does the entry drop the same thing every time it is picked (same id as another entry of the table is a duplicate)?
+
+### bool roll_chance( rng: RandomStream, looter: Variant = null ) {#method-roll-chance}
+
+Does the entry give anything this time (its chance, rolled with its chance style for this looter)? A chance of 1 or more always gives, without a draw
+
+### void reset_style_states( looter: Variant = null ) {#method-reset-style-states}
+
+Forgets the states of the styles of one looter (or of all)
 

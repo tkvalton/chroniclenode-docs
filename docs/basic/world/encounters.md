@@ -71,7 +71,7 @@ A **reaction** is a group-level "when this happens, do this". The list is in the
 | Action | What it does |
 |---|---|
 | **Call reinforcements** | Spawns an NPC (by definition) at a position: how many, all at once or one every N seconds, a maximum in total, and whether they join the encounter at once |
-| **Group formation** | Puts the group into a formation: its type, radius (`0` = by group size), whether to keep it, a speed change while moving into it |
+| **Group formation** | Puts the group into a formation: its type, radius (`0` = by group size), whether to keep it, a speed change while moving into it, and for *Scatter* a **Scatter style** ([placement style](/basic/types-and-groups/random-styles): none = anywhere in the circle; *Poisson-disk spacing* = the members stand a least distance apart) |
 | **Modify group behavior** | Changes the group behavior (and max attackers), for a time or for good, optionally going back to the original afterwards |
 | **Force group target** | Makes every member target the same enemy: nearest, farthest, lowest or highest health, current target, or random; optionally changing targets they already have |
 | **Spawn effect** | Creates a [world effect](/basic/abilities-and-effects/effects) (a fire patch, a shockwave) at the encounter centre or a position |

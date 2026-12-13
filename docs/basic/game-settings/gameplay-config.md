@@ -14,7 +14,7 @@ The **Gameplay Config** holds the rules of your game that are not about one thin
 | | Leveling, Kill Experience, NPC Level Scaling | [Leveling and experience](/basic/game-settings/leveling-and-experience) |
 | **Combat** | Death & Revival, Threat, Damage Results, Pools | [Combat](/basic/game-settings/gameplay-combat) |
 | | Hit Rules (what can miss, accuracy and evasion, melee and ranged) | [Hit Rules](/basic/game-settings/hit-rules) |
-| **General** | [Quests](/basic/events-and-quests/quests), Fog of War, Footsteps, Developer, Save/Load Rules, Breath | [below](#general) |
+| **General** | [Quests](/basic/events-and-quests/quests), Fog of War, Footsteps, Voices, Developer, Save/Load Rules, Breath | [below](#general) |
 | **Items & Inventory** | Item Generation, Inventory Styles, Items and inventory, Durability, Dropped Items | [below](#items-inventory) |
 | **Visuals** | Rig Markers, Outline Materials, Targeting Visuals, Tactical View Visuals, Target Textures | [below](#visuals) |
 | **Audio** | Music and ambience: how the world loads its tracks, the default fade, the combat music fade and end delay | [below](#audio) |
@@ -85,6 +85,12 @@ Footprints and the other [marks on the ground](/basic/world/ground-weather#marks
 | **Footprint view distance** | How far from the camera marks are drawn, in metres | `40` |
 
 If an animation calls for a footstep itself (a *Call Method* track on the walk or run animation calling `_on_animation_walk_footstep_emit` or `_on_animation_run_footstep_emit` on the entity animation player; `_on_animation_jump_start_emit` and `_on_animation_jump_end_emit` for jumps, `_on_animation_swim_stroke_emit` for swim strokes), the game uses those calls and the movement adds none for that kind of sound.
+
+### Voices
+
+| Field | What it does | Default |
+|---|---|---|
+| **Voice pick style** | How an entity's [voice](/basic/audio/entity-voices) picks the file of a call, a [pick style](/basic/types-and-groups/random-styles): none = any file each time; *No repeats* = never the last one; *Shuffle bag* = every file before any comes again. Each entity keeps its own, per call | none |
 
 ### Developer
 
@@ -169,6 +175,7 @@ Items that lie in the world: see [Dropped items](/basic/items/dropped-items) for
 | **Lifetime** | Seconds an item lies before it disappears (`0` = for ever) | `0` |
 | **Label mode** | When the name shows above the item: never, when hovered, looked at or the interact target, or always | Hover and target |
 | **Scatter radius** | How far from the place several drops are scattered | `1` |
+| **Dropped items placement style** | How the items of one drop are spread in that circle, a [placement style](/basic/types-and-groups/random-styles): none = a ring round where they come from; *Even circle* = anywhere in it; *Poisson-disk spacing* = kept a distance apart | none |
 | **Max in world** | The most items in the world at once (`0` = no limit); past it the oldest goes | `0` |
 | **Saved to map** | Items dropped while playing are kept in the save and when the player leaves a world and comes back | on |
 | **Scene** | The scene a dropped item is made from (empty = the one of the toolkit). Copy `dropped_item.tscn` to change how it looks; see [how they are built](/advanced/items/dropped-items#changing-how-an-item-looks) | the toolkit's |

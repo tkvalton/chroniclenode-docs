@@ -14,6 +14,7 @@ Organizes group members into specific formations
 | `float` | [formation_radius](#prop-formation-radius) | `0.0  # 0 = use automatic radius based on group size` |
 | `bool` | [maintain_formation](#prop-maintain-formation) | `true` |
 | `float` | [movement_speed_modifier](#prop-movement-speed-modifier) | `1.0` |
+| `PlacementStyle` | [scatter_style](#prop-scatter-style) |  |
 
 ## Property descriptions
 
@@ -32,4 +33,8 @@ Whether to continuously maintain formation
 ### float movement_speed_modifier = 1.0 {#prop-movement-speed-modifier}
 
 Speed modifier when moving to formation
+
+### PlacementStyle scatter_style {#prop-scatter-style}
+
+For the Scatter formation: how the places are spread in the circle (none = anywhere, evenly; Poisson-disk spacing = kept a distance apart)
 

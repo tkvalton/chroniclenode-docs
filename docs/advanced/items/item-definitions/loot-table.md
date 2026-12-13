@@ -16,9 +16,11 @@ The table says WHAT drops. WHEN it drops and at what item level is said by the l
 |---|---|---|
 | `int` | [min_items](#prop-min-items) | `1` |
 | `int` | [max_items](#prop-max-items) | `3` |
+| `ValueStyle` | [item_count_style](#prop-item-count-style) |  |
 | `Array[LootEntry]` | [loot_entries](#prop-loot-entries) | `[]` |
 | `Array[LootEntry]` | [guaranteed_entries](#prop-guaranteed-entries) | `[]` |
 | `int` | [nothing_weight](#prop-nothing-weight) | `0` |
+| `PickStyle` | [pick_style](#prop-pick-style) |  |
 | `int` | [min_quality_tier](#prop-min-quality-tier) | `0` |
 | `LootLevelSource` | [level_source](#prop-level-source) |  |
 
@@ -28,6 +30,7 @@ The table says WHAT drops. WHEN it drops and at what item level is said by the l
 |---|---|
 | `Dictionary` | [generate_loot](#method-generate-loot)( `looter: Variant = null` ) |
 | `Dictionary` | [roll_drops](#method-roll-drops)( `context: Dictionary = {}` ) |
+| `void` | [reset_style_states](#method-reset-style-states)( `looter: Variant = null` ) |
 | `void` | [add_loot_entry](#method-add-loot-entry)( `item_id: int, weight: int = 10, min_qty: int = 1, max_qty: int = 1, can_dup: bool = false` ) |
 | `void` | [add_guaranteed_entry](#method-add-guaranteed-entry)( `item_id: int, min_qty: int = 1, max_qty: int = 1` ) |
 | `void` | [add_guaranteed_currency](#method-add-guaranteed-currency)( `currency_id: int, min_amount: int, max_amount: int = -1` ) |
@@ -49,6 +52,10 @@ Minimum number of items to roll from the loot_entries array
 
 Maximum number of items to roll from the loot_entries array
 
+### ValueStyle item_count_style {#prop-item-count-style}
+
+How the number of rolls spreads between the minimum and the maximum: none = each number as likely; Bell curve = mostly the middle; Dice = a roll of dice
+
 ### Array[LootEntry] loot_entries = [] {#prop-loot-entries}
 
 Array of possible loot entries with weights and quantities - rolled randomly up to min/max_items
@@ -60,6 +67,10 @@ Array of guaranteed loot entries - these always drop and don't count toward min/
 ### int nothing_weight = 0 {#prop-nothing-weight}
 
 The weight of "nothing": a roll can come up empty. With the entries at a total weight of 30 and a nothing weight of 10, a roll in four gives nothing (0 = never)
+
+### PickStyle pick_style {#prop-pick-style}
+
+How an entry of the random list is picked: none = by weight, each roll on its own; Shuffle bag = every entry (and "nothing") once before any comes again; No repeats = never the entry of the last roll. Kept per looter
 
 ### int min_quality_tier = 0 {#prop-min-quality-tier}
 
@@ -78,6 +89,10 @@ Generate loot based on the table configuration. `looter` (the entity that gets i
 ### Dictionary roll_drops( context: Dictionary = &#123;&#125; ) {#method-roll-drops}
 
 The drops of one roll: &#123;"items": [&#123;"item_id", "quantity", "item_level", "min_quality_tier", "magic_find"&#125;], "currency": &#123;currency id: amount&#125;&#125;. Context (all optional): `looter` (an entity), `item_level` (the level of the items, 1 when missing), `rng` (a RandomNumberGenerator; the loot stream when missing), `level_resolver` (a Callable that gets the LootLevelSource of a nested table and the level it inherits, and returns its level), `depth`
+
+### void reset_style_states( looter: Variant = null ) {#method-reset-style-states}
+
+Forgets the pick states (of one looter, or of all) and the states of the entries' styles
 
 ### void add_loot_entry( item_id: int, weight: int = 10, min_qty: int = 1, max_qty: int = 1, can_dup: bool = false ) {#method-add-loot-entry}
 

@@ -13,6 +13,8 @@ A table says *what*. *When* it drops and *at what item level* is said by the [lo
 | **Display name**, **Description**, **Icon** | The name in the lists | |
 | **Min items** / **Max items** | How many times the random list is rolled: a number from the minimum to the maximum. `0` for both means only the guaranteed entries drop | `1` / `3` |
 | **Nothing weight** | The weight of "nothing": a roll can come up empty. With entries of total weight `30` and a nothing weight of `10`, one roll in four gives nothing | `0` |
+| **Pick style** | How an entry of the random list is picked, a [random style](/basic/types-and-groups/random-styles): none = by weight, each roll on its own; *Shuffle bag* = every entry (and "nothing") once before any comes again; *No repeats* = never the entry of the last roll. Each looter keeps their own | none |
+| **Number of rolls style** | How the number of rolls spreads between *Min items* and *Max items*: none = each number as likely; *Bell curve* = mostly the middle; *Dice* = a roll of dice (its own range) | none |
 | **Lowest quality tier** | A [generated item](/basic/items/item-generation) from this table never rolls a quality under this tier (a boss table never gives Common). `0` = any | `0` |
 | **Item level source** | Where the item level of the drops comes from. When it is not *Inherit* it **overrules** the source of the loot rule ([Loot Rules](/basic/items/loot-rules#where-the-item-level-comes-from)) | Inherit |
 
@@ -23,6 +25,8 @@ An entry has a **type**: **Item** (**Add Loot Entry**), **Currency** (**Add curr
 | Field | What it does | Default |
 |---|---|---|
 | **Chance** | Once the entry is picked, the chance (0 to 1, like every chance) that it gives anything. A guaranteed entry with `0.5` gives half the time | `1` |
+| **Chance style** | How the chance is rolled, a [random style](/basic/types-and-groups/random-styles): none = each roll on its own; *Pity timer*, *Streak breaker*, *True PRD* or a preset such as *Rare drop pity* so a rare drop never takes too long. Each looter keeps their own count. Under it, the real average chance | none |
+| **Quantity style** | How the quantity spreads between the least and the most: none = each number as likely; *Bell curve* = mostly the middle; *Dice* | none |
 | **Lowest / highest item level** | The levels of loot the entry drops at (`0` = no limit) ([Level bands](#level-bands)) | `0` |
 
 ### Guaranteed entries

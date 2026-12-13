@@ -40,8 +40,6 @@ Gotcha for this file: inside a script that extends RandomNumberGenerator a bare 
 | `Array[StringName]` | [stream_names](#method-stream-names)() *static* |
 | `PackedFloat32Array` | [clean_weights](#method-clean-weights)( `weights: Variant` ) *static* |
 | `bool` | [chance](#method-chance)( `probability: float` ) |
-| `float` | [luck_chance](#method-luck-chance)( `base_chance: float, mode: int, failures: int, pity_step: float, pity_max: float` ) *static* |
-| `bool` | [luck_roll](#method-luck-roll)( `base_chance: float, mode: int, failures: int, pity_step: float, pity_max: float, guarantee_after: int` ) |
 | `int` | [int_range](#method-int-range)( `low: int, high: int` ) |
 | `float` | [float_range](#method-float-range)( `low: float, high: float` ) |
 | `float` | [float_between](#method-float-between)( `a: float, b: float` ) |
@@ -58,17 +56,6 @@ Gotcha for this file: inside a script that extends RandomNumberGenerator a bare 
 | `void` | [shuffle](#method-shuffle)( `items: Array` ) |
 | `int` | [weighted_index](#method-weighted-index)( `weights: Variant` ) |
 | `Variant` | [weighted_pick](#method-weighted-pick)( `items: Array, weights: Variant, fallback: Variant = null` ) |
-
-## Enumerations
-
-### enum LuckMode {#enum-luckmode}
-
-How a chance smooths out bad luck (the same numbers as the RngMode of RandomChanceCondition, ConditionalRandomEffect and EffectProcedure)
-
-- **PURE_RANDOM** = `0` - Each roll is independent
-- **PITY_TIMER** = `1` - The chance grows by a step after each failure, up to a cap
-- **STREAK_BREAKER** = `2` - A success is guaranteed after a number of failures in a row
-- **WEIGHTED_STREAK** = `3` - Both: a growing chance and a guaranteed success
 
 ## Constants
 
@@ -162,15 +149,7 @@ Weights for rand_weighted: negative and not-a-number weights count as 0 (rand_we
 
 ### bool chance( probability: float ) {#method-chance}
 
-True with a probability from 0 to 1 (the one chance scale of the toolkit: 0.25 is a 25 % chance). 0 or less is never, 1 or more is always. Takes one draw whatever the probability
-
-### float luck_chance( base_chance: float, mode: int, failures: int, pity_step: float, pity_max: float ) {#method-luck-chance}
-
-The chance of a roll that smooths out bad luck, after `failures` failures in a row (all 0 to 1). Pity modes add `pity_step` per failure, up to `pity_max`. The cap only limits how far pity raises the chance: a cap below the base chance never lowers it (0.5 with a cap of 0.3 stays 0.5)
-
-### bool luck_roll( base_chance: float, mode: int, failures: int, pity_step: float, pity_max: float, guarantee_after: int ) {#method-luck-roll}
-
-A chance roll that smooths out bad luck (see LuckMode), chance 0 to 1. The caller keeps the count of failures in a row (back to 0 on a success, one more on a failure), per user: a shared resource must not keep it. Streak modes succeed without a roll once `failures` reaches `guarantee_after`
+True with a probability from 0 to 1 (the one chance scale of the toolkit: 0.25 is a 25 % chance). 0 or less is never, 1 or more is always. Takes one draw whatever the probability. Rolls that smooth out bad luck (pity timers, streak breakers, true PRD) are chance styles: see ChanceStyle
 
 ### int int_range( low: int, high: int ) {#method-int-range}
 

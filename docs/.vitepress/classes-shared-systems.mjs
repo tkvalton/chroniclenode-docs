@@ -745,6 +745,138 @@ export const groups = [
     ]
   },
   {
+    "text": "Random styles",
+    "slug": "random-styles",
+    "classes": [
+      {
+        "name": "BellCurveValue",
+        "base": "ValueStyle",
+        "path": "addons\\chroniclenode\\data_classes\\random_styles\\value\\bell_curve_value.gd",
+        "file": "data_classes/random_styles/value/bell_curve_value.gd"
+      },
+      {
+        "name": "ChanceStyle",
+        "base": "RandomStyle",
+        "path": "addons\\chroniclenode\\data_classes\\random_styles\\chance_style.gd",
+        "file": "data_classes/random_styles/chance_style.gd"
+      },
+      {
+        "name": "DiceValue",
+        "base": "ValueStyle",
+        "path": "addons\\chroniclenode\\data_classes\\random_styles\\value\\dice_value.gd",
+        "file": "data_classes/random_styles/value/dice_value.gd"
+      },
+      {
+        "name": "EvenCirclePlacement",
+        "base": "PlacementStyle",
+        "path": "addons\\chroniclenode\\data_classes\\random_styles\\placement\\even_circle_placement.gd",
+        "file": "data_classes/random_styles/placement/even_circle_placement.gd"
+      },
+      {
+        "name": "FlatRangeValue",
+        "base": "ValueStyle",
+        "path": "addons\\chroniclenode\\data_classes\\random_styles\\value\\flat_range_value.gd",
+        "file": "data_classes/random_styles/value/flat_range_value.gd"
+      },
+      {
+        "name": "IndependentChance",
+        "base": "ChanceStyle",
+        "path": "addons\\chroniclenode\\data_classes\\random_styles\\chance\\independent_chance.gd",
+        "file": "data_classes/random_styles/chance/independent_chance.gd"
+      },
+      {
+        "name": "NoRepeatPick",
+        "base": "PickStyle",
+        "path": "addons\\chroniclenode\\data_classes\\random_styles\\pick\\no_repeat_pick.gd",
+        "file": "data_classes/random_styles/pick/no_repeat_pick.gd"
+      },
+      {
+        "name": "PickStyle",
+        "base": "RandomStyle",
+        "path": "addons\\chroniclenode\\data_classes\\random_styles\\pick_style.gd",
+        "file": "data_classes/random_styles/pick_style.gd"
+      },
+      {
+        "name": "PityTimerChance",
+        "base": "ChanceStyle",
+        "path": "addons\\chroniclenode\\data_classes\\random_styles\\chance\\pity_timer_chance.gd",
+        "file": "data_classes/random_styles/chance/pity_timer_chance.gd"
+      },
+      {
+        "name": "PlacementStyle",
+        "base": "RandomStyle",
+        "path": "addons\\chroniclenode\\data_classes\\random_styles\\placement_style.gd",
+        "file": "data_classes/random_styles/placement_style.gd"
+      },
+      {
+        "name": "PoissonDiskPlacement",
+        "base": "PlacementStyle",
+        "path": "addons\\chroniclenode\\data_classes\\random_styles\\placement\\poisson_disk_placement.gd",
+        "file": "data_classes/random_styles/placement/poisson_disk_placement.gd"
+      },
+      {
+        "name": "RandomStyle",
+        "base": "DatabaseResource",
+        "path": "addons\\chroniclenode\\data_classes\\random_styles\\random_style.gd",
+        "file": "data_classes/random_styles/random_style.gd"
+      },
+      {
+        "name": "RandomStyles",
+        "base": "RefCounted",
+        "path": "addons\\chroniclenode\\data_classes\\random_styles\\random_styles.gd",
+        "file": "data_classes/random_styles/random_styles.gd"
+      },
+      {
+        "name": "RandomStyleStates",
+        "base": "RefCounted",
+        "path": "addons\\chroniclenode\\data_classes\\random_styles\\random_style_states.gd",
+        "file": "data_classes/random_styles/random_style_states.gd"
+      },
+      {
+        "name": "ShuffleBagPick",
+        "base": "PickStyle",
+        "path": "addons\\chroniclenode\\data_classes\\random_styles\\pick\\shuffle_bag_pick.gd",
+        "file": "data_classes/random_styles/pick/shuffle_bag_pick.gd"
+      },
+      {
+        "name": "SoftHardPityChance",
+        "base": "ChanceStyle",
+        "path": "addons\\chroniclenode\\data_classes\\random_styles\\chance\\soft_hard_pity_chance.gd",
+        "file": "data_classes/random_styles/chance/soft_hard_pity_chance.gd"
+      },
+      {
+        "name": "StreakBreakerChance",
+        "base": "ChanceStyle",
+        "path": "addons\\chroniclenode\\data_classes\\random_styles\\chance\\streak_breaker_chance.gd",
+        "file": "data_classes/random_styles/chance/streak_breaker_chance.gd"
+      },
+      {
+        "name": "TruePrdChance",
+        "base": "ChanceStyle",
+        "path": "addons\\chroniclenode\\data_classes\\random_styles\\chance\\true_prd_chance.gd",
+        "file": "data_classes/random_styles/chance/true_prd_chance.gd"
+      },
+      {
+        "name": "UniformPick",
+        "base": "PickStyle",
+        "path": "addons\\chroniclenode\\data_classes\\random_styles\\pick\\uniform_pick.gd",
+        "file": "data_classes/random_styles/pick/uniform_pick.gd"
+      },
+      {
+        "name": "ValueStyle",
+        "base": "RandomStyle",
+        "path": "addons\\chroniclenode\\data_classes\\random_styles\\value_style.gd",
+        "file": "data_classes/random_styles/value_style.gd"
+      },
+      {
+        "name": "WeightedPick",
+        "base": "PickStyle",
+        "path": "addons\\chroniclenode\\data_classes\\random_styles\\pick\\weighted_pick.gd",
+        "file": "data_classes/random_styles/pick/weighted_pick.gd"
+      }
+    ]
+  },
+  {
     "text": "Formulas",
     "slug": "formulas",
     "classes": [

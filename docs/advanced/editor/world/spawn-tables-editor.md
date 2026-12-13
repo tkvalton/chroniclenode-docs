@@ -16,6 +16,8 @@ The Spawn Tables editor (the SpawnTableDefinition database, World &gt; Spawn Tab
 | `Label` | [problems_label](#var-problems-label) |  |
 | `Label` | [roll_label](#var-roll-label) |  |
 | `Array[Label]` | [chance_labels](#var-chance-labels) | `[]` |
+| `VBoxContainer` | [pick_style_box](#var-pick-style-box) |  |
+| `RandomStyleField` | [pick_style_field](#var-pick-style-field) |  |
 
 ## Variable descriptions
 
@@ -40,6 +42,14 @@ The Spawn Tables editor (the SpawnTableDefinition database, World &gt; Spawn Tab
 *No description yet.*
 
 ### Array[Label] chance_labels = [] {#var-chance-labels}
+
+*No description yet.*
+
+### VBoxContainer pick_style_box {#var-pick-style-box}
+
+The pick style of the table (rebuilt for each table)
+
+### RandomStyleField pick_style_field {#var-pick-style-field}
 
 *No description yet.*
 

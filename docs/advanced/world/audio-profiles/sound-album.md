@@ -12,6 +12,7 @@ A collection of tracks that play one after the other: the music of a world, a zo
 |---|---|---|
 | `AlbumKind` | [album_kind](#prop-album-kind) | `AlbumKind.MUSIC` |
 | `PlayOrder` | [play_order](#prop-play-order) | `PlayOrder.SHUFFLE` |
+| `PickStyle` | [pick_style](#prop-pick-style) |  |
 | `Array[AlbumTrack]` | [tracks](#prop-tracks) | `[]` |
 | `float` | [gap_min](#prop-gap-min) | `0.0` |
 | `float` | [gap_max](#prop-gap-max) | `0.0` |
@@ -56,6 +57,10 @@ Music (the music of a place) or Combat Music (the music of a fight)
 ### PlayOrder play_order = PlayOrder.SHUFFLE {#prop-play-order}
 
 In order: the list from the top. Shuffle: every track plays once, in a new random order, before any plays again. True random: any track, the same one may come twice in a row. Weighted: any track, by its weight
+
+### PickStyle pick_style {#prop-pick-style}
+
+For True random and Weighted: how the next track is picked (none = any track by its weight, each pick on its own; No repeats = never one of the last tracks; Shuffle bag = every track by its weight before any comes again). Each player of the album keeps its own
 
 ### Array[AlbumTrack] tracks = [] {#prop-tracks}
 

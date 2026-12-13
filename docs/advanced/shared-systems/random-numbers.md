@@ -33,12 +33,13 @@ var index: int = RandomStream.world().weighted_index([1.0, 3.0, 0.0])   # 1 thre
 RandomStream.combat().shuffle(targets)
 ```
 
+A roll that smooths out bad luck (a pity timer, a streak breaker, True PRD), a shuffle bag, dice or spaced points is a **random style**, a class of its own that rolls on the stream you give it: see [Random styles](/advanced/shared-systems/random-styles). (`luck_roll` and `LuckMode` were replaced by the chance styles on 2026-12-13.)
+
 Chance **stats** follow the same scale: Critical Strike, Multistrike, Parry and Block Chance store `0.05` for a 5 % chance and show `5%` ([Chance stats](/basic/entity-stats/stats#chance-stats)), so `crit_chance` above can be the stat's value as it is.
 
 | Function | What it does |
 |---|---|
 | `chance(p)` | True with a probability from 0 to 1 (0.25 is 25 %). 0 or less is never, 1 or more is always |
-| `luck_roll(chance, mode, failures, step, cap, guarantee_after)` | A chance that smooths out bad luck (`LuckMode`: pure random, pity timer, streak breaker, both), all 0 to 1. The cap only limits how far pity raises the chance: it never lowers it. You keep the count of failures in a row, one count per user |
 | `int_range(low, high)`, `float_range(low, high)` | Both ends included; ends given the wrong way round are swapped |
 | `int_between(a, b)`, `float_between(a, b)` | The same, under the older names |
 | `spread(value, variance)`, `jitter(amount)`, `jitter_xz(amount)` | value plus or minus up to variance; -amount to +amount; a ground offset within `amount`, round and evenly spread |

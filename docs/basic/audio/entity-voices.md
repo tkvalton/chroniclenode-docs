@@ -12,7 +12,7 @@ A voice is a folder of the [audio library](/basic/audio/sound-library):
 src/data/audio/entity_voices/
   humanoid/                  the kind of creature (the entity type of an NPC)
     Mage_Pack/               a voice of that kind (an NPC or a character chooses it)
-      hit/                   a call: its files, one is picked at random each time
+      hit/                   a call: its files, one is picked at random each time (see below)
         hit1.wav
         hit2.wav
       death/
@@ -22,6 +22,8 @@ src/data/audio/entity_voices/
 - The **kind of creature** is a set of voices that suit it: *humanoid*, *wolf*, *orc*.
 - A **voice** is one of them: *Male_01*, *Orc_Grunt*. The NPC or character editor's **Voice audio** setting picks the kind and the voice.
 - A **call** is a folder named for what happens. Put several files in it for variety.
+
+Which file of a call plays is random. **Gameplay Config > General > Voices > Voice pick style** (a [pick style](/basic/types-and-groups/random-styles)) changes how: none = any file each time, the same may come twice in a row; *No repeats* (or the demo preset *Bark no-repeat*) = never the last one or two; *Shuffle bag* = every file before any comes again. Each entity keeps its own, per call.
 
 ## The calls
 

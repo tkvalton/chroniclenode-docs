@@ -130,7 +130,7 @@ VOLUME CONTROL: Separate volume controls via setters: music_volume_db, ambience_
 | `AudioStream` | [get_sfx](#method-get-sfx)( `category: String, type: String` ) |
 | `bool` | [has_voice](#method-has-voice)( `voice: String, action: String` ) |
 | `AudioStream` | [get_footstep](#method-get-footstep)( `entity_type: String, surface: String, movement: String` ) |
-| `AudioStream` | [get_voice](#method-get-voice)( `voice: String, action: String` ) |
+| `AudioStream` | [get_voice](#method-get-voice)( `voice: String, action: String, pick_state: Dictionary = {}` ) |
 | `bool` | [play_sfx_at_position](#method-play-sfx-at-position)( `audio: AudioStream, position: Vector3, volume_db: float = 0.0, pitch_scale: float = 1.0` ) |
 | `bool` | [play_voice_global](#method-play-voice-global)( `audio: AudioStream, volume_db: float = 0.0` ) |
 | `void` | [stop_voice_global](#method-stop-voice-global)() |
@@ -535,9 +535,9 @@ Does the voice ("entity type/variant") have files for this action?
 
 Get random footstep audio from cache
 
-### AudioStream get_voice( voice: String, action: String ) {#method-get-voice}
+### AudioStream get_voice( voice: String, action: String, pick_state: Dictionary = &#123;&#125; ) {#method-get-voice}
 
-Get random voice audio from cache
+Get random voice audio from cache. `pick_state` (the caller's, one per entity and call) is used by the voice pick style of the Gameplay Config
 
 ### bool play_sfx_at_position( audio: AudioStream, position: Vector3, volume_db: float = 0.0, pitch_scale: float = 1.0 ) {#method-play-sfx-at-position}
 

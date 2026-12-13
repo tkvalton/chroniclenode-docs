@@ -17,9 +17,11 @@ One line of a spawn table: **what** can appear (an NPC, an interactable, a dropp
 | `int` | [level_max](#prop-level-max) | `0` |
 | `int` | [group_min](#prop-group-min) | `1` |
 | `int` | [group_max](#prop-group-max) | `1` |
+| `ValueStyle` | [group_style](#prop-group-style) |  |
 | `EncounterMode` | [encounter_mode](#prop-encounter-mode) | `EncounterMode.NONE` |
 | `int` | [amount_min](#prop-amount-min) | `1` |
 | `int` | [amount_max](#prop-amount-max) | `1` |
+| `ValueStyle` | [amount_style](#prop-amount-style) |  |
 
 ## Methods
 
@@ -92,6 +94,10 @@ The fewest NPCs that appear together from this line
 
 The most NPCs that appear together from this line
 
+### ValueStyle group_style {#prop-group-style}
+
+How the number together spreads between the fewest and the most: none = every number as likely; Bell curve = mostly the middle; Dice = a roll of dice
+
 ### EncounterMode encounter_mode = EncounterMode.NONE {#prop-encounter-mode}
 
 Whether the NPCs that appear together fight as one
@@ -105,6 +111,10 @@ The fewest items (or coins) that lie there
 ### int amount_max = 1 {#prop-amount-max}
 
 The most items (or coins)
+
+### ValueStyle amount_style {#prop-amount-style}
+
+How the amount spreads between the fewest and the most (none = every number as likely)
 
 ## Method descriptions
 
