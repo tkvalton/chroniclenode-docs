@@ -22,9 +22,9 @@ AUDIO SYSTEMS:
 
 SOUND EFFECTS:
 
-- Categorized cache: UI, abilities, combat, footsteps, voices
+- Cache (SfxCache): the sounds of abilities and spawns (SfxCache.GAMEPLAY_CATEGORIES), footsteps and voices, loaded by initialize_gameplay()
 - 3D audio: Positional sound with entity attachment support
-- Advanced requests: RT_Audio3DRequest for precise control (attenuation, doppler, etc.)
+- Requests: an AudioPlayerRequest (volume, pitch, reach, bus, a RemoteTransform3D to follow, a requester for exclusive playback) for request_3d_audio_player()
 - Automatic pooling: Players return to pool when finished
 
 USAGE:
@@ -32,12 +32,11 @@ USAGE:
 - Startup: _init() runs automatically
 - Gameplay: Call initialize_gameplay() when entering game
 - Music: setup_audio_for_state("main_menu" ...) for a menu, start_world_sound(world) for a world; zones, weather and events set their layers
-- SFX: get_sfx(category, type) then play_sfx_at_position() or play_sfx_global(); a sound selection: play_sfx_selection_at_position() / play_sfx_selection_global()
-- Sound variation: the play calls take an optional variation, kind and list (SoundVariations.resolve: the sound's own, its list's, its row's); a raw stream with
-
-none of them plays exactly as given. Dialogue (voice lines), music and ambience are never varied. See docs/systems/sound-variation.md
-
-- 3D Audio: Create RT_Audio3DRequest and call play_3d_audio_from_request()
+- SFX by name: play_sfx_at_position_by_name(category, type, position) / play_sfx_global_by_name(category, type) pick a file of a folder of the library and play it varied as its list and category
+- get_sfx(category, type) gives the picked file only: play_sfx_at_position() / play_sfx_global() play it exactly as given unless they get its kind (the category) and list (SoundVariations.sfx_list_key(category, type))
+- A sound selection: play_sfx_selection_at_position() / play_sfx_selection_global() (its volume, pitch and variation)
+- Sound variation: the play calls take an optional variation, kind and list (SoundVariations.resolve: the sound's own, its list's, its row's); a raw stream with none of them plays exactly as given. Dialogue (voice lines), music and ambience are never varied. See docs/systems/sound-variation.md
+- 3D Audio: make an AudioPlayerRequest and call request_3d_audio_player() (the player follows the request's RemoteTransform3D)
 
 VOLUME CONTROL: Separate volume controls via setters: music_volume_db, ambience_volume_db, ui_sfx_volume_db
 
@@ -531,7 +530,7 @@ Manual cleanup for a specific player (when stopping mid-playback)
 
 ### AudioStream get_sfx( category: String, type: String, variation: SoundVariation = null ) {#method-get-sfx}
 
-Get random SFX audio from cache (picked with the sound's variation: `variation`, else its list's, else its category's row)
+A random file of a folder of the audio library: a category of sound effects (cast, impact, interactables, environmental, ui_sfx ...) and its type, picked with the sound's variation (`variation`, else its list's, else its category's row); null with a warning when the folder has none. The sounds of abilities and spawns come from the cache once initialize_gameplay() ran (SfxCache.GAMEPLAY_CATEGORIES), the others from the library. Only the file: to play it varied in pitch and volume too, use play_sfx_at_position_by_name / play_sfx_global_by_name
 
 ### bool has_voice( voice: String, action: String ) {#method-has-voice}
 

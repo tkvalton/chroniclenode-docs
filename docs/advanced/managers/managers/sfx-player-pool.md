@@ -41,6 +41,7 @@ The pools of players of the sound effects, taken out of AudioManager: 3D players
 
 - `StringName` **PLAYED_PITCH_META** = `&"played_pitch"` - The meta of a player with the pitch it plays with, before the time scale of the game
 - `StringName` **LIST_META** = `&"sound_list"` - The meta of a player with the list its copy counts in (only for a variation with a limit)
+- `StringName` **REQUESTER_META** = `&"requester_id"` - The meta of a 3D player with the requester that asked for it (AudioPlayerRequest.requester_id), while it plays for it
 - `int` **SFX_3D_POOL_SIZE** = `50`
 - `int` **SFX_2D_POOL_SIZE** = `20`
 - `int` **UI_AUDIO_POOL_SIZE** = `5`

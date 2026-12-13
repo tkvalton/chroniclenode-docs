@@ -58,7 +58,7 @@ Features:
 | `bool` | [play_jump_start_voice](#method-play-jump-start-voice)() |
 | `bool` | [play_jump_end_voice](#method-play-jump-end-voice)() |
 | `bool` | [play_sound_stream](#method-play-sound-stream)( `stream: AudioStream, volume_db: float = 0.0, variation: SoundVariation = null, kind: String = "", list_key: String = ""` ) |
-| `bool` | [play_selection_stream](#method-play-selection-stream)( `selection: SFXSelection, stream: AudioStream, volume_db: float = 0.0` ) |
+| `bool` | [play_selection_stream](#method-play-selection-stream)( `selection: SFXSelection, stream: AudioStream, volume_modifier: float = 0.0` ) |
 | `bool` | [play_effect](#method-play-effect)( `sound: AudioStream, exclusive: bool = false, volume_db: float = 0.0, pitch_scale: float = 1.0, max_distance: float = 20.0, unit_size: float = 10.0, variation: SoundVariation = null, kind: String = "", list_key: String = ""` ) |
 | `bool` | [play_sfx_selection](#method-play-sfx-selection)( `sfx_selection: SFXSelection, volume_modifier: float = 0.0` ) |
 | `bool` | [stop_effect](#method-stop-effect)( `sound: AudioStream` ) |
@@ -194,9 +194,9 @@ Play a jump end voice
 
 Plays a sound stream where this object is (doors and containers use this name). `variation`, `kind` and `list_key`: how it varies (none: exactly as given)
 
-### bool play_selection_stream( selection: SFXSelection, stream: AudioStream, volume_db: float = 0.0 ) {#method-play-selection-stream}
+### bool play_selection_stream( selection: SFXSelection, stream: AudioStream, volume_modifier: float = 0.0 ) {#method-play-selection-stream}
 
-Plays the file a sound selection already picked where this object is, at `volume_db` and pitch 1 as play_sound_stream always did (doors, chests, switches, traps), varied as the selection (its own variation, else its list's, else the row of its kind)
+Plays the file a sound selection already picked where this object is (doors, chests, switches, traps, the on-cast sound of an ability), at the selection's volume (plus `volume_modifier`) and pitch, varied as the selection (its own variation, else its list's, else the row of its kind). Its reach is play_sound_stream's. With no selection: the stream at `volume_modifier` dB and pitch 1, exactly as given
 
 ### bool play_effect( sound: AudioStream, exclusive: bool = false, volume_db: float = 0.0, pitch_scale: float = 1.0, max_distance: float = 20.0, unit_size: float = 10.0, variation: SoundVariation = null, kind: String = "", list_key: String = "" ) {#method-play-effect}
 

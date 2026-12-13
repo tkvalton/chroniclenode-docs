@@ -20,7 +20,7 @@ The loaded gameplay sounds (abilities, footsteps, voices), taken out of AudioMan
 
 ## Constants
 
-- `Array[String]` **GAMEPLAY_CATEGORIES** = `["cast_sfx", "hit_sfx", "buffs_sfx", "debuffs_sfx", "shoot_sfx", "casting_sfx...` - The categories of the sounds of abilities and effects
+- `Array[String]` **GAMEPLAY_CATEGORIES** = `["casting", "cast", "shoot", "impact", "status_effects", "spawns"]` - The categories of the audio library (DatabaseAudio.SFX_CATEGORIES) whose sounds load into the cache: the sounds of abilities and effects, and of spawns. The other categories load from the library when they play (AudioManager.get_sfx asks it); footsteps and voices have loaders of their own
 
 ## Method descriptions
 
