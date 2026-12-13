@@ -42,9 +42,9 @@ Features:
 |---|---|
 | `void` | [setup_for_entity](#method-setup-for-entity)( `owning_entity: Entity` ) |
 | `void` | [setup_for_interactable](#method-setup-for-interactable)() |
-| `bool` | [play_motion_audio](#method-play-motion-audio)( `surface: String, movement: String` ) |
-| `bool` | [play_entity_voice_audio](#method-play-entity-voice-audio)( `action: String, volume: float = -5.0, pitch: float = 1.0` ) |
-| `bool` | [play_voice_call](#method-play-voice-call)( `call_name: String, volume: float = -10.0, pitch: float = 1.0, ability: bool = false` ) |
+| `bool` | [play_motion_audio](#method-play-motion-audio)( `surface: String, movement: String, variation: SoundVariation = null` ) |
+| `bool` | [play_entity_voice_audio](#method-play-entity-voice-audio)( `action: String, volume: float = -5.0, pitch: float = 1.0, variation: SoundVariation = null` ) |
+| `bool` | [play_voice_call](#method-play-voice-call)( `call_name: String, volume: float = -10.0, pitch: float = 1.0, ability: bool = false, variation: SoundVariation = null` ) |
 | `String` | [resolve_voice_call](#method-resolve-voice-call)( `call_name: String` ) |
 | `bool` | [play_voiceline_audio](#method-play-voiceline-audio)( `character_name: String, file_name: String = "", volume: float = -5.0, speaker_name: String = ""` ) |
 | `void` | [stop_voice_line_audio](#method-stop-voice-line-audio)() |
@@ -57,8 +57,9 @@ Features:
 | `bool` | [play_aggro_voice](#method-play-aggro-voice)() |
 | `bool` | [play_jump_start_voice](#method-play-jump-start-voice)() |
 | `bool` | [play_jump_end_voice](#method-play-jump-end-voice)() |
-| `bool` | [play_sound_stream](#method-play-sound-stream)( `stream: AudioStream, volume_db: float = 0.0` ) |
-| `bool` | [play_effect](#method-play-effect)( `sound: AudioStream, exclusive: bool = false, volume_db: float = 0.0, pitch_scale: float = 1.0, max_distance: float = 20.0, unit_size: float = 10.0` ) |
+| `bool` | [play_sound_stream](#method-play-sound-stream)( `stream: AudioStream, volume_db: float = 0.0, variation: SoundVariation = null, kind: String = "", list_key: String = ""` ) |
+| `bool` | [play_selection_stream](#method-play-selection-stream)( `selection: SFXSelection, stream: AudioStream, volume_db: float = 0.0` ) |
+| `bool` | [play_effect](#method-play-effect)( `sound: AudioStream, exclusive: bool = false, volume_db: float = 0.0, pitch_scale: float = 1.0, max_distance: float = 20.0, unit_size: float = 10.0, variation: SoundVariation = null, kind: String = "", list_key: String = ""` ) |
 | `bool` | [play_sfx_selection](#method-play-sfx-selection)( `sfx_selection: SFXSelection, volume_modifier: float = 0.0` ) |
 | `bool` | [stop_effect](#method-stop-effect)( `sound: AudioStream` ) |
 | `void` | [stop_all_audio](#method-stop-all-audio)() |
@@ -129,15 +130,15 @@ Setup for Entity usage - configures entity-specific audio properties
 
 Setup for Interactable usage - no entity-specific configuration needed
 
-### bool play_motion_audio( surface: String, movement: String ) {#method-play-motion-audio}
+### bool play_motion_audio( surface: String, movement: String, variation: SoundVariation = null ) {#method-play-motion-audio}
 
-Play a motion sound (footsteps, etc.) - Entity only
+Play a motion sound (footsteps, etc.) - Entity only. It varies as the footsteps of the surface (`variation`: its own; else the setting of the list "footsteps/&lt;entity type&gt;/&lt;surface&gt;", else the Footsteps and motion row)
 
-### bool play_entity_voice_audio( action: String, volume: float = -5.0, pitch: float = 1.0 ) {#method-play-entity-voice-audio}
+### bool play_entity_voice_audio( action: String, volume: float = -5.0, pitch: float = 1.0, variation: SoundVariation = null ) {#method-play-entity-voice-audio}
 
-Play an entity voice sound (combat barks: attack, hit, pain, etc.) Requires entity_type and voice_type to be set via setup_for_entity()
+Play an entity voice sound (combat barks: attack, hit, pain, etc.) Requires entity_type and voice_type to be set via setup_for_entity(). It varies as the voice (`variation`: its own; else the setting of the voice's list "voices/&lt;entity type&gt;/&lt;voice&gt;", else the Entity voices row)
 
-### bool play_voice_call( call_name: String, volume: float = -10.0, pitch: float = 1.0, ability: bool = false ) {#method-play-voice-call}
+### bool play_voice_call( call_name: String, volume: float = -10.0, pitch: float = 1.0, ability: bool = false, variation: SoundVariation = null ) {#method-play-voice-call}
 
 Plays a voice call by its name (see VoiceCalls): the call, its older names and the calls it falls back to, the first one the voice has files for. A voice that has none of them is silent (no warning: a voice without a dodge sound is allowed; the Entity Voices editor lists what is missing). `ability` true: a voice sound of an ability, whose name no voice need have, warns when nothing is found
 
@@ -189,17 +190,21 @@ Play a jump start voice
 
 Play a jump end voice
 
-### bool play_sound_stream( stream: AudioStream, volume_db: float = 0.0 ) {#method-play-sound-stream}
+### bool play_sound_stream( stream: AudioStream, volume_db: float = 0.0, variation: SoundVariation = null, kind: String = "", list_key: String = "" ) {#method-play-sound-stream}
 
-Plays a sound stream where this object is (doors and containers use this name)
+Plays a sound stream where this object is (doors and containers use this name). `variation`, `kind` and `list_key`: how it varies (none: exactly as given)
 
-### bool play_effect( sound: AudioStream, exclusive: bool = false, volume_db: float = 0.0, pitch_scale: float = 1.0, max_distance: float = 20.0, unit_size: float = 10.0 ) {#method-play-effect}
+### bool play_selection_stream( selection: SFXSelection, stream: AudioStream, volume_db: float = 0.0 ) {#method-play-selection-stream}
 
-Play an effect sound with various options
+Plays the file a sound selection already picked where this object is, at `volume_db` and pitch 1 as play_sound_stream always did (doors, chests, switches, traps), varied as the selection (its own variation, else its list's, else the row of its kind)
+
+### bool play_effect( sound: AudioStream, exclusive: bool = false, volume_db: float = 0.0, pitch_scale: float = 1.0, max_distance: float = 20.0, unit_size: float = 10.0, variation: SoundVariation = null, kind: String = "", list_key: String = "" ) {#method-play-effect}
+
+Play an effect sound with various options. `variation`, `kind` (a category of the library or a row) and `list_key`: how it varies (none: exactly as given)
 
 ### bool play_sfx_selection( sfx_selection: SFXSelection, volume_modifier: float = 0.0 ) {#method-play-sfx-selection}
 
-Play an SFX selection (for interactables)
+Play an SFX selection (for interactables), varied as the selection (its own variation, else its list's, else the row of its kind)
 
 ### bool stop_effect( sound: AudioStream ) {#method-stop-effect}
 
