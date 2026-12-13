@@ -22,12 +22,19 @@ A **stat** is a number every entity has: Strength, Armor, Critical Strike Rating
 | **Min value** | The value cannot go below this | `0` |
 | **Max value** | The value cannot go above this. `-1` means no limit | `-1` |
 | **Decimal places** | How many decimals are shown (0 to 3), for Float only. The value itself keeps more | `1` |
-| **Display suffix** | Text after the value: `%`, `sec`, `pts` | none |
+| **Display suffix** | Text after the value: `%`, `sec`, `pts`. After points, `%` is only a word: Movement Speed Bonus `10` shows `10%` | none |
+| **Stored 0 to 1 (a chance)** | For a stat that **is** a chance (Critical Strike Chance, Multistrike Chance, Parry Chance, Block Chance). The value is kept from 0 to 1, like [every chance of the toolkit](/advanced/shared-systems/random-numbers), and shown times 100 as a percent: `0.05` shows `5%`. Its default, limits, base values, item bonuses, affix caps and growth are 0 to 1 too, and its budget cost is per 1 %. Ticking it divides the default and the limits by 100. See [Chance stats](#chance-stats) | off |
 | **Allow negative values** | Lets the value go below zero, for debuffs and penalties | off |
 | **Can be on items** | Tick it for the stats that gear and affixes may give (Strength, Armor, Haste...). The item editors only offer these stats when you add a bonus to a piece of equipment or an affix, so the list stays short. A stat already on an item stays in its list | off |
-| **Budget cost per point** (shown when the stat can be on items) | What one point of the stat costs in the stat budget of a [generated item](/basic/items/item-generation#the-budget). `1` = a point costs as much as a point of Strength. `2` = it costs double, so the same budget buys half as many points. Crit rating can cost 2 and Dodge 3 | `1` |
+| **Budget cost per point** (shown when the stat can be on items) | What one point of the stat costs in the stat budget of a [generated item](/basic/items/item-generation#the-budget). `1` = a point costs as much as a point of Strength. `2` = it costs double, so the same budget buys half as many points. Crit rating can cost 2 and Dodge 3. For a chance stat the row reads **Budget cost per 1 %**: at `3`, an item with `0.05` (5 %) spends `15` | `1` |
 
-These are the last two rows of the Value settings. The editor of an item shows the cost of each written bonus next to it ("= 240 budget"). The value of a rolled stat is rounded to whole points for an integer stat and to its decimals for a decimal stat.
+These are the last two rows of the Value settings. The editor of an item shows the cost of each written bonus next to it ("= 240 budget"). The value of a rolled stat is rounded to whole points for an integer stat and to its decimals for a decimal stat; a chance stat rounds at the percent (`0.054` is 5.4 % for one decimal, whole percents for an integer one).
+
+### Chance stats
+
+A stat with **Stored 0 to 1** holds the chance itself: `0.05` is a 5 % chance. The character sheet and tooltips show `5%`, and the editors show the number as it is stored with the percent after it: a field reads `0.05 = 5%`, and typing `0.1` shows `= 10%`. The same goes for the stats table of a class or an NPC, an item's stat bonuses, an affix's cap and a growth entry (`0.001` per level is 0.1 % per level). Its Calculation Trigger Effect passes the value through (**Linear** `1` per point, with a maximum such as `0.75`).
+
+A **rating** stays points and feeds the chance with a Multiplier Effect: Critical Strike Rating adds `0.0005` Critical Strike Chance a point, so 20 points are 1 %. Stats whose `%` is not a chance (damage, speed and gain percents, Critical Strike Damage, Life Steal) stay points.
 
 ## Stat groups
 
@@ -119,9 +126,9 @@ The demo project comes with a TBC-style set of stats. Everything in it is an ord
 | **Armor** that stops a share of physical damage and never reaches 100 % | A Calculation Modifier Effect on **Damage Taken**, Percentage Decrease, [Damage Type](/basic/types-and-groups/damage-types) *Physical*, with a **Hyperbolic** formula (max `100`, K `100`) |
 | **Strength** that adds attack power | A Multiplier Effect with Target Stat *Attack Power*, Add, **Linear** `2` per point. Attack Power itself is a Multiplier Effect on *Weapon Damage* |
 | **Stamina** that adds health | A Pool Modifier Effect on *Health*, property max value, Add, **Linear** `1` per point |
-| **Dodge** | A Calculation Trigger Effect on **Damage Taken** with Trigger Kind **Avoid**, a **Hyperbolic** formula for the chance (max `75`, K `300`) |
-| **Critical Strike Chance** | A Calculation Trigger Effect with a *Critical Strike* tag, a **Linear** chance of `0.01` per point (1 point is 1 %: chances are 0 to 1, the stat's points show as a percent). **Critical Strike Rating** is a Multiplier Effect that adds `0.05` Critical Strike Chance per point behind a **Soft cap** of `400` points |
-| **Accuracy** or **evasion** | A Hit Chance Effect, Side *Accuracy* or *Evasion*, a Linear formula of `0.1`. See [Stat recipes](/basic/entity-stats/stat-recipes#hit-chance) |
+| **Dodge** | A Calculation Trigger Effect on **Damage Taken** with Trigger Kind **Avoid**, a **Hyperbolic** formula for the chance (max `0.75`, K `300`) |
+| **Critical Strike Chance** | A stat with **Stored 0 to 1** and max `1`, and a Calculation Trigger Effect with a *Critical Strike* tag and a **Linear** chance of `1` per point: the stat's value is the chance (`0.05` is 5 %, shown `5%`). **Critical Strike Rating** is a Multiplier Effect that adds `0.0005` Critical Strike Chance per point (20 points are 1 %) behind a **Soft cap** of `400` points |
+| **Accuracy** or **evasion** | A Hit Chance Effect, Side *Accuracy* or *Evasion*, a Linear formula of `0.001` (a tenth of a percent a point). See [Stat recipes](/basic/entity-stats/stat-recipes#hit-chance) |
 | **A mastery** | A Calculation Modifier Effect on Damage Done with **Only these abilities** (or **Only these effects**): the damage of the abilities the stat names goes up. For a talent or a passive, use the [Ability Boost](/basic/abilities-and-effects/effect-types) effect |
 | **Expertise** | A Trigger Rule Effect that changes the rolls of *whoever defends against the owner*, for the tags of kind Avoid, Chance bonus, Linear `-0.0025`. See [Stat recipes](/basic/entity-stats/stat-recipes#expertise) |
 | **Life steal** | A Pool Restoration Effect on *Health*, trigger **damage dealt**, scaling **percent of damage** |

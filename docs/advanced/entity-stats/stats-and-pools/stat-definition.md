@@ -18,6 +18,7 @@ The definition of one stat (Strength, Armor, Haste): its name, color and icon, w
 | `int` | [decimal_places](#prop-decimal-places) | `1  # Only used for FLOAT, and only for display (the value...` |
 | `String` | [display_suffix](#prop-display-suffix) | `""  # "", "%", "sec", "pts", etc.` |
 | `bool` | [allow_negative_values](#prop-allow-negative-values) | `false` |
+| `bool` | [stored_as_fraction](#prop-stored-as-fraction) | `false` |
 | `Array[int]` | [groups](#prop-groups) | `[]` |
 | `bool` | [on_items](#prop-on-items) | `false` |
 | `float` | [budget_cost](#prop-budget-cost) | `1.0` |
@@ -31,6 +32,12 @@ The definition of one stat (Strength, Armor, Haste): its name, color and icon, w
 | `bool` | [is_item_stat](#method-is-item-stat)( `stat: Resource` ) *static* |
 | `bool` | [is_in_group](#method-is-in-group)( `group_id: int` ) |
 | `String` | [format_display_value](#method-format-display-value)( `raw_value: float` ) |
+| `String` | [format_percent](#method-format-percent)( `percent: float, decimals: int` ) *static* |
+| `String` | [get_display_suffix](#method-get-display-suffix)() |
+| `bool` | [is_fraction](#method-is-fraction)() |
+| `float` | [get_display_scale](#method-get-display-scale)() |
+| `float` | [get_value_step](#method-get-value-step)() |
+| `float` | [snap_value](#method-snap-value)( `raw_value: float` ) |
 | `float` | [validate_and_format_value](#method-validate-and-format-value)( `raw_value: float` ) |
 | `String` | [get_value_type_description](#method-get-value-type-description)() |
 | `bool` | [is_percentage_display](#method-is-percentage-display)() |
@@ -88,6 +95,10 @@ Text shown after the value: "", "%", "sec", "pts" ...
 
 Can the value be negative (debuffs, penalties)?
 
+### bool stored_as_fraction = false {#prop-stored-as-fraction}
+
+A chance stat (Critical Strike Chance, Parry, Block, Multistrike): the value is stored 0 to 1 like every chance of the toolkit and shown as a percent (0.05 shows "5%"). Its default, limits, item bonuses, affix caps, base values and growth are 0 to 1 too, and its budget cost is per 1 %. Off: the value is points, shown as they are ("%" after points is only a word: Movement Speed Bonus 10 shows "10%")
+
 *Stat Groups*
 
 ### Array[int] groups = [] {#prop-groups}
@@ -126,7 +137,31 @@ Is the stat in this stat group?
 
 ### String format_display_value( raw_value: float ) {#method-format-display-value}
 
-Format a raw float value according to this stat's display settings
+Format a raw float value according to this stat's display settings. A stat stored 0 to 1 shows value x 100 with the decimals it needs, up to its decimal places (0.05 -&gt; "5%", 0.055 -&gt; "5.5%"); an INTEGER one shows whole percents
+
+### String format_percent( percent: float, decimals: int ) {#method-format-percent}
+
+A percent with at most `decimals` decimals and no trailing zeros: 5 -&gt; "5", 5.5 -&gt; "5.5", 5.25 at 1 decimal -&gt; "5.3"
+
+### String get_display_suffix() {#method-get-display-suffix}
+
+The text after the value: the suffix, or "%" for a stat stored 0 to 1 without one
+
+### bool is_fraction() {#method-is-fraction}
+
+Is the value stored 0 to 1 and shown as a percent (a chance stat)?
+
+### float get_display_scale() {#method-get-display-scale}
+
+The factor between the stored value and the number a player reads: 100 for a stat stored 0 to 1, else 1
+
+### float get_value_step() {#method-get-value-step}
+
+The smallest step of the value in its own units: 1 (or 0.01 = 1 % stored 0 to 1) for INTEGER, the decimal places of the shown number for FLOAT (0.1 for 1 decimal; 0.001 = 0.1 % stored 0 to 1). Rolled item values snap to it
+
+### float snap_value( raw_value: float ) {#method-snap-value}
+
+A value snapped to the step of the stat (see get_value_step), without float noise: 0.0537 of a 1-decimal chance stat is 0.054 (rounded, then divided by a power of ten, so the result is the closest float to the decimal)
 
 ### float validate_and_format_value( raw_value: float ) {#method-validate-and-format-value}
 
@@ -138,7 +173,7 @@ Get human-readable description of the value type
 
 ### bool is_percentage_display() {#method-is-percentage-display}
 
-Check if this stat displays as a percentage (based on suffix)
+Check if this stat displays as a percentage: its suffix is "%", or it is stored 0 to 1 (see is_fraction: only those are shown x 100)
 
 ### float calculate_final_value( instance_data: Dictionary ) {#method-calculate-final-value}
 

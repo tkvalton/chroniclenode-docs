@@ -45,7 +45,7 @@ An item that scales uses `get_effective_stat_bonuses` too: the written `stat_bon
    1. `budget = ItemBudget.total_budget(level, slot_weight, item_multiplier, quality_multiplier)`; `remaining = budget − ItemBudget.base_spent(item, factor)`. The written stats cost `|value| × factor × stat cost`; the written effects cost what `equipment_effect_costs` says.
    2. **Picks** (only with a quality, since a quality holds the counts). With `randomize_stats`: the stat affix pool (`_affix_pool`: all affixes, or the listed ones, that are stat affixes and `fits(item, level, tier)`), then `roll_count` prefixes, suffixes and silent affixes by weight (`_pick_from`: without repeats, never two of one exclusive group; the used groups are shared with the effect picks). With `randomize_effects`: the effect pool and `roll_count(effects_min, effects_max)` affixes of any placement.
    3. **Effects are paid first.** Each effect affix picks its grants (`Affix.pick_grants`); if the total cost is above `remaining` the affix is skipped; otherwise the cost is subtracted and the effect ids are added.
-   4. **Stats share what is left.** Every picked stat grant becomes `{share, cost, cap}` and `ItemBudget.allocate(max(remaining, 0), entries, spread, rng)` gives the points (below). Each value is rounded for its stat (`_round_for_stat`: whole for an integer stat, the stat's decimals otherwise); a value that rounds to 0 is dropped; the same stat from two grants adds up.
+   4. **Stats share what is left.** Every picked stat grant becomes `{share, cost, cap}` and `ItemBudget.allocate(max(remaining, 0), entries, spread, rng)` gives the points (below). Each value is rounded for its stat (`_round_for_stat`, which is `StatDefinition.snap_value`: whole for an integer stat, the stat's decimals otherwise; a chance stat stored 0 to 1 rounds at the percent, `0.001` steps for one decimal); a value that rounds to 0 is dropped; the same stat from two grants adds up.
    5. **Name.** The first prefix and the first suffix among the affixes that gave something (stat affixes in pick order, then effect affixes).
    6. **Sockets.** `roll_count(sockets_min, sockets_max)` picks from `socket_pool`.
 5. **Quality rules.** Each `QualityRule.apply(data, definition, rng)` may change the data.
@@ -57,7 +57,7 @@ An item that scales uses `get_effective_stat_bonuses` too: the written `stat_bon
 `ItemBudget.allocate(budget, grants, spread, rng)`:
 
 1. Each grant gets a weight `share × max(1 + spread × (random × 2 − 1), 0.1)`.
-2. The remaining budget is shared in proportion to the weights; the points of a grant are its slice divided by its `cost` (the stat's budget cost).
+2. The remaining budget is shared in proportion to the weights; the points of a grant are its slice divided by its `cost` (the stat's budget cost; `ItemBudget.stat_cost` is `budget_cost x 100` for a chance stat stored 0 to 1, whose budget cost is per 1 %).
 3. A grant over its `cap` is **held** at the cap; what it did not use is shared again among the grants that are not held. This repeats at most once per grant.
 4. Without caps the spent budget (`Σ points × cost`) equals the budget exactly (before the rounding of each stat).
 

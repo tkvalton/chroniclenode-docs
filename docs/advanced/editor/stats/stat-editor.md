@@ -14,6 +14,7 @@ Unified Stat Editor for managing stat definitions with composable StatEffect sys
 | `Array[StatEffectPropertyEditor]` | [stat_effect_editors](#var-stat-effect-editors) | `[]` |
 | `VBoxContainer` | [budget_box](#var-budget-box) |  |
 | `Label` | [problems_label](#var-problems-label) |  |
+| `CheckBox` | [fraction_check](#var-fraction-check) |  |
 
 ## Methods
 
@@ -38,6 +39,10 @@ Unified Stat Editor for managing stat definitions with composable StatEffect sys
 ### Label problems_label {#var-problems-label}
 
 *No description yet.*
+
+### CheckBox fraction_check {#var-fraction-check}
+
+The "Stored 0 to 1 (a chance)" switch, made in code under the suffix row
 
 ## Method descriptions
 

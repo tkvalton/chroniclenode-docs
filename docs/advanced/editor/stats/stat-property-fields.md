@@ -21,6 +21,10 @@ Every builder adds its rows to `container` and calls `on_changed` (no arguments)
 | | |
 |---|---|
 | `SpinBox` | [add_float](#method-add-float)( `container: Container, label_text: String, value: float, on_changed: Callable, step: float = 0.01` ) *static* |
+| `void` | [fit_stat_spin](#method-fit-stat-spin)( `spin: SpinBox, stat: StatDefinition, limit: bool = false` ) *static* |
+| `void` | [update_stat_spin_hint](#method-update-stat-spin-hint)( `spin: SpinBox` ) *static* |
+| `String` | [percent_text](#method-percent-text)( `stat: StatDefinition, value: float` ) *static* |
+| `String` | [stat_value_text](#method-stat-value-text)( `stat: StatDefinition, value: float` ) *static* |
 | `SpinBox` | [add_int](#method-add-int)( `container: Container, label_text: String, value: int, on_changed: Callable` ) *static* |
 | `CheckBox` | [add_bool](#method-add-bool)( `container: Container, label_text: String, value: bool, on_changed: Callable` ) *static* |
 | `LineEdit` | [add_string](#method-add-string)( `container: Container, label_text: String, value: String, on_changed: Callable` ) *static* |
@@ -44,6 +48,7 @@ Every builder adds its rows to `container` and calls `on_changed` (no arguments)
 
 - `float` **LABEL_WIDTH** = `170.0`
 - `Array[String]` **SKIPPED** = `["script", "resource_local_to_scene", "resource_name", "resource_path"]` - Properties of every resource that are never shown
+- `float` **FRACTION_STEP** = `0.0001` - The step of a box that edits a stat stored 0 to 1 (a chance): 0.0001 is a hundredth of a percent (a SpinBox rounds to its step)
 - `Array[String]` **CATALOG_TYPES** = `["ability", "effect"]` - Databases that are always picked from a catalog (there can be hundreds), and the size from which any other database is
 - `int` **CATALOG_FROM_ENTRIES** = `10`
 - `String` **ID_MULTI_SELECT_SCENE** = `"res://addons/chroniclenode/editor_components/controls/id_multi_select.tscn"` - The scene of the multi select: the picked entries as tags and a searchable list to add from
@@ -61,6 +66,22 @@ The editors give the catalogs to the builders once, so a long list of ids can be
 ### SpinBox add_float( container: Container, label_text: String, value: float, on_changed: Callable, step: float = 0.01 ) {#method-add-float}
 
 `step`: the smallest change the field keeps (a SpinBox rounds its value to the step, so a field for per-point chances, 0 to 1, needs 0.0001)
+
+### void fit_stat_spin( spin: SpinBox, stat: StatDefinition, limit: bool = false ) {#method-fit-stat-spin}
+
+Fits a SpinBox that edits a value of `stat` (a default or a limit, a base value, an item bonus, an affix cap). Every editor field holds the value as it is stored: a stat stored 0 to 1 (a chance: StatDefinition.stored_as_fraction) is edited 0 to 1, with 0.0001 steps and the percent it stands for after the number ("0.05 = 5%"), kept up to date as it changes. Any other stat keeps the box as it is. Call it before the value is set (the step rounds the value). `limit`: a negative number means "no limit" (the max value of a stat)
+
+### void update_stat_spin_hint( spin: SpinBox ) {#method-update-stat-spin-hint}
+
+Redraws the percent after the number of a box fitted by fit_stat_spin (after set_value_no_signal, which sends no signal)
+
+### String percent_text( stat: StatDefinition, value: float ) {#method-percent-text}
+
+A value of a stat stored 0 to 1 as the exact percent, up to 4 decimals ("5%", "0.05%"): the hints of the editors, which must not round a small rate away
+
+### String stat_value_text( stat: StatDefinition, value: float ) {#method-stat-value-text}
+
+A value of a stat for the read-only numbers of the editors (a growth, a total, a template's value): a stat stored 0 to 1 as its exact percent, any other stat as the number to two decimals
 
 ### SpinBox add_int( container: Container, label_text: String, value: int, on_changed: Callable ) {#method-add-int}
 

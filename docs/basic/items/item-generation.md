@@ -36,7 +36,7 @@ budget = (budget of the item level) × (weight of the slot) × (multiplier of th
 | Multiplier of the item | **Budget multiplier** in the item's **Generation** section. A two-handed axe 1.5 | `1` |
 | Budget multiplier of the quality | The [quality](/basic/equipment-definitions/quality#stat-budget). Common 1, Rare 2 ... | `1` |
 
-**Stat cost.** Every [stat](/basic/entity-stats/stats#value-settings) has a **budget cost per point** (default `1`). A stat that costs `2` gets half the points for the same slice: crit rating can cost 2 and dodge 3. This is what makes stats comparable.
+**Stat cost.** Every [stat](/basic/entity-stats/stats#value-settings) has a **budget cost per point** (default `1`). A stat that costs `2` gets half the points for the same slice: crit rating can cost 2 and dodge 3. This is what makes stats comparable. A [chance stat](/basic/entity-stats/stats#chance-stats) (stored 0 to 1) is priced **per 1 %**: Critical Strike Chance at `3` costs `15` for `0.05` (5 %), and its rolled values come in steps of 0.1 % (`0.054`).
 
 **Effect cost.** An [effect](/basic/abilities-and-effects/effects) on an item or an affix has a **fixed budget cost** you write on it (a burn-on-hit proc: `150`). Effects are not scaled by the budget. An effect that costs more than what is left is simply **not rolled**.
 

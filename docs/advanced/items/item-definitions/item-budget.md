@@ -8,7 +8,7 @@ The stat budget of an item: a pool of points that the bonuses of a generated ite
 
 ## Description
 
-`budget = formula(item level) x slot weight x item multiplier x quality multiplier`. The authored stats and effects of the item are paid from it first; the rolled affixes share what is left (stats get a share of the points, each stat costs what its `budget_cost` says; effects have a fixed price). Pure functions: no scene access, so the numbers can be checked headless. See docs/systems/ability-ranks-and-item-generation.md, section 5.
+`budget = formula(item level) x slot weight x item multiplier x quality multiplier`. The authored stats and effects of the item are paid from it first; the rolled affixes share what is left (stats get a share of the points, each stat costs what its `budget_cost` says, per point or per 1 % for a chance stat stored 0 to 1; effects have a fixed price). Pure functions: no scene access, so the numbers can be checked headless. See docs/systems/ability-ranks-and-item-generation.md, section 5.
 
 ## Methods
 
@@ -37,7 +37,7 @@ The weight of the equipment slot an item goes in (the highest of the slots that 
 
 ### float stat_cost( stat_id: int ) {#method-stat-cost}
 
-The budget cost of one point of a stat (the stat's `budget_cost`; 1 when the stat is unknown)
+The budget cost of one unit of a stat's stored value: the stat's `budget_cost` for a point; for a stat stored 0 to 1 (a chance) `budget_cost` is the price of 1 %, so a whole 1.0 costs 100 times it (0.05 crit at 3 per 1 % costs 15, as 5 points at 3 did). 1 when the stat is unknown
 
 ### float base_spent( item_definition: ItemDefinitionEquipment, factor: float = 1.0 ) {#method-base-spent}
 

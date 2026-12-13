@@ -33,6 +33,8 @@ var index: int = RandomStream.world().weighted_index([1.0, 3.0, 0.0])   # 1 thre
 RandomStream.combat().shuffle(targets)
 ```
 
+Chance **stats** follow the same scale: Critical Strike, Multistrike, Parry and Block Chance store `0.05` for a 5 % chance and show `5%` ([Chance stats](/basic/entity-stats/stats#chance-stats)), so `crit_chance` above can be the stat's value as it is.
+
 | Function | What it does |
 |---|---|
 | `chance(p)` | True with a probability from 0 to 1 (0.25 is 25 %). 0 or less is never, 1 or more is always |
