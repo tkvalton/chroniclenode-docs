@@ -29,7 +29,7 @@ SFX_CATEGORIES lists the categories (music, ambience, UI, voices, voicelines, fo
 | `AudioStream` | [get_random_sfx_audio](#method-get-random-sfx-audio)( `category: String, type: String` ) *static* |
 | `AudioStream` | [get_specific_sfx_audio](#method-get-specific-sfx-audio)( `category: String, type: String, file_name: String` ) *static* |
 | `AudioStream` | [get_random_footsteps_audio](#method-get-random-footsteps-audio)( `entity_type: String, surface: String, movement: String` ) *static* |
-| `AudioStream` | [get_random_voice_audio](#method-get-random-voice-audio)( `entity_type: String, voice_variant: String, action: String` ) *static* |
+| `AudioStream` | [get_random_voice_audio](#method-get-random-voice-audio)( `entity_type: String, voice_variant: String, action: String, speaker: Variant = null` ) *static* |
 | `Array[String]` | [get_available_footstep_entities](#method-get-available-footstep-entities)() *static* |
 | `Array[String]` | [get_available_surfaces](#method-get-available-surfaces)( `entity_type: String` ) *static* |
 | `Array[String]` | [get_available_movements](#method-get-available-movements)( `entity_type: String, surface: String` ) *static* |
@@ -130,9 +130,9 @@ Get specific audio file by name from SFX category
 
 Get random footsteps audio
 
-### AudioStream get_random_voice_audio( entity_type: String, voice_variant: String, action: String ) {#method-get-random-voice-audio}
+### AudioStream get_random_voice_audio( entity_type: String, voice_variant: String, action: String, speaker: Variant = null ) {#method-get-random-voice-audio}
 
-Get random voice audio
+Get random voice audio (`speaker`: who speaks, for the state of the voice pick style of the Gameplay Config)
 
 ### Array[String] get_available_footstep_entities() {#method-get-available-footstep-entities}
 

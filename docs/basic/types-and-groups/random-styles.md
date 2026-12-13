@@ -65,9 +65,11 @@ Under a chance style the field shows the **real average chance**: how often the 
 | **Scatter style** of a group formation | Placement | The encounter reactions of a placed NPC group |
 | **Placement style** of the Area: random targets effect | Placement | Abilities & Effects > Effects |
 | **Dropped items placement style** | Placement | Game Settings > Gameplay Config > Items & Inventory > Dropped Items |
-| **Chance Style** of a stat's trigger (critical strike, multistrike, dodge, parry, block); the **Crit PRD** preset is made for the critical strike | Chance | Entity Stats, the stat's Calculation Trigger Effect, under "How much" |
+| **Chance Style** of a stat's trigger (critical strike, multistrike, dodge, parry, block); the **Crit PRD** preset is made for the critical strike (the demo's Critical Strike Chance uses it) | Chance | Entity Stats, the stat's Calculation Trigger Effect, under "How much" |
 | **Hit chance style**, **Glancing chance style** | Chance | Game Settings > Gameplay Config > Combat > Hit Rules |
 | **Weapon damage style** (a weapon hit between its least and most damage) | Value | Game Settings > Gameplay Config > Combat > Damage Results |
+| **Durability loss chance style** | Chance | Game Settings > Gameplay Config > Items & Inventory > Durability |
+| **Death item loss chance style** | Chance | Game Settings > Gameplay Config > Combat > Death & Revival |
 | **Sound pick style** (a random sound file: ability sounds, footsteps), **Voiceline pick style** (a random voiceline of a character) | Pick | Game Settings > Gameplay Config > General > Voices |
 | **Reflect chance style** of an Ability Reflect effect; **Base success chance style** of a lockpick or pickpocket effect | Chance | Abilities & Effects > Effects |
 | **Spread style** of an amount (damage, healing, stat modifier effects) | Value | Abilities & Effects > Effects, the amount |
@@ -94,7 +96,7 @@ A style chosen in a field belongs to that field: its settings are kept there. To
 
 A field that picks a preset **refers** to it: change the preset and every field that uses it changes. **Used by** lists them. To change one place only, click **Copy here to change it** in the field: it gets a copy with its own settings.
 
-The demo project has three presets: **Crit PRD** (True PRD for critical strikes and procs), **Rare drop pity** (a pity timer for rare loot lines) and **Bark no-repeat** (an NPC never says the same line twice in a row).
+The demo project has three presets: **Crit PRD** (True PRD for critical strikes and procs; the Critical Strike Chance stat's trigger uses it), **Rare drop pity** (a pity timer for rare loot lines) and **Bark no-repeat** (an NPC never says the same line twice in a row).
 
 ## Example: a rare drop that never takes too long
 

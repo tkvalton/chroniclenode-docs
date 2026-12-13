@@ -23,7 +23,7 @@ src/data/audio/entity_voices/
 - A **voice** is one of them: *Male_01*, *Orc_Grunt*. The NPC or character editor's **Voice audio** setting picks the kind and the voice.
 - A **call** is a folder named for what happens. Put several files in it for variety.
 
-Which file of a call plays is random. **Gameplay Config > General > Voices > Voice pick style** (a [pick style](/basic/types-and-groups/random-styles)) changes how: none = any file each time, the same may come twice in a row; *No repeats* (or the demo preset *Bark no-repeat*) = never the last one or two; *Shuffle bag* = every file before any comes again. Each entity keeps its own, per call.
+Which file of a call plays is random. **Gameplay Config > General > Voices > Voice pick style** (a [pick style](/basic/types-and-groups/random-styles)) changes how: none = any file each time, the same may come twice in a row; *No repeats* (or the demo preset *Bark no-repeat*) = never the last one or two; *Shuffle bag* = every file before any comes again. Each entity keeps its own, per call. The same style picks the file when a voice comes straight from the library (the character creation preview, an ability's entity voice sound): each speaker keeps its own there too.
 
 ## The calls
 

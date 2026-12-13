@@ -18,6 +18,7 @@ The **Combat** category of the [Gameplay Config](/basic/game-settings/gameplay-c
 | **Death equipment loss** | The same for the **equipment the player wears**: Keep, Drop (taken off and dropped around the body) or Destroy | Keep |
 | **Death durability loss** | The share of its maximum durability that every worn piece loses on death (`0.25` = a quarter). Needs [durability](/basic/items/durability) on | `0` |
 | **Death item loss chance** | The share of the stacks in the bag and of the pieces of equipment that are lost (`1` = all of them, `0.25` = about a quarter). Key items are never lost | `1` |
+| **Death item loss chance style** | How that chance is rolled for each stack and piece, a [chance style](/basic/types-and-groups/random-styles): none = each on its own; a *Streak breaker* = a player is not spared for too many deaths in a row. Each character keeps its own | none |
 
 ### Threat
 

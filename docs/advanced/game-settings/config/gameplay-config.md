@@ -79,6 +79,7 @@ Configuration for gameplay rules and mechanics
 | `DurabilityMode` | [durability_mode](#prop-durability-mode) | `DurabilityMode.OFF` |
 | `float` | [durability_loss_per_hit](#prop-durability-loss-per-hit) | `1.0` |
 | `float` | [durability_loss_chance](#prop-durability-loss-chance) | `1.0` |
+| `ChanceStyle` | [durability_loss_chance_style](#prop-durability-loss-chance-style) |  |
 | `bool` | [durability_one_piece_per_hit](#prop-durability-one-piece-per-hit) | `false` |
 | `BrokenBehavior` | [durability_broken_behavior](#prop-durability-broken-behavior) | `BrokenBehavior.NO_EFFECT` |
 | `float` | [durability_repair_cost_multiplier](#prop-durability-repair-cost-multiplier) | `0.25` |
@@ -141,6 +142,7 @@ Configuration for gameplay rules and mechanics
 | `DeathItemLoss` | [death_item_loss](#prop-death-item-loss) | `DeathItemLoss.KEEP` |
 | `DeathItemLoss` | [death_equipment_loss](#prop-death-equipment-loss) | `DeathItemLoss.KEEP` |
 | `float` | [death_item_loss_chance](#prop-death-item-loss-chance) | `1.0` |
+| `ChanceStyle` | [death_item_loss_chance_style](#prop-death-item-loss-chance-style) |  |
 | `float` | [death_durability_loss](#prop-death-durability-loss) | `0.0` |
 | `bool` | [use_threat_system](#prop-use-threat-system) | `true` |
 | `float` | [heal_threat_multiplier](#prop-heal-threat-multiplier) | `0.5` |
@@ -735,6 +737,10 @@ How much durability a piece loses in a hit (multiplied by the loss multiplier of
 
 The chance that a piece wears in a hit (1 = every hit)
 
+### ChanceStyle durability_loss_chance_style {#prop-durability-loss-chance-style}
+
+How the durability loss chance is rolled: none = each piece in each hit on its own (as before); a pity timer = a long run of hits without wear raises the chance. Each character keeps its own state
+
 ### bool durability_one_piece_per_hit = false {#prop-durability-one-piece-per-hit}
 
 When a character takes damage only one random piece of its equipment wears, not all of them
@@ -1018,6 +1024,10 @@ What happens to the equipment a player who dies wears: kept, taken off and dropp
 ### float death_item_loss_chance = 1.0 {#prop-death-item-loss-chance}
 
 What share of the stacks in the bag, and of the pieces of equipment, is lost on death (1 = all of them)
+
+### ChanceStyle death_item_loss_chance_style {#prop-death-item-loss-chance-style}
+
+How the death item loss chance is rolled for each stack and piece: none = each on its own (as before); a streak breaker = no death without a loss for too long. Each character keeps its own state
 
 ### float death_durability_loss = 0.0 {#prop-death-durability-loss}
 

@@ -90,7 +90,7 @@ If an animation calls for a footstep itself (a *Call Method* track on the walk o
 
 | Field | What it does | Default |
 |---|---|---|
-| **Voice pick style** | How an entity's [voice](/basic/audio/entity-voices) picks the file of a call, a [pick style](/basic/types-and-groups/random-styles): none = any file each time; *No repeats* = never the last one; *Shuffle bag* = every file before any comes again. Each entity keeps its own, per call | none |
+| **Voice pick style** | How an entity's [voice](/basic/audio/entity-voices) picks the file of a call, a [pick style](/basic/types-and-groups/random-styles): none = any file each time; *No repeats* = never the last one; *Shuffle bag* = every file before any comes again. Also used for a voice file taken straight from the library. Each entity keeps its own, per call | none |
 | **Sound pick style** | How a random sound file is picked (the sounds of an ability or an effect, the footsteps of a surface, the old track list of a sound layer), a [pick style](/basic/types-and-groups/random-styles): none = any file each time; *No repeats* = never the last one. Each list of sounds keeps its own | none |
 | **Voiceline pick style** | How a random voiceline of a character is picked (a voiceline played without a file name): none = any line each time; *No repeats* = never the last one. Each speaker keeps its own, per character | none |
 
@@ -153,6 +153,7 @@ Equipment that wears out: see [Durability](/basic/items/durability) for how it w
 | **Durability mode** | **Off**, or **On hits**: weapons lose durability when their wearer deals damage, the rest of the equipment when it takes damage | Off |
 | **Durability loss per hit** | How much a piece loses in a hit (times the loss multiplier of its slot) | `1` |
 | **Durability loss chance** | The chance a piece wears in a hit | `1` |
+| **Durability loss chance style** | How that chance is rolled, a [chance style](/basic/types-and-groups/random-styles): none = each piece in each hit on its own; a *Pity timer* = no long run of hits without wear. Each character keeps its own | none |
 | **Durability one piece per hit** | Only one random piece wears when its wearer takes damage | off |
 | **Durability broken behavior** | A piece at 0: **No effect** (stays on, gives nothing until repaired), **Unequip** (into the bag) or **Destroy** | No effect |
 | **Durability repair cost multiplier** | The price of a repair: vendor value × share missing × this | `0.25` |

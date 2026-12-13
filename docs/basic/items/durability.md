@@ -25,6 +25,7 @@ An item gets its durability **the first time it is worn**: the durability of its
 | **Durability mode** | **Off**, or **On hits** (weapons wear when their wearer deals damage, the rest when it takes damage) | Off |
 | **Durability loss per hit** | How much a piece loses in a hit, multiplied by the loss multiplier of its slot | `1` |
 | **Durability loss chance** | The chance that a piece wears in a hit (`1` = every hit) | `1` |
+| **Durability loss chance style** | How that chance is rolled, a [chance style](/basic/types-and-groups/random-styles): none = each piece in each hit on its own; a *Pity timer* or *Streak breaker* = no long run of hits without wear. Each character keeps its own | none |
 | **Durability one piece per hit** | When a character takes damage only one random piece wears, not all of them | off |
 | **Durability broken behavior** | What a piece that reaches 0 does ([below](#a-broken-piece)) | No effect |
 | **Durability repair cost multiplier** | What a vendor charges: the vendor value of the item × the share that is missing × this | `0.25` |

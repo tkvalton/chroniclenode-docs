@@ -32,7 +32,7 @@ An item that has no `max_durability` key has no durability: it never wears.
 
 ## A hit
 
-`Durability.wear_from_hit(result)` runs for every hit that `CombatManager` announces and that is `is_hit()` (an avoided, immune or redirected hit is not), is the first of its chain (`chain_depth == 0`) and, for the attacker, dealt damage (`done > 0`), for the target took it (`taken > 0`). Only a `Player` wears. For each worn piece: it must have durability and not be broken, its slot must wear on that side (`wears_on_damage_dealt()` for the attacker, `wears_on_damage_taken()` for the target), a roll against *Durability loss chance* must pass, and then `lose(item, per_hit * slot multiplier)` runs. With *one piece per hit* the taking side picks one random candidate first.
+`Durability.wear_from_hit(result)` runs for every hit that `CombatManager` announces and that is `is_hit()` (an avoided, immune or redirected hit is not), is the first of its chain (`chain_depth == 0`) and, for the attacker, dealt damage (`done > 0`), for the target took it (`taken > 0`). Only a `Player` wears. For each worn piece: it must have durability and not be broken, its slot must wear on that side (`wears_on_damage_dealt()` for the attacker, `wears_on_damage_taken()` for the target), a roll against *Durability loss chance* must pass (with `ChanceStyle.roll_with` and the *Durability loss chance style*, a state per character through `GameplayConfig.style_state`; none rolls as before), and then `lose(item, per_hit * slot multiplier)` runs. With *one piece per hit* the taking side picks one random candidate first.
 
 ## Breaking
 
