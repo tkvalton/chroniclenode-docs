@@ -12,6 +12,7 @@ Definition of a crafting school (Blacksmithing, Tailoring, Alchemy, etc.) Contai
 |---|---|---|
 | `Color` | [color](#prop-color) | `Color.WHITE` |
 | `ProgressionMode` | [progression_mode](#prop-progression-mode) | `ProgressionMode.POINTS` |
+| `ChanceStyle` | [skill_up_style](#prop-skill-up-style) |  |
 | `CalculationFormula` | [level_cost_formula](#prop-level-cost-formula) |  |
 | `int` | [max_skill_level](#prop-max-skill-level) | `100` |
 | `int` | [base_skill_point_cost](#prop-base-skill-point-cost) | `10` |
@@ -53,6 +54,10 @@ Color theme for UI elements related to this school
 ### ProgressionMode progression_mode = ProgressionMode.POINTS {#prop-progression-mode}
 
 How a craft raises the skill: points that fill a bar, or a chance of a skill-up
+
+### ChanceStyle skill_up_style {#prop-skill-up-style}
+
+Skill-ups mode: how the chance of a skill-up is rolled. None = each craft on its own (as before); a pity timer = a long run of crafts without a skill-up raises the chance. Each crafter keeps its own state
 
 ### CalculationFormula level_cost_formula {#prop-level-cost-formula}
 

@@ -39,7 +39,7 @@ These fields are at the bottom of the right column, under **Learning and skill**
 
 | | **Points** | **Skill-ups** |
 |---|---|---|
-| A craft gives | Points towards the next level. A recipe's **Skill points per craft** is what it gives | A **chance** to go up one level at once |
+| A craft gives | Points towards the next level. A recipe's **Skill points per craft** is what it gives | A **chance** to go up one level at once (rolled with the school's **Skill-up chance style**, a [chance style](/basic/types-and-groups/random-styles): none = each craft on its own) |
 | The cost of a level | The cost formula, or the straight price | None: the level is the skill |
 | What a recipe's range does | Its factor (0 to 1) multiplies the points. Half the range left = half the points (the part of a point that is left is kept for the next craft) | Its factor is the **chance** of the skill-up. At the start of its range a craft is a sure skill-up, at its grey level it never is |
 | At the cap of the tier, or the highest level | Nothing is gained | Nothing is gained |

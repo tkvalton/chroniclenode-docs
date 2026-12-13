@@ -16,6 +16,7 @@ A collection of tracks that play one after the other: the music of a world, a zo
 | `Array[AlbumTrack]` | [tracks](#prop-tracks) | `[]` |
 | `float` | [gap_min](#prop-gap-min) | `0.0` |
 | `float` | [gap_max](#prop-gap-max) | `0.0` |
+| `ValueStyle` | [gap_style](#prop-gap-style) |  |
 | `bool` | [loop_album](#prop-loop-album) | `true` |
 | `float` | [volume_db](#prop-volume-db) | `0.0` |
 | `float` | [fade_seconds](#prop-fade-seconds) | `-1.0` |
@@ -27,7 +28,7 @@ A collection of tracks that play one after the other: the music of a world, a zo
 |---|---|
 | `PackedStringArray` | [get_paths](#method-get-paths)() |
 | `AlbumCursor` | [make_cursor](#method-make-cursor)( `rng: RandomNumberGenerator` ) |
-| `float` | [roll_gap](#method-roll-gap)( `rng: RandomNumberGenerator` ) |
+| `float` | [roll_gap](#method-roll-gap)( `rng: RandomNumberGenerator, state: Dictionary = {}` ) |
 | `PackedStringArray` | [validate](#method-validate)() |
 
 ## Enumerations
@@ -74,6 +75,10 @@ The silence between two tracks, in seconds (a random time between the two; 0 = t
 
 *No description yet.*
 
+### ValueStyle gap_style {#prop-gap-style}
+
+How the silence spreads between the two times: none = each time as likely; Bell curve = mostly the middle. Each player of the album keeps its own
+
 ### bool loop_album = true {#prop-loop-album}
 
 When every track has played, start again (on) or stop (off: the music of the place below takes over)
@@ -100,9 +105,9 @@ The files of the album (the ones that have a path)
 
 A cursor that picks the tracks of this album one by one
 
-### float roll_gap( rng: RandomNumberGenerator ) {#method-roll-gap}
+### float roll_gap( rng: RandomNumberGenerator, state: Dictionary = &#123;&#125; ) {#method-roll-gap}
 
-The silence before the next track, picked now (seconds)
+The silence before the next track, picked now (seconds). `state`: the player's state of the gap style (kept by the caller, one per player)
 
 ### PackedStringArray validate() {#method-validate}
 

@@ -11,12 +11,14 @@ A table of weathers for a place that has a weather of its own, not the same all 
 | | | |
 |---|---|---|
 | `Array[WeatherTableEntry]` | [entries](#prop-entries) | `[]` |
+| `PickStyle` | [pick_style](#prop-pick-style) |  |
 
 ## Methods
 
 | | |
 |---|---|
-| `WeatherTableEntry` | [pick](#method-pick)( `rng: RandomNumberGenerator = null` ) |
+| `WeatherTableEntry` | [pick](#method-pick)( `rng: RandomNumberGenerator = null, user: Variant = null` ) |
+| `void` | [reset_style_states](#method-reset-style-states)( `user: Variant = null` ) |
 | `float` | [chance_of](#method-chance-of)( `entry: WeatherTableEntry` ) |
 | `PackedStringArray` | [validate](#method-validate)() |
 
@@ -26,11 +28,19 @@ A table of weathers for a place that has a weather of its own, not the same all 
 
 The lines of the table
 
+### PickStyle pick_style {#prop-pick-style}
+
+How the next line is picked: none = by weight, each pick on its own (the same weather may come again and again); No repeats = never one of the last weathers; Shuffle bag = every line by its weight before any comes again. Each place that uses the table (the world, a zone) keeps its own
+
 ## Method descriptions
 
-### WeatherTableEntry pick( rng: RandomNumberGenerator = null ) {#method-pick}
+### WeatherTableEntry pick( rng: RandomNumberGenerator = null, user: Variant = null ) {#method-pick}
 
-Picks a line by weight (null when the table has no line that can come up). Without a generator it rolls on the world stream
+Picks a line by weight (null when the table has no line that can come up). Without a generator it rolls on the world stream. `user` is the place that picks (a pick style keeps one state per place)
+
+### void reset_style_states( user: Variant = null ) {#method-reset-style-states}
+
+Forgets the pick states of one place (or of all)
 
 ### float chance_of( entry: WeatherTableEntry ) {#method-chance-of}
 

@@ -15,6 +15,7 @@ It is an interception, not a reaction: when an ability is about to apply its eff
 | | | |
 |---|---|---|
 | `float` | [reflect_chance](#prop-reflect-chance) | `1.0` |
+| `ChanceStyle` | [reflect_chance_style](#prop-reflect-chance-style) |  |
 | `int` | [charges](#prop-charges) | `1` |
 | `Array[int]` | [ability_schools](#prop-ability-schools) | `[]` |
 | `bool` | [only_hostile](#prop-only-hostile) | `true` |
@@ -25,6 +26,7 @@ It is an interception, not a reaction: when an ability is about to apply its eff
 |---|---|
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
 | `bool` | [try_reflect](#method-try-reflect)( `effect_instance: EffectInstance, ability: AbilityInstance` ) |
+| `bool` | [roll_reflect](#method-roll-reflect)( `effect_instance: EffectInstance` ) |
 | `String` | [get_effect_description](#method-get-effect-description)() |
 | `String` | [get_editor_description](#method-get-editor-description)() |
 
@@ -35,6 +37,10 @@ It is an interception, not a reaction: when an ability is about to apply its eff
 ### float reflect_chance = 1.0 {#prop-reflect-chance}
 
 Chance (0 to 1: 0.25 = 25 %) that a qualifying ability is reflected
+
+### ChanceStyle reflect_chance_style {#prop-reflect-chance-style}
+
+How the reflect chance is rolled: none = each ability on its own (as before); a pity timer or True PRD = fewer long runs without a reflect. Each ward keeps its own
 
 ### int charges = 1 {#prop-charges}
 
@@ -57,6 +63,10 @@ What the effect does to its target when it is applied.
 ### bool try_reflect( effect_instance: EffectInstance, ability: AbilityInstance ) {#method-try-reflect}
 
 Does this ward reflect this ability? Rolls the chance and uses a charge (the ward ends with the last one)
+
+### bool roll_reflect( effect_instance: EffectInstance ) {#method-roll-reflect}
+
+The reflect roll of one ward: the reflect chance style with the ward's state (none: exactly the old roll on the combat stream)
 
 ### String get_effect_description() {#method-get-effect-description}
 

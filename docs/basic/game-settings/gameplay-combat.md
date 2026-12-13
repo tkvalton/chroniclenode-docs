@@ -38,6 +38,7 @@ The **Combat** category of the [Gameplay Config](/basic/game-settings/gameplay-c
 | **Zero damage counts as a hit** | A hit that armor or block reduced to 0 still triggers on-hit effects and shows "0" | on |
 | **Minimum damage** | The smallest damage a landed hit can end with. `0` = armor can reduce a hit to nothing | `0` |
 | **Round damage** | Round the final damage to whole numbers | off |
+| **Weapon damage style** | How a weapon hit's damage spreads between the weapon's least and most damage, a [value style](/basic/types-and-groups/random-styles): none = every amount as likely; *Bell curve* = mostly the middle; *Dice*. Each entity keeps its own | none |
 
 ### Combat log
 

@@ -37,6 +37,7 @@ It works only while a player is near (the activation radius) and never makes som
 | `int` | [get_alive_count](#method-get-alive-count)() |
 | `void` | [tick](#method-tick)( `seconds: float` ) |
 | `bool` | [conditions_met](#method-conditions-met)() |
+| `bool` | [uses_placement_style](#method-uses-placement-style)() |
 | `Vector2i` | [chunk_of](#method-chunk-of)( `x: float, z: float` ) *static* |
 | `int` | [get_chunk_slot_count](#method-get-chunk-slot-count)( `chunk: Vector2i` ) |
 | `Array[Vector2i]` | [get_active_chunks](#method-get-active-chunks)() |
@@ -131,6 +132,10 @@ One look at the slots: what went away starts its wait, what waited long enough c
 ### bool conditions_met() {#method-conditions-met}
 
 Do the conditions of the spawner hold now: the hours of the game clock, the weather and the conditions of its Event (all that are set). A spawner with no conditions always works.
+
+### bool uses_placement_style() {#method-uses-placement-style}
+
+Does the placement style of the record spread the places? Only a Volume spawner of a round shape (a sphere, a cylinder, a capsule): a box takes an even point of its rectangle, whatever the style (the Unique Object panel shows the field only when this is true)
 
 ### Vector2i chunk_of( x: float, z: float ) {#method-chunk-of}
 

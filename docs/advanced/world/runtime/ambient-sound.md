@@ -18,7 +18,9 @@ Put it in the world with the **Sound** entry of the Add Object palette and choos
 | `bool` | [loop](#prop-loop) | `true` |
 | `float` | [delay_min](#prop-delay-min) | `0.0` |
 | `float` | [delay_max](#prop-delay-max) | `0.0` |
+| `ValueStyle` | [delay_style](#prop-delay-style) |  |
 | `float` | [pitch_variation](#prop-pitch-variation) | `0.0` |
+| `ValueStyle` | [pitch_style](#prop-pitch-style) |  |
 | `String` | [sound_name](#prop-sound-name) | `""` |
 
 ## Methods
@@ -27,6 +29,8 @@ Put it in the world with the **Sound** entry of the Add Object palette and choos
 |---|---|
 | `AmbientSound` | [make](#method-make)( `parent: Node, audio: AudioStream, world_position: Vector3, p_name: String = "", p_loop: bool = true` ) *static* |
 | `void` | [fade_out_and_free](#method-fade-out-and-free)( `seconds: float` ) |
+| `float` | [next_delay](#method-next-delay)() |
+| `float` | [next_pitch_offset](#method-next-pitch-offset)() |
 
 ## Property descriptions
 
@@ -46,9 +50,17 @@ The silence before the sound plays again, in seconds: a random time between the 
 
 *No description yet.*
 
+### ValueStyle delay_style {#prop-delay-style}
+
+How the silence spreads between the two times: none = each time as likely; Bell curve = mostly the middle (few very short or very long pauses)
+
 ### float pitch_variation = 0.0 {#prop-pitch-variation}
 
 Each play is higher or lower in pitch by a random amount up to this (0 = always the same pitch; 0.1 = up to 10 percent either way)
+
+### ValueStyle pitch_style {#prop-pitch-style}
+
+How the pitch spreads between the two ends: none = each pitch as likely; Bell curve = mostly near the base pitch
 
 ### String sound_name = "" {#prop-sound-name}
 
@@ -63,4 +75,12 @@ Makes one: a node at a place, playing a stream (used by the Spawn Sound action).
 ### void fade_out_and_free( seconds: float ) {#method-fade-out-and-free}
 
 Fades the sound out over some seconds and takes the node out of the world
+
+### float next_delay() {#method-next-delay}
+
+The silence before the next play: the delay style between the two times (none: an even time, as before)
+
+### float next_pitch_offset() {#method-next-pitch-offset}
+
+The change of pitch of the next play, -pitch_variation to +pitch_variation: the pitch style (none: an even change, as before)
 

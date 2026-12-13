@@ -95,7 +95,7 @@ How the random places are spread in a round area (sphere, cylinder): none = anyw
 
 ### float position_spread_radius = 1.0 {#prop-position-spread-radius}
 
-Random spread around selected positions
+Random spread around selected positions (spread by the placement style too: Poisson-disk spacing keeps the offsets apart)
 
 ### bool avoid_obstacles = true {#prop-avoid-obstacles}
 

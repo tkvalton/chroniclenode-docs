@@ -20,6 +20,7 @@ LootTable Editor - handles loot table definitions using the unified ResourceEdit
 
 | | |
 |---|---|
+| `Array[Dictionary]` | [preview_drops](#method-preview-drops)( `loot_table: LootTable, level: int, count: int, rng: RandomStream = null` ) *static* |
 | `LootTable` | [get_current_loot_table](#method-get-current-loot-table)() |
 | `void` | [set_current_loot_table](#method-set-current-loot-table)( `loot_table: LootTable` ) |
 
@@ -46,6 +47,10 @@ LootTable Editor - handles loot table definitions using the unified ResourceEdit
 *No description yet.*
 
 ## Method descriptions
+
+### Array[Dictionary] preview_drops( loot_table: LootTable, level: int, count: int, rng: RandomStream = null ) {#method-preview-drops}
+
+The drops of `count` test rolls of a table at an item level, as the editor's test shows them: on a private generator (`rng`; a random one when null), so the game's loot stream does not move, and for a private looter, so the style states of the game ("no looter" included) are not used and each test starts its streaks and bags again (the preview's states are forgotten after)
 
 ### LootTable get_current_loot_table() {#method-get-current-loot-table}
 

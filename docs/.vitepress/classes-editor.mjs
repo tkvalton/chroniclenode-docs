@@ -1955,6 +1955,12 @@ export const groups = [
         "file": "editor_components/utility/build_size_report.gd"
       },
       {
+        "name": "ChanceField",
+        "base": "RefCounted",
+        "path": "addons\\chroniclenode\\editor_components\\utility\\chance_field.gd",
+        "file": "editor_components/utility/chance_field.gd"
+      },
+      {
         "name": "DialogManager",
         "base": "Node",
         "path": "addons\\chroniclenode\\editor_components\\managers\\dialog_manager.gd",
@@ -2003,6 +2009,12 @@ export const groups = [
         "file": "editor_components/utility/interactable_scene_creator.gd"
       },
       {
+        "name": "ParamFields",
+        "base": "RefCounted",
+        "path": "addons\\chroniclenode\\editor_components\\utility\\param_fields.gd",
+        "file": "editor_components/utility/param_fields.gd"
+      },
+      {
         "name": "PopupLibrary",
         "base": "RefCounted",
         "path": "addons\\chroniclenode\\editor_components\\utility\\popup_library.gd",
@@ -2019,6 +2031,12 @@ export const groups = [
         "base": "RefCounted",
         "path": "addons\\chroniclenode\\editor_components\\utility\\property_selector_registry.gd",
         "file": "editor_components/utility/property_selector_registry.gd"
+      },
+      {
+        "name": "RangeHint",
+        "base": "RefCounted",
+        "path": "addons\\chroniclenode\\editor_components\\utility\\range_hint.gd",
+        "file": "editor_components/utility/range_hint.gd"
       },
       {
         "name": "ResourceManager",

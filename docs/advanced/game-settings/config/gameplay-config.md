@@ -29,6 +29,8 @@ Configuration for gameplay rules and mechanics
 | `float` | [footprint_view_distance](#prop-footprint-view-distance) | `40.0` |
 | `float` | [footstep_swim_interval](#prop-footstep-swim-interval) | `1.3` |
 | `PickStyle` | [voice_pick_style](#prop-voice-pick-style) |  |
+| `PickStyle` | [sound_pick_style](#prop-sound-pick-style) |  |
+| `PickStyle` | [voiceline_pick_style](#prop-voiceline-pick-style) |  |
 | `bool` | [developer_commands](#prop-developer-commands) | `false` |
 | `bool` | [fog_of_war_enabled](#prop-fog-of-war-enabled) | `true` |
 | `int` | [fog_layers](#prop-fog-layers) | `2` |
@@ -151,6 +153,7 @@ Configuration for gameplay rules and mechanics
 | `bool` | [zero_damage_counts_as_hit](#prop-zero-damage-counts-as-hit) | `true` |
 | `float` | [minimum_damage](#prop-minimum-damage) | `0.0` |
 | `bool` | [round_damage](#prop-round-damage) | `false` |
+| `ValueStyle` | [weapon_damage_style](#prop-weapon-damage-style) |  |
 | `CapacityRule` | [capacity_change_rule](#prop-capacity-change-rule) | `CapacityRule.KEEP_PERCENTAGE` |
 | `CapacityRule` | [level_up_capacity_rule](#prop-level-up-capacity-rule) | `CapacityRule.ADD_GAIN` |
 | `CombatEvent.Detail` | [combat_log_detail](#prop-combat-log-detail) | `CombatEvent.Detail.NORMAL` |
@@ -163,9 +166,11 @@ Configuration for gameplay rules and mechanics
 | `float` | [base_ranged_hit_chance](#prop-base-ranged-hit-chance) | `0.95` |
 | `float` | [minimum_hit_chance](#prop-minimum-hit-chance) | `0.05` |
 | `float` | [maximum_hit_chance](#prop-maximum-hit-chance) | `1.0` |
+| `ChanceStyle` | [hit_chance_style](#prop-hit-chance-style) |  |
 | `LevelGapMode` | [level_gap_mode](#prop-level-gap-mode) | `LevelGapMode.NONE` |
 | `bool` | [glancing_hits_enabled](#prop-glancing-hits-enabled) | `false` |
 | `float` | [glancing_chance](#prop-glancing-chance) | `0.3` |
+| `ChanceStyle` | [glancing_chance_style](#prop-glancing-chance-style) |  |
 | `float` | [glancing_reduction](#prop-glancing-reduction) | `40.0` |
 | `bool` | [glancing_other_effects_apply](#prop-glancing-other-effects-apply) | `true` |
 | `AudioPreloadMode` | [audio_preload_mode](#prop-audio-preload-mode) | `AudioPreloadMode.BACKGROUND` |
@@ -211,6 +216,7 @@ Configuration for gameplay rules and mechanics
 | `void` | [reset_experience_to_defaults](#method-reset-experience-to-defaults)() |
 | `bool` | [has_custom_experience](#method-has-custom-experience)( `level: int` ) |
 | `GameplayConfig` | [create_default](#method-create-default)() *static* |
+| `Dictionary` | [style_state](#method-style-state)( `style_property: StringName, user: Variant` ) |
 | `GameplayConfig` | [get_config](#method-get-config)() *static* |
 | `Array[String]` | [get_input_setup_warnings](#method-get-input-setup-warnings)() |
 
@@ -514,6 +520,14 @@ The time in seconds between two swim sounds (a stroke) while swimming and moving
 ### PickStyle voice_pick_style {#prop-voice-pick-style}
 
 How an entity's voice picks the sound of a call (a bark, an attack shout) from the files it has: none = any file, each time on its own (the same may come twice in a row); No repeats = never the last one; Shuffle bag = every file before any comes again. Each entity keeps its own, per call
+
+### PickStyle sound_pick_style {#prop-sound-pick-style}
+
+How a random sound file is picked from the files of its kind (the sounds of an ability or an effect, the footsteps of a surface) and a track from the old track list of a sound layer: none = any file, each time on its own (the same may come twice in a row); No repeats = never the last one. Each list of sounds keeps its own
+
+### PickStyle voiceline_pick_style {#prop-voiceline-pick-style}
+
+How a random voiceline of a character is picked (a voiceline played without a file name): none = any line, each time on its own; No repeats = never the last one. Each speaker keeps its own, per character
 
 *Developer*
 
@@ -1057,6 +1071,10 @@ Smallest damage a hit that lands can end with (0 = armor can reduce a hit to not
 
 Round the final damage a target takes to whole numbers
 
+### ValueStyle weapon_damage_style {#prop-weapon-damage-style}
+
+How a weapon hit's damage spreads between the weapon's least and most damage: none = every amount as likely (as before); Bell curve = mostly the middle; Dice. Each entity keeps its own state
+
 *Pools*
 
 ### CapacityRule capacity_change_rule = CapacityRule.KEEP_PERCENTAGE {#prop-capacity-change-rule}
@@ -1111,6 +1129,10 @@ The chance to hit never goes below this (0 to 1): a target is never untouchable.
 
 The chance to hit never goes above this (0 to 1): 0.95 = even the most accurate attacker misses one time in twenty. 1 = no limit
 
+### ChanceStyle hit_chance_style {#prop-hit-chance-style}
+
+How the hit roll is made: none = each roll on its own (as before); a pity timer or True PRD = fewer long runs of misses. Each attacker keeps its own state
+
 ### LevelGapMode level_gap_mode = LevelGapMode.NONE {#prop-level-gap-mode}
 
 How the levels of the two entities change the chance to hit. The settings of the mode you choose appear below it
@@ -1122,6 +1144,10 @@ When a hit roll fails, a share of the failures become glancing hits instead of m
 ### float glancing_chance = 0.3 {#prop-glancing-chance}
 
 The share (0 to 1) of the failed hit rolls that become glancing hits. 0.3 = three failures in ten are glancing, seven are misses
+
+### ChanceStyle glancing_chance_style {#prop-glancing-chance-style}
+
+How the glancing roll is made (on the failed hit rolls): none = each roll on its own. Each attacker keeps its own state
 
 ### float glancing_reduction = 40.0 {#prop-glancing-reduction}
 
@@ -1299,9 +1325,13 @@ Check if experience is customized for a level
 
 The config of a project that has none yet: the third person camera with WASD and the mouse
 
+### Dictionary style_state( style_property: StringName, user: Variant ) {#method-style-state}
+
+The state of a user (an attacker, an entity, a weapon) for the style of a property of this config (&#123;&#125; when the property holds no style)
+
 ### GameplayConfig get_config() {#method-get-config}
 
-The gameplay settings of the project (the copy of the running game, else the file).
+*No description yet.*
 
 ### Array[String] get_input_setup_warnings() {#method-get-input-setup-warnings}
 

@@ -15,6 +15,7 @@ One line of a spawn table: **what** can appear (an NPC, an interactable, a dropp
 | `int` | [target_id](#prop-target-id) | `0` |
 | `int` | [level_min](#prop-level-min) | `0` |
 | `int` | [level_max](#prop-level-max) | `0` |
+| `ValueStyle` | [level_style](#prop-level-style) |  |
 | `int` | [group_min](#prop-group-min) | `1` |
 | `int` | [group_max](#prop-group-max) | `1` |
 | `ValueStyle` | [group_style](#prop-group-style) |  |
@@ -85,6 +86,10 @@ The lowest level an NPC of this line appears at (0 = the level of its definition
 ### int level_max = 0 {#prop-level-max}
 
 The highest level (never under the lowest; 0 = the level of its definition)
+
+### ValueStyle level_style {#prop-level-style}
+
+How the level spreads between the lowest and the highest: none = every level as likely; Bell curve = mostly the middle (few very weak or very strong ones)
 
 ### int group_min = 1 {#prop-group-min}
 

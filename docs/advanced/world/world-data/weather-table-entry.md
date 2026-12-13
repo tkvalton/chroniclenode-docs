@@ -14,13 +14,15 @@ One line of a weather table: a weather (or a clear sky) with how likely it is an
 | `float` | [weight](#prop-weight) | `1.0` |
 | `float` | [min_minutes](#prop-min-minutes) | `5.0` |
 | `float` | [max_minutes](#prop-max-minutes) | `15.0` |
+| `ValueStyle` | [duration_style](#prop-duration-style) |  |
 
 ## Methods
 
 | | |
 |---|---|
 | `WeatherConfig` | [get_weather](#method-get-weather)() |
-| `float` | [roll_seconds](#method-roll-seconds)( `rng: RandomNumberGenerator` ) |
+| `float` | [roll_seconds](#method-roll-seconds)( `rng: RandomNumberGenerator, user: Variant = null` ) |
+| `void` | [reset_style_states](#method-reset-style-states)( `user: Variant = null` ) |
 | `String` | [describe](#method-describe)() |
 | `PackedStringArray` | [validate](#method-validate)() |
 
@@ -42,15 +44,23 @@ The shortest time it lasts when it is picked, in minutes of play
 
 The longest time it lasts when it is picked, in minutes of play
 
+### ValueStyle duration_style {#prop-duration-style}
+
+How the time spreads between the shortest and the longest: none = each time as likely; Bell curve = mostly the middle. Each place keeps its own
+
 ## Method descriptions
 
 ### WeatherConfig get_weather() {#method-get-weather}
 
 The weather of this line (null = a clear sky, or a weather that is gone)
 
-### float roll_seconds( rng: RandomNumberGenerator ) {#method-roll-seconds}
+### float roll_seconds( rng: RandomNumberGenerator, user: Variant = null ) {#method-roll-seconds}
 
-How long this line lasts when it is picked now, in seconds of play
+How long this line lasts when it is picked now, in seconds of play (`user`: the place, for the state of the duration style)
+
+### void reset_style_states( user: Variant = null ) {#method-reset-style-states}
+
+Forgets the duration state of one place (or of all)
 
 ### String describe() {#method-describe}
 

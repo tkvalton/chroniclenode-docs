@@ -39,7 +39,7 @@ The tiers of a proficiency or a profession: a name, the level cap and a line abo
 
 ### void add_specializations( container: Container, specs: Array[SkillSpecialization], is_profession: bool, on_changed: Callable, rebuild: Callable ) {#method-add-specializations}
 
-The specializations of a proficiency (`is_profession` false) or of a profession: what each gives, and what it takes to choose it
+*No description yet.*
 
 ### void add_resource_ids( container: Container, label_text: String, database_type: String, ids: Array, on_changed: Callable ) {#method-add-resource-ids}
 

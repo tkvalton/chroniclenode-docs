@@ -91,6 +91,8 @@ If an animation calls for a footstep itself (a *Call Method* track on the walk o
 | Field | What it does | Default |
 |---|---|---|
 | **Voice pick style** | How an entity's [voice](/basic/audio/entity-voices) picks the file of a call, a [pick style](/basic/types-and-groups/random-styles): none = any file each time; *No repeats* = never the last one; *Shuffle bag* = every file before any comes again. Each entity keeps its own, per call | none |
+| **Sound pick style** | How a random sound file is picked (the sounds of an ability or an effect, the footsteps of a surface, the old track list of a sound layer), a [pick style](/basic/types-and-groups/random-styles): none = any file each time; *No repeats* = never the last one. Each list of sounds keeps its own | none |
+| **Voiceline pick style** | How a random voiceline of a character is picked (a voiceline played without a file name): none = any line each time; *No repeats* = never the last one. Each speaker keeps its own, per character | none |
 
 ### Developer
 

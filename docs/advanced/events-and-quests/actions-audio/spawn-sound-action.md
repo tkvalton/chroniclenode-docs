@@ -19,6 +19,7 @@ Spawns a sound in the world at a place: a bell from a tower, a growl from the da
 | `bool` | [loop](#prop-loop) | `false` |
 | `float` | [delay_min](#prop-delay-min) | `0.0` |
 | `float` | [delay_max](#prop-delay-max) | `0.0` |
+| `ValueStyle` | [delay_style](#prop-delay-style) |  |
 | `String` | [sound_name](#prop-sound-name) | `""` |
 
 ## Methods
@@ -76,6 +77,10 @@ The pause before a looping sound plays again, a random time between the two (sec
 ### float delay_max = 0.0 {#prop-delay-max}
 
 *No description yet.*
+
+### ValueStyle delay_style {#prop-delay-style}
+
+How the pause spreads between the two times: none = each time as likely; Bell curve = mostly the middle
 
 ### String sound_name = "" {#prop-sound-name}
 

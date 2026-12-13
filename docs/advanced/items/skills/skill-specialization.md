@@ -35,8 +35,10 @@ See docs/systems/skill-trainers.md, section 3.6.
 | `Array[String]` | [recipe_categories](#prop-recipe-categories) | `[]` |
 | `float` | [craft_speed_percent](#prop-craft-speed-percent) | `0.0` |
 | `float` | [extra_output_chance](#prop-extra-output-chance) | `0.0` |
+| `ChanceStyle` | [extra_output_chance_style](#prop-extra-output-chance-style) |  |
 | `int` | [extra_output_amount](#prop-extra-output-amount) | `1` |
 | `float` | [material_save_chance](#prop-material-save-chance) | `0.0` |
+| `ChanceStyle` | [material_save_chance_style](#prop-material-save-chance-style) |  |
 | `float` | [skill_gain_bonus_percent](#prop-skill-gain-bonus-percent) | `0.0` |
 | `Dictionary` | [stat_bonuses](#prop-stat-bonuses) | `{}` |
 | `Array[Reward]` | [rewards](#prop-rewards) | `[]` |
@@ -105,6 +107,10 @@ Faster crafting: the craft time is shortened by this percent (20 = a fifth faste
 
 The chance (0 to 1: 0.1 = 10 %) that a craft makes more than it should
 
+### ChanceStyle extra_output_chance_style {#prop-extra-output-chance-style}
+
+How the extra output chance is rolled: none = each craft on its own (as before); a pity timer = a long run without one raises the chance. Each crafter keeps its own
+
 ### int extra_output_amount = 1 {#prop-extra-output-amount}
 
 How many more items an extra output gives
@@ -112,6 +118,10 @@ How many more items an extra output gives
 ### float material_save_chance = 0.0 {#prop-material-save-chance}
 
 The chance (0 to 1: 0.1 = 10 %) that a finished craft gives the materials back
+
+### ChanceStyle material_save_chance_style {#prop-material-save-chance-style}
+
+How the materials back chance is rolled: none = each craft on its own (as before). Each crafter keeps its own
 
 ### float skill_gain_bonus_percent = 0.0 {#prop-skill-gain-bonus-percent}
 

@@ -13,6 +13,7 @@ Effect that rolls a chance (0 to 1, from the formula) to set trigger tags in cal
 | `Array[CalculationBase.CalculationType]` | [target_calculations](#prop-target-calculations) | `[]` |
 | `TriggerTagDefinition` | [tag_definition](#prop-tag-definition) |  |
 | `String` | [trigger_tag](#prop-trigger-tag) | `""` |
+| `ChanceStyle` | [chance_style](#prop-chance-style) |  |
 | `SpecialEffectAnimation` | [special_effect_animation](#prop-special-effect-animation) | `SpecialEffectAnimation.NONE` |
 | `String` | [special_effect_message](#prop-special-effect-message) | `"":` |
 | `TriggerRecord.Kind` | [kind](#prop-kind) | `TriggerRecord.Kind.NONE` |
@@ -31,7 +32,7 @@ Effect that rolls a chance (0 to 1, from the formula) to set trigger tags in cal
 | `bool` | [applies_to_context](#method-applies-to-context)( `context: Dictionary` ) |
 | `bool` | [affects_calculation](#method-affects-calculation)( `calc_type: CalculationBase.CalculationType` ) |
 | `float` | [get_effective_trigger_chance](#method-get-effective-trigger-chance)( `stat_points: float, formula_context: FormulaContext = null` ) |
-| `Dictionary` | [roll_trigger](#method-roll-trigger)( `stat_points: float, formula_context: FormulaContext = null, chance_bonus: float = 0.0, always: bool = false` ) |
+| `Dictionary` | [roll_trigger](#method-roll-trigger)( `stat_points: float, formula_context: FormulaContext = null, chance_bonus: float = 0.0, always: bool = false, user: Variant = null` ) |
 | `Dictionary` | [apply_to_calculation](#method-apply-to-calculation)( `current_value: float, stat_points: float, context: Dictionary = {}, formula_context: FormulaContext = null, rules: TriggerRuleSet = null` ) |
 | `TriggerRecord` | [create_record](#method-create-record)( `stat_id: int, stat_name: String, magnitude: float = 0.0` ) |
 | `Dictionary` | [get_preview_info](#method-get-preview-info)( `stat_points: float` ) |
@@ -70,6 +71,10 @@ Optional: the tag this trigger rolls, as a definition (kind, animation, message,
 ### String trigger_tag = "" {#prop-trigger-tag}
 
 Tag to set in context (e.g., "critical_strike_triggered")
+
+### ChanceStyle chance_style {#prop-chance-style}
+
+How the chance is rolled: none = each roll on its own (as before); True PRD (the Crit PRD preset) = the same long-run rate without long dry spells or lucky streaks; a pity timer ... Each entity keeps its own state for this trigger
 
 *Special Effect*
 
@@ -131,9 +136,9 @@ The magnitude the tag carries before rules and stats add to it
 
 ========== TRIGGER CHANCE CALCULATION ==========
 
-### Dictionary roll_trigger( stat_points: float, formula_context: FormulaContext = null, chance_bonus: float = 0.0, always: bool = false ) {#method-roll-trigger}
+### Dictionary roll_trigger( stat_points: float, formula_context: FormulaContext = null, chance_bonus: float = 0.0, always: bool = false, user: Variant = null ) {#method-roll-trigger}
 
-Rolls whether the trigger fires. Gives the result with the chance used. Always forces it to fire.
+Rolls whether the trigger fires. Gives the result with the chance used. Always forces it to fire. `user` is the entity that rolls (the owner of the formula context when none is given): a chance style keeps one state per user
 
 ### Dictionary apply_to_calculation( current_value: float, stat_points: float, context: Dictionary = &#123;&#125;, formula_context: FormulaContext = null, rules: TriggerRuleSet = null ) {#method-apply-to-calculation}
 

@@ -21,6 +21,7 @@ Every builder adds its rows to `container` and calls `on_changed` (no arguments)
 | | |
 |---|---|
 | `SpinBox` | [add_float](#method-add-float)( `container: Container, label_text: String, value: float, on_changed: Callable, step: float = 0.01` ) *static* |
+| `SpinBox` | [add_chance](#method-add-chance)( `container: Container, label_text: String, value: float, on_changed: Callable, tip: String = ""` ) *static* |
 | `void` | [fit_stat_spin](#method-fit-stat-spin)( `spin: SpinBox, stat: StatDefinition, limit: bool = false` ) *static* |
 | `void` | [update_stat_spin_hint](#method-update-stat-spin-hint)( `spin: SpinBox` ) *static* |
 | `String` | [percent_text](#method-percent-text)( `stat: StatDefinition, value: float` ) *static* |
@@ -66,6 +67,10 @@ The editors give the catalogs to the builders once, so a long list of ids can be
 ### SpinBox add_float( container: Container, label_text: String, value: float, on_changed: Callable, step: float = 0.01 ) {#method-add-float}
 
 `step`: the smallest change the field keeps (a SpinBox rounds its value to the step, so a field for per-point chances, 0 to 1, needs 0.0001)
+
+### SpinBox add_chance( container: Container, label_text: String, value: float, on_changed: Callable, tip: String = "" ) {#method-add-chance}
+
+A chance from 0 to 1 (the one chance field, ChanceField: 0.001 steps, bounded 0 to 1)
 
 ### void fit_stat_spin( spin: SpinBox, stat: StatDefinition, limit: bool = false ) {#method-fit-stat-spin}
 

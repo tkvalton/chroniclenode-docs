@@ -55,9 +55,9 @@ Under a chance style the field shows the **real average chance**: how often the 
 |---|---|---|
 | **Chance style** of a proc effect (on hit, on crit, on kill, ...) | Chance | Abilities & Effects > Effects, under the chance |
 | **Chance style** of the Random chance effect | Chance | Abilities & Effects > Effects |
-| **Chance style** of the Random chance condition | Chance | Any condition list (events, dialogue, quests) |
+| **Chance style** of the Random chance condition | Chance | Any condition list (events, dialogue, quests), the condition window of behaviours and scripts |
 | **Chance style** of a loot line | Chance | Items > Loot Tables, the window of a line |
-| **Pick style**, **Item count style** of a loot table; **Quantity style** of a loot line | Pick, Value | Items > Loot Tables |
+| **Pick style**, **Item count style** of a loot table; **Quantity style** of a loot line | Pick, Value | Items > Loot Tables; an inline loot table (an NPC's loot rules) has the same, with **Chance style** and **Quantity style** of a line under its **Styles** button |
 | **Pick style** of a spawn table; **Spread together**, **Spread amount** of a line | Pick, Value | Entities > Spawn Tables |
 | **Pick style** of a music album (True random and Weighted orders) | Pick | Audio > Music Albums |
 | **Voice pick style** | Pick | Game Settings > Gameplay Config > General > Voices |
@@ -65,8 +65,22 @@ Under a chance style the field shows the **real average chance**: how often the 
 | **Scatter style** of a group formation | Placement | The encounter reactions of a placed NPC group |
 | **Placement style** of the Area: random targets effect | Placement | Abilities & Effects > Effects |
 | **Dropped items placement style** | Placement | Game Settings > Gameplay Config > Items & Inventory > Dropped Items |
+| **Chance Style** of a stat's trigger (critical strike, multistrike, dodge, parry, block); the **Crit PRD** preset is made for the critical strike | Chance | Entity Stats, the stat's Calculation Trigger Effect, under "How much" |
+| **Hit chance style**, **Glancing chance style** | Chance | Game Settings > Gameplay Config > Combat > Hit Rules |
+| **Weapon damage style** (a weapon hit between its least and most damage) | Value | Game Settings > Gameplay Config > Combat > Damage Results |
+| **Sound pick style** (a random sound file: ability sounds, footsteps), **Voiceline pick style** (a random voiceline of a character) | Pick | Game Settings > Gameplay Config > General > Voices |
+| **Reflect chance style** of an Ability Reflect effect; **Base success chance style** of a lockpick or pickpocket effect | Chance | Abilities & Effects > Effects |
+| **Spread style** of an amount (damage, healing, stat modifier effects) | Value | Abilities & Effects > Effects, the amount |
+| **Apply chance style** of a damage type | Chance | Types & Groups > Damage Types |
+| **Pick style** of a weather table; **Time spread** of a line | Pick, Value | World Configs > Weather Tables |
+| **Respawn style** of a spawner | Value | The Unique Object panel of the spawner |
+| **Spread level** of an NPC line | Value | Entities > Spawn Tables |
+| **Spread style** of the Spawn From Table action | Placement | The event window |
+| **Gap spread** of a music album; **Pause spread** of a looping track of a sound source | Value | Audio > Music Albums; any music or ambience field (worlds, zones, weathers) |
+| **Delay style**, **Pitch style** of a 3D sound; **Delay style** of the Spawn Sound action | Value | The Unique Object panel of the sound; the event window |
+| **Skill-up chance style** of a craft school (skill-ups mode); **Extra output style**, **Materials back style** of a specialization | Chance | Items > Craft Schools |
 
-The style is remembered **per user**: each player keeps their own pity count on a loot line, each spawner its own shuffle bag, each NPC its own last bark. One style can be shared by every line of the game and nobody's luck leaks into anyone else's.
+The style is remembered **per user**: each player keeps their own pity count on a loot line, each spawner its own shuffle bag, each NPC its own last bark, each attacker its own crit streak, each zone its own weather bag, each crafter its own skill-up streak. One style can be shared by every line of the game and nobody's luck leaks into anyone else's.
 
 The counts are not saved with the game: after loading, every pity timer starts again.
 

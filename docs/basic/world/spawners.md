@@ -32,6 +32,7 @@ The spawner gets an id and a record in the database ([`UniqueSpawnerData`](/adva
 | **Max alive** | *Volume* only (a Point spawner does not show it): how many things the spawner keeps alive at once (each is a place of the volume; a group counts as one) | 1 |
 | **Density** | *Painted* only: how many things stand on every 1000 square metres of painted ground. A chunk of 16 x 16 m that is all painted is 256 m2, so a density of `4` gives about one thing a chunk. Less than one thing a chunk means some chunks have none | 4 |
 | **Respawn min / max** | The seconds between what it made going away and the next one coming. The time is chosen between the two numbers | 60 and 60 |
+| **Respawn style** | How the time spreads between the two, a [value style](/basic/types-and-groups/random-styles): none = each time as likely; *Bell curve* = mostly the middle (few very quick or very slow respawns) | none |
 | **Spawn at start** | Whether the first thing appears at once when the spawner starts working (a player comes near), or only after a respawn time | on |
 | **Max slope** | *Volume* and *Painted*: the steepest ground (degrees) a thing may appear on | 45 |
 | **Only walkable** | *Volume* and *Painted*: NPCs only appear where they can walk (baked navigation). A world with no baked navigation ignores this | on |
@@ -89,7 +90,7 @@ A spawner is a unique of the world, so [events](/basic/events-and-quests/events)
 |---|---|---|
 | **Set Spawner Active** | action | Turns a spawner **on**, **off** or flips it. An off spawner makes nothing new; what it made stays. The state is saved |
 | **Reset Spawner** | action | The spawner starts over: what it made is taken away (or left standing and forgotten), every place is empty, and it rolls again at once, with no respawn time. The waits of what was killed are forgotten |
-| **Spawn From Table** | action | Rolls a [spawn table](/basic/entities/spawn-tables) once or more at a place and makes what comes up: an ambush, a pack out of a cave, loot from the ceiling. *Rolls* sets how many times, *Spread radius* how far round the place. The things are ordinary things of the world: no spawner keeps them and the game saves them |
+| **Spawn From Table** | action | Rolls a [spawn table](/basic/entities/spawn-tables) once or more at a place and makes what comes up: an ambush, a pack out of a cave, loot from the ceiling. *Rolls* sets how many times, *Spread radius* how far round the place, *Spread style* how the rolls spread over it (a [placement style](/basic/types-and-groups/random-styles): *Poisson-disk spacing* keeps them apart). The things are ordinary things of the world: no spawner keeps them and the game saves them |
 | **Spawner** | trigger | Fires when the spawner **makes something**, when what it made is **cleared** (all the NPCs of a group dead, the object used up, the items taken), or when it is **turned on** or **off**. "Clear the wolves" is a quest objective with the *cleared* event |
 | **Spawner Active** | condition | The spawner is on (or off) |
 | **Spawner Alive Count** | condition | How many things the spawner made are standing: NPCs alive, objects there, items that lie. Compare it with a number: "none left" is a count of 0 |

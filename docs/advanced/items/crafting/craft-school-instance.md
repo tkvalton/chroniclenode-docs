@@ -62,6 +62,7 @@ Runtime instance of a craft school for a specific entity Contains learned recipe
 | `Dictionary` | [get_queue_info](#method-get-queue-info)() |
 | `Array[CraftingJob]` | [get_all_craft_jobs](#method-get-all-craft-jobs)() |
 | `void` | [gain_skill](#method-gain-skill)( `factor: float, base_points: int` ) |
+| `bool` | [roll_chance](#method-roll-chance)( `style: ChanceStyle, chance: float` ) |
 | `Dictionary` | [to_dict](#method-to-dict)() |
 | `void` | [from_dict](#method-from-dict)( `data: Dictionary, craft_school_def: CraftSchoolDefinition, crafter: Entity = null` ) |
 
@@ -286,6 +287,10 @@ Get array of all jobs (active + queued) for UI display
 ### void gain_skill( factor: float, base_points: int ) {#method-gain-skill}
 
 What an activity of the profession (a craft, a gather) does to the skill: `factor` (0 to 1) says how much it teaches at this level, `base_points` are its points. Points mode: points towards the next level. Skill-ups mode: a chance of one level at once
+
+### bool roll_chance( style: ChanceStyle, chance: float ) {#method-roll-chance}
+
+A chance roll of the crafter on its stream: with a chance style, the crafter's state of it (none: exactly rng.chance, as before)
 
 ### Dictionary to_dict() {#method-to-dict}
 

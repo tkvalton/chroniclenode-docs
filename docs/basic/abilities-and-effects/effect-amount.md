@@ -19,6 +19,7 @@ Then the effect applies what is its own: its [stacks](/basic/keywords#stacks), i
 |---|---|
 | **Base** | The fixed part |
 | **Spread (+/-)** | The result is a random number within this distance of base + the stat parts. `0` = exactly |
+| **Spread style** | How the spread falls, a [value style](/basic/types-and-groups/random-styles): none = each amount as likely; *Bell curve* = mostly near the middle; *Dice*. Each user keeps its own |
 | **Parts** | What is read when the effect runs, added to the amount. Use **Add part** for each |
 
 ## Kinds of part

@@ -24,6 +24,7 @@ A placed spawner: what the world keeps about one Spawner node in one world. It h
 | `int` | [max_alive](#prop-max-alive) | `1` |
 | `float` | [respawn_min](#prop-respawn-min) | `60.0` |
 | `float` | [respawn_max](#prop-respawn-max) | `60.0` |
+| `ValueStyle` | [respawn_style](#prop-respawn-style) |  |
 | `bool` | [spawn_at_start](#prop-spawn-at-start) | `true` |
 | `float` | [density](#prop-density) | `4.0` |
 | `bool` | [only_between_hours](#prop-only-between-hours) | `false` |
@@ -125,6 +126,10 @@ The fewest seconds between what a spawner made going away (killed, taken, used u
 ### float respawn_max = 60.0 {#prop-respawn-max}
 
 The most seconds before the next one comes (the time is chosen between the two numbers)
+
+### ValueStyle respawn_style {#prop-respawn-style}
+
+How the respawn time spreads between the two numbers: none = each time as likely; Bell curve = mostly the middle (few very quick or very slow respawns)
 
 ### bool spawn_at_start = true {#prop-spawn-at-start}
 

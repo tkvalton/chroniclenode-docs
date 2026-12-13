@@ -201,6 +201,12 @@ export const groups = [
         "base": "Effect",
         "path": "addons\\chroniclenode\\data_classes\\effects\\effect_scaling.gd",
         "file": "data_classes/effects/effect_scaling.gd"
+      },
+      {
+        "name": "StatSuccessChance",
+        "base": "RefCounted",
+        "path": "addons\\chroniclenode\\data_classes\\effects\\stat_success_chance.gd",
+        "file": "data_classes/effects/stat_success_chance.gd"
       }
     ]
   },
@@ -699,6 +705,12 @@ export const groups = [
         "base": "HomingMovement",
         "path": "addons\\chroniclenode\\data_classes\\projectile_strategy_classes\\movement_strategy\\projectile_movement_curved_homing.gd",
         "file": "data_classes/projectile_strategy_classes/movement_strategy/projectile_movement_curved_homing.gd"
+      },
+      {
+        "name": "CurveRotation",
+        "base": "RefCounted",
+        "path": "addons\\chroniclenode\\data_classes\\projectile_strategy_classes\\movement_strategy\\curve_rotation.gd",
+        "file": "data_classes/projectile_strategy_classes/movement_strategy/curve_rotation.gd"
       },
       {
         "name": "DestinationProjectileTrigger",

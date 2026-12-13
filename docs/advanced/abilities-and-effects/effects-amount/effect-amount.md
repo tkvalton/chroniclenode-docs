@@ -16,6 +16,7 @@ How much an effect deals, heals or changes: one number built from a base, a spre
 |---|---|---|
 | `float` | [base](#prop-base) | `1.0` |
 | `float` | [variance](#prop-variance) | `0.0` |
+| `ValueStyle` | [variance_style](#prop-variance-style) |  |
 | `Array[AmountSource]` | [sources](#prop-sources) | `[]` |
 
 ## Methods
@@ -23,6 +24,7 @@ How much an effect deals, heals or changes: one number built from a base, a spre
 | | |
 |---|---|
 | `float` | [evaluate](#method-evaluate)( `effect_instance: EffectInstance, overrides: Dictionary = {}` ) |
+| `float` | [roll_spread](#method-roll-spread)( `value: float, user: Variant = null` ) |
 | `AmountSource` | [add_source](#method-add-source)( `kind: AmountSource.Kind, multiplier: float = 1.0, stat_id: int = 0` ) |
 | `EffectAmount` | [from_legacy](#method-from-legacy)( `p_base: float, p_stat_id: int = 0, p_stat_multiplier: float = 1.0, p_variance: float = 0.0, p_weapon_share: float = 0.0, p_health_share: float = 0.0` ) *static* |
 | `bool` | [uses_cast_results](#method-uses-cast-results)() |
@@ -39,6 +41,10 @@ The fixed part
 
 The amount is a random number within this distance of base + the stat parts (0 = exactly)
 
+### ValueStyle variance_style {#prop-variance-style}
+
+How the spread falls between -variance and +variance: none = each amount as likely (as before); Bell curve = mostly near the middle; Dice. Each user (the originator of the effect) keeps its own state
+
 ### Array[AmountSource] sources = [] {#prop-sources}
 
 The parts that are read when the effect runs
@@ -48,6 +54,10 @@ The parts that are read when the effect runs
 ### float evaluate( effect_instance: EffectInstance, overrides: Dictionary = &#123;&#125; ) {#method-evaluate}
 
 The amount for an effect that runs now (before stacks, scaling rules and charge, which belong to the effect)
+
+### float roll_spread( value: float, user: Variant = null ) {#method-roll-spread}
+
+`value` give or take the variance: the variance style over value - variance .. value + variance (none: exactly the old spread). `user`: the originator, for the state of the style
 
 ### AmountSource add_source( kind: AmountSource.Kind, multiplier: float = 1.0, stat_id: int = 0 ) {#method-add-source}
 

@@ -18,6 +18,7 @@ Where a sound comes from: one track with its own options, an album, or a Dynamic
 | `bool` | [loop](#prop-loop) | `true` |
 | `float` | [delay_min](#prop-delay-min) | `0.0` |
 | `float` | [delay_max](#prop-delay-max) | `0.0` |
+| `ValueStyle` | [delay_style](#prop-delay-style) |  |
 | `float` | [volume_db](#prop-volume-db) | `0.0` |
 | `float` | [fade_seconds](#prop-fade-seconds) | `-1.0` |
 | `SoundSource` | [night_source](#prop-night-source) | `null` |
@@ -34,7 +35,7 @@ Where a sound comes from: one track with its own options, an album, or a Dynamic
 | `bool` | [is_set](#method-is-set)() |
 | `SoundAlbum` | [get_album](#method-get-album)() |
 | `DynamicMusic` | [get_dynamic](#method-get-dynamic)() |
-| `float` | [roll_delay](#method-roll-delay)( `rng: RandomNumberGenerator` ) |
+| `float` | [roll_delay](#method-roll-delay)( `rng: RandomNumberGenerator, state: Dictionary = {}` ) |
 | `PackedStringArray` | [get_track_paths](#method-get-track-paths)() |
 | `String` | [describe](#method-describe)() |
 | `PackedStringArray` | [validate](#method-validate)() |
@@ -86,6 +87,10 @@ The silence before a looping track plays again, in seconds (a random time betwee
 
 *No description yet.*
 
+### ValueStyle delay_style {#prop-delay-style}
+
+How the silence spreads between the two times: none = each time as likely; Bell curve = mostly the middle. Each player keeps its own
+
 ### float volume_db = 0.0 {#prop-volume-db}
 
 How loud it is (dB)
@@ -132,9 +137,9 @@ The album of an Album source (null when it is not one, or the album is gone)
 
 The Dynamic Music of a Dynamic source (null when it is not one, or the music is gone)
 
-### float roll_delay( rng: RandomNumberGenerator ) {#method-roll-delay}
+### float roll_delay( rng: RandomNumberGenerator, state: Dictionary = &#123;&#125; ) {#method-roll-delay}
 
-The silence before the next play, picked now (seconds)
+The silence before the next play, picked now (seconds). `state`: the player's state of the delay style (kept by the caller)
 
 ### PackedStringArray get_track_paths() {#method-get-track-paths}
 

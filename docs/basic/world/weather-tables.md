@@ -27,6 +27,9 @@ Each line has:
 | **Weight** | How likely the line is compared with the others. A line of 3 comes up three times as often as a line of 1. 0 = never | 1 |
 | **Shortest time** | The shortest time the weather lasts when it is picked, in minutes of play | 5 |
 | **Longest time** | The longest time, in minutes of play. The time is picked between the two | 15 |
+| **Time spread** | How the time spreads between the two, a [value style](/basic/types-and-groups/random-styles): none = each time as likely; *Bell curve* = mostly the middle. Each place keeps its own | none |
+
+Above the weathers, the table's **Pick style** says how the next weather is picked, a [pick style](/basic/types-and-groups/random-styles): none = by weight, each pick on its own; *No repeats* = never one of the last weathers; *Shuffle bag* = every line by its weight before any comes again. The world and each zone keep their own.
 
 When the time of a line is up, the table picks again; it may pick the same weather again. The time counts **minutes of play**: it stops while the game is paused. The change into the next weather is a fade, over the **Fade seconds** of the weather that comes (or of the one that goes, when the next is a clear sky).
 

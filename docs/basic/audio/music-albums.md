@@ -22,6 +22,7 @@ The list is on the left (with **New**; right-click for **Duplicate**, **Delete**
 | | **Pick style** | True random and Weighted only: how the next track is picked, a [random style](/basic/types-and-groups/random-styles). None = each pick on its own; *No repeats* = never one of the last tracks; *Shuffle bag* = every track (by weight) before any comes again | none |
 | | **Loop the album** | When every track has played, start again (on) or stop (off: the music of the place below takes over) | on |
 | | **Shortest pause**, **Longest pause** | The silence between two tracks: a random time between the two (0 = the next track follows at once) | 0 |
+| | **Gap spread** | How that silence spreads between the two, a [value style](/basic/types-and-groups/random-styles): none = each time as likely; *Bell curve* = mostly the middle | none |
 | | **Volume** | How loud the album is, on top of the volume of each track | 0 dB |
 | | **Fade** | Seconds one track fades into the next and the album takes to come in. -1 = the project default ([Gameplay Config > Audio](/basic/game-settings/gameplay-config#audio)) | -1 |
 | | **Restart each fight** | Combat music only: each fight begins with the first track again (on) or goes on where it was (off) | on |
@@ -36,7 +37,7 @@ Wherever the game asks for music, combat music or an ambient sound, you fill in 
 | Choice | What it is |
 |---|---|
 | **None** | The source says nothing: the place below it in the [order](/basic/world/sound-layers) decides |
-| **Track** | One track of the audio library, with **Loop** (on: it plays again when it ends; off: it plays once and then the place below takes over), **Pause** (the silence before a looping track plays again, a random time between two numbers; 0 = it loops with no break), **Volume** and **Fade** |
+| **Track** | One track of the audio library, with **Loop** (on: it plays again when it ends; off: it plays once and then the place below takes over), **Pause** (the silence before a looping track plays again, a random time between two numbers; 0 = it loops with no break; **Pause spread** says how it spreads), **Volume** and **Fade** |
 | **Album** | A music album (or a combat album) of the project. The album has its own loop, pauses and fades; the source adds a **Volume** and a **Fade** |
 | **Dynamic** | A [Dynamic Music](/basic/audio/dynamic-music): music that changes with the game, and the state it starts in. Music and combat music only |
 

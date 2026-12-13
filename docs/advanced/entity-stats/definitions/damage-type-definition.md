@@ -17,6 +17,7 @@ A damage type is a label, plus one optional job: it can **apply effects** to who
 | `Color` | [color](#prop-color) | `Color.WHITE` |
 | `Array[int]` | [applied_effects](#prop-applied-effects) | `[]` |
 | `float` | [apply_chance](#prop-apply-chance) | `1.0` |
+| `ChanceStyle` | [apply_chance_style](#prop-apply-chance-style) |  |
 | `bool` | [apply_on_periodic_hits](#prop-apply-on-periodic-hits) | `false` |
 
 ## Methods
@@ -26,6 +27,7 @@ A damage type is a label, plus one optional job: it can **apply effects** to who
 | `int` | [get_id](#method-get-id)() |
 | `bool` | [applies_effects](#method-applies-effects)() |
 | `Array[EffectInstance]` | [apply_hit_effects](#method-apply-hit-effects)( `combat_manager: CombatManager, result: DamageResult` ) |
+| `bool` | [roll_apply](#method-roll-apply)( `attacker: Variant` ) |
 
 ## Property descriptions
 
@@ -42,6 +44,10 @@ The effects (Effect ids) put on the target whenever a hit of this damage type la
 ### float apply_chance = 1.0 {#prop-apply-chance}
 
 The chance (0 to 1: 0.25 = 25 %) that the effects are applied when a hit lands. 1 = always
+
+### ChanceStyle apply_chance_style {#prop-apply-chance-style}
+
+How the apply chance is rolled: none = each hit on its own (as before); a pity timer = a long run of hits without the effect raises the chance. Each attacker keeps its own
 
 ### bool apply_on_periodic_hits = false {#prop-apply-on-periodic-hits}
 
@@ -60,4 +66,8 @@ Does the damage type apply effects?
 ### Array[EffectInstance] apply_hit_effects( combat_manager: CombatManager, result: DamageResult ) {#method-apply-hit-effects}
 
 A hit of this damage type has landed (`result` is complete): puts the effects on the target. Nothing happens for a hit that was avoided, immune, redirected or reduced to nothing, for a target that is not an entity or object, or for a hit caused by one of this damage type's own effects. Returns the instances that were started (an instant effect has finished by then)
+
+### bool roll_apply( attacker: Variant ) {#method-roll-apply}
+
+Does a hit of this damage type apply its effects? An apply chance of 1 takes no roll; else the apply chance style with the attacker's state (none: exactly the old roll on the combat stream)
 

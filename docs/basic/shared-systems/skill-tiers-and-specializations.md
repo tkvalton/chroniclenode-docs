@@ -47,6 +47,7 @@ Add them in the skill's editor (**Add specialization**).
 | **Faster crafting** | The craft time is shortened by this percent |
 | **Extra output chance**, **Extra output amount** | A chance (0 to 1: `0.1` is 10 %) that a craft makes more than the recipe says, and how many more |
 | **Materials back chance** | A chance (0 to 1) that a finished craft gives the materials back |
+| **Extra output style**, **Materials back style** | How each of the two chances is rolled, a [chance style](/basic/types-and-groups/random-styles): none = each craft on its own; a *Pity timer* = a long run without one raises the chance. Each crafter keeps its own |
 | **More skill from crafting** | A percent added to the chance of a skill-up, or to the points of a craft ([how a craft raises the skill](/basic/items/craft-schools#learning-and-how-a-craft-raises-the-skill)) |
 
 Several specializations add their numbers together (up to 1 for a chance, 90 % for speed).

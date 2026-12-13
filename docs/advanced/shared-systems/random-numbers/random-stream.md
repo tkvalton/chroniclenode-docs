@@ -49,6 +49,7 @@ Gotcha for this file: inside a script that extends RandomNumberGenerator a bare 
 | `Vector3` | [jitter_xz](#method-jitter-xz)( `amount: float` ) |
 | `float` | [angle](#method-angle)() |
 | `Vector3` | [point_in_circle](#method-point-in-circle)( `radius: float` ) |
+| `Vector3` | [point_in_ring](#method-point-in-ring)( `inner: float, outer: float` ) |
 | `Vector3` | [direction_xz](#method-direction-xz)() |
 | `int` | [dice](#method-dice)( `count: int, sides: int` ) |
 | `int` | [pick_index](#method-pick-index)( `size: int` ) |
@@ -186,6 +187,10 @@ An angle from 0 to TAU (radians)
 ### Vector3 point_in_circle( radius: float ) {#method-point-in-circle}
 
 A point on the ground inside a circle of `radius` around the origin, spread evenly over the circle (y = 0). The distance is the square root of a draw times the radius: a plain draw times the radius bunches the points towards the centre. Every random point in a circle or a disc of the toolkit comes from here (scale x and z for an ellipse: point_in_circle(1.0) * extents)
+
+### Vector3 point_in_ring( inner: float, outer: float ) {#method-point-in-ring}
+
+A point on the ground in a ring around the origin, from `inner` to `outer` metres (ends in either order), spread evenly over the ring's area (the square root of a draw between the squares of the two radii: a plain draw between them bunches the points towards the inside). With `inner` 0 it is an even disc, like point_in_circle (an angle, then one draw)
 
 ### Vector3 direction_xz() {#method-direction-xz}
 

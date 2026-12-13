@@ -23,6 +23,7 @@ Enhanced animation selection for abilities with per-library animation mappings N
 | | |
 |---|---|
 | `String` | [get_animation_name](#method-get-animation-name)( `context: String = ""` ) |
+| `bool` | [pick_left_hand](#method-pick-left-hand)( `preference: HandPreference` ) *static* |
 | `String` | [get_category_name](#method-get-category-name)() |
 | `bool` | [is_weapon_category](#method-is-weapon-category)() |
 | `String` | [get_category_display_name](#method-get-category-display-name)() |
@@ -102,6 +103,10 @@ Reference library used in editor (for previewing/template)
 ### String get_animation_name( context: String = "" ) {#method-get-animation-name}
 
 Get animation name - context is entity_library_name for non-weapon, weapon_tag for weapon categories For weapon categories with AUTO_FROM_EQUIPPED, the weapon_tag comes from UseStrategy.get_weapon_animation_tag() which reads from WeaponClassDefinition.attack_tag (already includes hand suffix like "_r" or "_l")
+
+### bool pick_left_hand( preference: HandPreference ) {#method-pick-left-hand}
+
+Is the hand of a use the left one? Left: always; Random: the one roll of the random hand (half and half, on the visual stream; every place that picks a hand at random calls this); Right, Auto and Alternate: no (Alternate keeps its state in the use strategy, which asks this only for the other preferences)
 
 ### String get_category_name() {#method-get-category-name}
 

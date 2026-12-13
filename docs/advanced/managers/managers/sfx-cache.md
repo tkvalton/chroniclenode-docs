@@ -17,6 +17,7 @@ The loaded gameplay sounds (abilities, footsteps, voices), taken out of AudioMan
 | `AudioStream` | [find_footstep](#method-find-footstep)( `cache: Dictionary, entity_type: String, surface: String, movement: String` ) *static* |
 | `AudioStream` | [find_voice](#method-find-voice)( `cache: Dictionary, voice: String, action: String, pick_style: PickStyle = null, state: Dictionary = {}` ) *static* |
 | `bool` | [has_voice](#method-has-voice)( `cache: Dictionary, voice: String, action: String` ) *static* |
+| `Variant` | [pick_sound](#method-pick-sound)( `list: Array, user: Variant, fallback: Variant = null, rng: RandomStream = null` ) *static* |
 
 ## Constants
 
@@ -51,4 +52,8 @@ A random sound of a call of a voice ("entity type/variant"), or null. With a pic
 ### bool has_voice( cache: Dictionary, voice: String, action: String ) {#method-has-voice}
 
 Does the voice have a sound for this call?
+
+### Variant pick_sound( list: Array, user: Variant, fallback: Variant = null, rng: RandomStream = null ) {#method-pick-sound}
+
+A random item of a list of sounds (files or streams): the sound pick style of the Gameplay Config (General &gt; Sounds), with one state per `user` (the list's key); none = exactly the old pick on `rng` (the audio stream when null)
 

@@ -31,6 +31,7 @@ Everything is set in Game settings, Gameplay Config, Combat, Hit Rules, on the a
 | `float` | [get_level_gap_change](#method-get-level-gap-change)( `attacker: Entity, target: Entity` ) *static* |
 | `float` | [level_gap_change](#method-level-gap-change)( `settings: GameplayConfig, attacker_level: int, target_level: int` ) *static* |
 | `Outcome` | [roll](#method-roll)( `attacker: Entity, target: Entity, ranged: bool, effect_instance: EffectInstance = null` ) *static* |
+| `Outcome` | [roll_with_chance](#method-roll-with-chance)( `chance: float, attacker: Variant, settings: GameplayConfig` ) *static* |
 | `float` | [glancing_multiplier](#method-glancing-multiplier)() *static* |
 | `bool` | [needs_roll](#method-needs-roll)( `effect_instance: EffectInstance` ) *static* |
 | `Outcome` | [outcome_for](#method-outcome-for)( `effect_instance: EffectInstance` ) *static* |
@@ -87,6 +88,10 @@ The same with the levels given (what tests and tools use)
 ### Outcome roll( attacker: Entity, target: Entity, ranged: bool, effect_instance: EffectInstance = null ) {#method-roll}
 
 Rolls the hit: a hit, a glancing hit or a miss
+
+### Outcome roll_with_chance( chance: float, attacker: Variant, settings: GameplayConfig ) {#method-roll-with-chance}
+
+The roll of a hit chance (0 to 1) already worked out: a hit, else a glancing hit (when on) or a miss, with the styles of `settings` (Hit chance style, Glancing chance style; none = each roll on its own) and the attacker's state of them
 
 ### float glancing_multiplier() {#method-glancing-multiplier}
 

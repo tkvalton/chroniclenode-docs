@@ -11,6 +11,7 @@ Attempts to unlock a locked InteractableObject Can use a base success chance mod
 | | | |
 |---|---|---|
 | `float` | [base_success_chance](#prop-base-success-chance) | `1.0` |
+| `ChanceStyle` | [base_success_chance_style](#prop-base-success-chance-style) |  |
 | `bool` | [use_stat_modifier](#prop-use-stat-modifier) | `false` |
 | `int` | [stat_id](#prop-stat-id) | `0` |
 | `float` | [stat_per_percent](#prop-stat-per-percent) | `10.0` |
@@ -31,6 +32,10 @@ Attempts to unlock a locked InteractableObject Can use a base success chance mod
 
 Base chance to successfully unlock (0.0-1.0)
 
+### ChanceStyle base_success_chance_style {#prop-base-success-chance-style}
+
+How the success chance is rolled: none = each attempt on its own (as before); a pity timer = a long run of failures raises the chance. Each picker keeps its own
+
 *Stat Modifier*
 
 ### bool use_stat_modifier = false {#prop-use-stat-modifier}
@@ -43,7 +48,7 @@ Name of the stat to use (e.g., "Lockpicking", "Dexterity")
 
 ### float stat_per_percent = 10.0 {#prop-stat-per-percent}
 
-How much of the stat equals 1% success chance (e.g., 10 = 10 stat points = 1% chance)
+How much of the stat equals 1% success chance (e.g., 10 = 10 stat points = 1% chance). 0 or less: the stat adds nothing
 
 ## Method descriptions
 

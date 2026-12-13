@@ -14,6 +14,7 @@ Rolls a spawn table and makes what comes up at a place, once: an ambush from the
 | `Vector3` | [spawn_position](#prop-spawn-position) | `Vector3.ZERO` |
 | `int` | [rolls](#prop-rolls) | `1` |
 | `float` | [spread_radius](#prop-spread-radius) | `0.0` |
+| `PlacementStyle` | [spread_style](#prop-spread-style) |  |
 
 ## Variables
 
@@ -45,6 +46,10 @@ How many times the table is rolled
 ### float spread_radius = 0.0 {#prop-spread-radius}
 
 Spread the things over a disc of this radius (metres) round the place, so several rolls do not stand on each other. 0 = all at the place
+
+### PlacementStyle spread_style {#prop-spread-style}
+
+How the rolls spread over the disc: none = evenly, each on its own (two may land close); Poisson-disk spacing = never closer than its distance. One run of the action is one batch
 
 ## Variable descriptions
 

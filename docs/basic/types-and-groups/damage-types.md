@@ -14,6 +14,7 @@ A damage type can put [effects](/basic/abilities-and-effects/effects) on whoever
 |---|---|---|
 | **Applied effects** | The effects put on the target when a hit of this type lands. Empty = the damage type applies nothing | none |
 | **Apply chance** | The chance (0 to 1: `0.25` is 25 %) that they are applied when a hit lands | `1` |
+| **Apply chance style** | How the apply chance is rolled, a [chance style](/basic/types-and-groups/random-styles): none = each hit on its own; a *Pity timer* = a long run of hits without the effect raises the chance. Each attacker keeps its own | none |
 | **Apply on periodic hits** | Do the ticks of a damage-over-time effect apply them too? | off |
 
 The effects are applied only when the hit **landed** and did damage: a dodged, immune or redirected hit applies nothing, and neither does the hit that kills. A hit caused by one of the type's own effects (the burn itself) never applies them again, so a burn does not burn the burn.

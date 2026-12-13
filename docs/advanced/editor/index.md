@@ -365,7 +365,7 @@ Many editors build their controls **in code** by reflecting over the resource's 
 | [EncounterReactionEditDialog](/advanced/editor/dialogs/encounter-reaction-edit-dialog) | Dialog for creating and editing encounter reactions |
 | [EventTypeSelectionDialog](/advanced/editor/dialogs/event-type-selection-dialog) | Simplified popup for selecting event types (Triggers, Conditions, Actions) Uses EventTypeSelector for all the heavy lifting |
 | [EventTypeSelector](/advanced/editor/dialogs/event-type-selector) | Reusable component for selecting and configuring event types (triggers/conditions/actions) |
-| [FloatParameterPopup](/advanced/editor/dialogs/float-parameter-popup) | Popup for editing float parameters |
+| [FloatParameterPopup](/advanced/editor/dialogs/float-parameter-popup) | Popup for editing float parameters. |
 | [InteractionSelectionDialog](/advanced/editor/dialogs/interaction-selection-dialog) | Dialog for selecting and configuring an interaction Used when other parts of the editor need a single interaction selection |
 | [IntParameterPopup](/advanced/editor/dialogs/int-parameter-popup) | Popup for editing integer parameters |
 | [LootEntryConfigDialog](/advanced/editor/dialogs/loot-entry-config-dialog) | Dialog for configuring loot entry properties |
@@ -449,6 +449,7 @@ Many editors build their controls **in code** by reflecting over the resource's 
 |---|---|
 | [AnimationPropertyMapper](/advanced/editor/tools/animation-property-mapper) | Maps AnimationCoreMap properties to their filesystem folders Used by editors to populate dropdowns and validate animations |
 | [BuildSizeReport](/advanced/editor/tools/build-size-report) | What the project weighs and where it could weigh less: size by kind of file and by folder, the largest files, files that are there twice, textures that are bigger than they need to be, sounds that could be smaller (stereo where the sound is positional, uncompressed where it is short, WAV where it is long), and the files nothing uses (see UsedAssets). |
+| [ChanceField](/advanced/editor/tools/chance-field) | The one way the editors show a chance: a number from 0 to 1 (0.25 = 25 %) on the one chance step, 0.001 (0.1 %), so 0.5 % and 0.1 % can be typed. |
 | [DialogManager](/advanced/editor/tools/dialog-manager) | Centralized dialog management with guaranteed clean connections |
 | [DocsLinks](/advanced/editor/tools/docs-links) | Where the online documentation is, and which page belongs to which tab of the Database editor. |
 | [EditorThemeManager](/advanced/editor/tools/editor-theme-manager) | Centralized theme and icon management for the Event System Provides consistent theming across all UI components and handles editor integration |
@@ -457,9 +458,11 @@ Many editors build their controls **in code** by reflecting over the resource's 
 | [EventTypeManager](/advanced/editor/tools/event-type-manager) | Manages all event type scanning, creation, and parameter handling Updated to work with new Condition system using @export hints Uses PropertySelectorRegistry for unified property → database mappings |
 | [InteractablePoints](/advanced/editor/tools/interactable-points) | THE POINTS OF AN INTERACTABLE SCENE (2026-11-14): its markers, on the scene itself (InteractableScene): Chest (body_mark: effects on the object), Overhead (top_mark: effects above it) and Nameplate (nameplate_marker: the name over an object that has stats). |
 | [InteractableSceneCreator](/advanced/editor/tools/interactable-scene-creator) | Creates new InteractableScene templates with all essential nodes pre-configured |
+| [ParamFields](/advanced/editor/tools/param-fields) | The settings fields of the windows that make and edit a condition or an action from its script (ConditionalEditDialog, EncounterConditionEditDialog, EncounterActionEditDialog): one implementation, so the same kind of setting gets the same field in each window. |
 | [PopupLibrary](/advanced/editor/tools/popup-library) | The popups of the game as the editor needs them: the list, making a new one from the template and taking one out of the list. |
 | [ProjectSetupUtility](/advanced/editor/tools/project-setup-utility) | Utility for setting up project-wide settings like global shader parameters, audio buses, and input actions |
 | [PropertySelectorRegistry](/advanced/editor/tools/property-selector-registry) | Utility class for mapping property names to database/selector types Single source of truth for property name → database mappings Used by editors, dialogs, and dynamic UI generation systems |
+| [RangeHint](/advanced/editor/tools/range-hint) | The range hint of an exported number (`@export_range(least, most, step, "or_greater", "or_less")`): every generic field that edits a number (the condition and action windows, the event parameter windows, the unified resource window) reads its least, most and step here, so a 0-1 chance is not edited on 0.1 steps from -999999 to 999999. |
 | [ResourceManager](/advanced/editor/tools/resource-manager) | THE resource manager - handles ALL resource types and operations Live editing - no save logic needed |
 | [ResourcePropertyForm](/advanced/editor/tools/resource-property-form) | Builds the fields of a resource from its exported variables, so a class that someone adds (a TurretSeat, a HoverDrive) is editable without an editor of its own: a switch for a bool, a number box for an int or a float (with the range of the export), a line for a String, a list for an enum, a color button, three boxes for a Vector3. |
 | [RPGShapeUtility](/advanced/editor/tools/rpg-shape-utility) | Unified utility class for creating RPG area effect shapes Supports both directional (origin-based, facing -Z) and centered (point-based) shapes Includes custom mesh shapes and Godot built-in shape wrappers |

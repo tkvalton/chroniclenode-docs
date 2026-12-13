@@ -46,7 +46,7 @@ SFX_CATEGORIES lists the categories (music, ambience, UI, voices, voicelines, fo
 | `Dictionary` | [import_voice_files](#method-import-voice-files)( `entity_type: String, voice_variant: String, call_name: String, file_paths: PackedStringArray` ) *static* |
 | `Array[String]` | [get_voice_usage](#method-get-voice-usage)( `entity_type: String, voice_variant: String` ) *static* |
 | `Array[String]` | [get_available_voice_actions](#method-get-available-voice-actions)( `entity_type: String, voice_variant: String` ) *static* |
-| `AudioStream` | [get_random_voiceline_audio](#method-get-random-voiceline-audio)( `character_name: String, language: String = ""` ) *static* |
+| `AudioStream` | [get_random_voiceline_audio](#method-get-random-voiceline-audio)( `character_name: String, language: String = "", pick_state: Dictionary = {}` ) *static* |
 | `AudioStream` | [get_voiceline_audio](#method-get-voiceline-audio)( `character_name: String, file_name: String, language: String = ""` ) *static* |
 | `String` | [get_voiceline_path](#method-get-voiceline-path)( `character_name: String, file_name: String, language: String = ""` ) *static* |
 | `String` | [get_voiceline_language_path](#method-get-voiceline-language-path)( `character_name: String, file_name: String, language: String` ) *static* |
@@ -198,9 +198,9 @@ Who uses a voice: the NPCs, characters and player classes whose voice is `entity
 
 Get all available actions for an entity and voice variant
 
-### AudioStream get_random_voiceline_audio( character_name: String, language: String = "" ) {#method-get-random-voiceline-audio}
+### AudioStream get_random_voiceline_audio( character_name: String, language: String = "", pick_state: Dictionary = &#123;&#125; ) {#method-get-random-voiceline-audio}
 
-Get random voiceline audio for a character, in the voice language of the player (the file of the same name in the language folder when there is one)
+Get random voiceline audio for a character, in the voice language of the player (the file of the same name in the language folder when there is one). `pick_state`: the caller's state of the voiceline pick style (one per speaker and character)
 
 ### AudioStream get_voiceline_audio( character_name: String, file_name: String, language: String = "" ) {#method-get-voiceline-audio}
 

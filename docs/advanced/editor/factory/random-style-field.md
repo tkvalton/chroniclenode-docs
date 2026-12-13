@@ -32,6 +32,7 @@ every preset of the family in the database (referred to, not copied).
 | `RandomStyleField` | [for_property](#method-for-property)( `resource: Resource, property_info: Dictionary, label: String, on_changed: Callable = Callable(), help: String = "", label_width: float = -1.0` ) *static* |
 | `void` | [refresh_readout](#method-refresh-readout)() |
 | `String` | [readout_text](#method-readout-text)() |
+| `StringName` | [base_chance_property](#method-base-chance-property)() |
 | `PackedStringArray` | [get_option_texts](#method-get-option-texts)() |
 | `bool` | [select_option_text](#method-select-option-text)( `text: String` ) |
 
@@ -67,6 +68,10 @@ The real average chance of a chance style (call it again when the base chance ch
 ### String readout_text() {#method-readout-text}
 
 The text of the readout ("" = none)
+
+### StringName base_chance_property() {#method-base-chance-property}
+
+The property with the base chance of the readout: `chance_property` when the resource has it, else the name of the style's property without "_style" (reflect_chance_style -&gt; reflect_chance, apply_chance_style -&gt; apply_chance); "" when the resource has neither (no readout)
 
 ### PackedStringArray get_option_texts() {#method-get-option-texts}
 

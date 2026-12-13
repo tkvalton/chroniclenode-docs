@@ -19,6 +19,7 @@ An **NPC** line has more:
 |---|---|---|
 | **Level** | The level the NPC appears at, between the two numbers. `0` and `0` = the level of its definition. Only a first number is that level exactly | `0` to `0` |
 | **Together** | How many NPCs of the line appear at once, between the two numbers: a lone wolf, a pack of two to four | `1` to `1` |
+| **Spread level** | How the level spreads between the two, a [random style](/basic/types-and-groups/random-styles): none = each level as likely; *Bell curve* = mostly the middle | none |
 | **Spread together** | How that number spreads between the two, a [random style](/basic/types-and-groups/random-styles): none = each as likely; *Bell curve* = mostly the middle; *Dice* = a roll of dice | none |
 | **Fight as one** | **None**: each acts alone. **A new encounter for each group**: the NPCs that appear together are one [encounter](/basic/world/encounters) (they join a fight together, keep a formation, react as a group) | None |
 

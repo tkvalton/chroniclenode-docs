@@ -69,9 +69,11 @@ Every field has a tooltip in the editor. These are the fields of **Hit Rules**:
 | **Base ranged hit chance** | The same for ranged attacks. Give ranged attacks a different base if you want ranged and melee to feel different | `0.95` |
 | **Minimum hit chance** | The chance never goes below this, so a target is never untouchable. `0` means an enemy can be impossible to hit | `0.05` |
 | **Maximum hit chance** | The chance never goes above this. `0.95` means even the best attacker misses one time in twenty. `1` means no limit | `1` |
+| **Hit chance style** | How the hit roll is made, a [chance style](/basic/types-and-groups/random-styles): none = each roll on its own; a *Pity timer* or *True PRD* = fewer long runs of misses. Each attacker keeps its own | none |
 | **Level gap mode** | How the levels of attacker and target change the chance: [not at all, points per level, a table, or a formula](#level-gap). Its own fields appear under it | None |
 | **Glancing hits enabled** | A failed roll can still land, weaker. See [Glancing hits](#glancing-hits) | off |
 | **Glancing chance** | The share of the failed rolls that become glancing hits instead of misses, 0 to 1 | `0.3` |
+| **Glancing chance style** | How the glancing roll is made, a [chance style](/basic/types-and-groups/random-styles): none = each roll on its own. Each attacker keeps its own | none |
 | **Glancing reduction** | How much weaker a glancing hit is: the percent taken off its damage and healing | `40` |
 | **Glancing other effects apply** | Do the statuses, buffs and debuffs of a glancing hit still apply? Off: only damage and healing happen | on |
 
