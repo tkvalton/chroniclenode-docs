@@ -1,6 +1,6 @@
 # Build size
 
-The **Build Size** tab (Assets) tells you what your project weighs and where it could weigh less. It only **reads** the files: it changes nothing in your project (apart from the *always include* list below). Press **Scan**; it takes a few seconds.
+The **Build Size** tab (Assets) tells you what your project weighs and where it could weigh less. **Scan** only **reads** the files: it changes nothing in your project (apart from the *always include* list below). It takes a few seconds. The [Import profiles](#import-profiles) and [Texture streaming](#texture-streaming) pages change import settings, and only when you press their buttons.
 
 A game is usually big for three reasons: **pictures** that are bigger than they need to be, **asset packs** with hundreds of files the game never uses, and **sounds** kept in a form that is too big. The tab finds all three.
 
@@ -16,6 +16,7 @@ A game is usually big for three reasons: **pictures** that are bigger than they 
 | **Textures** | Pictures with a side longer than the **Picture side limit** (4096 pixel textures for a small prop), and big pictures imported *lossless*. Halving both sides leaves a quarter of the size |
 | **Sounds** | WAV files that could be smaller, and what to change (below) |
 | **Unused** | Files in the asset folders that nothing uses |
+| **Import profiles** | Smaller import settings for many sounds and pictures at once, by kind, with a preview of the saving first ([below](#import-profiles)) |
 | **Texture streaming** | The textures of your in-game 3D objects, and the switch to Godot 4.8's streamed import ([below](#texture-streaming)) |
 
 **Save as Markdown** writes the whole report to `res://build_size_report.md`.
@@ -28,7 +29,7 @@ A game is usually big for three reasons: **pictures** that are bigger than they 
 | **Force Mono** | A stereo sound in a folder of positional or short sounds (footsteps, impacts, voices, spells, interface). A sound placed in the world is mixed down to mono anyway | half |
 | **Compress Mode QOA** | A short WAV that is not compressed (the import setting *Compress > Mode* is *Disabled*) | about four fifths |
 
-Change these in the **Import** dock of the editor (select the sounds, change the setting, **Reimport**). The numbers are Godot's rough ones: the real saving depends on the sound.
+Change these in the **Import** dock of the editor (select the sounds, change the setting, **Reimport**), or let an [import profile](#import-profiles) do it for many sounds at once. The numbers are Godot's rough ones: the real saving depends on the sound.
 
 ## Files nothing uses
 
@@ -51,7 +52,53 @@ Before you delete anything: **look at the list, then move the files out of the p
 | Lossless pictures that are big | Import them as **VRAM Compressed** (3D) |
 | Sounds | The changes of the table above |
 
-Import profiles that apply these settings to a whole folder at once, and an export that leaves unused files out, are planned.
+The [Import profiles](#import-profiles) page applies these settings to many files at once. An export that leaves unused files out is planned.
+
+## Import profiles
+
+The **Import profiles** page changes the import settings of many sounds and pictures at once, by kind: the advice of the tables above, applied for you. You see what it would change and save **before** anything changes, you choose the files, and every change can be undone.
+
+### The three strengths
+
+| Strength | Sounds | Pictures |
+|---|---|---|
+| **Safe** | WAVs shorter than 8 seconds compressed with QOA. Nothing is made mono | At most 4096 pixels; the compression is not changed |
+| **Balanced** (the default) | Effects and interface sounds: QOA and mono. Ambience: QOA, Ogg Vorbis recommended from 8 seconds. Voice: QOA, mono, 32 kHz, Ogg Vorbis recommended. Music: left as it is, Ogg Vorbis recommended | Characters and equipment at most 2048, world assets at most 1024, the three VRAM compressed with mipmaps. VFX and other pictures at most 2048 (compression kept). Interface: no limit, lossless |
+| **Small** | Like Balanced, with voice at 24 kHz | Like Balanced, with every 3D picture at most 1024 |
+
+Some files are never changed by a profile:
+
+- **Terrain textures**: the [Terrain Settings](/basic/game-settings/terrain-settings) fit them to what the terrain uses (see [Source imports](/basic/assets/terrain-textures#source-imports)). A picture a world asset shares with the terrain is left alone too.
+- Textures imported as **Texture2D Streamed**: they belong to the [Texture streaming](#texture-streaming) page.
+- The world map pictures and heightmaps of your worlds, and everything in `addons/`.
+
+**How the kind of a file is found.** A sound by its folder in the [Sound Library](/basic/audio/sound-library): music, atmospheric ambience, entity voices and voice lines, interface sounds; every other folder holds effects. Every track of a music album or a dynamic music is music. A picture by what uses it (characters, equipment, world assets, VFX, terrain: the same search as the Texture streaming page); else it is an interface picture (the icon library, or a folder named `ui`, `icons`, `hud`, `menus` ...) or *other*.
+
+**Your own profile.** A profile is a file in `src/data/config_data/import_profiles/`. **Edit rules** shows its rules. Per kind of sound: the WAV compression, *Only shorter than* (seconds), *Mono*, *Max rate* and *Ogg Vorbis from* (seconds, or never). Per kind of picture: *Size limit*, *Compression* (Keep, Lossless, Lossy, VRAM compressed) and *Mip levels*. **Save profile** writes it, **Duplicate** makes your own copy, **Reset to shipped** puts Safe, Balanced or Small back as they came.
+
+### Ogg Vorbis: a recommendation, not a change
+
+Godot cannot turn a WAV into Ogg Vorbis: there is no import setting for it. An Ogg or MP3 file has no quality or mono setting either; it is played as the file is. So where a profile wants Ogg Vorbis for a WAV, the page does **not** change it. The row is a **recommendation** with the size the Ogg file would have (about 64 kbit/s for mono, more for stereo), and the totals say how much converting them all would save.
+
+Convert them outside Godot (Audacity, ffmpeg ...), put the `.ogg` file in place of the WAV and choose it where the WAV was used. The same goes for a stereo Ogg file whose rule wants mono: export it again as mono.
+
+If you would rather keep a kind of sound as WAV, set its *Ogg Vorbis from* to *never*: the profile then applies its WAV settings (QOA, mono, max rate) instead.
+
+### Preview, apply, restore
+
+1. Choose a profile and what to look at: the **whole project**, **a folder** or **a music album**, and press **Preview the saving**.
+2. Each row shows the file, its kind, how it is imported **now** and **after**, its imported size now and the **estimated** size after, and a note. A sound's estimate is exact, and so is a VRAM compressed picture's; a lossless picture's is within about a third. The totals count the ticked rows.
+3. The changes that save are ticked. A change that makes a file **bigger** on disk is shown but not ticked: a lossless picture made VRAM compressed can take more room in the build, yet it takes far less on the graphics card (the note gives the video memory before and after). Tick it if video memory matters more to you.
+4. Read the **warnings**: an interface picture that would be VRAM compressed (it would look blurry), a normal map made lossy or with its normal map setting off, a picture made more than twice smaller by the importer (fine detail may shimmer; a smaller picture made in a paint program looks better).
+5. **Apply ticked**. Each ticked file's `.import` file gets only the settings that change: its uid and every other setting stay, so everything that uses the file keeps it. The files are then reimported.
+6. **Restore ticked** or **Restore all** puts back the exact import file each one had and reimports it. The old files are remembered on your computer (in the editor's settings of the project), so restore on the computer where you applied. With version control, discarding the changed `.import` files does the same.
+
+The **Show** filter picks changes, recommendations, unchanged files or the files a profile changed (to restore them); **Type** picks sounds or pictures.
+
+### Optimise buttons
+
+- **Audio > Music Albums**: the **Optimise...** button of an album opens the page with its tracks previewed.
+- **FileSystem dock**: right-click a folder > **Optimise imports (Build Size)...** opens the page with that folder previewed.
 
 ## Texture streaming
 
@@ -104,4 +151,4 @@ A good start: stream the big textures (1024 pixels and more) of world assets, fo
 ## See also
 
 - [Audio](/basic/audio/sound-library), [Terrain textures](/basic/assets/terrain-textures), [File types](/basic/assets/file-types).
-- Class reference: [TextureStreamingScan](/advanced/editor/tools/texture-streaming-scan), [TextureStreamingPanel](/advanced/editor/assets/texture-streaming-panel).
+- Class reference: [ImportProfile](/advanced/game-settings/config/import-profile), [ImportAudioRule](/advanced/game-settings/config/import-audio-rule), [ImportTextureRule](/advanced/game-settings/config/import-texture-rule), [ImportProfilePlan](/advanced/editor/tools/import-profile-plan), [ImportProfilesPanel](/advanced/editor/assets/import-profiles-panel), [TextureStreamingScan](/advanced/editor/tools/texture-streaming-scan), [TextureStreamingPanel](/advanced/editor/assets/texture-streaming-panel).

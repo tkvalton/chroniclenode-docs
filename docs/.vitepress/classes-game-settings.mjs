@@ -41,6 +41,24 @@ export const groups = [
         "file": "data_classes/settings/gameplay_config.gd"
       },
       {
+        "name": "ImportAudioRule",
+        "base": "Resource",
+        "path": "addons\\chroniclenode\\data_classes\\settings\\import_audio_rule.gd",
+        "file": "data_classes/settings/import_audio_rule.gd"
+      },
+      {
+        "name": "ImportProfile",
+        "base": "Resource",
+        "path": "addons\\chroniclenode\\data_classes\\settings\\import_profile.gd",
+        "file": "data_classes/settings/import_profile.gd"
+      },
+      {
+        "name": "ImportTextureRule",
+        "base": "Resource",
+        "path": "addons\\chroniclenode\\data_classes\\settings\\import_texture_rule.gd",
+        "file": "data_classes/settings/import_texture_rule.gd"
+      },
+      {
         "name": "MapIconCatalog",
         "base": "Resource",
         "path": "addons\\chroniclenode\\data_classes\\settings\\map_icon_catalog.gd",

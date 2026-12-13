@@ -43,7 +43,7 @@ Leave a little room (peaks around -3 dB) and give the same kind of sound the sam
 
 ## Size
 
-Audio is often the largest part of a build. The [Build Size](/basic/assets/build-size) tab lists the files and advises: a long WAV should be Ogg, a short stereo footstep can be mono, and short sounds can be compressed with Godot's QOA. Use it before you ship.
+Audio is often the largest part of a build. The [Build Size](/basic/assets/build-size) tab lists the files and advises: a long WAV should be Ogg, a short stereo footstep can be mono, and short sounds can be compressed with Godot's QOA. Use it before you ship. Its [Import profiles](/basic/assets/build-size#import-profiles) page sets QOA and mono on many sounds at once, and lists the WAVs worth converting to Ogg yourself (Godot cannot convert them).
 
 ## What next
 

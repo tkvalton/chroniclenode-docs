@@ -209,6 +209,12 @@ export const groups = [
         "file": "editor_components/editors/assets/icon_database_editor.gd"
       },
       {
+        "name": "ImportProfilesPanel",
+        "base": "VBoxContainer",
+        "path": "addons\\chroniclenode\\editor_components\\editors\\assets\\import_profiles_panel.gd",
+        "file": "editor_components/editors/assets/import_profiles_panel.gd"
+      },
+      {
         "name": "InteractableScenesEditor",
         "base": "SceneListEditor",
         "path": "addons\\chroniclenode\\editor_components\\editors\\assets\\interactable_scenes_editor.gd",
@@ -1995,6 +2001,18 @@ export const groups = [
         "base": "RefCounted",
         "path": "addons\\chroniclenode\\editor_components\\managers\\event_type_manager.gd",
         "file": "editor_components/managers/event_type_manager.gd"
+      },
+      {
+        "name": "ImportProfileContextMenu",
+        "base": "EditorContextMenuPlugin",
+        "path": "addons\\chroniclenode\\editor_components\\utility\\import_profile_context_menu.gd",
+        "file": "editor_components/utility/import_profile_context_menu.gd"
+      },
+      {
+        "name": "ImportProfilePlan",
+        "base": "RefCounted",
+        "path": "addons\\chroniclenode\\editor_components\\utility\\import_profile_plan.gd",
+        "file": "editor_components/utility/import_profile_plan.gd"
       },
       {
         "name": "InteractablePoints",

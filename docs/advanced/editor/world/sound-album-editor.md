@@ -11,6 +11,7 @@ The Music Albums tab (Audio &gt; Music Albums): the list of the albums on the le
 | | |
 |---|---|
 | `void` | [setup_managers](#method-setup-managers)( `p_resource_manager: ResourceManager, p_dialog_manager: DialogManager` ) |
+| `bool` | [open_optimise](#method-open-optimise)() |
 | `PackedStringArray` | [get_used_by_texts](#method-get-used-by-texts)() |
 | `PackedStringArray` | [get_warning_texts](#method-get-warning-texts)() |
 
@@ -23,6 +24,10 @@ The Music Albums tab (Audio &gt; Music Albums): the list of the albums on the le
 ### void setup_managers( p_resource_manager: ResourceManager, p_dialog_manager: DialogManager ) {#method-setup-managers}
 
 *Overrides this function of [ConfigEditorBase](/advanced/editor/world/config-editor-base).*
+
+### bool open_optimise() {#method-open-optimise}
+
+Opens the Import profiles page on this album (false when there is no album or no Database view to go to)
 
 ### PackedStringArray get_used_by_texts() {#method-get-used-by-texts}
 

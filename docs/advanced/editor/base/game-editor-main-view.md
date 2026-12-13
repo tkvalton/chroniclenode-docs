@@ -39,6 +39,7 @@ Main container for the unified game editor system
 | | |
 |---|---|
 | `bool` | [open_resource](#method-open-resource)( `resource: Resource` ) |
+| `void` | [open_import_profiles](#method-open-import-profiles)( `scope: Dictionary` ) |
 | `void` | [make_floating](#method-make-floating)() |
 | `void` | [dock_to_editor](#method-dock-to-editor)() |
 | `bool` | [is_floating](#method-is-floating)() |
@@ -173,6 +174,10 @@ Entity Assets &gt; Skeletons and Interactable Scenes (2026-11-14: Model Scenes s
 ### bool open_resource( resource: Resource ) {#method-open-resource}
 
 Opens a definition in its own editor of the Database: the category and the tab are chosen and the definition is loaded there. False when this kind of definition has no editor to go to.
+
+### void open_import_profiles( scope: Dictionary ) {#method-open-import-profiles}
+
+Goes to Assets &gt; Build Size &gt; Import profiles and previews a folder (&#123;"folder": "res://..."&#125;), an album (&#123;"album": a SoundAlbum or DynamicMusic&#125;) or the whole project (&#123;&#125;): the Optimise buttons of the Music Albums tab and of the FileSystem dock's folders
 
 ### void make_floating() {#method-make-floating}
 

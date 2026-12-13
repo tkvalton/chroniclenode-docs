@@ -13,6 +13,7 @@ All are plain `Resource` scripts in `data_classes/settings/`, saved in `res://sr
 | `character_creation_config.tres` | [`CharacterCreationSettings`](/advanced/game-settings/config/character-creation-settings) | Templates and [`CharacterCreationProfile`](/advanced/game-settings/config/character-creation-profile)s |
 | `collision_layer_config.tres` | [`CollisionLayerConfig`](/advanced/game-settings/config/collision-layer-config) | The mask of each layer |
 | `ui_settings_config.tres` | [`UISettingsConfig`](/advanced/game-settings/config/ui-settings-config) | Cursors, textures, scene paths of the interface |
+| `import_profiles/*.tres` | [`ImportProfile`](/advanced/game-settings/config/import-profile), with [`ImportAudioRule`](/advanced/game-settings/config/import-audio-rule) and [`ImportTextureRule`](/advanced/game-settings/config/import-texture-rule) | The import profiles of the Build Size tab (editor only: Safe, Balanced, Small and your own; see [Import profiles](/basic/assets/build-size#import-profiles)) |
 
 ### Reaching a configuration
 
