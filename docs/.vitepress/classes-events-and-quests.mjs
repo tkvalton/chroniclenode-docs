@@ -35,6 +35,12 @@ export const groups = [
         "file": "data_classes/events/quest_line.gd"
       },
       {
+        "name": "QuestMapPlace",
+        "base": "Resource",
+        "path": "addons\\chroniclenode\\data_classes\\events\\quest_map_place.gd",
+        "file": "data_classes/events/quest_map_place.gd"
+      },
+      {
         "name": "QuestObjective",
         "base": "Resource",
         "path": "addons\\chroniclenode\\data_classes\\events\\event_triggers\\quest_objective.gd",
@@ -1215,6 +1221,12 @@ export const groups = [
         "base": "EventAction",
         "path": "addons\\chroniclenode\\data_classes\\events\\event_actions\\map\\add_to_map_action.gd",
         "file": "data_classes/events/event_actions/map/add_to_map_action.gd"
+      },
+      {
+        "name": "MapTrackingAction",
+        "base": "EventAction",
+        "path": "addons\\chroniclenode\\data_classes\\events\\event_actions\\map\\map_tracking_action.gd",
+        "file": "data_classes/events/event_actions/map/map_tracking_action.gd"
       }
     ]
   },

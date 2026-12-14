@@ -32,6 +32,9 @@ Main quest resource that handles objectives, rewards, and quest state
 | `int` | [cooldown_reset_hour](#prop-cooldown-reset-hour) | `6` |
 | `Array[EventAction]` | [on_start_actions](#prop-on-start-actions) | `[]` |
 | `Array[EventAction]` | [on_complete_actions](#prop-on-complete-actions) | `[]` |
+| `Array[int]` | [map_reveal_zones](#prop-map-reveal-zones) | `[]` |
+| `PackedStringArray` | [map_reveal_markers](#prop-map-reveal-markers) | `[]` |
+| `QuestMapPlace.Reveal` | [map_reveal_state](#prop-map-reveal-state) | `QuestMapPlace.Reveal.HEARD_OF` |
 
 ## Variables
 
@@ -253,6 +256,18 @@ Triggers executed when quest is activated (for world-state changes)
 ### Array[EventAction] on_complete_actions = [] {#prop-on-complete-actions}
 
 Triggers executed when quest is completed (for world-state changes)
+
+### Array[int] map_reveal_zones = [] {#prop-map-reveal-zones}
+
+Zones the player learns of when the quest is given (World map M4; only with map discovery on): they show on the maps as `map_reveal_state`. Each objective can reveal its own place too (its On the map: Reveal)
+
+### PackedStringArray map_reveal_markers = [] {#prop-map-reveal-markers}
+
+Placed map markers (their Marker Id, the Discovery group of a MapMarker) the player learns of when the quest is given
+
+### QuestMapPlace.Reveal map_reveal_state = QuestMapPlace.Reveal.HEARD_OF {#prop-map-reveal-state}
+
+How much the player learns of them: Heard of (a faded name) or Discovered
 
 ## Variable descriptions
 

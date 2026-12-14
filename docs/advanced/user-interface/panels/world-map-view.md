@@ -12,6 +12,8 @@ The map itself, for the world map window: the picture of the world with the zone
 
 **Discovery** (M3): with `discovery` (MapDiscovery; null = the running one) a zone not discovered is drawn dark with no name and cannot be clicked into, a zone heard of has a faded name, and the map fog (`refresh_discovery` gives the shader its picture) darkens the ground the party has not walked. Markers are drawn as what the player knows of them (MapMarkerInfo.get_state).
 
+**Quests and routes** (M4): the window gives the areas of the objectives (`areas`: circles under the icons), the zones objectives ask for (`set_objective_zones`: shaded by the shader), the route to the followed target (`set_route`: a line, dashed where it is straight) and the followed marker (`target_marker`: a double ring). A right click on the map away from the markers asks for a waypoint there (`waypoint_requested`).
+
 ## Variables
 
 | | | |
@@ -36,6 +38,14 @@ The map itself, for the world map window: the picture of the world with the zone
 | `MapMarkerRegistry` | [registry](#var-registry) | `null` |
 | `MapMarkerInfo` | [highlighted](#var-highlighted) | `null` |
 | `float` | [highlight_time](#var-highlight-time) | `0.0` |
+| `Array[Dictionary]` | [areas](#var-areas) | `[]` |
+| `Array[int]` | [objective_zones](#var-objective-zones) | `[]` |
+| `Array[PackedVector2Array]` | [route_runs](#var-route-runs) | `[]` |
+| `bool` | [route_straight](#var-route-straight) | `false` |
+| `MapMarkerInfo` | [target_marker](#var-target-marker) | `null` |
+| `bool` | [waypoint_clicks](#var-waypoint-clicks) | `true` |
+| `Color` | [route_color](#var-route-color) | `Color(1.0, 0.85, 0.3, 0.9)` |
+| `Color` | [area_color](#var-area-color) | `Color(1.0, 0.82, 0.25, 0.22)` |
 | `MapDiscovery` | [discovery](#var-discovery) | `null` |
 
 ## Methods
@@ -50,6 +60,9 @@ The map itself, for the world map window: the picture of the world with the zone
 | `Rect2` | [get_map_rect](#method-get-map-rect)() |
 | `Vector2` | [uv_at](#method-uv-at)( `local_position: Vector2` ) |
 | `Vector2` | [local_of_world](#method-local-of-world)( `x: float, z: float` ) |
+| `Vector2` | [world_at](#method-world-at)( `local_position: Vector2` ) |
+| `void` | [set_objective_zones](#method-set-objective-zones)( `ids: Array` ) |
+| `void` | [set_route](#method-set-route)( `runs: Array[PackedVector2Array], straight: bool = false` ) |
 | `void` | [refresh_party](#method-refresh-party)() |
 | `void` | [set_markers](#method-set-markers)( `shown: Array, tracked: Array = []` ) |
 | `void` | [layout_markers](#method-layout-markers)() |
@@ -80,6 +93,14 @@ A click on a group of markers: the part of the world (x, z) they cover
 ### track_toggled( marker: MapMarkerInfo ) {#signal-track-toggled}
 
 A right click on a marker: track it or stop
+
+### waypoint_requested( ground: Vector2 ) {#signal-waypoint-requested}
+
+A right click on the map away from the markers: a waypoint at this place of the world (x, z)
+
+### waypoint_clicked( marker: MapMarkerInfo ) {#signal-waypoint-clicked}
+
+A left click on a waypoint (to follow it)
 
 ## Constants
 
@@ -167,6 +188,38 @@ The marker the search found: drawn with a ring while highlight_time is above 0 (
 
 *No description yet.*
 
+### Array[Dictionary] areas = [] {#var-areas}
+
+The areas of objectives drawn under the icons: [&#123;"ground": Vector2 (x, z), "radius": metres, "lit": the followed one&#125;]
+
+### Array[int] objective_zones = [] {#var-objective-zones}
+
+The zones objectives ask for (shaded by the shader)
+
+### Array[PackedVector2Array] route_runs = [] {#var-route-runs}
+
+The route to the followed target: runs of points of the ground (x, z) drawn on this map, and whether it is a straight line (no walkable path)
+
+### bool route_straight = false {#var-route-straight}
+
+*No description yet.*
+
+### MapMarkerInfo target_marker = null {#var-target-marker}
+
+The followed marker (drawn with a double ring)
+
+### bool waypoint_clicks = true {#var-waypoint-clicks}
+
+A right click away from the markers asks for a waypoint
+
+### Color route_color = Color(1.0, 0.85, 0.3, 0.9) {#var-route-color}
+
+The colour of the route and of the areas
+
+### Color area_color = Color(1.0, 0.82, 0.25, 0.22) {#var-area-color}
+
+*No description yet.*
+
 ### MapDiscovery discovery = null {#var-discovery}
 
 What the player knows of the maps (null = MapDiscovery.current; none running = everything known, no fog)
@@ -204,6 +257,18 @@ The place of the whole map (uv from 0 to 1) that a place of this control shows (
 ### Vector2 local_of_world( x: float, z: float ) {#method-local-of-world}
 
 Where a place of the world is in this control (it can be outside the control)
+
+### Vector2 world_at( local_position: Vector2 ) {#method-world-at}
+
+The place of the world (x, z) under a place of this control
+
+### void set_objective_zones( ids: Array ) {#method-set-objective-zones}
+
+Gives the zones objectives ask for (shaded); the shader's marks are made again only when they changed
+
+### void set_route( runs: Array[PackedVector2Array], straight: bool = false ) {#method-set-route}
+
+Gives the route to draw: runs of points of the ground, straight or walkable
 
 ### void refresh_party() {#method-refresh-party}
 

@@ -25,6 +25,7 @@ Lightweight coordinator for world management Handles world transitions and deleg
 | `ZoneLookDriver` | [zone_look_driver](#var-zone-look-driver) |  |
 | `MapMarkerRegistry` | [map_markers](#var-map-markers) |  |
 | `MapDiscovery` | [map_discovery](#var-map-discovery) |  |
+| `MapNavigation` | [map_navigation](#var-map-navigation) |  |
 
 ## Methods
 
@@ -121,6 +122,10 @@ The map markers of the world (MapMarkerRegistry): what the mini map and the worl
 ### MapDiscovery map_discovery {#var-map-discovery}
 
 What the player knows of the maps (M3, discovery): zones, markers, the map fog; saved with the character (or account-wide)
+
+### MapNavigation map_navigation {#var-map-navigation}
+
+Where the player is going (M4): the followed target, the waypoints, the route, the beam; saved with the character
 
 ## Method descriptions
 

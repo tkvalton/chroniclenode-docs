@@ -17,13 +17,14 @@ Key features:
 
 This camera is designed to work in conjunction with a separate render layer for the minimap, providing players with an overview of their surroundings without affecting the main game view.
 
-The icons over it are the map marker list (MiniMapMarkers, the node %TagMarkers; made in code when the scene has none). A left click on the mini map opens the world map at the place clicked (`open_world_map_on_click`); the mouse wheel zooms.
+The icons over it are the map marker list (MiniMapMarkers, the node %TagMarkers; made in code when the scene has none). A left click on the mini map opens the world map at the place clicked (`open_world_map_on_click`); the mouse wheel zooms. A right click puts a waypoint there (M4: Gameplay Config &gt; Map Quests and Routes &gt; Waypoints; `waypoint_on_right_click`).
 
 ## Properties
 
 | | | |
 |---|---|---|
 | `bool` | [open_world_map_on_click](#prop-open-world-map-on-click) | `true` |
+| `bool` | [waypoint_on_right_click](#prop-waypoint-on-right-click) | `true` |
 
 ## Variables
 
@@ -36,6 +37,7 @@ The icons over it are the map marker list (MiniMapMarkers, the node %TagMarkers;
 | | |
 |---|---|
 | `void` | [initialize_ui](#method-initialize-ui)( `system_hub: GameHost.SystemHub` ) |
+| `int` | [put_waypoint_at](#method-put-waypoint-at)( `layer_point: Vector2` ) |
 | `bool` | [open_world_map_at](#method-open-world-map-at)( `layer_point: Vector2` ) |
 
 ## Property descriptions
@@ -43,6 +45,10 @@ The icons over it are the map marker list (MiniMapMarkers, the node %TagMarkers;
 ### bool open_world_map_on_click = true {#prop-open-world-map-on-click}
 
 A left click on the mini map opens the world map (the panel named world_map) centred on the place clicked
+
+### bool waypoint_on_right_click = true {#prop-waypoint-on-right-click}
+
+A right click on the mini map puts a waypoint at the place clicked (when waypoints are on)
 
 ## Variable descriptions
 
@@ -55,6 +61,10 @@ Ref to the camrea container
 ### void initialize_ui( system_hub: GameHost.SystemHub ) {#method-initialize-ui}
 
 Sets the part up with the hub of the game systems: connects the signals it listens to and fills it.
+
+### int put_waypoint_at( layer_point: Vector2 ) {#method-put-waypoint-at}
+
+Puts a waypoint at the place of the world under a point of the marker layer (at the height of the ground there, else the player's), followed at once. Its id (0 when waypoints are off)
 
 ### bool open_world_map_at( layer_point: Vector2 ) {#method-open-world-map-at}
 

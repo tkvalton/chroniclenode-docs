@@ -16,6 +16,7 @@ Base class for all quest objectives that can be extended for different objective
 | `bool` | [hide_description](#prop-hide-description) | `false` |
 | `ProgressDisplay` | [progress_display](#prop-progress-display) | `ProgressDisplay.TALLY_PROGRESS` |
 | `String` | [custom_description](#prop-custom-description) | `"":` |
+| `QuestMapPlace` | [map_place](#prop-map-place) | `null` |
 
 ## Variables
 
@@ -100,6 +101,10 @@ How progress should be displayed (none, X/Y, or percentage)
 ### String custom_description = "": {#prop-custom-description}
 
 Override for the auto-generated description
+
+### QuestMapPlace map_place = null {#prop-map-place}
+
+Where the objective is on the map (World map M4): its marker, its area, what tracking it points at. null = Auto: worked out from the trigger (the NPC, the object, the spawners, the zone)
 
 ## Variable descriptions
 

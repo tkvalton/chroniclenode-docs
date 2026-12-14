@@ -29,7 +29,8 @@ The kinds of map marker: what a marker is about (a quest, a service, a creature 
 - `StringName` **PARTY** = `&"party"`
 - `StringName` **CORPSE** = `&"corpse"`
 - `StringName` **MOUNT** = `&"mount"`
-- `Array[StringName]` **LIST** = `[QUEST, SERVICE, PLACE, ENTRANCE, GATHERING, CREATURE, LOOT, PARTY, CORPSE, M...` - The kinds of the toolkit, in the order the legend and the editor list them
+- `StringName` **WAYPOINT** = `&"waypoint"` - A waypoint the player put on the map (World map M4)
+- `Array[StringName]` **LIST** = `[QUEST, WAYPOINT, SERVICE, PLACE, ENTRANCE, GATHERING, CREATURE, LOOT, PARTY,...` - The kinds of the toolkit, in the order the legend and the editor list them
 - `Dictionary` **NAMES** = `{` - The name of each kind (shown in the player's language through Localization.t)
 - `Dictionary` **PRIORITIES** = `{` - How a marker of each kind ranks when markers meet (one icon per thing, the icon of a group): the highest is drawn
 - `Dictionary` **LAYERS** = `{` - The layers of the map a marker of each kind is drawn on (MapMarkerInfo.LAYER_*): a creature, a gathering node or a service is left off the picture of the whole world (too many, too small); they are on the map of a region or an interior and on the mini map (6 = MapMarkerInfo.LAYER_REGION | MapMarkerInfo.LAYER_INTERIOR)

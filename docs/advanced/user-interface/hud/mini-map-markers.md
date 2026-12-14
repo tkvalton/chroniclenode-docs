@@ -19,6 +19,10 @@ The icons of the mini map: the map marker list (MapMarkerRegistry) drawn as Cont
 
 world (MapDiscovery.fog) is drawn under the icons, inside the round edge.
 
+- **Quests and routes** (M4): the areas of the objectives (circles, cut to the edge; a zone an objective asks for is its marker only), the route to the followed target (the part of it outdoors,
+
+or in the interior the player is in; dashed where it is a straight line) and the followed marker with a ring. MapNavigation gives the route; nothing is worked out here.
+
 ## Properties
 
 | | | |
@@ -33,6 +37,10 @@ world (MapDiscovery.fog) is drawn under the icons, inside the round edge.
 | `float` | [ground_height](#prop-ground-height) | `0.1` |
 | `bool` | [show_fog](#prop-show-fog) | `true` |
 | `float` | [fog_radius](#prop-fog-radius) | `0.47` |
+| `bool` | [show_areas](#prop-show-areas) | `true` |
+| `bool` | [show_route](#prop-show-route) | `true` |
+| `Color` | [route_color](#prop-route-color) | `Color(1.0, 0.85, 0.3, 0.95)` |
+| `Color` | [area_color](#prop-area-color) | `Color(1.0, 0.82, 0.25, 0.22)` |
 
 ## Variables
 
@@ -41,6 +49,7 @@ world (MapDiscovery.fog) is drawn under the icons, inside the round edge.
 | `Camera3D` | [camera](#var-camera) | `null` |
 | `MapMarkerRegistry` | [registry](#var-registry) | `null` |
 | `MapDiscovery` | [discovery](#var-discovery) | `null` |
+| `MapNavigation` | [navigation](#var-navigation) | `null` |
 
 ## Methods
 
@@ -48,6 +57,7 @@ world (MapDiscovery.fog) is drawn under the icons, inside the round edge.
 |---|---|
 | `void` | [setup](#method-setup)( `map_camera: Camera3D, p_registry: Object = null` ) |
 | `void` | [refresh](#method-refresh)() |
+| `Dictionary` | [get_quest_layers](#method-get-quest-layers)() |
 | `bool` | [shows](#method-shows)( `marker: MapMarkerInfo` ) |
 | `bool` | [update_projection](#method-update-projection)() |
 | `Vector2` | [screen_of](#method-screen-of)( `ground: Vector2` ) |
@@ -99,6 +109,22 @@ Draw the map fog (map discovery) under the icons
 
 How far out the fog is drawn on a round map, as a part of the smaller side of the layer (the picture fades out from about 0.43)
 
+### bool show_areas = true {#prop-show-areas}
+
+Draw the areas of quest objectives (circles) under the icons
+
+### bool show_route = true {#prop-show-route}
+
+Draw the route to the followed target
+
+### Color route_color = Color(1.0, 0.85, 0.3, 0.95) {#prop-route-color}
+
+The colour of the route and of the areas
+
+### Color area_color = Color(1.0, 0.82, 0.25, 0.22) {#prop-area-color}
+
+*No description yet.*
+
 ## Variable descriptions
 
 ### Camera3D camera = null {#var-camera}
@@ -113,6 +139,10 @@ The marker list
 
 What the player knows of the maps (null = MapDiscovery.current)
 
+### MapNavigation navigation = null {#var-navigation}
+
+Where the player is going (null = MapNavigation.current)
+
 ## Method descriptions
 
 ### void setup( map_camera: Camera3D, p_registry: Object = null ) {#method-setup}
@@ -122,6 +152,10 @@ Sets the layer up with the camera of the mini map and the marker list (null = Ma
 ### void refresh() {#method-refresh}
 
 Works out what to draw now (positions through the camera); drawn at the next frame
+
+### Dictionary get_quest_layers() {#method-get-quest-layers}
+
+What the quest layers drew the last time: &#123;"areas": [...], "route": [lines], "target": the followed marker&#125;
 
 ### bool shows( marker: MapMarkerInfo ) {#method-shows}
 

@@ -467,6 +467,18 @@ export const groups = [
         "file": "runtime_classes/world/map_markers/map_marker_source.gd"
       },
       {
+        "name": "MapNavigation",
+        "base": "Node",
+        "path": "addons\\chroniclenode\\runtime_classes\\world\\navigation\\map_navigation.gd",
+        "file": "runtime_classes/world/navigation/map_navigation.gd"
+      },
+      {
+        "name": "MapRoute",
+        "base": "RefCounted",
+        "path": "addons\\chroniclenode\\runtime_classes\\world\\navigation\\map_route.gd",
+        "file": "runtime_classes/world/navigation/map_route.gd"
+      },
+      {
         "name": "MapViewpoint",
         "base": "MapMarker",
         "path": "addons\\chroniclenode\\runtime_classes\\world\\discovery\\map_viewpoint.gd",
@@ -491,6 +503,12 @@ export const groups = [
         "file": "runtime_classes/world/movement_volume_camera.gd"
       },
       {
+        "name": "ObjectiveMarkerSource",
+        "base": "MapMarkerSource",
+        "path": "addons\\chroniclenode\\runtime_classes\\world\\map_markers\\sources\\objective_marker_source.gd",
+        "file": "runtime_classes/world/map_markers/sources/objective_marker_source.gd"
+      },
+      {
         "name": "ObjectRegistry",
         "base": "RefCounted",
         "path": "addons\\chroniclenode\\runtime_classes\\world\\object_registery.gd",
@@ -513,6 +531,12 @@ export const groups = [
         "base": "MapMarkerSource",
         "path": "addons\\chroniclenode\\runtime_classes\\world\\map_markers\\sources\\quest_giver_marker_source.gd",
         "file": "runtime_classes/world/map_markers/sources/quest_giver_marker_source.gd"
+      },
+      {
+        "name": "QuestMapLocator",
+        "base": "RefCounted",
+        "path": "addons\\chroniclenode\\runtime_classes\\world\\navigation\\quest_map_locator.gd",
+        "file": "runtime_classes/world/navigation/quest_map_locator.gd"
       },
       {
         "name": "ServiceMarkerSource",
@@ -579,6 +603,12 @@ export const groups = [
         "base": "TerrainProvider",
         "path": "addons\\chroniclenode\\runtime_classes\\world\\terrain_provider\\voxel_tools_provider.gd",
         "file": "runtime_classes/world/terrain_provider/voxel_tools_provider.gd"
+      },
+      {
+        "name": "WaypointMarkerSource",
+        "base": "MapMarkerSource",
+        "path": "addons\\chroniclenode\\runtime_classes\\world\\map_markers\\sources\\waypoint_marker_source.gd",
+        "file": "runtime_classes/world/map_markers/sources/waypoint_marker_source.gd"
       },
       {
         "name": "WeatherExposure",

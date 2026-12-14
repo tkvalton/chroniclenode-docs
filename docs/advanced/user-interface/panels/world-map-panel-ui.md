@@ -10,6 +10,8 @@ The world map window: the picture of the world with its zones laid over it, in L
 
 **Markers** (M2): the map marker list (MapMarkerRegistry) drawn on the map, those of the open map only: outdoors on the world and region maps, an interior's own on its floor, the kinds the map shows (the Worlds editor's Map markers: WorldData.map_hidden_kinds, ZoneMapEntry.hidden_kinds) and the layers and zoom range of each marker. The legend (%MarkerLegend) lists the kinds on the open map with how many there are, each with a tick the player turns off and on (kept for the player: MapMarkerFilters). The search box (%MarkerSearch) finds markers by name or kind and centres the map on them (Enter again for the next one). The list of markers is read `marker_refresh_seconds` apart while the window is open.
 
+**Quests and routes** (M4, MapNavigation): the areas of the objectives on the open map (circles) and the zones they ask for (shaded), the route to the followed target (the part of it on the open map: outdoors, or in the interior that is open), the followed marker with a double ring. A right click on a marker follows it (again: stops; super-tracking off: tracks it, as in M2), a right click on a waypoint takes it off, a left click on a waypoint follows it, a right click on the map away from the markers puts a waypoint there (followed at once).
+
 ## Properties
 
 | | | |
@@ -36,6 +38,7 @@ The world map window: the picture of the world with its zones laid over it, in L
 | `int` | [open_floor_id](#var-open-floor-id) | `0` |
 | `MapMarkerFilters` | [filters](#var-filters) | `null` |
 | `MapMarkerRegistry` | [marker_registry](#var-marker-registry) | `null` |
+| `MapNavigation` | [marker_navigation](#var-marker-navigation) | `null` |
 | `Array[MapMarkerInfo]` | [shown_markers](#var-shown-markers) | `[]` |
 | `Array[MapMarkerInfo]` | [map_markers](#var-map-markers) | `[]` |
 
@@ -67,6 +70,8 @@ The world map window: the picture of the world with its zones laid over it, in L
 | `MapMarkerInfo` | [search_markers](#method-search-markers)( `text: String` ) |
 | `void` | [focus_marker](#method-focus-marker)( `marker: MapMarkerInfo, animate: bool = true` ) |
 | `void` | [focus_world_point](#method-focus-world-point)( `at: Vector3, animate: bool = true` ) |
+| `Vector3` | [ground_point](#method-ground-point)( `ground: Vector2` ) |
+| `MapNavigation` | [get_navigation](#method-get-navigation)() |
 
 ## Property descriptions
 
@@ -141,6 +146,10 @@ The kinds the player turned off (kept for the player)
 ### MapMarkerRegistry marker_registry = null {#var-marker-registry}
 
 The marker list drawn (null = the world's: WorldContainer.map_markers)
+
+### MapNavigation marker_navigation = null {#var-marker-navigation}
+
+The navigation read (null = the world container's; a test sets its own)
 
 ### Array[MapMarkerInfo] shown_markers = [] {#var-shown-markers}
 
@@ -247,4 +256,12 @@ Opens the map a marker is on (its interior and floor, or the outdoor map that sh
 ### void focus_world_point( at: Vector3, animate: bool = true ) {#method-focus-world-point}
 
 Opens the map of a place of the world (the deepest zone with a map of its own there, on its floor) centred on it: what a click on the mini map does
+
+### Vector3 ground_point( ground: Vector2 ) {#method-ground-point}
+
+A place of the ground as a point of the world: the height of the terrain there, else the player's
+
+### MapNavigation get_navigation() {#method-get-navigation}
+
+Where the player is going (the world container's MapNavigation; null when there is none)
 

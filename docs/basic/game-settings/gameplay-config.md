@@ -68,6 +68,31 @@ The places of the [world map](/basic/world/world-map) start unknown and the play
 
 A world can turn discovery and the map fog on or off for itself (Worlds editor, under the map preview), a zone can be left out of discovery or give its own experience (Zones section).
 
+### Map quests and routes
+
+Quest objectives on the maps, following one objective, marker or waypoint, the player's waypoints, the route, the screen markers, the compass bar and the beam. Each part has its switch; with a part off, the maps are as before. See [Quests and routes](/basic/world/world-map#quests-and-routes).
+
+| Field | What it does | Default |
+|---|---|---|
+| **Objective markers** | Which quests put their objectives on the maps: *Off*, *Tracked quests*, *All active* | Tracked quests |
+| **Objective areas** | Draw the area of an objective (a circle, a shaded zone) | on |
+| **Objective area radius** | The circle round a spawner (of an objective to kill or gather) that has no shape of its own, in metres | `30` |
+| **Super tracking enabled** | The player follows one objective, marker or waypoint: the route, the distance, the compass and the beam point at it. Off: a right click on a marker tracks it as before | on |
+| **Auto super track** | A quest that is given has its first objective followed, the next one when it is done, then the hand-in | on |
+| **Waypoints enabled** | The player puts waypoints with a right click on the world map or the mini map | on |
+| **Waypoint limit** | The most waypoints at once (the oldest goes) | `5` |
+| **Waypoint remove on arrival**, **Waypoint arrival radius** | A waypoint is taken off when the player gets this close | on, `6` |
+| **Route enabled** | The way to the followed place along the walkable paths, on both maps | on |
+| **Route no path** | With no walkable path: a straight line, or nothing | Straight line |
+| **Route interval** | The route is worked out at most this often (real seconds) | `1` |
+| **Route move threshold** | ... and only after the player or the place moved this far (metres), or the target changed | `8` |
+| **Tracked beam vfx** | A Loop effect of the VFX library at the followed place (a drop-down of the library's Loop effects; *None*) | None |
+| **Beam hide distance** | No beam this close | `15` |
+| **Screen markers enabled** | An icon with the distance above the followed place and the waypoints | on |
+| **Compass enabled** | The compass bar at the top of the screen | off |
+| **Compass kinds** | The kinds of markers on the compass (a box per kind) | Quests, Waypoints, Entrances |
+| **Compass range**, **Compass field** | How far the compass shows markers (metres) and how wide it sees (degrees) | `200`, `180` |
+
 ### Quests
 
 The quest settings are on the [Quests page](/basic/events-and-quests/quests#the-quest-settings): **max active quests** (`20`), **quest markers**, **default quest failure**, **quest game over delay**, **allow quest abandon**, **show quest levels**, the four **quest level gaps**, and **auto track quest objectives**.

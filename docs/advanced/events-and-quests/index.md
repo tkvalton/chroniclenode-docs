@@ -78,6 +78,7 @@ Rules for triggers: connect with a handler you keep (a bound `Callable` made onc
 | [LocalVariables](/advanced/events-and-quests/events/local-variables) | Resource for storing local variables dictionary for Events Provides methods for managing event-specific variables |
 | [Quest](/advanced/events-and-quests/events/quest) | Main quest resource that handles objectives, rewards, and quest state |
 | [QuestLine](/advanced/events-and-quests/events/quest-line) | A sequence of quests organized into steps that form a complete storyline or mission chain |
+| [QuestMapPlace](/advanced/events-and-quests/events/quest-map-place) | Where a quest objective is on the map (World map M4): the place its marker and its area are drawn, what super-tracking, the route, the compass and the beam point at. |
 | [QuestObjective](/advanced/events-and-quests/events/quest-objective) | Base class for all quest objectives that can be extended for different objective types |
 <!-- /classes -->
 

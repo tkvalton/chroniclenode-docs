@@ -69,6 +69,26 @@ Configuration for gameplay rules and mechanics
 | `int` | [marker_discovery_xp](#prop-marker-discovery-xp) | `0` |
 | `int` | [viewpoint_xp](#prop-viewpoint-xp) | `0` |
 | `bool` | [show_discovery_counters](#prop-show-discovery-counters) | `true` |
+| `ObjectiveMarkers` | [objective_markers](#prop-objective-markers) | `ObjectiveMarkers.TRACKED_QUESTS` |
+| `bool` | [objective_areas](#prop-objective-areas) | `true` |
+| `float` | [objective_area_radius](#prop-objective-area-radius) | `30.0` |
+| `bool` | [super_tracking_enabled](#prop-super-tracking-enabled) | `true` |
+| `bool` | [auto_super_track](#prop-auto-super-track) | `true` |
+| `bool` | [waypoints_enabled](#prop-waypoints-enabled) | `true` |
+| `int` | [waypoint_limit](#prop-waypoint-limit) | `5` |
+| `bool` | [waypoint_remove_on_arrival](#prop-waypoint-remove-on-arrival) | `true` |
+| `float` | [waypoint_arrival_radius](#prop-waypoint-arrival-radius) | `6.0` |
+| `bool` | [route_enabled](#prop-route-enabled) | `true` |
+| `RouteNoPath` | [route_no_path](#prop-route-no-path) | `RouteNoPath.STRAIGHT_LINE` |
+| `float` | [route_interval](#prop-route-interval) | `1.0` |
+| `float` | [route_move_threshold](#prop-route-move-threshold) | `8.0` |
+| `String` | [tracked_beam_vfx](#prop-tracked-beam-vfx) | `""` |
+| `float` | [beam_hide_distance](#prop-beam-hide-distance) | `15.0` |
+| `bool` | [screen_markers_enabled](#prop-screen-markers-enabled) | `true` |
+| `bool` | [compass_enabled](#prop-compass-enabled) | `false` |
+| `PackedStringArray` | [compass_kinds](#prop-compass-kinds) | `PackedStringArray(["quest", "waypoint", "entrance"])` |
+| `float` | [compass_range](#prop-compass-range) | `200.0` |
+| `float` | [compass_field](#prop-compass-field) | `180.0` |
 | `bool` | [allow_manual_save](#prop-allow-manual-save) | `true` |
 | `bool` | [allow_save_during_combat](#prop-allow-save-during-combat) | `false` |
 | `int` | [max_save_slots](#prop-max-save-slots) | `10` |
@@ -418,6 +438,21 @@ Fog edge quality - controls smoothness of fog boundaries
 - **HIGH** = `3` - High quality smoothing - smooth edges
 - **ULTRA** = `4` - Maximum quality - very smooth (most expensive)
 
+### enum ObjectiveMarkers {#enum-objectivemarkers}
+
+Which quest objectives are on the maps (World map M4): none, the objectives of the quests the player tracks, or of every quest running
+
+- **OFF** = `0`
+- **TRACKED_QUESTS** = `1`
+- **ALL_ACTIVE** = `2`
+
+### enum RouteNoPath {#enum-routenopath}
+
+What a route does when no walkable path is found (no navigation baked, the target off the navigation): a straight line to the target, or nothing
+
+- **STRAIGHT_LINE** = `0`
+- **NOTHING** = `1`
+
 ### enum BreathUsers {#enum-breathusers}
 
 Who has to hold its breath where a movement volume asks for it (under water): nobody (breath is off), only the players, or everyone
@@ -715,6 +750,88 @@ The experience for reaching a viewpoint (0 = none). A viewpoint can give its own
 ### bool show_discovery_counters = true {#prop-show-discovery-counters}
 
 Show how much of the map shown is discovered on the world map ("Discovered 4/7")
+
+*Map Quests and Routes*
+
+### ObjectiveMarkers objective_markers = ObjectiveMarkers.TRACKED_QUESTS {#prop-objective-markers}
+
+The objectives of quests on the world map and the mini map: where each one is (the NPC, the object, the spawners' areas, the zone, or the place set in the Quests editor). See docs: World &gt; World map &gt; Quests and routes
+
+### bool objective_areas = true {#prop-objective-areas}
+
+Draw the area of an objective (a circle, or the zone shaded on the world map) round its marker
+
+### float objective_area_radius = 30.0 {#prop-objective-area-radius}
+
+The radius of the area of a spawner that has no shape of its own (a painted spawner: the circle round the spawner; metres)
+
+### bool super_tracking_enabled = true {#prop-super-tracking-enabled}
+
+Super-tracking: the player picks one objective, waypoint or marker to follow (the quest tracker, the quest log, a right click on the world map): it stands out on the maps and drives the route, the compass and the beam. Off: a right click on the world map tracks markers as before (an arrow each)
+
+### bool auto_super_track = true {#prop-auto-super-track}
+
+A quest that is given is followed at once when nothing is (its first objective that has a place), and when the followed objective is done the next one of the quest (then its hand-in)
+
+### bool waypoints_enabled = true {#prop-waypoints-enabled}
+
+The player can put waypoints on the maps (a right click on the world map or the mini map): drawn on the maps, the compass and the screen
+
+### int waypoint_limit = 5 {#prop-waypoint-limit}
+
+The most waypoints at once (a new one takes the place of the oldest)
+
+### bool waypoint_remove_on_arrival = true {#prop-waypoint-remove-on-arrival}
+
+A waypoint is taken off when the player reaches it
+
+### float waypoint_arrival_radius = 6.0 {#prop-waypoint-arrival-radius}
+
+How close the player has to come to reach a waypoint (metres)
+
+### bool route_enabled = true {#prop-route-enabled}
+
+A route along the walkable ground to the followed target (the navigation of the world), drawn on the world map and the mini map, with its length
+
+### RouteNoPath route_no_path = RouteNoPath.STRAIGHT_LINE {#prop-route-no-path}
+
+When no walkable path is found: a straight line, or no route
+
+### float route_interval = 1.0 {#prop-route-interval}
+
+How often the route may be worked out again (real seconds; it is only worked out again when the player or the target moved far enough, or the target changed)
+
+### float route_move_threshold = 8.0 {#prop-route-move-threshold}
+
+How far the player or the target has to move before the route is worked out again (metres)
+
+### String tracked_beam_vfx = "" {#prop-tracked-beam-vfx}
+
+A beam at the followed target: an effect of the VFX library (a Loop effect, the folder src/data/vfx/loop), none by default. The toolkit makes no beam of its own
+
+### float beam_hide_distance = 15.0 {#prop-beam-hide-distance}
+
+The beam is hidden when the player is this close to the target (metres; 0 = always shown)
+
+### bool screen_markers_enabled = true {#prop-screen-markers-enabled}
+
+The followed target and the waypoints are shown on the screen where they are in the world: an icon with the distance (an arrow on the edge of the screen while the target is off it)
+
+### bool compass_enabled = false {#prop-compass-enabled}
+
+A compass bar at the top of the screen: the directions, the followed target with its distance, the waypoints and the markers near the player of the kinds below
+
+### PackedStringArray compass_kinds = PackedStringArray(["quest", "waypoint", "entrance"]) {#prop-compass-kinds}
+
+The kinds of marker the compass shows near the player (the followed target and the waypoints always show). The player's map filters and what the player knows (map discovery) apply
+
+### float compass_range = 200.0 {#prop-compass-range}
+
+How far round the player the compass shows markers (metres)
+
+### float compass_field = 180.0 {#prop-compass-field}
+
+How much of the circle the compass bar shows (degrees: 180 = what is in front, from left to right)
 
 *Save/Load Rules*
 

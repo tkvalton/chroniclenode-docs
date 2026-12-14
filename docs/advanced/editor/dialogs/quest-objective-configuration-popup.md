@@ -13,6 +13,9 @@ Uses EventTypeSelector for trigger selection and adds objective-specific UI:
 - Progress display options
 - Hide description toggle
 - Custom description field
+- On the map (World map M4): where the objective is on the map (Auto from its trigger, Not on the map, a place or an area, a zone, an NPC, an object, a spawner) and what the player learns of it
+
+when it starts (map discovery on). Made in code under the custom description.
 
 ## Variables
 
@@ -24,6 +27,7 @@ Uses EventTypeSelector for trigger selection and adds objective-specific UI:
 | `bool` | [optional](#var-optional) | `false` |
 | `int` | [progress_display](#var-progress-display) | `1  # Default to TALLY_PROGRESS` |
 | `String` | [custom_description](#var-custom-description) | `""` |
+| `Dictionary` | [map_place](#var-map-place) | `{}` |
 
 ## Methods
 
@@ -64,6 +68,10 @@ Uses EventTypeSelector for trigger selection and adds objective-specific UI:
 ### String custom_description = "" {#var-custom-description}
 
 *No description yet.*
+
+### Dictionary map_place =  {#var-map-place}
+
+Where the objective is on the map (QuestMapPlace.to_dict; empty = Auto)
 
 ## Method descriptions
 

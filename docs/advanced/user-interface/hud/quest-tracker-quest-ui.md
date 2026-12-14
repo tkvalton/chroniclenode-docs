@@ -4,7 +4,7 @@
 
 **Inherits:** `MarginContainer`
 
-One tracked quest in the quest tracker: the title of the quest and its objectives. It makes an objective label for each objective from `quest_objective_label`, and keeps them up to date.
+One tracked quest in the quest tracker: the title of the quest and its objectives. It makes an objective label for each objective from `quest_objective_label`, and keeps them up to date. A left click on an objective follows it on the map (World map M4: super-tracking, MapNavigation); a click on the followed one stops. The followed objective has a mark.
 
 ## Properties
 
@@ -26,6 +26,7 @@ One tracked quest in the quest tracker: the title of the quest and its objective
 | | |
 |---|---|
 | `void` | [setup](#method-setup)( `quest: Quest` ) |
+| `void` | [refresh_followed](#method-refresh-followed)() |
 | `void` | [animate_quest_removal](#method-animate-quest-removal)() |
 | `void` | [update_objective](#method-update-objective)( `objective: QuestObjective` ) |
 
@@ -58,6 +59,10 @@ The event manager (set by the tracker that makes this display: a scene cannot be
 ### void setup( quest: Quest ) {#method-setup}
 
 Fills the tracker with a quest: its title and its objectives.
+
+### void refresh_followed() {#method-refresh-followed}
+
+Marks the objective that is followed on the map (and none other)
 
 ### void animate_quest_removal() {#method-animate-quest-removal}
 

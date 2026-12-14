@@ -1,6 +1,6 @@
 # World map
 
-The **world map** is a window the player opens (the **M** key, panel number 4) that shows the world from above with its **zones** laid over it. It has **layers**: the **World**, a **Region** (a zone of the ground with a map of its own) and an **Interior** (a building, a cave, a dungeon). Move the mouse over the map and the zone under it lights up with its name; click a zone that has a map of its own and the map **goes into it**, with the world around it darkened. **Back** goes up one map, the **breadcrumb** at the top (*World > Elwynn > Fargodeep Mine*) can be clicked, an interior with several floors has a **floor drop-down**, the list on the left opens any map, and a marker shows where the party is. The map **opens on the player's layer**: inside a cave, M opens the map of the cave. **Markers** (quest givers, services, entrances, gathering nodes, the party, your corpse, places you mark) sit at their real places on every map and on the mini map, with a legend, filters and a search box ([Markers](#markers) below). With **discovery** on, the places start unknown and the player discovers them: by entering a zone, by walking off the map fog, at viewpoints, with map items and through events ([Discovery](#discovery) below).
+The **world map** is a window the player opens (the **M** key, panel number 4) that shows the world from above with its **zones** laid over it. It has **layers**: the **World**, a **Region** (a zone of the ground with a map of its own) and an **Interior** (a building, a cave, a dungeon). Move the mouse over the map and the zone under it lights up with its name; click a zone that has a map of its own and the map **goes into it**, with the world around it darkened. **Back** goes up one map, the **breadcrumb** at the top (*World > Elwynn > Fargodeep Mine*) can be clicked, an interior with several floors has a **floor drop-down**, the list on the left opens any map, and a marker shows where the party is. The map **opens on the player's layer**: inside a cave, M opens the map of the cave. **Markers** (quest givers, services, entrances, gathering nodes, the party, your corpse, places you mark) sit at their real places on every map and on the mini map, with a legend, filters and a search box ([Markers](#markers) below). With **discovery** on, the places start unknown and the player discovers them: by entering a zone, by walking off the map fog, at viewpoints, with map items and through events ([Discovery](#discovery) below). **Quests** put their objectives on the maps, the player **follows** one objective (or a waypoint of their own) with a **route**, its distance on the screen and an optional **compass bar** ([Quests and routes](#quests-and-routes) below).
 
 It is a [UI panel](/basic/user-interface/ui-panels) (`WorldMapPanelUI`, the panel name `world_map`) in the `UIPanels` of the in-game interface, so it opens, closes and gets its mini menu button like the quest log. It costs nothing until the player opens it.
 
@@ -257,6 +257,66 @@ What the player knows (zones, markers, the map fog of each world) is saved with 
 
 A look at the party four times a second (real time): the fog where a member moved half a cell, the markers of the grid cells round each member, the viewpoints. The fog is one byte a cell; the world map and the mini map draw it from one small picture that only changes where it was cleared. A viewpoint or a map item that reveals a zone reads the zones once (the picture of the zones is made the first time and kept while the world is loaded).
 
+## Quests and routes
+
+Quests show **where their objectives are**, the player **follows one thing** at a time (an objective, a marker or a waypoint of their own), and the game shows the way: a **route** on both maps, the distance on the screen, an optional **compass bar** and an optional **beam** at the place. Everything is in **Gameplay Config > Map Quests and Routes** ([Gameplay config](/basic/game-settings/gameplay-config#map-quests-and-routes)); with each part off, the maps are as before.
+
+### Objectives on the map
+
+Every open objective of the quests the player **tracks** gets a marker (the `hint` icon, kind **Quests**, so the Quests filter of the legend hides them). A quest **ready to hand in** gets a `quest_complete` marker on who takes it in. Objective markers are **never hidden** by discovery or the map fog.
+
+**Where an objective is** comes from its **trigger** by itself (**Auto**):
+
+| The objective asks to | Its place |
+|---|---|
+| Talk to an NPC (a conversation), speak with or kill a placed NPC, kill a group of NPCs | The NPC (the marker follows it; for a group, the ones still standing) |
+| Kill NPCs of a kind | The area of each **spawner** whose spawn table makes that NPC (else the nearest ones standing, at most 6) |
+| Use, open or destroy an object | The object |
+| Gather from a node of a kind | The spawners of that node, else the nearest nodes |
+| Enter a zone | The **zone** (shaded on the world map; its marker in the middle) |
+| Enter a trigger area, a spawner's event | The area |
+| Anything else (collect items, reach a level) | Not on the map: give it a place by hand |
+
+To set it yourself, open the objective in the **Quests** editor: its window has an **On the map** section. **Where**: *Auto (from the trigger)*, *Not on the map*, *A place or an area* (a world, a place, a radius: 0 = a point, more = a circle), *A zone*, *An NPC*, *An object* or *A spawner* (by unique id; a radius over the spawner's own). **Reveals** says what the player learns of the place when the objective starts (only with [discovery](#discovery) on): *Nothing*, *Heard of* or *Discovered*.
+
+An objective with an **area** (a circle) has it drawn on the world map and the mini map, the followed one brighter; a **zone** is shaded on the world map (the mini map shows its marker). The settings: **Objective markers** (*Off*, *Tracked quests*, *All active*), **Objective areas**, **Objective area radius** (the circle round a spawner that has no shape of its own).
+
+**A quest can reveal places.** With discovery on, the quest's own **On the map** in the Quests editor (under the repeatable settings) lists **Reveals zones** and **Reveals markers** (Marker Ids of placed MapMarkers) and **Reveals as** (*Heard of* or *Discovered*): they are shown when the quest is given.
+
+### Following one thing (super-tracking)
+
+The player follows **one** thing at a time: an objective, any marker, or a waypoint. It drives everything below: its marker gets a ring and the edge arrows, the route, the distance on the screen, the compass and the beam point at it.
+
+| To follow | Do |
+|---|---|
+| An objective | Click it in the **quest tracker** or the **quest log** (again: stop). The followed objective has a small mark |
+| Any marker | **Right click** it on the world map (again: stop) |
+| A waypoint | **Left click** it on the world map, or put a new one |
+
+With **Auto super track** on, a quest that is given has its first objective with a place followed by itself (when nothing is followed), the next objective is followed when the followed one is done, then the hand-in; when a quest ends, another tracked quest's objective is followed. A quest untracked stops being followed. What is followed is **saved with the character**. **Super tracking enabled** off: right click tracks a marker as before (an arrow on the edge of the maps) and nothing else is shown.
+
+### Waypoints
+
+The player puts a **waypoint** with a **right click** on the world map away from the markers, or on the mini map. It is followed at once, drawn with the `map_pin` icon (kind **Waypoints**), shown on the screen with its distance, on the compass, with the route. **Right click** a waypoint on the world map to take it off; it is taken off by itself when the player gets there (**Waypoint remove on arrival**, within **Waypoint arrival radius**). There are at most **Waypoint limit** (the oldest goes). Waypoints are kept per world and saved with the character. **Waypoints enabled** off: none.
+
+Events can do it too: the action **Map Tracking** (group *Map*): *Set a waypoint* (a place, or the place of a placed MapMarker by its Marker Id, with its name; followed or not), *Remove waypoints*, *Track an objective*, *Stop tracking*. In the local event palette: *Then > Put a waypoint on the map* (click the ground for the place).
+
+### The route
+
+With **Route enabled**, the way to the followed place is worked out on the **walkable paths** of the world (the navigation mesh the player walks on) and drawn on the world map and the mini map; the distance on the screen and on the compass is **along the route**. It is worked out again at most every **Route interval** seconds and only when the player or the target moved **Route move threshold** metres, or the target changed: never every frame. When the path ends short of the place (it is off the walkable ground) the last part is a straight line. With no walkable path at all (no navigation baked), **Route no path** says: a dashed **straight line**, or nothing. A map shows the part of the route on it (outdoors, or the interior that is open). A target in another world has no route.
+
+### On the screen, the compass and the beam
+
+- **Screen markers** (on by default): the followed place and the waypoints have an icon above them on the screen with the distance ("35 m", "1.2 km"); the followed one stays on the edge with an arrow when it is off the screen or behind. Hidden within 4 m.
+- **The compass** (off by default: **Compass enabled**): a bar at the top of the screen that turns with the camera, with the directions (N, NE, E ...), the followed place and its distance (on the end of the bar when it is behind), the waypoints and the markers near the player. Which markers: **Compass kinds** (quests, waypoints and entrances by default; a box per kind in the Gameplay Config editor), within **Compass range** metres, across **Compass field** degrees. It reads the same marker list as the maps, so the player's map filters, discovery (what is not known is not shown) and the interior the player is in apply.
+- **The beam** (none by default): **Tracked beam vfx** picks a **Loop** effect of the [VFX library](/basic/assets/vfx) that is put at the followed place (a pillar of light, say). The toolkit has none of its own: choose one you made. Hidden within **Beam hide distance** metres.
+
+A HUD scene of your own can hold a `ScreenMarkersUI` or a `CompassUI` (a Control with the script) placed where you want it; when the HUD has none, the game makes them (the compass only when it is on).
+
+### What it costs
+
+The objective markers are looked at every two seconds and when a quest changes. The route is one path query at most once a second, only after a move or a new target (a fraction of a millisecond on a small mesh). The compass reads the markers of the grid cells within its range five times a second (about two hundred of 3000 markers in the world, about a quarter of a millisecond) and places them every frame (a few angles). The screen markers project the target and the waypoints every frame.
+
 ## Settings of the window
 
 On the root node of the panel scene:
@@ -275,9 +335,8 @@ The panel options of every panel ([UI panels](/basic/user-interface/ui-panels#op
 
 ## Not built yet (the next steps)
 
-The map space, the pictures, the layers, the markers and discovery are done. Next, in this order:
+The map space, the pictures, the layers, the markers, discovery and quests and routes are done. Next, in this order:
 
-- **Quests and routes**: objectives and their areas on the map, your own pins and waypoints, a route and a compass bar.
 - **Fast travel**: travel points on the map, to discovered points, or along a travel network.
 - **Looks**: picture styles (parchment, painted), placed labels, overlays (live events among them).
 - **A level above the worlds** (several world scenes on one picture, a galaxy): later, as an optional picture of your own.
@@ -295,5 +354,7 @@ The map space, the pictures, the layers, the markers and discovery are done. Nex
 - **Icons in code.** `Entity.get_map_icon_id()` / `InteractableObject.get_map_icon_id()` give the chosen Map icon (placed, else spawner, else definition); `set_map_icon_override` sets one; `map_marker_changed` tells the sources something changed (death, the quest mark, the fog). `MapMarkerType` (set by the quest system) still marks quest targets.
 - **Discovery.** `MapDiscovery` (`world_container.map_discovery`, or `MapDiscovery.current`): `zone_state(zone)`, `set_zone_state(zone, state, exact)`, `discover_zone(zone, by_party)`, `marker_state(key)`, `set_marker_state(key, state, exact, world)`, `find_marker`, `reveal_zone(zone, state, fog, markers, sub_zones)`, `reveal_circle(centre, radius, state)`, `use_viewpoint`, `completion_of(zone)`, `is_explored(x, z)`, `to_save_data` / `from_save_data` / `reset`; the signals `discovered(what, id, state, by_party)` and `changed`. A marker takes part when it has a `discovery_key` and a `discovery` rule (`MapMarkerInfo.Discovery`); `get_state()` is what is drawn (the source's `state` and the player's `known`). The fog is a `MapFog` (one byte a cell, `get_texture()` for drawing). `MapMarker.discovery_key_of(marker_id)` is the name of a placed marker.
 - **Drawing.** `MiniMapMarkers` (the mini map layer: `world_at` turns a point of the layer into a world place, `screen_of` the other way) and `WorldMapView.set_markers` draw the list; `MapMarkerDraw` has the shared drawing (states, groups, edge arrows). `WorldMapPanelUI.request_focus(world_position)` opens the map centred on a place; `search_markers(text)`, `focus_marker`, `set_kind_shown(shown, kind)` are what the search box and the legend call. The filters are `MapMarkerFilters` (`user://map_filters.cfg`). Kinds per map: `WorldData.map_hidden_kinds`, `ZoneMapEntry.hidden_kinds`, `WorldData.kinds_hidden_on(zone_id)`.
+
+- **Quests and routes.** `MapNavigation` (`world_container.map_navigation`, or `MapNavigation.current`): `track_objective(quest, objective)` (objective 0 = the hand-in), `track_waypoint(id)`, `track_marker(marker)`, `toggle_marker`, `stop_tracking`, `get_target`, `get_target_marker`, `get_target_position`, `get_target_distance`, `get_target_label`; `add_waypoint(position, label, world, follow)`, `remove_waypoint`, `clear_waypoints`, `get_waypoints(world)`; `route` (a `MapRoute`: `kind`, `points`, `length`, `remaining_from`, `runs_in(interior)`; `MapRoute.compute(map, from, to)` on its own); the signals `target_changed`, `waypoints_changed`, `route_changed`, `waypoint_reached`; `to_save_data` / `from_save_data` / `reset`. Where an objective is: `QuestMapLocator.places_of(objective, hub, registry)` (its `QuestMapPlace`, or worked out from the trigger); the markers come from `ObjectiveMarkerSource` (`markers_of(quest, objective)`) and `WaypointMarkerSource`. The HUD parts are `CompassUI` and `ScreenMarkersUI`.
 
 Related: [Zones](/basic/world/zones), [UI panels](/basic/user-interface/ui-panels), [Worlds](/basic/world/worlds#map-preview).

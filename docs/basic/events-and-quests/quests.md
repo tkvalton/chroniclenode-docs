@@ -24,6 +24,7 @@ Right-click **Objectives** in the tree and **Add Objective**. An objective is a 
 | **Hide description** | The log does not show this objective until it is done | off |
 | **Progress display** | **None**, **X / Y** (a tally) or **Percent**. Used by objectives that count | X / Y |
 | **Custom description** | Replaces the text that is written from the trigger ("Defeat 3 Wolf") | empty |
+| **On the map** | Where the objective is on the [world map](/basic/world/world-map#objectives-on-the-map): **Auto** (worked out from the trigger: the NPC, the object, the spawners of the creature, the zone or the trigger area), **Not on the map**, **a place or an area** (a point, or a circle of a radius), **a zone**, **an NPC**, **an object** or **a spawner** (by unique id). **Reveals**: what the player learns of the place when the objective starts, with map discovery on (*Nothing*, *Heard of*, *Discovered*) | Auto |
 
 An objective has a **number** (#1, #2 ... shown in the objectives list). Conversations and the *Complete Quest Objective* and *Fail Quest Objective* actions use the number, so an objective that nothing in the world can measure ("the king decides you are worthy") can be completed by an event or a conversation response.
 
@@ -95,6 +96,10 @@ The same thing in the middle of the world (a toll, a bribe, an item handed to a 
 
 The [cooldown](/basic/keywords#cooldown) counts on the **running clock** you chose (by default the running game clock), so it does not matter that the time of day wraps every 24 hours: a cooldown of 30 hours takes 30 hours, also across days and also when the time is skipped with an action.
 
+### On the map
+
+Under the repeatable settings: **Reveals zones** (zone ids), **Reveals markers** (the Marker Ids of placed MapMarkers) and **Reveals as** (*Heard of* or *Discovered*): what the player learns of the map when the quest is given. Only with [map discovery](/basic/world/world-map#discovery) on. Where each objective is goes in the objective's window (On the map, above).
+
 ### Actions
 
 Three lists of [event actions](/basic/events-and-quests/event-actions) change the world around the quest:
@@ -156,7 +161,9 @@ The editor shows the list when you hover over those fields, and warns about a ty
 
 ## The quest settings
 
-In the [Gameplay Config](/basic/game-settings/gameplay-config): the **maximum active quests** (a quest offered over the limit is refused with a message; the steps of a quest line start anyway), **auto track quest objectives**, **quest markers** (the icons over quest givers and quest enemies), the default **failure** and **abandon** rules, the **quest game over delay** (seconds between a quest that ends the game failing and the game over), and the **quest level** settings.
+In the [Gameplay Config](/basic/game-settings/gameplay-config): the **maximum active quests** (a quest offered over the limit is refused with a message; the steps of a quest line start anyway), **auto track quest objectives**, **quest markers** (the icons over quest givers and quest enemies), the default **failure** and **abandon** rules, the **quest game over delay** (seconds between a quest that ends the game failing and the game over), and the **quest level** settings. **Map Quests and Routes** has the objective markers on the maps, following an objective, waypoints, the route and the compass ([Quests and routes](/basic/world/world-map#quests-and-routes)).
+
+**Following an objective.** A click on an objective in the quest tracker or the quest log follows it on the map (a mark next to it; click again to stop): its marker is ringed, the route and the distance on the screen lead to it. A quest that is given is followed by itself (Auto super track), the next objective when one is done, then the hand-in.
 
 ## See also
 

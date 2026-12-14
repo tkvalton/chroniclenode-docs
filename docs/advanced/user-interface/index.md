@@ -97,6 +97,7 @@ The editor needs to know what an interface scene holds (to check the root class 
 | [ChatTab](/advanced/user-interface/hud/chat-tab) | A tab of the chat box: a name, the channels it shows and, for the combat channels, the kinds of event it shows. |
 | [ChatViewer](/advanced/user-interface/hud/chat-viewer) | The base class of everything that **shows messages**: the chat box, a level up toast, the warning label, a loot feed. |
 | [CombatLog](/advanced/user-interface/hud/combat-log) | This class manages the combat log interface, displaying various types of combat information. |
+| [CompassUI](/advanced/user-interface/hud/compass-ui) | The compass bar (World map M4): a bar at the top of the screen that turns with the camera, with the directions (N, NE, E ...), the followed target with its distance (on the edge of the bar when it is behind), the player's waypoints and the markers near the player. |
 | [DamageMeterUI](/advanced/user-interface/hud/damage-meter-ui) | This class manages the display of detailed combat statistics, including damage and healing done by each entity. |
 | [DamaterBarUI](/advanced/user-interface/hud/damater-bar-ui) | This class represents a details bar in the UI, typically used to display entity-specific information such as damage or healing amounts. |
 | [ExperienceBar](/advanced/user-interface/hud/experience-bar) | The experience bar of the action bar: a progress bar and a label that follow the experience of its player (`entity_xp_changed`). |
@@ -110,6 +111,7 @@ The editor needs to know what an interface scene holds (to check the root class 
 | [QuestTrackerQuestUI](/advanced/user-interface/hud/quest-tracker-quest-ui) | One tracked quest in the quest tracker: the title of the quest and its objectives. |
 | [QuestTrackerQuestUIObjectiveLabel](/advanced/user-interface/hud/quest-tracker-quest-ui-objective-label) | One objective in the quest tracker: its text and its progress, with an animation (a color change) when it is completed. |
 | [QuestTrackerUI](/advanced/user-interface/hud/quest-tracker-ui) | QuestTrackerUI manages the on-screen display of tracked quests and their objectives. |
+| [ScreenMarkersUI](/advanced/user-interface/hud/screen-markers-ui) | The followed target and the waypoints on the screen (World map M4): an icon where each is in the world (a little above it) with its distance under it. |
 | [SpeechBubbles](/advanced/user-interface/hud/speech-bubbles) | Shows what is said and described over the head of the one who says it: a text in the world that stays for a few seconds. |
 | [SubtitlesUI](/advanced/user-interface/hud/subtitles-ui) | The subtitles of the game: a container with the name of the speaker and the line that is said, at the bottom of the screen. |
 | [TagMapMarkers](/advanced/user-interface/hud/tag-map-markers) | The icon layer of the mini map scene (the node %TagMarkers). |

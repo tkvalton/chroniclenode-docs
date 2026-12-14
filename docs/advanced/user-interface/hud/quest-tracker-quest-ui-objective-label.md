@@ -22,6 +22,8 @@ One objective in the quest tracker: its text and its progress, with an animation
 | `void` | [setup_objective](#method-setup-objective)( `objective: QuestObjective` ) |
 | `void` | [update_objective_display](#method-update-objective-display)( `objective: QuestObjective` ) |
 | `void` | [animate_progress_update](#method-animate-progress-update)() |
+| `void` | [set_followed](#method-set-followed)( `followed: bool` ) |
+| `bool` | [is_followed](#method-is-followed)() |
 
 ## Variable descriptions
 
@@ -54,4 +56,12 @@ Updates the text and the progress of the objective.
 ### void animate_progress_update() {#method-animate-progress-update}
 
 Plays a short animation when the progress changes (not at the end).
+
+### void set_followed( followed: bool ) {#method-set-followed}
+
+Shows or hides the mark of the objective followed on the map (World map M4; a small icon made in code before the text)
+
+### bool is_followed() {#method-is-followed}
+
+Is the mark of the followed objective shown?
 

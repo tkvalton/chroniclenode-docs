@@ -131,6 +131,12 @@ export const groups = [
         "file": "ui_scenes/in_game/HUD/combat_log/combat_log.gd"
       },
       {
+        "name": "CompassUI",
+        "base": "HUDUIElement",
+        "path": "addons\\chroniclenode\\ui_scenes\\in_game\\HUD\\compass\\compass_ui.gd",
+        "file": "ui_scenes/in_game/HUD/compass/compass_ui.gd"
+      },
+      {
         "name": "DamageMeterUI",
         "base": "HUDUIElement",
         "path": "addons\\chroniclenode\\ui_scenes\\in_game\\HUD\\damage_meter_ui\\damage_meter_ui.gd",
@@ -207,6 +213,12 @@ export const groups = [
         "base": "HUDUIElement",
         "path": "addons\\chroniclenode\\ui_scenes\\in_game\\HUD\\quest_tracker\\quest_tracker_ui.gd",
         "file": "ui_scenes/in_game/HUD/quest_tracker/quest_tracker_ui.gd"
+      },
+      {
+        "name": "ScreenMarkersUI",
+        "base": "HUDUIElement",
+        "path": "addons\\chroniclenode\\ui_scenes\\in_game\\HUD\\screen_markers\\screen_markers_ui.gd",
+        "file": "ui_scenes/in_game/HUD/screen_markers/screen_markers_ui.gd"
       },
       {
         "name": "SpeechBubbles",

@@ -4,7 +4,7 @@
 
 **Inherits:** [PanelUI](/advanced/user-interface/panels/panel-ui) < [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
 
-The quest log window: the lists of active and completed quests (a button for each, made from `quest_log_button`), and the name, the description and the objectives (made from `quest_log_objective_label`) of the selected quest.
+The quest log window: the lists of active and completed quests (a button for each, made from `quest_log_button`), and the name, the description and the objectives (made from `quest_log_objective_label`) of the selected quest. A left click on an open objective follows it on the map (World map M4: super-tracking); on the followed one, stops.
 
 ## Properties
 
