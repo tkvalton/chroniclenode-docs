@@ -35,6 +35,8 @@ Where a zone is, is not stored here: it is painted on the terrain (the zone laye
 | `int` | [weather_table_id](#prop-weather-table-id) | `0` |
 | `MapRule` | [map_rule](#prop-map-rule) | `MapRule.AUTO` |
 | `bool` | [show_banner](#prop-show-banner) | `true` |
+| `bool` | [discoverable](#prop-discoverable) | `true` |
+| `int` | [discovery_xp](#prop-discovery-xp) | `-1` |
 | `String` | [banner_subtitle](#prop-banner-subtitle) | `"":` |
 
 ## Methods
@@ -151,6 +153,14 @@ Does this zone have a map of its own in the world map window (see MapRule above)
 ### bool show_banner = true {#prop-show-banner}
 
 Show the banner (the name, and the line under it) when the party enters the zone
+
+### bool discoverable = true {#prop-discoverable}
+
+With map discovery on (Gameplay Config &gt; Map Discovery): the zone starts unknown on the map and the player discovers it (entering it, a viewpoint, a map item, an event). Off = always known, and it does not count in "Discovered 4/7"
+
+### int discovery_xp = -1 {#prop-discovery-xp}
+
+The experience the party gets for discovering it by entering it (-1 = the project's default, Gameplay Config &gt; Map Discovery; 0 = none)
 
 ### String banner_subtitle = "": {#prop-banner-subtitle}
 

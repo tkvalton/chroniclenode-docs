@@ -28,6 +28,8 @@ Pure data storage for world information Contains only world metadata, spawn poin
 | `bool` | [map_is_custom](#prop-map-is-custom) | `false` |
 | `Array[ZoneMapEntry]` | [zone_maps](#prop-zone-maps) | `[]` |
 | `Array[StringName]` | [map_hidden_kinds](#prop-map-hidden-kinds) | `[]` |
+| `DiscoveryRule` | [map_discovery](#prop-map-discovery) | `DiscoveryRule.AS_PROJECT` |
+| `DiscoveryRule` | [map_fog](#prop-map-fog) | `DiscoveryRule.AS_PROJECT` |
 | `Texture` | [loading_screen_texture_override](#prop-loading-screen-texture-override) |  |
 | `SoundSource` | [music_source](#prop-music-source) |  |
 | `SoundSource` | [combat_source](#prop-combat-source) |  |
@@ -95,6 +97,14 @@ Defines how the world state is handled when the player leaves or saves
 - **INSTANCE** = `1` - State is wiped upon exit; only exists while active
 - **TIMED_RESET** = `2` - State persists until a specific duration has passed
 - **SESSION_ONLY** = `3` - State persists during gameplay but resets on application restart
+
+### enum DiscoveryRule {#enum-discoveryrule}
+
+Does this world follow the project's map discovery (Gameplay Config &gt; Map Discovery) or say its own: On or Off
+
+- **AS_PROJECT** = `0`
+- **ON** = `1`
+- **OFF** = `2`
 
 ## Property descriptions
 
@@ -169,6 +179,14 @@ The pictures of the zones for the world map (made by Generate Zone Maps on the w
 ### Array[StringName] map_hidden_kinds = [] {#prop-map-hidden-kinds}
 
 The kinds of map marker NOT drawn on the picture of the world (MapMarkerKinds: quest, service, creature ...): a hand-drawn map shows only the kinds it wants. The map of a zone has its own (ZoneMapEntry.hidden_kinds). Set in the Worlds editor &gt; Map markers
+
+### DiscoveryRule map_discovery = DiscoveryRule.AS_PROJECT {#prop-map-discovery}
+
+Map discovery in this world: places start unknown and the player discovers them (zones, placed markers, viewpoints, map items, events). As project = Gameplay Config &gt; Map Discovery. Set in the Worlds editor &gt; Discovery
+
+### DiscoveryRule map_fog = DiscoveryRule.AS_PROJECT {#prop-map-fog}
+
+The map fog in this world (only with map discovery on): the maps are dark where the party has not walked. As project = Gameplay Config &gt; Map Discovery &gt; Map fog
 
 ### Texture loading_screen_texture_override {#prop-loading-screen-texture-override}
 

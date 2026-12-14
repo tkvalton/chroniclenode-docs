@@ -15,6 +15,9 @@ The icons of the mini map: the map marker list (MapMarkerRegistry) drawn as Cont
 - **The player** is the arrow in the middle (the `player` icon, turned to where the player faces).
 - **How often:** the camera points every frame, the markers that follow a node move with the registry (10 times a second); this layer redraws every frame while it is visible.
 - `world_at(point)` gives the place of the world under a point of the layer: a click on the mini map opens the world map there.
+- **Discovery** (M3): markers are drawn as the player knows them (MapMarkerInfo.get_state; hidden ones and creatures in the map fog are left out by the registry), and outdoors the map fog of the
+
+world (MapDiscovery.fog) is drawn under the icons, inside the round edge.
 
 ## Properties
 
@@ -28,6 +31,8 @@ The icons of the mini map: the map marker list (MapMarkerRegistry) drawn as Cont
 | `bool` | [show_player](#prop-show-player) | `true` |
 | `float` | [player_size](#prop-player-size) | `18.0` |
 | `float` | [ground_height](#prop-ground-height) | `0.1` |
+| `bool` | [show_fog](#prop-show-fog) | `true` |
+| `float` | [fog_radius](#prop-fog-radius) | `0.47` |
 
 ## Variables
 
@@ -35,6 +40,7 @@ The icons of the mini map: the map marker list (MapMarkerRegistry) drawn as Cont
 |---|---|---|
 | `Camera3D` | [camera](#var-camera) | `null` |
 | `MapMarkerRegistry` | [registry](#var-registry) | `null` |
+| `MapDiscovery` | [discovery](#var-discovery) | `null` |
 
 ## Methods
 
@@ -49,6 +55,7 @@ The icons of the mini map: the map marker list (MapMarkerRegistry) drawn as Cont
 | `Rect2` | [view_rect](#method-view-rect)() |
 | `Array[Dictionary]` | [get_drawn](#method-get-drawn)() |
 | `Dictionary` | [get_markers](#method-get-markers)() |
+| `PackedVector2Array` | [get_fog_polygon](#method-get-fog-polygon)() |
 
 ## Property descriptions
 
@@ -84,6 +91,14 @@ The size of the player's arrow (pixels)
 
 The height of the picture of the mini map in the world (its tile quads lie at 0.1): the markers are put on that ground, so they sit on the picture wherever the camera is
 
+### bool show_fog = true {#prop-show-fog}
+
+Draw the map fog (map discovery) under the icons
+
+### float fog_radius = 0.47 {#prop-fog-radius}
+
+How far out the fog is drawn on a round map, as a part of the smaller side of the layer (the picture fades out from about 0.43)
+
 ## Variable descriptions
 
 ### Camera3D camera = null {#var-camera}
@@ -93,6 +108,10 @@ The camera of the mini map
 ### MapMarkerRegistry registry = null {#var-registry}
 
 The marker list
+
+### MapDiscovery discovery = null {#var-discovery}
+
+What the player knows of the maps (null = MapDiscovery.current)
 
 ## Method descriptions
 
@@ -131,4 +150,8 @@ What was drawn the last time: [&#123;"marker", "at", "edge", "arrow"&#125;]
 ### Dictionary get_markers() {#method-get-markers}
 
 What was drawn, by the node each marker follows (or the marker when it follows none): &#123;thing: &#123;"marker", "at", ...&#125;&#125;
+
+### PackedVector2Array get_fog_polygon() {#method-get-fog-polygon}
+
+The outline the fog is drawn in (the round edge, or the rect of the layer); empty when no fog is drawn (no fog, indoors, no camera)
 

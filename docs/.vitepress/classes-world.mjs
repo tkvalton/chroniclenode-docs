@@ -413,6 +413,18 @@ export const groups = [
         "file": "runtime_classes/world/light.gd"
       },
       {
+        "name": "MapDiscovery",
+        "base": "Node",
+        "path": "addons\\chroniclenode\\runtime_classes\\world\\discovery\\map_discovery.gd",
+        "file": "runtime_classes/world/discovery/map_discovery.gd"
+      },
+      {
+        "name": "MapFog",
+        "base": "RefCounted",
+        "path": "addons\\chroniclenode\\runtime_classes\\world\\discovery\\map_fog.gd",
+        "file": "runtime_classes/world/discovery/map_fog.gd"
+      },
+      {
         "name": "MapMarker",
         "base": "Node3D",
         "path": "addons\\chroniclenode\\runtime_classes\\world\\map_markers\\map_marker.gd",
@@ -453,6 +465,12 @@ export const groups = [
         "base": "RefCounted",
         "path": "addons\\chroniclenode\\runtime_classes\\world\\map_markers\\map_marker_source.gd",
         "file": "runtime_classes/world/map_markers/map_marker_source.gd"
+      },
+      {
+        "name": "MapViewpoint",
+        "base": "MapMarker",
+        "path": "addons\\chroniclenode\\runtime_classes\\world\\discovery\\map_viewpoint.gd",
+        "file": "runtime_classes/world/discovery/map_viewpoint.gd"
       },
       {
         "name": "MountMarkerSource",

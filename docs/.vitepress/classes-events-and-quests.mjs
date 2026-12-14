@@ -1207,6 +1207,18 @@ export const groups = [
     ]
   },
   {
+    "text": "Actions: map",
+    "slug": "actions-map",
+    "classes": [
+      {
+        "name": "AddToMapAction",
+        "base": "EventAction",
+        "path": "addons\\chroniclenode\\data_classes\\events\\event_actions\\map\\add_to_map_action.gd",
+        "file": "data_classes/events/event_actions/map/add_to_map_action.gd"
+      }
+    ]
+  },
+  {
     "text": "Actions: party",
     "slug": "actions-party",
     "classes": [

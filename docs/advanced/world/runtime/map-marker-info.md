@@ -40,6 +40,14 @@ A marker that follows a node (`node`) takes the position of the node while the n
 | `bool` | [on_minimap](#var-on-minimap) | `true` |
 | `bool` | [on_world_map](#var-on-world-map) | `true` |
 | `Dictionary` | [data](#var-data) | `{}` |
+| `StringName` | [discovery_key](#var-discovery-key) | `&""` |
+| `Discovery` | [discovery](#var-discovery) | `Discovery.ALWAYS` |
+| `int` | [discovery_zone](#var-discovery-zone) | `0` |
+| `float` | [found_radius](#var-found-radius) | `-1.0` |
+| `State` | [until_found](#var-until-found) | `State.HIDDEN` |
+| `int` | [discovery_xp](#var-discovery-xp) | `-1` |
+| `bool` | [counts](#var-counts) | `false` |
+| `State` | [known](#var-known) | `State.DISCOVERED` |
 
 ## Methods
 
@@ -49,6 +57,8 @@ A marker that follows a node (`node`) takes the position of the node while the n
 | `Vector3` | [get_position](#method-get-position)() |
 | `Vector2` | [ground](#method-ground)() |
 | `bool` | [is_live](#method-is-live)() |
+| `State` | [get_state](#method-get-state)() |
+| `bool` | [is_discoverable](#method-is-discoverable)() |
 | `bool` | [is_shown](#method-is-shown)() |
 | `bool` | [shows_on_layer](#method-shows-on-layer)( `layer_kind: int, view_width: float` ) |
 | `String` | [get_tooltip_text](#method-get-tooltip-text)() |
@@ -57,12 +67,21 @@ A marker that follows a node (`node`) takes the position of the node while the n
 
 ### enum State {#enum-state}
 
-How much of the marker the player knows (M3, discovery, sets these; until then every marker is Discovered unless a source says otherwise)
+How much of the marker the player knows. A source says what it says (`state`), discovery says what the player knows (`known`, M3); the marker is drawn as the lesser of the two (`get_state`)
 
 - **HIDDEN** = `0` - Not drawn at all
 - **HEARD_OF** = `1` - Drawn faded, with its name only (the player has heard of the place, not been there)
 - **DISCOVERED** = `2` - Drawn as it is
-- **CLEARED** = `3` - Drawn greyed (done: a cleared camp, a quest hub with nothing left)
+- **CLEARED** = `3` - Drawn greyed (done: a cleared camp, a quest hub with nothing left, a viewpoint used)
+
+### enum Discovery {#enum-discovery}
+
+How the player comes to know a marker when discovery is on (MapDiscovery; with discovery off every marker is known)
+
+- **ALWAYS** = `0` - Always known: it is drawn as its source says (creatures, services and the party: the map fog hides the kinds it hides)
+- **FOUND** = `1` - Found by the party: walking within `found_radius`, a viewpoint, a map item or an event
+- **WITH_ZONE** = `2` - Known once its zone (`discovery_zone`, else the zone it is in) is discovered; also found like FOUND (an entrance: known with its interior)
+- **EVENTS_ONLY** = `3` - Only a viewpoint, a map item or an event makes it known
 
 ## Constants
 
@@ -151,7 +170,7 @@ The zoom range that shows it, as the width of the part of the world the map show
 
 ### State state = State.DISCOVERED {#var-state}
 
-How much of it the player knows
+What its source says of it (Hidden, Heard of, Discovered, Cleared): drawn as the lesser of this and `known`
 
 ### bool tracked = false {#var-tracked}
 
@@ -177,6 +196,38 @@ The marker's own say on the mini map and the world map (the icon of the catalog 
 
 Anything the source keeps with it
 
+### StringName discovery_key = &amp;"" {#var-discovery-key}
+
+----- discovery (M3: MapDiscovery sets `known`; the source sets the rest) ----- The name what the player knows of it is kept by, in the save ("place:mill", "entrance:5300012"). Markers with the same name share it. "" = it is not part of discovery (always known)
+
+### Discovery discovery = Discovery.ALWAYS {#var-discovery}
+
+How the player comes to know it (Discovery.ALWAYS for a marker with no discovery_key)
+
+### int discovery_zone = 0 {#var-discovery-zone}
+
+The zone whose discovery makes it known (WITH_ZONE; 0 = the zone it is in)
+
+### float found_radius = -1.0 {#var-found-radius}
+
+The party within this many metres finds it (-1 = the project's default, Gameplay Config &gt; Map Discovery; 0 = not by walking)
+
+### State until_found = State.HIDDEN {#var-until-found}
+
+How it is drawn until the player knows it: Hidden or Heard of
+
+### int discovery_xp = -1 {#var-discovery-xp}
+
+The experience the party gets when it finds it by walking (-1 = the project's default)
+
+### bool counts = false {#var-counts}
+
+It counts in the "Discovered 4/7" of the zone it is in (a place, a viewpoint; not an entrance: its interior counts)
+
+### State known = State.DISCOVERED {#var-known}
+
+What the player knows of it (MapDiscovery sets it; Discovered when discovery is off)
+
 ## Method descriptions
 
 ### MapMarkerInfo make( p_key: StringName, p_icon_id: StringName, p_kind: StringName, p_label: String = "" ) {#method-make}
@@ -194,6 +245,14 @@ Where it is on the ground of the maps (x, z)
 ### bool is_live() {#method-is-live}
 
 Does it follow a node that is still there?
+
+### State get_state() {#method-get-state}
+
+How it is drawn: the lesser of what its source says (`state`) and what the player knows (`known`). Hidden by either is hidden; Heard of by discovery is Heard of; Cleared by either is Cleared
+
+### bool is_discoverable() {#method-is-discoverable}
+
+Is it part of discovery (it has a name to keep it by and a way to be found)?
 
 ### bool is_shown() {#method-is-shown}
 

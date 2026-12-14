@@ -14,7 +14,7 @@ The **Gameplay Config** holds the rules of your game that are not about one thin
 | | Leveling, Kill Experience, NPC Level Scaling | [Leveling and experience](/basic/game-settings/leveling-and-experience) |
 | **Combat** | Death & Revival, Threat, Damage Results, Pools | [Combat](/basic/game-settings/gameplay-combat) |
 | | Hit Rules (what can miss, accuracy and evasion, melee and ranged) | [Hit Rules](/basic/game-settings/hit-rules) |
-| **General** | [Quests](/basic/events-and-quests/quests), Fog of War, Footsteps, Voices, Sound variation, Developer, Save/Load Rules, Breath | [below](#general) |
+| **General** | [Quests](/basic/events-and-quests/quests), Fog of War, Map Discovery, Footsteps, Voices, Sound variation, Developer, Save/Load Rules, Breath | [below](#general) |
 | **Items & Inventory** | Item Generation, Inventory Styles, Items and inventory, Durability, Dropped Items | [below](#items-inventory) |
 | **Visuals** | Rig Markers, Outline Materials, Targeting Visuals, Tactical View Visuals, Target Textures | [below](#visuals) |
 | **Audio** | Music and ambience: how the world loads its tracks, the default fade, the combat music fade and end delay | [below](#audio) |
@@ -45,6 +45,28 @@ Fog of war hides the parts of the world the party has not seen. Unexplored groun
 | **Fog fade duration** | Seconds of the fade, for the shader mode | `0.3` |
 | **Fog keep collision active** | An entity hidden in the fog still collides | on |
 | **Fog hide nameplates**, **Fog hide map markers** | Nameplates and map markers of entities in the fog are hidden too | on |
+
+### Map discovery
+
+The places of the [world map](/basic/world/world-map) start unknown and the player discovers them: by entering zones, by walking off the **map fog**, at viewpoints, with map items, through events. Off by default: then every place is known and there is no map fog. This map fog is not the fog of war above: it is only on the maps (the world map and the mini map), never in the 3D world. See [Discovery](/basic/world/world-map#discovery).
+
+| Field | What it does | Default |
+|---|---|---|
+| **Map discovery enabled** | The switch | off |
+| **Map discovery account wide** | What is discovered is shared by every character of the player (a file in the user folder), not kept per character | off |
+| **Discover zones on enter** | Entering a zone discovers it | on |
+| **Zone discovery xp** | Experience for discovering a zone by entering it (a zone can give its own) | `0` |
+| **Discovery notice** | A message when the party discovers a place | on |
+| **Map fog enabled** | The maps are dark where the party has not walked | off |
+| **Map fog cell** | The size of a cell of the map fog, in metres (`1` to `32`) | `4` |
+| **Map fog reveal radius** | How far round each member of the party walking clears the map fog | `40` |
+| **Map fog color** | The colour of the map fog (the alpha is how dark) | near black, 85 % |
+| **Map fog hides creatures**, **services**, **gathering**, **loot** | Markers of these kinds are not drawn in the map fog | on |
+| **Marker found radius** | A placed marker is found when the party walks this close (`0` = not by walking) | `30` |
+| **Marker discovery xp**, **Viewpoint xp** | Experience for finding a placed marker by walking, for reaching a viewpoint | `0` |
+| **Show discovery counters** | *Discovered 4/7* on the world map | on |
+
+A world can turn discovery and the map fog on or off for itself (Worlds editor, under the map preview), a zone can be left out of discovery or give its own experience (Zones section).
 
 ### Quests
 

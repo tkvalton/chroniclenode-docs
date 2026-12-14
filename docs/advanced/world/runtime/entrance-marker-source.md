@@ -17,6 +17,7 @@ The entrances of the interiors: every interior with a map of its own (a building
 ## Constants
 
 - `StringName` **DEFAULT_ICON** = `&"door"` - The icon of an entrance with no Map icon of its own
+- `String` **DISCOVERY_PREFIX** = `"entrance:"` - The start of the discovery name of an entrance ("entrance:" + the id of its interior): every entrance of one interior shares it
 
 ## Method descriptions
 

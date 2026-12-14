@@ -617,6 +617,12 @@ export const groups = [
         "file": "data_classes/conditions/general/interactable_destructible_health_condition.gd"
       },
       {
+        "name": "MapDiscoveredCondition",
+        "base": "Condition",
+        "path": "addons\\chroniclenode\\data_classes\\conditions\\general\\map_discovered_condition.gd",
+        "file": "data_classes/conditions/general/map_discovered_condition.gd"
+      },
+      {
         "name": "OrCondition",
         "base": "Condition",
         "path": "addons\\chroniclenode\\data_classes\\conditions\\general\\or_condition.gd",

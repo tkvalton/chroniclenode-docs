@@ -21,6 +21,8 @@ The **Zones** section of the Worlds editor: the named places of ONE world (Elder
 | `ColorPickerButton` | [color_button](#var-color-button) |  |
 | `ZonePickerButton` | [parent_picker](#var-parent-picker) |  |
 | `CheckBox` | [banner_check](#var-banner-check) |  |
+| `CheckBox` | [discoverable_check](#var-discoverable-check) |  |
+| `SpinBox` | [discovery_xp_spin](#var-discovery-xp-spin) |  |
 | `OptionButton` | [map_rule_option](#var-map-rule-option) |  |
 | `LineEdit` | [subtitle_edit](#var-subtitle-edit) |  |
 | `SpinBox` | [wetness_scale_spin](#var-wetness-scale-spin) |  |
@@ -103,6 +105,14 @@ Something of the world changed (the zone list, the default zone): the editor sav
 *No description yet.*
 
 ### CheckBox banner_check {#var-banner-check}
+
+*No description yet.*
+
+### CheckBox discoverable_check {#var-discoverable-check}
+
+Map discovery (M3): can the zone be discovered, and the experience for entering it first
+
+### SpinBox discovery_xp_spin {#var-discovery-xp-spin}
 
 *No description yet.*
 

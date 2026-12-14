@@ -51,6 +51,23 @@ Configuration for gameplay rules and mechanics
 | `bool` | [fog_keep_collision_active](#prop-fog-keep-collision-active) | `true` |
 | `bool` | [fog_hide_nameplates](#prop-fog-hide-nameplates) | `true` |
 | `bool` | [fog_hide_map_markers](#prop-fog-hide-map-markers) | `true` |
+| `bool` | [map_discovery_enabled](#prop-map-discovery-enabled) | `false` |
+| `bool` | [map_discovery_account_wide](#prop-map-discovery-account-wide) | `false` |
+| `bool` | [discover_zones_on_enter](#prop-discover-zones-on-enter) | `true` |
+| `int` | [zone_discovery_xp](#prop-zone-discovery-xp) | `0` |
+| `bool` | [discovery_notice](#prop-discovery-notice) | `true` |
+| `bool` | [map_fog_enabled](#prop-map-fog-enabled) | `false` |
+| `float` | [map_fog_cell](#prop-map-fog-cell) | `4.0` |
+| `float` | [map_fog_reveal_radius](#prop-map-fog-reveal-radius) | `40.0` |
+| `Color` | [map_fog_color](#prop-map-fog-color) | `Color(0.04, 0.04, 0.06, 0.85)` |
+| `bool` | [map_fog_hides_creatures](#prop-map-fog-hides-creatures) | `true` |
+| `bool` | [map_fog_hides_services](#prop-map-fog-hides-services) | `true` |
+| `bool` | [map_fog_hides_gathering](#prop-map-fog-hides-gathering) | `true` |
+| `bool` | [map_fog_hides_loot](#prop-map-fog-hides-loot) | `true` |
+| `float` | [marker_found_radius](#prop-marker-found-radius) | `30.0` |
+| `int` | [marker_discovery_xp](#prop-marker-discovery-xp) | `0` |
+| `int` | [viewpoint_xp](#prop-viewpoint-xp) | `0` |
+| `bool` | [show_discovery_counters](#prop-show-discovery-counters) | `true` |
 | `bool` | [allow_manual_save](#prop-allow-manual-save) | `true` |
 | `bool` | [allow_save_during_combat](#prop-allow-save-during-combat) | `false` |
 | `int` | [max_save_slots](#prop-max-save-slots) | `10` |
@@ -621,6 +638,76 @@ Hide nameplates when entity is in fog
 ### bool fog_hide_map_markers = true {#prop-fog-hide-map-markers}
 
 Hide map markers when entity is in fog
+
+*Map Discovery*
+
+### bool map_discovery_enabled = false {#prop-map-discovery-enabled}
+
+Map discovery: the places of the maps start unknown and the player discovers them (zones, the map fog, placed markers, viewpoints, map items, events). Off = everything on the maps is known, as without it. A world can say its own (Worlds &gt; Map Preview &gt; Discovery). See docs: World &gt; World map &gt; Discovery
+
+### bool map_discovery_account_wide = false {#prop-map-discovery-account-wide}
+
+What is discovered is shared by every character of the player (a file of its own, user://map_discovery.json) instead of each character's own (saved with the character)
+
+### bool discover_zones_on_enter = true {#prop-discover-zones-on-enter}
+
+Entering a zone discovers it
+
+### int zone_discovery_xp = 0 {#prop-zone-discovery-xp}
+
+The experience the party gets for discovering a zone by entering it (0 = none). A zone can give its own (Worlds &gt; Zones &gt; Discovery XP)
+
+### bool discovery_notice = true {#prop-discovery-notice}
+
+Show a message ("Discovered: Goldshire") when the party discovers a place
+
+### bool map_fog_enabled = false {#prop-map-fog-enabled}
+
+The map fog: the world map and the mini map are dark where the party has not walked yet, and walking clears it (only with map discovery on). A world can say its own
+
+### float map_fog_cell = 4.0 {#prop-map-fog-cell}
+
+The side of a cell of the map fog (metres): smaller = finer edges and more memory (a 1024 m world at 4 m is 256 x 256 bytes). A large world gets larger cells (at most 1024 a side)
+
+### float map_fog_reveal_radius = 40.0 {#prop-map-fog-reveal-radius}
+
+How far round each member of the party walking clears the map fog (metres)
+
+### Color map_fog_color = Color(0.04, 0.04, 0.06, 0.85) {#prop-map-fog-color}
+
+The colour of the map fog over the maps (its alpha: how dark)
+
+### bool map_fog_hides_creatures = true {#prop-map-fog-hides-creatures}
+
+Creatures in the map fog are not drawn on the maps
+
+### bool map_fog_hides_services = true {#prop-map-fog-hides-services}
+
+Services (shops, trainers, inns) in the map fog are not drawn
+
+### bool map_fog_hides_gathering = true {#prop-map-fog-hides-gathering}
+
+Gathering nodes in the map fog are not drawn
+
+### bool map_fog_hides_loot = true {#prop-map-fog-hides-loot}
+
+Loot in the map fog is not drawn
+
+### float marker_found_radius = 30.0 {#prop-marker-found-radius}
+
+A placed marker (Discovery: Found) is found when a member of the party walks this close (metres; 0 = only viewpoints, map items and events find it). A marker can say its own
+
+### int marker_discovery_xp = 0 {#prop-marker-discovery-xp}
+
+The experience for finding a placed marker by walking (0 = none). A marker can give its own
+
+### int viewpoint_xp = 0 {#prop-viewpoint-xp}
+
+The experience for reaching a viewpoint (0 = none). A viewpoint can give its own
+
+### bool show_discovery_counters = true {#prop-show-discovery-counters}
+
+Show how much of the map shown is discovered on the world map ("Discovered 4/7")
 
 *Save/Load Rules*
 

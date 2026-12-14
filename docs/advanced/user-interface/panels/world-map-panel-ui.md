@@ -28,6 +28,8 @@ The world map window: the picture of the world with its zones laid over it, in L
 
 | | | |
 |---|---|---|
+| `Label` | [discovery_label](#var-discovery-label) | `null` |
+| `MapDiscovery` | [discovery](#var-discovery) | `null` |
 | `ZoneMap` | [zone_map](#var-zone-map) | `null` |
 | `WorldMapLayers` | [layers](#var-layers) | `null` |
 | `int` | [open_zone_id](#var-open-zone-id) | `0` |
@@ -50,6 +52,9 @@ The world map window: the picture of the world with its zones laid over it, in L
 | `void` | [back](#method-back)() |
 | `Array[Dictionary]` | [get_crumbs](#method-get-crumbs)() |
 | `String` | [layer_name](#method-layer-name)( `kind: WorldMapLayers.Kind` ) |
+| `MapDiscovery` | [get_discovery](#method-get-discovery)() |
+| `String` | [get_discovery_text](#method-get-discovery-text)() |
+| `void` | [refresh_discovery](#method-refresh-discovery)() |
 | `MapMarkerRegistry` | [get_registry](#method-get-registry)() |
 | `void` | [request_focus](#method-request-focus)( `at: Variant` ) *static* |
 | `Variant` | [get_pending_focus](#method-get-pending-focus)() *static* |
@@ -104,6 +109,14 @@ The name of the layer of a zone of the ground with a map of its own (a region)
 The name of the layer of an interior (a building, a cave, a dungeon)
 
 ## Variable descriptions
+
+### Label discovery_label = null {#var-discovery-label}
+
+How much of the open map is discovered ("Discovered 4/7"; M3): a label named DiscoveryLabel of the scene, else one made next to the layer's name
+
+### MapDiscovery discovery = null {#var-discovery}
+
+What the player knows of the maps (null = the world container's)
 
 ### ZoneMap zone_map = null {#var-zone-map}
 
@@ -174,6 +187,18 @@ The crumbs of the map that is open: [&#123;"id": 0 for the world or the zone, "t
 ### String layer_name( kind: WorldMapLayers.Kind ) {#method-layer-name}
 
 The name of a layer kind (the names can be changed on the panel, and are translated by their text)
+
+### MapDiscovery get_discovery() {#method-get-discovery}
+
+What the player knows of the maps: its own, else the world container's (null = none: everything known)
+
+### String get_discovery_text() {#method-get-discovery-text}
+
+The text of the counter for the open map ("Discovered 4/7"; "" when discovery is off, the counters are off or there is nothing to find there)
+
+### void refresh_discovery() {#method-refresh-discovery}
+
+What the player knows changed: the zones not discovered, the fog, the list and the counter are drawn again
 
 ### MapMarkerRegistry get_registry() {#method-get-registry}
 

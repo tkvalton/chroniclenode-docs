@@ -1,6 +1,6 @@
 # World map
 
-The **world map** is a window the player opens (the **M** key, panel number 4) that shows the world from above with its **zones** laid over it. It has **layers**: the **World**, a **Region** (a zone of the ground with a map of its own) and an **Interior** (a building, a cave, a dungeon). Move the mouse over the map and the zone under it lights up with its name; click a zone that has a map of its own and the map **goes into it**, with the world around it darkened. **Back** goes up one map, the **breadcrumb** at the top (*World > Elwynn > Fargodeep Mine*) can be clicked, an interior with several floors has a **floor drop-down**, the list on the left opens any map, and a marker shows where the party is. The map **opens on the player's layer**: inside a cave, M opens the map of the cave. **Markers** (quest givers, services, entrances, gathering nodes, the party, your corpse, places you mark) sit at their real places on every map and on the mini map, with a legend, filters and a search box ([Markers](#markers) below).
+The **world map** is a window the player opens (the **M** key, panel number 4) that shows the world from above with its **zones** laid over it. It has **layers**: the **World**, a **Region** (a zone of the ground with a map of its own) and an **Interior** (a building, a cave, a dungeon). Move the mouse over the map and the zone under it lights up with its name; click a zone that has a map of its own and the map **goes into it**, with the world around it darkened. **Back** goes up one map, the **breadcrumb** at the top (*World > Elwynn > Fargodeep Mine*) can be clicked, an interior with several floors has a **floor drop-down**, the list on the left opens any map, and a marker shows where the party is. The map **opens on the player's layer**: inside a cave, M opens the map of the cave. **Markers** (quest givers, services, entrances, gathering nodes, the party, your corpse, places you mark) sit at their real places on every map and on the mini map, with a legend, filters and a search box ([Markers](#markers) below). With **discovery** on, the places start unknown and the player discovers them: by entering a zone, by walking off the map fog, at viewpoints, with map items and through events ([Discovery](#discovery) below).
 
 It is a [UI panel](/basic/user-interface/ui-panels) (`WorldMapPanelUI`, the panel name `world_map`) in the `UIPanels` of the in-game interface, so it opens, closes and gets its mini menu button like the quest log. It costs nothing until the player opens it.
 
@@ -158,8 +158,14 @@ Add a **MapMarker** node (a Node3D) to the world scene where you want a marker: 
 | **On minimap** / **On world map** | Where it is drawn | on |
 | **State** > **State** | Hidden, Heard of (grey, faded, only its name), Discovered, Cleared (faded, with a tick) | Discovered |
 | **Tracked** | An arrow on the edge of the map when it is off it | off |
+| **Discovery** > **Marker id** | The name events and conditions use for it (*old_mill*). Empty = its path in the world scene. Give it one before you point an event at it | |
+| **Discovery** | How the player comes to know it when [discovery](#discovery) is on: **Found** (walking near it, a viewpoint, a map item or an event), **With zone** (known once its zone is discovered, or found), **Events only** (a viewpoint, a map item or an event), **Always** (not part of discovery) | Found |
+| **Until found** | How it is drawn before the player knows it: **Hidden** or **Heard of** | Hidden |
+| **Found radius** | The party within this many metres finds it (-1 = the project's, 0 = not by walking) | -1 |
+| **Discovery xp** | Experience for finding it by walking (-1 = the project's, 0 = none) | -1 |
+| **Counts for completion** | It counts in the "Discovered 4/7" of its zone | on |
 
-Markers are **discovered** unless you set them otherwise; the states are there for discovery, which comes next.
+With discovery off a marker is drawn as its **State** says. With discovery on it is also drawn as the player knows it: the lesser of the two (a marker the player has not found is hidden even when its State is Discovered).
 
 ### On the world map
 
@@ -183,6 +189,74 @@ A map of your own may not want every kind of marker: a painted world map with th
 
 Markers that follow something move with it ten times a second (real time, so slow motion and the pause do not stop the map), and the zone a marker is in is found again only when it moved. The mini map redraws every frame but reads only the markers near it; the world map reads them ten times a second while it is open. Four hundred moving markers took under half a millisecond an update in the toolkit's check.
 
+## Discovery
+
+With discovery on, the maps start dark and the player fills them in. **Every method is an option you turn on**; with discovery off (the default) everything on the maps is known and there is no map fog, exactly as without it. What the player knows is **saved with the character**, or, as an option, **shared by every character** of the player.
+
+### Turning it on
+
+In **Gameplay Config > General > Map Discovery** ([Gameplay config](/basic/game-settings/gameplay-config#map-discovery)):
+
+| Setting | What it does | Default |
+|---|---|---|
+| **Map discovery enabled** | The switch: places start unknown and are discovered | off |
+| **Map discovery account wide** | What is discovered is shared by every character (a file of its own in the user folder, `map_discovery.json`), not kept per character | off |
+| **Discover zones on enter** | Entering a zone discovers it | on |
+| **Zone discovery xp** | Experience for discovering a zone by entering it (a zone can give its own) | 0 |
+| **Discovery notice** | A message (*Discovered: Goldshire*) when the party discovers a place | on |
+| **Map fog enabled** | The map fog: the maps are dark where the party has not walked | off |
+| **Map fog cell** | The size of a cell of the map fog in metres (a 1024 m world at 4 m is 256 x 256 bytes; a large world gets larger cells, at most 1024 a side) | 4 |
+| **Map fog reveal radius** | How far round each member of the party walking clears the fog | 40 |
+| **Map fog color** | The colour of the fog over the maps (the alpha is how dark) | near black |
+| **Map fog hides creatures / services / gathering / loot** | Markers of these kinds are not drawn in the fog (a tracked one always is) | on |
+| **Marker found radius** | A placed marker is found when the party walks this close (0 = only viewpoints, map items and events find it) | 30 |
+| **Marker discovery xp**, **Viewpoint xp** | Experience for finding a placed marker by walking, for reaching a viewpoint | 0 |
+| **Show discovery counters** | *Discovered 4/7* on the world map | on |
+
+**A world can say its own.** In the **Worlds** editor, under the map preview, **Discovery** has two drop-downs, **Discovery** and **Map fog**: *As the project*, *On* or *Off* for this world only (a tutorial island with everything known, a dungeon world with the fog on). It shows what the project says and what this world gets.
+
+**A zone can say its own.** In the **Zones** section of the Worlds editor each zone has **Discoverable** (off: always known, and not counted) and **Discovery XP** (-1 = the project's).
+
+### What the player sees
+
+- **Zones.** A zone not discovered is drawn **dark and without its name**, is not in the list of maps, says *Unexplored* under the mouse and cannot be clicked into. A zone **heard of** has its name **faded** and can be opened. The default zone of the world (the land outside every zone) is always known: the fog shows what is explored there.
+- **Markers.** A placed marker is hidden (or heard of) until found; an entrance is hidden until its interior is known or the party walks near it (finding an entrance makes its interior *heard of*). Creatures, services, gathering nodes and loot are always known but hidden **in the map fog** (the kinds the settings say); quest givers, the party, the corpse and the mount are always drawn.
+- **The map fog** darkens the world map and the mini map where the party has not walked. Walking clears a circle round **each member** of the party (outdoors: inside an interior the ground above is not seen).
+- **Counters.** The top of the world map says **Discovered 4/7** for the map that is open: its discoverable sub-zones and the placed markers in it that count (zone 0, the world, counts every zone but the default one). Found = discovered or cleared.
+
+### The ways to discover
+
+| Way | How you set it up |
+|---|---|
+| **Entering a zone** | On by itself (Discover zones on enter). The party gets the zone's experience and the message |
+| **Walking** | The map fog clears round the party; placed markers with **Discovery: Found** (or *With zone*) are found within their **Found radius**, with their experience |
+| **Viewpoints** | Add a **MapViewpoint** node (below) on a hill or a tower. Reached, it reveals the land round it |
+| **Map items** | Give an item (or an ability, a reward) the **Reveal Map** effect: the zones it names, the markers by their Marker Id, a circle round the player. No experience |
+| **Events** | The action **Add To Map** (group *Map*): *Heard of*, *Discovered*, *Cleared*, *Forget* or *Use a viewpoint*, for a zone (with its sub-zones, its markers and its fog) or a marker by its Marker Id. The condition **Map Discovered** asks what is known (*heard of*, *discovered*, *cleared* or *not known*). Both are in the local event palette too (*Then > Add a place to the map*, *If > A place is discovered on the map*) |
+
+### Viewpoints: the MapViewpoint node
+
+A **MapViewpoint** is a MapMarker (all the settings above; *Heard of* until found, so the player sees where to climb) with a group **Viewpoint**:
+
+| Setting | What it does | Default |
+|---|---|---|
+| **Reach radius** | The party within this many metres reaches it (0 = only an event uses it: Add To Map > *Use a viewpoint*) | 6 |
+| **Reveal zones** | The zones it shows: their fog is cleared, they and their sub-zones and placed markers become *Reveal as*. Empty = the zone it stands in | |
+| **Reveal radius** | A circle round it it shows (0 = none) | 0 |
+| **Reveal as** | *Heard of* (the player still has to go there) or *Discovered* | Heard of |
+| **Viewpoint xp** | Experience for reaching it (-1 = the project's) | -1 |
+| **Hidden until found** | Not drawn at all until found (off: *Heard of*, so the player sees where to climb). A viewpoint has this instead of Until found | off |
+
+A viewpoint is used **once**: it is then drawn as *cleared* on the map.
+
+### Saving
+
+What the player knows (zones, markers, the map fog of each world) is saved with the game, under the world container. A new game knows nothing. With **account wide** on it is also written to `user://map_discovery.json` (with every save, when a world unloads, and a few seconds after a change); a new character starts with what the account knows, and a loaded character gets what other characters found since. Experience is given when the party finds a place, never again when a game is loaded.
+
+### What it costs
+
+A look at the party four times a second (real time): the fog where a member moved half a cell, the markers of the grid cells round each member, the viewpoints. The fog is one byte a cell; the world map and the mini map draw it from one small picture that only changes where it was cleared. A viewpoint or a map item that reveals a zone reads the zones once (the picture of the zones is made the first time and kept while the world is loaded).
+
 ## Settings of the window
 
 On the root node of the panel scene:
@@ -201,9 +275,8 @@ The panel options of every panel ([UI panels](/basic/user-interface/ui-panels#op
 
 ## Not built yet (the next steps)
 
-The map space, the pictures, the layers and the markers are done. Next, in this order:
+The map space, the pictures, the layers, the markers and discovery are done. Next, in this order:
 
-- **Discovery**: showing only the zones and places the party has found (entering a zone, walking off the fog of war, viewpoints, map items), per character or for the whole account.
 - **Quests and routes**: objectives and their areas on the map, your own pins and waypoints, a route and a compass bar.
 - **Fast travel**: travel points on the map, to discovered points, or along a travel network.
 - **Looks**: picture styles (parchment, painted), placed labels, overlays (live events among them).
@@ -220,6 +293,7 @@ The map space, the pictures, the layers and the markers are done. Next, in this 
 - **Markers.** The list is a `MapMarkerRegistry` (`world_container.map_markers`, or `MapMarkerRegistry.current`), started when a world is loaded and stopped before it is unloaded. A marker is a `MapMarkerInfo` (`MapMarkerInfo.make(key, icon_id, kind, label)`; set `world_position` or `node` to follow). `add` (the same key replaces), `remove`, `changed`, `markers_in_rect`, `search`, `count_by_kind`, `get_tracked`, `set_tracked`, `zone_at`. The kinds, their priorities and layers are in `MapMarkerKinds`.
 - **Sources.** Each kind of marker comes from a **source**, a class that extends `MapMarkerSource` (`PlacedMarkerSource`, `EntityMarkerSource`, `ServiceMarkerSource`, `QuestGiverMarkerSource`, `EntranceMarkerSource`, `GatheringMarkerSource`, `PartyMarkerSource`, `CorpseMarkerSource`, `MountMarkerSource`). The list finds every source class of the project by itself, like the [random styles](/basic/types-and-groups/random-styles): write a class that extends `MapMarkerSource`, add its markers in `_start()` with `add_marker`, connect signals with `listen` (they are let go when the world unloads), set `refresh_interval` for what has no signal. `set_source_enabled(&"MountMarkerSource", false)` turns one off.
 - **Icons in code.** `Entity.get_map_icon_id()` / `InteractableObject.get_map_icon_id()` give the chosen Map icon (placed, else spawner, else definition); `set_map_icon_override` sets one; `map_marker_changed` tells the sources something changed (death, the quest mark, the fog). `MapMarkerType` (set by the quest system) still marks quest targets.
+- **Discovery.** `MapDiscovery` (`world_container.map_discovery`, or `MapDiscovery.current`): `zone_state(zone)`, `set_zone_state(zone, state, exact)`, `discover_zone(zone, by_party)`, `marker_state(key)`, `set_marker_state(key, state, exact, world)`, `find_marker`, `reveal_zone(zone, state, fog, markers, sub_zones)`, `reveal_circle(centre, radius, state)`, `use_viewpoint`, `completion_of(zone)`, `is_explored(x, z)`, `to_save_data` / `from_save_data` / `reset`; the signals `discovered(what, id, state, by_party)` and `changed`. A marker takes part when it has a `discovery_key` and a `discovery` rule (`MapMarkerInfo.Discovery`); `get_state()` is what is drawn (the source's `state` and the player's `known`). The fog is a `MapFog` (one byte a cell, `get_texture()` for drawing). `MapMarker.discovery_key_of(marker_id)` is the name of a placed marker.
 - **Drawing.** `MiniMapMarkers` (the mini map layer: `world_at` turns a point of the layer into a world place, `screen_of` the other way) and `WorldMapView.set_markers` draw the list; `MapMarkerDraw` has the shared drawing (states, groups, edge arrows). `WorldMapPanelUI.request_focus(world_position)` opens the map centred on a place; `search_markers(text)`, `focus_marker`, `set_kind_shown(shown, kind)` are what the search box and the legend call. The filters are `MapMarkerFilters` (`user://map_filters.cfg`). Kinds per map: `WorldData.map_hidden_kinds`, `ZoneMapEntry.hidden_kinds`, `WorldData.kinds_hidden_on(zone_id)`.
 
 Related: [Zones](/basic/world/zones), [UI panels](/basic/user-interface/ui-panels), [Worlds](/basic/world/worlds#map-preview).

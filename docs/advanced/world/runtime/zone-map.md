@@ -23,6 +23,7 @@ The zones of a world as a picture from above, the same area the map image of the
 | `AABB` | [world_box_of](#method-world-box-of)( `volume: Node3D` ) *static* |
 | `ImageTexture` | [texture](#method-texture)() |
 | `Image` | [get_image](#method-get-image)() |
+| `PackedByteArray` | [get_data](#method-get-data)() |
 | `int` | [zone_at_world](#method-zone-at-world)( `x: float, z: float` ) |
 | `int` | [zone_at_uv](#method-zone-at-uv)( `uv: Vector2` ) |
 | `Vector2` | [uv_of_world](#method-uv-of-world)( `x: float, z: float` ) |
@@ -76,6 +77,10 @@ The picture as a texture (one byte a cell, nearest filter is what you want)
 ### Image get_image() {#method-get-image}
 
 The picture
+
+### PackedByteArray get_data() {#method-get-data}
+
+The byte of every cell, row by row (cells.x a row): the number of the zone there, `ids[number - 1]` (0 = none). Read it, do not change it
 
 ### int zone_at_world( x: float, z: float ) {#method-zone-at-world}
 

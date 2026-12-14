@@ -2,7 +2,7 @@
 
 <!-- generated from the code comments by scripts/event-lists.mjs: change the comments in the code, not this page -->
 
-An **action** is the *do* of an [event](/basic/events-and-quests/events). An event runs its actions **in order, and each one finishes before the next one starts**: a Wait action really waits, and a Popup action can wait until the popup is closed. An action that cannot do what it was asked (a quest that cannot start, an object that does not exist) **fails**, and so does its event. There are 90 kinds, in 13 categories. Choose one with **Add Action** in the event editor.
+An **action** is the *do* of an [event](/basic/events-and-quests/events). An event runs its actions **in order, and each one finishes before the next one starts**: a Wait action really waits, and a Popup action can wait until the popup is closed. An action that cannot do what it was asked (a quest that cannot start, an object that does not exist) **fails**, and so does its event. There are 91 kinds, in 14 categories. Choose one with **Add Action** in the event editor.
 
 ## Audio
 
@@ -136,6 +136,14 @@ Put items on the ground.
 ### Drop Item
 
 Fields: **Item** and **Quantity** (and **Item level** for a [generated item](/basic/items/item-generation)), or **Currency** and **Currency amount**; **Place** (*Position*, *At entity* with the unique id of the NPC, or *At player*); **Drop position**; **Launch**. Use it for a quest reward left on a table, a key that falls from the ceiling, coins that spill from a chest.
+
+## Map
+
+Add places to the map of the player, or take them off, when [discovery](/basic/world/world-map#discovery) is on.
+
+| Action | What it does |
+|---|---|
+| [**Add To Map**](/advanced/events-and-quests/actions-map/add-to-map-action) (`AddToMapAction`) | Adds a place to the player's map (M3, discovery): "the old hermit tells you of the hidden lake", "the guard marks the bandit camp on your map". |
 
 ## Party
 

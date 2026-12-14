@@ -189,6 +189,7 @@ A proc effect waits for something to happen to its holder, and then applies its 
 | [**Access Entity Inventory**](/advanced/abilities-and-effects/effects-utility/access-entity-inventory-effect) (`AccessEntityInventoryEffect`) | Opens the inventory of the target, like looting it: the pickpocket. It first rolls the [**On First Access** loot rules](/basic/items/loot-rules#pickpocketing) of the target, so an NPC that is made to be robbed always has something to steal |
 | [**Ground Mark**](/advanced/abilities-and-effects/effects-utility/ground-mark-effect) (`GroundMarkEffect`) | Leaves a mark on the ground at the target: a scorch, crater, stain, footprint, tyre track or your own picture, with a size, colour and fade time. See [marks on the ground](/basic/world/ground-weather#marks-on-the-ground) |
 | [**Unlock Interactable**](/advanced/abilities-and-effects/effects-utility/effect-unlock-interactable) (`EffectUnlockInteractable`) | Tries to unlock a locked object, with a base chance that a stat of the caster can raise |
+| [**Reveal Map**](/advanced/abilities-and-effects/effects-utility/reveal-map-effect) (`RevealMapEffect`) | Reveals places on the map of the player: a map item, a scroll, a reward. The zones chosen (with their sub-zones), the placed markers named by their Marker Id and a circle round the target become *Heard of* or *Discovered*, and the map fog over them is cleared. No experience. Only with map discovery on. See [Discovery](/basic/world/world-map#discovery) |
 
 ## See also
 

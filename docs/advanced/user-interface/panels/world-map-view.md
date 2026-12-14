@@ -10,6 +10,8 @@ The map itself, for the world map window: the picture of the world with the zone
 
 **Markers** (M2): the window gives the markers of the open map (`set_markers`); they are drawn at their place with their catalog icon and colour, one icon per thing, markers that crowd together as one group with a count (`group_radius`). The mouse over a marker or group gives its tooltip (and `marker_hovered`); a click on an entrance opens its interior (`entrance_clicked`), a click on a group zooms to it (`group_clicked`), a right click on a marker tracks it or stops (`track_toggled`). A tracked marker off the part of the map shown gets an arrow on the edge pointing at it.
 
+**Discovery** (M3): with `discovery` (MapDiscovery; null = the running one) a zone not discovered is drawn dark with no name and cannot be clicked into, a zone heard of has a faded name, and the map fog (`refresh_discovery` gives the shader its picture) darkens the ground the party has not walked. Markers are drawn as what the player knows of them (MapMarkerInfo.get_state).
+
 ## Variables
 
 | | | |
@@ -34,12 +36,16 @@ The map itself, for the world map window: the picture of the world with the zone
 | `MapMarkerRegistry` | [registry](#var-registry) | `null` |
 | `MapMarkerInfo` | [highlighted](#var-highlighted) | `null` |
 | `float` | [highlight_time](#var-highlight-time) | `0.0` |
+| `MapDiscovery` | [discovery](#var-discovery) | `null` |
 
 ## Methods
 
 | | |
 |---|---|
 | `void` | [set_map](#method-set-map)( `p_zone_map: ZoneMap, p_texture: Texture2D, picture_rect: Rect2 = Rect2()` ) |
+| `void` | [refresh_discovery](#method-refresh-discovery)() |
+| `MapDiscovery` | [get_discovery](#method-get-discovery)() |
+| `int` | [zone_state_of](#method-zone-state-of)( `zone_id: int` ) |
 | `void` | [set_detail](#method-set-detail)( `texture: Texture2D, rect: Rect2` ) |
 | `Rect2` | [get_map_rect](#method-get-map-rect)() |
 | `Vector2` | [uv_at](#method-uv-at)( `local_position: Vector2` ) |
@@ -161,11 +167,27 @@ The marker the search found: drawn with a ring while highlight_time is above 0 (
 
 *No description yet.*
 
+### MapDiscovery discovery = null {#var-discovery}
+
+What the player knows of the maps (null = MapDiscovery.current; none running = everything known, no fog)
+
 ## Method descriptions
 
 ### void set_map( p_zone_map: ZoneMap, p_texture: Texture2D, picture_rect: Rect2 = Rect2() ) {#method-set-map}
 
 Gives the map its zones, its picture and the area it shows. The whole map is shown, no zone is open. `picture_rect` is the area of the world the picture covers (empty = the area of the zones)
+
+### void refresh_discovery() {#method-refresh-discovery}
+
+What the player knows changed (a zone discovered, the fog cleared): the zones not discovered and the fog are drawn again
+
+### MapDiscovery get_discovery() {#method-get-discovery}
+
+The discovery the map follows: its own, else the running one
+
+### int zone_state_of( zone_id: int ) {#method-zone-state-of}
+
+What the player knows of a zone (Discovered without discovery)
 
 ### void set_detail( texture: Texture2D, rect: Rect2 ) {#method-set-detail}
 

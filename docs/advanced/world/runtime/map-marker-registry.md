@@ -37,6 +37,7 @@ See docs: World &gt; World map &gt; Markers.
 | `WorldMapLayers` | [layers](#var-layers) | `null` |
 | `int` | [revision](#var-revision) | `0` |
 | `Array[StringName]` | [disabled_sources](#var-disabled-sources) | `[]` |
+| `MapDiscovery` | [discovery](#var-discovery) | `null` |
 
 ## Methods
 
@@ -47,6 +48,8 @@ See docs: World &gt; World map &gt; Markers.
 | `bool` | [is_running](#method-is-running)() |
 | `WorldMapLayers` | [build_layers](#method-build-layers)( `data: WorldData, volumes: Array, terrain: Object` ) *static* |
 | `void` | [set_ground](#method-set-ground)( `volumes: Array, terrain: Object` ) |
+| `Array` | [get_volumes](#method-get-volumes)() |
+| `Object` | [get_terrain](#method-get-terrain)() |
 | `void` | [set_layers](#method-set-layers)( `p_layers: WorldMapLayers` ) |
 | `Array[Script]` | [find_source_scripts](#method-find-source-scripts)() *static* |
 | `Array[StringName]` | [find_source_classes](#method-find-source-classes)() *static* |
@@ -75,6 +78,12 @@ See docs: World &gt; World map &gt; Markers.
 | `Color` | [color_of_icon](#method-color-of-icon)( `icon_id: StringName, faction_color: Color = Color.WHITE` ) |
 | `bool` | [shows_on_minimap](#method-shows-on-minimap)( `marker: MapMarkerInfo` ) |
 | `bool` | [shows_on_world_map](#method-shows-on-world-map)( `marker: MapMarkerInfo` ) |
+| `bool` | [is_drawn](#method-is-drawn)( `marker: MapMarkerInfo` ) |
+| `bool` | [is_fogged](#method-is-fogged)( `marker: MapMarkerInfo` ) |
+| `void` | [apply_discovery](#method-apply-discovery)( `marker: MapMarkerInfo` ) |
+| `Array[MapMarkerInfo]` | [markers_with_key](#method-markers-with-key)( `key: StringName` ) |
+| `Array[MapMarkerInfo]` | [discoverable_markers](#method-discoverable-markers)() |
+| `void` | [refresh_discovery](#method-refresh-discovery)( `key: StringName = &""` ) |
 | `int` | [zone_at](#method-zone-at)( `position: Vector3` ) |
 | `Dictionary` | [place_of_zone](#method-place-of-zone)( `zone_id: int` ) |
 | `void` | [update_live](#method-update-live)() |
@@ -143,6 +152,10 @@ Goes up whenever a marker is added, removed, changed or moved (a map redraws whe
 
 The sources that are not started (class names): set before the world loads, or use set_source_enabled
 
+### MapDiscovery discovery = null {#var-discovery}
+
+What the player knows (M3: MapDiscovery, `world_container.map_discovery`): it says what each marker with a discovery name is known as, and which kinds the map fog hides. Null = everything known
+
 ## Method descriptions
 
 ### void start_world( data: WorldData, root: Node = null ) {#method-start-world}
@@ -164,6 +177,14 @@ The layers of a world for the markers: the zone volumes and the zones painted on
 ### void set_ground( volumes: Array, terrain: Object ) {#method-set-ground}
 
 Uses these zone volumes and this terrain (anything with get_zone_at(x, z) and its layers) for the zones of the markers, and makes the layers from them again: start_world finds them in the tree by itself
+
+### Array get_volumes() {#method-get-volumes}
+
+The zone volumes of the world the list uses
+
+### Object get_terrain() {#method-get-terrain}
+
+The terrain of the world the list uses (null = none)
 
 ### void set_layers( p_layers: WorldMapLayers ) {#method-set-layers}
 
@@ -247,7 +268,7 @@ The cell of the grid a place (x, z) is in
 
 ### Array[MapMarkerInfo] search( text: String ) {#method-search}
 
-The markers whose name or kind holds the text (case is ignored), the ones drawn: the highest priority first, then by name
+The markers whose name or kind holds the text (case is ignored), the ones drawn (not hidden, not in the map fog): the highest priority first, then by name
 
 ### Dictionary count_by_kind( markers: Array ) {#method-count-by-kind}
 
@@ -276,6 +297,30 @@ Is the marker drawn on the mini map (its flag and its icon's "on mini map")?
 ### bool shows_on_world_map( marker: MapMarkerInfo ) {#method-shows-on-world-map}
 
 Is the marker drawn on the world map (its flag and its icon's "on world map")?
+
+### bool is_drawn( marker: MapMarkerInfo ) {#method-is-drawn}
+
+Is a marker drawn at all: shown (not Hidden by its source or by what the player knows, not held back) and not in the map fog?
+
+### bool is_fogged( marker: MapMarkerInfo ) {#method-is-fogged}
+
+Is a marker hidden by the map fog: a kind the fog hides (creatures, services, gathering, loot by default), always known, outdoors, on ground not explored yet, not tracked?
+
+### void apply_discovery( marker: MapMarkerInfo ) {#method-apply-discovery}
+
+Gives a marker what the player knows of it (`known`): Discovered with no discovery, else what MapDiscovery says
+
+### Array[MapMarkerInfo] markers_with_key( key: StringName ) {#method-markers-with-key}
+
+The markers with a discovery name (every entrance of one interior shares its name)
+
+### Array[MapMarkerInfo] discoverable_markers() {#method-discoverable-markers}
+
+Every marker that is part of discovery (it has a discovery name)
+
+### void refresh_discovery( key: StringName = &amp;"" ) {#method-refresh-discovery}
+
+What the player knows changed: every marker with a discovery name (or only those with `key`) takes it again
 
 ### int zone_at( position: Vector3 ) {#method-zone-at}
 

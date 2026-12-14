@@ -49,6 +49,8 @@ The demo has three: *Test Dungeon*, *Test World* and *Tutorial*.
 
 A picture of the world from above, shown for you and used by the in-game [world map](/basic/world/world-map). It is made by the buttons of the scene, not by this editor: **Generate Minimap** takes the minimap tiles straight down and puts them together into this picture (**Generate Map Preview** makes it again from the tiles); the area it covers is stored with it, and the buttons **Generate Zone Maps** and **Generate Reference Sheet** make a picture of every zone with a map of its own and a sheet for drawing a stylized map. See [World map](/basic/world/world-map#making-the-pictures). Under the picture, **My own picture (Map Is Custom)** says the picture is one you drew yourself, so the buttons leave it alone, and a line says how many zone pictures the world has. **Check my maps over the minimap** opens a window that shows a picture you drew (the world's, or a custom zone picture) over the minimap at half opacity, with a nudge of the area it covers: see [Your own stylized map](/basic/world/world-map#your-own-stylized-map).
 
+**Discovery** (under the map preview) has two drop-downs, **Discovery** and **Map fog**: *As the project (Gameplay Config)*, *On* or *Off*, for this world only; a line says what the project says and what this world gets. See [Discovery](/basic/world/world-map#discovery).
+
 ### Config overrides
 
 A world uses the project's default **Time**, **Sun**, **Sky** and **Environment** configs. Choose another for this world here: a dungeon with no sun and heavy fog, a dream with fast time. See [World Configs](/basic/world/world-configs). *Default* means the project's.

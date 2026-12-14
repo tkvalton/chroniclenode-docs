@@ -52,6 +52,7 @@ const CATEGORY_NOTES = {
     general: 'Wait, branch (If and Switch), change world, play cutscenes and cinematics, move the camera, grant rewards, end the game.',
     interactable_objects: 'Open, close, lock, unlock, switch, repair, break or spawn doors, chests, switches and destructibles.',
     interactions: 'Change the [interaction](/basic/entities/npcs) of an NPC or an object.',
+    map: 'Add places to the map of the player, or take them off, when [discovery](/basic/world/world-map#discovery) is on.',
     party: 'Change the size of the party, or add and remove companions.',
     player: 'Grant or remove effects, move or kill the player characters, change their combat script.',
     quest: 'Start, finish, fail or give up [quests](/basic/events-and-quests/quests) and quest lines, and complete their objectives.',

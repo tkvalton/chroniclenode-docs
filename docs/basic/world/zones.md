@@ -21,6 +21,8 @@ Zones belong to a **world**. Open the **Worlds** editor (Database > World > Worl
 | **Map** | Whether the zone has a map of its own on the [world map](/basic/world/world-map#layers-world-region-interior): **Auto** (a zone with no parent and every interior have one, a sub-zone is shown on its parent's map), **Own map** (a click on it goes in: a big city), **On parent's map** (a room, a small cave) | Auto |
 | **Banner** | Show the name when the party enters | on |
 | **Banner line** | The small line under the name (*Home of the old mill*). Empty = only the name | empty |
+| **Discoverable** | With [map discovery](/basic/world/world-map#discovery) on, the zone starts unknown and is discovered (entering it, a viewpoint, a map item, an event). Off: always known, and not counted in *Discovered 4/7* | on |
+| **Discovery XP** | Experience for discovering the zone by entering it (-1 = the project's *Zone discovery xp*) | -1 |
 | **Rain reaches**, **Snow reaches** | How much of the rain and the snow reach the ground in the zone (a cave: `0`, a mountain top: more snow). See [Ground weather](/basic/world/ground-weather) | `1` |
 | **Sky**, **Environment** | The [sky and environment](/basic/world/world-configs) the party sees in the zone. The first choice, **Same as the zone above, or the world**, gives it none of its own | the first choice |
 | **Look blends** | Seconds the look takes to come when the party walks in (and to go when it walks out into a place with no look of its own) | `3` |

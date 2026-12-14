@@ -16,6 +16,7 @@ The editor of the Worlds tab (World &gt; Worlds): lists the world scenes with a 
 | `CustomMapCheck` | [custom_map_check](#var-custom-map-check) |  |
 | `WorldGroundSection` | [ground_section](#var-ground-section) |  |
 | `WorldMapMarkersSection` | [map_markers_section](#var-map-markers-section) |  |
+| `WorldMapDiscoverySection` | [map_discovery_section](#var-map-discovery-section) |  |
 | `Array[WorldData]` | [all_worlds](#var-all-worlds) | `[]` |
 | `Array[WorldData]` | [filtered_worlds](#var-filtered-worlds) | `[]` |
 | `int` | [selected_world_index](#var-selected-world-index) | `-1` |
@@ -60,6 +61,10 @@ The button of the Map Preview section that opens the check of your own maps over
 ### WorldMapMarkersSection map_markers_section {#var-map-markers-section}
 
 The kinds of map marker each map of the world shows (in the Map Preview section, made in code)
+
+### WorldMapDiscoverySection map_discovery_section {#var-map-discovery-section}
+
+Discovery of the maps (M3): the world's rule for map discovery and the map fog, under Map markers
 
 ### Array[WorldData] all_worlds = [] {#var-all-worlds}
 

@@ -37,6 +37,7 @@ Entity visibility is determined via spatial queries (RangeQueryUtil) and line-of
 | `bool` | [is_position_visible](#method-is-position-visible)( `world_position: Vector3` ) |
 | `bool` | [is_position_explored](#method-is-position-explored)( `world_position: Vector3` ) |
 | `Image` | [get_exploration_image](#method-get-exploration-image)() |
+| `void` | [load_exploration_image](#method-load-exploration-image)( `image: Image` ) |
 | `void` | [clear_exploration](#method-clear-exploration)() |
 | `void` | [reveal_all](#method-reveal-all)() |
 | `void` | [cleanup](#method-cleanup)() |
@@ -123,6 +124,10 @@ Has the party seen this position?
 ### Image get_exploration_image() {#method-get-exploration-image}
 
 The picture of the explored area (for the map and for saves).
+
+### void load_exploration_image( image: Image ) {#method-load-exploration-image}
+
+Puts back what the party explored before (a saved picture of get_exploration_image): it is drawn once into the explored area, which keeps what it is given (the WorldContainer calls it when a world loads)
 
 ### void clear_exploration() {#method-clear-exploration}
 

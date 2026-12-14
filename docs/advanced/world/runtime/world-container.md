@@ -24,6 +24,7 @@ Lightweight coordinator for world management Handles world transitions and deleg
 | `ZoneTracker` | [zone_tracker](#var-zone-tracker) |  |
 | `ZoneLookDriver` | [zone_look_driver](#var-zone-look-driver) |  |
 | `MapMarkerRegistry` | [map_markers](#var-map-markers) |  |
+| `MapDiscovery` | [map_discovery](#var-map-discovery) |  |
 
 ## Methods
 
@@ -116,6 +117,10 @@ Gives the party the sky and the environment of the zone it is in.
 ### MapMarkerRegistry map_markers {#var-map-markers}
 
 The map markers of the world (MapMarkerRegistry): what the mini map and the world map draw. Started when a world is loaded, emptied when it is unloaded
+
+### MapDiscovery map_discovery {#var-map-discovery}
+
+What the player knows of the maps (M3, discovery): zones, markers, the map fog; saved with the character (or account-wide)
 
 ## Method descriptions
 
