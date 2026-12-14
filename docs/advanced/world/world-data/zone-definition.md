@@ -33,6 +33,7 @@ Where a zone is, is not stored here: it is painted on the terrain (the zone laye
 | `WeatherRule` | [weather_rule](#prop-weather-rule) | `WeatherRule.INHERIT` |
 | `int` | [weather_config_id](#prop-weather-config-id) | `0` |
 | `int` | [weather_table_id](#prop-weather-table-id) | `0` |
+| `MapRule` | [map_rule](#prop-map-rule) | `MapRule.AUTO` |
 | `bool` | [show_banner](#prop-show-banner) | `true` |
 | `String` | [banner_subtitle](#prop-banner-subtitle) | `"":` |
 
@@ -56,6 +57,14 @@ What the weather of this zone is: **Inherit** (the weather of the zone above it,
 - **CLEAR** = `1`
 - **FIXED** = `2`
 - **TABLE** = `3`
+
+### enum MapRule {#enum-maprule}
+
+Does this zone have a map of its own in the world map window? **Auto**: a zone with no parent and an interior (a zone that is only zone volumes: a building, a cave) have one, a sub-zone is shown on the map of the zone it is a part of. **Own map**: always (a city inside a region). **On parent's map**: never (a room of a dungeon). A zone with a map of its own can be clicked into, and Generate Zone Maps takes its picture. An interior inside an interior that both have a map is a FLOOR of it (the floor drop-down of the map). See docs: World &gt; World map
+
+- **AUTO** = `0`
+- **OWN_MAP** = `1`
+- **ON_PARENT_MAP** = `2`
 
 ## Property descriptions
 
@@ -134,6 +143,10 @@ The weather of this zone when the rule is Fixed: the id of a Weather config (Wor
 ### int weather_table_id = 0 {#prop-weather-table-id}
 
 The table of weathers of this zone when the rule is Table: the id of a Weather table (World Configs &gt; Weather Tables)
+
+### MapRule map_rule = MapRule.AUTO {#prop-map-rule}
+
+Does this zone have a map of its own in the world map window (see MapRule above)
 
 ### bool show_banner = true {#prop-show-banner}
 

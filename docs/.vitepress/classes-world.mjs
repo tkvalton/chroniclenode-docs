@@ -497,6 +497,12 @@ export const groups = [
         "file": "runtime_classes/world/world_container.gd"
       },
       {
+        "name": "WorldMapLayers",
+        "base": "RefCounted",
+        "path": "addons\\chroniclenode\\runtime_classes\\world\\world_map_layers.gd",
+        "file": "runtime_classes/world/world_map_layers.gd"
+      },
+      {
         "name": "WorldMapMaker",
         "base": "RefCounted",
         "path": "addons\\chroniclenode\\runtime_classes\\world\\world_map_maker.gd",

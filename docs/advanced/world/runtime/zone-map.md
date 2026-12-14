@@ -19,7 +19,7 @@ The zones of a world as a picture from above, the same area the map image of the
 
 | | |
 |---|---|
-| `ZoneMap` | [build](#method-build)( `zone_ids: Array[int], default_zone: int, map_rect: Rect2, terrain: Object, volumes: Array` ) *static* |
+| `ZoneMap` | [build](#method-build)( `zone_ids: Array[int], default_zone: int, map_rect: Rect2, terrain: Object, volumes: Array, cell: float = TERRAIN_CELL` ) *static* |
 | `AABB` | [world_box_of](#method-world-box-of)( `volume: Node3D` ) *static* |
 | `ImageTexture` | [texture](#method-texture)() |
 | `Image` | [get_image](#method-get-image)() |
@@ -28,6 +28,7 @@ The zones of a world as a picture from above, the same area the map image of the
 | `Vector2` | [uv_of_world](#method-uv-of-world)( `x: float, z: float` ) |
 | `Vector2` | [world_of_uv](#method-world-of-uv)( `uv: Vector2` ) |
 | `Rect2` | [uv_rect_of](#method-uv-rect-of)( `world_rect: Rect2` ) |
+| `bool` | [is_painted](#method-is-painted)( `zone_id: int, with_children: bool = true` ) |
 | `Array[int]` | [zones_present](#method-zones-present)() |
 | `int` | [cell_count](#method-cell-count)( `zone_id: int` ) |
 | `Rect2` | [bounds_of](#method-bounds-of)( `zone_id: int, with_children: bool = true` ) |
@@ -60,9 +61,9 @@ The default zone of the world (0 = none): it is everywhere nothing else is, so t
 
 ## Method descriptions
 
-### ZoneMap build( zone_ids: Array[int], default_zone: int, map_rect: Rect2, terrain: Object, volumes: Array ) {#method-build}
+### ZoneMap build( zone_ids: Array[int], default_zone: int, map_rect: Rect2, terrain: Object, volumes: Array, cell: float = TERRAIN_CELL ) {#method-build}
 
-Makes the picture. `zone_ids` are the zones of the world (the picture holds them, and any other zone it finds painted), `default_zone` the default zone of the world (0 = none), `map_rect` the area of the world it covers, `terrain` a ChronicleTerrain (or null), `volumes` the ZoneVolumes of the world.
+Makes the picture. `zone_ids` are the zones of the world (the picture holds them, and any other zone it finds painted), `default_zone` the default zone of the world (0 = none), `map_rect` the area of the world it covers, `terrain` a ChronicleTerrain (or null), `volumes` the ZoneVolumes of the world. `cell` is the side of a cell in metres: the 4 m of the terrain's zone layer, or smaller for the map of an interior, which is made of volumes only (a room of 6 m is more than a cell or two).
 
 ### AABB world_box_of( volume: Node3D ) {#method-world-box-of}
 
@@ -95,6 +96,10 @@ The place of the world (x, z) that a place of the picture is
 ### Rect2 uv_rect_of( world_rect: Rect2 ) {#method-uv-rect-of}
 
 A rectangle of the world as a rectangle of the picture (uv)
+
+### bool is_painted( zone_id: int, with_children: bool = true ) {#method-is-painted}
+
+Is the zone painted on the terrain somewhere in the area (at least one cell, before the volumes went over it)? With `with_children`, a sub-zone painted counts too
 
 ### Array[int] zones_present() {#method-zones-present}
 

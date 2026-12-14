@@ -4,7 +4,7 @@
 
 **Inherits:** `FoldableContainer`
 
-The **Zones** section of the Worlds editor: the named places of ONE world (Elderwood, its sub-zone The Old Mill, the Sunken Caves ...) and the default zone of the world. A zone belongs to the world whose list it is in (WorldData.zones); the terrain tool paints with the zones of the world of the scene, and an event or a condition can name any zone. A zone has a name, a description, a colour, a parent (a sub-zone is a part of its parent), a banner (on or off, with a line under the name), how much rain and snow reach the ground, and its look (a sky and an environment of its own, or the ones of the zone it is a part of and of the world). See docs: World &gt; Zones.
+The **Zones** section of the Worlds editor: the named places of ONE world (Elderwood, its sub-zone The Old Mill, the Sunken Caves ...) and the default zone of the world. A zone belongs to the world whose list it is in (WorldData.zones); the terrain tool paints with the zones of the world of the scene, and an event or a condition can name any zone. A zone has a name, a description, a colour, a parent (a sub-zone is a part of its parent), whether it has a map of its own in the world map window, a banner (on or off, with a line under the name), how much rain and snow reach the ground, and its look (a sky and an environment of its own, or the ones of the zone it is a part of and of the world). See docs: World &gt; Zones.
 
 ## Variables
 
@@ -21,6 +21,7 @@ The **Zones** section of the Worlds editor: the named places of ONE world (Elder
 | `ColorPickerButton` | [color_button](#var-color-button) |  |
 | `ZonePickerButton` | [parent_picker](#var-parent-picker) |  |
 | `CheckBox` | [banner_check](#var-banner-check) |  |
+| `OptionButton` | [map_rule_option](#var-map-rule-option) |  |
 | `LineEdit` | [subtitle_edit](#var-subtitle-edit) |  |
 | `SpinBox` | [wetness_scale_spin](#var-wetness-scale-spin) |  |
 | `SpinBox` | [snow_scale_spin](#var-snow-scale-spin) |  |
@@ -102,6 +103,10 @@ Something of the world changed (the zone list, the default zone): the editor sav
 *No description yet.*
 
 ### CheckBox banner_check {#var-banner-check}
+
+*No description yet.*
+
+### OptionButton map_rule_option {#var-map-rule-option}
 
 *No description yet.*
 

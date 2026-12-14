@@ -10,6 +10,15 @@ What is worked out and written when the pictures of a world's map are made (the 
 
 | | |
 |---|---|
+| `String` | [minimap_tile_name](#method-minimap-tile-name)( `column: int, row: int` ) *static* |
+| `Rect2` | [minimap_tile_rect](#method-minimap-tile-rect)( `map_rect: Rect2, divisions: int, column: int, row: int` ) *static* |
+| `Rect2` | [square_on_grid](#method-square-on-grid)( `box: Rect2` ) *static* |
+| `Image` | [stitch_tiles](#method-stitch-tiles)( `tiles: Dictionary, divisions: int` ) *static* |
+| `Image` | [world_picture_from](#method-world-picture-from)( `stitched: Image, side: int` ) *static* |
+| `String` | [save_minimap_info](#method-save-minimap-info)( `world_id: int, map_rect: Rect2, divisions: int, tile_side: int` ) *static* |
+| `Dictionary` | [load_minimap_info](#method-load-minimap-info)( `world_id: int` ) *static* |
+| `Dictionary` | [load_minimap](#method-load-minimap)( `world_id: int` ) *static* |
+| `Array[String]` | [stale_minimap_tiles](#method-stale-minimap-tiles)( `world_id: int, divisions: int` ) *static* |
 | `String` | [folder_of](#method-folder-of)( `world_id: int` ) *static* |
 | `String` | [slug](#method-slug)( `text: String` ) *static* |
 | `String` | [zone_file_name](#method-zone-file-name)( `zone: ZoneDefinition` ) *static* |
@@ -28,8 +37,50 @@ What is worked out and written when the pictures of a world's map are made (the 
 - `float` **OUTDOOR_DEPTH** = `2000.0` - How deep (metres) the camera sees for a zone seen from above the whole world
 - `float` **SHEET_LINE** = `100.0` - A line of the reference sheet every this many metres, and a stronger one every this many
 - `float` **SHEET_STRONG_LINE** = `500.0`
+- `String` **WORLD_FILE** = `"world.png"` - The picture of the world (Generate Map Preview, or the minimap tiles put together)
+- `String` **REFERENCE_FILE** = `"world_reference.png"` - The reference sheet and the text of its numbers
+- `String` **REFERENCE_TEXT_FILE** = `"world_reference.txt"`
+- `String` **MINIMAP_TILE_FILE** = `"minimap_%d_%d.png"` - A tile of the minimap: its column (x, from the west) and its row (z, from the north)
+- `String` **MINIMAP_INFO_FILE** = `"minimap.json"` - What the minimap tiles cover: the area, the tiles a side, the pixels of a tile (JSON). The tiles and this file go together: the world picture and the custom map check are made from them
+- `int` **MAX_STITCHED** = `8192` - The biggest picture made by putting the tiles together (pixels a side): more is scaled down
 
 ## Method descriptions
+
+### String minimap_tile_name( column: int, row: int ) {#method-minimap-tile-name}
+
+The file of one minimap tile ("minimap_2_0.png": the third column, the first row)
+
+### Rect2 minimap_tile_rect( map_rect: Rect2, divisions: int, column: int, row: int ) {#method-minimap-tile-rect}
+
+The area of the world (x, z in metres) one minimap tile covers: the map area cut into `divisions` tiles a side. The tiles meet edge to edge, with no gap and no overlap
+
+### Rect2 square_on_grid( box: Rect2 ) {#method-square-on-grid}
+
+The square on the grid of 4 m (the cell of the zones) round a box of the world: its corner on the grid and its side a whole number of cells, holding all of the box. The minimap, the world picture and the zone layer share this area, so a cell of the zones is a whole number of pixels of the minimap and every map is a window on the same metres
+
+### Image stitch_tiles( tiles: Dictionary, divisions: int ) {#method-stitch-tiles}
+
+Puts the tiles of the minimap together: `tiles` maps Vector2i(column, row) to its picture (a missing tile is left a flat colour). Each tile is drawn at the size of the first one
+
+### Image world_picture_from( stitched: Image, side: int ) {#method-world-picture-from}
+
+The picture of the world made from the minimap tiles put together: scaled down to `side` pixels (Map Preview Quality), never up
+
+### String save_minimap_info( world_id: int, map_rect: Rect2, divisions: int, tile_side: int ) {#method-save-minimap-info}
+
+Writes what the minimap tiles cover next to them (the area, the tiles a side, the pixels of a tile). Returns the path ("" when it could not be written)
+
+### Dictionary load_minimap_info( world_id: int ) {#method-load-minimap-info}
+
+What the minimap tiles of a world cover: &#123;"rect": Rect2, "divisions": int, "tile_pixels": int&#125;, or &#123;&#125; when the world has no tiles yet
+
+### Dictionary load_minimap( world_id: int ) {#method-load-minimap}
+
+The minimap of a world put together from its tile files: &#123;"image": Image, "rect": Rect2 (the area it covers), "missing": the number of tiles not found&#125;, or &#123;&#125; when it has no tiles. Reads the PNG files themselves (the editor), not the imported textures
+
+### Array[String] stale_minimap_tiles( world_id: int, divisions: int ) {#method-stale-minimap-tiles}
+
+The tile files in a world's folder that are not tiles of a grid of `divisions` a side (left from a bigger grid): their paths
 
 ### String folder_of( world_id: int ) {#method-folder-of}
 
@@ -49,7 +100,7 @@ The square (a corner on the grid) round a box of the world with the room round i
 
 ### Array[Dictionary] plan_zone_maps( world: WorldData, world_rect: Rect2, terrain: Object, volumes: Array, terrain_top: float ) {#method-plan-zone-maps}
 
-What to take a picture of: one dictionary for each zone of the world that has ground (the default zone is everywhere, its picture is the map of the world, so it is left out): &#123;zone_id, name, rect (the square of the world), top_y (where the camera is), depth (how far down it sees), interior&#125;. A zone that is only a zone volume (a cave under a hill, a building) is an **interior**: the camera is at the top of the volume so the hill above is not in the picture; every other zone is seen from above the whole world.
+What to take a picture of: one dictionary for each zone of the world that has ground AND a map of its own (WorldMapLayers.has_own_map: Auto gives one to a zone with no parent and to an interior; a sub-zone is shown on its parent's map and gets none; the default zone is everywhere, its picture is the map of the world, so it is left out): &#123;zone_id, name, rect (the square of the world), top_y (where the camera is), depth (how far down it sees), interior&#125;. A zone that is only a zone volume (a cave under a hill, a building) is an **interior**: the camera is at the top of the volume so the hill above is not in the picture; every other zone is seen from above the whole world. The floors of an interior share one square (round all of them), so the map does not move when the floor drop-down changes; each floor is seen from the top of its own volumes.
 
 ### String save_png( image: Image, world_id: int, file_name: String ) {#method-save-png}
 

@@ -31,6 +31,7 @@ WorldScene manages all objects within a specific map/scene Handles object discov
 | | | |
 |---|---|---|
 | `bool` | [objects_discovered_flag](#var-objects-discovered-flag) | `false` |
+| `Callable` | [capture_override](#var-capture-override) | `Callable()` |
 
 ## Methods
 
@@ -38,10 +39,12 @@ WorldScene manages all objects within a specific map/scene Handles object discov
 |---|---|
 | `Dictionary` | [get_world_objects](#method-get-world-objects)() |
 | `bool` | [fit_minimap_to_terrain](#method-fit-minimap-to-terrain)() |
+| `int` | [get_minimap_tile_pixels](#method-get-minimap-tile-pixels)() |
 | `Array[Dictionary]` | [get_zone_map_plan](#method-get-zone-map-plan)() |
 | `float` | [get_map_top](#method-get-map-top)() |
 | `AABB` | [get_scene_bounds](#method-get-scene-bounds)() |
 | `Rect2` | [get_map_rect](#method-get-map-rect)() |
+| `Camera3D` | [make_capture_camera](#method-make-capture-camera)( `map_rect: Rect2, top_y: float, depth: float` ) |
 | `String` | [get_terrain_surface_type](#method-get-terrain-surface-type)( `target_position: Vector3` ) |
 | `Dictionary` | [get_ground_hit](#method-get-ground-hit)( `position: Vector3` ) |
 | `int` | [get_world_id](#method-get-world-id)() |
@@ -98,15 +101,15 @@ Respawn/checkpoint points for player death respawning
 
 ### Callable generate_minimap = _generate_minimap {#prop-generate-minimap}
 
-A button of the editor: makes the picture of the mini map.
+A button of the editor: takes the pictures of the minimap (tiles seen straight from above, files in the maps folder of the world) and makes the picture of the world from them.
 
 ### Callable fit_minimap_button = fit_minimap_to_terrain {#prop-fit-minimap-button}
 
-A button of the editor: sets the size and the middle of the minimap to the area of the terrain of this scene (a world with no terrain keeps the numbers you typed).
+A button of the editor: sets the size and the middle of the minimap to the area of the terrain of this scene, its corner on the grid of 4 m (a world with no terrain keeps the numbers you typed).
 
 ### float minimap_size = 512.0 {#prop-minimap-size}
 
-Total world area to cover (will be divided into grid tiles)
+The side of the square of the world the minimap covers (metres; it is cut into grid tiles). This square is the ONE map space of the world: the minimap, the world map picture, the fog of war and the reference sheet all cover it
 
 ### Vector2 minimap_center = Vector2.ZERO {#prop-minimap-center}
 
@@ -118,13 +121,13 @@ Number of grid tiles per side (map_size will be divided by this)
 
 ### Vector2i minimap_image_size = Vector2i(512, 512) {#prop-minimap-image-size}
 
-Size of the image to capture per grid tile (pixels)
+The pixels of each tile (a square: the first number is used for both sides)
 
 *Map Preview Settings*
 
 ### MapQuality map_preview_quality = MapQuality.MEDIUM {#prop-map-preview-quality}
 
-The size of the picture of the map preview.
+The size of the picture of the world (the minimap tiles put together, scaled down to this; never up) and of the reference sheet.
 
 ### MapQuality zone_map_quality = MapQuality.HIGH {#prop-zone-map-quality}
 
@@ -132,7 +135,7 @@ The size of the picture of each zone (the pictures of the zones for the world ma
 
 ### Callable generate_map_preview_button = _generate_map_preview {#prop-generate-map-preview-button}
 
-A button of the editor: makes the map preview.
+A button of the editor: makes the picture of the world again from the minimap tiles (it takes the tiles first when there are none, or when the minimap area changed).
 
 ### Callable generate_zone_maps_button = _generate_zone_maps {#prop-generate-zone-maps-button}
 
@@ -148,6 +151,10 @@ A button of the editor: makes the reference sheet for drawing a stylized map (a 
 
 Whether object discovery has been completed
 
+### Callable capture_override = Callable() {#var-capture-override}
+
+Takes the top-down pictures (rect, side, top_y, depth) -&gt; Image instead of the renderer: empty = the real capture (`_capture_area`). A check without a renderer sets it
+
 ## Method descriptions
 
 ### Dictionary get_world_objects() {#method-get-world-objects}
@@ -156,7 +163,11 @@ Get world objects from live scene tree at runtime Always collects current instan
 
 ### bool fit_minimap_to_terrain() {#method-fit-minimap-to-terrain}
 
-Sets the size and the middle of the minimap to the area of the terrain of this scene, so the minimap covers all of it. The size is the longer side of the terrain, rounded up to 4 m. A world with no terrain is not changed: type its size and middle by hand. Says how sharp the tiles will be, so the divisions and the image size can be raised for a big terrain. Returns false when there is nothing to fit to
+Sets the size and the middle of the minimap to the area of the terrain of this scene, so the minimap covers all of it: the square on the grid of 4 m round the terrain (WorldMapMaker.square_on_grid), so its corner is on the cells of the zones. A world with no terrain is not changed: type its size and middle by hand. Says how sharp the tiles will be, so the divisions and the image size can be raised for a big terrain. Returns false when there is nothing to fit to
+
+### int get_minimap_tile_pixels() {#method-get-minimap-tile-pixels}
+
+The pixels of a minimap tile (a square)
 
 ### Array[Dictionary] get_zone_map_plan() {#method-get-zone-map-plan}
 
@@ -172,7 +183,11 @@ Get the bounds of the entire scene (uses same area as minimap)
 
 ### Rect2 get_map_rect() {#method-get-map-rect}
 
-The area of the world (x, z) the map picture shows: a square round the terrain when the scene has one, else the square of the minimap size. Its corner is on the grid of 4 m, the cell of the zones
+The ONE map space of the world (x, z in metres): the square of the minimap (minimap_center, minimap_size). The minimap tiles, the world picture (WorldData.map_rect), the zone pictures, the fog of war and the reference sheet all cover it, so a place of the world is the same place on every map. Fit Size to Terrain puts it round the terrain with its corner on the grid of 4 m (the cell of the zones)
+
+### Camera3D make_capture_camera( map_rect: Rect2, top_y: float, depth: float ) {#method-make-capture-camera}
+
+The camera that takes a top-down picture of an area of the world (a square, x and z in metres): ORTHOGONAL, as wide as the area, at top_y looking straight down and seeing `depth` metres, on the layers of the minimap. Every pixel of its picture is the place of the world below it, whatever the height of the ground there
 
 ### String get_terrain_surface_type( target_position: Vector3 ) {#method-get-terrain-surface-type}
 

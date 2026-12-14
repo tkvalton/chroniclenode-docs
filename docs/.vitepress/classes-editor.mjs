@@ -1001,6 +1001,12 @@ export const groups = [
         "file": "editor_components/editors/world/config_form.gd"
       },
       {
+        "name": "CustomMapCheck",
+        "base": "VBoxContainer",
+        "path": "addons\\chroniclenode\\editor_components\\editors\\world\\custom_map_check.gd",
+        "file": "editor_components/editors/world/custom_map_check.gd"
+      },
+      {
         "name": "DetileSlider",
         "base": "HBoxContainer",
         "path": "addons\\chroniclenode\\editor_components\\editors\\world\\detile_slider.gd",

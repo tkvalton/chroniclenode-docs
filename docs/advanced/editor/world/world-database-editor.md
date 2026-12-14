@@ -11,6 +11,9 @@ The editor of the Worlds tab (World &gt; Worlds): lists the world scenes with a 
 | | | |
 |---|---|---|
 | `WorldZonesSection` | [zones_section](#var-zones-section) |  |
+| `Button` | [custom_map_check_button](#var-custom-map-check-button) |  |
+| `AcceptDialog` | [custom_map_check_dialog](#var-custom-map-check-dialog) |  |
+| `CustomMapCheck` | [custom_map_check](#var-custom-map-check) |  |
 | `WorldGroundSection` | [ground_section](#var-ground-section) |  |
 | `Array[WorldData]` | [all_worlds](#var-all-worlds) | `[]` |
 | `Array[WorldData]` | [filtered_worlds](#var-filtered-worlds) | `[]` |
@@ -28,6 +31,7 @@ The editor of the Worlds tab (World &gt; Worlds): lists the world scenes with a 
 | | |
 |---|---|
 | `void` | [setup_managers](#method-setup-managers)( `p_resource_manager: ResourceManager, p_dialog_manager: DialogManager` ) |
+| `void` | [open_custom_map_check](#method-open-custom-map-check)() |
 | `String` | [describe_zone_maps](#method-describe-zone-maps)( `world: WorldData` ) *static* |
 
 ## Variable descriptions
@@ -35,6 +39,18 @@ The editor of the Worlds tab (World &gt; Worlds): lists the world scenes with a 
 ### WorldZonesSection zones_section {#var-zones-section}
 
 The Zones section (made in code)
+
+### Button custom_map_check_button {#var-custom-map-check-button}
+
+The button of the Map Preview section that opens the check of your own maps over the minimap (made in code), and its window
+
+### AcceptDialog custom_map_check_dialog {#var-custom-map-check-dialog}
+
+*No description yet.*
+
+### CustomMapCheck custom_map_check {#var-custom-map-check}
+
+*No description yet.*
 
 ### WorldGroundSection ground_section {#var-ground-section}
 
@@ -85,6 +101,10 @@ The list of weather tables of the world: a table instead of one weather (World C
 ### void setup_managers( p_resource_manager: ResourceManager, p_dialog_manager: DialogManager ) {#method-setup-managers}
 
 *No description yet.*
+
+### void open_custom_map_check() {#method-open-custom-map-check}
+
+Opens the check of your own maps for the world that is chosen
 
 ### String describe_zone_maps( world: WorldData ) {#method-describe-zone-maps}
 

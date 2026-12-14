@@ -18,6 +18,7 @@ Zones belong to a **world**. Open the **Worlds** editor (Database > World > Worl
 | **Description** | Free text for you (and your own map or journal) | empty |
 | **Color** | The colour of the zone on the terrain editor's overlay, in the zone bar and on the shape of a zone volume | green |
 | **Part of** | The parent zone. The button shows the zone; click it to open the **zone window** (see below) with the other zones. A zone cannot be part of its own part | none (a zone of its own) |
+| **Map** | Whether the zone has a map of its own on the [world map](/basic/world/world-map#layers-world-region-interior): **Auto** (a zone with no parent and every interior have one, a sub-zone is shown on its parent's map), **Own map** (a click on it goes in: a big city), **On parent's map** (a room, a small cave) | Auto |
 | **Banner** | Show the name when the party enters | on |
 | **Banner line** | The small line under the name (*Home of the old mill*). Empty = only the name | empty |
 | **Rain reaches**, **Snow reaches** | How much of the rain and the snow reach the ground in the zone (a cave: `0`, a mountain top: more snow). See [Ground weather](/basic/world/ground-weather) | `1` |

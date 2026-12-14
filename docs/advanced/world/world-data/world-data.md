@@ -154,11 +154,11 @@ Low Quality map image (read-only in editor, for preview)
 
 ### Rect2 map_rect = Rect2() {#prop-map-rect}
 
-The area of the world (x, z in metres) that map_image shows: the corner and the size, a square. Set when the map preview is made (it covers the terrain). An empty rectangle = the square of the scene's minimap size round the origin, as before. The world map window places the zones and the party on the picture with it
+The area of the world (x, z in metres) that map_image shows: the corner and the size, a square. Set when the map preview is made from the minimap tiles: the minimap square (the one map space of the world). An empty rectangle = the minimap square. The world map window places the picture by it (a picture of your own may cover another area: nudge it with Check my maps over the minimap in the Worlds editor)
 
 ### bool map_is_custom = false {#prop-map-is-custom}
 
-The map picture is one you made yourself (a stylized map drawn over the reference sheet): Generate Map Preview leaves it alone. Set map_rect to the area it is drawn over
+The map picture is one you made yourself (a stylized map drawn over the reference sheet): Generate Minimap and Generate Map Preview leave it and map_rect alone. Set map_rect to the area it is drawn over
 
 ### Array[ZoneMapEntry] zone_maps = [] {#prop-zone-maps}
 
