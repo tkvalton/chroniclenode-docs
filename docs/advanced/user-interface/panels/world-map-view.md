@@ -14,6 +14,8 @@ The map itself, for the world map window: the picture of the world with the zone
 
 **Quests and routes** (M4): the window gives the areas of the objectives (`areas`: circles under the icons), the zones objectives ask for (`set_objective_zones`: shaded by the shader), the route to the followed target (`set_route`: a line, dashed where it is straight) and the followed marker (`target_marker`: a double ring). A right click on the map away from the markers asks for a waypoint there (`waypoint_requested`).
 
+**Fast travel** (M5): a left click on a travel point asks the window to travel there (`travel_point_clicked`, when `travel_clicks`); in travel mode the window gives the routes of the network between known points (`set_travel_lines`: a line each, the trip chosen brighter, an arrow on a one-way route) and the place chosen (`travel_target`: a ring).
+
 ## Variables
 
 | | | |
@@ -47,6 +49,10 @@ The map itself, for the world map window: the picture of the world with the zone
 | `Color` | [route_color](#var-route-color) | `Color(1.0, 0.85, 0.3, 0.9)` |
 | `Color` | [area_color](#var-area-color) | `Color(1.0, 0.82, 0.25, 0.22)` |
 | `MapDiscovery` | [discovery](#var-discovery) | `null` |
+| `bool` | [travel_clicks](#var-travel-clicks) | `false` |
+| `Array[Dictionary]` | [travel_lines](#var-travel-lines) | `[]` |
+| `Variant` | [travel_target](#var-travel-target) | `null` |
+| `Color` | [travel_color](#var-travel-color) | `Color(0.5, 0.85, 1.0, 0.75)` |
 
 ## Methods
 
@@ -71,6 +77,7 @@ The map itself, for the world map window: the picture of the world with the zone
 | `Dictionary` | [group_at](#method-group-at)( `local_position: Vector2` ) |
 | `Rect2` | [group_world_rect](#method-group-world-rect)( `group: Dictionary` ) |
 | `int` | [target_zone_at](#method-target-zone-at)( `local_position: Vector2` ) |
+| `void` | [set_travel_lines](#method-set-travel-lines)( `lines: Array[Dictionary], target: Variant = null` ) |
 
 ## Signals
 
@@ -101,6 +108,10 @@ A right click on the map away from the markers: a waypoint at this place of the 
 ### waypoint_clicked( marker: MapMarkerInfo ) {#signal-waypoint-clicked}
 
 A left click on a waypoint (to follow it)
+
+### travel_point_clicked( marker: MapMarkerInfo ) {#signal-travel-point-clicked}
+
+A left click on a travel point (to travel there; only with `travel_clicks`)
 
 ## Constants
 
@@ -224,6 +235,22 @@ The colour of the route and of the areas
 
 What the player knows of the maps (null = MapDiscovery.current; none running = everything known, no fog)
 
+### bool travel_clicks = false {#var-travel-clicks}
+
+A left click on a travel point is for fast travel (`travel_point_clicked`; M5)
+
+### Array[Dictionary] travel_lines = [] {#var-travel-lines}
+
+The routes of the travel network drawn: [&#123;"a": Vector2, "b": Vector2 (x, z), "lit": on the trip chosen, "one_way": from a to b only&#125;]
+
+### Variant travel_target = null {#var-travel-target}
+
+The place chosen to travel to (x, z: a ring), or null
+
+### Color travel_color = Color(0.5, 0.85, 1.0, 0.75) {#var-travel-color}
+
+The colour of the routes of the network
+
 ## Method descriptions
 
 ### void set_map( p_zone_map: ZoneMap, p_texture: Texture2D, picture_rect: Rect2 = Rect2() ) {#method-set-map}
@@ -301,4 +328,8 @@ The part of the world (x, z) the markers of a group cover, with room round it
 ### int target_zone_at( local_position: Vector2 ) {#method-target-zone-at}
 
 Which zone the mouse means, for a zone found at a place: in the world view the top zone of the place (its sub-zones come when it is opened); inside a zone the sub-zone of it that holds the place (or the zone itself on its own ground); 0 outside of everything
+
+### void set_travel_lines( lines: Array[Dictionary], target: Variant = null ) {#method-set-travel-lines}
+
+Gives the routes of the travel network to draw and the place chosen (null = none)
 

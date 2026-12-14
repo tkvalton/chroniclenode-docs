@@ -1133,6 +1133,12 @@ export const groups = [
         "file": "editor_components/editors/world/world_map_markers_section.gd"
       },
       {
+        "name": "WorldTravelSection",
+        "base": "VBoxContainer",
+        "path": "addons\\chroniclenode\\editor_components\\editors\\world\\world_travel_section.gd",
+        "file": "editor_components/editors/world/world_travel_section.gd"
+      },
+      {
         "name": "WorldZonesSection",
         "base": "FoldableContainer",
         "path": "addons\\chroniclenode\\editor_components\\editors\\world\\world_zones_section.gd",

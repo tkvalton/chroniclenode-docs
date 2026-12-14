@@ -26,6 +26,7 @@ Lightweight coordinator for world management Handles world transitions and deleg
 | `MapMarkerRegistry` | [map_markers](#var-map-markers) |  |
 | `MapDiscovery` | [map_discovery](#var-map-discovery) |  |
 | `MapNavigation` | [map_navigation](#var-map-navigation) |  |
+| `FastTravel` | [fast_travel](#var-fast-travel) |  |
 
 ## Methods
 
@@ -126,6 +127,10 @@ What the player knows of the maps (M3, discovery): zones, markers, the map fog; 
 ### MapNavigation map_navigation {#var-map-navigation}
 
 Where the player is going (M4): the followed target, the waypoints, the route, the beam; saved with the character
+
+### FastTravel fast_travel {#var-fast-travel}
+
+Fast travel (M5): free travel and the travel network, the wait of free travel; saved with the character
 
 ## Method descriptions
 

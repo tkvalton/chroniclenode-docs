@@ -47,6 +47,7 @@ WorldScene manages all objects within a specific map/scene Handles object discov
 | `Camera3D` | [make_capture_camera](#method-make-capture-camera)( `map_rect: Rect2, top_y: float, depth: float` ) |
 | `String` | [get_terrain_surface_type](#method-get-terrain-surface-type)( `target_position: Vector3` ) |
 | `Dictionary` | [get_ground_hit](#method-get-ground-hit)( `position: Vector3` ) |
+| `int` | [sync_travel_points](#method-sync-travel-points)() |
 | `int` | [get_world_id](#method-get-world-id)() |
 | `String` | [get_display_name](#method-get-display-name)() |
 
@@ -196,6 +197,10 @@ The kind of ground at a position (for footsteps): the object under it first, the
 ### Dictionary get_ground_hit( position: Vector3 ) {#method-get-ground-hit}
 
 Updated raycast to return the full result dictionary The ground under a foot at a position, from half a metre above it to a metre below: &#123;"position", "normal", "collider"&#125;, or &#123;&#125; when there is none (for the marks on the ground)
+
+### int sync_travel_points() {#method-sync-travel-points}
+
+Writes the TravelPoint nodes of the scene into the world's data (WorldData.travel_points): what the other worlds read of this one for fast travel. Done when the scene is saved in the editor. Returns how many points it wrote
 
 ### int get_world_id() {#method-get-world-id}
 

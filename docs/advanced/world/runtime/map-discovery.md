@@ -51,6 +51,7 @@ The WorldContainer has one (`world_container.map_discovery`); `MapDiscovery.curr
 | `bool` | [is_zone_discoverable](#method-is-zone-discoverable)( `zone_id: int` ) |
 | `int` | [zone_state](#method-zone-state)( `zone_id: int` ) |
 | `int` | [state_of_zone](#method-state-of-zone)( `zone_id: int` ) *static* |
+| `int` | [zone_state_kept](#method-zone-state-kept)( `zone_id: int` ) |
 | `bool` | [is_zone_known](#method-is-zone-known)( `zone_id: int` ) |
 | `bool` | [set_zone_state](#method-set-zone-state)( `zone_id: int, state: int, exact: bool = false, by_party: bool = false` ) |
 | `bool` | [discover_zone](#method-discover-zone)( `zone_id: int, by_party: bool = true` ) |
@@ -188,6 +189,10 @@ What the player knows of a zone: Discovered with discovery off, a zone that is n
 ### int state_of_zone( zone_id: int ) {#method-state-of-zone}
 
 What a zone is known as, from the running discovery (Discovered when there is none)
+
+### int zone_state_kept( zone_id: int ) {#method-zone-state-kept}
+
+What is kept of a zone, whatever the rules of the world that runs (Hidden when nothing): fast travel asks it for a point of another world (World map M5)
 
 ### bool is_zone_known( zone_id: int ) {#method-is-zone-known}
 

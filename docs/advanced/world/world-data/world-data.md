@@ -30,6 +30,8 @@ Pure data storage for world information Contains only world metadata, spawn poin
 | `Array[StringName]` | [map_hidden_kinds](#prop-map-hidden-kinds) | `[]` |
 | `DiscoveryRule` | [map_discovery](#prop-map-discovery) | `DiscoveryRule.AS_PROJECT` |
 | `DiscoveryRule` | [map_fog](#prop-map-fog) | `DiscoveryRule.AS_PROJECT` |
+| `Array[TravelPointData]` | [travel_points](#prop-travel-points) | `[]` |
+| `Array[TravelRoute]` | [travel_routes](#prop-travel-routes) | `[]` |
 | `Texture` | [loading_screen_texture_override](#prop-loading-screen-texture-override) |  |
 | `SoundSource` | [music_source](#prop-music-source) |  |
 | `SoundSource` | [combat_source](#prop-combat-source) |  |
@@ -86,6 +88,10 @@ Pure data storage for world information Contains only world metadata, spawn poin
 | `void` | [set_zone_map](#method-set-zone-map)( `entry: ZoneMapEntry` ) |
 | `Array[StringName]` | [kinds_hidden_on](#method-kinds-hidden-on)( `zone_id: int` ) |
 | `void` | [remove_zone_map](#method-remove-zone-map)( `zone_id: int` ) |
+| `TravelPointData` | [get_travel_point](#method-get-travel-point)( `point_id: String` ) |
+| `PackedStringArray` | [get_travel_point_ids](#method-get-travel-point-ids)() |
+| `TravelRoute` | [get_travel_route](#method-get-travel-route)( `route_id: String` ) |
+| `String` | [make_travel_route_id](#method-make-travel-route-id)() |
 
 ## Enumerations
 
@@ -187,6 +193,14 @@ Map discovery in this world: places start unknown and the player discovers them 
 ### DiscoveryRule map_fog = DiscoveryRule.AS_PROJECT {#prop-map-fog}
 
 The map fog in this world (only with map discovery on): the maps are dark where the party has not walked. As project = Gameplay Config &gt; Map Discovery &gt; Map fog
+
+### Array[TravelPointData] travel_points = [] {#prop-travel-points}
+
+The travel points of this world (World map M5): written from its TravelPoint nodes when the world scene is saved in the editor, so other worlds can list them and travel here. Not edited by hand
+
+### Array[TravelRoute] travel_routes = [] {#prop-travel-routes}
+
+The routes of the travel network that start at a point of this world (World map M5): the other end can be in another world. Set in the Worlds editor &gt; Travel
 
 ### Texture loading_screen_texture_override {#prop-loading-screen-texture-override}
 
@@ -403,4 +417,20 @@ The kinds of map marker not drawn on a map: the world picture's (0) or the map o
 ### void remove_zone_map( zone_id: int ) {#method-remove-zone-map}
 
 Takes the picture of a zone out of the list
+
+### TravelPointData get_travel_point( point_id: String ) {#method-get-travel-point}
+
+A travel point of this world by its id (null when there is none): what the world scene wrote (WorldData.travel_points)
+
+### PackedStringArray get_travel_point_ids() {#method-get-travel-point-ids}
+
+The ids of the travel points of this world (in the order the scene wrote them)
+
+### TravelRoute get_travel_route( route_id: String ) {#method-get-travel-route}
+
+A route of this world by its id (null when there is none)
+
+### String make_travel_route_id() {#method-make-travel-route-id}
+
+A route id not used in this world yet ("route_1", "route_2" ...)
 

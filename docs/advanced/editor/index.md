@@ -292,6 +292,7 @@ Many editors build their controls **in code** by reflecting over the resource's 
 | [WorldGroundSection](/advanced/editor/world/world-ground-section) | The **Ground weather** section of the Worlds editor: how fast the ground of this world gets wet and dries, how fast the snow builds and melts, and the tint of the ground (a season). |
 | [WorldMapDiscoverySection](/advanced/editor/world/world-map-discovery-section) | **Discovery** in the Map Preview section of the Worlds editor (M3): does this world follow the project's map discovery (Gameplay Config &gt; Map Discovery) or say its own, and the same for the map fog. |
 | [WorldMapMarkersSection](/advanced/editor/world/world-map-markers-section) | **Map markers** in the Map Preview section of the Worlds editor: which kinds of map marker (quests, services, creatures ...) each map of this world shows in the game's world map. |
+| [WorldTravelSection](/advanced/editor/world/world-travel-section) | **Travel** in the Map Preview section of the Worlds editor (World map M5, fast travel): the travel points of this world and the routes of the travel network that start at them. |
 | [WorldZonesSection](/advanced/editor/world/world-zones-section) | The **Zones** section of the Worlds editor: the named places of ONE world (Elderwood, its sub-zone The Old Mill, the Sunken Caves ...) and the default zone of the world. |
 <!-- /classes -->
 

@@ -12,6 +12,8 @@ The world map window: the picture of the world with its zones laid over it, in L
 
 **Quests and routes** (M4, MapNavigation): the areas of the objectives on the open map (circles) and the zones they ask for (shaded), the route to the followed target (the part of it on the open map: outdoors, or in the interior that is open), the followed marker with a double ring. A right click on a marker follows it (again: stops; super-tracking off: tracks it, as in M2), a right click on a waypoint takes it off, a left click on a waypoint follows it, a right click on the map away from the markers puts a waypoint there (followed at once).
 
+**Fast travel** (M5, FastTravel; only with Gameplay Config &gt; Fast Travel on): a **Travel** button (made in code in the top row) turns travel mode on: the list of the maps gives way to the list of where the party can go (by world: the points of this world first, then the other worlds'; with the cost and the time), the routes of the network between known points are drawn, and a bar under the map says what the place chosen costs and why the party cannot go yet. A click on a travel point (on the map) or a row of the list chooses it; **Go** travels and the window closes. The window opens in travel mode when a script asks for it (`request_travel`: the Fast Travel event) or when an interaction opens it while the party stands at a travel point.
+
 ## Properties
 
 | | | |
@@ -41,12 +43,22 @@ The world map window: the picture of the world with its zones laid over it, in L
 | `MapNavigation` | [marker_navigation](#var-marker-navigation) | `null` |
 | `Array[MapMarkerInfo]` | [shown_markers](#var-shown-markers) | `[]` |
 | `Array[MapMarkerInfo]` | [map_markers](#var-map-markers) | `[]` |
+| `bool` | [travel_mode](#var-travel-mode) | `false` |
+| `FastTravel` | [fast_travel](#var-fast-travel) | `null` |
+| `Button` | [travel_button](#var-travel-button) | `null` |
+| `ItemList` | [travel_list](#var-travel-list) | `null` |
+| `PanelContainer` | [travel_bar](#var-travel-bar) | `null` |
+| `Label` | [travel_info](#var-travel-info) | `null` |
+| `Button` | [travel_go](#var-travel-go) | `null` |
+| `Array[Dictionary]` | [travel_destinations](#var-travel-destinations) | `[]` |
+| `Dictionary` | [travel_selected](#var-travel-selected) | `{}` |
 
 ## Methods
 
 | | |
 |---|---|
 | `void` | [initialize_ui](#method-initialize-ui)( `p_system_hub: GameHost.SystemHub` ) |
+| `void` | [on_opened_by_interaction](#method-on-opened-by-interaction)( `_interaction: Interaction, _player: Player` ) |
 | `void` | [refresh](#method-refresh)() |
 | `void` | [open_on_player](#method-open-on-player)( `party_chain: Variant = null` ) |
 | `void` | [show_world](#method-show-world)( `world: WorldData, rect: Rect2, terrain: Object, volumes: Array` ) |
@@ -72,6 +84,15 @@ The world map window: the picture of the world with its zones laid over it, in L
 | `void` | [focus_world_point](#method-focus-world-point)( `at: Vector3, animate: bool = true` ) |
 | `Vector3` | [ground_point](#method-ground-point)( `ground: Vector2` ) |
 | `MapNavigation` | [get_navigation](#method-get-navigation)() |
+| `FastTravel` | [get_fast_travel](#method-get-fast-travel)() |
+| `void` | [request_travel](#method-request-travel)() *static* |
+| `bool` | [is_travel_requested](#method-is-travel-requested)() *static* |
+| `void` | [cancel_travel_request](#method-cancel-travel-request)() *static* |
+| `void` | [set_travel_mode](#method-set-travel-mode)( `on: bool` ) |
+| `void` | [refresh_travel](#method-refresh-travel)() |
+| `bool` | [select_travel](#method-select-travel)( `key: String, centre: bool = true` ) |
+| `bool` | [travel_to_selected](#method-travel-to-selected)() |
+| `String` | [describe_travel](#method-describe-travel)( `destination: Dictionary` ) |
 
 ## Property descriptions
 
@@ -159,11 +180,51 @@ The markers drawn on the open map now (after every filter) and those of the whol
 
 *No description yet.*
 
+### bool travel_mode = false {#var-travel-mode}
+
+Travel mode (M5): the list of destinations, the network, the bar
+
+### FastTravel fast_travel = null {#var-fast-travel}
+
+Fast travel read (null = the world container's; a check sets its own)
+
+### Button travel_button = null {#var-travel-button}
+
+The Travel button (made in code in the top row)
+
+### ItemList travel_list = null {#var-travel-list}
+
+Where the party can go (an ItemList made in code under the list of the maps; shown in travel mode)
+
+### PanelContainer travel_bar = null {#var-travel-bar}
+
+The bar under the map: what the place chosen costs, and Go
+
+### Label travel_info = null {#var-travel-info}
+
+*No description yet.*
+
+### Button travel_go = null {#var-travel-go}
+
+*No description yet.*
+
+### Array[Dictionary] travel_destinations = [] {#var-travel-destinations}
+
+The destinations listed now (FastTravel.destinations) and the one chosen (empty = none)
+
+### Dictionary travel_selected =  {#var-travel-selected}
+
+*No description yet.*
+
 ## Method descriptions
 
 ### void initialize_ui( p_system_hub: GameHost.SystemHub ) {#method-initialize-ui}
 
 Sets the window up with the hub of the game systems.
+
+### void on_opened_by_interaction( _interaction: Interaction, _player: Player ) {#method-on-opened-by-interaction}
+
+An interaction opened the window (a Show UI Panel world_map on a flight master): travel mode when the party stands at a travel point and fast travel is on
 
 ### void refresh() {#method-refresh}
 
@@ -264,4 +325,40 @@ A place of the ground as a point of the world: the height of the terrain there, 
 ### MapNavigation get_navigation() {#method-get-navigation}
 
 Where the player is going (the world container's MapNavigation; null when there is none)
+
+### FastTravel get_fast_travel() {#method-get-fast-travel}
+
+Fast travel (the world container's; null when there is none)
+
+### void request_travel() {#method-request-travel}
+
+The next opening of the world map is in travel mode (the Fast Travel event: Open the travel map)
+
+### bool is_travel_requested() {#method-is-travel-requested}
+
+Is the next opening in travel mode?
+
+### void cancel_travel_request() {#method-cancel-travel-request}
+
+The next opening is not in travel mode after all (the window could not be opened)
+
+### void set_travel_mode( on: bool ) {#method-set-travel-mode}
+
+Turns travel mode on or off (on only while fast travel is on): the list of destinations instead of the list of the maps, the network on the map, the bar under it
+
+### void refresh_travel() {#method-refresh-travel}
+
+Reads where the party can go again (the list, the network on the map, the bar)
+
+### bool select_travel( key: String, centre: bool = true ) {#method-select-travel}
+
+Chooses a destination by its key ("&lt;world&gt;:&lt;point&gt;" or "zone:&lt;id&gt;"): the map is centred on it (when it is in this world and `centre`). False when the party cannot go there from here
+
+### bool travel_to_selected() {#method-travel-to-selected}
+
+Travels to the destination chosen; the window closes when the trip starts. False when it did not start
+
+### String describe_travel( destination: Dictionary ) {#method-describe-travel}
+
+One line about a destination: "Goldshire: 25 Gold, 2 h, 2 stops" (the time only when a trip moves the clock on: otherwise no time passes)
 

@@ -71,6 +71,7 @@ Everything runs on real time (in slow motion and while the game is stopped the r
 | `Dictionary` | [get_waypoint](#method-get-waypoint)( `waypoint_id: int` ) |
 | `int` | [waypoint_near](#method-waypoint-near)( `ground: Vector2, radius: float` ) |
 | `void` | [tick](#method-tick)() |
+| `void` | [refresh_route](#method-refresh-route)() |
 | `bool` | [has_beam](#method-has-beam)() |
 | `Dictionary` | [to_save_data](#method-to-save-data)() |
 | `void` | [from_save_data](#method-from-save-data)( `data: Dictionary` ) |
@@ -257,6 +258,10 @@ The waypoint of the world that runs nearest a place of the ground, within `radiu
 ### void tick() {#method-tick}
 
 One look: waypoints reached, the beam where the target is
+
+### void refresh_route() {#method-refresh-route}
+
+Works out the route again now and looks at the waypoints (the party was moved: fast travel, World map M5)
 
 ### bool has_beam() {#method-has-beam}
 

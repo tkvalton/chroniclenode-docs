@@ -689,6 +689,12 @@ export const groups = [
         "file": "data_classes/conditions/general/time_scale_condition.gd"
       },
       {
+        "name": "TravelCondition",
+        "base": "Condition",
+        "path": "addons\\chroniclenode\\data_classes\\conditions\\general\\travel_condition.gd",
+        "file": "data_classes/conditions/general/travel_condition.gd"
+      },
+      {
         "name": "TriggerAreaPresenceCondition",
         "base": "Condition",
         "path": "addons\\chroniclenode\\data_classes\\conditions\\general\\trigger_area_entity_presence_condition.gd",

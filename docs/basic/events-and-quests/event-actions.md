@@ -139,11 +139,12 @@ Fields: **Item** and **Quantity** (and **Item level** for a [generated item](/ba
 
 ## Map
 
-Add places to the map of the player, or take them off, when [discovery](/basic/world/world-map#discovery) is on; put waypoints on the map and choose what the player follows ([quests and routes](/basic/world/world-map#quests-and-routes)).
+Add places to the map of the player, or take them off, when [discovery](/basic/world/world-map#discovery) is on; put waypoints on the map and choose what the player follows ([quests and routes](/basic/world/world-map#quests-and-routes)); send the party to a travel point, open the travel map, unlock travel points and routes ([fast travel](/basic/world/world-map#fast-travel)).
 
 | Action | What it does |
 |---|---|
 | [**Add To Map**](/advanced/events-and-quests/actions-map/add-to-map-action) (`AddToMapAction`) | Adds a place to the player's map (M3, discovery): "the old hermit tells you of the hidden lake", "the guard marks the bandit camp on your map". |
+| [**Fast Travel**](/advanced/events-and-quests/actions-map/fast-travel-action) (`FastTravelAction`) | Travel through events: "the ferryman takes you across", "the scroll of recall". **Travel to a point** (a travel point by its Marker Id and world; free and without the rules unless **Check rules** and **Pay cost** are ticked; **Wait for arrival** holds the event until the party is there), **Open the travel map** (the world map in travel mode: a flight master), **Unlock a point** / **Forget a point**, **Unlock a route** / **Lock a route** (by its route id). In the local event palette: *Then > Fast travel to a travel point*. |
 | [**Map Tracking**](/advanced/events-and-quests/actions-map/map-tracking-action) (`MapTrackingAction`) | Points the player somewhere: "the guard marks the gate on your map", "follow the courier". **Set a waypoint** (a place, or a placed MapMarker by its Marker Id, which gives its name; **Follow** makes it what the player follows), **Remove waypoints** (of a world, or all), **Track an objective** (quest and objective; 0 = the hand-in), **Stop tracking**. Does nothing but complete when waypoints or super-tracking are off. In the local event palette: *Then > Put a waypoint on the map*. |
 
 ## Party

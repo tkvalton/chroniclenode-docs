@@ -17,6 +17,7 @@ The editor of the Worlds tab (World &gt; Worlds): lists the world scenes with a 
 | `WorldGroundSection` | [ground_section](#var-ground-section) |  |
 | `WorldMapMarkersSection` | [map_markers_section](#var-map-markers-section) |  |
 | `WorldMapDiscoverySection` | [map_discovery_section](#var-map-discovery-section) |  |
+| `WorldTravelSection` | [map_travel_section](#var-map-travel-section) |  |
 | `Array[WorldData]` | [all_worlds](#var-all-worlds) | `[]` |
 | `Array[WorldData]` | [filtered_worlds](#var-filtered-worlds) | `[]` |
 | `int` | [selected_world_index](#var-selected-world-index) | `-1` |
@@ -65,6 +66,10 @@ The kinds of map marker each map of the world shows (in the Map Preview section,
 ### WorldMapDiscoverySection map_discovery_section {#var-map-discovery-section}
 
 Discovery of the maps (M3): the world's rule for map discovery and the map fog, under Map markers
+
+### WorldTravelSection map_travel_section {#var-map-travel-section}
+
+Travel (World map M5): the travel points of the world and the routes of the travel network from it
 
 ### Array[WorldData] all_worlds = [] {#var-all-worlds}
 

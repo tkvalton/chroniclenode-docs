@@ -65,9 +65,9 @@ Adding a row that is about a thing starts **Pick target** by itself: click the *
 | An NPC dies | A placed NPC dies |
 | A timer ends / Every few seconds | After a time, or again and again |
 
-**If**: a switch is on / off, a door is open / closed, the player is / is not in an area, a spawner has nothing alive, random chance, a place is discovered on the map ([discovery](/basic/world/world-map#discovery)).
+**If**: a switch is on / off, a door is open / closed, the player is / is not in an area, a spawner has nothing alive, random chance, a place is discovered on the map ([discovery](/basic/world/world-map#discovery)), a travel route is known ([fast travel](/basic/world/world-map#fast-travel)).
 
-**Then**: open / close a door, lock / unlock an object, turn a switch on / off / flip it, destroy / damage a destructible, arm / disarm a trap, turn a spawner on / off / reset it, spawn from a spawn table at a place, kill an NPC, wake / put an NPC to sleep, show a popup, shake the camera, add a place to the map, put a waypoint on the map (click the ground for the place; [quests and routes](/basic/world/world-map#quests-and-routes)), wait a few seconds, move the player to a place, **run a global event**, **run / switch on / switch off / reset a local event**.
+**Then**: open / close a door, lock / unlock an object, turn a switch on / off / flip it, destroy / damage a destructible, arm / disarm a trap, turn a spawner on / off / reset it, spawn from a spawn table at a place, kill an NPC, wake / put an NPC to sleep, show a popup, shake the camera, add a place to the map, put a waypoint on the map (click the ground for the place; [quests and routes](/basic/world/world-map#quests-and-routes)), fast travel to a travel point ([fast travel](/basic/world/world-map#fast-travel)), wait a few seconds, move the player to a place, **run a global event**, **run / switch on / switch off / reset a local event**.
 
 **More...** in each menu opens the full list of triggers, conditions or actions of the Events editor, so nothing is out of reach.
 

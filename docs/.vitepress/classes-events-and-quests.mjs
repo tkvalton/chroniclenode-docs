@@ -1223,6 +1223,12 @@ export const groups = [
         "file": "data_classes/events/event_actions/map/add_to_map_action.gd"
       },
       {
+        "name": "FastTravelAction",
+        "base": "EventAction",
+        "path": "addons\\chroniclenode\\data_classes\\events\\event_actions\\map\\fast_travel_action.gd",
+        "file": "data_classes/events/event_actions/map/fast_travel_action.gd"
+      },
+      {
         "name": "MapTrackingAction",
         "base": "EventAction",
         "path": "addons\\chroniclenode\\data_classes\\events\\event_actions\\map\\map_tracking_action.gd",

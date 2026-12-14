@@ -4,7 +4,7 @@
 
 **Inherits:** [Node3D](https://docs.godotengine.org/en/stable/classes/class_node3d.html)
 
-**Inherited by:** [MapViewpoint](/advanced/world/runtime/map-viewpoint)
+**Inherited by:** [MapViewpoint](/advanced/world/runtime/map-viewpoint), [TravelPoint](/advanced/world/runtime/travel-point)
 
 A marker placed in a world by hand: an icon of the map icon catalog with a name, at the place of this node, on the mini map and the world map (a town, a point of interest, a graveyard, a mailbox, a hint, a cave mouth). Add it anywhere in the world scene. The zone, interior and floor it belongs to are worked out from its place, unless Zone Id is set (then it belongs to the map of that zone). An entrance opens the map of its zone when it is clicked (Opens Zone). In the editor it shows its icon over the node. The game reads it through the map marker list (PlacedMarkerSource). With map discovery on (Gameplay Config &gt; Map Discovery) a placed marker is hidden (or heard of) until the party finds it: walking near it, a viewpoint, a map item or an event (group Discovery; its Marker Id is the name events use). See docs: World &gt; World map &gt; Markers and Discovery.
 

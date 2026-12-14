@@ -198,5 +198,6 @@ func get_entity_description() -> String:
 | [ShelteredCondition](/advanced/shared-systems/general-conditions/sheltered-condition) | Checks whether the party's view is inside a shelter (a ShelterVolume): "the party is under a roof" lets a camp be made, "the party is in the open" starts a storm quest. |
 | [SwitchStateCondition](/advanced/shared-systems/general-conditions/switch-state-condition) | Check if a switch is in the desired state Evaluates switch-specific conditions like ON/OFF state |
 | [TimeScaleCondition](/advanced/shared-systems/general-conditions/time-scale-condition) | Checks how fast time runs now (the time scale of the ChronoManager): "while bullet time is on, the trap does not fire", "only when time runs normally", "when time is stopped". |
+| [TravelCondition](/advanced/shared-systems/general-conditions/travel-condition) | Asks about fast travel (World map M5): "the way through the pass is known" (a route of the network, unlocked by an event or known with its points), "the harbour is a place the player can travel to" (a travel point known), "free travel is ready" (no wait left), "the party is on a trip". |
 | [TriggerAreaPresenceCondition](/advanced/shared-systems/general-conditions/trigger-area-presence-condition) | Checks if entities are present in a specific trigger area |
 <!-- /classes -->

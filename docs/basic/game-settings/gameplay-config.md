@@ -93,6 +93,29 @@ Quest objectives on the maps, following one objective, marker or waypoint, the p
 | **Compass kinds** | The kinds of markers on the compass (a box per kind) | Quests, Waypoints, Entrances |
 | **Compass range**, **Compass field** | How far the compass shows markers (metres) and how wide it sees (degrees) | `200`, `180` |
 
+### Fast travel
+
+Travel to the places the party knows: **free travel** (choose a known travel point on the world map and go) and a **travel network** (routes between travel points, from the point you stand at). Both are off by default; with both off the maps are as before. See [Fast travel](/basic/world/world-map#fast-travel).
+
+| Field | What it does | Default |
+|---|---|---|
+| **Free travel enabled** | The world map has a Travel button: go at once to any travel point the party knows | off |
+| **Free travel to zones** | The discovered zones of this world are destinations too (not interiors) | off |
+| **Free travel start** | *Anywhere*, or only *At a travel point* | Anywhere |
+| **Free travel currency id** | The currency free travel costs (a drop-down; *None (free)*) | None |
+| **Free travel cost**, **Free travel cost per km** | A flat cost a trip, and this much more a kilometre (rounded up; a trip to another world costs the flat cost only). A travel point's Cost override replaces both | `0`, `0` |
+| **Free travel cooldown** | Seconds of game time before the next free trip | `0` |
+| **Free travel minutes per km** | The travel time of a free trip, for the clock (another world: an hour) | `10` |
+| **Travel network enabled** | Routes between travel points (the Worlds editor > Travel); the party travels only from the point it stands at | off |
+| **Travel multi stop** | A trip may use several routes | on |
+| **Travel pick** | Which trip: *Fastest*, *Cheapest* or *Fewest stops* | Fastest |
+| **Travel rides** | Routes with a ride carry the party along their path (off: a fade) | on |
+| **Travel point radius** | How near a point the party must stand to be at it (metres) | `10` |
+| **Travel blocked in combat**, **indoors**, **mounted** | No trip in combat, from an interior, while mounted (mounted off: the party gets off first) | on, off, off |
+| **Travel advances clock** | The game clock moves on by the travel time | off |
+| **Travel fade seconds** | How long the screen takes to go dark and to come back (real time) | `0.4` |
+| **Travel notice** | *Travelled to ...* in the chat | on |
+
 ### Quests
 
 The quest settings are on the [Quests page](/basic/events-and-quests/quests#the-quest-settings): **max active quests** (`20`), **quest markers**, **default quest failure**, **quest game over delay**, **allow quest abandon**, **show quest levels**, the four **quest level gaps**, and **auto track quest objectives**.

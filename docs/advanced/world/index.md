@@ -78,6 +78,8 @@ The registry hooks the party for the [NPC level scaling](/advanced/entities/) ru
 | [ShelterPreset](/advanced/world/world-data/shelter-preset) | The settings of a shelter volume that make it a wooden cabin, a cave or a tent: how much of the weather it keeps off, whether it stops the exposed effects, the audio profile and the weather sounds. |
 | [ShelterProfile](/advanced/world/world-data/shelter-profile) | What a kind of shelter does (a wooden cabin, a cave, a tent, a stone hall): how much of the weather it keeps off, what it does to the sound and which sound plays inside for each kind of weather. |
 | [ShelterWeatherSound](/advanced/world/world-data/shelter-weather-sound) | One line of the weather sounds of a shelter: for a kind of weather (rain, snow, wind ...) the track that plays while the camera is inside and that weather is on. |
+| [TravelPointData](/advanced/world/world-data/travel-point-data) | A travel point of a world as data (World map M5, fast travel): what the game needs to know of a point of a world that is not loaded (to list it, draw it, travel to it). |
+| [TravelRoute](/advanced/world/world-data/travel-route) | A route of the travel network (World map M5, fast travel): two travel points joined, one way or both, with a cost, a travel time and an optional ride. |
 | [TriggerAreaData](/advanced/world/world-data/trigger-area-data) | Map this trigger area belongs to |
 | [UniqueEncounterData](/advanced/world/world-data/unique-encounter-data) | UniqueEncounterData defines both the behavior AND unique instance data for an encounter. |
 | [UniqueEntityData](/advanced/world/world-data/unique-entity-data) | A placed NPC: what the world keeps about one NPC in one world. |
@@ -134,6 +136,7 @@ The registry hooks the party for the [NPC level scaling](/advanced/entities/) ru
 | [EncounterGroup](/advanced/world/runtime/encounter-group) | An **encounter** while the game runs: a group of NPCs that fights as one. |
 | [EntityMarkerSource](/advanced/world/runtime/entity-marker-source) | The markers of the entities and objects of the world, by what they are. |
 | [EntranceMarkerSource](/advanced/world/runtime/entrance-marker-source) | The entrances of the interiors: every interior with a map of its own (a building, a cave, a dungeon: WorldMapLayers) gets an entrance marker on the map it is opened from, and a click on it in the world map opens the interior. |
+| [FastTravel](/advanced/world/runtime/fast-travel) | Fast travel (World map M5): free travel to the places the player knows and a travel network of routes, both options of Gameplay Config &gt; Fast Travel (off by default: a project without them behaves as before). |
 | [FogExplorationData](/advanced/world/runtime/fog-exploration-data) | Stores fog of war exploration data for a single map. |
 | [FogOfWarCompositorEffect](/advanced/world/runtime/fog-of-war-compositor-effect) | CompositorEffect that renders fog of war as a post-process. |
 | [FogOfWarSystem](/advanced/world/runtime/fog-of-war-system) | FogOfWarSystem manages fog of war using a CompositorEffect for rendering. |
@@ -169,6 +172,9 @@ The registry hooks the party for the [NPC level scaling](/advanced/entities/) ru
 | [TerraBrushProvider](/advanced/world/runtime/terra-brush-provider) | Tells which surface type the ground is at a position on a TerraBrush terrain: the texture under the position is looked up in `texture_surface_map`, and `default_surface` is used when it has no entry. |
 | [Terrain3DProvider](/advanced/world/runtime/terrain3-d-provider) | Tells which surface type the ground is at a position on a Terrain3D terrain: the texture under the position is looked up in `texture_surface_map`, and `default_surface` is used when it has no entry. |
 | [TerrainProvider](/advanced/world/runtime/terrain-provider) | The terrain of a world, seen by the TerrainService. |
+| [TravelNetwork](/advanced/world/runtime/travel-network) | The travel network as a graph (World map M5): the travel points of every world (by key "&lt;world id&gt;:&lt;point id&gt;") and the routes between them (each way it runs is a leg). |
+| [TravelPoint](/advanced/world/runtime/travel-point) | A fast travel point (World map M5): a place the party can travel to from the world map (free travel) and a stop of the travel network (routes set in the Worlds editor &gt; Travel). |
+| [TravelRide](/advanced/world/runtime/travel-ride) | A ride of the travel network (World map M5): the party leader carried along a route's path (a Path3D of the world scene) from the end nearer the start, at the route's speed, optionally on a mount (the route's Mount: a mount with no creature of its own, MountSession). |
 | [TriggerArea](/advanced/world/runtime/trigger-area) | Trigger area node that creates and manages its own TriggerAreaData in the database. |
 | [VolumeLook](/advanced/world/runtime/volume-look) | The look of a movement volume: a mesh made from its box shape (the top, the bottom or all six faces), with the material you give it (a shader, or a texture). |
 | [VoxelTerrainProvider](/advanced/world/runtime/voxel-terrain-provider) | Tells which surface type the ground is at a position on a voxel terrain (Voxel Tools): the voxel type under the position is looked up in `voxel_type_map`, and `default_surface` is used when it has no entry. |

@@ -1,6 +1,6 @@
 # World map
 
-The **world map** is a window the player opens (the **M** key, panel number 4) that shows the world from above with its **zones** laid over it. It has **layers**: the **World**, a **Region** (a zone of the ground with a map of its own) and an **Interior** (a building, a cave, a dungeon). Move the mouse over the map and the zone under it lights up with its name; click a zone that has a map of its own and the map **goes into it**, with the world around it darkened. **Back** goes up one map, the **breadcrumb** at the top (*World > Elwynn > Fargodeep Mine*) can be clicked, an interior with several floors has a **floor drop-down**, the list on the left opens any map, and a marker shows where the party is. The map **opens on the player's layer**: inside a cave, M opens the map of the cave. **Markers** (quest givers, services, entrances, gathering nodes, the party, your corpse, places you mark) sit at their real places on every map and on the mini map, with a legend, filters and a search box ([Markers](#markers) below). With **discovery** on, the places start unknown and the player discovers them: by entering a zone, by walking off the map fog, at viewpoints, with map items and through events ([Discovery](#discovery) below). **Quests** put their objectives on the maps, the player **follows** one objective (or a waypoint of their own) with a **route**, its distance on the screen and an optional **compass bar** ([Quests and routes](#quests-and-routes) below).
+The **world map** is a window the player opens (the **M** key, panel number 4) that shows the world from above with its **zones** laid over it. It has **layers**: the **World**, a **Region** (a zone of the ground with a map of its own) and an **Interior** (a building, a cave, a dungeon). Move the mouse over the map and the zone under it lights up with its name; click a zone that has a map of its own and the map **goes into it**, with the world around it darkened. **Back** goes up one map, the **breadcrumb** at the top (*World > Elwynn > Fargodeep Mine*) can be clicked, an interior with several floors has a **floor drop-down**, the list on the left opens any map, and a marker shows where the party is. The map **opens on the player's layer**: inside a cave, M opens the map of the cave. **Markers** (quest givers, services, entrances, gathering nodes, the party, your corpse, places you mark) sit at their real places on every map and on the mini map, with a legend, filters and a search box ([Markers](#markers) below). With **discovery** on, the places start unknown and the player discovers them: by entering a zone, by walking off the map fog, at viewpoints, with map items and through events ([Discovery](#discovery) below). **Quests** put their objectives on the maps, the player **follows** one objective (or a waypoint of their own) with a **route**, its distance on the screen and an optional **compass bar** ([Quests and routes](#quests-and-routes) below). With **fast travel** on, the party travels to the places it knows, freely or along a network of routes ([Fast travel](#fast-travel) below).
 
 It is a [UI panel](/basic/user-interface/ui-panels) (`WorldMapPanelUI`, the panel name `world_map`) in the `UIPanels` of the in-game interface, so it opens, closes and gets its mini menu button like the quest log. It costs nothing until the player opens it.
 
@@ -317,6 +317,91 @@ A HUD scene of your own can hold a `ScreenMarkersUI` or a `CompassUI` (a Control
 
 The objective markers are looked at every two seconds and when a quest changes. The route is one path query at most once a second, only after a move or a new target (a fraction of a millisecond on a small mesh). The compass reads the markers of the grid cells within its range five times a second (about two hundred of 3000 markers in the world, about a quarter of a millisecond) and places them every frame (a few angles). The screen markers project the target and the waypoints every frame.
 
+## Fast travel
+
+The party can **travel** to places it knows, in two ways that can be used together or alone: **free travel** (choose a known travel point on the world map and go, from anywhere or only from a travel point) and a **travel network** (routes between travel points, like flight paths or coaches: travel only from the point you stand at, along routes, with a cost and a travel time, and an optional **ride** along a path). Both are **off by default**: with both off the maps are as before. Everything is in **Gameplay Config > Fast Travel** ([Gameplay config](/basic/game-settings/gameplay-config#fast-travel)).
+
+### Travel points: the TravelPoint node
+
+Add a **TravelPoint** node (Add Child Node > TravelPoint) to the world scene where the party should arrive, on the ground, facing the way the party should look (its forward, -Z). It is a [MapMarker](#a-marker-of-your-own-the-mapmarker-node) of the kind **Travel points** with the `fast_travel` icon, so it is on the world map and the mini map, and with [discovery](#discovery) on it is found like a placed marker (walking near it, a viewpoint, a map item, an event); with discovery off every point is known. Its **Marker Id** is the point's name: routes, events, conditions and saves find it by that name, so give every point one (the node warns you when it has none).
+
+| Setting (group **Travel point**) | What it does | Default |
+|---|---|---|
+| **Free travel** | A destination of free travel | on |
+| **On network** | A stop of the travel network | on |
+| **Cost override** | What free travel to this point costs (-1 = the project's cost and cost per kilometre) | -1 |
+| **Conditions** | Who may travel here (all must be met, asked with the player): a quest done, a reputation. Empty = anyone | |
+
+**Other worlds.** When you **save the world scene** in the editor, its travel points are written into the world (`WorldData.travel_points`), so the other worlds can list them and travel there. Save a world scene after you add, move or rename its points.
+
+### Free travel
+
+With **Free travel enabled**, the world map has a **Travel** button. Travel mode lists every known travel point (and, with **Free travel to zones**, every discovered zone of this world that is not an interior), grouped by world (this world first), with what each costs and, when the clock moves on, how long it takes. Choose one in the list or **click a travel point on the map**: the bar under the map says what it costs (or why the party cannot go), and **Go** travels. A zone is reached at a travel point inside it, else in the middle of its ground.
+
+| Setting | What it does | Default |
+|---|---|---|
+| **Free travel enabled** | The switch | off |
+| **Free travel to zones** | The discovered zones of this world are destinations too (not interiors) | off |
+| **Free travel start** | *Anywhere*, or only *At a travel point* (within the travel point radius) | Anywhere |
+| **Free travel currency id** | The currency it costs (a drop-down of the currencies; *None* = free) | None |
+| **Free travel cost** | A flat cost a trip | `0` |
+| **Free travel cost per km** | And this much a kilometre of straight distance, rounded up (a trip to another world costs the flat cost only) | `0` |
+| **Free travel cooldown** | Seconds of game time before the next free trip (saved with the character) | `0` |
+| **Free travel minutes per km** | The travel time of a free trip, for the clock (a trip to another world takes an hour) | `10` |
+
+### The travel network
+
+With **Travel network enabled**, routes join travel points. Set them in the **Worlds** editor, **Travel** (under the map preview): the travel points of the world (what its scene wrote) and **the routes that start at them**. A route has:
+
+| Field | What it does |
+|---|---|
+| **Id** | The route's name: the Fast Travel event (*Unlock a route*) and the Travel condition find it by it |
+| **From**, **To world**, **To** | The two points. The other end can be in another world |
+| **Both ways** | Off = one way only (a river boat that only goes downstream) |
+| **Currency**, **Cost** | What it costs (*None* = free) |
+| **Minutes** | Its travel time in game minutes: what *Fastest* compares, and how far the clock moves on with **Travel advances clock** (the player sees the time only then) |
+| **Known** | When the player knows it: *Always*, *When both points are known* (discovery), or *Only by an event* (Fast Travel > *Unlock a route*) |
+| **Ride path**, **Ride mount**, **Ride speed** | An optional ride (below) |
+| **Conditions** | Who may take it (asked with the player) |
+
+A route with a problem (a point that is missing, the same point at both ends) says so in orange under the list.
+
+The party travels **only from the travel point it stands at** (within **Travel point radius**). Open the world map there (or with an NPC that opens the map: a **Show UI Panel** interaction with the panel `world_map` on a flight master opens it in travel mode when the party stands at a point). The list shows every point the network reaches from here, over one route or **several** (**Travel multi stop**), by the trip **Travel pick** chooses: the *Fastest*, the *Cheapest* or the one with the *Fewest stops*. Each route's cost is paid; a trip of several routes shows its stops. The routes the player knows between points of this world are drawn as lines on the world map, the chosen trip lit, a one-way route with an arrow.
+
+**A ride.** A route inside one world can have a **ride**: the path of a **Path3D** node of the world scene (from the scene's root, e.g. `Travel/ToHarbour`), ridden from its end nearer the start at **Ride speed** metres a second (game time: it slows with the game and with the rider's own time), optionally on a **Ride mount** (summoned for the ride). The rider is carried along the path, then the party is gathered at the point with a fade. A game saved during a ride puts the party where the ride goes; if the rider dies on the way, the trip ends there. **Travel rides** off: every trip is a fade.
+
+### The rules of both
+
+| Setting | What it does | Default |
+|---|---|---|
+| **Travel point radius** | How near a point the party must stand to count as at it | `10` |
+| **Travel blocked in combat** | No trip while the party is in combat | on |
+| **Travel blocked indoors** | No trip from inside an interior | off |
+| **Travel blocked mounted** | No trip while mounted (off: the party gets off first) | off |
+| **Travel advances clock** | The game clock moves on by the travel time | off |
+| **Travel fade seconds** | How long the screen takes to go dark, and to come back (real time) | `0.4` |
+| **Travel notice** | *Travelled to Goldshire* in the chat | on |
+
+Nobody travels while dead, or while a trip or a world change is under way.
+
+### The trip
+
+The screen fades to black, the whole party is put at the point, facing the way the point faces (several members round it), the camera is set behind the leader again, the clock moves on (an option), the screen comes back and the chat says *Travelled to ...*. If the player was **following** that travel point, it is let go; the route of the map is worked out again (a waypoint at the place is taken off when the party arrives). A trip to **another world** goes through the world change (its loading screen) and puts the party at the point there. Other worlds' points are only in the list: each map draws its own world.
+
+### Events
+
+- The action **Fast Travel** (group *Map*): *Travel to a point* (a point by its Marker Id and world; free of charge and without the rules unless you tick **Check rules** and **Pay cost**; **Wait for arrival**), *Open the travel map* (the world map in travel mode), *Unlock a point* / *Forget a point* (what the player knows), *Unlock a route* / *Lock a route*. In the local event palette: *Then > Fast travel to a travel point*.
+- The condition **Travel**: *Route known*, *Point known*, *Free travel ready* (on and no wait), *Travelling*. In the local event palette: *If > A travel route is known*.
+- **Map Discovered** and **Add To Map** work on travel points by their Marker Id, like any placed marker.
+
+### Saving
+
+What the player knows of the points and the routes unlocked by events is kept with [discovery](#saving) (per character, or account-wide with that option). The wait of free travel is saved with the character.
+
+### What it costs
+
+Nothing while nobody travels. The network is built when it is first asked for after a change (a point or a route), and every trip from a point is worked out in one pass when the travel list is opened: a network of 40 points and 80 routes takes well under a millisecond, one of 200 points and 600 routes about 3 ms to build and 3 ms to search.
+
 ## Settings of the window
 
 On the root node of the panel scene:
@@ -335,9 +420,8 @@ The panel options of every panel ([UI panels](/basic/user-interface/ui-panels#op
 
 ## Not built yet (the next steps)
 
-The map space, the pictures, the layers, the markers, discovery and quests and routes are done. Next, in this order:
+The map space, the pictures, the layers, the markers, discovery, quests and routes and fast travel are done. Next, in this order:
 
-- **Fast travel**: travel points on the map, to discovered points, or along a travel network.
 - **Looks**: picture styles (parchment, painted), placed labels, overlays (live events among them).
 - **A level above the worlds** (several world scenes on one picture, a galaxy): later, as an optional picture of your own.
 
@@ -356,5 +440,7 @@ The map space, the pictures, the layers, the markers, discovery and quests and r
 - **Drawing.** `MiniMapMarkers` (the mini map layer: `world_at` turns a point of the layer into a world place, `screen_of` the other way) and `WorldMapView.set_markers` draw the list; `MapMarkerDraw` has the shared drawing (states, groups, edge arrows). `WorldMapPanelUI.request_focus(world_position)` opens the map centred on a place; `search_markers(text)`, `focus_marker`, `set_kind_shown(shown, kind)` are what the search box and the legend call. The filters are `MapMarkerFilters` (`user://map_filters.cfg`). Kinds per map: `WorldData.map_hidden_kinds`, `ZoneMapEntry.hidden_kinds`, `WorldData.kinds_hidden_on(zone_id)`.
 
 - **Quests and routes.** `MapNavigation` (`world_container.map_navigation`, or `MapNavigation.current`): `track_objective(quest, objective)` (objective 0 = the hand-in), `track_waypoint(id)`, `track_marker(marker)`, `toggle_marker`, `stop_tracking`, `get_target`, `get_target_marker`, `get_target_position`, `get_target_distance`, `get_target_label`; `add_waypoint(position, label, world, follow)`, `remove_waypoint`, `clear_waypoints`, `get_waypoints(world)`; `route` (a `MapRoute`: `kind`, `points`, `length`, `remaining_from`, `runs_in(interior)`; `MapRoute.compute(map, from, to)` on its own); the signals `target_changed`, `waypoints_changed`, `route_changed`, `waypoint_reached`; `to_save_data` / `from_save_data` / `reset`. Where an objective is: `QuestMapLocator.places_of(objective, hub, registry)` (its `QuestMapPlace`, or worked out from the trigger); the markers come from `ObjectiveMarkerSource` (`markers_of(quest, objective)`) and `WaypointMarkerSource`. The HUD parts are `CompassUI` and `ScreenMarkersUI`.
+
+- **Fast travel.** `FastTravel` (`world_container.fast_travel`, or `FastTravel.current`): `destinations()` (each a Dictionary with its `key`, `mode`, `costs`, `minutes`, `legs` and a `blocker`: why not now), `destination_of(key)`, `travel(destination, check, pay)`, `travel_to_point(world, id)`, `start_blocker(mode)`, `blocker_of(destination)`, `point_here()`, `points_of(world)`, `get_point(world, id)`, `is_point_known`, `set_point_known`, `is_route_known`, `set_route_unlocked`, `get_network()` (a `TravelNetwork`: `plans_from(point key, pick, multi_stop)`, `plan(from, to)`), `cooldown_left`, `start_cooldown`, `cancel_trip()` (lets a trip go: the party stays where it is); the signals `travel_started`, `travel_finished` (`destination["arrived"]` is false when the trip ended on the way), `network_changed`; `to_save_data` / `from_save_data` / `reset`. The data: `TravelPointData` (`WorldData.travel_points`, written by `WorldScene.sync_travel_points()` on save), `TravelRoute` (`WorldData.travel_routes`). A ride is a `TravelRide` (`begin(rider, path, speed, start_at, mount)`). `WorldMapPanelUI.request_travel()` opens the next window in travel mode; `set_travel_mode(on)`, `select_travel(key)`, `travel_to_selected()`.
 
 Related: [Zones](/basic/world/zones), [UI panels](/basic/user-interface/ui-panels), [Worlds](/basic/world/worlds#map-preview).

@@ -23,6 +23,18 @@ export const groups = [
         "file": "data_classes/world/shelter_weather_sound.gd"
       },
       {
+        "name": "TravelPointData",
+        "base": "Resource",
+        "path": "addons\\chroniclenode\\data_classes\\world\\travel_point_data.gd",
+        "file": "data_classes/world/travel_point_data.gd"
+      },
+      {
+        "name": "TravelRoute",
+        "base": "Resource",
+        "path": "addons\\chroniclenode\\data_classes\\world\\travel_route.gd",
+        "file": "data_classes/world/travel_route.gd"
+      },
+      {
         "name": "TriggerAreaData",
         "base": "DatabaseResource",
         "path": "addons\\chroniclenode\\data_classes\\world\\trigger_area_data.gd",
@@ -377,6 +389,12 @@ export const groups = [
         "file": "runtime_classes/world/map_markers/sources/entrance_marker_source.gd"
       },
       {
+        "name": "FastTravel",
+        "base": "Node",
+        "path": "addons\\chroniclenode\\runtime_classes\\world\\travel\\fast_travel.gd",
+        "file": "runtime_classes/world/travel/fast_travel.gd"
+      },
+      {
         "name": "FogExplorationData",
         "base": "Resource",
         "path": "addons\\chroniclenode\\runtime_classes\\world\\fog\\fog_exloration_data.gd",
@@ -585,6 +603,24 @@ export const groups = [
         "base": "Node",
         "path": "addons\\chroniclenode\\runtime_classes\\world\\terrain_provider\\terrain_provider.gd",
         "file": "runtime_classes/world/terrain_provider/terrain_provider.gd"
+      },
+      {
+        "name": "TravelNetwork",
+        "base": "RefCounted",
+        "path": "addons\\chroniclenode\\runtime_classes\\world\\travel\\travel_network.gd",
+        "file": "runtime_classes/world/travel/travel_network.gd"
+      },
+      {
+        "name": "TravelPoint",
+        "base": "MapMarker",
+        "path": "addons\\chroniclenode\\runtime_classes\\world\\travel\\travel_point.gd",
+        "file": "runtime_classes/world/travel/travel_point.gd"
+      },
+      {
+        "name": "TravelRide",
+        "base": "Node",
+        "path": "addons\\chroniclenode\\runtime_classes\\world\\travel\\travel_ride.gd",
+        "file": "runtime_classes/world/travel/travel_ride.gd"
       },
       {
         "name": "TriggerArea",

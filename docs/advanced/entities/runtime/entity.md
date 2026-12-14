@@ -80,6 +80,7 @@ Entity is the base class for all characters and creatures in the game world. It 
 | `float` | [breath](#var-breath) | `-1.0` |
 | `AimProvider` | [aim_provider](#var-aim-provider) | `null` |
 | `Array` | [loot_rolled](#var-loot-rolled) | `[]` |
+| `Variant` | [save_position_override](#var-save-position-override) | `null` |
 
 ## Methods
 
@@ -872,6 +873,10 @@ Where this entity is aiming (see AimProvider). The controller of the player in c
 ### Array loot_rolled = [] {#var-loot-rolled}
 
 The numbers of the loot rules that have rolled (a rule on Initialize or First Access rolls once). Saved with the NPC
+
+### Variant save_position_override = null {#var-save-position-override}
+
+Where a save puts this entity instead of where it is now (null = where it is). Set while something carries it through a place it cannot stand in (FastTravel: a ride of the travel network)
 
 ## Method descriptions
 
