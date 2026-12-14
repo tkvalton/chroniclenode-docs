@@ -14,6 +14,8 @@ TimeDilationEffect (Time Dilation; named Time Slow until 2026-12-14, renamed bec
 
 it ends, is dispelled, on death and when a map change removes it.
 
+- Gameplay Config &gt; General &gt; Time &gt; Local time effects off: it changes no one's time (LocalTime.effects_enabled).
+
 ## Properties
 
 | | | |
@@ -109,7 +111,7 @@ The text of the effect for tooltips, with its values filled in.
 
 ### String get_editor_description() {#method-get-editor-description}
 
-A short text for the effect editor that says what the effect does.
+A short text for the effect editor that says what the effect does (with a warning when the local time effects are off).
 
 ### Array[Dictionary] validate() {#method-validate}
 

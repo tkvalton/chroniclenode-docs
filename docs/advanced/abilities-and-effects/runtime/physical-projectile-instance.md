@@ -6,6 +6,10 @@
 
 Physics-based projectile with gravity, RigidBody3D physics, and raycast collision detection Uses hybrid approach: RigidBody3D for realistic physics + raycast for reliable collision detection
 
+## Description
+
+The body flies in world space (top_level) and the projectile follows it every physics frame, so the projectile is where its body is: the collision ray runs from the end of the last check along the way the body flew, the triggers apply their effects there and the movement measures its arrival from there. (Until 2026-12-14 the node stayed where it was launched: the ray ran from the launch point to 5 m ahead of it for the whole flight, so nothing further was hit.)
+
 ## Variables
 
 | | | |
@@ -134,7 +138,7 @@ Set velocity directly (for movement strategies)
 
 ### Vector3 get_time_point() {#method-get-time-point}
 
-Where the body is (the projectile node stays where it was launched; the body flies)
+Where the body is (the projectile follows it each physics frame; the body is where it is now)
 
 ### float get_distance_to_target() {#method-get-distance-to-target}
 

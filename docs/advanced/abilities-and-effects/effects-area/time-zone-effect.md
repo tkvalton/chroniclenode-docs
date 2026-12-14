@@ -20,7 +20,7 @@ go on when the zone ends. Whose projectiles: the filter, asked about the one who
 - The zone's own duration is world time (it never follows the time it changes).
 - The factor goes from 0 (stopped) to 3 (a haste of time, LocalTime.MAX_FACTOR).
 
-The zone's look is the VFX you give it (VFX on applied): the zone does not change its own VFX. It needs a duration (or to be persistent): an immediate area does its children once and has no time to change. A map change, a load and the way back to the menu end every zone (LocalTime.clear_zones).
+The zone's look is the VFX you give it (VFX on applied): the zone does not change its own VFX. It needs a duration (or to be persistent): an immediate area does its children once and has no time to change. A map change, a load and the way back to the menu end every zone (LocalTime.clear_zones). Gameplay Config &gt; General &gt; Time &gt; Local time effects off: the zone changes no one's time and is in no list; it still plays as an area (its look, its children).
 
 ## Properties
 
@@ -148,7 +148,7 @@ The text of the effect for tooltips, with its values filled in.
 
 ### String get_editor_description() {#method-get-editor-description}
 
-A short text for the effect editor that says what the effect does.
+A short text for the effect editor that says what the effect does (with a warning when the local time effects are off).
 
 ### Array[Dictionary] validate() {#method-validate}
 

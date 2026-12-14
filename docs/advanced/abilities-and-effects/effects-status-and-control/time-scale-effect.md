@@ -21,6 +21,8 @@ does not slow your game. *Near the camera* (within a radius of the camera) and *
 
 taken off (a dispel, death); a map change, a load and the way back to the main menu clear every request anyway. A loaded effect that holds time asks again.
 
+- Gameplay Config &gt; General &gt; Time &gt; Gameplay slows time off (an online game): the request is refused and the effect does nothing (TimeScale.is_kind_enabled).
+
 ## Properties
 
 | | | |
@@ -143,7 +145,7 @@ The text of the effect for tooltips, with its values filled in.
 
 ### String get_editor_description() {#method-get-editor-description}
 
-A short text for the effect editor that says what the effect does.
+A short text for the effect editor that says what the effect does (with a warning when Gameplay requests are turned off).
 
 ### Array[Dictionary] validate() {#method-validate}
 

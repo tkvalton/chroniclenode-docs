@@ -29,6 +29,8 @@ or a wait: `await TimeScale.wait_real(node, seconds)`
 
 Requests are not saved: a map change, a load and the way back to the main menu clear them (GameHost.SystemHub.reset_time).
 
+**Switches.** Gameplay Config &gt; General &gt; Time has a switch per kind (KIND_SWITCHES, all on by default). A request of a kind that is off is refused (hold and pulse give false, nothing changes and no signal is sent), so the effects, actions, conditions and waits that would use it run as if time were normal: with Pause off the menu and the popups open over a running world. Turn the global kinds off for an online game; local time (LocalTime) works online.
+
 ## Variables
 
 | | | |
@@ -79,6 +81,7 @@ Requests are not saved: a map change, a load and the way back to the main menu c
 | `void` | [wait_real](#method-wait-real)( `node: Node, seconds: float` ) *static* |
 | `String` | [clock_name](#method-clock-name)( `clock: int` ) *static* |
 | `String` | [kind_name](#method-kind-name)( `kind: int` ) *static* |
+| `bool` | [is_kind_enabled](#method-is-kind-enabled)( `kind: int` ) *static* |
 
 ## Signals
 
@@ -135,6 +138,7 @@ What the sounds of the world (the group EntitySFX: the 3D sounds of the pool, fo
 - `float` **MIN_SOUND_PITCH** = `0.5` - The lowest a sound's pitch goes when it follows the scale (a voice still reads at half its pitch)
 - `float` **MAX_REAL_DELTA** = `0.25` - The longest real frame counted while the real time is measured (seconds): a hitch or a load does not jump the real and play clocks
 - `float` **PULSE_DEFAULT_HOLD** = `0.1` - The hold of a pulse when neither its style nor its options give one (seconds)
+- `Dictionary` **KIND_SWITCHES** = `{` - The switch of each kind in Gameplay Config &gt; General &gt; Time (a config with no such field counts as on)
 
 ## Variable descriptions
 
@@ -166,7 +170,7 @@ Real seconds since the time scale was made
 
 ### bool hold( key: StringName, style_or_scale: Variant = 0.0, kind: int = Kind.GAMEPLAY, options: Dictionary = &#123;&#125; ) {#method-hold}
 
-Holds time at a scale until it is released (or for the "hold" of `options`). `style_or_scale`: a TimeStyle, or a scale (0 to 1). `options` (any of): "hold", "counts_in" (Clock.PLAY or GAME), "ease_in", "ease_out", "sounds" (Sounds), "holds_off_gameplay"; they win over the style's. A style's own hold is not used here (see pulse). Returns false when the request was refused (a hit-stop that would end sooner than the live one, or one within the gap)
+Holds time at a scale until it is released (or for the "hold" of `options`). `style_or_scale`: a TimeStyle, or a scale (0 to 1). `options` (any of): "hold", "counts_in" (Clock.PLAY or GAME), "ease_in", "ease_out", "sounds" (Sounds), "holds_off_gameplay"; they win over the style's. A style's own hold is not used here (see pulse). Returns false when the request was refused (its kind is off in Gameplay Config &gt; General &gt; Time, a hit-stop that would end sooner than the live one, or one within the gap)
 
 ### bool pulse( key: StringName, style_or_scale: Variant = 0.05, kind: int = Kind.GAMEPLAY, options: Dictionary = &#123;&#125; ) {#method-pulse}
 
@@ -303,4 +307,8 @@ The name of a clock ("game", "play", "real")
 ### String kind_name( kind: int ) {#method-kind-name}
 
 The name of a kind ("Pause", "Story" ...)
+
+### bool is_kind_enabled( kind: int ) {#method-is-kind-enabled}
+
+Is a kind of request (Kind) turned on in Gameplay Config &gt; General &gt; Time? A request of a kind that is off is refused. On when the config has no such field
 

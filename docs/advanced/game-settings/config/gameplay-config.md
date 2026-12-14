@@ -29,6 +29,12 @@ Configuration for gameplay rules and mechanics
 | `float` | [footprint_view_distance](#prop-footprint-view-distance) | `40.0` |
 | `float` | [footstep_swim_interval](#prop-footstep-swim-interval) | `1.3` |
 | `bool` | [locomotion_follows_speed](#prop-locomotion-follows-speed) | `true` |
+| `bool` | [pause_stops_time](#prop-pause-stops-time) | `true` |
+| `bool` | [story_slows_time](#prop-story-slows-time) | `true` |
+| `bool` | [gameplay_slows_time](#prop-gameplay-slows-time) | `true` |
+| `bool` | [hit_stop_slows_time](#prop-hit-stop-slows-time) | `true` |
+| `bool` | [interface_slows_time](#prop-interface-slows-time) | `true` |
+| `bool` | [local_time_effects](#prop-local-time-effects) | `true` |
 | `PickStyle` | [voiceline_pick_style](#prop-voiceline-pick-style) |  |
 | `SoundVariation` | [sound_variation_footsteps](#prop-sound-variation-footsteps) |  |
 | `SoundVariation` | [sound_variation_voices](#prop-sound-variation-voices) |  |
@@ -89,6 +95,25 @@ Configuration for gameplay rules and mechanics
 | `PackedStringArray` | [compass_kinds](#prop-compass-kinds) | `PackedStringArray(["quest", "waypoint", "entrance"])` |
 | `float` | [compass_range](#prop-compass-range) | `200.0` |
 | `float` | [compass_field](#prop-compass-field) | `180.0` |
+| `bool` | [free_travel_enabled](#prop-free-travel-enabled) | `false` |
+| `bool` | [free_travel_to_zones](#prop-free-travel-to-zones) | `false` |
+| `TravelStart` | [free_travel_start](#prop-free-travel-start) | `TravelStart.ANYWHERE` |
+| `int` | [free_travel_currency_id](#prop-free-travel-currency-id) | `0` |
+| `int` | [free_travel_cost](#prop-free-travel-cost) | `0` |
+| `float` | [free_travel_cost_per_km](#prop-free-travel-cost-per-km) | `0.0` |
+| `float` | [free_travel_cooldown](#prop-free-travel-cooldown) | `0.0` |
+| `float` | [free_travel_minutes_per_km](#prop-free-travel-minutes-per-km) | `10.0` |
+| `bool` | [travel_network_enabled](#prop-travel-network-enabled) | `false` |
+| `bool` | [travel_multi_stop](#prop-travel-multi-stop) | `true` |
+| `TravelPick` | [travel_pick](#prop-travel-pick) | `TravelPick.FASTEST` |
+| `bool` | [travel_rides](#prop-travel-rides) | `true` |
+| `float` | [travel_point_radius](#prop-travel-point-radius) | `10.0` |
+| `bool` | [travel_blocked_in_combat](#prop-travel-blocked-in-combat) | `true` |
+| `bool` | [travel_blocked_indoors](#prop-travel-blocked-indoors) | `false` |
+| `bool` | [travel_blocked_mounted](#prop-travel-blocked-mounted) | `false` |
+| `bool` | [travel_advances_clock](#prop-travel-advances-clock) | `false` |
+| `float` | [travel_fade_seconds](#prop-travel-fade-seconds) | `0.4` |
+| `bool` | [travel_notice](#prop-travel-notice) | `true` |
 | `bool` | [allow_manual_save](#prop-allow-manual-save) | `true` |
 | `bool` | [allow_save_during_combat](#prop-allow-save-during-combat) | `false` |
 | `int` | [max_save_slots](#prop-max-save-slots) | `10` |
@@ -453,6 +478,21 @@ What a route does when no walkable path is found (no navigation baked, the targe
 - **STRAIGHT_LINE** = `0`
 - **NOTHING** = `1`
 
+### enum TravelPick {#enum-travelpick}
+
+Which trip the travel network picks when several lead to the same place (World map M5)
+
+- **FASTEST** = `0`
+- **CHEAPEST** = `1`
+- **FEWEST_STOPS** = `2`
+
+### enum TravelStart {#enum-travelstart}
+
+Where free travel may start
+
+- **ANYWHERE** = `0`
+- **AT_TRAVEL_POINT** = `1`
+
 ### enum BreathUsers {#enum-breathusers}
 
 Who has to hold its breath where a movement volume asks for it (under water): nobody (breath is off), only the players, or everyone
@@ -580,6 +620,32 @@ The time in seconds between two swim sounds (a stroke) while swimming and moving
 ### bool locomotion_follows_speed = true {#prop-locomotion-follows-speed}
 
 The walk and run animations play at the movement speed: a slowed entity walks slower and a hasted one faster, so the feet slide less. Kept between 0.5x and 1.5x (beyond that the feet slide again); swimming and flying keep their own speed. Off: the walk plays at its own speed whatever the speed. A local time (a Time Dilation, a time zone, slower or faster) changes the walk either way
+
+*Time*
+
+### bool pause_stops_time = true {#prop-pause-stops-time}
+
+The pause menu and the popups that pause stop the world (Pause requests of the time scale). Off: they open over a running world (gameplay input is still off while they are open). The global kinds below change the time of the whole game: turn them off for an online game, where one player cannot stop or slow everyone's world. Local time works online
+
+### bool story_slows_time = true {#prop-story-slows-time}
+
+Events and cutscenes may slow or stop the whole game (Story requests: the Time Scale event action, Try it of Types &amp; Groups &gt; Time Styles). Off: they run as if time were normal
+
+### bool gameplay_slows_time = true {#prop-gameplay-slows-time}
+
+Effects may slow the whole game (Gameplay requests: the Time Scale effect, bullet time). Off: they do nothing
+
+### bool hit_stop_slows_time = true {#prop-hit-stop-slows-time}
+
+Hit-stops may freeze the whole game for a moment (Hit-stop requests). Off: none
+
+### bool interface_slows_time = true {#prop-interface-slows-time}
+
+Windows and a slow pause style may slow the whole game (Interface requests). Off: none
+
+### bool local_time_effects = true {#prop-local-time-effects}
+
+The local time effects: Time Dilation (the own time of one entity, slower, stopped or faster) and Time Zone (a place where time runs at another speed). They change only what they touch, so they work in an online game. Off: they change no one's time (a Time Zone still plays as an area: its look and child effects)
 
 *Voices*
 
@@ -832,6 +898,84 @@ How far round the player the compass shows markers (metres)
 ### float compass_field = 180.0 {#prop-compass-field}
 
 How much of the circle the compass bar shows (degrees: 180 = what is in front, from left to right)
+
+*Fast Travel*
+
+### bool free_travel_enabled = false {#prop-free-travel-enabled}
+
+Free travel (World map M5): from the world map (its Travel button) the party goes at once to any travel point it knows (TravelPoint nodes; with map discovery on, the points it has discovered). Off by default. See docs: World &gt; World map &gt; Fast travel
+
+### bool free_travel_to_zones = false {#prop-free-travel-to-zones}
+
+Free travel can also go to a zone the party has discovered (it arrives at a travel point in the zone, else at the middle of the zone on the walkable ground)
+
+### TravelStart free_travel_start = TravelStart.ANYWHERE {#prop-free-travel-start}
+
+Where free travel may start: anywhere, or only standing at a travel point (Travel point radius)
+
+### int free_travel_currency_id = 0 {#prop-free-travel-currency-id}
+
+The currency a free trip costs (0 = free of charge)
+
+### int free_travel_cost = 0 {#prop-free-travel-cost}
+
+What a free trip costs (in the currency above)
+
+### float free_travel_cost_per_km = 0.0 {#prop-free-travel-cost-per-km}
+
+What a free trip costs more for each kilometre of a straight line (rounded up; a trip to another world costs the amount above only)
+
+### float free_travel_cooldown = 0.0 {#prop-free-travel-cooldown}
+
+Seconds of play before the party can travel freely again (0 = none). The travel network has no wait
+
+### float free_travel_minutes_per_km = 10.0 {#prop-free-travel-minutes-per-km}
+
+The game minutes a free trip takes for each kilometre (with Travel advances clock; a trip to another world takes 60)
+
+### bool travel_network_enabled = false {#prop-travel-network-enabled}
+
+The travel network: travel points joined by routes (Worlds editor &gt; Travel), each with a cost, a travel time and an optional ride. The party travels only from a travel point it stands at, along routes it knows. Off by default
+
+### bool travel_multi_stop = true {#prop-travel-multi-stop}
+
+A trip over the network may go over several routes (A to B to C); off: only a route straight from where the party stands
+
+### TravelPick travel_pick = TravelPick.FASTEST {#prop-travel-pick}
+
+The trip the network picks when several lead to the same point: the fastest (travel time), the cheapest, or the one with the fewest stops
+
+### bool travel_rides = true {#prop-travel-rides}
+
+A route with a ride plays it (the party carried along the route's path); off: every trip is a fade
+
+### float travel_point_radius = 10.0 {#prop-travel-point-radius}
+
+How close the party stands to a travel point to travel from it (metres)
+
+### bool travel_blocked_in_combat = true {#prop-travel-blocked-in-combat}
+
+No travel while the party is in combat
+
+### bool travel_blocked_indoors = false {#prop-travel-blocked-indoors}
+
+No travel from inside an interior (a building, a cave)
+
+### bool travel_blocked_mounted = false {#prop-travel-blocked-mounted}
+
+No travel while mounted; off: the party gets off its mounts and travels
+
+### bool travel_advances_clock = false {#prop-travel-advances-clock}
+
+A trip moves the clock of the game on by its travel time (the minutes of a route; free trips by the kilometre)
+
+### float travel_fade_seconds = 0.4 {#prop-travel-fade-seconds}
+
+The real seconds the screen takes to go dark, and again to come back (a trip in the same world)
+
+### bool travel_notice = true {#prop-travel-notice}
+
+Show a message ("Travelled to Goldshire") when the party arrives
 
 *Save/Load Rules*
 

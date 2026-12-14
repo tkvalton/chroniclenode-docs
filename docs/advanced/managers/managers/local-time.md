@@ -28,7 +28,7 @@ along it is (its time left is multiplied by old / new; at 0 it is paused), so a 
 
 time with Effect.follows_local_time off.
 
-It is per thing, so it works in multiplayer the same way: no global state but the list of time zones (for the projectiles and the effects that are not on an entity) and the rule that blends the sources.
+It is per thing, so it works in multiplayer the same way: no global state but the list of time zones (for the projectiles and the effects that are not on an entity) and the rule that blends the sources. Gameplay Config &gt; General &gt; Time &gt; Local time effects (on by default) turns the Time Dilation and Time Zone effects off (effects_enabled); a source of your own code still works.
 
 ## Variables
 
@@ -57,6 +57,7 @@ It is per thing, so it works in multiplayer the same way: no global state but th
 | `bool` | [is_tracking_timer](#method-is-tracking-timer)( `timer: Timer` ) |
 | `void` | [release_timer](#method-release-timer)( `timer: Timer` ) *static* |
 | `Tween` | [track_tween](#method-track-tween)( `tween: Tween, channel: int = Channel.ANIMATION` ) |
+| `bool` | [effects_enabled](#method-effects-enabled)() *static* |
 | `void` | [add_zone](#method-add-zone)( `zone: Zone` ) *static* |
 | `void` | [remove_zone](#method-remove-zone)( `key: StringName` ) *static* |
 | `Zone` | [get_zone](#method-get-zone)( `key: StringName` ) *static* |
@@ -93,6 +94,7 @@ What a source changes
 - `int` **ALL_CHANNELS** = `31` - All five channels
 - `Array[int]` **CHANNELS** = `[Channel.MOVEMENT, Channel.ANIMATION, Channel.ACTIONS, Channel.VFX, Channel.T...` - The channels, one by one
 - `float` **MAX_FACTOR** = `3.0` - The fastest a local time runs (a haste of time): 3 times as fast. Faster, a step of movement gets long enough to skip through thin walls, the animations blur and a 10 s buff is gone in 2 s
+- `StringName` **EFFECTS_SWITCH** = `&"local_time_effects"` - The switch of Gameplay Config &gt; General &gt; Time that turns the local time effects (Time Dilation, Time Zone) on or off
 - `StringName` **TIMER_OWNER_META** = `&"local_time_owner"` - The metas of a tracked timer: who tracks it, its channel, the factor its times are counted at now, and whether it waits at 0
 - `StringName` **TIMER_CHANNEL_META** = `&"local_time_channel"`
 - `StringName` **TIMER_FACTOR_META** = `&"local_time_factor"`
@@ -174,6 +176,10 @@ Forgets a timer's local time (the ChronoManager calls it when a pooled timer com
 ### Tween track_tween( tween: Tween, channel: int = Channel.ANIMATION ) {#method-track-tween}
 
 Runs a tween at the factor of `channel` (Tween.set_speed_scale). Gives the tween back
+
+### bool effects_enabled() {#method-effects-enabled}
+
+Do the local time effects (Time Dilation, Time Zone) change time? Gameplay Config &gt; General &gt; Time &gt; Local time effects; on when the config has no such field
 
 ### void add_zone( zone: Zone ) {#method-add-zone}
 

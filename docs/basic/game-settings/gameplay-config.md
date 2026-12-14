@@ -129,6 +129,21 @@ How the walk and run animations follow the speed of an entity.
 |---|---|---|
 | **Locomotion follows speed** | The walk and run animations play at the movement speed: a slowed entity walks slower and a hasted one faster, so the feet slide less. Kept between 0.5x and 1.5x (beyond that the feet slide again); swimming and flying keep their own speed. Off = the walk plays at its own speed whatever the speed. A Time Dilation or a Time Zone (slower or faster) changes the walk either way | on |
 
+### Time
+
+Which ways of changing time the game allows. The first five are the kinds of the global time scale: they change the time of the whole game. In an online game one player cannot stop or slow everyone's world, so turn them off there. With a kind off, whatever asks for it (an effect, an event action, a menu) goes on as if time were normal, and nothing waits for it. The last one is the local time effects: they change only what they touch, so they work online.
+
+| Field | What it does | Default |
+|---|---|---|
+| **Pause stops time** | The pause menu and the popups that pause stop the world. Off = they open over a running world: the world, the clock and its sounds go on, and the player's gameplay input is still off while they are open | on |
+| **Story slows time** | Events and cutscenes may slow or stop the whole game (the Time Scale event action, **Try it** of [Time Styles](/basic/types-and-groups/time-styles)). Off = the action goes straight on and the game does not slow; Try it plays nothing and says so | on |
+| **Gameplay slows time** | Effects may slow the whole game (the Time Scale effect: bullet time). Off = they do nothing, and the Effects editor says so on the effect | on |
+| **Hit-stop slows time** | Hit-stops may freeze the whole game for a moment. Off = none | on |
+| **Interface slows time** | Windows and a slow pause style may slow the whole game. Off = none | on |
+| **Local time effects** | The [Time Dilation](/advanced/abilities-and-effects/effects-status-and-control/time-dilation-effect) and [Time Zone](/advanced/abilities-and-effects/effects-area/time-zone-effect) effects change the own time of what they touch (slower, stopped or faster). Off = they change no one's time (a Time Zone still plays its look and child effects), and the Effects editor says so on them | on |
+
+The Time Styles tab names the kinds that are off above the settings of a style.
+
 ### Ground marks
 
 Footprints and the other [marks on the ground](/basic/world/ground-weather#marks-on-the-ground).
