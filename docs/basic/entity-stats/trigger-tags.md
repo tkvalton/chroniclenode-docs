@@ -48,12 +48,12 @@ What a **creature** does when this trigger fires on it, beyond the floating text
 | **Slot name** | The name of the voice folder and of the animation entry. Empty = the tag in snake_case (`critical strike` becomes `critical_strike`). Change it only when you have to: voices and animation maps that use the old name stop finding it |
 | **If a creature has none, use** | The slot of **another trigger** to use when a creature has no voice call or animation for this one: *Parry* uses *Dodge* |
 | **Sound at the target** | A sound played where the hit lands when the trigger fires (the clang of a parry), **the same for everyone**. The voice call is each creature's own; a trigger can have either or both |
-| **Hit-stop** | The hit freezes for a moment when the trigger fires: a [time style](/basic/types-and-groups/time-styles) (a preset such as *Hit-stop light*, or numbers of its own). None = no hit-stop. Whose hits count, and how often, is in [Gameplay Config > Combat > Hit-stop](/basic/game-settings/gameplay-combat#hit-stop) |
+| **Hit-stop** | The hit freezes for a moment when the trigger fires: a [time style](/basic/types-and-groups/time-styles) (a preset such as *Hit-stop light*, or numbers of its own). None = no hit-stop. By default it counts only when **the player** makes the trigger happen: the player's critical strike, the player's parry, not an enemy's. Whose hits count, and how often, is in [Gameplay Config > Combat > Hit-stop](/basic/game-settings/gameplay-combat#hit-stop) |
 | **Hit-stop where** | What it freezes: **Default** (as the Gameplay Config says), the **whole world**, or **only the fighters** (the attacker and the target) |
 
 Who reacts: a trigger that fired on the **target** of a hit (a dodge, a parry, a block) makes the target react; a trigger the **attacker** rolled (a critical strike) makes the attacker react, and its sound plays at the target. A call plays at most once every half second per trigger. A **block** (a mitigate trigger with its own animation) replaces the hit reaction.
 
-The template's *Dodge*, *Parry*, *Block* and *Critical Strike* have a voice call (slots `dodge`, `parry` (falls back to dodge), `block`, `crit`). They keep their older Presentation animations. *Critical Strike* also has the hit-stop *Hit-stop light*.
+The template's *Dodge*, *Parry*, *Block* and *Critical Strike* have a voice call (slots `dodge`, `parry` (falls back to dodge), `block`, `crit`). They keep their older Presentation animations. *Critical Strike* also has the hit-stop *Hit-stop light*, and *Parry* has *Hit-stop heavy*.
 
 ## Forcing
 

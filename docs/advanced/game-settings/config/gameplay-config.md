@@ -436,9 +436,9 @@ What happens to the current value of a pool when its maximum changes How the dif
 
 Whose hits make a hit-stop (Hit-stop)
 
-- **PLAYER_HITS** = `0` - Only the hits of the character the player controls
-- **PLAYER_HITS_AND_HURTS** = `1` - Those, and the hits aimed at that character (taken, parried, dodged)
-- **NEAR_CAMERA** = `2` - Any hit within the camera radius, whoever deals it
+- **PLAYER_HITS** = `0` - Only the hits of the character the player controls: its kills, its heavy hits and its own trigger tags (critical strike)
+- **PLAYER_HITS_AND_HURTS** = `1` - Those, the heavy hits it takes, and its own parry, block or dodge. Not the trigger tags of others (an NPC's critical strike)
+- **NEAR_CAMERA** = `2` - Any hit and any trigger tag within the camera radius, whoever deals it
 
 ### enum HitStopWhere {#enum-hitstopwhere}
 
@@ -1583,7 +1583,7 @@ A hit freezes the game (or the two fighters) for a moment, so it feels heavy: th
 
 ### HitStopHits hit_stop_whose_hits = HitStopHits.PLAYER_HITS_AND_HURTS {#prop-hit-stop-whose-hits}
 
-Whose hits count: only the player's hits, the player's hits and hurts (also the hits aimed at the player: taken, parried, dodged), or any hit near the camera
+Whose hits count: only the player's hits, the player's hits and hurts (also a heavy hit the player takes, and the player's own parry, block or dodge), or any hit near the camera. With the first two a trigger tag counts only when it is the player's own: an NPC's critical strike on the player, or an NPC that parries, makes none by its tag
 
 ### float hit_stop_camera_radius = 30.0 {#prop-hit-stop-camera-radius}
 

@@ -68,13 +68,23 @@ A **hit-stop** is a very short freeze at the moment a hit lands. It makes a hit 
 | Field | What it does | Default |
 |---|---|---|
 | **On** | Hits may make hit-stops | on |
-| **Whose hits** | **The player's hits**, **the player's hits and hurts** (also the hits aimed at the player: taken, parried, dodged), or **any hit near the camera**. The player is the character you control: a companion that the AI plays does not count | The player's hits and hurts |
+| **Whose hits** | **The player's hits**, **the player's hits and hurts** (also the heavy hits the player takes, and the player's own parry, block or dodge), or **any hit near the camera**. See [below](#whose-hits-count). The player is the character you control: a companion that the AI plays does not count | The player's hits and hurts |
 | **Camera radius** | For *Near the camera*: how many metres from the camera a fighter counts as near. With *Only the fighters* it is the distance to the nearest member of the party | `30` |
 | **Where** | What freezes. **Whole world**: the whole game. **Only the fighters**: the attacker and the target stop moving and animating, and so do the effects on them, while the world goes on; their buffs, cooldowns and casts keep running | Whole world |
 | **Minimum gap** | The least seconds between the end of a hit-stop and the next one, so a fast fight does not stutter. With *Only the fighters* it counts for each fighter on its own | `0.15` |
 | **On a kill** and its **style** | A hit that kills its target. The style is a [time style](/basic/types-and-groups/time-styles): how slow, how long, how it eases back. None = the preset *Kill* | on |
 | **On a heavy hit**, **from (% of health)** and its **style** | A hit that takes at least that share of the target's maximum health. None = the preset *Hit-stop heavy* | on, `25` |
 | **When the player is hurt badly** and its **style** | A hit that takes that same share of the player's own health. None = the preset *Hit-stop heavy* | on |
+
+#### Whose hits count
+
+| Whose hits | Kills and heavy hits | The player hurt badly | Trigger tags with a hit-stop |
+|---|---|---|---|
+| **The player's hits** | the player's | no | the player's own critical strike |
+| **The player's hits and hurts** | the player's | yes | the player's own critical strike, parry, block or dodge |
+| **Near the camera** | anyone's | yes | everyone's |
+
+So by default an enemy's critical strike on the player does not freeze the game because it is a critical strike, only when it takes enough health to hurt the player badly. An enemy that parries the player's hit freezes nothing, and neither does a fight between NPCs.
 
 ::: tip Online games
 Pick **Only the fighters**: one player's hit cannot stop everyone's world.

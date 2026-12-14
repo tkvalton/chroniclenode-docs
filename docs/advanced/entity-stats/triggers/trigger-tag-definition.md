@@ -133,7 +133,7 @@ A sound played at the target when the trigger fires (the clang of a parry), the 
 
 ### TimeStyle hit_stop {#prop-hit-stop}
 
-The hit freezes for a moment when the trigger fires (a critical strike): a preset of Types &amp; Groups &gt; Time Styles or a style of its own. None = no hit-stop. Whose hits count and how often is in Gameplay Config &gt; Combat &gt; Hit-stop
+The hit freezes for a moment when the trigger fires (a critical strike): a preset of Types &amp; Groups &gt; Time Styles or a style of its own. None = no hit-stop. By default it counts only when the player makes the trigger happen; whose hits count and how often is in Gameplay Config &gt; Combat &gt; Hit-stop
 
 ### HitStopWhere hit_stop_where = HitStopWhere.DEFAULT {#prop-hit-stop-where}
 
