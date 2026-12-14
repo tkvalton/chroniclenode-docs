@@ -1115,6 +1115,12 @@ export const groups = [
         "file": "runtime_classes/combat/effect_instance_pool.gd"
       },
       {
+        "name": "EffectPhysicsTicker",
+        "base": "Node",
+        "path": "addons\\chroniclenode\\runtime_classes\\entity\\abilities\\effects\\effect_physics_ticker.gd",
+        "file": "runtime_classes/entity/abilities/effects/effect_physics_ticker.gd"
+      },
+      {
         "name": "EffectsComponent",
         "base": "RefCounted",
         "path": "addons\\chroniclenode\\runtime_classes\\entity\\components\\effects_component.gd",

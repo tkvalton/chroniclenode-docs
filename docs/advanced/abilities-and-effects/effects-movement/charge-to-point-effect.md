@@ -4,7 +4,7 @@
 
 **Inherits:** [MoveToPointEffect](/advanced/abilities-and-effects/effects-base/move-to-point-effect) < [CompositeEffect](/advanced/abilities-and-effects/effects-composite/composite-effect) < [Effect](/advanced/abilities-and-effects/effects-base/effect) < [DatabaseResource](/advanced/data-and-database/database-classes/database-resource) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-ChargeToPointEffect: Straight-line ground charge to a target position or entity Self-contained movement — drives the entity each physics tick via move_and_slide() for proper collision detection along the charge path. Duration is derived from distance/speed so the charge feels consistent regardless of range.
+ChargeToPointEffect: Straight-line ground charge to a target position or entity Self-contained movement — drives the entity each physics tick via move_and_slide() for proper collision detection along the charge path. Duration is derived from distance/speed so the charge feels consistent regardless of range. It moves in the physics frames (an EffectPhysicsTicker), on game time: in slow motion it moves at the scale (and ends with its game-time timer), and it waits while the game is stopped.
 
 ## Description
 

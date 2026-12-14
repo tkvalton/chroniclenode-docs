@@ -13,6 +13,7 @@ What the player's camera does besides following: the LOOK of the screen (tint, v
 | `CameraLook` | [current](#var-current) |  |
 | `Camera3D` | [camera](#var-camera) |  |
 | `float` | [base_fov](#var-base-fov) | `75.0` |
+| `bool` | [follows_slow_motion](#var-follows-slow-motion) | `false` |
 
 ## Methods
 
@@ -59,6 +60,10 @@ The camera that the shake and the field of view move
 ### float base_fov = 75.0 {#var-base-fov}
 
 The field of view the camera logic set (the player's offset and the kicks come on top)
+
+### bool follows_slow_motion = false {#var-follows-slow-motion}
+
+The looks and the shake slow with slow motion (game time). False (the default): they run on play time, like the camera (CameraLogic.follows_slow_motion sets it)
 
 ## Method descriptions
 

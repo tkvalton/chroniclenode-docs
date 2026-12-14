@@ -1274,7 +1274,7 @@ What the movement is multiplied by now (wading is slower, swimming too): 1 when 
 
 ### void suspend_movement_claims( seconds: float ) {#method-suspend-movement-claims}
 
-Ignores every movement claim for a moment (the leap out of the water must not be pulled back in at once)
+Ignores every movement claim for a moment (the leap out of the water must not be pulled back in at once). Game time: in slow motion the moment stretches with the leap
 
 ### void leap_out_of_water() {#method-leap-out-of-water}
 

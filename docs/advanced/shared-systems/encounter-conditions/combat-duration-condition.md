@@ -43,7 +43,7 @@ The time in combat to compare with, in seconds
 
 ### float combat_start_time = 0.0 {#var-combat-start-time}
 
-Track when combat started (set by Encounter)
+Track when combat started (set by Encounter): a time stamp of game time (TimeScale.game_seconds)
 
 ## Method descriptions
 

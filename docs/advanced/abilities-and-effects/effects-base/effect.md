@@ -54,6 +54,7 @@ The Effect class also manages its lifecycle, including initialization, applicati
 | | |
 |---|---|
 | `void` | [process_before_start](#method-process-before-start)( `_effect_instance: EffectInstance` ) |
+| `int` | [get_duration_clock](#method-get-duration-clock)() |
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `_effect_instance: EffectInstance` ) |
 | `void` | [restore_after_load](#method-restore-after-load)( `effect_instance: EffectInstance` ) |
 | `bool` | [is_one_off_application](#method-is-one-off-application)() |
@@ -240,6 +241,10 @@ Played in place of the main VFX when the hit or heal of this effect is a critica
 ### void process_before_start( _effect_instance: EffectInstance ) {#method-process-before-start}
 
 Performs final processing before starting the effect (should be overridden in child classes)
+
+### int get_duration_clock() {#method-get-duration-clock}
+
+The clock the effect's duration counts in (TimeScale.Clock): GAME by default, so it slows and stops with the world. An effect whose duration is real seconds of play (a bullet time that lasts 4 s of the player's time, not 13 at a scale of 0.3) overrides this with TimeScale.Clock.PLAY. Ticks stay on game time
 
 ### void specific_effect_logic( _effect_instance: EffectInstance ) {#method-specific-effect-logic}
 

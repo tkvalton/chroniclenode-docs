@@ -55,6 +55,8 @@ Not managers, but used the same way from anywhere: the [`Database`](/advanced/da
 | [SfxCache](/advanced/managers/managers/sfx-cache) | The loaded gameplay sounds (abilities, footsteps, voices), taken out of AudioManager. |
 | [SfxPlayerPool](/advanced/managers/managers/sfx-player-pool) | The pools of players of the sound effects, taken out of AudioManager: 3D players for sounds at a place (hits, footsteps, voices), 2D players for sounds from nowhere and a few players of the interface bus. |
 | [SoundLayers](/advanced/managers/managers/sound-layers) | Who decides what music and ambience play: layers lie one over the other, and the highest layer that has something for a channel wins, for music and for ambience on their own: WORLD (what the world says) &lt; ZONE (the place the party is in) &lt; WEATHER (the weather that is on) &lt; SHELTER (the shelter the camera is in, the rain on its roof) &lt; ENCOUNTER (the fight the party is in, combat music only) &lt; EVENT (an event that plays a track) &lt; MENU (the music of a menu: the main menu, character creation, the loading screen, the pause menu; Gameplay Config &gt; Audio). |
+| [TimeScale](/advanced/managers/managers/time-scale) | The time scale of the game: the requests that slow or stop time, how they combine, and the three clocks. |
+| [TimeScaleBlend](/advanced/managers/managers/time-scale-blend) | How the requests of the time scale that count make one scale: **the slowest wins** (two slow motions of 0.5 give 0.5, not 0.25), so no mix of requests can freeze the game by accident. |
 <!-- /classes -->
 
 ### Save and load

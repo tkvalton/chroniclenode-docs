@@ -4,7 +4,7 @@
 
 **Inherits:** [MoveToPointEffect](/advanced/abilities-and-effects/effects-base/move-to-point-effect) < [CompositeEffect](/advanced/abilities-and-effects/effects-composite/composite-effect) < [Effect](/advanced/abilities-and-effects/effects-base/effect) < [DatabaseResource](/advanced/data-and-database/database-classes/database-resource) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-JumpToPointEffect: Direct CharacterBody3D movement along arc path
+JumpToPointEffect: Direct CharacterBody3D movement along arc path. The arc moves on game time (an EffectPhysicsTicker adds up the physics deltas): it slows with slow motion and waits while the game is stopped, and lands when the game-time completion timer ends.
 
 ## Properties
 

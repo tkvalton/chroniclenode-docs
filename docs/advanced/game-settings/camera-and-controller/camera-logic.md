@@ -38,6 +38,7 @@ Child classes:
 | `bool` | [shake_on_big_hit](#prop-shake-on-big-hit) | `false` |
 | `float` | [big_hit_min_percent](#prop-big-hit-min-percent) | `15.0` |
 | `float` | [big_hit_shake_amount](#prop-big-hit-shake-amount) | `0.4` |
+| `bool` | [follows_slow_motion](#prop-follows-slow-motion) | `false` |
 | `float` | [zoom_min](#prop-zoom-min) | `3.0` |
 | `float` | [zoom_max](#prop-zoom-max) | `10.0` |
 | `float` | [zoom_speed](#prop-zoom-speed) | `2.0` |
@@ -63,6 +64,8 @@ Child classes:
 
 | | |
 |---|---|
+| `float` | [camera_delta](#method-camera-delta)( `game_delta: float` ) |
+| `Tween` | [camera_tween](#method-camera-tween)( `node: Node` ) |
 | `void` | [initialize](#method-initialize)( `p_system_hub: GameHost.SystemHub` ) |
 | `void` | [bind_lock_source](#method-bind-lock-source)( `player: Variant` ) |
 | `void` | [unbind_lock_source](#method-unbind-lock-source)() |
@@ -159,6 +162,12 @@ A hit shakes the camera when it takes at least this many percent of the characte
 
 How hard a big hit shakes (0 to 1)
 
+*Time*
+
+### bool follows_slow_motion = false {#prop-follows-slow-motion}
+
+The camera slows with slow motion: its follow, zoom, pans, screen looks and shake run on game time (the old feel). Off (the default): they run on play time, so the camera keeps up in slow motion and keeps shaking through a hit-stop; it stops only while the game is paused
+
 *Zoom*
 
 ### float zoom_min = 3.0 {#prop-zoom-min}
@@ -230,6 +239,14 @@ Target lock state
 The target the player has locked, if any.
 
 ## Method descriptions
+
+### float camera_delta( game_delta: float ) {#method-camera-delta}
+
+The seconds the camera moves by this frame: play time (TimeScale.play_delta), or the frame's game delta when it follows slow motion
+
+### Tween camera_tween( node: Node ) {#method-camera-tween}
+
+A tween of the camera (a pan): on play time, or on game time when the camera follows slow motion
 
 ### void initialize( p_system_hub: GameHost.SystemHub ) {#method-initialize}
 

@@ -17,6 +17,7 @@ This class is designed to work with CombatSystem's encounter management. CombatS
 | `String` | [encounter_id](#var-encounter-id) |  |
 | `Array[Entity]` | [participants](#var-participants) | `[]` |
 | `float` | [start_time](#var-start-time) |  |
+| `float` | [game_start_seconds](#var-game-start-seconds) |  |
 | `bool` | [is_active](#var-is-active) | `false` |
 | `Array[CombatEvent]` | [events](#var-events) | `[]` |
 | `Vector3` | [encounter_center](#var-encounter-center) |  |
@@ -45,6 +46,7 @@ This class is designed to work with CombatSystem's encounter management. CombatS
 | `Array[Entity]` | [get_allies_of_entity](#method-get-allies-of-entity)( `entity: Entity` ) |
 | `Array[Entity]` | [get_enemies_of_entity](#method-get-enemies-of-entity)( `entity: Entity` ) |
 | `float` | [get_encounter_duration](#method-get-encounter-duration)() |
+| `float` | [get_game_duration](#method-get-game-duration)() |
 | `String` | [get_encounter_duration_formatted](#method-get-encounter-duration-formatted)() |
 | `bool` | [has_been_running_longer_than](#method-has-been-running-longer-than)( `seconds: float` ) |
 | `int` | [get_participant_count](#method-get-participant-count)() |
@@ -94,6 +96,10 @@ All entities currently participating in this encounter
 ### float start_time {#var-start-time}
 
 When this encounter started (unix timestamp)
+
+### float game_start_seconds {#var-game-start-seconds}
+
+When the encounter started in game time (TimeScale.game_seconds): what its duration counts from, so a pause does not count. start_time stays the wall clock (the log)
 
 ### bool is_active = false {#var-is-active}
 
@@ -188,6 +194,10 @@ Get all enemies of a specific entity within this encounter
 ### float get_encounter_duration() {#method-get-encounter-duration}
 
 Get encounter duration in seconds
+
+### float get_game_duration() {#method-get-game-duration}
+
+Seconds of game time since the encounter started (also after it ended: the combat log's duration)
 
 ### String get_encounter_duration_formatted() {#method-get-encounter-duration-formatted}
 

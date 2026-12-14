@@ -291,7 +291,7 @@ The velocity the direct input asks for.
 
 ### void process_physics( delta: float ) {#method-process-physics}
 
-Moves the entity one physics step (the path, the follow or the direct input).
+Moves the entity one physics step (the path, the follow or the direct input). Nothing while time is stopped (a delta of 0: move_and_slide divides by it, Godot #108879)
 
 ### Vector3 get_steer_heading() {#method-get-steer-heading}
 

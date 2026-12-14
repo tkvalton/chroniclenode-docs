@@ -586,7 +586,7 @@ Play SFX by category/type globally (varied as its list, else its category's row;
 
 ### void update_entity_sfx_time_scale( time_scale: float ) {#method-update-entity-sfx-time-scale}
 
-Update pitch scale for time scaling: each sound of the entities and the world plays at its own pitch (the one it was played with, varied or not) times the time scale; 0 pauses them
+Update pitch scale for time scaling: each sound of the entities and the world plays at its own pitch (the one it was played with, varied or not) times the time scale; 0 pauses them. The ChronoManager calls it with the factor of its time scale's sounds rule (the scale, never below TimeScale.MIN_SOUND_PITCH; 1 for a hit-stop that keeps the sounds; 0 for a pause). A sound that starts later gets the same factor from the pool (SfxPlayerPool.time_factor)
 
 ### void stop_all_audio() {#method-stop-all-audio}
 

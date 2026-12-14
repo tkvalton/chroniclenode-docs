@@ -196,7 +196,7 @@ Plays a sound stream where this object is (doors and containers use this name). 
 
 ### bool play_selection_stream( selection: SFXSelection, stream: AudioStream, volume_modifier: float = 0.0 ) {#method-play-selection-stream}
 
-Plays the file a sound selection already picked where this object is (doors, chests, switches, traps, the on-cast sound of an ability), at the selection's volume (plus `volume_modifier`) and pitch, varied as the selection (its own variation, else its list's, else the row of its kind). Its reach is play_sound_stream's. With no selection: the stream at `volume_modifier` dB and pitch 1, exactly as given
+Plays the file a sound selection already picked where this object is (doors, chests, switches, traps, the on-cast sound of an ability), at the selection's volume (plus `volume_modifier`), pitch and reach (`max_distance`, `unit_size`), varied as the selection (its own variation, else its list's, else the row of its kind). With no selection: the stream at `volume_modifier` dB and pitch 1, exactly as given, with play_sound_stream's reach (20 m, unit size 10)
 
 ### bool play_effect( sound: AudioStream, exclusive: bool = false, volume_db: float = 0.0, pitch_scale: float = 1.0, max_distance: float = 20.0, unit_size: float = 10.0, variation: SoundVariation = null, kind: String = "", list_key: String = "" ) {#method-play-effect}
 

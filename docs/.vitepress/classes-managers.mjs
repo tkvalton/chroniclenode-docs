@@ -99,6 +99,18 @@ export const groups = [
         "base": "RefCounted",
         "path": "addons\\chroniclenode\\runtime_classes\\system_managers\\sound_layers.gd",
         "file": "runtime_classes/system_managers/sound_layers.gd"
+      },
+      {
+        "name": "TimeScale",
+        "base": "RefCounted",
+        "path": "addons\\chroniclenode\\runtime_classes\\system_managers\\time_scale.gd",
+        "file": "runtime_classes/system_managers/time_scale.gd"
+      },
+      {
+        "name": "TimeScaleBlend",
+        "base": "RefCounted",
+        "path": "addons\\chroniclenode\\runtime_classes\\system_managers\\time_scale_blend.gd",
+        "file": "runtime_classes/system_managers/time_scale_blend.gd"
       }
     ]
   },

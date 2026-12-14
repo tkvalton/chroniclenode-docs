@@ -45,7 +45,7 @@ A full-screen root Control left at the default STOP swallows every world click. 
 | `void` | [hide_subtitle](#method-hide-subtitle)() |
 | `void` | [setup_window_interfaces](#method-setup-window-interfaces)( `system_hub: GameHost.SystemHub` ) |
 | `void` | [in_game_ui_connect_signals](#method-in-game-ui-connect-signals)( `system_hub: GameHost.SystemHub` ) |
-| `void` | [handle_pause_state_change](#method-handle-pause-state-change)( `paused: bool` ) |
+| `void` | [handle_pause_state_change](#method-handle-pause-state-change)( `_paused: bool` ) |
 | `void` | [set_ui_scale](#method-set-ui-scale)( `ui_scale: float` ) |
 | `void` | [show_hud](#method-show-hud)( `value: bool` ) |
 | `void` | [toggle_panel](#method-toggle-panel)( `panel_name: String` ) |
@@ -131,9 +131,9 @@ Set up the array of window interfaces
 
 Connects necessary signals
 
-### void handle_pause_state_change( paused: bool ) {#method-handle-pause-state-change}
+### void handle_pause_state_change( _paused: bool ) {#method-handle-pause-state-change}
 
-Handles changes in menu pause state
+Handles changes in menu pause state: the in-game menu shows while it is open (the hub's menu_open, apart from whether time is stopped), not for a popup that pauses
 
 ### void set_ui_scale( ui_scale: float ) {#method-set-ui-scale}
 
