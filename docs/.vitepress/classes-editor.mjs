@@ -1913,6 +1913,12 @@ export const groups = [
         "file": "editor_components/controls/config_fields/text_field.gd"
       },
       {
+        "name": "TimeStyleField",
+        "base": "ConfigField",
+        "path": "addons\\chroniclenode\\editor_components\\controls\\config_fields\\time_style_field.gd",
+        "file": "editor_components/controls/config_fields/time_style_field.gd"
+      },
+      {
         "name": "ToggleField",
         "base": "ConfigField",
         "path": "addons\\chroniclenode\\editor_components\\controls\\config_fields\\toggle_field.gd",
@@ -2109,6 +2115,12 @@ export const groups = [
         "base": "RefCounted",
         "path": "addons\\chroniclenode\\editor_components\\utility\\texture_streaming_scan.gd",
         "file": "editor_components/utility/texture_streaming_scan.gd"
+      },
+      {
+        "name": "TimeStyleDebugger",
+        "base": "EditorDebuggerPlugin",
+        "path": "addons\\chroniclenode\\editor_components\\utility\\time_style_debugger.gd",
+        "file": "editor_components/utility/time_style_debugger.gd"
       },
       {
         "name": "ToolbarIcons",

@@ -58,6 +58,7 @@ PAUSE HANDLING: The game clock runs on game time: it slows with slow motion and 
 
 | | |
 |---|---|
+| `bool` | [try_style](#method-try-style)( `options: Dictionary` ) |
 | `void` | [initialize](#method-initialize)( `hub: GameHost.SystemHub` ) |
 | `void` | [step](#method-step)( `delta: float, real_delta: float` ) |
 | `float` | [get_real_seconds](#method-get-real-seconds)() |
@@ -184,6 +185,10 @@ The hub of the game systems.
 ========== TIMER POOL STORAGE ========== Array of available timers
 
 ## Method descriptions
+
+### bool try_style( options: Dictionary ) {#method-try-style}
+
+Plays a time style tried from the editor (the fields of TimeStyles.try_options) as a Story pulse with the key TimeStyles.TRY_KEY. False when it was refused
 
 ### void initialize( hub: GameHost.SystemHub ) {#method-initialize}
 

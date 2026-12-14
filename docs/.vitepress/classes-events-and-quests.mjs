@@ -963,6 +963,12 @@ export const groups = [
         "base": "EventAction",
         "path": "addons\\chroniclenode\\data_classes\\events\\event_actions\\enviromental\\spawn_enviromental_effect_action.gd",
         "file": "data_classes/events/event_actions/enviromental/spawn_enviromental_effect_action.gd"
+      },
+      {
+        "name": "TimeScaleAction",
+        "base": "EventAction",
+        "path": "addons\\chroniclenode\\data_classes\\events\\event_actions\\enviromental\\time_scale_action.gd",
+        "file": "data_classes/events/event_actions/enviromental/time_scale_action.gd"
       }
     ]
   },

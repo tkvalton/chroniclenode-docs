@@ -677,6 +677,12 @@ export const groups = [
         "file": "data_classes/conditions/general/switch_state_condition.gd"
       },
       {
+        "name": "TimeScaleCondition",
+        "base": "Condition",
+        "path": "addons\\chroniclenode\\data_classes\\conditions\\general\\time_scale_condition.gd",
+        "file": "data_classes/conditions/general/time_scale_condition.gd"
+      },
+      {
         "name": "TriggerAreaPresenceCondition",
         "base": "Condition",
         "path": "addons\\chroniclenode\\data_classes\\conditions\\general\\trigger_area_entity_presence_condition.gd",
@@ -885,6 +891,24 @@ export const groups = [
         "base": "PickStyle",
         "path": "addons\\chroniclenode\\data_classes\\random_styles\\pick\\weighted_pick.gd",
         "file": "data_classes/random_styles/pick/weighted_pick.gd"
+      }
+    ]
+  },
+  {
+    "text": "Time styles",
+    "slug": "time-styles",
+    "classes": [
+      {
+        "name": "TimeStyle",
+        "base": "DatabaseResource",
+        "path": "addons\\chroniclenode\\data_classes\\time_styles\\time_style.gd",
+        "file": "data_classes/time_styles/time_style.gd"
+      },
+      {
+        "name": "TimeStyles",
+        "base": "RefCounted",
+        "path": "addons\\chroniclenode\\data_classes\\time_styles\\time_styles.gd",
+        "file": "data_classes/time_styles/time_styles.gd"
       }
     ]
   },

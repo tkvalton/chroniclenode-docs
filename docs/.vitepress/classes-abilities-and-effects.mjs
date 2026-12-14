@@ -959,6 +959,12 @@ export const groups = [
         "file": "data_classes/effects/status_and_control/effect_threat.gd"
       },
       {
+        "name": "TimeScaleEffect",
+        "base": "Effect",
+        "path": "addons\\chroniclenode\\data_classes\\effects\\status_and_control\\effect_time_scale.gd",
+        "file": "data_classes/effects/status_and_control/effect_time_scale.gd"
+      },
+      {
         "name": "WaterBreathingEffect",
         "base": "Effect",
         "path": "addons\\chroniclenode\\data_classes\\effects\\status_and_control\\effect_water_breathing.gd",

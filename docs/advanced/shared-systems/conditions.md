@@ -196,5 +196,6 @@ func get_entity_description() -> String:
 | [RandomChanceCondition](/advanced/shared-systems/general-conditions/random-chance-condition) | Checks if a random roll succeeds, with a chance from 0 to 1 (0.25 = 25 %). |
 | [ShelteredCondition](/advanced/shared-systems/general-conditions/sheltered-condition) | Checks whether the party's view is inside a shelter (a ShelterVolume): "the party is under a roof" lets a camp be made, "the party is in the open" starts a storm quest. |
 | [SwitchStateCondition](/advanced/shared-systems/general-conditions/switch-state-condition) | Check if a switch is in the desired state Evaluates switch-specific conditions like ON/OFF state |
+| [TimeScaleCondition](/advanced/shared-systems/general-conditions/time-scale-condition) | Checks how fast time runs now (the time scale of the ChronoManager): "while bullet time is on, the trap does not fire", "only when time runs normally", "when time is stopped". |
 | [TriggerAreaPresenceCondition](/advanced/shared-systems/general-conditions/trigger-area-presence-condition) | Checks if entities are present in a specific trigger area |
 <!-- /classes -->

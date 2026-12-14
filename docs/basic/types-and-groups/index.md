@@ -10,6 +10,7 @@ Types and groups are the **labels** the rest of ChronicleNode uses to say *what 
 | [Groups](/basic/types-and-groups/groups) | Shared labels for effects, abilities and items | Exclusive effects, shared cooldowns, ammo |
 | [Socket](/basic/types-and-groups/socket) | The kinds of socket equipment has, and of the mods that fit them (gems, runes, attachments ...) | Red, Blue, Rune, Scope |
 | [Random Styles](/basic/types-and-groups/random-styles) | Named presets of how a random roll is made (a true PRD crit, a pity timer for a rare drop, a bark that never repeats) | Chance, pick, value and placement style fields |
+| [Time Styles](/basic/types-and-groups/time-styles) | Named presets of slow motion and stops (a hit-stop, bullet time, a dramatic beat): how slow, how long, the eases and what the sounds do | The Time Scale effect and the Time Scale event action |
 
 Some labels live next to the thing they belong to:
 

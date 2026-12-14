@@ -83,6 +83,7 @@ const SYSTEMS = {
       { text: 'Text tokens', slug: 'text-tokens', dirs: [['runtime_classes/utility/text_tokens.gd', false], ['runtime_classes/utility/effect_text_util.gd', false]] },
       { text: 'Random numbers', slug: 'random-numbers', dirs: [['runtime_classes/utility/random_stream.gd', false]] },
       { text: 'Random styles', slug: 'random-styles', dirs: [['data_classes/random_styles', true]] },
+      { text: 'Time styles', slug: 'time-styles', dirs: [['data_classes/time_styles', true]] },
       {
         text: 'Formulas',
         slug: 'formulas',

@@ -436,6 +436,7 @@ Many editors build their controls **in code** by reflecting over the resource's 
 | [SoundSourceField](/advanced/editor/factory/sound-source-field) | The field of a SoundSource property (the music, the combat music or the ambience of a world, a zone, a weather or an encounter): None, a Track (chosen in the track window of the audio library, with its loop, the pause between plays, the volume and the fade) or an Album (a Music Album or a Combat Music Album of the project). |
 | [SpinDrag](/advanced/editor/factory/spin-drag) | Lets the mouse set a SpinBox: press on its field and drag sideways (2026-11-14, the user: the weapon fields of Equipment Meshes could use dragging). |
 | [TextField](/advanced/editor/factory/text-field) | A text (a String property) in a line. |
+| [TimeStyleField](/advanced/editor/factory/time-style-field) | The one field for a time style (TimeStyle) of a property: the Time Scale effect, the Time Scale event action and any resource with an exported TimeStyle. |
 | [ToggleField](/advanced/editor/factory/toggle-field) | A bool property in a check box. |
 | [Vector2Control](/advanced/editor/factory/vector2-control) | Two spinboxes for Vector2 input with clipboard paste support |
 | [Vector3Control](/advanced/editor/factory/vector3-control) | Three spinboxes for Vector3 input with clipboard paste support |
@@ -475,6 +476,7 @@ Many editors build their controls **in code** by reflecting over the resource's 
 | [SkeletonSceneConverter](/advanced/editor/tools/skeleton-scene-converter) | Converts existing Skeleton3D scenes into GeneralSkeleton, ModularSkeleton, or CustomSkeleton Adds essential attachment points and weapon meshes based on skeleton type |
 | [TerrainSourceImports](/advanced/editor/tools/terrain-source-imports) | The imports of the terrain's source textures, fitted to what the terrain uses. |
 | [TextureStreamingScan](/advanced/editor/tools/texture-streaming-scan) | Godot 4.8 texture streaming for the textures of the in-game 3D objects: which textures the characters, equipment, world assets, terrain and VFX use, whether each is imported normally or as *Texture2D Streamed*, how big it is, and the switch between the two (it rewrites the `.import` file; the editor then reimports it). |
+| [TimeStyleDebugger](/advanced/editor/tools/time-style-debugger) | The editor's side of **Try it** in Types &amp; Groups &gt; Time Styles: sends a time style to the game that runs from the editor (F5, F6, Gameplay Config &gt; Test World) over the editor's debugger connection. |
 | [ToolbarIcons](/advanced/editor/tools/toolbar-icons) | Turns an SVG file into the picture of a toolbar button. |
 | [UsedAssets](/advanced/editor/tools/used-assets) | Which files does the project use? |
 | [WorldSceneValidator](/advanced/editor/tools/world-scene-validator) | Utility class for validating WorldScene context in editor Used by NPC, InteractableObject, and Trigger area to ensure they're in a valid map |

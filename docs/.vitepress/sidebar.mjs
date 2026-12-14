@@ -184,6 +184,7 @@ const basicSystems = [
     ['Groups', 'groups', 'groups'],
     ['Socket', 'socket', 'socket'],
     ['Random Styles', 'random-styles', 'random_styles'],
+    ['Time Styles', 'time-styles', 'time_styles'],
   ]),
   system('Items', 'items', [
     ['Items', 'items', 'items'],
@@ -368,6 +369,7 @@ const advancedShared = {
     sharedSystem('Text tokens', 'text-tokens', ['text-tokens']),
     sharedSystem('Random numbers', 'random-numbers', ['random-numbers']),
     sharedSystem('Random styles', 'random-styles', ['random-styles']),
+    sharedSystem('Time styles', 'time-styles', ['time-styles']),
     sharedSystem('Formulas', 'formulas', ['formulas', 'formula-support', 'diminishing-returns']),
   ],
 }
