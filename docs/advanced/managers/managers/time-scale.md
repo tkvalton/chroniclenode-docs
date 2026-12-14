@@ -10,7 +10,7 @@ The time scale of the game: the requests that slow or stop time, how they combin
 
 **Requests.** Everything that wants time slower or stopped makes a request with a key: the pause menu (`"menu"`), a popup that pauses (`"popup"`), later an effect, an event, a window. A second request with the same key replaces the first, so releasing a key never ends someone else's request. A request has a kind (Kind), a scale (0 to 1), a hold (seconds; 0 = until released) counted in play or game time, an ease in and out (seconds of the same clock), a sounds rule (Sounds) and, for a Story request, "holds off gameplay".
 
-**How they combine.** Any Pause request makes the scale 0 and stops play time (the other requests wait: a bullet time under the menu comes back with the time it had left). A Story request that holds off gameplay keeps the Gameplay and Hit-stop requests out. Of the rest the slowest wins (TimeScaleBlend, which a coder can replace). A hit-stop is one at a time: a new one replaces the live one only if it would end later, and none starts within `hit_stop_gap` of the last.
+**How they combine.** Any Pause request makes the scale 0 and stops play time (the other requests wait: a bullet time under the menu comes back with the time it had left). A Story request that holds off gameplay keeps the Gameplay and Hit-stop requests out. Of the rest the slowest wins (TimeScaleBlend, which a coder can replace). A hit-stop is one at a time: a new one replaces the live one (also while that eases out) only if it would end later, and none starts within `hit_stop_gap` of the last. The hit-stops of a fight are made by the HitStopReactor of the CombatManager (key "hitstop").
 
 **Three clocks.** Game time is the engine's scaled delta (the world: movement, effects, cooldowns, AI). Play time is real seconds that stop while the game is paused (the camera, the requests' own durations, the PLAY clock of ChronoManager). Real time always runs (menus, windows, the HUD's own animations, popups). Timers and tweens on play time (ChronoManager.get_timer with Clock.PLAY, TimeScale.play_tween) wait while the game is paused.
 
@@ -54,6 +54,7 @@ Requests are not saved: a map change, a load and the way back to the main menu c
 | `float` | [get_scale](#method-get-scale)() |
 | `bool` | [is_stopped](#method-is-stopped)() |
 | `bool` | [is_paused](#method-is-paused)() |
+| `bool` | [is_gameplay_held_off](#method-is-gameplay-held-off)() |
 | `float` | [get_real_delta](#method-get-real-delta)() |
 | `float` | [get_play_delta](#method-get-play-delta)() |
 | `float` | [get_game_seconds](#method-get-game-seconds)() |
@@ -152,7 +153,7 @@ How the requests that count make one scale
 
 ### float hit_stop_gap = 0.0 {#var-hit-stop-gap}
 
-Seconds of play time after a hit-stop ends before another may start (0 = none; Gameplay Config &gt; Combat &gt; Hit-stop will set it)
+Seconds of play time after a hit-stop ends before another may start (0 = none; the HitStopReactor sets it from Gameplay Config &gt; Combat &gt; Hit-stop)
 
 ### float game_clock = 0.0 {#var-game-clock}
 
@@ -199,6 +200,10 @@ Is time stopped (0 for any reason)?
 ### bool is_paused() {#method-is-paused}
 
 Does a Pause request live (play time stopped)?
+
+### bool is_gameplay_held_off() {#method-is-gameplay-held-off}
+
+Does a Story request hold off gameplay now (Gameplay and Hit-stop requests do not count while it lives)?
 
 ### float get_real_delta() {#method-get-real-delta}
 

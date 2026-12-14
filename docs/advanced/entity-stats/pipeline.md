@@ -136,6 +136,14 @@ Leech and damage reflection are *reactions* to a resolved hit. [`CombatReactions
 
 A reaction hit has `chain_depth + 1`. The game settings set the longest chain (`CombatOptions.max_reflect_chain`); a hit at that depth does not react again, so two reflecting entities cannot bounce a hit for ever.
 
+## Hit-stops
+
+[`HitStopReactor`](/advanced/entity-stats/combat/hit-stop-reactor) (`combat_manager.hit_stop`) listens to `damage_pipeline_completed` and gives a resolved hit its short freeze: the `hit_stop` of the triggers on the `DamageResult`, a kill, a heavy hit, the player hurt badly ([Gameplay Config > Combat > Hit-stop](/basic/game-settings/gameplay-combat#hit-stop)). It freezes the whole world (a request of [`TimeScale`](/advanced/managers/managers/time-scale)) or only the two fighters (a source of their [`LocalTime`](/advanced/managers/managers/local-time)). It only reacts: it never changes the result. A script can ask for one itself:
+
+```gdscript
+system_hub.combat_manager.hit_stop.play(style, GameplayConfig.HitStopWhere.ONLY_THE_FIGHTERS, attacker, target)
+```
+
 ## Project options
 
 [`CombatOptions`](/advanced/entity-stats/combat/combat-options) reads the game settings once for the pipeline: a minimum damage, whole numbers only, and whether a hit reduced to 0 still counts as a hit. They apply after the defender's phase.

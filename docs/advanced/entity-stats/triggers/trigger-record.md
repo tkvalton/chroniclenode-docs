@@ -30,6 +30,8 @@ Carries what every consumer of a DamageResult / HealingResult needs: the tag tha
 | `bool` | [animation_by_weapon](#var-animation-by-weapon) | `false` |
 | `PackedStringArray` | [slot_chain](#var-slot-chain) | `PackedStringArray()` |
 | `SFXSelection` | [sound](#var-sound) |  |
+| `TimeStyle` | [hit_stop](#var-hit-stop) |  |
+| `int` | [hit_stop_where](#var-hit-stop-where) | `0` |
 
 ## Methods
 
@@ -116,6 +118,14 @@ The creature plays the animation of the slot when it fires, and the slots to try
 ### SFXSelection sound {#var-sound}
 
 A sound played at the target when it fires
+
+### TimeStyle hit_stop {#var-hit-stop}
+
+The hit-stop the hit gives when it fires (null = none) and what it freezes (TriggerTagDefinition.HitStopWhere, 0 = as the Gameplay Config says)
+
+### int hit_stop_where = 0 {#var-hit-stop-where}
+
+*No description yet.*
 
 ## Method descriptions
 

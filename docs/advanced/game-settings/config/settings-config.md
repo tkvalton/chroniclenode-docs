@@ -89,6 +89,7 @@ Class representing the game settings
 | `float` | [saturation](#prop-saturation) | `1.0` |
 | `float` | [field_of_view_offset](#prop-field-of-view-offset) | `0.0` |
 | `float` | [camera_shake](#prop-camera-shake) | `1.0` |
+| `float` | [hit_stop](#prop-hit-stop) | `1.0` |
 | `ScreenEffectsOption` | [screen_effects](#prop-screen-effects) | `ScreenEffectsOption.FULL` |
 | `bool` | [depth_of_field](#prop-depth-of-field) | `true` |
 | `ColourBlindOption` | [colour_blind_mode](#prop-colour-blind-mode) | `ColourBlindOption.NONE` |
@@ -720,6 +721,10 @@ How much wider (or narrower) the camera sees than the game made it, in degrees: 
 ### float camera_shake = 1.0 {#prop-camera-shake}
 
 How much the camera shakes (explosions, hits, quakes): 1 = as the game made it, 0 = not at all
+
+### float hit_stop = 1.0 {#prop-hit-stop}
+
+How long the game (or the two fighters) freezes on a hit, such as a critical strike or a kill: 1 = as the game made it, 0 = not at all. The slow motion of abilities is not changed
 
 ### ScreenEffectsOption screen_effects = ScreenEffectsOption.FULL {#prop-screen-effects}
 

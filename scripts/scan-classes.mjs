@@ -377,6 +377,7 @@ const SYSTEMS = {
           ['runtime_classes/combat/hit_rules.gd', false],
           ['runtime_classes/combat/combat_reactions.gd', false],
           ['runtime_classes/combat/combat_manager.gd', false],
+          ['runtime_classes/combat/hit_stop_reactor.gd', false],
         ],
       },
       { text: 'Runtime', slug: 'runtime', dirs: [['runtime_classes/entity/components/stats', false]] },

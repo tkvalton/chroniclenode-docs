@@ -315,6 +315,11 @@ export const groups = [
         "base": "RefCounted",
         "path": "addons\\chroniclenode\\runtime_classes\\combat\\hit_rules.gd",
         "file": "runtime_classes/combat/hit_rules.gd"
+      },
+      {
+        "name": "HitStopReactor",
+        "base": "Node",
+        "file": "runtime_classes/combat/hit_stop_reactor.gd"
       }
     ]
   },

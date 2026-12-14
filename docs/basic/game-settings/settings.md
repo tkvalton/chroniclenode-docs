@@ -54,7 +54,7 @@ The settings are in tabs. Next to every setting is a **checkbox**: ticked means 
 | **Quality** | Shadow size, shadow quality, mesh level of detail | Medium, Medium, High |
 | **Advanced Graphics** | Resolution scaling (bilinear, FSR 1.0, FSR 2.2) with FSR sharpness; screen-space reflections, ambient occlusion and indirect lighting; SDFGI; glow; volumetric fog | mostly low or off |
 | **Adjustments** | Brightness, contrast and saturation, `0.1` to `2` | `1` |
-| **Camera and Screen** | **Field of view offset** (degrees wider or narrower than the camera of the game, `-30` to `30`), **Camera shake** (`0` to `1`), **Screen effects** (Off, Reduced, Full), **Depth of field** (on/off, in the worlds that have it) and **Colour-blind mode** (None, Protanopia, Deuteranopia, Tritanopia) with its **strength**. See [Camera effects](/basic/world/camera-effects) | `0`, `1`, Full, on, None, `1` |
+| **Camera and Screen** | **Field of view offset** (degrees wider or narrower than the camera of the game, `-30` to `30`), **Camera shake** (`0` to `1`), **Hit-stop** (`0` to `1`: how long the game freezes on a critical strike, a kill or a heavy hit; `0` = never. The slow motion of abilities is not changed), **Screen effects** (Off, Reduced, Full), **Depth of field** (on/off, in the worlds that have it) and **Colour-blind mode** (None, Protanopia, Deuteranopia, Tritanopia) with its **strength**. See [Camera effects](/basic/world/camera-effects) | `0`, `1`, `1`, Full, on, None, `1` |
 
 ### Audio
 

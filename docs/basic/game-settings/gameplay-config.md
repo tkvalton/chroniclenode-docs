@@ -12,7 +12,7 @@ The **Gameplay Config** holds the rules of your game that are not about one thin
 | **Controller** | The type of controller (WASD with mouse, point and click) and its settings | [Controller & Camera](/basic/game-settings/controller-and-camera) |
 | **Camera** | The type of camera (third person, top-down) and its settings | [Controller & Camera](/basic/game-settings/controller-and-camera) |
 | | Leveling, Kill Experience, NPC Level Scaling | [Leveling and experience](/basic/game-settings/leveling-and-experience) |
-| **Combat** | Death & Revival, Threat, Damage Results, Pools | [Combat](/basic/game-settings/gameplay-combat) |
+| **Combat** | Death & Revival, Threat, Damage Results, Pools, Hit-stop | [Combat](/basic/game-settings/gameplay-combat) |
 | | Hit Rules (what can miss, accuracy and evasion, melee and ranged) | [Hit Rules](/basic/game-settings/hit-rules) |
 | **General** | [Quests](/basic/events-and-quests/quests), Fog of War, Map Discovery, Footsteps, Voices, Sound variation, Developer, Save/Load Rules, Breath | [below](#general) |
 | **Items & Inventory** | Item Generation, Inventory Styles, Items and inventory, Durability, Dropped Items | [below](#items-inventory) |
@@ -161,9 +161,9 @@ Which ways of changing time the game allows. The first five are the kinds of the
 | **Pause stops time** | The pause menu and the popups that pause stop the world. Off = they open over a running world: the world, the clock and its sounds go on, and the player's gameplay input is still off while they are open | on |
 | **Story slows time** | Events and cutscenes may slow or stop the whole game (the Time Scale event action, **Try it** of [Time Styles](/basic/types-and-groups/time-styles)). Off = the action goes straight on and the game does not slow; Try it plays nothing and says so | on |
 | **Gameplay slows time** | Effects may slow the whole game (the Time Scale effect: bullet time). Off = they do nothing, and the Effects editor says so on the effect | on |
-| **Hit-stop slows time** | Hit-stops may freeze the whole game for a moment. Off = none | on |
+| **Hit-stop slows time** | [Hit-stops](/basic/game-settings/gameplay-combat#hit-stop) with *Where* on *Whole world* may freeze the whole game for a moment. Off = none of those; hit-stops of *Only the fighters* follow *Local time effects* | on |
 | **Interface slows time** | Windows and a slow pause style may slow the whole game. Off = none | on |
-| **Local time effects** | The [Time Dilation](/advanced/abilities-and-effects/effects-status-and-control/time-dilation-effect) and [Time Zone](/advanced/abilities-and-effects/effects-area/time-zone-effect) effects change the own time of what they touch (slower, stopped or faster). Off = they change no one's time (a Time Zone still plays its look and child effects), and the Effects editor says so on them | on |
+| **Local time effects** | The [Time Dilation](/advanced/abilities-and-effects/effects-status-and-control/time-dilation-effect) and [Time Zone](/advanced/abilities-and-effects/effects-area/time-zone-effect) effects change the own time of what they touch (slower, stopped or faster), and [hit-stops](/basic/game-settings/gameplay-combat#hit-stop) of *Only the fighters* freeze the two. Off = they change no one's time (a Time Zone still plays its look and child effects), and the Effects editor says so on the effects | on |
 
 The Time Styles tab names the kinds that are off above the settings of a style.
 

@@ -28,6 +28,8 @@ The tag is the word modifiers require and procs filter on. Its definition holds 
 | `bool` | [animation_by_weapon](#prop-animation-by-weapon) | `false` |
 | `String` | [fallback_slot](#prop-fallback-slot) | `""` |
 | `SFXSelection` | [sound](#prop-sound) |  |
+| `TimeStyle` | [hit_stop](#prop-hit-stop) |  |
+| `HitStopWhere` | [hit_stop_where](#prop-hit-stop-where) | `HitStopWhere.DEFAULT` |
 | `Array[CalculationBase.CalculationType]` | [calculations](#prop-calculations) | `[]` |
 
 ## Methods
@@ -38,6 +40,8 @@ The tag is the word modifiers require and procs filter on. Its definition holds 
 | `String` | [get_tag](#method-get-tag)() |
 | `bool` | [fires_in](#method-fires-in)( `calculation_type: CalculationBase.CalculationType` ) |
 | `TriggerRecord` | [create_record](#method-create-record)( `stat_id: int, stat_name: String, magnitude: float` ) |
+| `Dictionary` | [get_style_default](#method-get-style-default)( `property: StringName` ) |
+| `TimeStyle` | [get_default_time_style](#method-get-default-time-style)( `property: StringName` ) |
 
 ## Enumerations
 
@@ -50,6 +54,14 @@ The options of application: none, percent increase, percent decrease, add, minus
 - **PERCENT_DECREASE** = `2` - The magnitude is a percentage taken off the number
 - **ADD** = `3` - The magnitude is added to the number
 - **MINUS** = `4` - The magnitude is subtracted from the number (never below 0)
+
+### enum HitStopWhere {#enum-hitstopwhere}
+
+What the hit-stop of the tag freezes
+
+- **DEFAULT** = `0` - As Gameplay Config &gt; Combat &gt; Hit-stop says
+- **WHOLE_WORLD** = `1` - The whole game
+- **ONLY_THE_FIGHTERS** = `2` - Only the attacker and the target
 
 ## Property descriptions
 
@@ -119,6 +131,14 @@ When a creature has no voice call or animation for this trigger, use the one of 
 
 A sound played at the target when the trigger fires (the clang of a parry), the same for everyone. Beside the voice call of the creature
 
+### TimeStyle hit_stop {#prop-hit-stop}
+
+The hit freezes for a moment when the trigger fires (a critical strike): a preset of Types &amp; Groups &gt; Time Styles or a style of its own. None = no hit-stop. Whose hits count and how often is in Gameplay Config &gt; Combat &gt; Hit-stop
+
+### HitStopWhere hit_stop_where = HitStopWhere.DEFAULT {#prop-hit-stop-where}
+
+What the hit-stop freezes: as the Gameplay Config says, the whole world, or only the two fighters
+
 *Forcing*
 
 ### Array[CalculationBase.CalculationType] calculations = [] {#prop-calculations}
@@ -142,4 +162,12 @@ Does this tag fire in the given calculation when it is forced?
 ### TriggerRecord create_record( stat_id: int, stat_name: String, magnitude: float ) {#method-create-record}
 
 The record a phase keeps when the tag fires. `stat_id` / `stat_name` say which stat rolled it (0 / "" when forced)
+
+### Dictionary get_style_default( property: StringName ) {#method-get-style-default}
+
+What the style field of the editor calls no style
+
+### TimeStyle get_default_time_style( property: StringName ) {#method-get-default-time-style}
+
+The style an own style of the editor starts from
 

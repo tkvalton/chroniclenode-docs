@@ -30,6 +30,7 @@ What the player's camera does besides following: the LOOK of the screen (tint, v
 | `float` | [get_shake_amount](#method-get-shake-amount)() |
 | `Vector3` | [get_shake_offset](#method-get-shake-offset)() |
 | `float` | [get_fov](#method-get-fov)() |
+| `Variant` | [view_position](#method-view-position)() *static* |
 | `void` | [process_look](#method-process-look)( `delta: float` ) |
 
 ## Constants
@@ -110,6 +111,10 @@ The shake now as (sideways, up, roll in degrees)
 ### float get_fov() {#method-get-fov}
 
 The field of view the camera has now: the base, the player's offset and the kicks of the looks, kept between 30 and 120 degrees
+
+### Variant view_position() {#method-view-position}
+
+Where the player's camera is (a Vector3): the one of the CameraLook, else the camera of the window, else the player's own position (a headless run); null when there is none of them. What happens "near the camera" measures from it (the Time Scale effect, the hit-stops)
 
 ### void process_look( delta: float ) {#method-process-look}
 

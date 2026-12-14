@@ -14,6 +14,7 @@ Complete combat orchestration system that handles damage calculations, effect po
 | `EffectInstancePool` | [effect_instance_pool](#var-effect-instance-pool) |  |
 | `CombatLogManager` | [combat_log_manager](#var-combat-log-manager) |  |
 | `CombatEventRecorder` | [event_recorder](#var-event-recorder) |  |
+| `HitStopReactor` | [hit_stop](#var-hit-stop) |  |
 | `VFXManager` | [vfx_manager](#var-vfx-manager) |  |
 | `Dictionary` | [active_encounters](#var-active-encounters) | `{}` |
 | `Dictionary` | [entity_to_encounter_map](#var-entity-to-encounter-map) | `{}` |
@@ -112,6 +113,10 @@ Manager for combat logging and history
 ### CombatEventRecorder event_recorder {#var-event-recorder}
 
 Builds the combat events (the record of a fight and the lines of the combat channels)
+
+### HitStopReactor hit_stop {#var-hit-stop}
+
+The hit-stops: the short freeze of a critical strike, a kill, a heavy hit (Gameplay Config &gt; Combat &gt; Hit-stop and the trigger tags)
 
 ### VFXManager vfx_manager {#var-vfx-manager}
 

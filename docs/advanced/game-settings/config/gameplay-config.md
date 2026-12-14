@@ -242,6 +242,18 @@ Configuration for gameplay rules and mechanics
 | `ChanceStyle` | [glancing_chance_style](#prop-glancing-chance-style) |  |
 | `float` | [glancing_reduction](#prop-glancing-reduction) | `40.0` |
 | `bool` | [glancing_other_effects_apply](#prop-glancing-other-effects-apply) | `true` |
+| `bool` | [hit_stop_enabled](#prop-hit-stop-enabled) | `true` |
+| `HitStopHits` | [hit_stop_whose_hits](#prop-hit-stop-whose-hits) | `HitStopHits.PLAYER_HITS_AND_HURTS` |
+| `float` | [hit_stop_camera_radius](#prop-hit-stop-camera-radius) | `30.0` |
+| `HitStopWhere` | [hit_stop_where](#prop-hit-stop-where) | `HitStopWhere.WHOLE_WORLD` |
+| `float` | [hit_stop_min_gap](#prop-hit-stop-min-gap) | `0.15` |
+| `bool` | [hit_stop_on_kill](#prop-hit-stop-on-kill) | `true` |
+| `TimeStyle` | [hit_stop_kill_style](#prop-hit-stop-kill-style) |  |
+| `bool` | [hit_stop_on_heavy_hit](#prop-hit-stop-on-heavy-hit) | `true` |
+| `float` | [hit_stop_heavy_percent](#prop-hit-stop-heavy-percent) | `25.0` |
+| `TimeStyle` | [hit_stop_heavy_style](#prop-hit-stop-heavy-style) |  |
+| `bool` | [hit_stop_on_player_hurt](#prop-hit-stop-on-player-hurt) | `true` |
+| `TimeStyle` | [hit_stop_player_hurt_style](#prop-hit-stop-player-hurt-style) |  |
 | `AudioPreloadMode` | [audio_preload_mode](#prop-audio-preload-mode) | `AudioPreloadMode.BACKGROUND` |
 | `float` | [audio_default_fade_seconds](#prop-audio-default-fade-seconds) | `3.0` |
 | `float` | [audio_combat_fade_seconds](#prop-audio-combat-fade-seconds) | `1.5` |
@@ -287,6 +299,8 @@ Configuration for gameplay rules and mechanics
 | `GameplayConfig` | [create_default](#method-create-default)() *static* |
 | `Dictionary` | [style_state](#method-style-state)( `style_property: StringName, user: Variant` ) |
 | `Dictionary` | [get_style_default](#method-get-style-default)( `property: StringName` ) |
+| `TimeStyle` | [get_time_style](#method-get-time-style)( `property: StringName` ) |
+| `TimeStyle` | [get_default_time_style](#method-get-default-time-style)( `property: StringName` ) |
 | `GameplayConfig` | [get_config](#method-get-config)() *static* |
 | `Array[String]` | [get_input_setup_warnings](#method-get-input-setup-warnings)() |
 
@@ -418,6 +432,21 @@ What happens to the current value of a pool when its maximum changes How the dif
 - **TABLE** = `2` - A table: the change in chance for each size of the gap
 - **FORMULA** = `3` - A formula that gets the gap (and can read both levels) and returns the change in chance
 
+### enum HitStopHits {#enum-hitstophits}
+
+Whose hits make a hit-stop (Hit-stop)
+
+- **PLAYER_HITS** = `0` - Only the hits of the character the player controls
+- **PLAYER_HITS_AND_HURTS** = `1` - Those, and the hits aimed at that character (taken, parried, dodged)
+- **NEAR_CAMERA** = `2` - Any hit within the camera radius, whoever deals it
+
+### enum HitStopWhere {#enum-hitstopwhere}
+
+What a hit-stop freezes (Hit-stop)
+
+- **WHOLE_WORLD** = `0` - The whole game, for a moment (the global time scale)
+- **ONLY_THE_FIGHTERS** = `1` - Only the attacker and the target (their local time): the world goes on
+
 ### enum CapacityRule {#enum-capacityrule}
 
 The options of capacity rule: keep percentage, add gain, keep current, full restore.
@@ -535,6 +564,7 @@ How the tracks of a world are loaded. Background: the world asks for every track
 
 - `const` **CONFIG_PATH** = `"res://src/data/config_data/gameplay_config.tres"` - The file the settings are saved in.
 - `float` **DEFAULT_BUDGET_PER_LEVEL** = `20.0` - The budget per item level when the project has no formula of its own
+- `Dictionary` **HIT_STOP_STYLE_DEFAULTS** = `{` - The shipped time style each hit-stop of Combat &gt; Hit-stop uses when its style is none
 - `Dictionary` **SETTING_DESCRIPTIONS** = `{` - Dictionary of setting descriptions for tooltips and help text
 
 ## Property descriptions
@@ -637,7 +667,7 @@ Effects may slow the whole game (Gameplay requests: the Time Scale effect, bulle
 
 ### bool hit_stop_slows_time = true {#prop-hit-stop-slows-time}
 
-Hit-stops may freeze the whole game for a moment (Hit-stop requests). Off: none
+Hit-stops may freeze the whole game for a moment (Hit-stop requests: Combat &gt; Hit-stop with Where on Whole world). Off: none of those; a hit-stop of Only the fighters follows Local time effects instead
 
 ### bool interface_slows_time = true {#prop-interface-slows-time}
 
@@ -645,7 +675,7 @@ Windows and a slow pause style may slow the whole game (Interface requests). Off
 
 ### bool local_time_effects = true {#prop-local-time-effects}
 
-The local time effects: Time Dilation (the own time of one entity, slower, stopped or faster) and Time Zone (a place where time runs at another speed). They change only what they touch, so they work in an online game. Off: they change no one's time (a Time Zone still plays as an area: its look and child effects)
+The local time effects: Time Dilation (the own time of one entity, slower, stopped or faster), Time Zone (a place where time runs at another speed) and the hit-stops of Only the fighters (Combat &gt; Hit-stop). They change only what they touch, so they work in an online game. Off: they change no one's time (a Time Zone still plays as an area: its look and child effects; those hit-stops do not happen)
 
 *Voices*
 
@@ -1545,6 +1575,56 @@ How much a glancing hit is weaker (percent): its damage and healing are reduced 
 
 Do the other effects of a glancing hit (statuses, buffs, debuffs) still apply? Off: only its damage and healing happen
 
+*Hit-stop*
+
+### bool hit_stop_enabled = true {#prop-hit-stop-enabled}
+
+A hit freezes the game (or the two fighters) for a moment, so it feels heavy: the trigger tags with a Hit-stop (Entity Stats &gt; Trigger Tags: a critical strike), kills, heavy hits and when the player is hurt badly. Off: no hit-stops at all. The damage of a ticking effect and reflected damage never make one
+
+### HitStopHits hit_stop_whose_hits = HitStopHits.PLAYER_HITS_AND_HURTS {#prop-hit-stop-whose-hits}
+
+Whose hits count: only the player's hits, the player's hits and hurts (also the hits aimed at the player: taken, parried, dodged), or any hit near the camera
+
+### float hit_stop_camera_radius = 30.0 {#prop-hit-stop-camera-radius}
+
+For any hit near the camera: the metres from the camera within which the attacker or the target counts as near (with Only the fighters: the metres from the nearest member of the party)
+
+### HitStopWhere hit_stop_where = HitStopWhere.WHOLE_WORLD {#prop-hit-stop-where}
+
+What freezes. Whole world: the whole game. Only the fighters: the attacker and the target (they stop moving and animating, and so do the effects on them) while the world goes on; their buffs and cooldowns keep running. For an online game, pick Only the fighters: one player's hit cannot stop everyone's world. A trigger tag can say otherwise for itself
+
+### float hit_stop_min_gap = 0.15 {#prop-hit-stop-min-gap}
+
+The least seconds between the end of a hit-stop and the next one (play time), so a fast fight does not stutter. With Only the fighters it counts for each fighter on its own
+
+### bool hit_stop_on_kill = true {#prop-hit-stop-on-kill}
+
+A hit that kills its target (not the player) makes a hit-stop
+
+### TimeStyle hit_stop_kill_style {#prop-hit-stop-kill-style}
+
+How slow and how long on a kill: a preset of Types &amp; Groups &gt; Time Styles or a style of its own. None = the shipped preset Kill
+
+### bool hit_stop_on_heavy_hit = true {#prop-hit-stop-on-heavy-hit}
+
+A hit that takes a large share of the target's health (the percent below) makes a hit-stop
+
+### float hit_stop_heavy_percent = 25.0 {#prop-hit-stop-heavy-percent}
+
+The percent of the target's maximum health a hit must take to be heavy. It also says what hurt badly means for the player
+
+### TimeStyle hit_stop_heavy_style {#prop-hit-stop-heavy-style}
+
+How slow and how long on a heavy hit. None = the shipped preset Hit-stop heavy
+
+### bool hit_stop_on_player_hurt = true {#prop-hit-stop-on-player-hurt}
+
+A hit that takes that share of the player's own health makes a hit-stop (needs Whose hits on the player's hits and hurts, or near the camera)
+
+### TimeStyle hit_stop_player_hurt_style {#prop-hit-stop-player-hurt-style}
+
+How slow and how long when the player is hurt badly. None = the shipped preset Hit-stop heavy
+
 *Music and ambience*
 
 ### AudioPreloadMode audio_preload_mode = AudioPreloadMode.BACKGROUND {#prop-audio-preload-mode}
@@ -1719,7 +1799,15 @@ The state of a user (an attacker, an entity, a weapon) for the style of a proper
 
 ### Dictionary get_style_default( property: StringName ) {#method-get-style-default}
 
-What a style field of this config does with no style, for the editor's Default item: a sound variation row uses its shipped preset (&#123;&#125; for the others)
+What a style field of this config does with no style, for the editor's Default item: a sound variation row and a hit-stop use their shipped preset (&#123;&#125; for the others)
+
+### TimeStyle get_time_style( property: StringName ) {#method-get-time-style}
+
+The time style a property of this config uses: its own, else the shipped preset it stands for (null for a property with none)
+
+### TimeStyle get_default_time_style( property: StringName ) {#method-get-default-time-style}
+
+The time style a property uses with no style of its own (TimeStyleField starts an own style from it)
 
 ### GameplayConfig get_config() {#method-get-config}
 

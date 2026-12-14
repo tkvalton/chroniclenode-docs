@@ -60,3 +60,28 @@ What each level records is listed in [Chat > What is recorded at each level](/ba
 |---|---|---|
 | **Capacity change rule** | What happens to the current value of a [pool](/basic/entity-stats/pool) when its maximum changes from equipment, buffs or stats: keep the percentage, add the gain, keep the current value, or fill it | Keep the percentage |
 | **Level up capacity rule** | The same, for a maximum that grows on a level-up of a **player character**. An NPC that changes level always keeps its percentage | Add the gain |
+
+### Hit-stop
+
+A **hit-stop** is a very short freeze at the moment a hit lands. It makes a hit feel heavy: a critical strike, a kill, a big blow. It only changes time for a moment; the damage and the rewards are the same.
+
+| Field | What it does | Default |
+|---|---|---|
+| **On** | Hits may make hit-stops | on |
+| **Whose hits** | **The player's hits**, **the player's hits and hurts** (also the hits aimed at the player: taken, parried, dodged), or **any hit near the camera**. The player is the character you control: a companion that the AI plays does not count | The player's hits and hurts |
+| **Camera radius** | For *Near the camera*: how many metres from the camera a fighter counts as near. With *Only the fighters* it is the distance to the nearest member of the party | `30` |
+| **Where** | What freezes. **Whole world**: the whole game. **Only the fighters**: the attacker and the target stop moving and animating, and so do the effects on them, while the world goes on; their buffs, cooldowns and casts keep running | Whole world |
+| **Minimum gap** | The least seconds between the end of a hit-stop and the next one, so a fast fight does not stutter. With *Only the fighters* it counts for each fighter on its own | `0.15` |
+| **On a kill** and its **style** | A hit that kills its target. The style is a [time style](/basic/types-and-groups/time-styles): how slow, how long, how it eases back. None = the preset *Kill* | on |
+| **On a heavy hit**, **from (% of health)** and its **style** | A hit that takes at least that share of the target's maximum health. None = the preset *Hit-stop heavy* | on, `25` |
+| **When the player is hurt badly** and its **style** | A hit that takes that same share of the player's own health. None = the preset *Hit-stop heavy* | on |
+
+::: tip Online games
+Pick **Only the fighters**: one player's hit cannot stop everyone's world.
+:::
+
+A critical strike, a parry or any other [trigger tag](/basic/entity-stats/trigger-tags#entity-reactions) has a **Hit-stop** of its own, and can choose its own *Where*. When one hit asks for several (a critical strike that kills), the longest one plays. There is one hit-stop at a time: a new one takes over only if it would end later.
+
+The ticks of damage over time and reflected damage never make a hit-stop, nor does a critical strike that was dodged.
+
+Two switches of [General > Time](/basic/game-settings/gameplay-config#time) turn them off as a kind: *Hit-stop slows time* for the whole world, *Local time effects* for only the fighters. Players can shorten them or turn them off with **Hit-stop** in their own [settings](/basic/game-settings/settings).
