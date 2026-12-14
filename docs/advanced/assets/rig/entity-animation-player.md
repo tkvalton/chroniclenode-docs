@@ -60,6 +60,10 @@ EntityAnimationPlayer A specialized AnimationPlayer for game entities with robus
 | `void` | [enter_combat_mode](#method-enter-combat-mode)() |
 | `void` | [exit_combat_mode](#method-exit-combat-mode)() |
 | `void` | [play_interaction_animation](#method-play-interaction-animation)( `interaction_type: String` ) |
+| `void` | [bind_time_owner](#method-bind-time-owner)( `entity: Entity` ) |
+| `void` | [refresh_time_factor](#method-refresh-time-factor)() |
+| `float` | [get_time_factor](#method-get-time-factor)() |
+| `float` | [get_locomotion_scale](#method-get-locomotion-scale)() |
 | `void` | [cleanup_timers](#method-cleanup-timers)() |
 | `bool` | [is_animation_almost_complete](#method-is-animation-almost-complete)() |
 
@@ -230,6 +234,7 @@ Every animation slot the player knows (idle, walk, run, turn, jump, fall, swim, 
 - `String` **LAND_HARD** = `"LandHard"` - The name of the hard landing node in the animation tree.
 - `float` **VERTICAL_BLEND** = `2.0` - How far up and down the swimming blend space reaches: the swim up and swim down animations sit at (0, VERTICAL_BLEND) and (0, -VERTICAL_BLEND), beyond the ring of the swim animations, so swimming or flying up and sideways blends the two and the usual positions (inside the ring) are not changed.
 - `String` **DEFAULT_UNARMED_STANCE** = `"combat_idle"` - Default stance animation when unarmed
+- `float` **LOCOMOTION_LOCAL_MAX** = `4.0` - The most the walk and run are sped up against the rest of the tree when only the animations are slowed and the movement is not
 - `Array[float]` **TURN_POSITIONS** = `[-1.0, -0.5, 0.0, 0.5, 1.0]` - Turn blend space layout, by blend POSITION (not point index - the order of points inside the tree resource is not guaranteed, and it did not match the order assumed here before):   -1.0 = turn 180 left, -0.5 = turn 90 left, 0.0 = idle (center), 0.5 = turn 90 right, 1.0 = turn 180 right
 
 ## Variable descriptions
@@ -415,6 +420,22 @@ Switches back to the normal idle and movement animations.
 ### void play_interaction_animation( interaction_type: String ) {#method-play-interaction-animation}
 
 Plays the animation of an interaction (open, use, pick up ...).
+
+### void bind_time_owner( entity: Entity ) {#method-bind-time-owner}
+
+Runs the animations in an entity's own time (LocalTime): the entity calls it once the tree is set up, and refresh_time_factor when its time changes
+
+### void refresh_time_factor() {#method-refresh-time-factor}
+
+Takes the factors of the owner's time again: the whole tree at the animation factor (advanced by hand while it is not 1: slower, faster, or frozen in its pose at 0), the walk and run (MovingStateTimeScale) at the movement factor against it and at the movement speed
+
+### float get_time_factor() {#method-get-time-factor}
+
+The animation factor the tree runs at now (1 normal, 0 frozen, above 1 faster)
+
+### float get_locomotion_scale() {#method-get-locomotion-scale}
+
+How fast the walk and run play now (the MovingStateTimeScale of the tree)
 
 ### void cleanup_timers() {#method-cleanup-timers}
 

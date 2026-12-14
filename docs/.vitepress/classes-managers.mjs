@@ -83,6 +83,18 @@ export const groups = [
         "file": "runtime_classes/system_managers/faction_manager.gd"
       },
       {
+        "name": "LocalTime",
+        "base": "RefCounted",
+        "path": "addons\\chroniclenode\\runtime_classes\\system_managers\\local_time.gd",
+        "file": "runtime_classes/system_managers/local_time.gd"
+      },
+      {
+        "name": "LocalTimeBlend",
+        "base": "RefCounted",
+        "path": "addons\\chroniclenode\\runtime_classes\\system_managers\\local_time_blend.gd",
+        "file": "runtime_classes/system_managers/local_time_blend.gd"
+      },
+      {
         "name": "SfxCache",
         "base": "RefCounted",
         "path": "addons\\chroniclenode\\runtime_classes\\system_managers\\sfx_cache.gd",

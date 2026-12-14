@@ -335,6 +335,12 @@ export const groups = [
         "file": "data_classes/effects/area_effects/effect_area_minimum_application.gd"
       },
       {
+        "name": "TimeZoneEffect",
+        "base": "AreaEffect",
+        "path": "addons\\chroniclenode\\data_classes\\effects\\area_effects\\effect_time_zone.gd",
+        "file": "data_classes/effects/area_effects/effect_time_zone.gd"
+      },
+      {
         "name": "WeaponCollisionEffect",
         "base": "CollisionEffect",
         "path": "addons\\chroniclenode\\data_classes\\effects\\area_effects\\effect_weapon_collision.gd",
@@ -963,6 +969,12 @@ export const groups = [
         "base": "Effect",
         "path": "addons\\chroniclenode\\data_classes\\effects\\status_and_control\\effect_time_scale.gd",
         "file": "data_classes/effects/status_and_control/effect_time_scale.gd"
+      },
+      {
+        "name": "TimeSlowEffect",
+        "base": "Effect",
+        "path": "addons\\chroniclenode\\data_classes\\effects\\status_and_control\\effect_time_slow.gd",
+        "file": "data_classes/effects/status_and_control/effect_time_slow.gd"
       },
       {
         "name": "WaterBreathingEffect",

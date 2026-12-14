@@ -96,6 +96,14 @@ How the footstep, jump and landing sounds of entities are timed. The sounds them
 | **Footstep stride run** | Metres between two footsteps while running | `1.5` |
 | **Footstep swim interval** | Seconds between two swim sounds (strokes) while swimming and moving in a [movement volume](/basic/world/movement-volumes#footsteps-in-the-volume): about the time of one stroke of your swim animation | `1.3` |
 
+### Locomotion
+
+How the walk and run animations follow the speed of an entity.
+
+| Field | What it does | Default |
+|---|---|---|
+| **Locomotion follows speed** | The walk and run animations play at the movement speed: a slowed entity walks slower and a hasted one faster, so the feet slide less. Kept between 0.5x and 1.5x (beyond that the feet slide again); swimming and flying keep their own speed. Off = the walk plays at its own speed whatever the speed. A Time Slow or a Time Zone (slower or faster) changes the walk either way | on |
+
 ### Ground marks
 
 Footprints and the other [marks on the ground](/basic/world/ground-weather#marks-on-the-ground).

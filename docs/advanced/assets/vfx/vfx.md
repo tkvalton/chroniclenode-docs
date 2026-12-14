@@ -59,6 +59,12 @@ Base class for all VFX nodes - handles pooling, lifecycle, and common functional
 | `void` | [attach_to_entity](#method-attach-to-entity)( `target: Variant, location: VFXSelection.VfxLocation, offset: Vector3 = Vector3.ZERO, orientation: VFXSelection.VfxOrientation = VFXSelection.VfxOrientation.POINT` ) |
 | `void` | [apply_orientation](#method-apply-orientation)( `orientation: VFXSelection.VfxOrientation, target: Variant` ) |
 | `Basis` | [orientation_basis](#method-orientation-basis)( `orientation: VFXSelection.VfxOrientation, point: Node3D, target: Variant` ) *static* |
+| `LocalTime` | [local_time](#method-local-time)() |
+| `float` | [get_time_factor](#method-get-time-factor)() |
+| `void` | [set_time_factor](#method-set-time-factor)( `key: StringName, factor: float` ) |
+| `void` | [remove_time_factor](#method-remove-time-factor)( `key: StringName` ) |
+| `void` | [follow_time_of](#method-follow-time-of)( `target: Variant` ) |
+| `bool` | [is_following_time](#method-is-following-time)() |
 | `bool` | [is_attached_to_entity](#method-is-attached-to-entity)() |
 | `Entity` | [get_attached_entity](#method-get-attached-entity)() |
 | `void` | [apply_variance](#method-apply-variance)() |
@@ -100,6 +106,7 @@ Emitted when the effect gives back the remote transform it used.
 - `Array[String]` **START_ANIMATION_NAMES** = `["start", "Start", "Init", "init", "BEGIN", "Begin"]` - Animation name variations (constants) - shared across all VFX types
 - `Array[String]` **LOOP_ANIMATION_NAMES** = `["loop", "Loop", "Idle", "idle", "Idle_Loop", "idle_loop", "LOOP"]` - The animation names that count as the loop part of an effect.
 - `Array[String]` **END_ANIMATION_NAMES** = `["end", "End", "Finish", "finish", "Stop", "stop", "EXIT", "Exit"]` - The animation names that count as the end part of an effect.
+- `StringName` **FOLLOW_TIME_KEY** = `&"owner"` - The key of the source that comes from what the effect is on
 - `Array[String]` **SCALED_PARTICLE_SETTINGS** = `["scale_min", "scale_max", "gravity", "damping_min", "damping_max", "linear_a...` - What _scale_world_parts multiplies on a world-space emitter's process material (sizes, and the pulls in metres per second per second)
 
 ## Property descriptions
@@ -263,6 +270,30 @@ Turns an attached effect as `orientation` says (2026-11-19, the user: shoots on 
 ### Basis orientation_basis( orientation: VFXSelection.VfxOrientation, point: Node3D, target: Variant ) {#method-orientation-basis}
 
 The turn of an effect on `point` of `target`: its front (-Z, as shots are made) the way the orientation names (Point: the point's own turn)
+
+### LocalTime local_time() {#method-local-time}
+
+The effect's own time, made on first use
+
+### float get_time_factor() {#method-get-time-factor}
+
+How fast the effect runs now (1 its own speed, 0 stopped, above 1 faster)
+
+### void set_time_factor( key: StringName, factor: float ) {#method-set-time-factor}
+
+Changes the effect's time: a key and a factor (0..LocalTime.MAX_FACTOR). Several are blended by LocalTimeBlend
+
+### void remove_time_factor( key: StringName ) {#method-remove-time-factor}
+
+Takes a source of the effect's time away
+
+### void follow_time_of( target: Variant ) {#method-follow-time-of}
+
+Runs the effect in the time of `target` (anything with a local_time(): an entity, a projectile) until it ends. Nothing for other targets
+
+### bool is_following_time() {#method-is-following-time}
+
+Does the effect run in the time of something it is on (an entity, a projectile)? A time zone leaves those to their owner
 
 ### bool is_attached_to_entity() {#method-is-attached-to-entity}
 

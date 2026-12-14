@@ -223,6 +223,15 @@ Entity is the base class for all characters and creatures in the game world. It 
 | `void` | [set_stealth_prevention](#method-set-stealth-prevention)( `prevent: bool` ) |
 | `bool` | [is_stealth_prevented](#method-is-stealth-prevented)() |
 | `bool` | [is_immobile](#method-is-immobile)() |
+| `LocalTime` | [local_time](#method-local-time)() |
+| `float` | [get_time_factor](#method-get-time-factor)( `channel: int = LocalTime.Channel.MOVEMENT` ) |
+| `bool` | [is_time_stopped](#method-is-time-stopped)( `channel: int = LocalTime.Channel.MOVEMENT` ) |
+| `void` | [set_time_source](#method-set-time-source)( `key: StringName, factor: float, channels: int = LocalTime.ALL_CHANNELS` ) |
+| `void` | [remove_time_source](#method-remove-time-source)( `key: StringName` ) |
+| `Timer` | [track_local_timer](#method-track-local-timer)( `timer: Timer, channel: int = LocalTime.Channel.ACTIONS` ) |
+| `bool` | [local_move_and_slide](#method-local-move-and-slide)() |
+| `float` | [get_locomotion_speed_ratio](#method-get-locomotion-speed-ratio)() |
+| `bool` | [locomotion_follows_speed](#method-locomotion-follows-speed)() *static* |
 | `void` | [cast_interrupted](#method-cast-interrupted)() |
 | `void` | [stop_cast](#method-stop-cast)() |
 | `void` | [set_target](#method-set-target)( `new_target: Variant` ) |
@@ -562,6 +571,10 @@ Emitted when the breath changes (seconds left, seconds in all). Only while the e
 
 Emitted when the breath runs out (the entity starts to drown) and when it is back (it stops)
 
+### local_time_changed( channel: int, factor: float ) {#signal-local-time-changed}
+
+A factor of the entity's own time changed (LocalTime.Channel; 0 = stopped, 1 = normal, above 1 faster)
+
 ## Enumerations
 
 ### enum MapMarkerType {#enum-mapmarkertype}
@@ -597,6 +610,8 @@ What is turning the entity: its own navigation (it faces where it walks) or dire
 - `float` **HEAVY_HIT_SHARE** = `0.25` - A hit that takes this share of the entity's health at once is a heavy hit (the voice call Hit, heavy)
 - `float` **GROUND_CHECK_INTERVAL** = `0.25` - How often the ground under the entity is looked at (seconds).
 - `float` **MOVING_SPEED_THRESHOLD** = `0.1` - Horizontal speed (units per second) above which the entity counts as moving
+- `float` **LOCOMOTION_SPEED_MIN** = `0.5` - The walk and run animations follow the movement speed between these (Gameplay Config &gt; Locomotion: a 50% slow plays them at half speed)
+- `float` **LOCOMOTION_SPEED_MAX** = `1.5`
 - `int` **ANIMATION_FOOTSTEP_GRACE_MSEC** = `2000` - Seconds an animation call keeps the footsteps made from movement quiet (the animations make their own)
 - `float` **LANDING_MIN_AIR_SECONDS** = `0.25` - Seconds in the air before a landing is heard (a step off a kerb, or the drop at the spawn, makes no sound)
 - `float` **JUMP_MIN_UP_SPEED** = `1.0` - Upward speed (units per second) at which leaving the ground counts as a jump
@@ -1410,7 +1425,43 @@ Does something stop the entity from being stealthed now?
 
 ### bool is_immobile() {#method-is-immobile}
 
-Can the entity not move now: held, casting in place or rooted?
+Can the entity not move now: held, casting in place, rooted, or its own time stopped (a time zone or a Time Slow at 0)?
+
+### LocalTime local_time() {#method-local-time}
+
+The entity's own time: the sources that slow or speed it up (the Time Slow effect, a time zone, your own) and the factor of each channel. Made on first use
+
+### float get_time_factor( channel: int = LocalTime.Channel.MOVEMENT ) {#method-get-time-factor}
+
+How fast a channel of the entity's own time runs (LocalTime.Channel): 1 normal, 0 stopped, up to LocalTime.MAX_FACTOR faster. On top of the global time scale
+
+### bool is_time_stopped( channel: int = LocalTime.Channel.MOVEMENT ) {#method-is-time-stopped}
+
+Is a channel of the entity's own time stopped? (Movement: it cannot move, turn or jump; actions: it cannot attack, cast or use anything, a cast waits)
+
+### void set_time_source( key: StringName, factor: float, channels: int = LocalTime.ALL_CHANNELS ) {#method-set-time-source}
+
+Changes the entity's own time: a key and a factor (0..LocalTime.MAX_FACTOR) for some channels (all by default). Several are blended by LocalTimeBlend (the slowest slow times the fastest haste); the same key replaces its source
+
+### void remove_time_source( key: StringName ) {#method-remove-time-source}
+
+Takes a source of the entity's own time away
+
+### Timer track_local_timer( timer: Timer, channel: int = LocalTime.Channel.ACTIONS ) {#method-track-local-timer}
+
+Counts a timer in a channel of the entity's own time (LocalTime.track_timer). Gives the timer back
+
+### bool local_move_and_slide() {#method-local-move-and-slide}
+
+move_and_slide in the entity's own time: the step is as long as the movement factor says (the velocity stays what the entity asked for). No step at 0
+
+### float get_locomotion_speed_ratio() {#method-get-locomotion-speed-ratio}
+
+How fast the walk and run animations play for the movement speed (Gameplay Config &gt; Locomotion): the Movement Speed stat against what it is without bonuses and multipliers, times the speed multiplier of the ground it is on (wading), kept between LOCOMOTION_SPEED_MIN and _MAX. 1 when the option is off
+
+### bool locomotion_follows_speed() {#method-locomotion-follows-speed}
+
+Do the walk and run animations follow the movement speed? (Gameplay Config &gt; Locomotion; on when the config does not say)
 
 ### void cast_interrupted() {#method-cast-interrupted}
 

@@ -82,6 +82,7 @@ Runtime instance of an ability that references an AbilityDefinition for configur
 | `AbilityUseAttemptResult` | [can_use](#method-can-use)( `from_action: bool = false` ) |
 | `void` | [refund_cost](#method-refund-cost)() |
 | `bool` | [try_interrupt](#method-try-interrupt)() |
+| `Timer` | [track_cooldown_timer](#method-track-cooldown-timer)( `timer: Timer` ) |
 | `void` | [receive_shared_cooldown](#method-receive-shared-cooldown)( `duration: float` ) |
 | `void` | [set_state](#method-set-state)( `new_state: AbilityState` ) |
 | `Array` | [get_current_effects](#method-get-current-effects)() |
@@ -502,6 +503,10 @@ Give back what the last use cost (a cast that was cancelled, not one that an int
 ### bool try_interrupt() {#method-try-interrupt}
 
 Try to interrupt this ability (an interrupt effect, a kick): what was spent stays spent and the ability goes on cooldown
+
+### Timer track_cooldown_timer( timer: Timer ) {#method-track-cooldown-timer}
+
+Counts a cooldown timer (or a charge's) in the user's own time (LocalTime): a weapon's swing timer in its Actions channel (it is the speed of the attacks), every other cooldown in its Timers channel. Call it before start(). Gives the timer back
 
 ### void receive_shared_cooldown( duration: float ) {#method-receive-shared-cooldown}
 

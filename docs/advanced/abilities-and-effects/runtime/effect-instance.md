@@ -56,6 +56,7 @@ Lightweight runtime instance of an effect that references an EffectDefinition fo
 | `void` | [initialize](#method-initialize)( `system_hub: GameHost.SystemHub, effect_def: Effect, new_originator: Variant = null, new_target: Variant = null` ) |
 | `Dictionary` | [get_requirement_context](#method-get-requirement-context)() |
 | `void` | [start_effect](#method-start-effect)() |
+| `LocalTime` | [get_local_time](#method-get-local-time)() |
 | `void` | [update_duration](#method-update-duration)( `new_duration: float` ) |
 | `void` | [remove_effect](#method-remove-effect)( `reason: EndReason = EndReason.REMOVED` ) |
 | `String` | [end_reason_text](#method-end-reason-text)( `reason: EndReason` ) *static* |
@@ -281,6 +282,10 @@ What the requirements of the effect may ask about what it belongs to: the rank o
 ### void start_effect() {#method-start-effect}
 
 Start the effect and begin its logic. Effects that start inside effects are counted: past GameplayConfig.max_effect_depth the effect is refused
+
+### LocalTime get_local_time() {#method-get-local-time}
+
+The local time the duration and the ticks count in: the one of the entity the effect is on (LocalTime, its Timers channel), so a time zone or a Time Slow stretches a buff or a damage over time (paused at 0) and a haste of time shortens it. Null, world time: an effect on no entity, and one that keeps world time (Effect.uses_local_time: Follows local time off, or a time effect itself)
 
 ### void update_duration( new_duration: float ) {#method-update-duration}
 

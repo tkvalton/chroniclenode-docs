@@ -42,6 +42,10 @@ Base class for all projectile instances - handles VFX, signals, and basic lifecy
 | `void` | [set_movement_strategy](#method-set-movement-strategy)( `strategy: ProjectileMovement` ) |
 | `void` | [deactivate_projectile](#method-deactivate-projectile)() |
 | `void` | [reset_projectile](#method-reset-projectile)() |
+| `LocalTime` | [local_time](#method-local-time)() |
+| `float` | [get_time_factor](#method-get-time-factor)() |
+| `Vector3` | [get_time_point](#method-get-time-point)() |
+| `float` | [refresh_time_factor](#method-refresh-time-factor)() |
 | `void` | [set_pool_return_callback](#method-set-pool-return-callback)( `callback: Callable` ) |
 | `Vector3` | [get_movement_direction](#method-get-movement-direction)() |
 | `float` | [get_age](#method-get-age)() |
@@ -57,6 +61,10 @@ Emitted when projectile reaches its destination
 ### lifetime_expired() {#signal-lifetime-expired}
 
 Emitted when projectile lifetime expires
+
+## Constants
+
+- `StringName` **ZONE_TIME_KEY** = `&"zones"` - The key of the source the time zones give a projectile
 
 ## Variable descriptions
 
@@ -161,6 +169,22 @@ Deactivate the projectile
 ### void reset_projectile() {#method-reset-projectile}
 
 Reset for pooling (mirrors EffectInstance.reset)
+
+### LocalTime local_time() {#method-local-time}
+
+The projectile's own time (LocalTime). It flies at the factor of the time zone it is in now: one made in a zone flies at full speed once it is out
+
+### float get_time_factor() {#method-get-time-factor}
+
+How fast the projectile flies now (1 its own speed, 0 it hangs where it is, above 1 faster)
+
+### Vector3 get_time_point() {#method-get-time-point}
+
+Where the projectile is for the time zones
+
+### float refresh_time_factor() {#method-refresh-time-factor}
+
+Asks the time zones where the projectile is (once a frame) and gives the factor of its time now
 
 ### void set_pool_return_callback( callback: Callable ) {#method-set-pool-return-callback}
 

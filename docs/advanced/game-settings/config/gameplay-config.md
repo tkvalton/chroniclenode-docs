@@ -28,6 +28,7 @@ Configuration for gameplay rules and mechanics
 | `int` | [footprint_limit](#prop-footprint-limit) | `96` |
 | `float` | [footprint_view_distance](#prop-footprint-view-distance) | `40.0` |
 | `float` | [footstep_swim_interval](#prop-footstep-swim-interval) | `1.3` |
+| `bool` | [locomotion_follows_speed](#prop-locomotion-follows-speed) | `true` |
 | `PickStyle` | [voiceline_pick_style](#prop-voiceline-pick-style) |  |
 | `SoundVariation` | [sound_variation_footsteps](#prop-sound-variation-footsteps) |  |
 | `SoundVariation` | [sound_variation_voices](#prop-sound-variation-voices) |  |
@@ -538,6 +539,12 @@ How far from the camera the marks on the ground are drawn, in metres
 ### float footstep_swim_interval = 1.3 {#prop-footstep-swim-interval}
 
 The time in seconds between two swim sounds (a stroke) while swimming and moving
+
+*Locomotion*
+
+### bool locomotion_follows_speed = true {#prop-locomotion-follows-speed}
+
+The walk and run animations play at the movement speed: a slowed entity walks slower and a hasted one faster, so the feet slide less. Kept between 0.5x and 1.5x (beyond that the feet slide again); swimming and flying keep their own speed. Off: the walk plays at its own speed whatever the speed. A local time (a Time Slow, a time zone, slower or faster) changes the walk either way
 
 *Voices*
 

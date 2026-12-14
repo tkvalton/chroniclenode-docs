@@ -36,6 +36,7 @@ Physics-based projectile with gravity, RigidBody3D physics, and raycast collisio
 | `void` | [stop_projectile](#method-stop-projectile)() |
 | `void` | [apply_impulse](#method-apply-impulse)( `impulse: Vector3` ) |
 | `void` | [set_velocity](#method-set-velocity)( `new_velocity: Vector3` ) |
+| `Vector3` | [get_time_point](#method-get-time-point)() |
 | `float` | [get_distance_to_target](#method-get-distance-to-target)() |
 | `bool` | [is_near_target](#method-is-near-target)( `threshold: float` ) |
 | `Vector3` | [get_direction_to_target](#method-get-direction-to-target)() |
@@ -113,7 +114,7 @@ Override deactivate - no special cleanup needed
 
 ### Vector3 get_velocity() {#method-get-velocity}
 
-Get current velocity from RigidBody3D
+Get current velocity from RigidBody3D: the velocity at its own speed (a time zone slows the body, not this: a hanging projectile has not stopped)
 
 ### float get_current_speed() {#method-get-current-speed}
 
@@ -130,6 +131,10 @@ Apply impulse to projectile (for explosive launches, etc.)
 ### void set_velocity( new_velocity: Vector3 ) {#method-set-velocity}
 
 Set velocity directly (for movement strategies)
+
+### Vector3 get_time_point() {#method-get-time-point}
+
+Where the body is (the projectile node stays where it was launched; the body flies)
 
 ### float get_distance_to_target() {#method-get-distance-to-target}
 
