@@ -400,7 +400,7 @@ What the player knows of the points and the routes unlocked by events is kept wi
 
 ### What it costs
 
-Nothing while nobody travels. The network is built when it is first asked for after a change (a point or a route), and every trip from a point is worked out in one pass when the travel list is opened: a network of 40 points and 80 routes takes well under a millisecond, one of 200 points and 600 routes about 3 ms to build and 3 ms to search.
+Nothing while nobody travels. The network is built when it is first asked for after a change (a point or a route), and every trip from a point is worked out in one pass when the travel list is opened: a network of 40 points and 80 routes takes about a millisecond for both, one of 200 points and 600 routes 3 to 5 ms to build and 3 to 6 ms to search.
 
 ## Settings of the window
 
