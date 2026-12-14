@@ -579,7 +579,7 @@ The time in seconds between two swim sounds (a stroke) while swimming and moving
 
 ### bool locomotion_follows_speed = true {#prop-locomotion-follows-speed}
 
-The walk and run animations play at the movement speed: a slowed entity walks slower and a hasted one faster, so the feet slide less. Kept between 0.5x and 1.5x (beyond that the feet slide again); swimming and flying keep their own speed. Off: the walk plays at its own speed whatever the speed. A local time (a Time Slow, a time zone, slower or faster) changes the walk either way
+The walk and run animations play at the movement speed: a slowed entity walks slower and a hasted one faster, so the feet slide less. Kept between 0.5x and 1.5x (beyond that the feet slide again); swimming and flying keep their own speed. Off: the walk plays at its own speed whatever the speed. A local time (a Time Dilation, a time zone, slower or faster) changes the walk either way
 
 *Voices*
 

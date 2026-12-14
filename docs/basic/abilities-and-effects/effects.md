@@ -39,7 +39,7 @@ An effect has a **time strategy**. It decides how long the effect exists and whe
 |---|---|---|
 | **Duration** | Temporary, Temporary ticking | Seconds the effect lasts. The shortest is **0.1**: a smaller value is raised to 0.1 |
 | **Tick rate** | Persistent ticking, Temporary ticking | Seconds between repeats |
-| **Follows local time** | Every strategy but Immediate and Persistent | The duration and the ticks count in the own time of the entity the effect is on: a [Time Zone](/advanced/abilities-and-effects/effects-area/time-zone-effect) or a [Time Slow](/advanced/abilities-and-effects/effects-status-and-control/time-slow-effect) at 0.5 makes a 10 s buff last 20 s and a poison tick half as often (at 0 it waits), a haste of time shortens them. Off = they keep world time. On by default; greyed out on the time effects themselves, which always keep world time |
+| **Follows local time** | Every strategy but Immediate and Persistent | The duration and the ticks count in the own time of the entity the effect is on: a [Time Zone](/advanced/abilities-and-effects/effects-area/time-zone-effect) or a [Time Dilation](/advanced/abilities-and-effects/effects-status-and-control/time-dilation-effect) at 0.5 makes a 10 s buff last 20 s and a poison tick half as often (at 0 it waits), a haste of time shortens them. Off = they keep world time. On by default; greyed out on the time effects themselves, which always keep world time |
 
 The editor only shows a field for the strategies that use it. **Duration** is not a way to make an effect permanent: a duration of `0` on a temporary effect still ends after 0.1 seconds. An effect that never ends, until something removes it, uses the **Persistent** strategy. An effect that happens once and is gone is **Immediate**.
 

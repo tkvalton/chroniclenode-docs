@@ -127,7 +127,7 @@ How the walk and run animations follow the speed of an entity.
 
 | Field | What it does | Default |
 |---|---|---|
-| **Locomotion follows speed** | The walk and run animations play at the movement speed: a slowed entity walks slower and a hasted one faster, so the feet slide less. Kept between 0.5x and 1.5x (beyond that the feet slide again); swimming and flying keep their own speed. Off = the walk plays at its own speed whatever the speed. A Time Slow or a Time Zone (slower or faster) changes the walk either way | on |
+| **Locomotion follows speed** | The walk and run animations play at the movement speed: a slowed entity walks slower and a hasted one faster, so the feet slide less. Kept between 0.5x and 1.5x (beyond that the feet slide again); swimming and flying keep their own speed. Off = the walk plays at its own speed whatever the speed. A Time Dilation or a Time Zone (slower or faster) changes the walk either way | on |
 
 ### Ground marks
 

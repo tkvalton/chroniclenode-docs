@@ -1425,11 +1425,11 @@ Does something stop the entity from being stealthed now?
 
 ### bool is_immobile() {#method-is-immobile}
 
-Can the entity not move now: held, casting in place, rooted, or its own time stopped (a time zone or a Time Slow at 0)?
+Can the entity not move now: held, casting in place, rooted, or its own time stopped (a time zone or a Time Dilation at 0)?
 
 ### LocalTime local_time() {#method-local-time}
 
-The entity's own time: the sources that slow or speed it up (the Time Slow effect, a time zone, your own) and the factor of each channel. Made on first use
+The entity's own time: the sources that slow or speed it up (the Time Dilation effect, a time zone, your own) and the factor of each channel. Made on first use
 
 ### float get_time_factor( channel: int = LocalTime.Channel.MOVEMENT ) {#method-get-time-factor}
 

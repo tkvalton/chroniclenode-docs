@@ -965,16 +965,16 @@ export const groups = [
         "file": "data_classes/effects/status_and_control/effect_threat.gd"
       },
       {
+        "name": "TimeDilationEffect",
+        "base": "Effect",
+        "path": "addons\\chroniclenode\\data_classes\\effects\\status_and_control\\effect_time_dilation.gd",
+        "file": "data_classes/effects/status_and_control/effect_time_dilation.gd"
+      },
+      {
         "name": "TimeScaleEffect",
         "base": "Effect",
         "path": "addons\\chroniclenode\\data_classes\\effects\\status_and_control\\effect_time_scale.gd",
         "file": "data_classes/effects/status_and_control/effect_time_scale.gd"
-      },
-      {
-        "name": "TimeSlowEffect",
-        "base": "Effect",
-        "path": "addons\\chroniclenode\\data_classes\\effects\\status_and_control\\effect_time_slow.gd",
-        "file": "data_classes/effects/status_and_control/effect_time_slow.gd"
       },
       {
         "name": "WaterBreathingEffect",

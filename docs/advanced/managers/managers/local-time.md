@@ -4,7 +4,7 @@
 
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 
-LOCAL TIME of one thing in the world: how fast the own time of an entity (or a projectile, or an effect) runs, from 0 (stopped) through 1 (normal) to MAX_FACTOR (3 times as fast). A time zone (TimeZoneEffect) or a Time Slow (TimeSlowEffect) slows or speeds up the movement, animations, actions, effects and timers of what is in it or on it (2026-12-14). See docs/systems/time-scale-plan.md, Local time.
+LOCAL TIME of one thing in the world: how fast the own time of an entity (or a projectile, or an effect) runs, from 0 (stopped) through 1 (normal) to MAX_FACTOR (3 times as fast). A time zone (TimeZoneEffect) or a Time Dilation (TimeDilationEffect) slows or speeds up the movement, animations, actions, effects and timers of what is in it or on it (2026-12-14). See docs/systems/time-scale-plan.md, Local time.
 
 ## Description
 
@@ -14,7 +14,7 @@ thing more. A 0.5 here during a global 0.5 is a quarter of real time. Nothing he
 
 - **Sources.** Anything can change the thing's time with a key and a factor (0..MAX_FACTOR), like the global requests: `set_source(&"my_key", 0.5)`,
 
-`remove_source(&"my_key")`. Several make one factor by the rule of LocalTimeBlend: the slowest of the slows times the fastest of the fasts (two slows of 0.5 give 0.5, a slow of 0.5 and a haste of 2 give 1), any 0 stops. The Time Slow effect uses `effect:<instance id>`, a time zone `zone:<instance id>:<count>`.
+`remove_source(&"my_key")`. Several make one factor by the rule of LocalTimeBlend: the slowest of the slows times the fastest of the fasts (two slows of 0.5 give 0.5, a slow of 0.5 and a haste of 2 give 1), any 0 stops. The Time Dilation effect uses `effect:<instance id>`, a time zone `zone:<instance id>:<count>`.
 
 - **Channels.** A source says what it changes: MOVEMENT (walking, falling, knockbacks, turning), ANIMATION (the whole animation tree), ACTIONS (casts, channels,
 

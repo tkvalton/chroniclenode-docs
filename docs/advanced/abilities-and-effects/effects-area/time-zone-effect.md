@@ -10,7 +10,7 @@ TimeZoneEffect is a PLACE WHERE TIME RUNS AT ANOTHER SPEED for what is in it, sl
 
 - **Entities** in it (as its filter says: everyone, enemies, allies, and *Spares the originator* for "everyone but the caster", a Chronosphere) get a source
 
-of their LocalTime with the key `zone:<instance id>:<count>`: they move, animate, cast and attack at the factor, the effects on them play at it and their effects' durations and ticks and their cooldowns count at it (paused at 0). They go back to normal speed when they leave or the zone ends. With other sources (a Time Slow, another zone) the slowest slow times the fastest haste counts (LocalTimeBlend).
+of their LocalTime with the key `zone:<instance id>:<count>`: they move, animate, cast and attack at the factor, the effects on them play at it and their effects' durations and ticks and their cooldowns count at it (paused at 0). They go back to normal speed when they leave or the zone ends. With other sources (a Time Dilation, another zone) the slowest slow times the fastest haste counts (LocalTimeBlend).
 
 - **Projectiles** fly at the factor of the zones they are in now (one made in the zone flies at its own speed once it is out). At 0 they hang in the air and
 

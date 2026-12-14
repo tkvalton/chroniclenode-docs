@@ -1,16 +1,16 @@
 <!-- generated from the code comments by scripts/scan-classes.mjs: change the comments in the code, not this page -->
 
-# TimeSlowEffect
+# TimeDilationEffect
 
 **Inherits:** [Effect](/advanced/abilities-and-effects/effects-base/effect) < [DatabaseResource](/advanced/data-and-database/database-classes/database-resource) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-TimeSlowEffect changes the OWN TIME of its target (2026-12-14): below 1 the entity moves, animates, casts and attacks slower, the effects on it play slower and its buffs, damage over time and cooldowns run slower, while the rest of the world runs on; above 1 (a haste of time, up to LocalTime.MAX_FACTOR = 3) all of that runs faster. At 0 it stands still in its pose: it cannot move, turn, attack, cast or use anything (a running cast waits, its buffs and cooldowns are paused), but it can still be hit. It is a source of the entity's LocalTime with the key `effect:<instance id>`; with several sources (other Time Slows, a time zone) the slowest slow times the fastest haste counts (LocalTimeBlend). See docs/systems/time-scale-plan.md, Local time.
+TimeDilationEffect (Time Dilation; named Time Slow until 2026-12-14, renamed because it also speeds time up) changes the OWN TIME of its target: below 1 the entity moves, animates, casts and attacks slower, the effects on it play slower and its buffs, damage over time and cooldowns run slower, while the rest of the world runs on; above 1 (a haste of time, up to LocalTime.MAX_FACTOR = 3) all of that runs faster. At 0 it stands still in its pose: it cannot move, turn, attack, cast or use anything (a running cast waits, its buffs and cooldowns are paused), but it can still be hit. It is a source of the entity's LocalTime with the key `effect:<instance id>`; with several sources (other Time Dilations, a time zone) the slowest slow times the fastest haste counts (LocalTimeBlend). See docs/systems/time-scale-plan.md, Local time.
 
 ## Description
 
 - What it changes can be picked: movement, animation, actions, VFX, timers (all by default).
 - It can ease in and out (seconds of game time).
-- Its own duration is world time (it never follows the time it changes, or a stop would never end: can_follow_local_time) and it is taken off cleanly when
+- Its own duration is world time (it never follows the time it changes, or a stop at 0 would never end: can_follow_local_time) and it is taken off cleanly when
 
 it ends, is dispelled, on death and when a map change removes it.
 
@@ -43,11 +43,11 @@ it ends, is dispelled, on death and when a map change removes it.
 ## Constants
 
 - `String` **KEY_PREFIX** = `"effect:"` - The prefix of the source's key: "effect:&lt;instance id&gt;"
-- `String` **TARGET_KEY** = `"time_slow_target"` - The key of the changed entity in the instance's custom data
+- `String` **TARGET_KEY** = `"time_dilation_target"` - The key of the changed entity in the instance's custom data
 
 ## Property descriptions
 
-*Time Slow*
+*Time Dilation*
 
 ### float time_factor = 0.5 {#prop-time-factor}
 

@@ -285,7 +285,7 @@ Start the effect and begin its logic. Effects that start inside effects are coun
 
 ### LocalTime get_local_time() {#method-get-local-time}
 
-The local time the duration and the ticks count in: the one of the entity the effect is on (LocalTime, its Timers channel), so a time zone or a Time Slow stretches a buff or a damage over time (paused at 0) and a haste of time shortens it. Null, world time: an effect on no entity, and one that keeps world time (Effect.uses_local_time: Follows local time off, or a time effect itself)
+The local time the duration and the ticks count in: the one of the entity the effect is on (LocalTime, its Timers channel), so a time zone or a Time Dilation stretches a buff or a damage over time (paused at 0) and a haste of time shortens it. Null, world time: an effect on no entity, and one that keeps world time (Effect.uses_local_time: Follows local time off, or a time effect itself)
 
 ### void update_duration( new_duration: float ) {#method-update-duration}
 
