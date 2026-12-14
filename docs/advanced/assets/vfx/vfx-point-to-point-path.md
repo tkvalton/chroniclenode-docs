@@ -14,6 +14,7 @@ Point-to-Point Path VFX - Spawns multiple VFX along a path between points Perfec
 | `float` | [section_size](#prop-section-size) | `2.0` |
 | `float` | [section_overlap](#prop-section-overlap) | `0.0` |
 | `float` | [path_curve_strength](#prop-path-curve-strength) | `0.0` |
+| `bool` | [align_to_path](#prop-align-to-path) | `true` |
 | `bool` | [follow_terrain](#prop-follow-terrain) | `false` |
 | `float` | [terrain_offset](#prop-terrain-offset) | `0.1` |
 | `float` | [max_slope_angle](#prop-max-slope-angle) | `45.0` |
@@ -43,6 +44,10 @@ Point-to-Point Path VFX - Spawns multiple VFX along a path between points Perfec
 | `float` | [default_fade_in](#method-default-fade-in)() |
 | `float` | [default_fade_out](#method-default-fade-out)() |
 | `void` | [set_path_points](#method-set-path-points)( `points: Array[Vector3]` ) |
+| `Basis` | [along_basis](#method-along-basis)( `direction: Vector3, fallback: Basis = Basis.IDENTITY` ) *static* |
+| `Array[Node]` | [section_children](#method-section-children)( `source: Node, index: int, pick_seed: int` ) *static* |
+| `void` | [play_section](#method-play-section)( `section: Node, on_start_done: Callable = Callable()` ) *static* |
+| `bool` | [begin_fade_out](#method-begin-fade-out)() |
 | `void` | [deactivate_vfx](#method-deactivate-vfx)() |
 | `void` | [add_path_point](#method-add-path-point)( `point: Vector3` ) |
 | `void` | [cull_distant_sections](#method-cull-distant-sections)( `reference_position: Vector3` ) |
@@ -68,6 +73,10 @@ How much sections overlap (-1 to 1)
 ### float path_curve_strength = 0.0 {#prop-path-curve-strength}
 
 Bezier curve strength (0 = straight lines)
+
+### bool align_to_path = true {#prop-align-to-path}
+
+Turn each section along the path: its +X the way the path runs there (a wall or a crack made along X follows the path). Off: every section keeps the path's own turn
 
 *Terrain Following*
 
@@ -154,6 +163,22 @@ The fade out of the kind of effect (VFX: 0.2 s); a kind overrides it *(from [VFX
 ### void set_path_points( points: Array[Vector3] ) {#method-set-path-points}
 
 Set the path points for VFX spawning
+
+### Basis along_basis( direction: Vector3, fallback: Basis = Basis.IDENTITY ) {#method-along-basis}
+
+The turn of a section going `direction`: its +X along it, upright (`fallback` when the path has no way there, straight up or down)
+
+### Array[Node] section_children( source: Node, index: int, pick_seed: int ) {#method-section-children}
+
+What a section is made of: the children of the source, or of one of its variants (children named "Variant ...") picked for section `index` by `pick_seed`
+
+### void play_section( section: Node, on_start_done: Callable = Callable() ) {#method-play-section}
+
+Starts a section: its start animation, then its loop (a section with neither plays as it was made: autoplay)
+
+### bool begin_fade_out() {#method-begin-fade-out}
+
+Stopped: every section plays its end animation as the path fades out
 
 ### void deactivate_vfx() {#method-deactivate-vfx}
 

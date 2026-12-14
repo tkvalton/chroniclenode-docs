@@ -19,7 +19,7 @@ Base runtime rig class shared by EntityRigComponent and InteractableRigComponent
 | `Decal` | [hitbox_outline](#var-hitbox-outline) |  |
 | `Decal` | [target_marker](#var-target-marker) |  |
 | `Decal` | [selection_marker](#var-selection-marker) |  |
-| `Array[Array]` | [remote_transforms](#var-remote-transforms) | `[[], [], [], [], [], [], [], []]` |
+| `Array[Array]` | [remote_transforms](#var-remote-transforms) | `[[], [], [], [], [], [], [], [], [], []]` |
 | `Array[RemoteTransform3D]` | [active_remotes](#var-active-remotes) | `[]` |
 
 ## Methods
@@ -35,6 +35,7 @@ Base runtime rig class shared by EntityRigComponent and InteractableRigComponent
 | `void` | [create_remotes_for_slot_index_with_offset](#method-create-remotes-for-slot-index-with-offset)( `slot_index: RemoteSlotIndex, parent: Node3D, count: int, offset: Vector3` ) |
 | `RemoteTransform3D` | [find_available_remote](#method-find-available-remote)( `slot_index: RemoteSlotIndex` ) |
 | `RemoteTransform3D` | [assign_remote_transform](#method-assign-remote-transform)( `effect_vfx: VFX, location: VFXSelection.VfxLocation` ) |
+| `RemoteTransform3D` | [assign_turn_remote](#method-assign-turn-remote)( `effect_vfx: VFX` ) |
 | `Array[RemoteTransform3D]` | [assign_remote_transforms_for_hands](#method-assign-remote-transforms-for-hands)( `right_hand_vfx: VFX, left_hand_vfx: VFX` ) |
 | `void` | [release_remote](#method-release-remote)( `remote: RemoteTransform3D` ) |
 | `void` | [animate_transparency](#method-animate-transparency)( `target_alpha: float, duration: float = 3.5` ) |
@@ -64,6 +65,8 @@ The places on the model where a visual effect can attach (base, hands, head, che
 - **WEAPON** = `5`
 - **FEET** = `6`
 - **OVERHEAD** = `7`
+- **FRONT** = `8`
+- **BEHIND** = `9`
 
 ### enum HighlightType {#enum-highlighttype}
 
@@ -108,7 +111,7 @@ The decal that marks the entity as the target.
 
 The decal that marks the entity as selected.
 
-### Array[Array] remote_transforms = [[], [], [], [], [], [], [], []] {#var-remote-transforms}
+### Array[Array] remote_transforms = [[], [], [], [], [], [], [], [], [], []] {#var-remote-transforms}
 
 The remote transforms of each slot, ready for a visual effect to use.
 
@@ -153,6 +156,10 @@ A remote transform of the slot that no effect uses, or null.
 ### RemoteTransform3D assign_remote_transform( effect_vfx: VFX, location: VFXSelection.VfxLocation ) {#method-assign-remote-transform}
 
 Gives a visual effect a remote transform at a place on the model. Hands are made through assign_remote_transforms_for_hands.
+
+### RemoteTransform3D assign_turn_remote( effect_vfx: VFX ) {#method-assign-turn-remote}
+
+A remote that turns an effect with the model and nothing else (rotation only, from the base of the rig): an effect that faces the way the model faces while another remote moves it with a point (VFXSelection.VfxOrientation.FACING)
 
 ### Array[RemoteTransform3D] assign_remote_transforms_for_hands( right_hand_vfx: VFX, left_hand_vfx: VFX ) {#method-assign-remote-transforms-for-hands}
 

@@ -24,7 +24,7 @@ Loop VFX - Continuous effects like auras, channeling, persistent buffs/debuffs S
 |---|---|
 | `void` | [activate_vfx](#method-activate-vfx)( `selection: VFXSelection = null` ) |
 | `void` | [stop_loop_vfx](#method-stop-loop-vfx)() |
-| `void` | [attach_to_entity](#method-attach-to-entity)( `entity: Variant, location: VFXSelection.VfxLocation, offset: Vector3 = Vector3.ZERO` ) |
+| `void` | [attach_to_entity](#method-attach-to-entity)( `entity: Variant, location: VFXSelection.VfxLocation, offset: Vector3 = Vector3.ZERO, orientation: VFXSelection.VfxOrientation = VFXSelection.VfxOrientation.POINT` ) |
 | `void` | [deactivate_vfx](#method-deactivate-vfx)() |
 | `float` | [default_fade_in](#method-default-fade-in)() |
 | `float` | [default_fade_out](#method-default-fade-out)() |
@@ -81,7 +81,7 @@ Loop VFX should NOT auto-cleanup by default (manual control)
 
 Manually stop the loop VFX (triggers end sequence)
 
-### void attach_to_entity( entity: Variant, location: VFXSelection.VfxLocation, offset: Vector3 = Vector3.ZERO ) {#method-attach-to-entity}
+### void attach_to_entity( entity: Variant, location: VFXSelection.VfxLocation, offset: Vector3 = Vector3.ZERO, orientation: VFXSelection.VfxOrientation = VFXSelection.VfxOrientation.POINT ) {#method-attach-to-entity}
 
 Attaches the effect to a place on an entity, with an offset.
 

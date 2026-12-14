@@ -22,6 +22,16 @@ Base class for VFX selection property panels Each VFX selection type gets its ow
 | `ColorPickerButton` | [tint_color_button](#var-tint-color-button) |  |
 | `HSlider` | [tint_strength_slider](#var-tint-strength-slider) |  |
 | `OptionButton` | [tint_mode_option](#var-tint-mode-option) |  |
+| `VBoxContainer` | [start_end_box](#var-start-end-box) |  |
+| `OptionButton` | [on_start_option](#var-on-start-option) |  |
+| `OptionButton` | [on_end_option](#var-on-end-option) |  |
+| `HBoxContainer` | [start_end_row](#var-start-end-row) |  |
+| `SpinBox` | [start_fade_in_spin](#var-start-fade-in-spin) |  |
+| `SpinBox` | [start_fade_out_spin](#var-start-fade-out-spin) |  |
+| `OptionButton` | [start_fade_style_option](#var-start-fade-style-option) |  |
+| `VBoxContainer` | [scale_box](#var-scale-box) |  |
+| `SpinBox` | [scale_spin](#var-scale-spin) |  |
+| `Array[SpinBox]` | [offset_spins](#var-offset-spins) | `[]` |
 | `VBoxContainer` | [variety_box](#var-variety-box) |  |
 | `ItemList` | [variety_list](#var-variety-list) |  |
 | `OptionButton` | [variety_option](#var-variety-option) |  |
@@ -88,6 +98,46 @@ Base class for VFX selection property panels Each VFX selection type gets its ow
 ### OptionButton tint_mode_option {#var-tint-mode-option}
 
 *No description yet.*
+
+### VBoxContainer start_end_box {#var-start-end-box}
+
+START AND END (2026-11-19, the user: set whether the effect uses its start/end animation, its fade, both or neither; the fade times): one choice for the start, one for the end (a one shot has no start or end animation of its own: only the fade times show), the fade times (-1: the effect's own) and the fade style
+
+### OptionButton on_start_option {#var-on-start-option}
+
+*No description yet.*
+
+### OptionButton on_end_option {#var-on-end-option}
+
+*No description yet.*
+
+### HBoxContainer start_end_row {#var-start-end-row}
+
+*No description yet.*
+
+### SpinBox start_fade_in_spin {#var-start-fade-in-spin}
+
+*No description yet.*
+
+### SpinBox start_fade_out_spin {#var-start-fade-out-spin}
+
+*No description yet.*
+
+### OptionButton start_fade_style_option {#var-start-fade-style-option}
+
+*No description yet.*
+
+### VBoxContainer scale_box {#var-scale-box}
+
+SCALE (2026-11-19, the user: every effect can be scaled): how big it plays (1: as made); hidden for the kinds that size themselves (beam, path, enchant, telegraph ...)
+
+### SpinBox scale_spin {#var-scale-spin}
+
+*No description yet.*
+
+### Array[SpinBox] offset_spins = [] {#var-offset-spins}
+
+The Offset row (2026-11-20): side (X), up (Y), forward (-Z: shown as Forward, plus is in front)
 
 ### VBoxContainer variety_box {#var-variety-box}
 

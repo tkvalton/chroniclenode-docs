@@ -15,6 +15,8 @@ Property panel for Beam VFX selections
 | `Label` | [curve_intensity_label](#var-curve-intensity-label) |  |
 | `SpinBox` | [curve_intensity_spin](#var-curve-intensity-spin) |  |
 | `CheckBox` | [follow_movement_check](#var-follow-movement-check) |  |
+| `CheckBox` | [show_start_check](#var-show-start-check) |  |
+| `CheckBox` | [show_end_check](#var-show-end-check) |  |
 | `HSeparator` | [attachment_separator](#var-attachment-separator) |  |
 | `Label` | [attachment_label](#var-attachment-label) |  |
 | `Label` | [start_attachment_label](#var-start-attachment-label) |  |
@@ -38,6 +40,7 @@ Property panel for Beam VFX selections
 | `Label` | [chain_range_label](#var-chain-range-label) |  |
 | `SpinBox` | [chain_range_spin](#var-chain-range-spin) |  |
 | `CheckBox` | [persist_on_death_check](#var-persist-on-death-check) |  |
+| `CheckBox` | [caster_only_check](#var-caster-only-check) |  |
 
 ## Variable descriptions
 
@@ -60,6 +63,14 @@ Property panel for Beam VFX selections
 ### CheckBox follow_movement_check {#var-follow-movement-check}
 
 *No description yet.*
+
+### CheckBox show_start_check {#var-show-start-check}
+
+Shows the parts at the start of the beam (the flare at the caster)
+
+### CheckBox show_end_check {#var-show-end-check}
+
+Shows the parts at the end of the beam (where it touches the target)
 
 ### HSeparator attachment_separator {#var-attachment-separator}
 
@@ -152,4 +163,8 @@ Property panel for Beam VFX selections
 ### CheckBox persist_on_death_check {#var-persist-on-death-check}
 
 *No description yet.*
+
+### CheckBox caster_only_check {#var-caster-only-check}
+
+Both ends on the caster (a beam from one hand to the other, 2026-11-18)
 

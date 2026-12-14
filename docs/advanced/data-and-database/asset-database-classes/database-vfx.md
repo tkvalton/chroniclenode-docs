@@ -25,6 +25,9 @@ Each folder is a VFX TYPE (oneshot, loop, enchant, beam, path, weather, telegrap
 | `Array[String]` | [get_available_vfx](#method-get-available-vfx)( `vfx_type: String` ) *static* |
 | `String` | [get_vfx_path](#method-get-vfx-path)( `vfx_type: String, vfx_name: String` ) *static* |
 | `PackedScene` | [get_vfx_scene](#method-get-vfx-scene)( `vfx_type: String, vfx_name: String` ) *static* |
+| `Node` | [instantiate_vfx](#method-instantiate-vfx)( `scene: PackedScene, vfx_type: String` ) *static* |
+| `Node` | [get_vfx_instance](#method-get-vfx-instance)( `vfx_type: String, vfx_name: String` ) *static* |
+| `void` | [attach_vfx_script](#method-attach-vfx-script)( `node: Node, vfx_type: String` ) *static* |
 | `Material` | [get_vfx_material](#method-get-vfx-material)( `vfx_type: String, vfx_name: String` ) *static* |
 | `Resource` | [get_vfx_resource](#method-get-vfx-resource)( `vfx_type: String, vfx_name: String` ) *static* |
 | `Resource` | [get_random_vfx](#method-get-random-vfx)( `vfx_type: String` ) *static* |
@@ -98,6 +101,18 @@ Get VFX file path by type and name
 ### PackedScene get_vfx_scene( vfx_type: String, vfx_name: String ) {#method-get-vfx-scene}
 
 Get VFX PackedScene by type and name (for scene-based VFX)
+
+### Node instantiate_vfx( scene: PackedScene, vfx_type: String ) {#method-instantiate-vfx}
+
+Makes an effect from its scene, with the script of its kind and its settings
+
+### Node get_vfx_instance( vfx_type: String, vfx_name: String ) {#method-get-vfx-instance}
+
+Makes an effect of the library by its kind (folder) and name (null when it is not there)
+
+### void attach_vfx_script( node: Node, vfx_type: String ) {#method-attach-vfx-script}
+
+Puts the script of an effect's kind on its root (before it enters the tree) and copies its metadata into the script's properties. A root that has a script already (an older scene, or a node made in code) is left as it is. The kind is the folder's; an effect whose metadata says another kind is reported (the VFX tab's Validate lists every effect that breaks the contract)
 
 ### Material get_vfx_material( vfx_type: String, vfx_name: String ) {#method-get-vfx-material}
 

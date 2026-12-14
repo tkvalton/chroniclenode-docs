@@ -18,12 +18,16 @@ Material VFX selection - material overrides for entities
 | `float` | [fade_in](#prop-fade-in) | `0.4` |
 | `float` | [fade_out](#prop-fade-out) | `0.4` |
 | `VFXFade.Style` | [fade_style](#prop-fade-style) | `VFXFade.Style.DISSOLVE` |
+| `Color` | [eye_color](#prop-eye-color) | `Color(0.35, 0.8, 1.0)` |
+| `float` | [eye_glow_intensity](#prop-eye-glow-intensity) | `4.0` |
 | `String` | [target_material_slot](#prop-target-material-slot) | `"body":` |
 
 ## Methods
 
 | | |
 |---|---|
+| `bool` | [is_eye_material](#method-is-eye-material)( `material: Material` ) *static* |
+| `void` | [apply_eye_settings](#method-apply-eye-settings)( `material: Material` ) |
 | `Array[VFX]` | [spawn_vfx](#method-spawn-vfx)( `vfx_manager: VFXManager, target: Variant = null, originator: Variant = null, timer: Timer = null` ) |
 | `Variant` | [prepare_target_for_vfx_type](#method-prepare-target-for-vfx-type)( `target: Variant, originator: Variant = null` ) |
 | `String` | [get_description](#method-get-description)() |
@@ -46,6 +50,7 @@ Material VFX selection - material overrides for entities
 - **WEAPONS** = `1`
 - **MAIN_HAND** = `2`
 - **OFF_HAND** = `3`
+- **ITEM** = `4`
 
 ### enum MaterialBlendMode {#enum-materialblendmode}
 
@@ -89,11 +94,27 @@ How long the material takes to go when it ends (its time is up, the effect ends,
 
 How it comes and goes: Fade (it gets fainter) or Dissolve (it spreads over the body in patches, and breaks up the same way)
 
+### Color eye_color = Color(0.35, 0.8, 1.0) {#prop-eye-color}
+
+EYE GLOW (2026-11-16): the colour and the brightness of an eye glow material (one with eye_color and glow_intensity, fx_mat_eye), set on this selection's own copy; other materials ignore them
+
+### float eye_glow_intensity = 4.0 {#prop-eye-glow-intensity}
+
+*No description yet.*
+
 ### String target_material_slot = "body": {#prop-target-material-slot}
 
 ========== BACKWARD COMPATIBILITY ========== Keep the old target_material_slot for existing content
 
 ## Method descriptions
+
+### bool is_eye_material( material: Material ) {#method-is-eye-material}
+
+True when the material is an eye glow (it has the eye colour and glow settings)
+
+### void apply_eye_settings( material: Material ) {#method-apply-eye-settings}
+
+Puts this selection's eye colour and glow on a material (its own copy) when it is an eye glow
 
 ### Array[VFX] spawn_vfx( vfx_manager: VFXManager, target: Variant = null, originator: Variant = null, timer: Timer = null ) {#method-spawn-vfx}
 

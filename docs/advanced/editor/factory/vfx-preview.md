@@ -20,9 +20,22 @@ The preview of a visual effect (VFX tab): the effect plays in a 3D view you can 
 | `ColorPickerButton` | [tint_color_button](#var-tint-color-button) | `null` |
 | `OptionButton` | [tint_mode_option](#var-tint-mode-option) | `null` |
 | `HSlider` | [tint_strength_slider](#var-tint-strength-slider) | `null` |
+| `HBoxContainer` | [scale_row](#var-scale-row) | `null` |
+| `HSlider` | [scale_slider](#var-scale-slider) | `null` |
+| `Label` | [scale_label](#var-scale-label) | `null` |
+| `Array[SpinBox]` | [offset_spins](#var-offset-spins) | `[]` |
 | `HBoxContainer` | [weapon_row](#var-weapon-row) | `null` |
 | `OptionButton` | [weapon_option](#var-weapon-option) | `null` |
 | `MeshInstance3D` | [weapon_node](#var-weapon-node) | `null` |
+| `HBoxContainer` | [fade_row](#var-fade-row) | `null` |
+| `HSlider` | [fade_slider](#var-fade-slider) | `null` |
+| `Label` | [fade_label](#var-fade-label) | `null` |
+| `SpinBox` | [fade_time_spin](#var-fade-time-spin) | `null` |
+| `OptionButton` | [fade_style_option](#var-fade-style-option) | `null` |
+| `CheckBox` | [fade_loop_check](#var-fade-loop-check) | `null` |
+| `HBoxContainer` | [eye_row](#var-eye-row) | `null` |
+| `ColorPickerButton` | [eye_color_button](#var-eye-color-button) | `null` |
+| `HSlider` | [eye_glow_slider](#var-eye-glow-slider) | `null` |
 
 ## Methods
 
@@ -32,6 +45,7 @@ The preview of a visual effect (VFX tab): the effect plays in a 3D view you can 
 | `void` | [clear](#method-clear)() |
 | `void` | [play](#method-play)() |
 | `Vector2` | [fade_times](#method-fade-times)() |
+| `void` | [use_selection](#method-use-selection)( `selection: VFXSelection` ) |
 
 ## Constants
 
@@ -81,6 +95,22 @@ The row with the tint of the preview (a colour put on the effect to see it in an
 
 *No description yet.*
 
+### HBoxContainer scale_row = null {#var-scale-row}
+
+SCALE (2026-11-19, the user: every effect can be scaled, in the VFX tab too): how big the effect is shown (1: as made)
+
+### HSlider scale_slider = null {#var-scale-slider}
+
+*No description yet.*
+
+### Label scale_label = null {#var-scale-label}
+
+*No description yet.*
+
+### Array[SpinBox] offset_spins = [] {#var-offset-spins}
+
+The Offset row (2026-11-20): side, up, forward (forward is -Z of the effect)
+
 ### HBoxContainer weapon_row = null {#var-weapon-row}
 
 *No description yet.*
@@ -90,6 +120,42 @@ The row with the tint of the preview (a colour put on the effect to see it in an
 *No description yet.*
 
 ### MeshInstance3D weapon_node = null {#var-weapon-node}
+
+*No description yet.*
+
+### HBoxContainer fade_row = null {#var-fade-row}
+
+THE FADE (2026-11-16, the user: see an effect or a material fade on and off): how much of it is on (a slider in %), fade in / out over a time, again and again (Loop), and how (fade or dissolve)
+
+### HSlider fade_slider = null {#var-fade-slider}
+
+*No description yet.*
+
+### Label fade_label = null {#var-fade-label}
+
+*No description yet.*
+
+### SpinBox fade_time_spin = null {#var-fade-time-spin}
+
+*No description yet.*
+
+### OptionButton fade_style_option = null {#var-fade-style-option}
+
+*No description yet.*
+
+### CheckBox fade_loop_check = null {#var-fade-loop-check}
+
+*No description yet.*
+
+### HBoxContainer eye_row = null {#var-eye-row}
+
+THE EYES of an eye glow material: its colour and how bright, set on the preview's copy
+
+### ColorPickerButton eye_color_button = null {#var-eye-color-button}
+
+*No description yet.*
+
+### HSlider eye_glow_slider = null {#var-eye-glow-slider}
 
 *No description yet.*
 
@@ -110,4 +176,8 @@ Plays the effect from its start: a one shot once (and again after its length whe
 ### Vector2 fade_times() {#method-fade-times}
 
 How long the effect shown fades in (x) and out (y): its own fade_in and fade_out, or the defaults of its kind (VFXFade.DEFAULTS; a loop or a beam with an end animation fades out over it), as VFX does in the game (read as properties: in the editor a one shot is a placeholder, with no methods to call)
+
+### void use_selection( selection: VFXSelection ) {#method-use-selection}
+
+Plays as a selection (the VFX selection window): its tint and scale shown now, its start and end and its fades on the next Play. Null: as made
 

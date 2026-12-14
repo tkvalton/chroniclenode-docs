@@ -20,6 +20,9 @@ Point-to-Point Beam VFX - Direct beam/chain effects between targets Handles beam
 
 | | | |
 |---|---|---|
+| `float` | [width_scale](#var-width-scale) | `1.0` |
+| `bool` | [show_start](#var-show-start) | `true` |
+| `bool` | [show_end](#var-show-end) | `true` |
 | `Variant  # Node3D or Vector3` | [start_target](#var-start-target) |  |
 | `Variant` | [end_target](#var-end-target) |  |
 | `Array[Variant]` | [chain_targets](#var-chain-targets) | `[]` |
@@ -47,6 +50,7 @@ Point-to-Point Beam VFX - Direct beam/chain effects between targets Handles beam
 | `void` | [set_beam_targets](#method-set-beam-targets)( `start: Variant, end: Variant` ) |
 | `void` | [set_chain_targets](#method-set-chain-targets)( `targets: Array[Variant]` ) |
 | `void` | [update_beam](#method-update-beam)() |
+| `void` | [lay_out](#method-lay-out)( `rotation_node: Node3D, length: float, width: float, base_width: float` ) *static* |
 | `bool` | [are_targets_valid](#method-are-targets-valid)() |
 | `void` | [activate_vfx](#method-activate-vfx)( `selection: VFXSelection = null` ) |
 | `void` | [deactivate_vfx](#method-deactivate-vfx)() |
@@ -70,13 +74,17 @@ Beam animation state
 - **ENDING** = `2`
 - **FINISHED** = `3`
 
+## Constants
+
+- `float` **ALONG_LENGTH** = `RvfxBeamLayout.ALONG_LENGTH` - (2026-12-01) THE LAYOUT OF A BEAM'S LAYERS is the Rhys VFX Runtime's (RvfxBeamLayout in addons/rhys_vfx, synced from the VFX factory): the same code lays a beam out in the toolkit and in the packs. A particle layer spread along a beam (meta "beam_along") is made for a beam ALONG_LENGTH long: a shorter beam shows a part of its particles (amount_ratio)
+
 ## Property descriptions
 
 *Point-to-Point Settings*
 
 ### float beam_width = 1.0 {#prop-beam-width}
 
-The width of the beam.
+The width of the beam as it was made (the width of the Beam mesh, in metres; its layers are parts of it).
 
 ### int beam_segments = 10 {#prop-beam-segments}
 
@@ -95,6 +103,18 @@ True when the beam follows a target that moves.
 True when the beam is redrawn every frame.
 
 ## Variable descriptions
+
+### float width_scale = 1.0 {#var-width-scale}
+
+The scale of the width the selection asks for (1 = the beam as it was made).
+
+### bool show_start = true {#var-show-start}
+
+True when the selection shows the parts at the start of the beam (BeamStart: the flare at the caster).
+
+### bool show_end = true {#var-show-end}
+
+True when the selection shows the parts at the end of the beam (BeamEnd: where it touches the target).
 
 ### Variant  # Node3D or Vector3 start_target {#var-start-target}
 
@@ -185,6 +205,10 @@ Set multiple targets for chain effects - supports mixed types
 ### void update_beam() {#method-update-beam}
 
 Update beam geometry (enhanced for animation integration)
+
+### void lay_out( rotation_node: Node3D, length: float, width: float, base_width: float ) {#method-lay-out}
+
+Lays out the layers of a beam `length` metres long in its BeamRotation node (the start at +Z, the end at -Z): every layer tube ("beam_layer") as long as the beam, BeamStart and BeamEnd at the two ends, the particle layers along it, the links, cords and spirals. `width` the width now, `base_width` the width as made. The Beam mesh itself is set by _set_beam_length. Used by update_beam and the preview
 
 ### bool are_targets_valid() {#method-are-targets-valid}
 

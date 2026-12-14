@@ -65,6 +65,7 @@ GeneralSkeleton provides standardized attachment points for equipment, VFX, and 
 | `bool` | [apply_material_to_main_hand](#method-apply-material-to-main-hand)( `selection: VFXSelectionMaterial, _entity: Entity = null, _timer: Timer = null` ) |
 | `bool` | [apply_material_to_off_hand](#method-apply-material-to-off-hand)( `selection: VFXSelectionMaterial, _entity: Entity = null, _timer: Timer = null` ) |
 | `Array[MeshInstance3D]` | [get_body_meshes](#method-get-body-meshes)() |
+| `Array[MeshInstance3D]` | [get_eye_meshes](#method-get-eye-meshes)() |
 | `Array[MeshInstance3D]` | [get_weapon_meshes](#method-get-weapon-meshes)() |
 | `bool` | [cleanup_material_from_body](#method-cleanup-material-from-body)( `selection: VFXSelectionMaterial` ) |
 | `bool` | [cleanup_material_from_weapons](#method-cleanup-material-from-weapons)( `selection: VFXSelectionMaterial` ) |
@@ -168,7 +169,7 @@ The options of weapon slot: main hand, off hand.
 
 ### enum PointSlot {#enum-pointslot}
 
-THE POINTS of the model (2026-11-14, the user: a fixed list of points, each a Node3D (a Marker3D) under a BoneAttachment3D of its bone, set in Entity Assets &gt; Skeletons with a 3D tool). Where effects, shots and the eyes of the model are: a point follows its bone and sits where it was put on it (the palm, not the wrist bone; the middle of the head, not the neck). Overhead and Feet are on the model itself (no bone). The weapon grips (MainHandGrip, OffHandGrip) are points too: the weapon meshes are under them.
+THE POINTS of the model (2026-11-14, the user: a fixed list of points, each a Node3D (a Marker3D) under a BoneAttachment3D of its bone, set in Entity Assets &gt; Skeletons with a 3D tool). Where effects, shots and the eyes of the model are: a point follows its bone and sits where it was put on it (the palm, not the wrist bone; the middle of the head, not the neck). Overhead, Feet, Front and Behind are on the model itself (no bone). The weapon grips (MainHandGrip, OffHandGrip) are points too: the weapon meshes are under them.
 
 - **HEAD** = `0`
 - **CHEST** = `1`
@@ -185,6 +186,8 @@ THE POINTS of the model (2026-11-14, the user: a fixed list of points, each a No
 - **ELBOW_RIGHT** = `12`
 - **KNEE_LEFT** = `13`
 - **KNEE_RIGHT** = `14`
+- **FRONT** = `15`
+- **BEHIND** = `16`
 
 ## Constants
 
@@ -369,6 +372,10 @@ Apply material to off hand weapon only
 ### Array[MeshInstance3D] get_body_meshes() {#method-get-body-meshes}
 
 Get body meshes (equipment meshes, excludes weapons)
+
+### Array[MeshInstance3D] get_eye_meshes() {#method-get-eye-meshes}
+
+The EYE meshes of the model (2026-11-16, the Eyes target of a material: eye glow): the meshes named for an eye (FaceEyeLeft, FaceEyeRight ...), not the brows, lashes or lids, that show a mesh. A model whose eyes are part of its body mesh has none.
 
 ### Array[MeshInstance3D] get_weapon_meshes() {#method-get-weapon-meshes}
 

@@ -10,7 +10,9 @@ Beam VFX selection - direct beam/chain effects between targets Used for lightnin
 
 | | | |
 |---|---|---|
-| `float` | [beam_width](#prop-beam-width) | `1.0` |
+| `float` | [width_scale](#prop-width-scale) | `1.0` |
+| `bool` | [show_start](#prop-show-start) | `true` |
+| `bool` | [show_end](#prop-show-end) | `true` |
 | `float` | [curve_intensity](#prop-curve-intensity) | `0.0` |
 | `bool` | [follow_target_movement](#prop-follow-target-movement) | `true` |
 | `VFXSelection.VfxLocation` | [start_attachment](#prop-start-attachment) | `VFXSelection.VfxLocation.BASE` |
@@ -22,6 +24,7 @@ Beam VFX selection - direct beam/chain effects between targets Used for lightnin
 | `int` | [max_chain_targets](#prop-max-chain-targets) | `3` |
 | `float` | [chain_range](#prop-chain-range) | `5.0` |
 | `bool` | [persist_on_target_death](#prop-persist-on-target-death) | `false` |
+| `bool` | [both_ends_on_caster](#prop-both-ends-on-caster) | `false` |
 
 ## Methods
 
@@ -37,9 +40,17 @@ Beam VFX selection - direct beam/chain effects between targets Used for lightnin
 
 ## Property descriptions
 
-### float beam_width = 1.0 {#prop-beam-width}
+### float width_scale = 1.0 {#prop-width-scale}
 
-Width/thickness of the beam
+The width of the beam as a part of the width it was made with (1 = as made, 2 = twice as wide)
+
+### bool show_start = true {#prop-show-start}
+
+Shows the parts at the start of the beam (the flare at the caster)
+
+### bool show_end = true {#prop-show-end}
+
+Shows the parts at the end of the beam (where it touches the target). Turn it off when the effect plays its own hit there
 
 ### float curve_intensity = 0.0 {#prop-curve-intensity}
 
@@ -84,6 +95,10 @@ Maximum range for chaining to next target
 ### bool persist_on_target_death = false {#prop-persist-on-target-death}
 
 Continue beam even if target dies
+
+### bool both_ends_on_caster = false {#prop-both-ends-on-caster}
+
+BOTH ENDS ON THE CASTER (2026-11-18, the hand-to-hand beam of a cast): the beam goes from the caster's Start Attachment to their End Attachment (Left Hand to Right Hand), not to a target
 
 ## Method descriptions
 

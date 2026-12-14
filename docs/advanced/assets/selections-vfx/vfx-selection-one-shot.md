@@ -11,6 +11,8 @@ OneShot VFX selection - fire-and-forget effects like explosions, impacts
 | | | |
 |---|---|---|
 | `VFXSelection.VfxLocation` | [location](#prop-location) | `VFXSelection.VfxLocation.BASE` |
+| `VFXSelection.VfxOrientation` | [orientation](#prop-orientation) | `VFXSelection.VfxOrientation.POINT` |
+| `bool` | [follow](#prop-follow) | `true` |
 | `float` | [delay_start](#prop-delay-start) | `0.0` |
 | `bool` | [follow_target_on_death](#prop-follow-target-on-death) | `false` |
 
@@ -28,6 +30,14 @@ OneShot VFX selection - fire-and-forget effects like explosions, impacts
 ### VFXSelection.VfxLocation location = VFXSelection.VfxLocation.BASE {#prop-location}
 
 Where on the target the effect is placed.
+
+### VFXSelection.VfxOrientation orientation = VFXSelection.VfxOrientation.POINT {#prop-orientation}
+
+Which way the effect faces on its point: Point turns with it (a hand turns with its bone); Facing is the way the model faces; Aim the way the entity aims (shoots, muzzles); Upright level. It follows the point's position whichever it is.
+
+### bool follow = true {#prop-follow}
+
+On: the effect moves with its point while it plays. Off: it is left where it started (a muzzle flash does not drag along with a moving hand).
 
 ### float delay_start = 0.0 {#prop-delay-start}
 

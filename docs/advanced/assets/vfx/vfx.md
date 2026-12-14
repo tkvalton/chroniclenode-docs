@@ -43,6 +43,8 @@ Base class for all VFX nodes - handles pooling, lifecycle, and common functional
 | `Timer` | [particle_finish_timer](#var-particle-finish-timer) |  |
 | `Label3D` | [debug_label](#var-debug-label) |  |
 | `MeshInstance3D` | [debug_sphere](#var-debug-sphere) |  |
+| `bool` | [allow_start_animation](#var-allow-start-animation) | `true` |
+| `bool` | [allow_end_animation](#var-allow-end-animation) | `true` |
 | `ChronoManager` | [chrono_manager](#var-chrono-manager) |  |
 
 ## Methods
@@ -53,7 +55,10 @@ Base class for all VFX nodes - handles pooling, lifecycle, and common functional
 | `void` | [activate_vfx](#method-activate-vfx)( `selection: VFXSelection = null` ) |
 | `void` | [deactivate_vfx](#method-deactivate-vfx)() |
 | `void` | [cleanup_vfx](#method-cleanup-vfx)() |
-| `void` | [attach_to_entity](#method-attach-to-entity)( `target: Variant, location: VFXSelection.VfxLocation, offset: Vector3 = Vector3.ZERO` ) |
+| `AnimationPlayer` | [own_animation_player](#method-own-animation-player)() |
+| `void` | [attach_to_entity](#method-attach-to-entity)( `target: Variant, location: VFXSelection.VfxLocation, offset: Vector3 = Vector3.ZERO, orientation: VFXSelection.VfxOrientation = VFXSelection.VfxOrientation.POINT` ) |
+| `void` | [apply_orientation](#method-apply-orientation)( `orientation: VFXSelection.VfxOrientation, target: Variant` ) |
+| `Basis` | [orientation_basis](#method-orientation-basis)( `orientation: VFXSelection.VfxOrientation, point: Node3D, target: Variant` ) *static* |
 | `bool` | [is_attached_to_entity](#method-is-attached-to-entity)() |
 | `Entity` | [get_attached_entity](#method-get-attached-entity)() |
 | `void` | [apply_variance](#method-apply-variance)() |
@@ -61,6 +66,9 @@ Base class for all VFX nodes - handles pooling, lifecycle, and common functional
 | `float` | [default_fade_out](#method-default-fade-out)() |
 | `float` | [fade_in_time](#method-fade-in-time)() |
 | `float` | [fade_out_time](#method-fade-out-time)() |
+| `int` | [fade_style_now](#method-fade-style-now)() |
+| `void` | [apply_effect_scale](#method-apply-effect-scale)( `amount: float` ) |
+| `void` | [apply_effect_offset](#method-apply-effect-offset)( `offset: Vector3` ) |
 | `bool` | [is_fading_out](#method-is-fading-out)() |
 | `bool` | [begin_fade_out](#method-begin-fade-out)() |
 | `void` | [set_pool_return_callback](#method-set-pool-return-callback)( `callback: Callable` ) |
@@ -92,6 +100,7 @@ Emitted when the effect gives back the remote transform it used.
 - `Array[String]` **START_ANIMATION_NAMES** = `["start", "Start", "Init", "init", "BEGIN", "Begin"]` - Animation name variations (constants) - shared across all VFX types
 - `Array[String]` **LOOP_ANIMATION_NAMES** = `["loop", "Loop", "Idle", "idle", "Idle_Loop", "idle_loop", "LOOP"]` - The animation names that count as the loop part of an effect.
 - `Array[String]` **END_ANIMATION_NAMES** = `["end", "End", "Finish", "finish", "Stop", "stop", "EXIT", "Exit"]` - The animation names that count as the end part of an effect.
+- `Array[String]` **SCALED_PARTICLE_SETTINGS** = `["scale_min", "scale_max", "gravity", "damping_min", "damping_max", "linear_a...` - What _scale_world_parts multiplies on a world-space emitter's process material (sizes, and the pulls in metres per second per second)
 
 ## Property descriptions
 
@@ -153,7 +162,7 @@ How long the effect takes to go when it is stopped before it ends by itself (a l
 
 ### VFXFade.Style fade_style = VFXFade.Style.DISSOLVE {#prop-fade-style}
 
-How it fades: Fade (the whole effect gets fainter) or Dissolve (it breaks up in patches that grow). Dissolve by default.
+How it fades: Fade (the whole effect gets fainter) or Dissolve (it breaks up in patches that grow). Dissolve by default (2026-11-25, the user: a dissolve looks better than a fade for coming in and going out in nearly every effect)
 
 ## Variable descriptions
 
@@ -209,6 +218,14 @@ Debug visualization
 
 A sphere that shows where the effect is (debug).
 
+### bool allow_start_animation = true {#var-allow-start-animation}
+
+(2026-11-19) What the selection that plays it says of its start and end (VFXSelection.StartEnd): whether its start and end animations play, its fade times (-1: its own) and style (-1: its own). Set every play (a pooled effect is played by other selections too)
+
+### bool allow_end_animation = true {#var-allow-end-animation}
+
+*No description yet.*
+
 ### ChronoManager chrono_manager {#var-chrono-manager}
 
 SystemRefs
@@ -231,9 +248,21 @@ Deactivate VFX and prepare for pool return
 
 Force cleanup and return to pool
 
-### void attach_to_entity( target: Variant, location: VFXSelection.VfxLocation, offset: Vector3 = Vector3.ZERO ) {#method-attach-to-entity}
+### AnimationPlayer own_animation_player() {#method-own-animation-player}
 
-Attach VFX to an entity using RemoteTransform
+The effect's OWN AnimationPlayer: its direct child first (2026-11-19: an effect can hold another effect whole, as the strikes hold the projectiles, and a search that goes deep first found the inner effect's player), else the first one below it
+
+### void attach_to_entity( target: Variant, location: VFXSelection.VfxLocation, offset: Vector3 = Vector3.ZERO, orientation: VFXSelection.VfxOrientation = VFXSelection.VfxOrientation.POINT ) {#method-attach-to-entity}
+
+Attach VFX to an entity using RemoteTransform. It follows the point's position; `orientation` says where its turn comes from (VFXSelection.VfxOrientation)
+
+### void apply_orientation( orientation: VFXSelection.VfxOrientation, target: Variant ) {#method-apply-orientation}
+
+Turns an attached effect as `orientation` says (2026-11-19, the user: shoots on the hands turned with the hand bone): Point keeps the point's turn; Facing takes the model's turn from a second remote on the rig (rotation only); Aim and Upright are set once, now, and the point's remote no longer turns the effect
+
+### Basis orientation_basis( orientation: VFXSelection.VfxOrientation, point: Node3D, target: Variant ) {#method-orientation-basis}
+
+The turn of an effect on `point` of `target`: its front (-Z, as shots are made) the way the orientation names (Point: the point's own turn)
 
 ### bool is_attached_to_entity() {#method-is-attached-to-entity}
 
@@ -245,7 +274,7 @@ Get the entity this VFX is attached to
 
 ### void apply_variance() {#method-apply-variance}
 
-Turns the variance node by a random amount round its axis and gives it a random size within the variance (each play: a pooled effect gets a new one every time)
+Turns the variance node by a random amount round its axis and gives it a random size within the variance, on top of its own size (each play: a pooled effect gets a new one every time)
 
 ### float default_fade_in() {#method-default-fade-in}
 
@@ -257,11 +286,23 @@ The fade out of the kind of effect (VFX: 0.2 s); a kind overrides it
 
 ### float fade_in_time() {#method-fade-in-time}
 
-How long the effect fades in (its own fade_in, or the default of its kind)
+How long the effect fades in (the selection's, its own fade_in, or the default of its kind)
 
 ### float fade_out_time() {#method-fade-out-time}
 
 How long the effect fades out (its own fade_out, or the default of its kind)
+
+### int fade_style_now() {#method-fade-style-now}
+
+How it fades now: the selection's style, or its own
+
+### void apply_effect_scale( amount: float ) {#method-apply-effect-scale}
+
+Plays the effect at a size (VFXSelection.effect_scale): times the size of the point it is on. A remote no longer copies the point's size onto it (it would undo this); 1 on a point: the remote copies the point's size, as before
+
+### void apply_effect_offset( offset: Vector3 ) {#method-apply-effect-offset}
+
+Plays the effect away from its point (VFXSelection.effect_offset, 2026-11-20): every part of the effect (its direct children) moved by `offset` in the effect's own frame, so it follows the point, the turn and the scale; the last offset is taken off first. (A part whose own place is keyed by the effect's animation keeps its keys: the effects of the library key their insides.)
 
 ### bool is_fading_out() {#method-is-fading-out}
 

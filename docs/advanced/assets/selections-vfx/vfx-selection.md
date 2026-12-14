@@ -19,6 +19,13 @@ Base VFX selection class - stores VFX configuration and references All VFX selec
 | `Color` | [tint_color](#prop-tint-color) | `Color.WHITE` |
 | `float` | [tint_strength](#prop-tint-strength) | `1.0` |
 | `VFXTint.Mode` | [tint_mode](#prop-tint-mode) | `VFXTint.Mode.MULTIPLY` |
+| `StartEnd` | [on_start](#prop-on-start) | `StartEnd.AS_MADE` |
+| `StartEnd` | [on_end](#prop-on-end) | `StartEnd.AS_MADE` |
+| `float` | [fade_in_time](#prop-fade-in-time) | `-1.0` |
+| `float` | [fade_out_time](#prop-fade-out-time) | `-1.0` |
+| `int` | [fade_style_override](#prop-fade-style-override) | `-1` |
+| `float` | [effect_scale](#prop-effect-scale) | `1.0` |
+| `Vector3` | [effect_offset](#prop-effect-offset) | `Vector3.ZERO` |
 | `Array[String]` | [variety](#prop-variety) | `[]` |
 
 ## Methods
@@ -51,7 +58,28 @@ The options of vfx location: base, hands, left hand, right hand, head, chest, we
 - **CHEST** = `5`
 - **WEAPON** = `6`
 - **FEET** = `7`
-- **OVERHEAD** = `8     # Above entity`
+- **OVERHEAD** = `8`
+- **FRONT** = `9`
+- **BEHIND** = `10      # Behind the model at its chest height (2026-11-19)`
+
+### enum VfxOrientation {#enum-vfxorientation}
+
+Which way an effect placed on a point faces (2026-11-19, the user: shoots on the hands turned with the hand bone). The effect follows the point's POSITION either way; the orientation is where its turn comes from. Facing, Aim and Upright point the effect's front (-Z, as shots and projectiles are made) the way they name.
+
+- **POINT** = `0` - Turns with the point (a hand turns with its bone): what is held in a hand, an enchant
+- **FACING** = `1` - The way the model faces (the turn of the entity, not of its animations)
+- **AIM** = `2` - The way the entity aims when the effect starts (its target, or the crosshair): shoots and muzzles
+- **UPRIGHT** = `3` - Level, turned the way the model faced when the effect started
+
+### enum StartEnd {#enum-startend}
+
+How the effect starts or ends (2026-11-19, the user: set whether an effect uses its start/end animation, its fade, both or neither). As made: what the effect was made with.
+
+- **AS_MADE** = `0` - What the effect was made with
+- **ANIMATION_AND_FADE** = `1` - Its start (end) animation, and the fade
+- **ANIMATION** = `2` - Its start (end) animation only, no fade
+- **FADE** = `3` - The fade only, no start (end) animation
+- **NONE** = `4` - Neither: it is there at once (gone at once)
 
 ## Property descriptions
 
@@ -84,6 +112,38 @@ How much of the tint is put on: 1 is all of it, less mixes it with the colours t
 ### VFXTint.Mode tint_mode = VFXTint.Mode.MULTIPLY {#prop-tint-mode}
 
 Multiply: the colours of the effect are multiplied by the tint (for neutral white and grey effects). Colorize: the brightness is kept and the colour is replaced (for effects that have their own colours).
+
+*Start and end*
+
+### StartEnd on_start = StartEnd.AS_MADE {#prop-on-start}
+
+How the effect starts: its start animation (a loop's opening, a book opening), its fade in, both, or neither. A one shot's animation is the effect itself: only the fade applies.
+
+### StartEnd on_end = StartEnd.AS_MADE {#prop-on-end}
+
+How the effect ends: its end animation (a book closing), its fade out, both, or neither.
+
+### float fade_in_time = -1.0 {#prop-fade-in-time}
+
+Seconds the fade in takes (-1: the effect's own, or the default of its kind)
+
+### float fade_out_time = -1.0 {#prop-fade-out-time}
+
+Seconds the fade out takes (-1: the effect's own; a loop with an end animation fades over it)
+
+### int fade_style_override = -1 {#prop-fade-style-override}
+
+How it fades: -1 the effect's own, or a VFXFade.Style (0 fainter, 1 dissolves in patches)
+
+*Scale*
+
+### float effect_scale = 1.0 {#prop-effect-scale}
+
+How big the effect plays (1: as made). It multiplies the size of its point (a bigger model's point) and the effect's own variance.
+
+### Vector3 effect_offset = Vector3.ZERO {#prop-effect-offset}
+
+Where the effect plays from its point (2026-11-20): metres in the effect's own frame, after its turn (its Orientation), so with Facing -Z is in front of the entity and +Y up; it grows with the Scale. A ground mark made centred can be put in front of its caster this way. Zero: where it was made.
 
 *Variety*
 

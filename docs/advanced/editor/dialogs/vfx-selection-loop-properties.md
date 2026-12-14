@@ -12,6 +12,8 @@ Property panel for Loop VFX selections
 |---|---|---|
 | `Label` | [location_label](#var-location-label) |  |
 | `OptionButton` | [location_option](#var-location-option) |  |
+| `Label` | [orientation_label](#var-orientation-label) |  |
+| `OptionButton` | [orientation_option](#var-orientation-option) |  |
 | `CheckBox` | [auto_stop_check](#var-auto-stop-check) |  |
 | `Label` | [info_label](#var-info-label) |  |
 | `OptionButton` | [mesh_source_option](#var-mesh-source-option) |  |
@@ -21,6 +23,12 @@ Property panel for Loop VFX selections
 | `CheckBox` | [mesh_fit_check](#var-mesh-fit-check) |  |
 | `CheckBox` | [mesh_materials_check](#var-mesh-materials-check) |  |
 
+## Methods
+
+| | |
+|---|---|
+| `void` | [on_vfx_name_picked](#method-on-vfx-name-picked)( `vfx_name: String` ) |
+
 ## Variable descriptions
 
 ### Label location_label {#var-location-label}
@@ -28,6 +36,14 @@ Property panel for Loop VFX selections
 *No description yet.*
 
 ### OptionButton location_option {#var-location-option}
+
+*No description yet.*
+
+### Label orientation_label {#var-orientation-label}
+
+*No description yet.*
+
+### OptionButton orientation_option {#var-orientation-option}
 
 *No description yet.*
 
@@ -62,4 +78,10 @@ Property panel for Loop VFX selections
 ### CheckBox mesh_materials_check {#var-mesh-materials-check}
 
 *No description yet.*
+
+## Method descriptions
+
+### void on_vfx_name_picked( vfx_name: String ) {#method-on-vfx-name-picked}
+
+A cast in front of the caster was picked in the window (2026-11-19, the user: a front marker): a tome, a scroll, an ancient scroll or a front circle (vfx_&lt;theme&gt;_cast_tome|scroll|ancient_scroll|front_circle_...) goes on the Front point (they are made for it). It can still be changed after.
 

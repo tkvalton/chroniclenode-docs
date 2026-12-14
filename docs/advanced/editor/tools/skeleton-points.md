@@ -4,12 +4,13 @@
 
 **Inherits:** [ScenePoints](/advanced/editor/tools/scene-points) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 
-THE POINTS OF A SKELETON (2026-11-14; GeneralSkeleton.POINTS and GRIPS): each point is a Marker3D under the BoneAttachment3D of its bone (one per bone, shared by the points on it), Overhead and Feet are on the skeleton itself. The weapon grips are points too, and the weapon mesh of the slot is under its grip. A skeleton made before the points gets them with ensure_all (Entity Assets &gt; Skeletons: Add missing points): the old BoneAttachment3D of a bone is reused, the weapon meshes go under new grips (where they were: nothing moves), and Head (on human_male, a mesh holder at the feet before) is put on the Head bone.
+THE POINTS OF A SKELETON (2026-11-14; GeneralSkeleton.POINTS and GRIPS): each point is a Marker3D under the BoneAttachment3D of its bone (one per bone, shared by the points on it), Overhead, Feet, Front and Behind are on the skeleton itself. The weapon grips are points too, and the weapon mesh of the slot is under its grip. A skeleton made before the points gets them with ensure_all (Entity Assets &gt; Skeletons: Add missing points): the old BoneAttachment3D of a bone is reused, the weapon meshes go under new grips (where they were: nothing moves), and Head (on human_male, a mesh holder at the feet before) is put on the Head bone.
 
 ## Methods
 
 | | |
 |---|---|
+| `float` | [front_reach](#method-front-reach)( `height: float, behind: bool` ) *static* |
 | `Array[Dictionary]` | [entries](#method-entries)() |
 | `Node3D` | [node_of](#method-node-of)( `root: Node, key: String` ) |
 | `Node3D` | [ensure](#method-ensure)( `root: Node, key: String` ) |
@@ -26,8 +27,17 @@ THE POINTS OF A SKELETON (2026-11-14; GeneralSkeleton.POINTS and GRIPS): each po
 - `float` **OVERHEAD_SHARE** = `0.16` - How far above the head the Overhead point is made (of the height of the head), at least
 - `float` **OVERHEAD_MIN** = `0.2`
 - `float` **FEET_HEIGHT** = `0.1` - Feet: a little above the ground (as the effects were before the points)
+- `float` **FRONT_SHARE** = `0.38` - Front and Behind (2026-11-19): at the height of the chest, in front (+Z, the model's front) and behind by a share of that height (a small creature's point is close to it), kept between the limits; at FRONT_HEIGHT on a skeleton with no chest bone
+- `float` **BEHIND_SHARE** = `0.34`
+- `float` **REACH_MIN** = `0.2`
+- `float` **REACH_MAX** = `0.6`
+- `float` **FRONT_HEIGHT** = `1.3`
 
 ## Method descriptions
+
+### float front_reach( height: float, behind: bool ) {#method-front-reach}
+
+How far in front of (or behind) the model its Front (Behind) point is, for a chest at that height
 
 ### Array[Dictionary] entries() {#method-entries}
 

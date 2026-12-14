@@ -22,6 +22,9 @@ Property panel for Material VFX selections
 | `SpinBox` | [fade_in_spin](#var-fade-in-spin) |  |
 | `SpinBox` | [fade_out_spin](#var-fade-out-spin) |  |
 | `OptionButton` | [fade_style_option](#var-fade-style-option) |  |
+| `HBoxContainer` | [eye_row](#var-eye-row) |  |
+| `ColorPickerButton` | [eye_color_button](#var-eye-color-button) |  |
+| `SpinBox` | [eye_glow_spin](#var-eye-glow-spin) |  |
 
 ## Methods
 
@@ -76,6 +79,18 @@ The fade of the material: in and out (seconds) and how (fade or dissolve)
 *No description yet.*
 
 ### OptionButton fade_style_option {#var-fade-style-option}
+
+*No description yet.*
+
+### HBoxContainer eye_row {#var-eye-row}
+
+The eye glow's colour and brightness (an eye glow material only)
+
+### ColorPickerButton eye_color_button {#var-eye-color-button}
+
+*No description yet.*
+
+### SpinBox eye_glow_spin {#var-eye-glow-spin}
 
 *No description yet.*
 

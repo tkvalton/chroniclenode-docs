@@ -21,6 +21,9 @@ A 3D preview of a scene you can turn around: the scene is shown in a world of it
 |---|---|---|
 | `int` | [last_look](#var-last-look) | `0` |
 | `bool` | [show_floor](#var-show-floor) | `true` |
+| `Control` | [view_frame](#var-view-frame) | `null` |
+| `VBoxContainer` | [overlay_top](#var-overlay-top) | `null` |
+| `VBoxContainer` | [overlay_bottom](#var-overlay-bottom) | `null` |
 | `Node` | [content](#var-content) | `null` |
 | `Vector3` | [target](#var-target) | `Vector3(0.0, 1.0, 0.0)` |
 | `float` | [distance](#var-distance) | `5.0` |
@@ -36,11 +39,15 @@ A 3D preview of a scene you can turn around: the scene is shown in a world of it
 | `Node3D` | [figure_skeleton](#var-figure-skeleton) | `null` |
 | `AnimationPlayer` | [figure_player](#var-figure-player) | `null` |
 | `String` | [attach_key](#var-attach-key) | `""` |
+| `int` | [attach_turn](#var-attach-turn) | `0` |
+| `OptionButton` | [turn_option](#var-turn-option) | `null` |
 | `Callable` | [tool_input](#var-tool-input) | `Callable()` |
 | `Array[AxisGizmo3D]` | [gizmos](#var-gizmos) | `[]` |
 | `CheckBox` | [local_axes_check](#var-local-axes-check) | `null` |
 | `bool` | [gizmo_local](#var-gizmo-local) | `false` |
 | `MeshInstance3D` | [material_item](#var-material-item) | `null` |
+| `bool` | [span_hands](#var-span-hands) | `false` |
+| `Node` | [hand_twin](#var-hand-twin) | `null` |
 | `String` | [locked_skeleton](#var-locked-skeleton) | `""` |
 
 ## Methods
@@ -48,8 +55,12 @@ A 3D preview of a scene you can turn around: the scene is shown in a world of it
 | | |
 |---|---|
 | `AssetViewport3D` | [attach_under](#method-attach-under)( `anchor: Control, height: float = 240.0` ) *static* |
-| `bool` | [show_scene](#method-show-scene)( `path: String` ) |
+| `void` | [add_overlay_row](#method-add-overlay-row)( `row: Control` ) |
+| `bool` | [show_scene](#method-show-scene)( `path: String, vfx_kind: String = ""` ) |
 | `bool` | [show_material](#method-show-material)( `path: String` ) |
+| `void` | [set_material_fade](#method-set-material-fade)( `amount: float, style: int` ) |
+| `Material` | [material_shown](#method-material-shown)() |
+| `bool` | [material_is_eyes](#method-material-is-eyes)() |
 | `void` | [set_material_item](#method-set-material-item)( `node: MeshInstance3D` ) |
 | `bool` | [material_is_coat](#method-material-is-coat)() |
 | `void` | [show_node](#method-show-node)( `node: Node` ) |
@@ -83,12 +94,16 @@ The view was emptied
 
 The figure changed (a skeleton was put in, or the stand-in): `skeleton` is the GeneralSkeleton, null for the stand-in
 
+### hand_twin_changed( twin: Node ) {#signal-hand-twin-changed}
+
+The copy on the left hand was made (the VFX tab plays it, tints it and fades it with the scene)
+
 ## Constants
 
 - `Array[Dictionary]` **LOOKS** = `[` - The light of the world of the view: the name, the colour of the background, the ambient light and the strength of the sun
 - `float` **PARTICLE_FRAME_SIZE** = `3.0` - How big the box of one particle node counts when a scene is framed (metres across, at most)
 - `String` **SCENE** = `"res://addons/chroniclenode/editor_components/controls/asset_viewport_3d.tscn"` - The scene of the control
-- `Array` **ATTACH_POINTS** = `[["None", ""], ["Base", "base"], ["Feet", "feet"], ["Chest", "chest"], ["Head...` - The places the scene can be put on the figure: [what it is called, its key] (the VFX locations, and the two weapons)
+- `Array` **ATTACH_POINTS** = `[["None", ""], ["Base", "base"], ["Feet", "feet"], ["Chest", "chest"], ["Head...` - The places the scene can be put on the figure: [what it is called, its key] (the VFX locations, and the two weapons) (Hands, 2026-11-16: both hands, as the VFX location HANDS plays an effect: the scene on the right hand and a copy of it on the left, hand_twin)
 - `String` **STAND_IN** = `"None"` - The first entry of the Skeleton list: the plain 1.8 m figure (2026-11-14, the user: no skeleton and no animation set at first, None in both lists; a set that does not suit the skeleton floods the output with track warnings)
 - `String` **NO_SET** = `"None"`
 - `String` **SETTINGS_SECTION** = `"asset_viewport_figure"` - Where the choices of the figure are kept (per project, per person: the editor's project metadata)
@@ -122,6 +137,18 @@ The look every view opens with (the one you chose last)
 ### bool show_floor = true {#var-show-floor}
 
 Is the solid floor shown (the one you chose last, in every view)? Off shows the parts of an effect under the ground
+
+### Control view_frame = null {#var-view-frame}
+
+THE OVERLAY (2026-11-19, the user: too much space on smaller screens: the toolbars inside the view as UI, no hint line): the view stands in a frame; the toolbar and the figure row lie over its top (overlay_top), and a bar over its bottom takes the rows a user puts there (add_overlay_row: the VFX preview's Play, Tint, Scale, Fade ...). The bars are see-through panels that only stop the mouse where they are: the rest of the view still turns, zooms and moves
+
+### VBoxContainer overlay_top = null {#var-overlay-top}
+
+*No description yet.*
+
+### VBoxContainer overlay_bottom = null {#var-overlay-bottom}
+
+*No description yet.*
 
 ### Node content = null {#var-content}
 
@@ -183,6 +210,14 @@ The GeneralSkeleton of the figure (null: the stand-in)
 
 Where the scene is put on the figure ("" none)
 
+### int attach_turn = 0 {#var-attach-turn}
+
+(2026-11-19) The turn of what is attached, as a selection's Orientation plays it in the game (VFXSelection.VfxOrientation): Point turns with the point; Facing, Aim and Upright point its front (-Z) the way the figure faces (the preview has no target to aim at); and the option that picks it
+
+### OptionButton turn_option = null {#var-turn-option}
+
+*No description yet.*
+
 ### Callable tool_input = Callable() {#var-tool-input}
 
 A TOOL of an editor that works in the view (handles you drag, a click on a mesh): it gets the mouse first, and when it returns true the camera does not move. func(event: InputEvent) -&gt; bool
@@ -203,6 +238,14 @@ The Local axes switch of the toolbar (shown while the view has a gizmo): the arr
 
 the weapon a coat (a material for "The Enchanted Item") is shown on, set by the VFX tab's Weapon row (in the figure's hand or a mesh of its own); null: the weapon in the figure's main hand
 
+### bool span_hands = false {#var-span-hands}
+
+HANDS for a beam (the VFX tab sets it for a beam): the beam goes from one hand to the other, no copy
+
+### Node hand_twin = null {#var-hand-twin}
+
+HANDS: the copy of the scene on the left hand (null when the scene is not on both hands), and the scene it copies
+
 ### String locked_skeleton = "" {#var-locked-skeleton}
 
 The skeleton the figure is held to ("" none: the Skeleton list chooses)
@@ -213,13 +256,29 @@ The skeleton the figure is held to ("" none: the Skeleton list chooses)
 
 Makes a view and puts it under a control (the row of a picker that chooses a scene), for the editors that show what was chosen
 
-### bool show_scene( path: String ) {#method-show-scene}
+### void add_overlay_row( row: Control ) {#method-add-overlay-row}
 
-Puts the scene of a file in the view (the one in it goes) and fits it in the view. A file that holds a mesh is shown as a mesh. False (and a message) when the file is not a scene or a mesh that loads
+Puts a row of controls in the bar over the bottom of the view (it shows once it has a row)
+
+### bool show_scene( path: String, vfx_kind: String = "" ) {#method-show-scene}
+
+Puts the scene of a file in the view (the one in it goes) and fits it in the view. A file that holds a mesh is shown as a mesh. False (and a message) when the file is not a scene or a mesh that loads. `vfx_kind`: the scene is an effect of that kind (oneshot, loop, beam ...): it gets the script of its kind first, as the game gives it (DatabaseVFX.instantiate_vfx)
 
 ### bool show_material( path: String ) {#method-show-material}
 
 Shows a material on a capsule (1.8 m tall, the size of a character) as its material override, so an effect that changes the look of a creature can be judged. False when the file is not a material
+
+### void set_material_fade( amount: float, style: int ) {#method-set-material-fade}
+
+*No description yet.*
+
+### Material material_shown() {#method-material-shown}
+
+The copy of the material shown (its settings can be changed for the preview: the eye glow's colour)
+
+### bool material_is_eyes() {#method-material-is-eyes}
+
+True when the material shown goes on the eyes
 
 ### void set_material_item( node: MeshInstance3D ) {#method-set-material-item}
 

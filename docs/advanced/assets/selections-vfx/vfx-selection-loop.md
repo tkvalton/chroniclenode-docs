@@ -11,6 +11,7 @@ Loop VFX selection - continuous effects like auras, channeling
 | | | |
 |---|---|---|
 | `VFXSelection.VfxLocation` | [location](#prop-location) | `VFXSelection.VfxLocation.BASE` |
+| `VFXSelection.VfxOrientation` | [orientation](#prop-orientation) | `VFXSelection.VfxOrientation.POINT` |
 | `bool` | [auto_stop_on_entity_death](#prop-auto-stop-on-entity-death) | `true` |
 | `ProjectileMeshSource` | [projectile_mesh_source](#prop-projectile-mesh-source) | `ProjectileMeshSource.EFFECT` |
 | `int` | [projectile_mesh_item_id](#prop-projectile-mesh-item-id) | `0` |
@@ -42,6 +43,10 @@ Where the mesh of the PROJECTILE of the effect comes from (for an effect that ha
 ### VFXSelection.VfxLocation location = VFXSelection.VfxLocation.BASE {#prop-location}
 
 Where on the target the effect is placed.
+
+### VFXSelection.VfxOrientation orientation = VFXSelection.VfxOrientation.POINT {#prop-orientation}
+
+Which way the effect faces on its point: Point turns with it (a hand turns with its bone); Facing is the way the model faces; Aim the way the entity aims when it starts; Upright level. It follows the point's position whichever it is.
 
 ### bool auto_stop_on_entity_death = true {#prop-auto-stop-on-entity-death}
 

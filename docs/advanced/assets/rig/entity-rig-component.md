@@ -29,6 +29,10 @@ EntityRigComponent manages visual representation and effects for entities. Exten
 | `void` | [set_skeleton_invisible](#method-set-skeleton-invisible)() |
 | `void` | [set_skeleton_visible](#method-set-skeleton-visible)() |
 
+## Constants
+
+- `float` **FRONT_HEIGHT** = `1.3` - The height of the stand-in markers of a model with neither its Front or Behind point nor a Chest point (their reach: SkeletonPoints.front_reach)
+
 ## Variable descriptions
 
 ### GeneralSkeleton skeleton_3d {#var-skeleton-3d}
