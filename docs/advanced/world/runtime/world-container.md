@@ -23,6 +23,7 @@ Lightweight coordinator for world management Handles world transitions and deleg
 | `WeatherSystem` | [weather_system](#var-weather-system) |  |
 | `ZoneTracker` | [zone_tracker](#var-zone-tracker) |  |
 | `ZoneLookDriver` | [zone_look_driver](#var-zone-look-driver) |  |
+| `MapMarkerRegistry` | [map_markers](#var-map-markers) |  |
 
 ## Methods
 
@@ -111,6 +112,10 @@ Watches which zone the party is in (the events, the condition, the banner and th
 ### ZoneLookDriver zone_look_driver {#var-zone-look-driver}
 
 Gives the party the sky and the environment of the zone it is in.
+
+### MapMarkerRegistry map_markers {#var-map-markers}
+
+The map markers of the world (MapMarkerRegistry): what the mini map and the world map draw. Started when a world is loaded, emptied when it is unloaded
 
 ## Method descriptions
 

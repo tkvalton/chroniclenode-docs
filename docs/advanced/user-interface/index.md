@@ -102,6 +102,7 @@ The editor needs to know what an interface scene holds (to check the root class 
 | [ExperienceBar](/advanced/user-interface/hud/experience-bar) | The experience bar of the action bar: a progress bar and a label that follow the experience of its player (`entity_xp_changed`). |
 | [HUDUIElement](/advanced/user-interface/hud/hudui-element) | Parent class for all HUD UI elements contains useful exports for ui scaling options. |
 | [MiniMap](/advanced/user-interface/hud/mini-map) | MinimapCamera is a specialized camera used for rendering a top-down view of the game world, typically displayed as a minimap in the user interface. |
+| [MiniMapMarkers](/advanced/user-interface/hud/mini-map-markers) | The icons of the mini map: the map marker list (MapMarkerRegistry) drawn as Controls over the picture of the mini map camera. |
 | [MiniMenuButton](/advanced/user-interface/hud/mini-menu-button) | Individual button in the MiniMenu for toggling a UI panel. |
 | [MiniMenuUI](/advanced/user-interface/hud/mini-menu-ui) | MiniMenuUI is a row of quick-access buttons that open the panels of the interface. |
 | [PartyFrame](/advanced/user-interface/hud/party-frame) | PartyFrame Class Modern party member frame using PoolBarUI system Displays health, resource, and status effects with settings integration |
@@ -111,7 +112,7 @@ The editor needs to know what an interface scene holds (to check the root class 
 | [QuestTrackerUI](/advanced/user-interface/hud/quest-tracker-ui) | QuestTrackerUI manages the on-screen display of tracked quests and their objectives. |
 | [SpeechBubbles](/advanced/user-interface/hud/speech-bubbles) | Shows what is said and described over the head of the one who says it: a text in the world that stays for a few seconds. |
 | [SubtitlesUI](/advanced/user-interface/hud/subtitles-ui) | The subtitles of the game: a container with the name of the speaker and the line that is said, at the bottom of the screen. |
-| [TagMapMarkers](/advanced/user-interface/hud/tag-map-markers) | The icons of the minimap: an entity or an object that has an **entity tag** with "Show on the map" gets the icon of the tag (its map icon, or the icon of the tag) on the map, where it is. |
+| [TagMapMarkers](/advanced/user-interface/hud/tag-map-markers) | The icon layer of the mini map scene (the node %TagMarkers). |
 | [TagUnitFrame](/advanced/user-interface/hud/tag-unit-frame) | A unit frame for an **entity tag** (Boss, Elite ...): a large frame that appears while the **target** of the player in control has the tag, and goes when it has not. |
 | [UnitFrame](/advanced/user-interface/hud/unit-frame) | This class serves as a base for different types of unit frames in the game UI. |
 <!-- /classes -->

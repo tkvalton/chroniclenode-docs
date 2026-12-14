@@ -18,6 +18,7 @@ A placed object: what the world keeps about one interactable in one world. It ho
 | `float` | [interaction_cooldown_override](#prop-interaction-cooldown-override) | `-1.0` |
 | `Array[int]` | [added_ui_tags](#prop-added-ui-tags) | `[]` |
 | `Array[int]` | [removed_ui_tags](#prop-removed-ui-tags) | `[]` |
+| `StringName` | [map_icon](#prop-map-icon) | `&""` |
 | `float` | [damaged_threshold](#prop-damaged-threshold) | `0.7` |
 | `bool` | [object_targetable_directly](#prop-object-targetable-directly) | `false` |
 | `bool` | [object_targetable_by_aoe](#prop-object-targetable-by-aoe) | `false` |
@@ -85,6 +86,10 @@ Entity tags this placed object has besides the ones of its definition
 ### Array[int] removed_ui_tags = [] {#prop-removed-ui-tags}
 
 Entity tags of the definition that this placed object does not have
+
+### StringName map_icon = &amp;"" {#prop-map-icon}
+
+The icon of this object on the maps (an id of the map icon catalog; empty = the icon of its definition)
 
 *Targeting*
 

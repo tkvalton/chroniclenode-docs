@@ -290,6 +290,7 @@ Many editors build their controls **in code** by reflecting over the resource's 
 | [WeatherTableEntryForm](/advanced/editor/world/weather-table-entry-form) | The form of one line of a weather table (a WeatherTableEntry): the weather, its weight and the two times it lasts. |
 | [WorldDatabaseEditor](/advanced/editor/world/world-database-editor) | The editor of the Worlds tab (World &gt; Worlds): lists the world scenes with a search bar and a category filter, and edits the properties of the selected world (loading screen, persistence, level, audio, time, sun, sky and weather). |
 | [WorldGroundSection](/advanced/editor/world/world-ground-section) | The **Ground weather** section of the Worlds editor: how fast the ground of this world gets wet and dries, how fast the snow builds and melts, and the tint of the ground (a season). |
+| [WorldMapMarkersSection](/advanced/editor/world/world-map-markers-section) | **Map markers** in the Map Preview section of the Worlds editor: which kinds of map marker (quests, services, creatures ...) each map of this world shows in the game's world map. |
 | [WorldZonesSection](/advanced/editor/world/world-zones-section) | The **Zones** section of the Worlds editor: the named places of ONE world (Elderwood, its sub-zone The Old Mill, the Sunken Caves ...) and the default zone of the world. |
 <!-- /classes -->
 
@@ -424,6 +425,7 @@ Many editors build their controls **in code** by reflecting over the resource's 
 | [ExperiencePerLevelEditor](/advanced/editor/factory/experience-per-level-editor) | Editor for experience_per_level Dictionary in GameplayConfig Displays a list of levels with their XP requirements and allows editing |
 | [FilePathField](/advanced/editor/factory/file-path-field) | The path of one audio track (a String property): chosen with the browse button in the track dialog of the audio library (the same as the albums and the events use), or typed (a file outside the library). |
 | [IdMultiSelect](/advanced/editor/factory/id-multi-select) | A list of ids picked from a database type: the picked entries as small tags with an x, and an Add button that opens a searchable list of everything that exists. |
+| [MapIconPicker](/advanced/editor/factory/map-icon-picker) | A **Map icon** drop-down: the icons of the map icon catalog (UI settings &gt; Map icons), by group, each with its picture in its colour. |
 | [MeshRotationField](/advanced/editor/factory/mesh-rotation-field) | A field for a mesh and the way it is turned: a title, a button with the name of the mesh (it opens the mesh catalog), a button that empties it, and three numbers (the turn in degrees on x, y and z). |
 | [NamePickerField](/advanced/editor/factory/name-picker-field) | A String property chosen from a list of names that the owner gives with set_choices (the parts of a Dynamic Music, its states). |
 | [NumberField](/advanced/editor/factory/number-field) | A number (a float or an int property) in a SpinBox. |

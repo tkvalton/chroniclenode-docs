@@ -161,6 +161,12 @@ export const groups = [
         "file": "ui_scenes/in_game/HUD/mini_map/mini_map_ui.gd"
       },
       {
+        "name": "MiniMapMarkers",
+        "base": "Control",
+        "path": "addons\\chroniclenode\\ui_scenes\\in_game\\HUD\\mini_map\\mini_map_markers.gd",
+        "file": "ui_scenes/in_game/HUD/mini_map/mini_map_markers.gd"
+      },
+      {
         "name": "MiniMenuButton",
         "base": "Control",
         "path": "addons\\chroniclenode\\ui_scenes\\in_game\\HUD\\menu_bar\\mini_menu_button_ui.gd",
@@ -216,7 +222,7 @@ export const groups = [
       },
       {
         "name": "TagMapMarkers",
-        "base": "Control",
+        "base": "MiniMapMarkers",
         "path": "addons\\chroniclenode\\ui_scenes\\in_game\\HUD\\mini_map\\tag_map_markers.gd",
         "file": "ui_scenes/in_game/HUD/mini_map/tag_map_markers.gd"
       },

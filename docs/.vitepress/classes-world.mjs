@@ -353,10 +353,28 @@ export const groups = [
         "file": "runtime_classes/world/terrain_provider/chronicle_terrain_provider.gd"
       },
       {
+        "name": "CorpseMarkerSource",
+        "base": "MapMarkerSource",
+        "path": "addons\\chroniclenode\\runtime_classes\\world\\map_markers\\sources\\corpse_marker_source.gd",
+        "file": "runtime_classes/world/map_markers/sources/corpse_marker_source.gd"
+      },
+      {
         "name": "EncounterGroup",
         "base": "Node",
         "path": "addons\\chroniclenode\\runtime_classes\\world\\encounter_group.gd",
         "file": "runtime_classes/world/encounter_group.gd"
+      },
+      {
+        "name": "EntityMarkerSource",
+        "base": "MapMarkerSource",
+        "path": "addons\\chroniclenode\\runtime_classes\\world\\map_markers\\sources\\entity_marker_source.gd",
+        "file": "runtime_classes/world/map_markers/sources/entity_marker_source.gd"
+      },
+      {
+        "name": "EntranceMarkerSource",
+        "base": "MapMarkerSource",
+        "path": "addons\\chroniclenode\\runtime_classes\\world\\map_markers\\sources\\entrance_marker_source.gd",
+        "file": "runtime_classes/world/map_markers/sources/entrance_marker_source.gd"
       },
       {
         "name": "FogExplorationData",
@@ -377,6 +395,12 @@ export const groups = [
         "file": "runtime_classes/world/fog/fog_of_war_system.gd"
       },
       {
+        "name": "GatheringMarkerSource",
+        "base": "MapMarkerSource",
+        "path": "addons\\chroniclenode\\runtime_classes\\world\\map_markers\\sources\\gathering_marker_source.gd",
+        "file": "runtime_classes/world/map_markers/sources/gathering_marker_source.gd"
+      },
+      {
         "name": "HTerrainProvider",
         "base": "TerrainProvider",
         "path": "addons\\chroniclenode\\runtime_classes\\world\\terrain_provider\\h_terrain_provider.gd",
@@ -387,6 +411,54 @@ export const groups = [
         "base": "Node3D",
         "path": "addons\\chroniclenode\\runtime_classes\\world\\light.gd",
         "file": "runtime_classes/world/light.gd"
+      },
+      {
+        "name": "MapMarker",
+        "base": "Node3D",
+        "path": "addons\\chroniclenode\\runtime_classes\\world\\map_markers\\map_marker.gd",
+        "file": "runtime_classes/world/map_markers/map_marker.gd"
+      },
+      {
+        "name": "MapMarkerDraw",
+        "base": "RefCounted",
+        "path": "addons\\chroniclenode\\runtime_classes\\world\\map_markers\\map_marker_draw.gd",
+        "file": "runtime_classes/world/map_markers/map_marker_draw.gd"
+      },
+      {
+        "name": "MapMarkerFilters",
+        "base": "RefCounted",
+        "path": "addons\\chroniclenode\\runtime_classes\\world\\map_markers\\map_marker_filters.gd",
+        "file": "runtime_classes/world/map_markers/map_marker_filters.gd"
+      },
+      {
+        "name": "MapMarkerInfo",
+        "base": "RefCounted",
+        "path": "addons\\chroniclenode\\runtime_classes\\world\\map_markers\\map_marker_info.gd",
+        "file": "runtime_classes/world/map_markers/map_marker_info.gd"
+      },
+      {
+        "name": "MapMarkerKinds",
+        "base": "RefCounted",
+        "path": "addons\\chroniclenode\\runtime_classes\\world\\map_markers\\map_marker_kinds.gd",
+        "file": "runtime_classes/world/map_markers/map_marker_kinds.gd"
+      },
+      {
+        "name": "MapMarkerRegistry",
+        "base": "Node",
+        "path": "addons\\chroniclenode\\runtime_classes\\world\\map_markers\\map_marker_registry.gd",
+        "file": "runtime_classes/world/map_markers/map_marker_registry.gd"
+      },
+      {
+        "name": "MapMarkerSource",
+        "base": "RefCounted",
+        "path": "addons\\chroniclenode\\runtime_classes\\world\\map_markers\\map_marker_source.gd",
+        "file": "runtime_classes/world/map_markers/map_marker_source.gd"
+      },
+      {
+        "name": "MountMarkerSource",
+        "base": "MapMarkerSource",
+        "path": "addons\\chroniclenode\\runtime_classes\\world\\map_markers\\sources\\mount_marker_source.gd",
+        "file": "runtime_classes/world/map_markers/sources/mount_marker_source.gd"
       },
       {
         "name": "MovementVolume",
@@ -405,6 +477,30 @@ export const groups = [
         "base": "RefCounted",
         "path": "addons\\chroniclenode\\runtime_classes\\world\\object_registery.gd",
         "file": "runtime_classes/world/object_registery.gd"
+      },
+      {
+        "name": "PartyMarkerSource",
+        "base": "MapMarkerSource",
+        "path": "addons\\chroniclenode\\runtime_classes\\world\\map_markers\\sources\\party_marker_source.gd",
+        "file": "runtime_classes/world/map_markers/sources/party_marker_source.gd"
+      },
+      {
+        "name": "PlacedMarkerSource",
+        "base": "MapMarkerSource",
+        "path": "addons\\chroniclenode\\runtime_classes\\world\\map_markers\\sources\\placed_marker_source.gd",
+        "file": "runtime_classes/world/map_markers/sources/placed_marker_source.gd"
+      },
+      {
+        "name": "QuestGiverMarkerSource",
+        "base": "MapMarkerSource",
+        "path": "addons\\chroniclenode\\runtime_classes\\world\\map_markers\\sources\\quest_giver_marker_source.gd",
+        "file": "runtime_classes/world/map_markers/sources/quest_giver_marker_source.gd"
+      },
+      {
+        "name": "ServiceMarkerSource",
+        "base": "MapMarkerSource",
+        "path": "addons\\chroniclenode\\runtime_classes\\world\\map_markers\\sources\\service_marker_source.gd",
+        "file": "runtime_classes/world/map_markers/sources/service_marker_source.gd"
       },
       {
         "name": "Shelter",

@@ -21,6 +21,7 @@ Core data definition for interactable objects. This is the "NPCDefinition" equiv
 | `int` | [locked_by_item_id](#prop-locked-by-item-id) | `-1` |
 | `bool` | [consume_key_on_unlock](#prop-consume-key-on-unlock) | `false` |
 | `Array[int]` | [ui_tags](#prop-ui-tags) | `[]` |
+| `StringName` | [map_icon](#prop-map-icon) | `&""` |
 | `float` | [interaction_cooldown_duration](#prop-interaction-cooldown-duration) | `0.5` |
 | `Array[Requirement]` | [use_requirements](#prop-use-requirements) | `[]` |
 | `String` | [use_requirement_message](#prop-use-requirement-message) | `"":` |
@@ -117,6 +118,10 @@ The key is used up when it unlocks the object (off: the key stays in the bag)
 ### Array[int] ui_tags = [] {#prop-ui-tags}
 
 The entity tags of this kind of object (UITagDefinition ids): labels with no effect on the object that the interface reads to show it differently (a nameplate, a map icon). A placed object can add tags and take some away (UniqueInteractableData)
+
+### StringName map_icon = &amp;"" {#prop-map-icon}
+
+The icon of this kind of object on the mini map and the world map (an id of the map icon catalog: UI settings &gt; Map icons). Empty = none, unless a tag that shows on the map, its gathering or its service gives one (a mailbox points at mailbox, a rabbit hole at cave, door, hole or portal). A placed object or a spawner can choose another
 
 *Interaction*
 

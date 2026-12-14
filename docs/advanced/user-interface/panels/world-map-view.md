@@ -6,6 +6,10 @@
 
 The map itself, for the world map window: the picture of the world with the zones laid over it (the shader world_map.gdshader reads the ZoneMap), the names of the zones, the marker of the party, and the mouse: the zone under the mouse lights up (`zone_hovered`), a click on it (`zone_clicked`) is for the window to open its map. `view_uv` is the part of the map that is shown (the whole of it, or the window of a zone). The map is drawn as a square of the shape of the area it covers, in the middle of this control. Everything it needs is given with `set_map`. Every map is a window on the same coordinates (the world's x and z in metres): a picture is placed by the area of the world it covers (`set_map` for the picture of the world, `set_detail` for the picture of the open region or interior), and `view_world` is the part of the world shown. With `layers` (WorldMapLayers) the mouse follows the layers of the map: a zone with a map of its own is the one meant (and clicked into), a sub-zone shown on this map is lit up.
 
+## Description
+
+**Markers** (M2): the window gives the markers of the open map (`set_markers`); they are drawn at their place with their catalog icon and colour, one icon per thing, markers that crowd together as one group with a count (`group_radius`). The mouse over a marker or group gives its tooltip (and `marker_hovered`); a click on an entrance opens its interior (`entrance_clicked`), a click on a group zooms to it (`group_clicked`), a right click on a marker tracks it or stops (`track_toggled`). A tracked marker off the part of the map shown gets an arrow on the edge pointing at it.
+
 ## Variables
 
 | | | |
@@ -23,6 +27,13 @@ The map itself, for the world map window: the picture of the world with the zone
 | `bool` | [show_names](#var-show-names) | `true` |
 | `Variant` | [party_position](#var-party-position) | `null` |
 | `Vector2` | [party_facing](#var-party-facing) | `Vector2(0.0, -1.0)` |
+| `float` | [marker_size](#var-marker-size) | `22.0` |
+| `float` | [group_radius](#var-group-radius) | `18.0` |
+| `Array[MapMarkerInfo]` | [markers](#var-markers) | `[]` |
+| `Array[MapMarkerInfo]` | [tracked_markers](#var-tracked-markers) | `[]` |
+| `MapMarkerRegistry` | [registry](#var-registry) | `null` |
+| `MapMarkerInfo` | [highlighted](#var-highlighted) | `null` |
+| `float` | [highlight_time](#var-highlight-time) | `0.0` |
 
 ## Methods
 
@@ -34,6 +45,12 @@ The map itself, for the world map window: the picture of the world with the zone
 | `Vector2` | [uv_at](#method-uv-at)( `local_position: Vector2` ) |
 | `Vector2` | [local_of_world](#method-local-of-world)( `x: float, z: float` ) |
 | `void` | [refresh_party](#method-refresh-party)() |
+| `void` | [set_markers](#method-set-markers)( `shown: Array, tracked: Array = []` ) |
+| `void` | [layout_markers](#method-layout-markers)() |
+| `Array[Dictionary]` | [get_marker_groups](#method-get-marker-groups)() |
+| `Array[Dictionary]` | [get_arrows](#method-get-arrows)() |
+| `Dictionary` | [group_at](#method-group-at)( `local_position: Vector2` ) |
+| `Rect2` | [group_world_rect](#method-group-world-rect)( `group: Dictionary` ) |
 | `int` | [target_zone_at](#method-target-zone-at)( `local_position: Vector2` ) |
 
 ## Signals
@@ -41,6 +58,22 @@ The map itself, for the world map window: the picture of the world with the zone
 ### zone_hovered( zone_id: int ) {#signal-zone-hovered}
 
 ### zone_clicked( zone_id: int ) {#signal-zone-clicked}
+
+### marker_hovered( text: String ) {#signal-marker-hovered}
+
+The mouse is over a marker or a group (its tooltip text), or left them ("")
+
+### entrance_clicked( zone_id: int ) {#signal-entrance-clicked}
+
+A click on an entrance marker: the interior it opens
+
+### group_clicked( world_rect: Rect2 ) {#signal-group-clicked}
+
+A click on a group of markers: the part of the world (x, z) they cover
+
+### track_toggled( marker: MapMarkerInfo ) {#signal-track-toggled}
+
+A right click on a marker: track it or stop
 
 ## Constants
 
@@ -100,6 +133,34 @@ Where the party is (x, y, z in the world), or null; and the way it faces (a dire
 
 *No description yet.*
 
+### float marker_size = 22.0 {#var-marker-size}
+
+The side of a marker's icon (pixels)
+
+### float group_radius = 18.0 {#var-group-radius}
+
+Markers closer than this on the screen (pixels) are drawn as one group with a count
+
+### Array[MapMarkerInfo] markers = [] {#var-markers}
+
+The markers drawn: the window gives those of the open map, already filtered
+
+### Array[MapMarkerInfo] tracked_markers = [] {#var-tracked-markers}
+
+The tracked markers, wherever they are: one off the part of the map shown gets an arrow on its edge
+
+### MapMarkerRegistry registry = null {#var-registry}
+
+Where the pictures of the markers come from (their catalog icons)
+
+### MapMarkerInfo highlighted = null {#var-highlighted}
+
+The marker the search found: drawn with a ring while highlight_time is above 0 (the window counts it down)
+
+### float highlight_time = 0.0 {#var-highlight-time}
+
+*No description yet.*
+
 ## Method descriptions
 
 ### void set_map( p_zone_map: ZoneMap, p_texture: Texture2D, picture_rect: Rect2 = Rect2() ) {#method-set-map}
@@ -125,6 +186,30 @@ Where a place of the world is in this control (it can be outside the control)
 ### void refresh_party() {#method-refresh-party}
 
 Draws the marker of the party again (it moved)
+
+### void set_markers( shown: Array, tracked: Array = [] ) {#method-set-markers}
+
+Gives the markers to draw (those of the open map) and the tracked ones (wherever they are)
+
+### void layout_markers() {#method-layout-markers}
+
+Works out the groups and the arrows of the markers for the part of the map shown now: what is drawn and what the mouse finds
+
+### Array[Dictionary] get_marker_groups() {#method-get-marker-groups}
+
+The groups drawn the last time: [&#123;"at": the point in this control, "markers": the markers, the top first, "top": the marker drawn&#125;]
+
+### Array[Dictionary] get_arrows() {#method-get-arrows}
+
+The arrows of the tracked markers drawn the last time: [&#123;"marker", "at", "towards"&#125;]
+
+### Dictionary group_at( local_position: Vector2 ) {#method-group-at}
+
+The group under a point of this control (empty when none)
+
+### Rect2 group_world_rect( group: Dictionary ) {#method-group-world-rect}
+
+The part of the world (x, z) the markers of a group cover, with room round it
 
 ### int target_zone_at( local_position: Vector2 ) {#method-target-zone-at}
 

@@ -1,0 +1,134 @@
+<!-- generated from the code comments by scripts/scan-classes.mjs: change the comments in the code, not this page -->
+
+# MiniMapMarkers
+
+**Inherits:** [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
+
+**Inherited by:** [TagMapMarkers](/advanced/user-interface/hud/tag-map-markers)
+
+The icons of the mini map: the map marker list (MapMarkerRegistry) drawn as Controls over the picture of the mini map camera. A marker's place in the world becomes a point of this layer through the camera: three points of the ground are projected once a frame and every marker after that is a little sum (no projection per marker), so hundreds cost little. Only the markers of the cells the map shows are read (MapMarkerRegistry.markers_in_rect). The icons are drawn, not nodes, so the dark outline of the glyphs shows (the old marks were light decals).
+
+## Description
+
+- **What is drawn:** markers with "on mini map" (their own and their icon's), not hidden, outdoors or in the interior the player is in, one icon per thing (the highest priority), the highest drawn last.
+- **Tracked markers** out of range get an arrow on the edge pointing at them. `clamp_to_edge` puts every marker that is off the map on its edge (the old tag layer did that).
+- **The player** is the arrow in the middle (the `player` icon, turned to where the player faces).
+- **How often:** the camera points every frame, the markers that follow a node move with the registry (10 times a second); this layer redraws every frame while it is visible.
+- `world_at(point)` gives the place of the world under a point of the layer: a click on the mini map opens the world map there.
+
+## Properties
+
+| | | |
+|---|---|---|
+| `Vector2` | [icon_size](#prop-icon-size) | `Vector2(16, 16)` |
+| `bool` | [clamp_to_edge](#prop-clamp-to-edge) | `false` |
+| `bool` | [tracked_arrows](#prop-tracked-arrows) | `true` |
+| `bool` | [round_edge](#prop-round-edge) | `true` |
+| `float` | [edge_radius](#prop-edge-radius) | `0.4` |
+| `bool` | [show_player](#prop-show-player) | `true` |
+| `float` | [player_size](#prop-player-size) | `18.0` |
+| `float` | [ground_height](#prop-ground-height) | `0.1` |
+
+## Variables
+
+| | | |
+|---|---|---|
+| `Camera3D` | [camera](#var-camera) | `null` |
+| `MapMarkerRegistry` | [registry](#var-registry) | `null` |
+
+## Methods
+
+| | |
+|---|---|
+| `void` | [setup](#method-setup)( `map_camera: Camera3D, p_registry: Object = null` ) |
+| `void` | [refresh](#method-refresh)() |
+| `bool` | [shows](#method-shows)( `marker: MapMarkerInfo` ) |
+| `bool` | [update_projection](#method-update-projection)() |
+| `Vector2` | [screen_of](#method-screen-of)( `ground: Vector2` ) |
+| `Vector2` | [world_at](#method-world-at)( `local_point: Vector2` ) |
+| `Rect2` | [view_rect](#method-view-rect)() |
+| `Array[Dictionary]` | [get_drawn](#method-get-drawn)() |
+| `Dictionary` | [get_markers](#method-get-markers)() |
+
+## Property descriptions
+
+### Vector2 icon_size = Vector2(16, 16) {#prop-icon-size}
+
+The size of an icon (pixels)
+
+### bool clamp_to_edge = false {#prop-clamp-to-edge}
+
+Every marker off the map is shown on its edge (off: only tracked ones, as arrows)
+
+### bool tracked_arrows = true {#prop-tracked-arrows}
+
+A tracked marker out of range gets an arrow on the edge
+
+### bool round_edge = true {#prop-round-edge}
+
+The map is round (its edge is a circle of edge_radius of its size); off: the edge is the rect of the layer
+
+### float edge_radius = 0.4 {#prop-edge-radius}
+
+The radius of the round edge, as a part of the smaller side of the layer (the mini map scene fades its picture out from about 0.43: an arrow at 0.4 stays clear)
+
+### bool show_player = true {#prop-show-player}
+
+Draw the player as an arrow
+
+### float player_size = 18.0 {#prop-player-size}
+
+The size of the player's arrow (pixels)
+
+### float ground_height = 0.1 {#prop-ground-height}
+
+The height of the picture of the mini map in the world (its tile quads lie at 0.1): the markers are put on that ground, so they sit on the picture wherever the camera is
+
+## Variable descriptions
+
+### Camera3D camera = null {#var-camera}
+
+The camera of the mini map
+
+### MapMarkerRegistry registry = null {#var-registry}
+
+The marker list
+
+## Method descriptions
+
+### void setup( map_camera: Camera3D, p_registry: Object = null ) {#method-setup}
+
+Sets the layer up with the camera of the mini map and the marker list (null = MapMarkerRegistry.current)
+
+### void refresh() {#method-refresh}
+
+Works out what to draw now (positions through the camera); drawn at the next frame
+
+### bool shows( marker: MapMarkerInfo ) {#method-shows}
+
+Is a marker drawn on the mini map at all (on the mini map, shown, outdoors or in the player's interior; the party and the corpse always)?
+
+### bool update_projection() {#method-update-projection}
+
+Works out how the ground of the world (x, z at ground_height) maps onto this layer, from three points projected through the camera. False when the camera cannot see the ground
+
+### Vector2 screen_of( ground: Vector2 ) {#method-screen-of}
+
+The point of this layer that shows a place of the ground (x, z)
+
+### Vector2 world_at( local_point: Vector2 ) {#method-world-at}
+
+The place of the ground (x, z) under a point of this layer (what a click on the mini map means)
+
+### Rect2 view_rect() {#method-view-rect}
+
+The part of the ground (x, z) the layer shows
+
+### Array[Dictionary] get_drawn() {#method-get-drawn}
+
+What was drawn the last time: [&#123;"marker", "at", "edge", "arrow"&#125;]
+
+### Dictionary get_markers() {#method-get-markers}
+
+What was drawn, by the node each marker follows (or the marker when it follows none): &#123;thing: &#123;"marker", "at", ...&#125;&#125;
+

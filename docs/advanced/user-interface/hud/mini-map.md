@@ -17,6 +17,14 @@ Key features:
 
 This camera is designed to work in conjunction with a separate render layer for the minimap, providing players with an overview of their surroundings without affecting the main game view.
 
+The icons over it are the map marker list (MiniMapMarkers, the node %TagMarkers; made in code when the scene has none). A left click on the mini map opens the world map at the place clicked (`open_world_map_on_click`); the mouse wheel zooms.
+
+## Properties
+
+| | | |
+|---|---|---|
+| `bool` | [open_world_map_on_click](#prop-open-world-map-on-click) | `true` |
+
 ## Variables
 
 | | | |
@@ -28,6 +36,13 @@ This camera is designed to work in conjunction with a separate render layer for 
 | | |
 |---|---|
 | `void` | [initialize_ui](#method-initialize-ui)( `system_hub: GameHost.SystemHub` ) |
+| `bool` | [open_world_map_at](#method-open-world-map-at)( `layer_point: Vector2` ) |
+
+## Property descriptions
+
+### bool open_world_map_on_click = true {#prop-open-world-map-on-click}
+
+A left click on the mini map opens the world map (the panel named world_map) centred on the place clicked
 
 ## Variable descriptions
 
@@ -40,4 +55,8 @@ Ref to the camrea container
 ### void initialize_ui( system_hub: GameHost.SystemHub ) {#method-initialize-ui}
 
 Sets the part up with the hub of the game systems: connects the signals it listens to and fills it.
+
+### bool open_world_map_at( layer_point: Vector2 ) {#method-open-world-map-at}
+
+Opens the world map centred on the place of the world under a point of the marker layer. False when it cannot (no layer, no world map panel)
 

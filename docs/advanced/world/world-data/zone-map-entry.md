@@ -15,6 +15,7 @@ The picture of one zone, made for the world map: a top-down picture (a file in t
 | `Texture2D` | [image](#prop-image) |  |
 | `Rect2` | [rect](#prop-rect) | `Rect2()` |
 | `bool` | [is_custom](#prop-is-custom) | `false` |
+| `Array[StringName]` | [hidden_kinds](#prop-hidden-kinds) | `[]` |
 
 ## Methods
 
@@ -44,6 +45,10 @@ The area of the world (x, z in metres) the picture covers: the corner and the si
 ### bool is_custom = false {#prop-is-custom}
 
 A picture you made yourself (a stylized map): Generate Zone Maps leaves it alone
+
+### Array[StringName] hidden_kinds = [] {#prop-hidden-kinds}
+
+The kinds of map marker NOT drawn on this map (MapMarkerKinds: quest, service, creature ...): a hand-drawn map shows only the kinds it wants. Set in the Worlds editor &gt; Map markers
 
 ## Method descriptions
 

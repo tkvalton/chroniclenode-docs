@@ -32,7 +32,7 @@ No nodes: made from the world, its zone map and its zone volumes, so the rules c
 
 | | |
 |---|---|
-| `WorldMapLayers` | [build](#method-build)( `world: WorldData, zone_map: ZoneMap, volumes: Array` ) *static* |
+| `WorldMapLayers` | [build](#method-build)( `world: WorldData, zone_map: ZoneMap, volumes: Array, painted_zones: Array = []` ) *static* |
 | `bool` | [rule_says_own_map](#method-rule-says-own-map)( `zone: ZoneDefinition, interior: bool, default_zone_id: int = 0` ) *static* |
 | `bool` | [is_interior](#method-is-interior)( `zone_id: int` ) |
 | `bool` | [has_own_map](#method-has-own-map)( `zone_id: int` ) |
@@ -75,9 +75,9 @@ The zones the layers know: the zones of the world and any zone found on its zone
 
 ## Method descriptions
 
-### WorldMapLayers build( world: WorldData, zone_map: ZoneMap, volumes: Array ) {#method-build}
+### WorldMapLayers build( world: WorldData, zone_map: ZoneMap, volumes: Array, painted_zones: Array = [] ) {#method-build}
 
-The layers of a world. `zone_map` is the zone map of the whole world (it says which zones are painted on the terrain), `volumes` its ZoneVolumes.
+The layers of a world. `zone_map` is the zone map of the whole world (it says which zones are painted on the terrain), `volumes` its ZoneVolumes. With no zone map, `painted_zones` says which zones are painted on the terrain (the map markers read it from the terrain's palettes, `TerrainLayers.get_values_in_use(&"zones")`, without making a zone map): a zone painted, or with a sub-zone painted, is no interior
 
 ### bool rule_says_own_map( zone: ZoneDefinition, interior: bool, default_zone_id: int = 0 ) {#method-rule-says-own-map}
 

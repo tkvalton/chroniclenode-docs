@@ -27,6 +27,7 @@ Pure data storage for world information Contains only world metadata, spawn poin
 | `Rect2` | [map_rect](#prop-map-rect) | `Rect2()` |
 | `bool` | [map_is_custom](#prop-map-is-custom) | `false` |
 | `Array[ZoneMapEntry]` | [zone_maps](#prop-zone-maps) | `[]` |
+| `Array[StringName]` | [map_hidden_kinds](#prop-map-hidden-kinds) | `[]` |
 | `Texture` | [loading_screen_texture_override](#prop-loading-screen-texture-override) |  |
 | `SoundSource` | [music_source](#prop-music-source) |  |
 | `SoundSource` | [combat_source](#prop-combat-source) |  |
@@ -81,6 +82,7 @@ Pure data storage for world information Contains only world metadata, spawn poin
 | `bool` | [is_properly_configured](#method-is-properly-configured)() |
 | `ZoneMapEntry` | [get_zone_map](#method-get-zone-map)( `zone_id: int` ) |
 | `void` | [set_zone_map](#method-set-zone-map)( `entry: ZoneMapEntry` ) |
+| `Array[StringName]` | [kinds_hidden_on](#method-kinds-hidden-on)( `zone_id: int` ) |
 | `void` | [remove_zone_map](#method-remove-zone-map)( `zone_id: int` ) |
 
 ## Enumerations
@@ -163,6 +165,10 @@ The map picture is one you made yourself (a stylized map drawn over the referenc
 ### Array[ZoneMapEntry] zone_maps = [] {#prop-zone-maps}
 
 The pictures of the zones for the world map (made by Generate Zone Maps on the world scene, files in src/data/worlds/maps/&lt;world id&gt;/): the picture of each zone and the area it covers
+
+### Array[StringName] map_hidden_kinds = [] {#prop-map-hidden-kinds}
+
+The kinds of map marker NOT drawn on the picture of the world (MapMarkerKinds: quest, service, creature ...): a hand-drawn map shows only the kinds it wants. The map of a zone has its own (ZoneMapEntry.hidden_kinds). Set in the Worlds editor &gt; Map markers
 
 ### Texture loading_screen_texture_override {#prop-loading-screen-texture-override}
 
@@ -371,6 +377,10 @@ The picture of a zone for the world map (null when it has none: the map then sho
 ### void set_zone_map( entry: ZoneMapEntry ) {#method-set-zone-map}
 
 Puts the picture of a zone in the list (it replaces the one the zone had)
+
+### Array[StringName] kinds_hidden_on( zone_id: int ) {#method-kinds-hidden-on}
+
+The kinds of map marker not drawn on a map: the world picture's (0) or the map of a zone (its picture's entry; none when it has no entry)
 
 ### void remove_zone_map( zone_id: int ) {#method-remove-zone-map}
 

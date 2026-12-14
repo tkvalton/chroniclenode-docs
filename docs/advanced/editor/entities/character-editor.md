@@ -22,6 +22,7 @@ CharacterEditor for managing CharacterDefinition resources CharacterDefinition i
 | `Array[String]` | [available_motion_entities](#var-available-motion-entities) | `[]` |
 | `bool` | [item_selection_mode](#var-item-selection-mode) | `false` |
 | `AssetViewport3D` | [model_preview](#var-model-preview) |  |
+| `MapIconPicker` | [map_icon_picker](#var-map-icon-picker) | `null` |
 
 ## Methods
 
@@ -85,6 +86,10 @@ CharacterEditor for managing CharacterDefinition resources CharacterDefinition i
 ### AssetViewport3D model_preview {#var-model-preview}
 
 The 3D preview of the model under the button that chooses it (made the first time it is needed)
+
+### MapIconPicker map_icon_picker = null {#var-map-icon-picker}
+
+The icon on the mini map and the world map (EntityDefinition.map_icon): a drop-down of the map icon catalog, made in code under the entity tags
 
 ## Method descriptions
 

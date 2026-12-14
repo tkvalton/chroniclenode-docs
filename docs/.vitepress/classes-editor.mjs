@@ -1121,6 +1121,12 @@ export const groups = [
         "file": "editor_components/editors/world/world_ground_section.gd"
       },
       {
+        "name": "WorldMapMarkersSection",
+        "base": "VBoxContainer",
+        "path": "addons\\chroniclenode\\editor_components\\editors\\world\\world_map_markers_section.gd",
+        "file": "editor_components/editors/world/world_map_markers_section.gd"
+      },
+      {
         "name": "WorldZonesSection",
         "base": "FoldableContainer",
         "path": "addons\\chroniclenode\\editor_components\\editors\\world\\world_zones_section.gd",
@@ -1839,6 +1845,12 @@ export const groups = [
         "base": "VBoxContainer",
         "path": "addons\\chroniclenode\\editor_components\\controls\\id_multi_select.gd",
         "file": "editor_components/controls/id_multi_select.gd"
+      },
+      {
+        "name": "MapIconPicker",
+        "base": "HBoxContainer",
+        "path": "addons\\chroniclenode\\editor_components\\controls\\map_icon_picker.gd",
+        "file": "editor_components/controls/map_icon_picker.gd"
       },
       {
         "name": "MeshRotationField",

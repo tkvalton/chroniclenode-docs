@@ -23,6 +23,7 @@ Entity Editor for managing NPCDefinitions resources
 | `Array[String]` | [available_aim_tags](#var-available-aim-tags) | `[]` |
 | `Array[String]` | [available_reload_tags](#var-available-reload-tags) | `[]` |
 | `AssetViewport3D` | [model_preview](#var-model-preview) |  |
+| `MapIconPicker` | [map_icon_picker](#var-map-icon-picker) | `null` |
 
 ## Methods
 
@@ -86,6 +87,10 @@ Entity Editor for managing NPCDefinitions resources
 ### AssetViewport3D model_preview {#var-model-preview}
 
 The 3D preview of the skeleton under the button that chooses it (made the first time it is needed)
+
+### MapIconPicker map_icon_picker = null {#var-map-icon-picker}
+
+The icon on the mini map and the world map (EntityDefinition.map_icon): a drop-down of the map icon catalog, made in code under the entity tags
 
 ## Method descriptions
 

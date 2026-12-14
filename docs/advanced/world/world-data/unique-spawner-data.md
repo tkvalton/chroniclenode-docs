@@ -21,6 +21,7 @@ A placed spawner: what the world keeps about one Spawner node in one world. It h
 | `bool` | [only_walkable](#prop-only-walkable) | `true` |
 | `Color` | [paint_color](#prop-paint-color) | `Color(1.0, 0.55, 0.2, 1.0)` |
 | `PlacementStyle` | [placement_style](#prop-placement-style) |  |
+| `StringName` | [map_icon](#prop-map-icon) | `&""` |
 | `int` | [max_alive](#prop-max-alive) | `1` |
 | `float` | [respawn_min](#prop-respawn-min) | `60.0` |
 | `float` | [respawn_max](#prop-respawn-max) | `60.0` |
@@ -112,6 +113,10 @@ The colour of the spawner on the ground while you paint it (a Painted spawner on
 ### PlacementStyle placement_style {#prop-placement-style}
 
 In a round shape: how the places are spread over it. None = anywhere, evenly over the area; Poisson-disk spacing = kept a distance apart from the places used last
+
+### StringName map_icon = &amp;"" {#prop-map-icon}
+
+The icon on the maps of what the spawner makes (an id of the map icon catalog; empty = the icon of each one's definition)
 
 *How often*
 

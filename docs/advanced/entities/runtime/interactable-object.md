@@ -17,6 +17,8 @@ Unified interactable object class - uses InteractableDefinition + Interactions A
 
 | | | |
 |---|---|---|
+| `int` | [map_marker_type](#var-map-marker-type) | `-1` |
+| `StringName` | [map_icon_override](#var-map-icon-override) | `&""` |
 | `String:` | [display_name](#var-display-name) |  |
 | `bool` | [is_initialized](#var-is-initialized) | `false` |
 | `Node3D` | [editor_visual](#var-editor-visual) |  |
@@ -117,6 +119,8 @@ Unified interactable object class - uses InteractableDefinition + Interactions A
 | `void` | [set_current_target_on](#method-set-current-target-on)() |
 | `void` | [set_current_target_off](#method-set-current-target-off)() |
 | `void` | [set_map_marker_icon](#method-set-map-marker-icon)( `type: Entity.MapMarkerType` ) |
+| `StringName` | [get_map_icon_id](#method-get-map-icon-id)() |
+| `void` | [set_map_icon_override](#method-set-map-icon-override)( `icon_id: StringName` ) |
 | `Dictionary` | [to_save_data](#method-to-save-data)() |
 | `void` | [from_save_data](#method-from-save-data)( `data: Dictionary, system_hub: GameHost.SystemHub` ) |
 
@@ -146,6 +150,10 @@ Emitted when the object is damaged (an object with stats can be hit).
 
 Emitted when the object is destroyed.
 
+### map_marker_changed( object: InteractableObject ) {#signal-map-marker-changed}
+
+Emitted when what the object's map marker shows may have changed (its mark, its Map icon, its destruction). The map markers (EntityMarkerSource) listen to it
+
 ### use_started( user: Entity, duration: float ) {#signal-use-started}
 
 Somebody started a use that takes time (the object has a use time), and how long it takes
@@ -173,6 +181,14 @@ The record of this object in the world (a placed object): its overrides, state a
 What kind of object this is: the interactable definition it was made from.
 
 ## Variable descriptions
+
+### int map_marker_type = -1 {#var-map-marker-type}
+
+The kind of mark the object has on the maps, set by code (set_map_marker_icon; -1 = none: only its Map icon or a tag that shows on the map gives it a marker)
+
+### StringName map_icon_override = &amp;"" {#var-map-icon-override}
+
+The Map icon given by the spawner that made the object (empty = none)
 
 ### String: display_name {#var-display-name}
 
@@ -554,7 +570,15 @@ Takes the target highlight off.
 
 ### void set_map_marker_icon( type: Entity.MapMarkerType ) {#method-set-map-marker-icon}
 
-Sets the picture of the mini map mark of the object.
+Sets the kind of mark the object has on the maps (a quest object is a hint, a treasure a chest ...). The map markers (EntityMarkerSource) pick the icon: see docs World &gt; World map &gt; Markers.
+
+### StringName get_map_icon_id() {#method-get-map-icon-id}
+
+The Map icon chosen for this object (an id of the map icon catalog; empty = none): the placed object's, else the one of the spawner that made it, else the definition's
+
+### void set_map_icon_override( icon_id: StringName ) {#method-set-map-icon-override}
+
+Gives the object a Map icon of the spawner that made it (empty = none)
 
 ### Dictionary to_save_data() {#method-to-save-data}
 

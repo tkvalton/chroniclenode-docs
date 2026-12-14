@@ -53,7 +53,8 @@ Entity is the base class for all characters and creatures in the game world. It 
 | `bool` | [is_fog_hidden](#var-is-fog-hidden) | `false` |
 | `EntityComponentRegistry` | [components](#var-components) |  |
 | `CollisionShape3D` | [entity_collision](#var-entity-collision) |  |
-| `Decal` | [map_marker](#var-map-marker) |  |
+| `MapMarkerType` | [map_marker_type](#var-map-marker-type) | `MapMarkerType.ENTITY` |
+| `StringName` | [map_icon_override](#var-map-icon-override) | `&""` |
 | `Nameplate:` | [nameplate](#var-nameplate) |  |
 | `Marker3D:` | [nameplate_marker](#var-nameplate-marker) |  |
 | `ChronoManager` | [chrono_manager](#var-chrono-manager) |  |
@@ -294,6 +295,9 @@ Entity is the base class for all characters and creatures in the game world. It 
 | `void` | [set_current_target_on](#method-set-current-target-on)() |
 | `void` | [set_current_target_off](#method-set-current-target-off)() |
 | `void` | [set_map_marker_icon](#method-set-map-marker-icon)( `type: Entity.MapMarkerType` ) |
+| `StringName` | [get_map_icon_id](#method-get-map-icon-id)() |
+| `void` | [set_map_icon_override](#method-set-map-icon-override)( `icon_id: StringName` ) |
+| `bool` | [is_hostile_to_player](#method-is-hostile-to-player)() |
 | `String` | [get_footstep_swim_override](#method-get-footstep-swim-override)() |
 | `String` | [get_footstep_surface_override](#method-get-footstep-surface-override)() |
 | `String` | [get_current_surface_type](#method-get-current-surface-type)() |
@@ -538,6 +542,10 @@ Emitted when the entity uses up items (a potion): the item and how many.
 
 Emitted when the last item of a stack is used up.
 
+### map_marker_changed( entity: Entity ) {#signal-map-marker-changed}
+
+Emitted when what the entity's map marker shows may have changed: its mark, its Map icon, its death or life, the fog. The map markers (EntityMarkerSource) listen to it
+
 ### ground_lock_changed( locked: bool ) {#signal-ground-lock-changed}
 
 Emitted when the entity is frozen because there is no solid ground under it, or let go again.
@@ -558,7 +566,7 @@ Emitted when the breath runs out (the entity starts to drown) and when it is bac
 
 ### enum MapMarkerType {#enum-mapmarkertype}
 
-The kinds of mark an entity can have on the mini map.
+The kinds of mark an entity can have on the maps, set by code (the quest system marks a quest target): the map markers (EntityMarkerSource) turn each into an icon of the map icon catalog. ENTITY = the entity's own icon (its Map icon, its tag, its rank, its faction).
 
 - **ENTITY** = `0`
 - **QUEST_NPC** = `1`
@@ -742,9 +750,13 @@ The components of the entity (stats, abilities, effects, inventory, equipment, r
 
 The collision shape of the body of the entity.
 
-### Decal map_marker {#var-map-marker}
+### MapMarkerType map_marker_type = MapMarkerType.ENTITY {#var-map-marker-type}
 
-The mark under the entity that shows on the mini map.
+The kind of mark the entity has on the maps (set_map_marker_icon): ENTITY = its own icon
+
+### StringName map_icon_override = &amp;"" {#var-map-icon-override}
+
+The Map icon given by the spawner that made the entity (an id of the map icon catalog; empty = none): between the placed NPC's and the definition's (see get_map_icon_id)
 
 ### Nameplate: nameplate {#var-nameplate}
 
@@ -1686,7 +1698,19 @@ Takes the target marks off the entity.
 
 ### void set_map_marker_icon( type: Entity.MapMarkerType ) {#method-set-map-marker-icon}
 
-Sets the picture of the mini map mark of the entity.
+Sets the kind of mark the entity has on the maps (a quest target, a quest giver ...; ENTITY = its own icon). The map markers (EntityMarkerSource) pick the icon: see docs World &gt; World map &gt; Markers.
+
+### StringName get_map_icon_id() {#method-get-map-icon-id}
+
+The Map icon chosen for this entity (an id of the map icon catalog; empty = none): the placed NPC's, else the one of the spawner that made it, else the definition's
+
+### void set_map_icon_override( icon_id: StringName ) {#method-set-map-icon-override}
+
+Gives the entity a Map icon of the spawner that made it (empty = none)
+
+### bool is_hostile_to_player() {#method-is-hostile-to-player}
+
+Is the entity hostile to the player: its faction is, or it is for now (it was attacked)? What the colour of its map marker follows
 
 ### String get_footstep_swim_override() {#method-get-footstep-swim-override}
 

@@ -13,6 +13,7 @@ Editor for InteractableDefinition resources
 | `InteractableDefinition:` | [current_interactable](#var-current-interactable) |  |
 | `Array[String]` | [available_collision_shapes](#var-available-collision-shapes) | `[]` |
 | `AssetViewport3D` | [model_preview](#var-model-preview) |  |
+| `MapIconPicker` | [map_icon_picker](#var-map-icon-picker) | `null` |
 
 ## Methods
 
@@ -35,6 +36,10 @@ Editor for InteractableDefinition resources
 ### AssetViewport3D model_preview {#var-model-preview}
 
 The 3D preview of the model scene under the button that chooses it (made the first time it is needed)
+
+### MapIconPicker map_icon_picker = null {#var-map-icon-picker}
+
+The icon on the mini map and the world map (InteractableDefinition.map_icon): a drop-down of the map icon catalog, made in code under the entity tags (a rabbit hole: cave, door, hole, portal)
 
 ## Method descriptions
 

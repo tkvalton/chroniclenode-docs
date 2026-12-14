@@ -24,6 +24,7 @@ EntityDefinition contains all visual, audio, and display configuration for entit
 | `Array[int]` | [entity_tags](#prop-entity-tags) | `[]` |
 | `int` | [spoken_language_id](#prop-spoken-language-id) | `0` |
 | `Array[int]` | [ui_tags](#prop-ui-tags) | `[]` |
+| `StringName` | [map_icon](#prop-map-icon) | `&""` |
 | `bool` | [template](#prop-template) | `false` |
 
 ## Methods
@@ -137,6 +138,10 @@ The language this kind of entity speaks (the id of a proficiency that is a langu
 ### Array[int] ui_tags = [] {#prop-ui-tags}
 
 The entity tags of this kind of entity (UITagDefinition ids: Boss, Elite, Rare ...): labels with no effect on the entity that the interface reads to show it differently (the unit frame, the nameplate, the map icon). A placed NPC can add tags and take some away (UniqueEntityData)
+
+### StringName map_icon = &amp;"" {#prop-map-icon}
+
+The icon of this kind of entity on the mini map and the world map (an id of the map icon catalog: UI settings &gt; Map icons). Empty = the icon its tags, rank and faction give (a blacksmith points at blacksmith, a boss at enemy_boss). A placed NPC or a spawner can choose another
 
 ### bool template = false {#prop-template}
 

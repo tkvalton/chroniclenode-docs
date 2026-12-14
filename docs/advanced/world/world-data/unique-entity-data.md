@@ -24,6 +24,7 @@ A placed NPC: what the world keeps about one NPC in one world. It holds the id o
 | `int` | [experience_worth_override](#prop-experience-worth-override) | `0` |
 | `Array[int]` | [added_ui_tags](#prop-added-ui-tags) | `[]` |
 | `Array[int]` | [removed_ui_tags](#prop-removed-ui-tags) | `[]` |
+| `StringName` | [map_icon](#prop-map-icon) | `&""` |
 | `float` | [experience_multiplier](#prop-experience-multiplier) | `1.0` |
 | `int` | [behavior_script_id](#prop-behavior-script-id) | `0` |
 | `int` | [combat_script_id](#prop-combat-script-id) | `0` |
@@ -133,6 +134,10 @@ Entity tags this placed NPC has besides the ones of its definition (a Boss among
 ### Array[int] removed_ui_tags = [] {#prop-removed-ui-tags}
 
 Entity tags of the definition that this placed NPC does not have
+
+### StringName map_icon = &amp;"" {#prop-map-icon}
+
+The icon of this NPC on the maps (an id of the map icon catalog; empty = the icon of its definition)
 
 ### float experience_multiplier = 1.0 {#prop-experience-multiplier}
 
