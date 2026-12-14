@@ -7,8 +7,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { parseClass, renderClass, briefOf, MARKER } from './gdscript-doc.mjs'
-
-const ADDON = process.env.CHRONICLENODE_ADDON ?? '../rpg-toolkit/addons/chroniclenode'
+import { ADDON } from './addon-path.mjs'
 
 // system slug -> the folders of the addon that hold its classes, and the group each folder becomes in the menu
 const SYSTEMS = {
@@ -550,7 +549,8 @@ for (const [slug, system] of Object.entries(SYSTEMS)) {
         const c = classOf(file)
         if (!c || seen.has(c.name) || pages.has(c.name)) continue
         seen.add(c.name)
-        classes.push({ ...c, file: path.relative(ADDON, file).split(path.sep).join('/') })
+        // (only the path in the addon: the list is public, the full path names the folders of this computer)
+        classes.push({ name: c.name, base: c.base, file: path.relative(ADDON, file).split(path.sep).join('/') })
       }
     }
     classes.sort((a, b) => a.name.localeCompare(b.name))

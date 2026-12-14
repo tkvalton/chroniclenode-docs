@@ -26,6 +26,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # nothing is published while a file holds a path of somebody's computer
+      - run: npm run check-paths
       - run: npm run build
         env:
           # '/' for a custom domain (docs.chroniclenode.com). Without one, use '/<repository-name>/'

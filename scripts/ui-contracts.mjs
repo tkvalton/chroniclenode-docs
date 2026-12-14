@@ -2,8 +2,9 @@
 // it, the nodes its script looks for (by name: %Name or $Path), the scene exports it needs filled in and the signals it emits.   node scripts/ui-contracts.mjs
 import fs from 'node:fs'
 import path from 'node:path'
+import { ADDON } from './addon-path.mjs'
 
-const addon = '../rpg-toolkit/addons/chroniclenode/'
+const addon = ADDON + '/'
 const uiRoot = addon + 'ui_scenes/'
 const here = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'))
 const output = path.join(here, '..', 'docs', 'advanced', 'user-interface', 'scene-contracts.md')

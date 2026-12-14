@@ -6,8 +6,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { parseClass, briefOf } from './gdscript-doc.mjs'
+import { ADDON } from './addon-path.mjs'
 
-const ADDON = process.env.CHRONICLENODE_ADDON ?? '../rpg-toolkit/addons/chroniclenode'
 const OUT = path.join(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, '$1')), '..', 'docs', 'basic', 'events-and-quests')
 
 const kebab = name => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2').toLowerCase()

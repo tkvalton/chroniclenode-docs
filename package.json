@@ -13,7 +13,8 @@
     "database": "node scripts/scan-database.mjs",
     "events": "node scripts/event-lists.mjs",
     "linkclasses": "node scripts/link-classes.mjs",
-    "check-anchors": "node scripts/check-anchors.mjs"
+    "check-anchors": "node scripts/check-anchors.mjs",
+    "check-paths": "node scripts/check-paths.mjs"
   },
   "devDependencies": {
     "vitepress": "^1.6.4"

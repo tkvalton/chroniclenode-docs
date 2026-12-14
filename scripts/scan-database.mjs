@@ -5,8 +5,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { MARKER } from './gdscript-doc.mjs'
+import { ADDON } from './addon-path.mjs'
 
-const ADDON = process.env.CHRONICLENODE_ADDON ?? '../rpg-toolkit/addons/chroniclenode'
 const OUT = 'docs/advanced/data-and-database/database-types.md'
 
 // where a type is edited: [text, link]
