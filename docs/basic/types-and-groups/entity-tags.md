@@ -73,7 +73,7 @@ The [entity tooltip](/basic/user-interface/tooltips#the-entity-tooltip) lists th
 
 ### Icons on the minimap
 
-The minimap has a **TagMarkers** layer. An entity or object with a tag that is shown on the map gets the **Map icon** at its place on the minimap, and an entity outside of the map is shown on its edge. Dead entities have no icon. If you build a world map of your own, ask the same: the tag with the highest priority among the tags that show on the map gives the icon (`UITagDefinition.top_tag`, `get_map_icon()`).
+The minimap's **TagMarkers** layer draws the [map markers](/basic/world/world-map#markers). An entity or object with a tag that is shown on the map gets the **Map icon** of the tag at its place on the minimap and the world map (a Map icon chosen on the NPC or object itself wins). Dead entities have no icon. A marker outside of the minimap is left out unless it is tracked (an arrow on the edge); tick **Clamp to edge** on the TagMarkers node to show every one on the edge. If you build a world map of your own, ask the same: the tag with the highest priority among the tags that show on the map gives the icon (`UITagDefinition.top_tag`, `get_map_icon()`).
 
 ## How the interface reads tags
 

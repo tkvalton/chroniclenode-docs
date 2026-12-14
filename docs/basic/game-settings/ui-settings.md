@@ -63,7 +63,7 @@ The markers the [minimap](/basic/user-interface/hud) draws.
 
 ## Map icons
 
-Under the settings, the **Map icons** section is the **catalog** of pictures the map draws: one named icon for each kind of thing on it. The toolkit comes with **46 icons** (SVG, `assets/ui/map_icons`), each a **white glyph with a dark outline**: the game lays a colour on the glyph, so one picture serves every faction and state (a friendly character green, an enemy red, a quest gold).
+Under the settings, the **Map icons** section is the **catalog** of pictures the map draws: one named icon for each kind of thing on it. The toolkit comes with **47 icons** (SVG, `assets/ui/map_icons`), each a **white glyph with a dark outline**: the game lays a colour on the glyph, so one picture serves every faction and state (a friendly character green, an enemy red, a quest gold).
 
 | Group | Icons |
 |---|---|
@@ -73,17 +73,17 @@ Under the settings, the **Map icons** section is the **catalog** of pictures the
 | **Gathering** | `node_ore`, `node_herb`, `node_wood`, `node_fish` |
 | **Creatures** | `enemy_normal`, `enemy_elite`, `enemy_rare`, `enemy_boss`, `npc_friendly` |
 | **Places** | `village`, `town`, `city`, `poi`, `graveyard`, `corpse` |
-| **Travel** | `fast_travel`, `map_pin` (the player's own marker), `cave`, `door`, `hole`, `portal` |
+| **Travel** | `fast_travel`, `map_pin` (the player's own marker), `cave`, `door`, `hole`, `portal`, `mount` (a mount you got off) |
 | **Loot** | `loot_gear`, `loot_chest`, `loot_bag` |
 | **Player** | `player` |
 
 Each row shows the picture on a ground colour, its **name**, the **picture** (click to choose another image), the **colour** laid on it, **Faction** (the colour comes from the faction of whoever it marks instead), where it shows (**Mini map**, **World map**) and **Reset** (puts a toolkit icon back as it comes) or **Remove** (your own). **Add your own icon** makes a new one with an id you choose; **Add missing toolkit icons** brings back any that you removed or that a new version added. Every change is saved at once, to `src/data/config_data/map_icon_catalog.tres`.
 
-The minimap uses the catalog for what the settings above have no picture for: a quest giver is `quest_available`, a quest target `quest_in_progress`, treasure `loot_chest`, a gathering node `node_ore`, a transition `portal`, any other entity the enemy or friendly icon by its faction. A picture you set in the settings above still wins. In code: `MapIconCatalog.get_catalog().get_texture(&"blacksmith")`.
+The mini map and the world map draw these icons for their [markers](/basic/world/world-map#markers): a quest giver switches between `quest_available`, `quest_in_progress` and `quest_complete` with its quests, a vendor is `shop`, a trainer `trainer`, a crafting station its profession, a gathering node its kind, an entrance `door`, an enemy by its rank and faction, your corpse `corpse`, a mount you left `mount`. A picture you set in the **Minimap icons** settings above still wins over the catalog. To choose the icon of one NPC, character, interactable (a rabbit hole, a mailbox) or spawner yourself, use its **Map icon** drop-down (in its editor, or in the Unique Object panel for one placed in the world). In code: `MapIconCatalog.get_catalog().get_texture(&"blacksmith")`, `Entity.get_map_icon_id()`.
 
 **SVG** is the right format for these: it stays sharp at any size, is tiny, and a single white shape is tinted by code. The toolkit imports them at twice their size (128 px), lossless and with mipmaps so they scale down cleanly on a minimap. To make your own, draw a white shape with a dark outline on a 64 x 64 grid (the toolkit's are made by `tools/map_icons/make_icons.mjs`: add a line and run it).
 
-*Not yet:* choosing an icon on an NPC, an interactable or a spawner, the icons on the world map, and the minimap draws the glyph without its outline (its markers are lights on the ground).
+The **Mini map** and **World map** ticks of an icon decide where it is drawn. The mini map draws the icons as pictures over the map, so their dark outline shows.
 
 ## Tactical command icons
 
