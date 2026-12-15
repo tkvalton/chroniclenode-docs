@@ -118,7 +118,7 @@ Travel to the places the party knows: **free travel** (choose a known travel poi
 
 ### Map look
 
-How the names on the world map look and how the player moves over it. With the defaults a name is level, in the middle of its zone, and steps aside for markers. See [Labels](/basic/world/world-map#labels) and [Zoom, pan and the gamepad](/basic/world/world-map#zoom-pan-and-the-gamepad).
+How the names on the world map look, how the player moves over it, the style of its picture and its overlays. With the defaults a name is level, in the middle of its zone, and steps aside for markers; the picture is drawn as it was taken and there are no overlays. See [Labels](/basic/world/world-map#labels), [Zoom, pan and the gamepad](/basic/world/world-map#zoom-pan-and-the-gamepad), [Picture styles](/basic/world/world-map#picture-styles) and [Overlays](/basic/world/world-map#overlays).
 
 | Field | What it does | Default |
 |---|---|---|
@@ -131,8 +131,15 @@ How the names on the world map look and how the player moves over it. With the d
 | **Map zoom most** | How many times closer than the whole open map | `8` |
 | **Map cursor speed** | The speed of the gamepad cursor (pixels a second) | `700` |
 | **Map cursor snap distance** | How near a marker the cursor has to stop to go onto it (pixels) | `28` |
+| **Map style** | The style of the picture of the world map (**Style the map picture**: parchment, painted, contour lines, sepia, darker edges). A world can have its own in the Worlds editor | none |
+| **Map clock** | The time of the game in the top bar of the world map | off |
+| **Map night shade** | The map darker at night, round the sunrise and sunset of the sun in use | off |
+| **Map weather icons** | The icon of the weather of each zone before its name (the Map icon of the Weather config) | off |
+| **Map territory** | Each zone held by a faction shaded in the colour of what it is to the player, with a pattern (friendly dots, neutral lines, a hostile grid) | off |
+| **Map territory faction colors** | The territory in each faction's own colour instead, with no pattern | off |
+| **Map level ranges** | *Lv 10-15* under the name of each zone with levels, coloured by how hard it is for the player. Never while NPC Level Scaling is on | off |
 
-What the **player** chooses (the size of icons and text, high contrast, shapes, hiding the compass or the route) is in the [player's settings](/basic/game-settings/settings#ui).
+What the **player** chooses (the size of icons and text, high contrast, shapes, hiding the compass, the route or an overlay) is in the [player's settings](/basic/game-settings/settings#ui).
 
 ### Quests
 

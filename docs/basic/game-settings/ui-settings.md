@@ -63,7 +63,7 @@ The markers the [minimap](/basic/user-interface/hud) draws.
 
 ## Map icons
 
-Under the settings, the **Map icons** section is the **catalog** of pictures the map draws: one named icon for each kind of thing on it. The toolkit comes with **48 icons** (SVG, `assets/ui/map_icons`), each a **white glyph with a dark outline**: the game lays a colour on the glyph, so one picture serves every faction and state (a friendly character green, an enemy red, a quest gold).
+Under the settings, the **Map icons** section is the **catalog** of pictures the map draws: one named icon for each kind of thing on it. The toolkit comes with **55 icons** (SVG, `assets/ui/map_icons`), each a **white glyph with a dark outline**: the game lays a colour on the glyph, so one picture serves every faction and state (a friendly character green, an enemy red, a quest gold).
 
 | Group | Icons |
 |---|---|
@@ -76,8 +76,10 @@ Under the settings, the **Map icons** section is the **catalog** of pictures the
 | **Travel** | `fast_travel`, `map_pin` (the player's own marker), `cave`, `door`, `hole`, `portal`, `mount` (a mount you got off) |
 | **Loot** | `loot_gear`, `loot_chest`, `loot_bag` |
 | **Player** | `player` |
+| **Weather** | `weather_clear`, `weather_cloudy`, `weather_rain`, `weather_storm`, `weather_snow`, `weather_fog` (the [weather overlay](/basic/world/world-map#the-weather) of the world map: chosen in each Weather config) |
+| **Events** | `event` (an [event under way](/basic/world/world-map#events-on-the-map)) |
 
-Each row shows the picture on a ground colour, its **name**, the **picture** (click to choose another image), the **colour** laid on it, **Faction** (the colour comes from the faction of whoever it marks instead), where it shows (**Mini map**, **World map**) and **Reset** (puts a toolkit icon back as it comes) or **Remove** (your own). **Add your own icon** makes a new one with an id you choose; **Add missing toolkit icons** brings back any that you removed or that a new version added (`npc_neutral` is one: until you add it, a project with a catalog of its own draws neutral characters as `npc_friendly`, in the neutral colour). Every change is saved at once, to `src/data/config_data/map_icon_catalog.tres`.
+Each row shows the picture on a ground colour, its **name**, the **picture** (click to choose another image), the **colour** laid on it, **Faction** (the colour comes from the faction of whoever it marks instead), where it shows (**Mini map**, **World map**) and **Reset** (puts a toolkit icon back as it comes) or **Remove** (your own). **Add your own icon** makes a new one with an id you choose; **Add missing toolkit icons** brings back any that you removed or that a new version added (`npc_neutral` is one: until you add it, a project with a catalog of its own draws neutral characters as `npc_friendly`, in the neutral colour; the weather icons and `event` are others: until you add them, the map draws the toolkit's own). Every change is saved at once, to `src/data/config_data/map_icon_catalog.tres`.
 
 The mini map and the world map draw these icons for their [markers](/basic/world/world-map#markers): a quest giver switches between `quest_available`, `quest_in_progress` and `quest_complete` with its quests, a vendor is `shop`, a trainer `trainer`, a crafting station its profession, a gathering node its kind, an entrance `door`, an enemy by its rank and faction, your corpse `corpse`, a mount you left `mount`. A picture you set in the **Minimap icons** settings above still wins over the catalog. To choose the icon of one NPC, character, interactable (a rabbit hole, a mailbox) or spawner yourself, use its **Map icon** drop-down (in its editor, or in the Unique Object panel for one placed in the world). In code: `MapIconCatalog.get_catalog().get_texture(&"blacksmith")`, `Entity.get_map_icon_id()`.
 

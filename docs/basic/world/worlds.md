@@ -55,6 +55,8 @@ A picture of the world from above, shown for you and used by the in-game [world 
 
 **Map labels** (under Travel) are texts of your own on the world map: **Add label**, click its place on the picture, write it, and choose its zone, layers, font, size, angle and colours. See [Map labels](/basic/world/world-map#map-labels-texts-of-your-own).
 
+**Map look** (under Map labels) is the [picture style](/basic/world/world-map#picture-styles) of this world's map: **This world has its own style** gives it one (parchment, painted, contour lines, sepia, darker edges) with its fields below; unticked, the line names the project's style (Gameplay Config > Map Look > Map style). When the style draws contour lines a line says whether the heights of the ground are baked (Generate Map Preview bakes them).
+
 ### Config overrides
 
 A world uses the project's default **Time**, **Sun**, **Sky** and **Environment** configs. Choose another for this world here: a dungeon with no sun and heavy fog, a dream with fast time. See [World Configs](/basic/world/world-configs). *Default* means the project's.

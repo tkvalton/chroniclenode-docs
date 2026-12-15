@@ -23,6 +23,8 @@ Zones belong to a **world**. Open the **Worlds** editor (Database > World > Worl
 | **Banner line** | The small line under the name (*Home of the old mill*). Empty = only the name | empty |
 | **Discoverable** | With [map discovery](/basic/world/world-map#discovery) on, the zone starts unknown and is discovered (entering it, a viewpoint, a map item, an event). Off: always known, and not counted in *Discovered 4/7* | on |
 | **Discovery XP** | Experience for discovering the zone by entering it (-1 = the project's *Zone discovery xp*) | -1 |
+| **Held by** | The faction that holds the zone on the [territory overlay](/basic/world/world-map#territory) of the world map. The first choice, **Same as the zone above, or none**, gives it the faction of the zone it is part of. An event can change it while the game runs (Map Overlay action) | the first choice |
+| **Levels** | The levels of the zone, from and to, written under its name on the world map with the [level ranges overlay](/basic/world/world-map#level-ranges) (*Lv 10-15*). `0` = none | `0` to `0` |
 | **Rain reaches**, **Snow reaches** | How much of the rain and the snow reach the ground in the zone (a cave: `0`, a mountain top: more snow). See [Ground weather](/basic/world/ground-weather) | `1` |
 | **Sky**, **Environment** | The [sky and environment](/basic/world/world-configs) the party sees in the zone. The first choice, **Same as the zone above, or the world**, gives it none of its own | the first choice |
 | **Look blends** | Seconds the look takes to come when the party walks in (and to go when it walks out into a place with no look of its own) | `3` |

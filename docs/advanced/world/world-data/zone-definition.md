@@ -38,6 +38,9 @@ Where a zone is, is not stored here: it is painted on the terrain (the zone laye
 | `bool` | [discoverable](#prop-discoverable) | `true` |
 | `int` | [discovery_xp](#prop-discovery-xp) | `-1` |
 | `String` | [banner_subtitle](#prop-banner-subtitle) | `"":` |
+| `int` | [map_faction_id](#prop-map-faction-id) | `0` |
+| `int` | [level_min](#prop-level-min) | `0` |
+| `int` | [level_max](#prop-level-max) | `0` |
 
 ## Methods
 
@@ -165,6 +168,18 @@ The experience the party gets for discovering it by entering it (-1 = the projec
 ### String banner_subtitle = "": {#prop-banner-subtitle}
 
 The line under the name on the banner ("Home of the old mill"). Empty = only the name. Reading it gives the translation when the game is played in another language (see Localization)
+
+### int map_faction_id = 0 {#prop-map-faction-id}
+
+The faction that holds this zone on the territory overlay of the world map (World map M6; 0 = the faction of the zone it is a part of, if any): shaded by its relation to the player. An event changes it while the game runs (Map Overlay action), saved with the world. Shown with Gameplay Config &gt; Map Look &gt; Map territory on
+
+### int level_min = 0 {#prop-level-min}
+
+The levels of this zone, written under its name on the world map ("Lv 10-15", coloured by how hard it is for the player; 0 = none). Typed by hand. Shown with Gameplay Config &gt; Map Look &gt; Map level ranges on, and never while NPC Level Scaling is on (the levels follow the player then)
+
+### int level_max = 0 {#prop-level-max}
+
+*No description yet.*
 
 ## Method descriptions
 

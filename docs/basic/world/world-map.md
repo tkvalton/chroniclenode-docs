@@ -109,6 +109,32 @@ The generated pictures are accurate, not pretty. If you want a hand-drawn or pai
 
 The only rule is **scale and framing**: as long as your drawing covers exactly the area in **Map Rect** (or the **Rect** of the entry) with the same proportions, the zones, the marker of the party and any marker you add (see below) land on the right places of your drawing. If you move the picture, the rect has to say so; if you distort it, markers will be off by the distortion.
 
+## Picture styles
+
+The pictures the toolkit takes are true views from above, not maps. A **picture style** draws them as a map while the game runs: parchment, a painted look, contour lines, old colours, darker edges. Nothing is painted or saved in the pictures, and the zones, markers and names stay where they are. Without a style (the default) the picture is drawn exactly as it was taken.
+
+**Where.** **Gameplay Config > General > Map Look > Map style**: tick **Style the map picture** and the fields of the style appear under it. That is the style of every world. A world can have its own: in the **Worlds** editor, under the map preview, **Map look** > **This world has its own style** (unticked, the section names the project's style).
+
+| Field | What it does | Default |
+|---|---|---|
+| **Base** | **None** (the picture as it is), **Parchment** (the picture drawn in ink on old paper, with a grain and a few stains) or **Painted** (soft bands of colour with brush marks) | None |
+| **Strength** | How much of the base look, 0 to 1 | `1` |
+| **Paper color**, **Ink color** | The colours of Parchment | cream, dark brown |
+| **Softness** | How soft Painted is | `0.5` |
+| **Contours** | Contour lines of the ground (see below) | off |
+| **Contour interval** | Metres between two lines | `20` |
+| **Contour major every** | Every Nth line is stronger | `5` |
+| **Contour color**, **Contour width** | Their colour (its alpha is how strong they are) and their width in pixels | brown, `1` |
+| **Sepia** | The colours of an old photograph, 0 to 1 | `0` |
+| **Edge darkening** | The edges of the world darker, 0 to 1 | `0` |
+| **Style own pictures** | Also style the pictures you drew yourself (**Map Is Custom**, a custom zone picture). Off: they are left as you drew them | off |
+
+**Contour lines need the heights of the ground.** When the style a world uses draws contour lines, **Generate Map Preview** also bakes the heights (`world_height.png` next to the pictures, at **Map Preview Quality**, up to 1024 cells a side): from the terrain, or for a world without one from rays cast on the ground (up to 256 cells a side). The **Map look** section says whether they are baked; generate the map preview again after you change the ground. A world whose style draws no contour lines bakes nothing.
+
+**How they look.** Contour lines keep their width at every zoom, fade out where they would crowd, and are not drawn in interiors. The mini map is never styled. High contrast (a player setting) is laid over the style.
+
+**What it costs.** The style is drawn by the map's shader: about 0.01 to 0.03 ms of the graphics card a frame while the window is open (Parchment with contours, sepia and edges is the most), nothing when it is closed. Baking the heights of a 512 x 512 picture takes about a tenth of a second in the editor.
+
 ## What the player sees
 
 - **World.** The whole map. Every zone is tinted in its colour with a thin outline; the regions have their names. The zone under the mouse is brighter and named at the top of the window. On the world map the mouse means the **region** (a village or a cave inside it lights up the region), and a click goes into it. A zone **On parent's map** is lit and named but not entered.
@@ -135,6 +161,7 @@ You do not add most markers by hand: the game makes them from what is in the wor
 | **Party** | The other members of the party (the one you control is the arrow) | `player`, green |
 | **Corpse** | Where the character you control died. It is **tracked** (an arrow when it is off the map) and goes when you, alive, come back within 10 m. Not kept in a save | `corpse` |
 | **Mount** | A mount of the world you got off: the marker stays on it until you ride it again (a summoned mount goes away when you get off, so it leaves none) | `mount` |
+| **Events** | An event under way: a [local event](/basic/events-and-quests/local-events) with **On map** ticked, while its actions run, and the events a **Map Overlay** action shows. The world map draws a pulsing ring round it. See [Events on the map](#events-on-the-map) | `event` |
 
 **One icon for one thing.** An NPC that is both a vendor and a creature shows only the shop (the marker with the highest priority); if the player hides Services, the creature shows.
 
@@ -454,6 +481,40 @@ The name of what is under the cursor is written beside it, and a line under the 
 
 While the window is open the gamepad works for the map only. A game that moves the character with the same stick has to stop doing so while a window is open.
 
+## Overlays
+
+Overlays are drawn over the map and change while the game runs. **Each one is off until you turn it on** in **Gameplay Config > General > Map Look**. The player can turn it off again, in the settings (**UI > Maps**) or in the **Overlays** list of the window (under the legend), which lists only the overlays your game has. They are read about once a second while the window is open, on real time.
+
+### The clock and the night
+
+- **Map clock**: the time of the game in the top bar of the window, written as the game's clock writes it (*08:05*). The player cannot turn it off.
+- **Map night shade**: the map darker and bluer at night. It fades in over the hour round the sunset and out round the sunrise of the [Sun config](/basic/world/sun-config) in use; a sun with no day and night cycle gives no night. In high contrast it is half as strong.
+
+### The weather
+
+**Map weather icons** puts the icon of the weather of each zone before its name. Choose the icon of each weather in **World Configs > Weather > Look > Map icon**; six come with the toolkit (`weather_clear`, `weather_cloudy`, `weather_rain`, `weather_storm`, `weather_snow`, `weather_fog`), in the group *Weather* of the [map icons](/basic/game-settings/ui-settings#map-icons). A weather with no map icon shows none.
+
+The weather of a zone is the one the game is using there: one an event set for it; else the zone's own **Weather** rule (a weather; for a table, the weather the table picked, and nothing while it has not picked yet; a clear sky shows nothing); else the zone it is part of, then the world. The map never picks from a table itself.
+
+### Territory
+
+**Map territory** shades each zone held by a faction. Choose the faction in the **Worlds** editor > **Zones** > **Held by** (the first choice: the faction of the zone it is part of, so a village in a held valley is held too). The shade is the colour of what the faction is to the player, from the player's **Friendly**, **Neutral** and **Hostile color** settings, with a pattern of its own so that it reads without the colour: **dots** for a friendly faction, **level lines** for a neutral one, a **grid** for a hostile one. **Map territory faction colors** shades each zone in its faction's own **Faction color** instead, with no pattern. Zones the player has not discovered and interiors are not shaded.
+
+An event changes who holds a zone with the **Map Overlay** action (*Set zone faction*; *Clear zone faction* gives the zone its own back). The changes are saved with the game, as facts of the world: the same for every player.
+
+### Level ranges
+
+**Map level ranges** writes *Lv 10-15* under the name of each zone that has levels (**Worlds** editor > **Zones** > **Levels**, from and to; `0` = none). *Lv 12* when both are one, *Lv 10+* when there is no top. The colour says how hard it is for the player: **grey** far under the player (more than 5 levels), **green** under, **yellow** round the player's level, **orange** over, **red** far over (more than 3 levels). They are never shown while **NPC Level Scaling** is on (the levels follow the player then). The texts are interface texts to translate (`Lv {low}-{high}`, `Lv {level}`, `Lv {low}+`).
+
+### Events on the map
+
+A marker of the kind **Events** shows an event under way, with a ring of its radius that pulses (on real time, also while the game is paused). There are two ways to show one:
+
+- **A local event**: tick **On map** in the **Local Events** dock (beside **On** and **Once**). The marker is at the place of the rule while its actions run, and goes when they are done. Its name, the radius of its ring and its icon are in the **Map** group of the Inspector (**Map label**: empty = the name of the rule; **Map radius** in metres: `0` = a small ring round the icon; **Map icon id**: empty = `event`).
+- **The Map Overlay action** (group *Map*): **Show event** with an **Event key**, a **Label** (translated like the text of a popup; empty = the key), the **World id** (`0` = the world the party is in), a **Position**, a **Radius** and an **Icon id**. It stays until **Hide event** with the same key, and is saved with the game (the world's). The same key again moves it.
+
+The player hides them with the kind **Events** in the legend.
+
 ## The player's map settings
 
 In the settings menu, under **UI > Maps** ([Game Settings](/basic/game-settings/settings#ui)). They work at once, without opening the map again, and never show a thing the game turned off:
@@ -463,6 +524,7 @@ In the settings menu, under **UI > Maps** ([Game Settings](/basic/game-settings/
 - **Map marker shapes**: what a marker is to the player without its colour: a **friendly** one stands on a circle, a **neutral** one on a square, a **hostile** one on a diamond (the legend says so too), and the routes of the travel network are **double lines**, so they are not taken for the route to the followed target (a solid line, dashed where there is no walkable path).
 - **Show compass**, **Show screen markers**, **Show route**: hide a part the game has. A part the game does not have is not in the menu.
 - **Map cursor snap**: the gamepad cursor goes onto markers.
+- **Map show weather**, **Map show night**, **Map show territory**, **Map show levels**: hide an [overlay](#overlays) the game has (the Overlays list of the window does the same). An overlay the game does not have is not in the menu.
 
 ## Settings of the window
 
@@ -482,9 +544,8 @@ The panel options of every panel ([UI panels](/basic/user-interface/ui-panels#op
 
 ## Not built yet (the next steps)
 
-The map space, the pictures, the layers, the markers, discovery, quests and routes, fast travel, labels, the player's map settings and the zoom are done. Next, in this order:
+The map space, the pictures, the layers, the markers, discovery, quests and routes, fast travel, labels, the player's map settings, the zoom, the picture styles and the overlays are done. Next:
 
-- **Looks**: picture styles (parchment, painted) and overlays (live events among them).
 - **A level above the worlds** (several world scenes on one picture, a galaxy): later, as an optional picture of your own.
 
 ## For developers
@@ -496,7 +557,7 @@ The map space, the pictures, the layers, the markers, discovery, quests and rout
 - `WorldMapMaker.load_minimap(world_id)` gives the minimap tiles put together and the square they cover (the custom map check and the reference sheet use it); `minimap_tile_rect`, `square_on_grid`, `stitch_tiles` and `world_picture_from` are the steps.
 - To change the look, change the shader or the panel scene `world_map_panel_ui_template.tscn`.
 - **Markers.** The list is a `MapMarkerRegistry` (`world_container.map_markers`, or `MapMarkerRegistry.current`), started when a world is loaded and stopped before it is unloaded. A marker is a `MapMarkerInfo` (`MapMarkerInfo.make(key, icon_id, kind, label)`; set `world_position` or `node` to follow). `add` (the same key replaces), `remove`, `changed`, `markers_in_rect`, `search`, `count_by_kind`, `get_tracked`, `set_tracked`, `zone_at`. The kinds, their priorities and layers are in `MapMarkerKinds`.
-- **Sources.** Each kind of marker comes from a **source**, a class that extends `MapMarkerSource` (`PlacedMarkerSource`, `EntityMarkerSource`, `ServiceMarkerSource`, `QuestGiverMarkerSource`, `EntranceMarkerSource`, `GatheringMarkerSource`, `PartyMarkerSource`, `CorpseMarkerSource`, `MountMarkerSource`). The list finds every source class of the project by itself, like the [random styles](/basic/types-and-groups/random-styles): write a class that extends `MapMarkerSource`, add its markers in `_start()` with `add_marker`, connect signals with `listen` (they are let go when the world unloads), set `refresh_interval` for what has no signal. `set_source_enabled(&"MountMarkerSource", false)` turns one off.
+- **Sources.** Each kind of marker comes from a **source**, a class that extends `MapMarkerSource` (`PlacedMarkerSource`, `EntityMarkerSource`, `ServiceMarkerSource`, `QuestGiverMarkerSource`, `EntranceMarkerSource`, `GatheringMarkerSource`, `PartyMarkerSource`, `CorpseMarkerSource`, `MountMarkerSource`, `ObjectiveMarkerSource`, `WaypointMarkerSource`, `EventMarkerSource`). The list finds every source class of the project by itself, like the [random styles](/basic/types-and-groups/random-styles): write a class that extends `MapMarkerSource`, add its markers in `_start()` with `add_marker`, connect signals with `listen` (they are let go when the world unloads), set `refresh_interval` for what has no signal. `set_source_enabled(&"MountMarkerSource", false)` turns one off.
 - **Icons in code.** `Entity.get_map_icon_id()` / `InteractableObject.get_map_icon_id()` give the chosen Map icon (placed, else spawner, else definition); `set_map_icon_override` sets one; `map_marker_changed` tells the sources something changed (death, the quest mark, the fog). `MapMarkerType` (set by the quest system) still marks quest targets.
 - **Discovery.** `MapDiscovery` (`world_container.map_discovery`, or `MapDiscovery.current`): `zone_state(zone)`, `set_zone_state(zone, state, exact)`, `discover_zone(zone, by_party)`, `marker_state(key)`, `set_marker_state(key, state, exact, world)`, `find_marker`, `reveal_zone(zone, state, fog, markers, sub_zones)`, `reveal_circle(centre, radius, state)`, `use_viewpoint`, `completion_of(zone)`, `is_explored(x, z)`, `to_save_data` / `from_save_data` / `reset`; the signals `discovered(what, id, state, by_party)` and `changed`. A marker takes part when it has a `discovery_key` and a `discovery` rule (`MapMarkerInfo.Discovery`); `get_state()` is what is drawn (the source's `state` and the player's `known`). The fog is a `MapFog` (one byte a cell, `get_texture()` for drawing). `MapMarker.discovery_key_of(marker_id)` is the name of a placed marker.
 - **Drawing.** `MiniMapMarkers` (the mini map layer: `world_at` turns a point of the layer into a world place, `screen_of` the other way) and `WorldMapView.set_markers` draw the list; `MapMarkerDraw` has the shared drawing (states, groups, edge arrows). `WorldMapPanelUI.request_focus(world_position)` opens the map centred on a place; `search_markers(text)`, `focus_marker`, `set_kind_shown(shown, kind)` are what the search box and the legend call. The filters are `MapMarkerFilters` (`user://map_filters.cfg`). Kinds per map: `WorldData.map_hidden_kinds`, `ZoneMapEntry.hidden_kinds`, `WorldData.kinds_hidden_on(zone_id)`.
@@ -507,6 +568,8 @@ The map space, the pictures, the layers, the markers, discovery, quests and rout
 
 - **Labels.** `MapLabel` (`WorldData.map_labels`, `get_map_label(id)`, `make_map_label_id()`) is the data; `WorldMapView.set_map_labels(list)` gives them to a view of your own. `WorldMapLabels` places and draws every text: give it entries and a function from the world to the screen and it works on any map. `ZoneMap.name_place_of(zone)` is the place of a zone farthest from its border, with the room there and the zone's long way. The layout is made again only when the part shown, a marker or a text changed.
 - **Zoom and pan.** `WorldMapView.zoom_at(point, factor)`, `pan_by(pixels)`, `get_zoom()`, `is_zoomed_in()`, the signal `view_moved`; `open_rect` is the part of the world they stay inside (empty = no zoom). `click_at(point, button)` and `hover_at(point)` are the mouse for code. `WorldMapCursor` is the gamepad cursor (`setup(view)`, its signals `select_pressed`, `waypoint_pressed`, `back_pressed`, `floor_asked`); `WorldMapCursor.ACTIONS` has its actions and their buttons.
-- **The player's map settings.** `MapLook` answers them (`icon_scale()`, `font_size(size)`, `high_contrast()`, `marker_shapes()`, `route_shown()` ...): ask it in a map of your own and it follows the settings live. `MapMarkerInfo.get_relation()` is what a marker is to the player; `MapMarkerDraw.draw_icon(..., relation)` draws the shape behind it.
+- **Picture styles.** `MapStyle` (`is_plain()`, `draws_contours()`, `describe()`); `WorldMapView.world_style` (the world's; null = the project's), `get_style()`, `is_styled()`, `set_heights(texture, rect, metres)`. The heights: `WorldMapMaker.bake_heights(rect, side, height_of)` (an RG8 image, 16 bits over red and green, with the lowest and highest metres) and `WorldScene.bake_heights(force)`. The shader part is `world_map_style.gdshaderinc`, read inside `picture_at()` of `world_map.gdshader`.
+- **Overlays.** `WorldMapOverlays` is what the map draws (`WorldMapView.overlays`: `weather_icons`, `night`, `faction_changes`, `player_level`; `night_amount(hour, sun)`, `clock_text(hour)`, `level_text(low, high)`, `difficulty_color(low, high, level)`, `held_by(zone, changes)`, `territory_table(zone_map, own_colours)`); the window fills it (`WorldMapPanelUI.refresh_overlays()`, `available_overlays()`, `set_overlay_shown(on, setting)`). `WeatherSystem.weather_of_zone(zone)` gives `{known, weather}` without picking from a table. What events changed is `MapOverlays` (`world_container.map_overlays`): `set_zone_faction`, `clear_zone_faction`, `faction_of`, `show_event`, `hide_event`, the signal `changed`, `to_save_data` (saved as `map_overlays`, `"whose": "world"`), `from_save_data`, `reset`. The markers of events come from `EventMarkerSource`; `WorldMapView.tick_events(seconds)` moves the pulse of their rings.
+- **The player's map settings.** `MapLook` answers them (`icon_scale()`, `font_size(size)`, `high_contrast()`, `marker_shapes()`, `route_shown()`, `weather_shown()`, `night_shown()`, `territory_shown()`, `levels_shown()` ...): ask it in a map of your own and it follows the settings live. `MapMarkerInfo.get_relation()` is what a marker is to the player; `MapMarkerDraw.draw_icon(..., relation)` draws the shape behind it.
 
 Related: [Zones](/basic/world/zones), [UI panels](/basic/user-interface/ui-panels), [Worlds](/basic/world/worlds#map-preview).

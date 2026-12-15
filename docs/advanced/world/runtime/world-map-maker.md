@@ -24,6 +24,8 @@ What is worked out and written when the pictures of a world's map are made (the 
 | `String` | [zone_file_name](#method-zone-file-name)( `zone: ZoneDefinition` ) *static* |
 | `Rect2` | [square_around](#method-square-around)( `box: Rect2, inside: Rect2 = Rect2()` ) *static* |
 | `Array[Dictionary]` | [plan_zone_maps](#method-plan-zone-maps)( `world: WorldData, world_rect: Rect2, terrain: Object, volumes: Array, terrain_top: float` ) *static* |
+| `Dictionary` | [bake_heights](#method-bake-heights)( `rect: Rect2, side: int, height_of: Callable` ) *static* |
+| `float` | [height_of_color](#method-height-of-color)( `color: Color, low: float, high: float` ) *static* |
 | `String` | [save_png](#method-save-png)( `image: Image, world_id: int, file_name: String` ) *static* |
 | `Image` | [reference_sheet](#method-reference-sheet)( `base: Image, world_rect: Rect2, zone_map: ZoneMap, side: int` ) *static* |
 | `String` | [reference_text](#method-reference-text)( `world: WorldData, world_rect: Rect2, side: int, zone_map: ZoneMap` ) *static* |
@@ -43,6 +45,9 @@ What is worked out and written when the pictures of a world's map are made (the 
 - `String` **MINIMAP_TILE_FILE** = `"minimap_%d_%d.png"` - A tile of the minimap: its column (x, from the west) and its row (z, from the north)
 - `String` **MINIMAP_INFO_FILE** = `"minimap.json"` - What the minimap tiles cover: the area, the tiles a side, the pixels of a tile (JSON). The tiles and this file go together: the world picture and the custom map check are made from them
 - `int` **MAX_STITCHED** = `8192` - The biggest picture made by putting the tiles together (pixels a side): more is scaled down
+- `String` **HEIGHT_FILE** = `"world_height.png"` - The heights of the ground for the contour lines of a map style (World map M6): 16 bits a cell over red (the high byte) and green (the low one)
+- `int` **MAX_HEIGHT_SIDE** = `1024` - The biggest picture of the heights (pixels a side)
+- `int` **MAX_RAY_HEIGHT_SIDE** = `256` - The biggest picture of the heights of a world without a terrain (each cell is a physics ray)
 
 ## Method descriptions
 
@@ -101,6 +106,14 @@ The square (a corner on the grid) round a box of the world with the room round i
 ### Array[Dictionary] plan_zone_maps( world: WorldData, world_rect: Rect2, terrain: Object, volumes: Array, terrain_top: float ) {#method-plan-zone-maps}
 
 What to take a picture of: one dictionary for each zone of the world that has ground AND a map of its own (WorldMapLayers.has_own_map: Auto gives one to a zone with no parent and to an interior; a sub-zone is shown on its parent's map and gets none; the default zone is everywhere, its picture is the map of the world, so it is left out): &#123;zone_id, name, rect (the square of the world), top_y (where the camera is), depth (how far down it sees), interior&#125;. A zone that is only a zone volume (a cave under a hill, a building) is an **interior**: the camera is at the top of the volume so the hill above is not in the picture; every other zone is seen from above the whole world. The floors of an interior share one square (round all of them), so the map does not move when the floor drop-down changes; each floor is seen from the top of its own volumes.
+
+### Dictionary bake_heights( rect: Rect2, side: int, height_of: Callable ) {#method-bake-heights}
+
+The heights of the ground over an area, for the contour lines of a map style: `side` cells a side (each read at its middle), `height_of` (x, z) -&gt; metres (NAN = no ground there: it gets the lowest height). Returns &#123;"image": an RG8 picture (16 bits a cell: red the high byte, green the low one), "low", "high": the metres of 0 and 65535, "found": how many cells had ground&#125;
+
+### float height_of_color( color: Color, low: float, high: float ) {#method-height-of-color}
+
+The height (metres) a cell of a picture of the heights holds, from its colour and the metres of 0 and 65535
 
 ### String save_png( image: Image, world_id: int, file_name: String ) {#method-save-png}
 

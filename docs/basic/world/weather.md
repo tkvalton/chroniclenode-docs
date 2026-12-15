@@ -69,6 +69,7 @@ Open **World > Weather**, pick a weather in the list or press **New** (name it).
 | **Look** | **Weather effect** | The particles that fall around the camera: the name of a *Weather* effect of the [VFX library](/basic/assets/vfx) (Rain, Snow ...). Empty = nothing falls, a weather that only changes the ground, the sky or the fog | empty |
 | | **Intensity** | How strong the weather is, 0 to 1: see [Intensity](#intensity) | 1 |
 | | **Fade seconds** | How long the sky, the fog, the light and the wind take to change into this weather, and back to the look of the world when it ends | 10 |
+| | **Map icon** | The icon of this weather on the world map, before the names of the zones it is in, when Gameplay Config > Map Look > **Map weather icons** is on (see [The weather](/basic/world/world-map#the-weather) of the world map). *(none)* = no icon | none |
 | **Wind** | **Uses own wind** | Does this weather blow a wind of its own? Off = the wind of the [environment](/basic/world/environment-config) goes on. The next two fields show only when it is on | off |
 | | **Wind direction**, **Wind intensity** | Where the wind blows (on the ground) and how strongly: the plants bend by it, and it takes the place of the wind of the environment while the weather lasts. It blows whether or not particles fall | east, 0.5 |
 | **Ground Wetness** | **Ground wetness** | How wet the weather makes the ground in the end: 0 dry, 1 soaked | 0 |

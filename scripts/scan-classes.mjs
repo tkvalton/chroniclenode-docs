@@ -162,6 +162,7 @@ const SYSTEMS = {
           ['data_classes/world/travel_point_data.gd', false],
           ['data_classes/world/travel_route.gd', false],
           ['data_classes/world/map_label.gd', false],
+          ['data_classes/world/map_style.gd', false],
           ['data_classes/zones', true],
         ],
       },

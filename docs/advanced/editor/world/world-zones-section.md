@@ -23,6 +23,9 @@ The **Zones** section of the Worlds editor: the named places of ONE world (Elder
 | `CheckBox` | [banner_check](#var-banner-check) |  |
 | `CheckBox` | [discoverable_check](#var-discoverable-check) |  |
 | `SpinBox` | [discovery_xp_spin](#var-discovery-xp-spin) |  |
+| `OptionButton` | [map_faction_option](#var-map-faction-option) |  |
+| `SpinBox` | [level_min_spin](#var-level-min-spin) |  |
+| `SpinBox` | [level_max_spin](#var-level-max-spin) |  |
 | `OptionButton` | [map_rule_option](#var-map-rule-option) |  |
 | `LineEdit` | [subtitle_edit](#var-subtitle-edit) |  |
 | `SpinBox` | [wetness_scale_spin](#var-wetness-scale-spin) |  |
@@ -113,6 +116,18 @@ Something of the world changed (the zone list, the default zone): the editor sav
 Map discovery (M3): can the zone be discovered, and the experience for entering it first
 
 ### SpinBox discovery_xp_spin {#var-discovery-xp-spin}
+
+*No description yet.*
+
+### OptionButton map_faction_option {#var-map-faction-option}
+
+The world map overlays (M6): the faction that holds the zone, its levels
+
+### SpinBox level_min_spin {#var-level-min-spin}
+
+*No description yet.*
+
+### SpinBox level_max_spin {#var-level-max-spin}
 
 *No description yet.*
 

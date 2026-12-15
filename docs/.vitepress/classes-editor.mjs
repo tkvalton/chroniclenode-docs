@@ -860,6 +860,11 @@ export const groups = [
         "file": "editor_components/editors/world/environment_config_editor.gd"
       },
       {
+        "name": "MapStyleEditor",
+        "base": "VBoxContainer",
+        "file": "editor_components/editors/world/map_style_editor.gd"
+      },
+      {
         "name": "ResourceListEditor",
         "base": "VBoxContainer",
         "file": "editor_components/editors/world/config_editors/resource_list_editor.gd"
@@ -958,6 +963,11 @@ export const groups = [
         "name": "WorldMapMarkersSection",
         "base": "VBoxContainer",
         "file": "editor_components/editors/world/world_map_markers_section.gd"
+      },
+      {
+        "name": "WorldMapStyleSection",
+        "base": "VBoxContainer",
+        "file": "editor_components/editors/world/world_map_style_section.gd"
       },
       {
         "name": "WorldTravelSection",

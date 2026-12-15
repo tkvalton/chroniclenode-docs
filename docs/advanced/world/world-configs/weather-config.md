@@ -17,6 +17,7 @@ A world has a default weather (World editor &gt; Weather) and an event changes i
 | `String` | [weather_vfx_name](#prop-weather-vfx-name) | `""` |
 | `float` | [intensity](#prop-intensity) | `1.0` |
 | `float` | [fade_seconds](#prop-fade-seconds) | `10.0` |
+| `StringName` | [map_icon_id](#prop-map-icon-id) | `&""` |
 | `bool` | [uses_own_wind](#prop-uses-own-wind) | `false` |
 | `Vector3` | [wind_direction](#prop-wind-direction) | `Vector3(1.0, 0.0, 0.0):` |
 | `float` | [wind_intensity](#prop-wind-intensity) | `0.5` |
@@ -89,6 +90,10 @@ How strong the weather is (0 to 1): a drizzle is a Rain at 0.3, a downpour at 1.
 ### float fade_seconds = 10.0 {#prop-fade-seconds}
 
 How many seconds the sky, the fog, the light and the wind take to change into this weather (and back to the look of the world when it ends)
+
+### StringName map_icon_id = &amp;"" {#prop-map-icon-id}
+
+The icon of this weather on the world map, beside the names of the zones it is in (a map icon of UI settings &gt; Map icons; empty = none). Shown when Gameplay Config &gt; Map Look &gt; Map weather icons is on
 
 *Wind*
 

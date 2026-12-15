@@ -10,6 +10,11 @@ export const groups = [
         "file": "data_classes/world/map_label.gd"
       },
       {
+        "name": "MapStyle",
+        "base": "Resource",
+        "file": "data_classes/world/map_style.gd"
+      },
+      {
         "name": "ShelterPreset",
         "base": "Resource",
         "file": "data_classes/world/shelter_preset.gd"
@@ -335,6 +340,11 @@ export const groups = [
         "file": "runtime_classes/world/map_markers/sources/entrance_marker_source.gd"
       },
       {
+        "name": "EventMarkerSource",
+        "base": "MapMarkerSource",
+        "file": "runtime_classes/world/map_markers/sources/event_marker_source.gd"
+      },
+      {
         "name": "FastTravel",
         "base": "Node",
         "file": "runtime_classes/world/travel/fast_travel.gd"
@@ -423,6 +433,11 @@ export const groups = [
         "name": "MapNavigation",
         "base": "Node",
         "file": "runtime_classes/world/navigation/map_navigation.gd"
+      },
+      {
+        "name": "MapOverlays",
+        "base": "Node",
+        "file": "runtime_classes/world/map_markers/map_overlays.gd"
       },
       {
         "name": "MapRoute",

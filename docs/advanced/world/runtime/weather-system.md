@@ -36,6 +36,7 @@ Deals with weather application logic: which weather is wanted (an event's choice
 | `void` | [set_intensity](#method-set-intensity)( `scale: float, seconds: float = 3.0` ) |
 | `WeatherConfig` | [get_current_config](#method-get-current-config)() |
 | `VFXSelectionWeather` | [get_current_selection](#method-get-current-selection)() |
+| `Dictionary` | [weather_of_zone](#method-weather-of-zone)( `zone_id: int` ) |
 | `void` | [on_zone_changed](#method-on-zone-changed)( `_old_zone_id: int, _new_zone_id: int` ) |
 | `void` | [refresh](#method-refresh)( `seconds: float = -1.0` ) |
 | `bool` | [set_zone_weather](#method-set-zone-weather)( `weather: Resource, camera_controller: CameraController, seconds: float, scale: float = 1.0` ) |
@@ -162,6 +163,10 @@ The weather that is wanted now (null = clear): see _wanted
 ### VFXSelectionWeather get_current_selection() {#method-get-current-selection}
 
 The particles and the wind of the weather wanted now, as the spawner of the weather VFX takes them (null = clear)
+
+### Dictionary weather_of_zone( zone_id: int ) {#method-weather-of-zone}
+
+The weather of a zone as far as it is decided (for the world map, M6): what an event set for the zone or a zone above it, what an event set for the world, the weather of the zone (Fixed, Clear, or the pick of its table when the table has picked already), else the world's (the pick of its table when it has picked, its default weather). Nothing is picked here: a table that has not picked yet is not known. Returns &#123;"known": bool, "weather": WeatherConfig (null = a clear sky)&#125;
 
 ### void on_zone_changed( _old_zone_id: int, _new_zone_id: int ) {#method-on-zone-changed}
 

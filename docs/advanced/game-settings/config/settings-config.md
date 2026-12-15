@@ -70,6 +70,10 @@ Class representing the game settings
 | `bool` | [show_screen_markers](#prop-show-screen-markers) | `true:` |
 | `bool` | [show_route](#prop-show-route) | `true:` |
 | `bool` | [map_cursor_snap](#prop-map-cursor-snap) | `true:` |
+| `bool` | [map_show_weather](#prop-map-show-weather) | `true:` |
+| `bool` | [map_show_night](#prop-map-show-night) | `true:` |
+| `bool` | [map_show_territory](#prop-map-show-territory) | `true:` |
+| `bool` | [map_show_levels](#prop-map-show-levels) | `true:` |
 | `WindowModeOption` | [window_mode](#prop-window-mode) | `WindowModeOption.FULLSCREEN` |
 | `ResolutionOption` | [resolution](#prop-resolution) | `ResolutionOption._1920_X_1080` |
 | `float` | [resolution_scale_factor](#prop-resolution-scale-factor) | `1.0` |
@@ -643,6 +647,22 @@ Shows the way to what you follow on the maps (only in a game that has it)
 ### bool map_cursor_snap = true: {#prop-map-cursor-snap}
 
 With a gamepad, the cursor of the world map is drawn to the marker it is near
+
+### bool map_show_weather = true: {#prop-map-show-weather}
+
+Shows the weather of each zone beside its name on the world map (only in a game that has it)
+
+### bool map_show_night = true: {#prop-map-show-night}
+
+The world map darkens at night (only in a game that has it)
+
+### bool map_show_territory = true: {#prop-map-show-territory}
+
+Shades the zones held by factions on the world map (only in a game that has it)
+
+### bool map_show_levels = true: {#prop-map-show-levels}
+
+Shows the levels of each zone under its name on the world map (only in a game that has them)
 
 *Display*
 

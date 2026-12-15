@@ -19,6 +19,7 @@ The editor of the Worlds tab (World &gt; Worlds): lists the world scenes with a 
 | `WorldMapDiscoverySection` | [map_discovery_section](#var-map-discovery-section) |  |
 | `WorldTravelSection` | [map_travel_section](#var-map-travel-section) |  |
 | `WorldMapLabelsSection` | [map_labels_section](#var-map-labels-section) |  |
+| `WorldMapStyleSection` | [map_style_section](#var-map-style-section) |  |
 | `Array[WorldData]` | [all_worlds](#var-all-worlds) | `[]` |
 | `Array[WorldData]` | [filtered_worlds](#var-filtered-worlds) | `[]` |
 | `int` | [selected_world_index](#var-selected-world-index) | `-1` |
@@ -75,6 +76,10 @@ Travel (World map M5): the travel points of the world and the routes of the trav
 ### WorldMapLabelsSection map_labels_section {#var-map-labels-section}
 
 Map labels (World map M6): the texts written on the map of the world
+
+### WorldMapStyleSection map_style_section {#var-map-style-section}
+
+*No description yet.*
 
 ### Array[WorldData] all_worlds = [] {#var-all-worlds}
 

@@ -27,6 +27,7 @@ Lightweight coordinator for world management Handles world transitions and deleg
 | `MapDiscovery` | [map_discovery](#var-map-discovery) |  |
 | `MapNavigation` | [map_navigation](#var-map-navigation) |  |
 | `FastTravel` | [fast_travel](#var-fast-travel) |  |
+| `MapOverlays` | [map_overlays](#var-map-overlays) |  |
 
 ## Methods
 
@@ -131,6 +132,10 @@ Where the player is going (M4): the followed target, the waypoints, the route, t
 ### FastTravel fast_travel {#var-fast-travel}
 
 Fast travel (M5): free travel and the travel network, the wait of free travel; saved with the character
+
+### MapOverlays map_overlays {#var-map-overlays}
+
+What events changed of the overlays of the world map (M6): the factions of the zones, the events shown on the map. The world's (the same for every player), saved as "map_overlays"
 
 ## Method descriptions
 

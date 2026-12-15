@@ -39,6 +39,7 @@ label reads what is near it once and tries its places against that. On a very fu
 | `bool` | [layout](#method-layout)( `to_screen: Callable, area: Rect2, obstacles: Array[Rect2], zone_at: Callable, stamp: int` ) |
 | `bool` | [is_waiting](#method-is-waiting)() |
 | `void` | [measure](#method-measure)( `entry: Entry, text: String, widest: float = 0.0` ) |
+| `int` | [note_font_size](#method-note-font-size)( `entry: Entry` ) *static* |
 | `PackedStringArray` | [broken](#method-broken)( `text: String` ) *static* |
 | `Array[Rect2]` | [boxes_of](#method-boxes-of)( `size: Vector2, angle: float` ) *static* |
 | `Font` | [font_of](#method-font-of)( `font: Font, letter_spacing: int, fallback: Font` ) |
@@ -57,6 +58,8 @@ label reads what is near it once and tries its places against that. On a very fu
 - `int` **MOST_HEIGHTS** = `8` - How many heights between the markers a label in a crowd tries
 - `float` **MOST_COVERED** = `0.04` - A label may cover this part of itself with another label before it is left out
 - `float` **WIDEST** = `0.6` - A name wider than this part of the map is written over two lines
+- `float` **ICON_SIZE** = `0.9` - The side of the icon before a label (the weather of a zone), as a part of the height of its line
+- `float` **NOTE_SIZE** = `0.72` - The size of the note under a label (the levels of a zone), as a part of the size of the label's text
 
 ## Variable descriptions
 
@@ -97,6 +100,10 @@ True while the labels only move with the map and a layout is still to come: the 
 ### void measure( entry: Entry, text: String, widest: float = 0.0 ) {#method-measure}
 
 Measures a label: its lines (a name wider than `widest` pixels is broken over two), its size on the screen and the boxes its tilted text covers. Call it after its text, font and size are set
+
+### int note_font_size( entry: Entry ) {#method-note-font-size}
+
+The size of the letters of the note under a label
 
 ### PackedStringArray broken( text: String ) {#method-broken}
 

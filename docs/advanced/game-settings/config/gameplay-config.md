@@ -130,6 +130,13 @@ Configuration for gameplay rules and mechanics
 | `float` | [map_zoom_most](#prop-map-zoom-most) | `8.0` |
 | `float` | [map_cursor_speed](#prop-map-cursor-speed) | `700.0` |
 | `float` | [map_cursor_snap_distance](#prop-map-cursor-snap-distance) | `28.0` |
+| `MapStyle` | [map_style](#prop-map-style) | `null` |
+| `bool` | [map_clock](#prop-map-clock) | `false` |
+| `bool` | [map_night_shade](#prop-map-night-shade) | `false` |
+| `bool` | [map_weather_icons](#prop-map-weather-icons) | `false` |
+| `bool` | [map_territory](#prop-map-territory) | `false` |
+| `bool` | [map_territory_faction_colors](#prop-map-territory-faction-colors) | `false` |
+| `bool` | [map_level_ranges](#prop-map-level-ranges) | `false` |
 | `bool` | [allow_manual_save](#prop-allow-manual-save) | `true` |
 | `bool` | [allow_save_during_combat](#prop-allow-save-during-combat) | `false` |
 | `int` | [max_save_slots](#prop-max-save-slots) | `10` |
@@ -1104,6 +1111,34 @@ How fast the gamepad cursor of the world map crosses the map (pixels a second wi
 ### float map_cursor_snap_distance = 28.0 {#prop-map-cursor-snap-distance}
 
 How near a marker the gamepad cursor has to stop to be drawn onto it (pixels; the player can turn it off)
+
+### MapStyle map_style = null {#prop-map-style}
+
+The look of the picture of the world map (a MapStyle: parchment, painted, contour lines, sepia, darker edges; not set = the picture as it was taken). A world can have its own (Worlds editor &gt; Map Preview &gt; Map look); a picture you drew yourself is left alone unless the style says so. The mini map is never styled. See docs: World &gt; World map &gt; Picture styles
+
+### bool map_clock = false {#prop-map-clock}
+
+A clock in the header of the world map: the time of the game (off: none)
+
+### bool map_night_shade = false {#prop-map-night-shade}
+
+The world map darkens at night (faded in round the sunrise and sunset of the Sun config in use). The player can turn it off (Settings &gt; UI &gt; Maps, or the Overlays list of the window)
+
+### bool map_weather_icons = false {#prop-map-weather-icons}
+
+The icon of the weather of each zone beside its name on the world map (the Map icon of the Weather config; a weather without one, or one not decided yet, has none). The player can turn it off
+
+### bool map_territory = false {#prop-map-territory}
+
+Each zone held by a faction (Worlds editor &gt; Zones &gt; Held by; an event can change it) is shaded on the world map in the colour of what the faction is to the player, with a pattern of its own: friendly dots, neutral level lines, a hostile grid. The player can turn it off
+
+### bool map_territory_faction_colors = false {#prop-map-territory-faction-colors}
+
+The territory in each faction's own colour (the Faction's colour, shaded only, no pattern) instead of the colour of what it is to the player
+
+### bool map_level_ranges = false {#prop-map-level-ranges}
+
+"Lv 10-15" under the name of each zone that has levels (Worlds editor &gt; Zones &gt; Levels), coloured by how hard it is for the player. Never shown while NPC Level Scaling is on. The player can turn it off
 
 *Save/Load Rules*
 

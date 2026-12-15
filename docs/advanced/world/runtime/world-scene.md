@@ -32,6 +32,7 @@ WorldScene manages all objects within a specific map/scene Handles object discov
 |---|---|---|
 | `bool` | [objects_discovered_flag](#var-objects-discovered-flag) | `false` |
 | `Callable` | [capture_override](#var-capture-override) | `Callable()` |
+| `Callable` | [height_override](#var-height-override) | `Callable()` |
 
 ## Methods
 
@@ -40,6 +41,7 @@ WorldScene manages all objects within a specific map/scene Handles object discov
 | `Dictionary` | [get_world_objects](#method-get-world-objects)() |
 | `bool` | [fit_minimap_to_terrain](#method-fit-minimap-to-terrain)() |
 | `int` | [get_minimap_tile_pixels](#method-get-minimap-tile-pixels)() |
+| `bool` | [bake_heights](#method-bake-heights)( `force: bool = false` ) |
 | `Array[Dictionary]` | [get_zone_map_plan](#method-get-zone-map-plan)() |
 | `float` | [get_map_top](#method-get-map-top)() |
 | `AABB` | [get_scene_bounds](#method-get-scene-bounds)() |
@@ -156,6 +158,10 @@ Whether object discovery has been completed
 
 Takes the top-down pictures (rect, side, top_y, depth) -&gt; Image instead of the renderer: empty = the real capture (`_capture_area`). A check without a renderer sets it
 
+### Callable height_override = Callable() {#var-height-override}
+
+Gives the height of the ground (x, z) -&gt; metres (NAN = none) instead of the terrain or physics rays, for the heights of the map style's contour lines. A check sets it
+
 ## Method descriptions
 
 ### Dictionary get_world_objects() {#method-get-world-objects}
@@ -169,6 +175,10 @@ Sets the size and the middle of the minimap to the area of the terrain of this s
 ### int get_minimap_tile_pixels() {#method-get-minimap-tile-pixels}
 
 The pixels of a minimap tile (a square)
+
+### bool bake_heights( force: bool = false ) {#method-bake-heights}
+
+Bakes the heights of the ground over the map area for the contour lines of the map style (World map M6): only when the style of this world (its own, else the project's) draws contours, so a world without them gets no file. From the terrain (its data, no physics: at most 1024 cells a side, Map Preview Quality), else from physics rays down onto the ground (at most 256 a side: slow on a big world). world_height.png in the maps folder of the world, WorldData.map_height_image, map_height_rect and map_height_range. Returns true when the heights were made
 
 ### Array[Dictionary] get_zone_map_plan() {#method-get-zone-map-plan}
 

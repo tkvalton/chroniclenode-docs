@@ -26,6 +26,7 @@ The Local Events tab: the small events of the world you have open. Each rule is 
 | `RichTextLabel` | [details](#var-details) |  |
 | `LineEdit` | [name_input](#var-name-input) |  |
 | `CheckBox` | [enabled_check](#var-enabled-check) |  |
+| `CheckBox` | [map_check](#var-map-check) |  |
 | `CheckBox` | [once_check](#var-once-check) |  |
 | `CheckBox` | [wires_check](#var-wires-check) |  |
 | `MenuButton` | [new_button](#var-new-button) |  |
@@ -62,6 +63,7 @@ The Local Events tab: the small events of the world you have open. Each rule is 
 | `void` | [apply_state](#method-apply-state)( `rule: LocalEvent, state: Dictionary` ) |
 | `void` | [rename_rule](#method-rename-rule)( `rule: LocalEvent, new_name: String` ) |
 | `void` | [set_rule_enabled](#method-set-rule-enabled)( `rule: LocalEvent, on: bool` ) |
+| `void` | [set_rule_on_map](#method-set-rule-on-map)( `rule: LocalEvent, on: bool` ) |
 | `void` | [set_rule_run_once](#method-set-rule-run-once)( `rule: LocalEvent, on: bool` ) |
 | `Resource` | [add_entry](#method-add-entry)( `side: int, entry: Dictionary` ) |
 | `Resource` | [add_unit](#method-add-unit)( `side: int, unit: Resource` ) |
@@ -165,6 +167,10 @@ The row that waits for a click in the viewport, and what it wants
 ### CheckBox enabled_check {#var-enabled-check}
 
 *No description yet.*
+
+### CheckBox map_check {#var-map-check}
+
+Show the rule on the world map while it runs (World map M6: LocalEvent.show_on_map)
 
 ### CheckBox once_check {#var-once-check}
 
@@ -291,6 +297,10 @@ Puts a rule back as a state of capture (Undo and Redo)
 ### void set_rule_enabled( rule: LocalEvent, on: bool ) {#method-set-rule-enabled}
 
 *No description yet.*
+
+### void set_rule_on_map( rule: LocalEvent, on: bool ) {#method-set-rule-on-map}
+
+Shows the rule on the world map while it runs, or not (World map M6)
 
 ### void set_rule_run_once( rule: LocalEvent, on: bool ) {#method-set-rule-run-once}
 

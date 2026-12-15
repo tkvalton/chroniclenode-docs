@@ -1053,6 +1053,11 @@ export const groups = [
         "file": "data_classes/events/event_actions/map/fast_travel_action.gd"
       },
       {
+        "name": "MapOverlayAction",
+        "base": "EventAction",
+        "file": "data_classes/events/event_actions/map/map_overlay_action.gd"
+      },
+      {
         "name": "MapTrackingAction",
         "base": "EventAction",
         "file": "data_classes/events/event_actions/map/map_tracking_action.gd"

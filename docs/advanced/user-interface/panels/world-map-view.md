@@ -34,7 +34,14 @@ The map itself, for the world map window: the picture of the world with the zone
 | `int` | [hover_zone](#var-hover-zone) | `0` |
 | `bool` | [show_names](#var-show-names) | `true` |
 | `WorldMapLabels` | [labels](#var-labels) | `WorldMapLabels.new()` |
-| `int` | [layer_kind](#var-layer-kind) | `WorldMapLayers.Kind.WORLD` |
+| `WorldMapOverlays` | [overlays](#var-overlays) | `WorldMapOverlays.new()` |
+| `int` | [layer_kind](#var-layer-kind) | `WorldMapLayers.Kind.WORLD:` |
+| `MapStyle` | [world_style](#var-world-style) | `null` |
+| `bool` | [map_is_custom](#var-map-is-custom) | `false` |
+| `bool` | [detail_is_custom](#var-detail-is-custom) | `false` |
+| `Texture2D` | [height_texture](#var-height-texture) | `null` |
+| `Rect2` | [height_rect](#var-height-rect) | `Rect2()` |
+| `Vector2` | [height_range](#var-height-range) | `Vector2.ZERO` |
 | `Rect2` | [open_rect](#var-open-rect) | `Rect2()` |
 | `Variant` | [party_position](#var-party-position) | `null` |
 | `Vector2` | [party_facing](#var-party-facing) | `Vector2(0.0, -1.0)` |
@@ -53,6 +60,8 @@ The map itself, for the world map window: the picture of the world with the zone
 | `bool` | [waypoint_clicks](#var-waypoint-clicks) | `true` |
 | `Color` | [route_color](#var-route-color) | `Color(1.0, 0.85, 0.3, 0.9)` |
 | `Color` | [area_color](#var-area-color) | `Color(1.0, 0.82, 0.25, 0.22)` |
+| `Color` | [event_color](#var-event-color) | `Color(1.0, 0.45, 0.2)` |
+| `float` | [pulse_time](#var-pulse-time) | `0.0` |
 | `MapDiscovery` | [discovery](#var-discovery) | `null` |
 | `bool` | [travel_clicks](#var-travel-clicks) | `false` |
 | `Array[Dictionary]` | [travel_lines](#var-travel-lines) | `[]` |
@@ -64,10 +73,14 @@ The map itself, for the world map window: the picture of the world with the zone
 | | |
 |---|---|
 | `void` | [set_map](#method-set-map)( `p_zone_map: ZoneMap, p_texture: Texture2D, picture_rect: Rect2 = Rect2()` ) |
+| `void` | [set_heights](#method-set-heights)( `texture: Texture2D, rect: Rect2, metres: Vector2` ) |
+| `MapStyle` | [get_style](#method-get-style)() |
+| `bool` | [is_styled](#method-is-styled)() |
+| `bool` | [draws_contours](#method-draws-contours)() |
 | `void` | [refresh_discovery](#method-refresh-discovery)() |
 | `MapDiscovery` | [get_discovery](#method-get-discovery)() |
 | `int` | [zone_state_of](#method-zone-state-of)( `zone_id: int` ) |
-| `void` | [set_detail](#method-set-detail)( `texture: Texture2D, rect: Rect2` ) |
+| `void` | [set_detail](#method-set-detail)( `texture: Texture2D, rect: Rect2, custom: bool = false` ) |
 | `Rect2` | [get_map_rect](#method-get-map-rect)() |
 | `Vector2` | [uv_at](#method-uv-at)( `local_position: Vector2` ) |
 | `Vector2` | [local_of_world](#method-local-of-world)( `x: float, z: float` ) |
@@ -77,6 +90,8 @@ The map itself, for the world map window: the picture of the world with the zone
 | `void` | [refresh_party](#method-refresh-party)() |
 | `float` | [icon_side](#method-icon-side)() |
 | `bool` | [refresh_look](#method-refresh-look)() |
+| `bool` | [refresh_overlays](#method-refresh-overlays)() |
+| `Dictionary` | [icon_of](#method-icon-of)( `icon_id: StringName` ) |
 | `void` | [set_markers](#method-set-markers)( `shown: Array, tracked: Array = []` ) |
 | `void` | [layout_markers](#method-layout-markers)() |
 | `Array[Dictionary]` | [get_marker_groups](#method-get-marker-groups)() |
@@ -96,6 +111,7 @@ The map itself, for the world map window: the picture of the world with the zone
 | `bool` | [pan_by](#method-pan-by)( `pixels: Vector2` ) |
 | `void` | [set_map_labels](#method-set-map-labels)( `list: Array[MapLabel]` ) |
 | `void` | [refresh_labels](#method-refresh-labels)() |
+| `bool` | [tick_events](#method-tick-events)( `real_seconds: float` ) |
 | `bool` | [is_route_drawn](#method-is-route-drawn)() |
 | `void` | [set_travel_lines](#method-set-travel-lines)( `lines: Array[Dictionary], target: Variant = null` ) |
 
@@ -193,9 +209,37 @@ Draw the names of the zones and the map labels
 
 The texts on the map: the names of the zones and the map labels, where they were put
 
-### int layer_kind = WorldMapLayers.Kind.WORLD {#var-layer-kind}
+### WorldMapOverlays overlays = WorldMapOverlays.new() {#var-overlays}
 
-The kind of layer the open map is (WorldMapLayers.Kind; the window gives it): which map labels are for it
+What the overlays show (the window fills it; `refresh_overlays` draws it)
+
+### int layer_kind = WorldMapLayers.Kind.WORLD: {#var-layer-kind}
+
+The kind of layer the open map is (WorldMapLayers.Kind; the window gives it): which map labels are for it, and no contour lines on an interior's map
+
+### MapStyle world_style = null {#var-world-style}
+
+The picture style of the world (WorldData.map_style; null = the project's: Gameplay Config &gt; Map Look &gt; Map style)
+
+### bool map_is_custom = false {#var-map-is-custom}
+
+The picture of the world was drawn by hand (WorldData.map_is_custom): the style leaves it alone unless it says so
+
+### bool detail_is_custom = false {#var-detail-is-custom}
+
+The picture of the open region or interior was drawn by hand (its ZoneMapEntry is custom)
+
+### Texture2D height_texture = null {#var-height-texture}
+
+The heights of the ground for the contour lines of the style (WorldData.map_height_image), the area they cover (x, z) and the metres of their lowest and highest value
+
+### Rect2 height_rect = Rect2() {#var-height-rect}
+
+*No description yet.*
+
+### Vector2 height_range = Vector2.ZERO {#var-height-range}
+
+*No description yet.*
 
 ### Rect2 open_rect = Rect2() {#var-open-rect}
 
@@ -269,6 +313,14 @@ The colour of the route and of the areas
 
 *No description yet.*
 
+### Color event_color = Color(1.0, 0.45, 0.2) {#var-event-color}
+
+The colour of the rings of the events under way (M6: markers of the kind Events)
+
+### float pulse_time = 0.0 {#var-pulse-time}
+
+The clock of the pulsing rings of the events (real seconds: they pulse while the game is paused). The window moves it (tick_events)
+
 ### MapDiscovery discovery = null {#var-discovery}
 
 What the player knows of the maps (null = MapDiscovery.current; none running = everything known, no fog)
@@ -295,6 +347,22 @@ The colour of the routes of the network
 
 Gives the map its zones, its picture and the area it shows. The whole map is shown, no zone is open. `picture_rect` is the area of the world the picture covers (empty = the area of the zones)
 
+### void set_heights( texture: Texture2D, rect: Rect2, metres: Vector2 ) {#method-set-heights}
+
+Gives the heights of the ground for the contour lines of the style: a picture of them (16 bits over red and green; null = none), the area of the world it covers and the metres of its lowest and highest value (WorldData.map_height_image, map_height_rect, map_height_range)
+
+### MapStyle get_style() {#method-get-style}
+
+The picture style drawn now: the world's own, else the project's (null = none)
+
+### bool is_styled() {#method-is-styled}
+
+Is a picture style drawn now (a style that changes something)?
+
+### bool draws_contours() {#method-draws-contours}
+
+Are contour lines drawn now (a style with contours, the heights of the world, a map that is not an interior's)?
+
 ### void refresh_discovery() {#method-refresh-discovery}
 
 What the player knows changed (a zone discovered, the fog cleared): the zones not discovered and the fog are drawn again
@@ -307,9 +375,9 @@ The discovery the map follows: its own, else the running one
 
 What the player knows of a zone (Discovered without discovery)
 
-### void set_detail( texture: Texture2D, rect: Rect2 ) {#method-set-detail}
+### void set_detail( texture: Texture2D, rect: Rect2, custom: bool = false ) {#method-set-detail}
 
-Puts the picture of the open region or interior over the picture of the world, where it covers (null = none)
+Puts the picture of the open region or interior over the picture of the world, where it covers (null = none). `custom` = it was drawn by hand (a style leaves it alone unless it says so)
 
 ### Rect2 get_map_rect() {#method-get-map-rect}
 
@@ -345,7 +413,15 @@ The side an icon is drawn with: marker_size in the player's icon size
 
 ### bool refresh_look() {#method-refresh-look}
 
-The player's map settings changed? Then the map is drawn again with them (the window asks while it is open). True when they did
+The player's map settings changed? Then the map is drawn again with them (the window asks while it is open). True when they did. The picture style (developer config) is looked at too
+
+### bool refresh_overlays() {#method-refresh-overlays}
+
+Draws again what the overlays show when it changed (the window calls it after filling `overlays`; the look calls it when a switch changed). True when something changed
+
+### Dictionary icon_of( icon_id: StringName ) {#method-icon-of}
+
+The picture and colour of a map icon by its id (&#123;&#125; when there is none): the project's catalog, else the toolkit's own icon
 
 ### void set_markers( shown: Array, tracked: Array = [] ) {#method-set-markers}
 
@@ -422,6 +498,10 @@ Gives the map labels of the world (WorldData.map_labels)
 ### void refresh_labels() {#method-refresh-labels}
 
 Brings the texts of the map up to date: which there are (the open map, what the player knows, the language, the settings, the zoom) and where they stand (the markers, the part shown). Does nothing while nothing changed. Drawing the map does this; a check calls it
+
+### bool tick_events( real_seconds: float ) {#method-tick-events}
+
+Moves the clock of the pulsing rings of the events by real seconds, and draws them again when there are any. True when some are drawn
 
 ### bool is_route_drawn() {#method-is-route-drawn}
 

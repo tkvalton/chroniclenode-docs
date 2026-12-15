@@ -24,7 +24,7 @@ The tab sits in the bottom panel beside Behaviour and Unique Object and shows th
 |---|---|
 | **New local event** | An empty rule, or a **recipe**: *A plate opens a door*, *A lever opens a door*, *A trap starts an ambush*, *An alarm wakes the guards*, *A chest springs a surprise*. The pieces are in place; you point them at things |
 | **Duplicate**, **Delete**, **Promote to event** | Copy the rule, take it out of the world, make a global event of it |
-| **Once**, **On** (right of the name) | Run only once; switch the rule off |
+| **Once**, **On**, **On map** (right of the name) | Run only once; switch the rule off; show the rule on the world map while it runs ([Events on the map](/basic/world/world-map#events-on-the-map): its name, ring and icon are in the **Map** group of the Inspector) |
 | **Add When**, **Add If**, **Add Then** | A menu of the common things (below), then **More...** for the full list |
 | **Pick target** | Click the thing in the 3D view that the chosen row is about |
 | **Edit...** | All the settings of the chosen row (the same window as the Events editor) |

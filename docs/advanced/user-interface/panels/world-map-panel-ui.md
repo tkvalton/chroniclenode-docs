@@ -54,6 +54,15 @@ The world map window: the picture of the world with its zones laid over it, in L
 | `Dictionary` | [travel_selected](#var-travel-selected) | `{}` |
 | `WorldMapCursor` | [map_cursor](#var-map-cursor) | `null` |
 | `Label` | [cursor_hints](#var-cursor-hints) | `null` |
+| `Label` | [clock_label](#var-clock-label) | `null` |
+| `Label` | [overlays_title](#var-overlays-title) | `null` |
+| `VBoxContainer` | [overlays_box](#var-overlays-box) | `null` |
+| `float` | [overlay_refresh_seconds](#var-overlay-refresh-seconds) | `1.0` |
+| `ChronoManager` | [chrono](#var-chrono) | `null` |
+| `SunConfig` | [sun_path](#var-sun-path) | `null` |
+| `WeatherSystem` | [weather_system](#var-weather-system) | `null` |
+| `MapOverlays` | [map_overlays](#var-map-overlays) | `null` |
+| `int` | [player_level](#var-player-level) | `0` |
 
 ## Methods
 
@@ -93,9 +102,18 @@ The world map window: the picture of the world with its zones laid over it, in L
 | `void` | [set_travel_mode](#method-set-travel-mode)( `on: bool` ) |
 | `void` | [refresh_travel](#method-refresh-travel)() |
 | `bool` | [select_travel](#method-select-travel)( `key: String, centre: bool = true` ) |
+| `void` | [show_travel_place](#method-show-travel-place)( `at: Vector3` ) |
 | `bool` | [travel_to_selected](#method-travel-to-selected)() |
 | `PackedStringArray` | [get_travel_rows](#method-get-travel-rows)() |
 | `String` | [describe_travel](#method-describe-travel)( `destination: Dictionary` ) |
+| `Array[Array]` | [available_overlays](#method-available-overlays)() |
+| `void` | [refresh_overlays](#method-refresh-overlays)() |
+| `void` | [set_overlay_shown](#method-set-overlay-shown)( `on: bool, setting: String` ) |
+| `ChronoManager` | [get_chrono](#method-get-chrono)() |
+| `SunConfig` | [get_sun_path](#method-get-sun-path)() |
+| `MapOverlays` | [get_map_overlays](#method-get-map-overlays)() |
+| `int` | [get_player_level](#method-get-player-level)() |
+| `WeatherSystem` | [get_weather_system](#method-get-weather-system)() |
 
 ## Property descriptions
 
@@ -226,6 +244,42 @@ The gamepad cursor over the map (M6) and the line that says what its buttons do 
 ### Label cursor_hints = null {#var-cursor-hints}
 
 *No description yet.*
+
+### Label clock_label = null {#var-clock-label}
+
+The clock in the header (M6: Gameplay Config &gt; Map Look &gt; Map clock): the time of the game
+
+### Label overlays_title = null {#var-overlays-title}
+
+The Overlays list in the side column (M6): a switch for each overlay the game has (the player's settings); hidden when it has none
+
+### VBoxContainer overlays_box = null {#var-overlays-box}
+
+*No description yet.*
+
+### float overlay_refresh_seconds = 1.0 {#var-overlay-refresh-seconds}
+
+How often the overlays (the clock, the night, the weather) are read again while the window is open (seconds of real time)
+
+### ChronoManager chrono = null {#var-chrono}
+
+Where the overlays are read from (null = the game's: the ChronoManager, the sun of the world, the weather of the world). A check sets them
+
+### SunConfig sun_path = null {#var-sun-path}
+
+*No description yet.*
+
+### WeatherSystem weather_system = null {#var-weather-system}
+
+*No description yet.*
+
+### MapOverlays map_overlays = null {#var-map-overlays}
+
+What events changed of the overlays (the factions of the zones; null = the world's: world_container.map_overlays). A check sets it
+
+### int player_level = 0 {#var-player-level}
+
+The level of the player for the colours of the level ranges (0 = the level of the player on this screen). A check sets it
 
 ## Method descriptions
 
@@ -365,6 +419,10 @@ Reads where the party can go again (the list, the network on the map, the bar)
 
 Chooses a destination by its key ("&lt;world&gt;:&lt;point&gt;" or "zone:&lt;id&gt;"): the map is centred on it (when it is in this world and `centre`). False when the party cannot go there from here
 
+### void show_travel_place( at: Vector3 ) {#method-show-travel-place}
+
+Shows a destination chosen in the travel list: the map it is on, whole, so the view stays inside the map (M6 fix: it was centred on the place, which moved a map shown whole off its edges); on the map that is open and zoomed in, the place is put in the middle as before
+
 ### bool travel_to_selected() {#method-travel-to-selected}
 
 Travels to the destination chosen; the window closes when the trip starts. False when it did not start
@@ -376,4 +434,36 @@ The rows of the travel list as they read, from the top: the names of the worlds 
 ### String describe_travel( destination: Dictionary ) {#method-describe-travel}
 
 One line about a destination: "Goldshire: 25 Gold, 2 h, 2 stops" (the time only when a trip moves the clock on: otherwise no time passes)
+
+### Array[Array] available_overlays() {#method-available-overlays}
+
+The overlays the game has (Gameplay Config &gt; Map Look): [setting of the player, name] for each, in the order of the list
+
+### void refresh_overlays() {#method-refresh-overlays}
+
+Reads the overlays again (the clock, the night, the weather of the zones, the factions events gave them, the level of the player) and the list of their switches; the map draws what changed. The window does it once a second while it is open
+
+### void set_overlay_shown( on: bool, setting: String ) {#method-set-overlay-shown}
+
+The player turns an overlay on or off from the list (`setting`: map_show_weather ...): the setting of the player, saved like the settings menu saves it
+
+### ChronoManager get_chrono() {#method-get-chrono}
+
+The game's clock (null when there is none)
+
+### SunConfig get_sun_path() {#method-get-sun-path}
+
+The path of the sun now (null when there is none: no night)
+
+### MapOverlays get_map_overlays() {#method-get-map-overlays}
+
+What events changed of the overlays of the world (null when there is none)
+
+### int get_player_level() {#method-get-player-level}
+
+The level of the player looking at the map (0 = unknown): for the colours of the level ranges only (a look: it decides nothing)
+
+### WeatherSystem get_weather_system() {#method-get-weather-system}
+
+The weather of the world (null when there is none)
 

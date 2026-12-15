@@ -33,6 +33,10 @@ Pure data storage for world information Contains only world metadata, spawn poin
 | `Array[TravelPointData]` | [travel_points](#prop-travel-points) | `[]` |
 | `Array[TravelRoute]` | [travel_routes](#prop-travel-routes) | `[]` |
 | `Array[MapLabel]` | [map_labels](#prop-map-labels) | `[]` |
+| `MapStyle` | [map_style](#prop-map-style) | `null` |
+| `Texture2D` | [map_height_image](#prop-map-height-image) | `null` |
+| `Rect2` | [map_height_rect](#prop-map-height-rect) | `Rect2()` |
+| `Vector2` | [map_height_range](#prop-map-height-range) | `Vector2.ZERO` |
 | `Texture` | [loading_screen_texture_override](#prop-loading-screen-texture-override) |  |
 | `SoundSource` | [music_source](#prop-music-source) |  |
 | `SoundSource` | [combat_source](#prop-combat-source) |  |
@@ -208,6 +212,22 @@ The routes of the travel network that start at a point of this world (World map 
 ### Array[MapLabel] map_labels = [] {#prop-map-labels}
 
 The labels written on the map of this world (World map M6): the names of seas and mountains, texts on a hand-drawn map. Made and placed in the Worlds editor &gt; Map labels
+
+### MapStyle map_style = null {#prop-map-style}
+
+The look of this world's map picture (World map M6: parchment, painted, contour lines, sepia, darker edges). Null = the project's (Gameplay Config &gt; Map Look &gt; Map style). Set in the Worlds editor &gt; Map look
+
+### Texture2D map_height_image = null {#prop-map-height-image}
+
+The heights of the ground for the contour lines of a map style (world_height.png: 16 bits over red and green), made by Generate Map Preview when the style of this world draws contours. Not edited by hand
+
+### Rect2 map_height_rect = Rect2() {#prop-map-height-rect}
+
+The area of the world (x, z in metres) map_height_image covers: the minimap square
+
+### Vector2 map_height_range = Vector2.ZERO {#prop-map-height-range}
+
+The metres of the lowest (x) and highest (y) value of map_height_image
 
 ### Texture loading_screen_texture_override {#prop-loading-screen-texture-override}
 

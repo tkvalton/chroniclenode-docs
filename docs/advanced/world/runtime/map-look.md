@@ -8,7 +8,7 @@ What the player asks of the look of the maps (settings &gt; UI &gt; Maps), read 
 
 ## Description
 
-The player can only turn off what the game has: Show compass, Show screen markers and Show route hide a part that Gameplay Config turned on, they never turn one on (`setting_applies` tells the settings menu which of them mean anything in this game).
+The player can only turn off what the game has: Show compass, Show screen markers, Show route and the overlays of the world map (weather, night, territory, levels) hide a part that Gameplay Config turned on, they never turn one on (`setting_applies` tells the settings menu which of them mean anything in this game).
 
 ## Methods
 
@@ -24,6 +24,11 @@ The player can only turn off what the game has: Show compass, Show screen marker
 | `bool` | [screen_markers_shown](#method-screen-markers-shown)() *static* |
 | `bool` | [route_shown](#method-route-shown)() *static* |
 | `bool` | [cursor_snaps](#method-cursor-snaps)() *static* |
+| `bool` | [weather_shown](#method-weather-shown)() *static* |
+| `bool` | [night_shown](#method-night-shown)() *static* |
+| `bool` | [territory_shown](#method-territory-shown)() *static* |
+| `bool` | [levels_shown](#method-levels-shown)() *static* |
+| `bool` | [levels_apply](#method-levels-apply)() *static* |
 | `int` | [stamp](#method-stamp)() *static* |
 | `bool` | [setting_applies](#method-setting-applies)( `property: String` ) *static* |
 
@@ -72,6 +77,26 @@ Does the player want the route on the maps (a game that has it)?
 ### bool cursor_snaps() {#method-cursor-snaps}
 
 Is the gamepad cursor of the world map drawn to the markers?
+
+### bool weather_shown() {#method-weather-shown}
+
+Does the world map show the weather icons of the zones (the game has them, the player did not turn them off)?
+
+### bool night_shown() {#method-night-shown}
+
+Does the world map darken at night (the game has it, the player did not turn it off)?
+
+### bool territory_shown() {#method-territory-shown}
+
+Does the world map shade the zones held by factions (the game has it, the player did not turn it off)?
+
+### bool levels_shown() {#method-levels-shown}
+
+Does the world map write the levels of the zones under their names (the game has them, NPC Level Scaling is off, the player did not turn them off)? With scaling on the levels follow the player
+
+### bool levels_apply() {#method-levels-apply}
+
+Can the game show level ranges at all: Map level ranges on and NPC Level Scaling off
 
 ### int stamp() {#method-stamp}
 
