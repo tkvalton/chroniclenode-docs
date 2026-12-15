@@ -64,7 +64,7 @@ Does the line belong to one of these channels? (An empty list = any)
 
 ### Dictionary to_dict() {#method-to-dict}
 
-The message as a dictionary (a save, a network)
+The message as a dictionary (a save, a network). Its data keeps its types through JSON (SaveValues: a whole number stays one)
 
 ### ChatMessage from_dict( source: Dictionary ) {#method-from-dict}
 

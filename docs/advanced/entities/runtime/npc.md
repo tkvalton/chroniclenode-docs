@@ -42,6 +42,7 @@ Runtime Mode:
 | `bool` | [rescale_pending](#var-rescale-pending) | `false` |
 | `bool` | [is_respawning](#var-is-respawning) | `false` |
 | `float` | [respawn_time_remaining](#var-respawn-time-remaining) | `0.0` |
+| `bool` | [corpse_hidden](#var-corpse-hidden) | `false` |
 
 ## Methods
 
@@ -74,6 +75,10 @@ Runtime Mode:
 ### level_rescaled( old_level: int, new_level: int ) {#signal-level-rescaled}
 
 The level of the NPC changed because the party changed (old level, new level)
+
+## Constants
+
+- `float` **CORPSE_DESPAWN_SECONDS** = `300.0` - How long a corpse stays before it is hidden (when it has nothing left to loot)
 
 ## Property descriptions
 
@@ -126,6 +131,10 @@ During respawn_timer
 ### float respawn_time_remaining = 0.0 {#var-respawn-time-remaining}
 
 For save/load
+
+### bool corpse_hidden = false {#var-corpse-hidden}
+
+Is the corpse hidden (its despawn time is over)? A save keeps it hidden
 
 ## Method descriptions
 

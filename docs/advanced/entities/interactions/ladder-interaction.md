@@ -160,11 +160,11 @@ How far along the ladder the entity is (0 to 1).
 
 ### Dictionary save_state() {#method-save-state}
 
-The state of the ladder for a save.
+The state of the ladder for a save. Nobody is on it after a load (the climbers are not saved), so a ladder in use is saved as free
 
 ### void load_state( state: Dictionary ) {#method-load-state}
 
-Restores the state of the ladder from a save.
+Restores the state of the ladder from a save (broken or not). In use comes back free: a save from before this held it, and with nobody to finish the climb the ladder stayed blocked for good
 
 ### void cleanup() {#method-cleanup}
 

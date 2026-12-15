@@ -30,6 +30,8 @@ Interaction for dialogue/conversations with NPCs Uses the Conversation resource 
 | `ConversationInstance` | [get_conversation_instance](#method-get-conversation-instance)() |
 | `Dictionary` | [get_save_data](#method-get-save-data)() |
 | `void` | [load_save_data](#method-load-save-data)( `data: Dictionary` ) |
+| `Dictionary` | [save_state](#method-save-state)() |
+| `void` | [load_state](#method-load-state)( `state: Dictionary` ) |
 
 ## Signals
 
@@ -82,4 +84,12 @@ Get save data for this interaction's conversation state
 ### void load_save_data( data: Dictionary ) {#method-load-save-data}
 
 Load conversation state from save data Call this AFTER set_entity_reference has been called
+
+### Dictionary save_state() {#method-save-state}
+
+The state for a save, the way an object saves its interaction (the same as get_save_data)
+
+### void load_state( state: Dictionary ) {#method-load-state}
+
+Puts the state of a save back, the way an object loads its interaction
 

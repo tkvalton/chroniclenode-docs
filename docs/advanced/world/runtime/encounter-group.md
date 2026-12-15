@@ -242,9 +242,9 @@ Called when group behavior changes (can be called by ModifyGroupBehaviorAction)
 
 ### Dictionary to_save_data() {#method-to-save-data}
 
-Save encounter state (entities are saved separately by ObjectRegistry)
+Save encounter state (entities are saved separately by ObjectRegistry). A defeated group that respawns saves the seconds left until it comes back
 
 ### void from_save_data( save_data: Dictionary ) {#method-from-save-data}
 
-Load encounter state
+Load encounter state. The members are back before (ObjectRegistry restores the NPCs first). A fight does not survive a load (decision D14): a group saved in a fight is ready again, or defeated when none of its members is alive. The members follow the saved active state (an event that switched the encounter off)
 

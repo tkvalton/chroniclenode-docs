@@ -30,6 +30,7 @@ A simple action that introduces a delay in the action execution sequence. Useful
 | `void` | [cleanup](#method-cleanup)() |
 | `Dictionary` | [save](#method-save)() |
 | `void` | [load_data](#method-load-data)( `data: Dictionary` ) |
+| `void` | [resume](#method-resume)() |
 
 ## Enumerations
 
@@ -85,4 +86,8 @@ Override save to store timer state
 ### void load_data( data: Dictionary ) {#method-load-data}
 
 Override load_data to restore timer state
+
+### void resume() {#method-resume}
+
+After a load the Event runs its current action again. A wait whose time left already counts (load_data) goes on: it does not start a second, full wait
 

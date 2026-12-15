@@ -59,6 +59,8 @@ CustomCharacterDefinition - Extended character template with full customization 
 | `int` | [get_selected_body_type_index](#method-get-selected-body-type-index)() |
 | `void` | [set_selected_body_type_index](#method-set-selected-body-type-index)( `index: int` ) |
 | `PackedScene` | [get_selected_body_type](#method-get-selected-body-type)() |
+| `void` | [restore_entity_model](#method-restore-entity-model)( `saved_path: String` ) |
+| `bool` | [is_project_model_path](#method-is-project-model-path)( `path: String` ) *static* |
 | `String` | [get_selected_body_type_name](#method-get-selected-body-type-name)() |
 | `Node` | [instantiate_body_type](#method-instantiate-body-type)() |
 | `bool` | [has_customization](#method-has-customization)() |
@@ -261,6 +263,14 @@ Set selected body type index
 ### PackedScene get_selected_body_type() {#method-get-selected-body-type}
 
 Get the selected body type scene from the profile
+
+### void restore_entity_model( saved_path: String ) {#method-restore-entity-model}
+
+Puts back the model a save names for the character (after the creation profile and the snapshot: the fallback is the chosen body type). Only a scene of the project is loaded (is_project_model_path): a save can be shared, and its path could point anywhere. Anything else gives the body type of the creation profile. An empty path leaves the model as it is
+
+### bool is_project_model_path( path: String ) {#method-is-project-model-path}
+
+Is this a model a save may name: a file of the project (res://, no way out of it), a scene or a model format the mesh sources take, that exists?
 
 ### String get_selected_body_type_name() {#method-get-selected-body-type-name}
 

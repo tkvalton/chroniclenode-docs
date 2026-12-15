@@ -41,6 +41,7 @@ ObjectRegistry - manages all NPCs, Interactables, Trigger areas, and special Enc
 | `void` | [process_lod](#method-process-lod)( `delta: float` ) |
 | `void` | [register_world_objects](#method-register-world-objects)( `entities: Array, interactables: Array, trigger_areas: Array, dropped_items: Array = [], spawners: Array = [], local_events: Array = []` ) |
 | `void` | [register_entity](#method-register-entity)( `entity: Entity` ) |
+| `void` | [finish_registration](#method-finish-registration)( `entity: Entity` ) |
 | `Entity` | [get_entity](#method-get-entity)( `entity_unique_id: int` ) |
 | `Array[Entity]` | [get_entities_by_data_id](#method-get-entities-by-data-id)( `definition_id: int` ) |
 | `Array[Entity]` | [get_all_entities](#method-get-all-entities)() |
@@ -222,6 +223,10 @@ Register all world objects at once (called by WorldContainer after world loads) 
 ### void register_entity( entity: Entity ) {#method-register-entity}
 
 Register an entity with the manager (called during world loading)
+
+### void finish_registration( entity: Entity ) {#method-finish-registration}
+
+What the registration of an entity does once it has its components: its level of detail, its behaviour controller, the combat tracking and the entity_registered signal (the nameplates, the map markers ...). At once for most; for an NPC with a spawn delay when it spawns
 
 ### Entity get_entity( entity_unique_id: int ) {#method-get-entity}
 

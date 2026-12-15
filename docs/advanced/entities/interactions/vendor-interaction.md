@@ -39,6 +39,8 @@ Vendor interaction that opens the shop interface when activated
 | `bool` | [is_item_available](#method-is-item-available)( `item_id: int` ) |
 | `Array[Dictionary]` | [get_available_items](#method-get-available-items)() |
 | `void` | [set_item_stock](#method-set-item-stock)( `item_id: int, quantity: int` ) |
+| `Dictionary` | [save_state](#method-save-state)() |
+| `void` | [load_state](#method-load-state)( `state: Dictionary` ) |
 | `void` | [cleanup](#method-cleanup)() |
 
 ## Property descriptions
@@ -122,6 +124,14 @@ Get all items currently available for purchase
 ### void set_item_stock( item_id: int, quantity: int ) {#method-set-item-stock}
 
 Manually set stock for an item (for testing/debugging)
+
+### Dictionary save_state() {#method-save-state}
+
+The stock of the vendor for a save (VendorInventoryComponent.get_save_data)
+
+### void load_state( state: Dictionary ) {#method-load-state}
+
+Puts the stock of a save back (now, or when the vendor is made)
 
 ### void cleanup() {#method-cleanup}
 

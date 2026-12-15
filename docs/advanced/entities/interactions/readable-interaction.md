@@ -100,11 +100,11 @@ Check if has any content
 
 ### Dictionary save_state() {#method-save-state}
 
-The pages and the title for a save.
+The pages and the title for a save. The title is the one that was written, not its translation; "changed" says whether something changed them while playing
 
 ### void load_state( state: Dictionary ) {#method-load-state}
 
-Restores the pages and the title from a save.
+Restores the pages and the title from a save, when they had been changed while playing. Otherwise the readable keeps the pages it was made with (and their translations). A save from before "changed" was saved keeps them too: it cannot tell a change from an older text of the game
 
 ### void cleanup() {#method-cleanup}
 

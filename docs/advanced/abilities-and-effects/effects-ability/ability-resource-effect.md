@@ -20,6 +20,7 @@ Modifies the resource cost and/or gain amounts on a specific ability. Examples: 
 |---|---|
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
 | `void` | [on_stack_reapply](#method-on-stack-reapply)( `effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int` ) |
+| `void` | [restore_after_load](#method-restore-after-load)( `effect_instance: EffectInstance` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
 | `String` | [get_effect_description](#method-get-effect-description)() |
 | `String` | [get_editor_description](#method-get-editor-description)() |
@@ -50,7 +51,11 @@ What the effect does to its target when it is applied.
 
 ### void on_stack_reapply( effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int ) {#method-on-stack-reapply}
 
-Called when the effect is applied again on a target that has it (a new stack or a refresh).
+Called when the effect is applied again on a target that has it (a new stack or a refresh). Only an effect that reapplies on stack gives a share per stack
+
+### void restore_after_load( effect_instance: EffectInstance ) {#method-restore-after-load}
+
+After a load the ability gets back the share of every stack it carried (a save from before applied_stacks: every stack of an effect that reapplies on stack)
 
 ### void on_apply_finished( effect_instance: EffectInstance ) {#method-on-apply-finished}
 

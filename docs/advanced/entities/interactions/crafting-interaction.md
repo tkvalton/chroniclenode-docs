@@ -38,6 +38,8 @@ Crafting interaction that opens the crafting interface when activated Can be att
 | `Array[CraftingRecipeDefinition]` | [get_available_recipes_for_player](#method-get-available-recipes-for-player)( `player: Player` ) |
 | `Dictionary` | [get_station_summary](#method-get-station-summary)() |
 | `bool` | [is_station_in_use](#method-is-station-in-use)() |
+| `Dictionary` | [save_state](#method-save-state)() |
+| `void` | [load_state](#method-load-state)( `state: Dictionary` ) |
 | `void` | [cleanup](#method-cleanup)() |
 
 ## Property descriptions
@@ -118,7 +120,15 @@ Get crafting station summary for UI display
 
 Check if station is currently in use
 
+### Dictionary save_state() {#method-save-state}
+
+Give the timer back (the object is going away) What the station remembers for a save: the recipe that was chosen last (the jobs are saved by the crafting manager)
+
+### void load_state( state: Dictionary ) {#method-load-state}
+
+Puts what the station remembered back
+
 ### void cleanup() {#method-cleanup}
 
-Give the timer back (the object is going away)
+*No description yet.*
 
