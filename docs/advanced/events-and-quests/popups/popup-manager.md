@@ -4,7 +4,7 @@
 
 **Inherits:** [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
 
-Shows the popups of the game (scenes built on PopupUI, kept as PopupData in the database): a tutorial, a message, a toast, an achievement. It decides what the popup data says: what to do when another popup is open, whether the game pauses and gameplay input waits, whether ESC closes it, whether it closes by itself, whether it is shown once in a game.
+Shows the popups of the game (scenes built on PopupUI, kept as PopupData in the database): a tutorial, a message, a toast, an achievement. It decides what the popup data says: what to do when another popup is open, what it does to time while it is open (runs, slow, stop), whether gameplay input waits, whether ESC closes it, whether it closes by itself, whether it is shown once in a game.
 
 ## Description
 

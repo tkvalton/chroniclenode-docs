@@ -39,6 +39,7 @@ The scene makes three more things for you, in code: the [**nameplates**](/basic/
 The interaction panels and the UI panels are both **windows**, and the interface manages them together:
 
 - Each window has a **screen space** from 0 to 1 (how much of the screen it takes). **Windows that fit together stay open together**: opening a window closes the ones opened last, newest first, until what is open adds up to 1 or less. See [Which windows are open together](/basic/user-interface/ui-panels#which-windows-are-open-together).
+- A window can slow or stop the game while it is open (*Time while open*, see [Time while a window is open](/basic/user-interface/ui-panels#time-while-a-window-is-open)).
 - While a window with screen space above 0 is open the game knows a *menu is open*. By default the player can still walk and use abilities; a camera or a controller can ignore the world while a window is open (see [Zoom and input with a window open](/basic/user-interface/ui-panels#zoom-and-input-with-a-window-open)).
 - **Esc** closes every open window first (a window of screen space 0 too); only when none is open does it open the pause menu.
 - Each window can be **dragged by its title bar** (a panel option) and has a close button.
@@ -50,7 +51,8 @@ A UI panel is opened by one of **twenty panel keys**, tied to the panel by the n
 
 ## The pause menu and game over
 
-- **`InGameMenuUI`** is shown when the game is paused with Esc: *Resume*, *Save / Load*, *Settings*, *Return to main menu* and *Exit*. Returning to the menu or exiting **autosaves** first. Its Load button opens `LoadGameMenu`, the same list as the main menu with a Save button.
+- **`InGameMenuUI`** is shown when the player presses Esc: *Resume*, *Save / Load*, *Settings*, *Return to main menu* and *Exit*. What the world does behind it is the **pause style** of [Gameplay Config > General > Time](/basic/game-settings/gameplay-config#time): it stops (the default), slows or runs on. Returning to the menu or exiting **autosaves** first; during a fight, when the autosave is skipped, they ask first (*Leave* or *Stay*, the node `LeaveCombatPanel` of the menu's scene). Its Load button opens `LoadGameMenu`, the same list as the main menu with a Save button, which greys out Save when the game does not allow saving now (*Save while the game runs*).
+- When the character dies with the menu open, the menu closes and the game over screen comes.
 - **`GameOverPanelUI`** answers the death of the party, as the [Gameplay Config](/basic/game-settings/gameplay-config) chose: *game over* (load or return to the menu), *respawn at a checkpoint* (a prompt to respawn) or *permadeath*.
 
 ## The scene's rules

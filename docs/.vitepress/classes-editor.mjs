@@ -950,6 +950,11 @@ export const groups = [
         "file": "editor_components/editors/world/world_map_discovery_section.gd"
       },
       {
+        "name": "WorldMapLabelsSection",
+        "base": "VBoxContainer",
+        "file": "editor_components/editors/world/world_map_labels_section.gd"
+      },
+      {
         "name": "WorldMapMarkersSection",
         "base": "VBoxContainer",
         "file": "editor_components/editors/world/world_map_markers_section.gd"
@@ -1175,6 +1180,11 @@ export const groups = [
         "name": "ShaderParameterBox",
         "base": "VBoxContainer",
         "file": "editor_components/3d_scene_tools/shader_parameter_box.gd"
+      },
+      {
+        "name": "TimeStyleInspectorPlugin",
+        "base": "EditorInspectorPlugin",
+        "file": "editor_components/inspector_plugins/time_style_inspector_plugin.gd"
       },
       {
         "name": "UniqueObjectInspectorPlugin",

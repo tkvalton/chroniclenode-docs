@@ -14,7 +14,7 @@ The **Gameplay Config** holds the rules of your game that are not about one thin
 | | Leveling, Kill Experience, NPC Level Scaling | [Leveling and experience](/basic/game-settings/leveling-and-experience) |
 | **Combat** | Death & Revival, Threat, Damage Results, Pools, Hit-stop | [Combat](/basic/game-settings/gameplay-combat) |
 | | Hit Rules (what can miss, accuracy and evasion, melee and ranged) | [Hit Rules](/basic/game-settings/hit-rules) |
-| **General** | [Quests](/basic/events-and-quests/quests), Fog of War, Map Discovery, Footsteps, Voices, Sound variation, Developer, Save/Load Rules, Breath | [below](#general) |
+| **General** | [Quests](/basic/events-and-quests/quests), Fog of War, Map Discovery, Map Quests and Routes, Fast Travel, Map Look, Footsteps, Voices, Sound variation, Developer, Save/Load Rules, Breath | [below](#general) |
 | **Items & Inventory** | Item Generation, Inventory Styles, Items and inventory, Durability, Dropped Items | [below](#items-inventory) |
 | **Visuals** | Rig Markers, Outline Materials, Targeting Visuals, Tactical View Visuals, Target Textures | [below](#visuals) |
 | **Audio** | Music and ambience: how the world loads its tracks, the default fade, the combat music fade and end delay | [below](#audio) |
@@ -116,6 +116,24 @@ Travel to the places the party knows: **free travel** (choose a known travel poi
 | **Travel fade seconds** | How long the screen takes to go dark and to come back (real time) | `0.4` |
 | **Travel notice** | *Travelled to ...* in the chat | on |
 
+### Map look
+
+How the names on the world map look and how the player moves over it. With the defaults a name is level, in the middle of its zone, and steps aside for markers. See [Labels](/basic/world/world-map#labels) and [Zoom, pan and the gamepad](/basic/world/world-map#zoom-pan-and-the-gamepad).
+
+| Field | What it does | Default |
+|---|---|---|
+| **Map names avoid markers** | The names of zones keep clear of the markers and of each other. Off: they stay in the middle of their zone, under the markers | on |
+| **Map names inside zones** | A name stands where its zone is widest, never in the bay of a zone shaped like a C | off |
+| **Map names size by area** | How many times bigger the name of the biggest zone on the map is than that of a very small one (`1` = all the same) | `1` |
+| **Map names tilt** | A name follows the long way of a long zone, tilted at most this many degrees (`0` = level) | `0` |
+| **Map names font**, **font size**, **color**, **letter spacing**, **uppercase** | The look of the names (no font = the interface's; size `0` = a little bigger than the text of the interface). The font is also the one of map labels that set none | none, `0`, white, `0`, off |
+| **Map zoom enabled** | The player can zoom in on the open map and move it | on |
+| **Map zoom most** | How many times closer than the whole open map | `8` |
+| **Map cursor speed** | The speed of the gamepad cursor (pixels a second) | `700` |
+| **Map cursor snap distance** | How near a marker the cursor has to stop to go onto it (pixels) | `28` |
+
+What the **player** chooses (the size of icons and text, high contrast, shapes, hiding the compass or the route) is in the [player's settings](/basic/game-settings/settings#ui).
+
 ### Quests
 
 The quest settings are on the [Quests page](/basic/events-and-quests/quests#the-quest-settings): **max active quests** (`20`), **quest markers**, **default quest failure**, **quest game over delay**, **allow quest abandon**, **show quest levels**, the four **quest level gaps**, and **auto track quest objectives**.
@@ -154,18 +172,40 @@ How the walk and run animations follow the speed of an entity.
 
 ### Time
 
-Which ways of changing time the game allows. The first five are the kinds of the global time scale: they change the time of the whole game. In an online game one player cannot stop or slow everyone's world, so turn them off there. With a kind off, whatever asks for it (an effect, an event action, a menu) goes on as if time were normal, and nothing waits for it. The last one is the local time effects: they change only what they touch, so they work online.
+What the pause menu does to time, and which ways of changing time the game allows.
+
+**The pause menu.** The first three settings decide what happens behind the in-game menu (Esc). In every style the menu shows and the player's character takes no keys and no clicks while it is open (it stands still and can be hit when the world runs on).
 
 | Field | What it does | Default |
 |---|---|---|
-| **Pause stops time** | The pause menu and the popups that pause stop the world. Off = they open over a running world: the world, the clock and its sounds go on, and the player's gameplay input is still off while they are open | on |
+| **Pause style** | **Full pause**: the world stops while the menu is open. **Slow**: the world goes on very slowly, at the slow pause style. **Keep running**: the world goes on as if no menu were open (a Souls game, an online game) | Full pause |
+| **Slow pause style** | How slow, for Slow: a [time style](/basic/types-and-groups/time-styles) (a preset or one of its own) | none = the preset *Menu slow* (0.1) |
+| **Save while the game runs** | When the player may save while the menu is open over a world that is not stopped (Slow, Keep running, or Full pause with *Pause stops time* off): **Never**, **Out of combat** or **Always**. The save window greys out Save and says why. A menu that stops the world always allows it. Loading is always allowed | Out of combat |
+
+During a fight, *Main menu* and *Exit* ask first in every style: the autosave they make is skipped in combat, so what happened since the last save would be lost.
+
+**The switches.** The next five are the kinds of the global time scale: they change the time of the whole game. In an online game one player cannot stop or slow everyone's world, so turn them off there. With a kind off, whatever asks for it (an effect, an event action, a menu, a window) goes on as if time were normal, and nothing waits for it. The last one is the local time effects: they change only what they touch, so they work online.
+
+| Field | What it does | Default |
+|---|---|---|
+| **Pause stops time** | The pause menu on *Full pause*, and the windows and popups whose *Time while open* is *Stop*, stop the world. Off = they open over a running world: the world, the clock and its sounds go on, and the player's gameplay input is still off while they are open | on |
 | **Story slows time** | Events and cutscenes may slow or stop the whole game (the Time Scale event action, **Try it** of [Time Styles](/basic/types-and-groups/time-styles)). Off = the action goes straight on and the game does not slow; Try it plays nothing and says so | on |
 | **Gameplay slows time** | Effects may slow the whole game (the Time Scale effect: bullet time). Off = they do nothing, and the Effects editor says so on the effect | on |
 | **Hit-stop slows time** | [Hit-stops](/basic/game-settings/gameplay-combat#hit-stop) with *Where* on *Whole world* may freeze the whole game for a moment. Off = none of those; hit-stops of *Only the fighters* follow *Local time effects* | on |
-| **Interface slows time** | Windows and a slow pause style may slow the whole game. Off = none | on |
+| **Interface slows time** | Windows and popups whose *Time while open* is *Slow*, and the pause style *Slow*, slow the whole game. Off = none of them: the world goes on at normal speed | on |
 | **Local time effects** | The [Time Dilation](/advanced/abilities-and-effects/effects-status-and-control/time-dilation-effect) and [Time Zone](/advanced/abilities-and-effects/effects-area/time-zone-effect) effects change the own time of what they touch (slower, stopped or faster), and [hit-stops](/basic/game-settings/gameplay-combat#hit-stop) of *Only the fighters* freeze the two. Off = they change no one's time (a Time Zone still plays its look and child effects), and the Effects editor says so on the effects | on |
 
 The Time Styles tab names the kinds that are off above the settings of a style.
+
+How the pause style and the two switches work together (the menu shows and gameplay input is off in every case):
+
+| Pause style | Both switches on | Pause stops time off | Interface slows time off |
+|---|---|---|---|
+| Full pause | the world stops | the world runs on | the world stops |
+| Slow | the world slows | the world slows | the world runs on |
+| Keep running | the world runs on | the world runs on | the world runs on |
+
+A switch that is turned off while a window is open leaves that window as it is until it closes.
 
 ### Ground marks
 

@@ -30,6 +30,8 @@ Set on the root node of the panel scene:
 | **Screen space** | How much of the screen the window takes, **0 to 1**. Decides which windows are open together (below). The default **1** is a window that closes every other window | 1 |
 | **Is draggable** | The player can move the window by its title bar | on |
 | **Title bar show** | Hide the title bar and its close button | on |
+| **Time while open** (group Time) | What the game does while the window is open. **Runs**: nothing, the world goes on. **Slow**: the world slows to the slow style (the player can still act). **Stop**: the world stops and the player's character takes no keys and no clicks, as in the pause menu; the window itself, its panel key and Esc still work | Runs |
+| **Slow style** (group Time) | How slow, for Slow: a [time style](/basic/types-and-groups/time-styles), a preset or one of its own | none = the preset *Inventory slow* (0.25) |
 
 The [UI Settings editor](/basic/game-settings/ui-settings#the-interface-at-a-glance) lists every panel with its number and the key that number currently has, and **warns when two panels have the same number**. The Input Map and the names the player reads are explained in [Panel keys](/basic/game-settings/panel-keys).
 
@@ -89,6 +91,17 @@ Example: the character sheet (0.5) and the inventory (0.5) are open, then you op
 - **Esc closes every open window at once**, a window of screen space 0 too. With no window open, Esc opens the pause menu. (Screen space 0 only means the window never closes another one and does not count as a menu being open.)
 - **HUD elements** (the mini map, a chat box) are not windows: they are not opened or closed and are not part of this. A **map** window is a UI panel; give it screen space 0 if it should stay up while the player plays.
 - A conversation or a shop that starts clears the screen (they are 1) and the windows that were closed do **not** come back on their own.
+
+## Time while a window is open
+
+Every window of the toolkit is on **Runs**, except the character window of the demo, which holds the inventory: it is on **Slow** with *Inventory slow*, so the world slows to a quarter while you sort your bag, as an example. Set it per window in the inspector of the UI template.
+
+- The window gives the time back **whichever way it goes**: its close button, Esc, its panel key, another window that takes its place, a script that hides it.
+- **Two windows open together**: the slowest counts. Stop wins over Slow.
+- The pause menu over a window that slows: the menu's own style counts while it is open, and the window's slow motion is back when it closes.
+- When the character dies, and when the map changes, the windows that slow or stop time close (those on Runs stay).
+- A **crafting window on Stop** stops its crafting jobs too: they count game time. The inspector warns about it; use Runs or Slow for crafting.
+- Turned off for the whole game by the switches of [Gameplay Config > General > Time](/basic/game-settings/gameplay-config#time): *Interface slows time* for Slow, *Pause stops time* for Stop. With *Pause stops time* off a window on Stop still keeps the player's keys out, but the world runs on.
 
 ## Zoom and input with a window open
 

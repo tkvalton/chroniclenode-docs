@@ -13,7 +13,7 @@ How to read it:
 
 ## The templates the toolkit provides
 
-88 scenes in `res://addons/chroniclenode/`, each with the class on its root node. Copy one next to your own scenes, change it and set it in [UI Settings](/basic/game-settings/ui-settings), or start from your own scene with the same root class.
+89 scenes in `res://addons/chroniclenode/`, each with the class on its root node. Copy one next to your own scenes, change it and set it in [UI Settings](/basic/game-settings/ui-settings), or start from your own scene with the same root class.
 
 | Area | Scene | Root class | What it is |
 |---|---|---|---|
@@ -105,6 +105,7 @@ How to read it:
 | UI panels | `in_game/panels/spellbook/skill_tree/skill_tree_panel_ui_template.tscn` | [`SkillTreePanelUI`](#class-skill-tree-panel-ui) | Main panel for displaying player skill trees with integrated canvas Simple pan controls, no zoom, no grid |
 | UI panels | `in_game/panels/spellbook/spell_book_ability_ui_template.tscn` | [`SpellBookAbilityUI`](#class-spell-book-ability-ui) | One ability in the spellbook: its icon and name |
 | UI panels | `in_game/panels/spellbook/spell_book_panel_ui_template.tscn` | [`SpellBookPanelUI`](#class-spell-book-panel-ui) | Spell Book Panel UI - Container for abilities and skill tree Follows the new architecture pattern: setup once, signals handle updates Contains AbilityPanelUI fo |
+| UI panels | `in_game/panels/world_map/world_map_panel_ui_template.tscn` | [`WorldMapPanelUI`](#class-world-map-panel-ui) | The world map window: the picture of the world with its zones laid over it, in LAYERS: **World** > **Region** (a zone of the ground with a map of its own) > **I |
 
 ## Menus
 
@@ -737,6 +738,23 @@ Template scene: `ui_scenes/in_game/HUD/combat_log/combat_log_template.tscn`
 | `damage_taken_log` | `RichTextLabel` | `%DamageTakenLog` | The damage taken log (a RichTextLabel) of the scene, found by its unique name %DamageTakenLog. |
 | `damage_done_log` | `RichTextLabel` | `%DamageDoneLog` | The damage done log (a RichTextLabel) of the scene, found by its unique name %DamageDoneLog. |
 
+### CompassUI {#class-compass-ui}
+
+`CompassUI` extends `HUDUIElement` ([class page](/advanced/user-interface/hud/compass-ui))
+
+The compass bar (World map M4): a bar at the top of the screen that turns with the camera, with the directions (N, NE, E ...), the followed target with its distance (on the edge of the bar when it is behind), the player's waypoints and the markers near the player.
+
+Script: `ui_scenes/in_game/HUD/compass/compass_ui.gd`
+
+| Export | Type | What it is |
+|---|---|---|
+| `bar_size` | `Vector2` | The size of the bar (pixels) |
+| `icon_size` | `float` | The size of an icon (pixels) |
+| `bar_color` | `Color` | The colours of the bar, its ticks and letters, and the target |
+| `tick_color` | `Color` |  |
+| `letter_color` | `Color` |  |
+| `target_color` | `Color` |  |
+
 ### DamageMeterUI {#class-damage-meter-ui}
 
 `DamageMeterUI` extends `HUDUIElement` ([class page](/advanced/user-interface/hud/damage-meter-ui))
@@ -824,6 +842,34 @@ Template scene: `ui_scenes/in_game/HUD/mini_map/mini_map_ui_template.tscn`
 |---|---|---|---|
 | `mini_map_cam` | `Camera3D` | `%MiniMapCam` | Node refrences |
 | `time_label` | `Label` | `%TimeLabel` | The time label (a Label) of the scene, found by its unique name %TimeLabel. |
+
+| Export | Type | What it is |
+|---|---|---|
+| `open_world_map_on_click` | `bool` | A left click on the mini map opens the world map (the panel named world_map) centred on the place clicked |
+| `waypoint_on_right_click` | `bool` | A right click on the mini map puts a waypoint at the place clicked (when waypoints are on) |
+
+### MiniMapMarkers {#class-mini-map-markers}
+
+`MiniMapMarkers` extends `Control` ([class page](/advanced/user-interface/hud/mini-map-markers))
+
+The icons of the mini map: the map marker list (MapMarkerRegistry) drawn as Controls over the picture of the mini map camera.
+
+Script: `ui_scenes/in_game/HUD/mini_map/mini_map_markers.gd`
+
+| Export | Type | What it is |
+|---|---|---|
+| `icon_size` | `Vector2` | The size of an icon (pixels) |
+| `clamp_to_edge` | `bool` | Every marker off the map is shown on its edge (off: only tracked ones, as arrows) |
+| `tracked_arrows` | `bool` | A tracked marker out of range gets an arrow on the edge |
+| `round_edge` | `bool` | The map is round (its edge is a circle of edge_radius of its size); off: the edge is the rect of the layer |
+| `show_player` | `bool` | Draw the player as an arrow |
+| `player_size` | `float` | The size of the player's arrow (pixels) |
+| `ground_height` | `float` | The height of the picture of the mini map in the world (its tile quads lie at 0.1): the markers are put on that ground, so they sit on the picture wherever the camera is |
+| `show_fog` | `bool` | Draw the map fog (map discovery) under the icons |
+| `show_areas` | `bool` | Draw the areas of quest objectives (circles) under the icons |
+| `show_route` | `bool` | Draw the route to the followed target |
+| `route_color` | `Color` | The colour of the route and of the areas |
+| `area_color` | `Color` |  |
 
 ### MiniMenuButton {#class-mini-menu-button}
 
@@ -987,6 +1033,23 @@ Template scene: `ui_scenes/in_game/HUD/quest_tracker/quest_tracker_ui_template.t
 |---|---|---|
 | `tracked_quest` | `PackedScene` | Scene to instantiate for each tracked quest display |
 
+### ScreenMarkersUI {#class-screen-markers-ui}
+
+`ScreenMarkersUI` extends `HUDUIElement` ([class page](/advanced/user-interface/hud/screen-markers-ui))
+
+The followed target and the waypoints on the screen (World map M4): an icon where each is in the world (a little above it) with its distance under it.
+
+Script: `ui_scenes/in_game/HUD/screen_markers/screen_markers_ui.gd`
+
+| Export | Type | What it is |
+|---|---|---|
+| `icon_size` | `float` | The size of an icon (pixels) |
+| `height_offset` | `float` | How far above the place the icon is drawn (metres) |
+| `edge_margin` | `float` | How far in from the edge of the screen the target is held (pixels) |
+| `show_waypoints` | `bool` | Draw the waypoints too |
+| `min_distance` | `float` | Nothing is drawn for a place nearer than this (metres) |
+| `text_color` | `Color` | The colour of the distance and of the target's ring |
+
 ### SubtitlesUI {#class-subtitles-ui}
 
 `SubtitlesUI` extends `HUDUIElement` ([class page](/advanced/user-interface/hud/subtitles-ui))
@@ -1011,17 +1074,13 @@ Template scene: `ui_scenes/in_game/HUD/subtitles/subtitles_ui_template.tscn`
 
 ### TagMapMarkers {#class-tag-map-markers}
 
-`TagMapMarkers` extends `Control` ([class page](/advanced/user-interface/hud/tag-map-markers))
+`TagMapMarkers` extends `MiniMapMarkers` ([class page](/advanced/user-interface/hud/tag-map-markers))
 
-The icons of the minimap: an entity or an object that has an **entity tag** with "Show on the map" gets the icon of the tag (its map icon, or the icon of the tag) on the map, where it is.
+The icon layer of the mini map scene (the node %TagMarkers).
 
 Script: `ui_scenes/in_game/HUD/mini_map/tag_map_markers.gd`
 
-| Export | Type | What it is |
-|---|---|---|
-| `update_interval` | `float` | How often the icons are brought up to date (seconds) |
-| `icon_size` | `Vector2` | The size of an icon (pixels) |
-| `clamp_to_edge` | `bool` | An entity outside the map is shown on its edge, pointing the way (off: it is left out) |
+It looks for no nodes by name.
 
 ### TagUnitFrame {#class-tag-unit-frame}
 
@@ -1607,6 +1666,8 @@ Script: `ui_scenes/in_game/panels/panel_ui.gd`
 | `show_in_mini_menu` | `bool` | The mini menu makes a button for this panel (a panel with no key number gets none) |
 | `is_draggable` | `bool` | If the panel can be dragged by the titlebar |
 | `title_bar_show` | `bool` | Option to hide the title bar |
+| `time_while_open` | `TimeStyles.WhileOpen` | What this window does to time while it is on the screen. Runs: nothing, the world goes on. Slow: the world slows to the slow style below (the character can still act). Stop: the world stops and gameplay input is off, as in the pause menu. It ends however the window goes: closed, hidden, swapped for another window. Two windows that are open together: the slowest counts. A crafting window should be Runs or Slow: crafting jobs run on game time, so Stop stops them too. Turned off for the whole game by the switches of Gameplay Config > General > Time (Pause for Stop, Interface for Slow) |
+| `slow_style` | `TimeStyle` | How slow, for Slow: a preset of Types & Groups > Time Styles or a style of its own. None = the shipped preset Inventory slow |
 
 Signals: `window_closed`, `ability_tooltip_requested(ability: AbilityInstance)`, `skill_node_tooltip_requested(node: SkillNode)`, `item_tooltip_requested(item: ItemInstance, definition: ItemDefinition, context: String, additional_data: Dictionary)`, `effect_tooltip_requested(effect: EffectInstance)`, `description_tooltip_requested(object_name: String, description: String)`, `entity_tooltip_requested(target: Variant)`, `hide_tooltip(force_hide: bool)`, `message_requested(message: String)`, `warning_message_requested(message: String)`, `ui_sfx_request(sound: AudioManager.UISound, volume_modifier: float)`, `socket_panel_requested(item: ItemInstance)`, `drag_from_inventory_requested(item: ItemInstance, quantity: int, slot_data: SlotInstance)`, `split_drag_from_inventory_requested(item: ItemInstance, split_amount: int, slot_data: SlotInstance)`, `drag_from_equipment_requested(item: ItemInstance, slot_data: SlotInstance)`, `enchant_scroll_use_requested(scroll: ItemInstance, player: Entity)`, `ability_drag_requested(ability: AbilityInstance)`
 
@@ -1768,6 +1829,59 @@ Template scene: `ui_scenes/in_game/panels/shared_panel_components/title_ui_templ
 | `has_exit_button` | `bool` | True shows the button that closes the window. |
 
 Signals: `exit_button_pressed`
+
+### WorldMapCursor {#class-world-map-cursor}
+
+`WorldMapCursor` extends `Control` ([class page](/advanced/user-interface/panels/world-map-cursor))
+
+The gamepad cursor of the world map window (World map M6): a ring that a stick moves over the map.
+
+Script: `ui_scenes/in_game/panels/world_map/world_map_cursor.gd`
+
+Signals: `select_pressed(at: Vector2)`, `waypoint_pressed(at: Vector2)`, `back_pressed`, `floor_asked(step: int)`, `active_changed(active: bool)`
+
+### WorldMapLabels {#class-world-map-labels}
+
+`WorldMapLabels` extends `RefCounted` ([class page](/advanced/user-interface/panels/world-map-labels))
+
+The texts of the world map (World map M6): the names of the zones and the labels the developer wrote on the map (MapLabel in WorldData.map_labels).
+
+Script: `ui_scenes/in_game/panels/world_map/world_map_labels.gd`
+
+It looks for no nodes by name.
+
+### WorldMapPanelUI {#class-world-map-panel-ui}
+
+`WorldMapPanelUI` extends `PanelUI` ([class page](/advanced/user-interface/panels/world-map-panel-ui))
+
+The world map window: the picture of the world with its zones laid over it, in LAYERS: **World** > **Region** (a zone of the ground with a map of its own) > **Interior** (a zone that is only zone volumes: a building, a cave, a dungeon).
+
+Script: `ui_scenes/in_game/panels/world_map/world_map_panel_ui.gd`
+
+Template scene: `ui_scenes/in_game/panels/world_map/world_map_panel_ui_template.tscn`
+
+| Node the script looks for | Type | Found as | What it is |
+|---|---|---|---|
+| `map_view` | `WorldMapView` | `%MapView` | The map (a WorldMapView) of the scene, found by its unique name %MapView. |
+| `zone_list` | `ItemList` | `%ZoneList` | The list of the maps of the world (an ItemList), found by its unique name %ZoneList. |
+| `back_button` | `Button` | `%BackButton` | The button that goes up one map (a Button), found by its unique name %BackButton. |
+| `hover_label` | `Label` | `%HoverLabel` | The name of the zone under the mouse (a Label), found by its unique name %HoverLabel. |
+
+| Export | Type | What it is |
+|---|---|---|
+| `world_layer_name` | `String` | The name of the map of the whole world: the first crumb of the breadcrumb and the name of the layer. Shown in the player's language (Localization.t: a translation found by this text) |
+| `region_layer_name` | `String` | The name of the layer of a zone of the ground with a map of its own (a region) |
+| `interior_layer_name` | `String` | The name of the layer of an interior (a building, a cave, a dungeon) |
+
+### WorldMapView {#class-world-map-view}
+
+`WorldMapView` extends `Control` ([class page](/advanced/user-interface/panels/world-map-view))
+
+The map itself, for the world map window: the picture of the world with the zones laid over it (the shader world_map.gdshader reads the ZoneMap), the names of the zones, the marker of the party, and the mouse: the zone under the mouse lights up (`zone_hovered`), a click on it (`zone_clicked`) is for the window to open its map.
+
+Script: `ui_scenes/in_game/panels/world_map/world_map_view.gd`
+
+Signals: `zone_hovered(zone_id: int)`, `zone_clicked(zone_id: int)`, `marker_hovered(text: String)`, `entrance_clicked(zone_id: int)`, `group_clicked(world_rect: Rect2)`, `track_toggled(marker: MapMarkerInfo)`, `waypoint_requested(ground: Vector2)`, `waypoint_clicked(marker: MapMarkerInfo)`, `travel_point_clicked(marker: MapMarkerInfo)`, `view_moved`
 
 ## Tooltips
 
@@ -1948,7 +2062,8 @@ Script: `ui_scenes/in_game/popups/popup_ui.gd`
 |---|---|---|
 | `close_on_escape` | `bool` | ESC closes the popup (when it is the one on top) |
 | `block_gameplay_input` | `bool` | Gameplay does not react to the mouse and the keys while the popup is open (the popup itself does) |
-| `pause_game` | `bool` | The game is paused while the popup is open (time stands still) |
+| `time_while_open` | `TimeStyles.WhileOpen` | What the popup does to time while it is open. Runs: nothing, the world goes on. Slow: the world slows to the slow style below. Stop: the world stops and gameplay input is off, as in the pause menu (before Time while open this was the switch pause_game). Several popups and windows open: the slowest counts. Turned off for the whole game by the switches of Gameplay Config > General > Time (Pause for Stop, Interface for Slow) |
+| `slow_style` | `TimeStyle` | How slow, for Slow: a preset of Types & Groups > Time Styles or a style of its own. None = the shipped preset Inventory slow |
 | `show_once` | `bool` | The popup is shown once in a game (tutorials): after that it is never shown again, also not after a load. A new game shows it again |
 | `when_another_is_open` | `PopupData.WhenBusy` | What to do when this popup is asked for while another popup is on the screen |
 
@@ -2130,6 +2245,16 @@ Signals: `effect_tooltip_requested(effect: EffectInstance)`, `hide_tooltip(force
 Shows what is said and described over the head of the one who says it: a text in the world that stays for a few seconds.
 
 Script: `ui_scenes/in_game/chat/speech_bubbles.gd`
+
+It looks for no nodes by name.
+
+### ZoneBanner {#class-zone-banner}
+
+`ZoneBanner` extends `Control` ([class page](/advanced/user-interface/in-game/zone-banner))
+
+The banner that shows the name of a zone when the party enters it: a big line (the zone, "Elderwood") and a small line under it (the sub-zone, or the line of the zone: "Home of the old mill").
+
+Script: `ui_scenes/in_game/zone_banner.gd`
 
 It looks for no nodes by name.
 

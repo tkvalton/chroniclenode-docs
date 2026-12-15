@@ -18,7 +18,8 @@ Override setup(data) to show what the caller passes, and on_shown() for what hap
 |---|---|---|
 | `bool` | [close_on_escape](#prop-close-on-escape) | `true` |
 | `bool` | [block_gameplay_input](#prop-block-gameplay-input) | `true` |
-| `bool` | [pause_game](#prop-pause-game) | `false` |
+| `TimeStyles.WhileOpen` | [time_while_open](#prop-time-while-open) | `TimeStyles.WhileOpen.RUNS` |
+| `TimeStyle` | [slow_style](#prop-slow-style) |  |
 | `float` | [auto_close_seconds](#prop-auto-close-seconds) | `0.0` |
 | `bool` | [show_once](#prop-show-once) | `false` |
 | `PopupData.WhenBusy` | [when_another_is_open](#prop-when-another-is-open) | `PopupData.WhenBusy.QUEUE` |
@@ -57,9 +58,13 @@ ESC closes the popup (when it is the one on top)
 
 Gameplay does not react to the mouse and the keys while the popup is open (the popup itself does)
 
-### bool pause_game = false {#prop-pause-game}
+### TimeStyles.WhileOpen time_while_open = TimeStyles.WhileOpen.RUNS {#prop-time-while-open}
 
-The game is paused while the popup is open (time stands still)
+What the popup does to time while it is open. Runs: nothing, the world goes on. Slow: the world slows to the slow style below. Stop: the world stops and gameplay input is off, as in the pause menu (before Time while open this was the switch pause_game). Several popups and windows open: the slowest counts. Turned off for the whole game by the switches of Gameplay Config &gt; General &gt; Time (Pause for Stop, Interface for Slow)
+
+### TimeStyle slow_style {#prop-slow-style}
+
+How slow, for Slow: a preset of Types &amp; Groups &gt; Time Styles or a style of its own. None = the shipped preset Inventory slow
 
 ### float auto_close_seconds = 0.0 {#prop-auto-close-seconds}
 

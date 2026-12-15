@@ -39,7 +39,7 @@ A plain object (an inner class of `GameHost`) holding what systems need, so clas
 
 `vfx_manager` and `event_manager` are `null` in the main menu.
 
-**State:** `current_pause_type` (`NONE`, `MENU_PAUSE`, `POPUP`), `ui_menu_open` (a window panel is open; it does **not** mean input is blocked), `popup_blocking_input`, `loading_save_game` and `current_save_game_name` (set while a save loads), `pending_spawn_override` (consumed by the next world load) and `debug_mode`.
+**State:** `current_pause_type` (`NONE`, `MENU_PAUSE`, `POPUP`, `WINDOW`: why gameplay input is off, worked out from what is open: the menu, then a popup on Stop, then a window on Stop; `is_gameplay_input_off()` is the one question to ask, it counts a popup that blocks input too), `menu_open`, `ui_menu_open` (a window panel is open; it does **not** mean input is blocked), `popup_blocking_input`, `loading_save_game` and `current_save_game_name` (set while a save loads), `pending_spawn_override` (consumed by the next world load) and `debug_mode`.
 
 **Helpers:** `save_game(name)`, `load_game(name)` (a raw [`SaveLoadUtil`](/advanced/managers/save-and-load/save-load-util) call with the loading signals; the UI path is `TransitionManager.load_saved_game`), `auto_save()` (skipped while the party is in combat), `enter_menu_pause()`, `enter_popup_pause()` / `exit_popup_pause()`, `exit_pause()`, `apply_environment_configs(...)`.
 
@@ -110,7 +110,13 @@ A **new game** runs `INITIALIZE_CORE_SYSTEMS`, `INITIALIZE_WORLD`, `SETUP_NEW_GA
 
 ## Pause
 
-Pause is `Engine.time_scale = 0`, **not** a tree pause. Nodes still process (with a zero delta) and input events still arrive. `enter_menu_pause()` also switches the audio to the pause-menu album; `enter_popup_pause()` pauses for a [popup](/basic/events-and-quests/popups) that asks for it and does not touch a pause by the menu; `exit_pause()` restores the time scale and re-syncs the camera, the UI and the pitch of entity sounds.
+Pause is a request of the global time scale (`get_time_scale()`, kind Pause), **not** a tree pause. Nodes still process (with a zero delta) and input events still arrive.
+
+- `enter_menu_pause()` opens the menu: what it does to time is the **pause style** of [Gameplay Config > General > Time](/basic/game-settings/gameplay-config#time) (Full pause: a Pause request, Slow: an Interface request, Keep running: none, all with the key `menu`). Gameplay input is off in every style. It also switches the audio to the pause-menu album.
+- `exit_pause()` closes the menu: it gives back only the menu's request, so a window or a popup that still stops time keeps the game stopped.
+- `begin_time_while_open(key, mode, style, type)` and `end_time_while_open(key)` hold the time of a window or a popup while it is open (*Time while open*: Runs, Slow, Stop). Windows (`"window:<panel name>"`) and popups (`popup`, `"popup:<id>"`) call them themselves; call them for an interface of your own that is neither. Stop also shuts gameplay input out; the panel keys still reach the controller then, so the window can be closed with its key.
+- `enter_popup_pause()` and `exit_popup_pause()` are the shared request of the popups on Stop.
+- `save_block_reason()` says why the player cannot save now (empty = can): the menu over a world that is not stopped follows *Save while the game runs*.
 
 Because every tween and every `create_timer` stops with the time scale, **a transition started while paused never finishes** (the fade never advances): call `system_hub.exit_pause()` first. `GameHost._input` handles only the pause key: it closes the open windows first, then lets the `PlayerController` cancel targeting, then toggles the pause menu (only in `MAIN_GAME`).
 

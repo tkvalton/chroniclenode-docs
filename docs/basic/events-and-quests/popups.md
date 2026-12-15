@@ -22,7 +22,8 @@ These are the **behaviour** of the popup. They are options of the root node of t
 |---|---|---|
 | **Close on escape** | ESC closes it (when it is the popup on top). A popup that does not close on ESC but blocks input still swallows the key, so the pause menu does not open behind a tutorial | on |
 | **Block gameplay input** | The mouse and keys do not move the character or use abilities while the popup is open (the popup itself still works) | on |
-| **Pause game** | Time stands still while the popup is open, and goes on when it closes. The menu's own pause is not affected | off |
+| **Time while open** | What the game does while the popup is open. **Runs**: nothing. **Slow**: the world slows to the slow style. **Stop**: time stands still and the player's character takes no keys and no clicks, and the game goes on when it closes. Several popups and windows open: the slowest counts; the menu closing does not end what a popup stopped. A popup made with the old option *Pause game* on is on Stop | Runs |
+| **Slow style** | How slow, for Slow: a [time style](/basic/types-and-groups/time-styles) | none = the preset *Inventory slow* |
 | **Auto close seconds** | The popup closes itself after this many real seconds, also while the game is paused. `0` = it waits to be closed | `0` |
 | **Show once** | The popup is shown once in a game. It never comes back, also after a save and a load. A new game forgets it. For tutorials | off |
 | **When another is open** | **Queue**: wait until the popups before it are closed. **Replace**: close the open ones and show this. **Stack**: show it on top of the others (toasts, achievements) | Queue |
@@ -41,7 +42,7 @@ The text of the Message popup can use formatting and the [words in angle bracket
 
 ## Examples
 
-- **A first-time tutorial:** a popup with *Show once* on, *Pause game* on, an ExitButton. An event with the *Game Start* trigger shows it.
+- **A first-time tutorial:** a popup with *Show once* on, *Time while open* on Stop, an ExitButton. An event with the *Game Start* trigger shows it.
 - **An achievement toast:** a small popup with *Auto close seconds* `4`, *Block gameplay input* off, *When another is open* **Stack**. An event shows it when a quest completes.
 - **A choice:** a popup that waits (*Wait until closed*), then a second action runs after the player has read it.
 

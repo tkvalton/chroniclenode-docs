@@ -29,6 +29,9 @@ Configuration for gameplay rules and mechanics
 | `float` | [footprint_view_distance](#prop-footprint-view-distance) | `40.0` |
 | `float` | [footstep_swim_interval](#prop-footstep-swim-interval) | `1.3` |
 | `bool` | [locomotion_follows_speed](#prop-locomotion-follows-speed) | `true` |
+| `PauseStyle` | [pause_style](#prop-pause-style) | `PauseStyle.FULL_PAUSE` |
+| `TimeStyle` | [pause_slow_style](#prop-pause-slow-style) |  |
+| `SaveWhileRunning` | [save_while_running](#prop-save-while-running) | `SaveWhileRunning.OUT_OF_COMBAT` |
 | `bool` | [pause_stops_time](#prop-pause-stops-time) | `true` |
 | `bool` | [story_slows_time](#prop-story-slows-time) | `true` |
 | `bool` | [gameplay_slows_time](#prop-gameplay-slows-time) | `true` |
@@ -114,6 +117,19 @@ Configuration for gameplay rules and mechanics
 | `bool` | [travel_advances_clock](#prop-travel-advances-clock) | `false` |
 | `float` | [travel_fade_seconds](#prop-travel-fade-seconds) | `0.4` |
 | `bool` | [travel_notice](#prop-travel-notice) | `true` |
+| `bool` | [map_names_avoid_markers](#prop-map-names-avoid-markers) | `true` |
+| `bool` | [map_names_inside_zones](#prop-map-names-inside-zones) | `false` |
+| `float` | [map_names_size_by_area](#prop-map-names-size-by-area) | `1.0` |
+| `float` | [map_names_tilt](#prop-map-names-tilt) | `0.0` |
+| `Font` | [map_names_font](#prop-map-names-font) | `null` |
+| `int` | [map_names_font_size](#prop-map-names-font-size) | `0` |
+| `Color` | [map_names_color](#prop-map-names-color) | `Color(1.0, 1.0, 1.0, 0.92)` |
+| `int` | [map_names_letter_spacing](#prop-map-names-letter-spacing) | `0` |
+| `bool` | [map_names_uppercase](#prop-map-names-uppercase) | `false` |
+| `bool` | [map_zoom_enabled](#prop-map-zoom-enabled) | `true` |
+| `float` | [map_zoom_most](#prop-map-zoom-most) | `8.0` |
+| `float` | [map_cursor_speed](#prop-map-cursor-speed) | `700.0` |
+| `float` | [map_cursor_snap_distance](#prop-map-cursor-snap-distance) | `28.0` |
 | `bool` | [allow_manual_save](#prop-allow-manual-save) | `true` |
 | `bool` | [allow_save_during_combat](#prop-allow-save-during-combat) | `false` |
 | `int` | [max_save_slots](#prop-max-save-slots) | `10` |
@@ -432,6 +448,22 @@ What happens to the current value of a pool when its maximum changes How the dif
 - **TABLE** = `2` - A table: the change in chance for each size of the gap
 - **FORMULA** = `3` - A formula that gets the gap (and can read both levels) and returns the change in chance
 
+### enum PauseStyle {#enum-pausestyle}
+
+What the in-game menu (Esc) does to time (Time)
+
+- **FULL_PAUSE** = `0` - The world stops while the menu is open
+- **SLOW** = `1` - The world goes on slowly, at the slow pause style
+- **KEEP_RUNNING** = `2` - The world goes on as if no menu were open (an online game, a Souls game)
+
+### enum SaveWhileRunning {#enum-savewhilerunning}
+
+When the player may save while the in-game menu is open over a running world (Time)
+
+- **NEVER** = `0` - Not at all
+- **OUT_OF_COMBAT** = `1` - While nobody of the party is in combat
+- **ALWAYS** = `2` - Also in a fight
+
 ### enum HitStopHits {#enum-hitstophits}
 
 Whose hits make a hit-stop (Hit-stop)
@@ -564,7 +596,7 @@ How the tracks of a world are loaded. Background: the world asks for every track
 
 - `const` **CONFIG_PATH** = `"res://src/data/config_data/gameplay_config.tres"` - The file the settings are saved in.
 - `float` **DEFAULT_BUDGET_PER_LEVEL** = `20.0` - The budget per item level when the project has no formula of its own
-- `Dictionary` **HIT_STOP_STYLE_DEFAULTS** = `{` - The shipped time style each hit-stop of Combat &gt; Hit-stop uses when its style is none
+- `Dictionary` **TIME_STYLE_DEFAULTS** = `{` - The shipped time style a style of this config uses when it is none: the Slow pause style (General &gt; Time) and each hit-stop (Combat &gt; Hit-stop)
 - `Dictionary` **SETTING_DESCRIPTIONS** = `{` - Dictionary of setting descriptions for tooltips and help text
 
 ## Property descriptions
@@ -653,9 +685,21 @@ The walk and run animations play at the movement speed: a slowed entity walks sl
 
 *Time*
 
+### PauseStyle pause_style = PauseStyle.FULL_PAUSE {#prop-pause-style}
+
+What the in-game menu does to time. Full pause: the world stops. Slow: it goes on at the slow pause style. Keep running: it goes on as if no menu were open. The character takes no input while the menu is open in all three, so in the last two it stands still and can be hit; when it dies the menu closes. The switches below come first: Full pause with Pause stops time off, and Slow with Interface slows time off, keep the world running
+
+### TimeStyle pause_slow_style {#prop-pause-slow-style}
+
+How slow time goes while the menu is open, for the Slow pause style: a preset of Types &amp; Groups &gt; Time Styles or a style of its own. None = the shipped preset Menu slow
+
+### SaveWhileRunning save_while_running = SaveWhileRunning.OUT_OF_COMBAT {#prop-save-while-running}
+
+When the player may save from the menu while the world runs under it (a pause style of Slow or Keep running, or Full pause with Pause stops time off). Never, only out of combat, or always. A menu that stops time never stands in the way of a save
+
 ### bool pause_stops_time = true {#prop-pause-stops-time}
 
-The pause menu and the popups that pause stop the world (Pause requests of the time scale). Off: they open over a running world (gameplay input is still off while they are open). The global kinds below change the time of the whole game: turn them off for an online game, where one player cannot stop or slow everyone's world. Local time works online
+The pause menu in its Full pause style, and the windows and popups with Time while open on Stop, stop the world (Pause requests of the time scale). Off: they open over a running world (gameplay input is still off while they are open). The global kinds below change the time of the whole game: turn them off for an online game, where one player cannot stop or slow everyone's world. Local time works online
 
 ### bool story_slows_time = true {#prop-story-slows-time}
 
@@ -671,7 +715,7 @@ Hit-stops may freeze the whole game for a moment (Hit-stop requests: Combat &gt;
 
 ### bool interface_slows_time = true {#prop-interface-slows-time}
 
-Windows and a slow pause style may slow the whole game (Interface requests). Off: none
+Windows and popups with Time while open on Slow, and the menu in its Slow pause style, may slow the whole game (Interface requests). Off: they open over a world that runs at its normal speed
 
 ### bool local_time_effects = true {#prop-local-time-effects}
 
@@ -1006,6 +1050,60 @@ The real seconds the screen takes to go dark, and again to come back (a trip in 
 ### bool travel_notice = true {#prop-travel-notice}
 
 Show a message ("Travelled to Goldshire") when the party arrives
+
+*Map Look*
+
+### bool map_names_avoid_markers = true {#prop-map-names-avoid-markers}
+
+The names of zones (and the map labels that may move) keep clear of the markers and of each other on the world map; when nothing is free a name covers as little of the markers as it can, and is left out when it would cover another name. Off: names stand in the middle of their zone, under the markers. See docs: World &gt; World map &gt; Labels
+
+### bool map_names_inside_zones = false {#prop-map-names-inside-zones}
+
+A zone's name stands where the zone is widest (the place farthest from its border): never in the bay of a zone shaped like a C. Off: in the middle of its ground
+
+### float map_names_size_by_area = 1.0 {#prop-map-names-size-by-area}
+
+How many times bigger the name of the biggest zone on the map is than the name of a very small one (1 = all the same size)
+
+### float map_names_tilt = 0.0 {#prop-map-names-tilt}
+
+Names follow the long way of a long zone, tilted at most this many degrees (0 = always level)
+
+### Font map_names_font = null {#prop-map-names-font}
+
+The font of the names of zones on the world map (empty = the interface's font). Characters it does not have (another language) are drawn in the interface's font. Also the font of map labels that set none
+
+### int map_names_font_size = 0 {#prop-map-names-font-size}
+
+The size of the names of zones (pixels; 0 = a little bigger than the text of the interface)
+
+### Color map_names_color = Color(1.0, 1.0, 1.0, 0.92) {#prop-map-names-color}
+
+The colour of the names of zones (a zone only heard of is faded, the one under the mouse is lit)
+
+### int map_names_letter_spacing = 0 {#prop-map-names-letter-spacing}
+
+More room between the letters of the names of zones (pixels)
+
+### bool map_names_uppercase = false {#prop-map-names-uppercase}
+
+The names of zones are written in capitals
+
+### bool map_zoom_enabled = true {#prop-map-zoom-enabled}
+
+The player can zoom in on the open map (mouse wheel, gamepad triggers) and move it (drag, gamepad right stick), never past its edge. Zooming never opens another map: a click goes in, Back goes out
+
+### float map_zoom_most = 8.0 {#prop-map-zoom-most}
+
+How many times closer than the whole open map the player can zoom in
+
+### float map_cursor_speed = 700.0 {#prop-map-cursor-speed}
+
+How fast the gamepad cursor of the world map crosses the map (pixels a second with the stick pushed all the way)
+
+### float map_cursor_snap_distance = 28.0 {#prop-map-cursor-snap-distance}
+
+How near a marker the gamepad cursor has to stop to be drawn onto it (pixels; the player can turn it off)
 
 *Save/Load Rules*
 
@@ -1799,7 +1897,7 @@ The state of a user (an attacker, an entity, a weapon) for the style of a proper
 
 ### Dictionary get_style_default( property: StringName ) {#method-get-style-default}
 
-What a style field of this config does with no style, for the editor's Default item: a sound variation row and a hit-stop use their shipped preset (&#123;&#125; for the others)
+What a style field of this config does with no style, for the editor's Default item: a sound variation row and a time style use their shipped preset (&#123;&#125; for the others)
 
 ### TimeStyle get_time_style( property: StringName ) {#method-get-time-style}
 

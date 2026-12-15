@@ -18,9 +18,22 @@ The presets of the time styles (the database type `time_style`, `src/data/time_s
 | `TimeStyle` | [shipped](#method-shipped)( `id: int` ) *static* |
 | `TimeStyle` | [built_in](#method-built-in)( `id: int` ) *static* |
 | `String` | [shipped_name](#method-shipped-name)( `id: int` ) *static* |
+| `TimeStyle` | [while_open_style](#method-while-open-style)( `style: TimeStyle` ) *static* |
+| `Dictionary` | [while_open_default](#method-while-open-default)() *static* |
+| `String` | [while_open_text](#method-while-open-text)( `mode: WhileOpen, style: TimeStyle` ) *static* |
 | `Array[String]` | [users_of](#method-users-of)( `preset: TimeStyle` ) *static* |
 | `Dictionary` | [try_options](#method-try-options)( `style: TimeStyle` ) *static* |
 | `bool` | [play_try](#method-play-try)( `time_scale: TimeScale, options: Dictionary` ) *static* |
+
+## Enumerations
+
+### enum WhileOpen {#enum-whileopen}
+
+Time while open: what a window (PanelUI) or a popup (PopupUI) does to time while it is on the screen
+
+- **RUNS** = `0` - The world goes on as if nothing were open
+- **SLOW** = `1` - The world slows to a time style (an Interface request of the time scale)
+- **STOP** = `2` - The world stops and gameplay input is off, as in the pause menu (a Pause request)
 
 ## Constants
 
@@ -34,6 +47,7 @@ The presets of the time styles (the database type `time_style`, `src/data/time_s
 - `int` **MENU_SLOW_ID** = `5320007`
 - `int` **PLAYER_DEATH_ID** = `5320008`
 - `Dictionary` **SHIPPED** = `{` - The shipped presets: id -&gt; &#123;"name", "scale", "hold", "ease_in", "ease_out", "sounds"&#125; (the numbers a missing preset is built with)
+- `int` **WHILE_OPEN_ID** = `INVENTORY_SLOW_ID` - The preset a window or a popup on Slow uses with no style of its own
 - `StringName` **TRY_KEY** = `&"try_time_style"` - The key of the request "Try it" makes in the game
 - `float` **TRY_SECONDS** = `2.0` - How long "Try it" holds a style that has no hold of its own (seconds of play time), before its ease out
 - `String` **TRY_CAPTURE** = `"chroniclenode_time"` - The name of the debugger capture of the game that receives "Try it" (the editor sends "&lt;capture&gt;:try_style")
@@ -72,6 +86,18 @@ A style with the numbers of a shipped preset (null for an id that is not one)
 ### String shipped_name( id: int ) {#method-shipped-name}
 
 The name of a shipped preset ("Bullet time"), for the Default of a field
+
+### TimeStyle while_open_style( style: TimeStyle ) {#method-while-open-style}
+
+The style a window or a popup on Slow uses: its own, else the shipped preset Inventory slow
+
+### Dictionary while_open_default() {#method-while-open-default}
+
+What Default means for the slow style of a window or a popup (&#123;"name", "text"&#125;, for the TimeStyleField)
+
+### String while_open_text( mode: WhileOpen, style: TimeStyle ) {#method-while-open-text}
+
+What a Time while open does, in a few words ("" for Runs): "stops time", "slows time (Inventory slow)"
 
 ### Array[String] users_of( preset: TimeStyle ) {#method-users-of}
 

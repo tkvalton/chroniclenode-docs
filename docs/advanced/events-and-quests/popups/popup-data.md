@@ -13,7 +13,8 @@ A popup of the game: a scene (a tutorial, a message, a toast, an achievement) an
 | `String` | [scene_path](#prop-scene-path) | `""` |
 | `bool` | [close_on_escape](#prop-close-on-escape) | `true` |
 | `bool` | [block_gameplay_input](#prop-block-gameplay-input) | `true` |
-| `bool` | [pause_game](#prop-pause-game) | `false` |
+| `TimeStyles.WhileOpen` | [time_while_open](#prop-time-while-open) | `TimeStyles.WhileOpen.RUNS` |
+| `TimeStyle` | [slow_style](#prop-slow-style) |  |
 | `float` | [auto_close_seconds](#prop-auto-close-seconds) | `0.0` |
 | `bool` | [show_once](#prop-show-once) | `false` |
 | `WhenBusy` | [when_another_is_open](#prop-when-another-is-open) | `WhenBusy.QUEUE` |
@@ -22,6 +23,9 @@ A popup of the game: a scene (a tutorial, a message, a toast, an achievement) an
 
 | | |
 |---|---|
+| `TimeStyles.WhileOpen` | [from_pause_game](#method-from-pause-game)( `paused: bool, current: TimeStyles.WhileOpen` ) *static* |
+| `Dictionary` | [get_style_default](#method-get-style-default)( `_property: StringName` ) |
+| `TimeStyle` | [get_default_time_style](#method-get-default-time-style)( `_property: StringName` ) |
 | `PackedScene` | [get_scene](#method-get-scene)() |
 
 ## Enumerations
@@ -48,9 +52,13 @@ ESC closes the popup (when it is the one on top)
 
 Gameplay does not react to the mouse and the keys while the popup is open (the popup itself does)
 
-### bool pause_game = false {#prop-pause-game}
+### TimeStyles.WhileOpen time_while_open = TimeStyles.WhileOpen.RUNS {#prop-time-while-open}
 
-The game is paused while the popup is open (time stands still)
+What the popup does to time while it is open. Runs: nothing. Slow: the world slows to the slow style. Stop: the world stops and gameplay input is off (before Time while open this was the switch pause_game)
+
+### TimeStyle slow_style {#prop-slow-style}
+
+How slow, for Slow: a preset of Types &amp; Groups &gt; Time Styles or a style of its own. None = the shipped preset Inventory slow
 
 ### float auto_close_seconds = 0.0 {#prop-auto-close-seconds}
 
@@ -65,6 +73,18 @@ The popup is shown once in a game (tutorials): after that it is never shown agai
 What happens when another popup is open
 
 ## Method descriptions
+
+### TimeStyles.WhileOpen from_pause_game( paused: bool, current: TimeStyles.WhileOpen ) {#method-from-pause-game}
+
+What the old switch pause_game means as a Time while open (`current`: what it is now; switching the old switch off leaves a Slow alone)
+
+### Dictionary get_style_default( _property: StringName ) {#method-get-style-default}
+
+What the slow style is with no style of its own (for the time style field)
+
+### TimeStyle get_default_time_style( _property: StringName ) {#method-get-default-time-style}
+
+The time style the slow style stands for with no style of its own (an own style starts from it)
 
 ### PackedScene get_scene() {#method-get-scene}
 

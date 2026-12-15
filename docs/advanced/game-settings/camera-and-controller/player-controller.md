@@ -31,6 +31,7 @@
 | `void` | [clear_selection](#method-clear-selection)() |
 | `Entity` | [get_current_player](#method-get-current-player)() |
 | `Array[Entity]` | [get_selected_units](#method-get-selected-units)() |
+| `bool` | [is_gameplay_input_off](#method-is-gameplay-input-off)() |
 | `void` | [handle_action_bar_button_click](#method-handle-action-bar-button-click)( `slot_number: int` ) |
 | `bool` | [start_ability_targeting](#method-start-ability-targeting)( `ability: AbilityInstance, initiator: Variant = null` ) |
 | `void` | [create_new_radius_marker](#method-create-new-radius-marker)( `user: Entity, is_marker_friendly: bool, marker_range: float` ) |
@@ -123,6 +124,10 @@ The player the controller logic controls now.
 ### Array[Entity] get_selected_units() {#method-get-selected-units}
 
 The entities the player has selected.
+
+### bool is_gameplay_input_off() {#method-is-gameplay-input-off}
+
+Is gameplay input off now (the menu, a popup or a window that stops time, a popup that blocks input)? For a click on the HUD, which does not come through the InputManager
 
 ### void handle_action_bar_button_click( slot_number: int ) {#method-handle-action-bar-button-click}
 

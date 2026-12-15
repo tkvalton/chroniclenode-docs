@@ -23,6 +23,7 @@ Editor for GameplayConfig resource with tab-based UI
 - `const` **CONFIG_PATH** = `"res://src/data/config_data/gameplay_config.tres"`
 - `Array[String]` **MENU_MUSIC_PROPERTIES** = `["main_menu_music", "character_creation_music", "loading_screen_music", "paus...` - The music of the menus: sound sources (a track or a Music Album), each in a field of its own
 - `String` **TIME_NOTE** = `"Pause, Story, Gameplay, Hit-stop and Interface change the time of the whole ...` - The note at the top of the Time section (General): what the switches are for
+- `Dictionary` **TIME_LABELS** = `{` - The names of the settings of General &gt; Time that their property does not say well
 - `Dictionary` **HIT_STOP_LABELS** = `{` - The names of the settings of Combat &gt; Hit-stop
 
 ## Variable descriptions

@@ -20,6 +20,8 @@ The base of every window of the interface (the character sheet, the spellbook, t
 | `bool` | [show_in_mini_menu](#prop-show-in-mini-menu) | `true` |
 | `bool` | [is_draggable](#prop-is-draggable) | `true` |
 | `bool` | [title_bar_show](#prop-title-bar-show) | `true` |
+| `TimeStyles.WhileOpen` | [time_while_open](#prop-time-while-open) | `TimeStyles.WhileOpen.RUNS` |
+| `TimeStyle` | [slow_style](#prop-slow-style) |  |
 
 ## Variables
 
@@ -35,6 +37,7 @@ The base of every window of the interface (the character sheet, the spellbook, t
 |---|---|
 | `void` | [initialize_ui](#method-initialize-ui)( `p_system_hub: GameHost.SystemHub` ) |
 | `void` | [close_panel](#method-close-panel)() |
+| `StringName` | [get_time_key](#method-get-time-key)() |
 | `void` | [on_opened_by_interaction](#method-on-opened-by-interaction)( `_interaction: Interaction, _player: Player` ) |
 
 ## Signals
@@ -141,6 +144,16 @@ If the panel can be dragged by the titlebar
 
 Option to hide the title bar
 
+*Time*
+
+### TimeStyles.WhileOpen time_while_open = TimeStyles.WhileOpen.RUNS {#prop-time-while-open}
+
+What this window does to time while it is on the screen. Runs: nothing, the world goes on. Slow: the world slows to the slow style below (the character can still act). Stop: the world stops and gameplay input is off, as in the pause menu. It ends however the window goes: closed, hidden, swapped for another window. Two windows that are open together: the slowest counts. A crafting window should be Runs or Slow: crafting jobs run on game time, so Stop stops them too. Turned off for the whole game by the switches of Gameplay Config &gt; General &gt; Time (Pause for Stop, Interface for Slow)
+
+### TimeStyle slow_style {#prop-slow-style}
+
+How slow, for Slow: a preset of Types &amp; Groups &gt; Time Styles or a style of its own. None = the shipped preset Inventory slow
+
 ## Variable descriptions
 
 ### bool is_dragging = false {#var-is-dragging}
@@ -164,6 +177,10 @@ Sets the part up with the hub of the game systems: connects the signals it liste
 ### void close_panel() {#method-close-panel}
 
 Signal handlers for UI elements
+
+### StringName get_time_key() {#method-get-time-key}
+
+The key of the request of this window: "window:&lt;panel name&gt;", or the name of its node for a window with no panel name
 
 ### void on_opened_by_interaction( _interaction: Interaction, _player: Player ) {#method-on-opened-by-interaction}
 

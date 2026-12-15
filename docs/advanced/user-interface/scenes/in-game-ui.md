@@ -61,6 +61,7 @@ A full-screen root Control left at the default STOP swallows every world click. 
 | `void` | [update_ui_menu_state](#method-update-ui-menu-state)() |
 | `bool` | [has_open_windows](#method-has-open-windows)() |
 | `void` | [close_all_windows](#method-close-all-windows)() |
+| `void` | [close_time_windows](#method-close-time-windows)() |
 | `void` | [toggle_conversation_panel](#method-toggle-conversation-panel)( `conversation: ConversationInstance = null, starting_chat: ConversationChat = null, interaction: ConversationInteraction = null` ) |
 | `void` | [open_vendor_panel](#method-open-vendor-panel)( `vendor_inventory: VendorInventoryComponent, player: Entity` ) |
 | `void` | [close_vendor_panel](#method-close-vendor-panel)() |
@@ -133,7 +134,7 @@ Connects necessary signals
 
 ### void handle_pause_state_change( _paused: bool ) {#method-handle-pause-state-change}
 
-Handles changes in menu pause state: the in-game menu shows while it is open (the hub's menu_open, apart from whether time is stopped), not for a popup that pauses
+Handles changes in menu pause state: the in-game menu shows while it is open (the hub's menu_open, apart from whether time is stopped), not for a popup or a window that stops time
 
 ### void set_ui_scale( ui_scale: float ) {#method-set-ui-scale}
 
@@ -194,6 +195,10 @@ Is any window open, a window of screen space 0 too? (Esc closes them all)
 ### void close_all_windows() {#method-close-all-windows}
 
 Closes all open windows (Esc), those of screen space 0 too
+
+### void close_time_windows() {#method-close-time-windows}
+
+Closes the open windows that slow or stop time (PanelUI.time_while_open): a map change and the game over screen do it, so nothing holds the time of the new map or of the end. A window on Runs stays as it is
 
 ### void toggle_conversation_panel( conversation: ConversationInstance = null, starting_chat: ConversationChat = null, interaction: ConversationInteraction = null ) {#method-toggle-conversation-panel}
 
