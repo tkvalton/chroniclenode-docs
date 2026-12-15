@@ -119,6 +119,7 @@ Runtime instance of an ability that references an AbilityDefinition for configur
 | `void` | [cleanup_requirement_monitoring](#method-cleanup-requirement-monitoring)() |
 | `void` | [check_and_update_requirement_state](#method-check-and-update-requirement-state)() |
 | `void` | [activate_passive_effects](#method-activate-passive-effects)() |
+| `void` | [restore_passive_effects](#method-restore-passive-effects)() |
 | `void` | [apply_passive_effects](#method-apply-passive-effects)() |
 | `void` | [remove_passive_effects](#method-remove-passive-effects)() |
 | `bool` | [is_passive_active](#method-is-passive-active)() |
@@ -651,6 +652,10 @@ Check requirements and update ability state accordingly
 ### void activate_passive_effects() {#method-activate-passive-effects}
 
 Apply the passive effects when this ability is added to an entity, if its requirements hold (or it has none). An instance that starts with unmet requirements is INACTIVE and applies them when they become true (check_and_update_requirement_state)
+
+### void restore_passive_effects() {#method-restore-passive-effects}
+
+Puts the passive effects on the user again that a load or a death took off (Entity.restore_lasting_effects). One that still runs stays as it is and is never doubled. Only the permanent ones come back: what an ability did once when it was learned (an immediate effect, one with a duration) is not done again
 
 ### void apply_passive_effects() {#method-apply-passive-effects}
 

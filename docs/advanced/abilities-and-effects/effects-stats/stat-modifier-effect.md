@@ -23,6 +23,7 @@ StatModifierEffect modifies stats using the new stats system Can optionally tap 
 |---|---|
 | `Array[int]` | [resolve_stat_ids](#method-resolve-stat-ids)( `target_entity: Variant` ) |
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
+| `void` | [restore_after_load](#method-restore-after-load)( `effect_instance: EffectInstance` ) |
 | `void` | [on_stack_reapply](#method-on-stack-reapply)( `effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
 | `String` | [get_effect_description](#method-get-effect-description)() |
@@ -92,6 +93,10 @@ The ids of the stats the effect changes on this target (one stat, or every stat 
 ### void specific_effect_logic( effect_instance: EffectInstance ) {#method-specific-effect-logic}
 
 What the effect does to its target when it is applied.
+
+### void restore_after_load( effect_instance: EffectInstance ) {#method-restore-after-load}
+
+After a load the stats get the stacks they carried when the game was saved. Without Reapply On Stack that is not every stack of the effect: the ones added later changed nothing (applied_stacks, see _apply_stat_modification)
 
 ### void on_stack_reapply( effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int ) {#method-on-stack-reapply}
 

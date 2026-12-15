@@ -57,6 +57,8 @@ AbilityComponent orchestrates ability instances for an entity. Manages collectio
 | `float` | [get_global_cooldown_remaining](#method-get-global-cooldown-remaining)() |
 | `Dictionary` | [to_save_data](#method-to-save-data)() |
 | `void` | [from_save_data](#method-from-save-data)( `save_data: Dictionary` ) |
+| `bool` | [is_waiting_for_ability](#method-is-waiting-for-ability)( `ability_id: int` ) |
+| `void` | [restore_passive_effects](#method-restore-passive-effects)() |
 | `void` | [cleanup_timers](#method-cleanup-timers)() |
 | `void` | [cleanup](#method-cleanup)() |
 | `AbilityInstance` | [get_passive_ability_by_id](#method-get-passive-ability-by-id)( `ability_id: int` ) |
@@ -265,6 +267,14 @@ The abilities of the entity for a save: the global cooldown, the basic attack an
 ### void from_save_data( save_data: Dictionary ) {#method-from-save-data}
 
 Restores the abilities from a save.
+
+### bool is_waiting_for_ability( ability_id: int ) {#method-is-waiting-for-ability}
+
+During a load: did the entity have this ability when the game was saved, and is it not there yet?
+
+### void restore_passive_effects() {#method-restore-passive-effects}
+
+Puts the passive effects of every ability on the entity again that a load or a death took off (Entity.restore_lasting_effects)
 
 ### void cleanup_timers() {#method-cleanup-timers}
 

@@ -280,11 +280,11 @@ Clear all customization data
 
 ### Dictionary get_customization_snapshot() {#method-get-customization-snapshot}
 
-Get complete customization snapshot (for save/load)
+Get complete customization snapshot (for save/load): what it holds can go into a save file (colours and the feature numbers of the face parts keep their type, SaveValues)
 
 ### void apply_customization_snapshot( snapshot: Dictionary ) {#method-apply-customization-snapshot}
 
-Apply customization from snapshot (for save/load)
+Apply customization from snapshot (for save/load). The creation profile is set before this: the voice needs it. Snapshots of saves from before SaveValues are read too: their colours are text ("(1.0, 0.5, 0.2, 1.0)"), the feature numbers are text, and the footsteps are missing (they are those of the profile then, as the character creation sets them)
 
 ### void duplicate_customization_to( target: CustomCharacterDefinition ) {#method-duplicate-customization-to}
 

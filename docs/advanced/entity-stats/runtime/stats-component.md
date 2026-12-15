@@ -105,6 +105,7 @@ Every Entity owns one (`entity.components.stats()`), built from a StatsData. It 
 | `Dictionary` | [to_save_data](#method-to-save-data)() |
 | `void` | [from_save_data](#method-from-save-data)( `save_data: Dictionary, entity: Variant = null` ) |
 | `void` | [restore_pool_values_after_equipment](#method-restore-pool-values-after-equipment)() |
+| `void` | [restore_pool_values](#method-restore-pool-values)( `save_data: Dictionary` ) |
 | `void` | [cleanup](#method-cleanup)() |
 | `void` | [restore_all_pools_to_max](#method-restore-all-pools-to-max)() |
 | `bool` | [is_master_pool_depleted](#method-is-master-pool-depleted)() |
@@ -544,6 +545,10 @@ Restores the state of `to_save_data`: stat bases first (capacity follows them), 
 ### void restore_pool_values_after_equipment() {#method-restore-pool-values-after-equipment}
 
 Applies the saved pool values again. The entity calls this after it restored its equipment: gear raises the maximum and the capacity rule could otherwise move the restored current value
+
+### void restore_pool_values( save_data: Dictionary ) {#method-restore-pool-values}
+
+Puts the current values of the pools back from what to_save_data gave. A load calls it again whenever something raised a maximum after that (gear, the passives of a skill tree)
 
 ### void cleanup() {#method-cleanup}
 

@@ -63,6 +63,7 @@ UI behavior and context are handled by the UI layer, not here. For specialized t
 | `void` | [initialize_inventory](#method-initialize-inventory)( `slot_count: int = 20` ) |
 | `void` | [setup_inventory](#method-setup-inventory)( `inventory: Dictionary` ) |
 | `bool` | [add_item](#method-add-item)( `item_instance: ItemInstance` ) |
+| `void` | [keep_item](#method-keep-item)( `item_instance: ItemInstance` ) |
 | `bool` | [try_swap_items](#method-try-swap-items)( `item_instance: ItemInstance, target_slot_index: int` ) |
 | `bool` | [add_item_definition](#method-add-item-definition)( `item_def: ItemDefinition, quantity: int = 1` ) |
 | `bool` | [has_room_for_definition](#method-has-room-for-definition)( `item_def: ItemDefinition, quantity: int` ) |
@@ -294,6 +295,10 @@ Setup inventory from a dictionary
 ### bool add_item( item_instance: ItemInstance ) {#method-add-item}
 
 Add item instance to inventory, returns true if successful
+
+### void keep_item( item_instance: ItemInstance ) {#method-keep-item}
+
+Puts an item in the bag whatever the limits of the bag say: for an item that has nowhere else to be (a load brought back something that can no longer be worn). With no free slot it gets one past the capacity, which goes away when it is emptied. An item a player picks up goes through add_item
 
 ### bool try_swap_items( item_instance: ItemInstance, target_slot_index: int ) {#method-try-swap-items}
 

@@ -59,6 +59,7 @@ The Effect class also manages its lifecycle, including initialization, applicati
 | `bool` | [can_follow_local_time](#method-can-follow-local-time)() |
 | `bool` | [uses_local_time](#method-uses-local-time)() |
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `_effect_instance: EffectInstance` ) |
+| `bool` | [is_permanent](#method-is-permanent)() |
 | `void` | [restore_after_load](#method-restore-after-load)( `effect_instance: EffectInstance` ) |
 | `bool` | [is_one_off_application](#method-is-one-off-application)() |
 | `void` | [on_stack_reapply](#method-on-stack-reapply)( `_effect_instance: EffectInstance, _old_stack_count: int, _new_stack_count: int` ) |
@@ -265,9 +266,13 @@ Do the duration and ticks count in the local time of the entity the effect is on
 
 Applies the specific logic for this effect (should be overridden in child classes)
 
+### bool is_permanent() {#method-is-permanent}
+
+Does it last until something takes it off (no end of its own)? Then a passive, a type or gear that gives it has to give it again after a load or a death
+
 ### void restore_after_load( effect_instance: EffectInstance ) {#method-restore-after-load}
 
-What a loaded effect does instead of `specific_effect_logic` when it starts again after a load. The default applies the effect again in full (right for everything that is a lasting state: a stat modifier, a status, a ward, a lock). Effects that did something once when they were first applied (a hit, a heal, a launch, a summon) return true from `is_one_off_application` and do nothing: only what lasts (their ticks, their duration) comes back
+What a loaded effect does instead of `specific_effect_logic` when it starts again after a load. The default applies the effect again in full (right for everything that is a lasting state: a stat modifier, a status, a ward, a lock). Effects that did something once when they were first applied (a hit, a heal, a launch, a summon) return true from `is_one_off_application` and do nothing: only what lasts (their ticks, their duration) comes back. An effect that ticks never gains or loses a tick by a load: its ticks go on where they were, and when it applies itself here, that is its next tick (EffectInstance.from_save_data)
 
 ### bool is_one_off_application() {#method-is-one-off-application}
 

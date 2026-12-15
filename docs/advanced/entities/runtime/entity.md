@@ -86,6 +86,7 @@ Entity is the base class for all characters and creatures in the game world. It 
 
 | | |
 |---|---|
+| `bool` | [is_loading_save_data](#method-is-loading-save-data)() |
 | `int` | [get_unique_id](#method-get-unique-id)() |
 | `void` | [initialize_entity](#method-initialize-entity)( `system_hub: GameHost.SystemHub` ) |
 | `void` | [update_movement_tracking](#method-update-movement-tracking)( `delta: float` ) |
@@ -135,7 +136,8 @@ Entity is the base class for all characters and creatures in the game world. It 
 | `bool` | [has_entity_tag](#method-has-entity-tag)( `tag_id: int` ) |
 | `void` | [add_entity_tag](#method-add-entity-tag)( `tag_id: int` ) |
 | `void` | [remove_entity_tag](#method-remove-entity-tag)( `tag_id: int` ) |
-| `void` | [sync_type_effects](#method-sync-type-effects)() |
+| `void` | [sync_type_effects](#method-sync-type-effects)( `renew: bool = false` ) |
+| `void` | [restore_lasting_effects](#method-restore-lasting-effects)() |
 | `Dictionary` | [entity_tags_to_save](#method-entity-tags-to-save)() |
 | `void` | [entity_tags_from_save](#method-entity-tags-from-save)( `data: Dictionary` ) |
 | `float` | [modify_gain](#method-modify-gain)( `channel: String, amount: float` ) |
@@ -880,6 +882,10 @@ Where a save puts this entity instead of where it is now (null = where it is). S
 
 ## Method descriptions
 
+### bool is_loading_save_data() {#method-is-loading-save-data}
+
+Is the entity being put back from a save right now? What changes then (its health, its gear, its level) did not just happen: nothing reacts to it
+
 ### int get_unique_id() {#method-get-unique-id}
 
 The id of the unique record of the entity (its place in the world), or -1 when it has none.
@@ -1076,9 +1082,13 @@ Gives the entity a tag at run time (it stays in the save).
 
 Takes a tag away at run time, even one the definition gives.
 
-### void sync_type_effects() {#method-sync-type-effects}
+### void sync_type_effects( renew: bool = false ) {#method-sync-type-effects}
 
-Puts the effects of the types the entity has on it, and takes off the ones of the types it no longer has. Called when the entity is made and when a type is added or taken away
+Puts the effects of the types the entity has on it, and takes off the ones of the types it no longer has. Called when the entity is made and when a type is added or taken away. `renew`: a type that was there already gives the permanent effects again that it lost (restore_lasting_effects); what it did once, or for a time, is not done again
+
+### void restore_lasting_effects() {#method-restore-lasting-effects}
+
+Puts the effects back that the entity always has and that a load or a death took off: those of its passive abilities and of its types. The ones that still run stay as they are, so it can be called at any time and never gives an effect twice. (Gear gives its effects by itself when a load puts it on.)
 
 ### Dictionary entity_tags_to_save() {#method-entity-tags-to-save}
 

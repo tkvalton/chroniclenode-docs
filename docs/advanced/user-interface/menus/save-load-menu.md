@@ -32,6 +32,7 @@ Key features:
 
 | | |
 |---|---|
+| `bool` | [refresh_save_block](#method-refresh-save-block)( `again: bool = false` ) |
 | `void` | [add_save_files_to_list](#method-add-save-files-to-list)() |
 | `void` | [close_panel](#method-close-panel)() |
 
@@ -58,6 +59,10 @@ The scene to instantiate for each save file button
 Currently selected save file button
 
 ## Method descriptions
+
+### bool refresh_save_block( again: bool = false ) {#method-refresh-save-block}
+
+Greys out Save and says why while the hub refuses a save (GameHost.SystemHub.save_block_reason). Loading is not affected. Returns true when saving is refused. `again` writes the text again for the same reason (the window opens: the language may have changed)
 
 ### void add_save_files_to_list() {#method-add-save-files-to-list}
 

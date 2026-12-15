@@ -26,7 +26,7 @@ Equipment signals for Entity to connect to Emitted when stat bonuses are applied
 | `Array[EquipmentSlotInstance]` | [get_unlocked_slots](#method-get-unlocked-slots)() |
 | `bool` | [equip_item](#method-equip-item)( `item_instance: ItemInstance, forced: bool = false` ) |
 | `bool` | [equip_item_to_slot](#method-equip-item-to-slot)( `item_instance: ItemInstance, slot_data: EquipmentSlotInstance, forced: bool = false` ) |
-| `ItemInstance` | [unequip_slot](#method-unequip-slot)( `slot_data: EquipmentSlotInstance` ) |
+| `ItemInstance` | [unequip_slot](#method-unequip-slot)( `slot_data: EquipmentSlotInstance, forced: bool = false` ) |
 | `void` | [break_item](#method-break-item)( `item_instance: ItemInstance` ) |
 | `void` | [repair_broken_item](#method-repair-broken-item)( `item_instance: ItemInstance` ) |
 | `bool` | [unequip_item](#method-unequip-item)( `item_instance: ItemInstance` ) |
@@ -43,7 +43,7 @@ Equipment signals for Entity to connect to Emitted when stat bonuses are applied
 | `EquipmentSlotInstance` | [find_compatible_unlocked_slot](#method-find-compatible-unlocked-slot)( `item: ItemInstance` ) |
 | `EquipmentSlotInstance` | [find_slot_with_item_instance](#method-find-slot-with-item-instance)( `item_instance: ItemInstance` ) |
 | `Dictionary` | [to_save_data](#method-to-save-data)() |
-| `void` | [from_save_data](#method-from-save-data)( `save_data: Dictionary, owner: Entity = null` ) |
+| `Array[ItemInstance]` | [from_save_data](#method-from-save-data)( `save_data: Dictionary, owner: Entity = null` ) |
 
 ## Signals
 
@@ -119,9 +119,9 @@ Equip an item to the best available slot. `forced` skips the requirements of the
 
 Equip an item to a specific slot. Nothing changes unless the whole equip works: the slot must take the item, the player must meet its requirements (unless `forced`), and a worn item that is displaced must find room in the bag. An item that comes from the bag leaves it.
 
-### ItemInstance unequip_slot( slot_data: EquipmentSlotInstance ) {#method-unequip-slot}
+### ItemInstance unequip_slot( slot_data: EquipmentSlotInstance, forced: bool = false ) {#method-unequip-slot}
 
-Unequip a specific slot and return the item instance
+Unequip a specific slot and return the item instance. `forced` takes a bag off even when what it holds has no room elsewhere (a load replaces all of it)
 
 ### void break_item( item_instance: ItemInstance ) {#method-break-item}
 
@@ -187,7 +187,7 @@ Find the slot that currently contains the specified item instance
 
 Serialize equipment inventory state to dictionary for saving
 
-### void from_save_data( save_data: Dictionary, owner: Entity = null ) {#method-from-save-data}
+### Array[ItemInstance] from_save_data( save_data: Dictionary, owner: Entity = null ) {#method-from-save-data}
 
-Restore equipment inventory state from saved dictionary data
+Restores what is worn from a save, for `owner` (left out: whoever has this equipment now). What was worn when the game was saved goes back on, whatever its requirements say now, also in a slot that is locked. Gives back the items that cannot be worn any more (the slot is gone or no longer takes them, a weapon blocks it): the caller keeps them in the bag (InventoryComponent.keep_item), so that a load never destroys an item
 
