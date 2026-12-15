@@ -12,7 +12,7 @@ HIT-STOPS: the short freeze that makes a hit feel heavy. It listens to CombatMan
 
 **Whose hits.** The player's hits, the player's hits and hurts (the default), or any hit near the camera. With the first two a trigger tag counts only when the player made it happen: its own critical strike, or (with hurts) its own parry, block or dodge; an NPC's critical strike on the player freezes only when the hit is heavy. Near the camera every tag counts. A player's character is one that a person controls now (a companion of the party is not). "Near the camera" is for the whole world only: a hit-stop of the fighters holds characters, so it measures from the nearest member of the party instead, which is the same on every machine of an online game.
 
-**Where.** *Whole world*: a Hit-stop request of the global time scale, key "hitstop" (one at a time, with the minimum gap: TimeScale). *Only the fighters*: the attacker's and the target's own time (LocalTime) at the style's scale, on the Movement, Animation and VFX channels; their casts, swing timers, buffs and cooldowns go on, and so does the world. It works in an online game. Each fighter has one at a time under a key of its own ("hitstop:&lt;number&gt;"): a new one replaces it only if it would end later, and none starts within the minimum gap of its last one. A trigger tag can choose its own Where.
+**Where.** *Whole world*: a Hit-stop request of the global time scale, key "hitstop" (one at a time, with the minimum gap: TimeScale). *Only the fighters*: the attacker's and the target's own time (LocalTime) at the style's scale, on the Movement, Animation and VFX channels; their casts, swing timers, buffs and cooldowns go on, and so does the world. Both modes change the game for everyone, so neither is for online play: there a hit-stop is to be only a look on the screen of the player who landed the hit (not built yet). Each fighter has one at a time under a key of its own ("hitstop:&lt;number&gt;"): a new one replaces it only if it would end later, and none starts within the minimum gap of its last one. A trigger tag can choose its own Where.
 
 Both count in play time and follow the player's setting Hit-stop (Settings &gt; Camera and Screen: it scales the hold, 0 = off), the switches of Gameplay Config &gt; General &gt; Time (Hit-stop slows time for the whole world, Local time effects for the fighters) and a Story request that holds off gameplay. It only reacts: the damage, the death and the rewards are done before it hears of the hit, and it needs no camera and no UI.
 
@@ -71,7 +71,7 @@ Is a Where turned on in Gameplay Config &gt; General &gt; Time (Hit-stop slows t
 
 ### float player_strength() {#method-player-strength}
 
-The player's setting Hit-stop (0 = off, 1 = as the game made it). It belongs to this machine: in an online game it would hold a fighter for another time on each machine (Only the fighters), so there the machine that decides the movement must decide it too
+The player's setting Hit-stop (0 = off, 1 = as the game made it). It belongs to this machine, which suits the look-only hit-stop planned for online games (each player's own screen)
 
 ### float hold_of( style: TimeStyle ) {#method-hold-of}
 

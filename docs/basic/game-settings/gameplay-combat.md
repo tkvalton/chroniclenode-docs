@@ -87,7 +87,7 @@ A **hit-stop** is a very short freeze at the moment a hit lands. It makes a hit 
 So by default an enemy's critical strike on the player does not freeze the game because it is a critical strike, only when it takes enough health to hurt the player badly. An enemy that parries the player's hit freezes nothing, and neither does a fight between NPCs.
 
 ::: tip Online games
-Pick **Only the fighters**: one player's hit cannot stop everyone's world.
+Both *Where* modes change the game for everyone, so both are for single-player games. Online, a hit-stop is to be only a look, on the screen of the player who landed the hit, and never slows the shared fight. That look-only hit-stop is not built yet.
 :::
 
 A critical strike, a parry or any other [trigger tag](/basic/entity-stats/trigger-tags#entity-reactions) has a **Hit-stop** of its own, and can choose its own *Where*. When one hit asks for several (a critical strike that kills), the longest one plays. There is one hit-stop at a time: a new one takes over only if it would end later.

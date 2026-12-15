@@ -727,7 +727,7 @@ Windows and popups with Time while open on Slow, and the menu in its Slow pause 
 
 ### bool local_time_effects = true {#prop-local-time-effects}
 
-The local time effects: Time Dilation (the own time of one entity, slower, stopped or faster), Time Zone (a place where time runs at another speed) and the hit-stops of Only the fighters (Combat &gt; Hit-stop). They change only what they touch, so they work in an online game. Off: they change no one's time (a Time Zone still plays as an area: its look and child effects; those hit-stops do not happen)
+The local time effects: Time Dilation (the own time of one entity, slower, stopped or faster), Time Zone (a place where time runs at another speed) and the hit-stops of Only the fighters (Combat &gt; Hit-stop). Time Dilation and Time Zone change only what they touch, so they work in an online game; a hit-stop of Only the fighters does not (online, a hit-stop is only a look on the screen of the player who landed the hit: multiplayer choice C4). Off: they change no one's time (a Time Zone still plays as an area: its look and child effects; those hit-stops do not happen)
 
 *Voices*
 
@@ -1731,7 +1731,7 @@ For any hit near the camera: the metres from the camera within which the attacke
 
 ### HitStopWhere hit_stop_where = HitStopWhere.WHOLE_WORLD {#prop-hit-stop-where}
 
-What freezes. Whole world: the whole game. Only the fighters: the attacker and the target (they stop moving and animating, and so do the effects on them) while the world goes on; their buffs and cooldowns keep running. For an online game, pick Only the fighters: one player's hit cannot stop everyone's world. A trigger tag can say otherwise for itself
+What freezes. Whole world: the whole game. Only the fighters: the attacker and the target (they stop moving and animating, and so do the effects on them) while the world goes on; their buffs and cooldowns keep running. Both change the game for everyone, so both are for single-player games: online, a hit-stop is to be only a look on the screen of the player who landed the hit (multiplayer choice C4, not built yet). A trigger tag can say otherwise for itself
 
 ### float hit_stop_min_gap = 0.15 {#prop-hit-stop-min-gap}
 
