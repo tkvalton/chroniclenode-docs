@@ -399,6 +399,16 @@ export const groups = [
         "file": "ui_scenes/in_game/panels/shared_panel_components/title_ui.gd"
       },
       {
+        "name": "WorldMapCursor",
+        "base": "Control",
+        "file": "ui_scenes/in_game/panels/world_map/world_map_cursor.gd"
+      },
+      {
+        "name": "WorldMapLabels",
+        "base": "RefCounted",
+        "file": "ui_scenes/in_game/panels/world_map/world_map_labels.gd"
+      },
+      {
         "name": "WorldMapPanelUI",
         "base": "PanelUI",
         "file": "ui_scenes/in_game/panels/world_map/world_map_panel_ui.gd"

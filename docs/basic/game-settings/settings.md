@@ -40,6 +40,7 @@ The settings are in tabs. Next to every setting is a **checkbox**: ticked means 
 | **Party Frames** | Health text, resource bars, which debuffs show, class colour on the health bar | on |
 | **Action Bar** | [Cooldown](/basic/keywords#cooldown) text, [global cooldown](/basic/keywords#global-cooldown) text, left-click to use a button (*not used yet*), health and resource text, cast bar | on |
 | **Accessibility** | **Colour set** (the game's colours, or a **colour-blind safe** set: blue, sky blue, orange, yellow, reddish purple and grey, the Okabe-Ito colours; choosing one writes the colours below, and you can change one after that), then the colours that stand for **the player**, **friendly**, **hostile**, **neutral** and **pet** entities (for colour-blind players), the colours of the interruptible and uninterruptible **cast bar**, and the action bar's cast bar and health bar | blue, green, red, yellow, light blue |
+| **Maps** | **Map icon size** and **Map text size** (`0.5` to `2`) for the world map, the mini map, the compass and the markers on the screen; **Map high contrast**; **Map marker shapes** (friendly, neutral and hostile markers on a circle, a square or a diamond, travel routes as double lines); **Show compass**, **Show screen markers** and **Show route** (hide a part the game has: one it does not have is left out of the menu); **Map cursor snap** (the gamepad cursor goes onto markers). See [The player's map settings](/basic/world/world-map#the-player-s-map-settings) | `1`, `1`, off, off, on, on, on, on |
 
 ### Display
 
@@ -62,7 +63,7 @@ Master, music, sound effects, ambience, voice and **interface** volume, `0` to `
 
 ### Keybinds
 
-The list of the actions of the project, each with a checkbox: tick the ones **players may rebind**. The keys themselves are not set here: define the actions and their default keys in Godot's **Project > Project Settings > Input Map**, and the game uses them. The tab shows the keys each action has now. Every action also has a **name field**: what the player reads in the keybinds menu. The sixty action bar slots and the twenty panel keys are explained on [Action bars and keybinds](/basic/game-settings/action-bars-and-keybinds). Actions starting with `ui_` are not listed.
+The list of the actions of the project, each with a checkbox: tick the ones **players may rebind**. The keys themselves are not set here: define the actions and their default keys in Godot's **Project > Project Settings > Input Map**, and the game uses them. The tab shows the keys each action has now. Every action also has a **name field**: what the player reads in the keybinds menu. The actions of the [gamepad cursor of the world map](/basic/world/world-map#zoom-pan-and-the-gamepad) (`map_cursor_...`) are listed too: the toolkit makes them itself, they need not be in the Input Map. The player can give an action a key, a mouse button, a gamepad button, a stick or a trigger. The sixty action bar slots and the twenty panel keys are explained on [Action bars and keybinds](/basic/game-settings/action-bars-and-keybinds). Actions starting with `ui_` are not listed.
 
 ## The defaults and the player's changes
 

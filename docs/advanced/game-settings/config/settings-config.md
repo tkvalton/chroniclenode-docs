@@ -62,6 +62,14 @@ Class representing the game settings
 | `Color` | [cast_bar_uninterruptible_color](#prop-cast-bar-uninterruptible-color) | `Color(0.699, 0.699, 0.699):` |
 | `Color` | [action_bar_cast_bar_color](#prop-action-bar-cast-bar-color) | `Color(1.0, 0.843, 0.0):` |
 | `Color` | [action_bar_health_color](#prop-action-bar-health-color) | `Color(0.2, 0.8, 0.3):` |
+| `float` | [map_icon_size](#prop-map-icon-size) | `1.0:` |
+| `float` | [map_text_size](#prop-map-text-size) | `1.0:` |
+| `bool` | [map_high_contrast](#prop-map-high-contrast) | `false:` |
+| `bool` | [map_marker_shapes](#prop-map-marker-shapes) | `false:` |
+| `bool` | [show_compass](#prop-show-compass) | `true:` |
+| `bool` | [show_screen_markers](#prop-show-screen-markers) | `true:` |
+| `bool` | [show_route](#prop-show-route) | `true:` |
+| `bool` | [map_cursor_snap](#prop-map-cursor-snap) | `true:` |
 | `WindowModeOption` | [window_mode](#prop-window-mode) | `WindowModeOption.FULLSCREEN` |
 | `ResolutionOption` | [resolution](#prop-resolution) | `ResolutionOption._1920_X_1080` |
 | `float` | [resolution_scale_factor](#prop-resolution-scale-factor) | `1.0` |
@@ -601,6 +609,40 @@ Gold
 ### Color action_bar_health_color = Color(0.2, 0.8, 0.3): {#prop-action-bar-health-color}
 
 Action bar health bar color
+
+*Maps*
+
+### float map_icon_size = 1.0: {#prop-map-icon-size}
+
+How big the icons of the world map, the mini map, the compass and the screen markers are (1 = as the game made them)
+
+### float map_text_size = 1.0: {#prop-map-text-size}
+
+How big the text of the world map, the compass and the screen markers is, on top of Text Size (1 = as the game made it)
+
+### bool map_high_contrast = false: {#prop-map-high-contrast}
+
+Maps that are easier to read: a calmer picture, thick borders, a dark plate behind names and a dark disc behind icons (the world map, the mini map and the compass)
+
+### bool map_marker_shapes = false: {#prop-map-marker-shapes}
+
+Shapes and patterns instead of colour alone: friendly, neutral and hostile markers on a circle, a square or a diamond, the lines of the travel routes doubled
+
+### bool show_compass = true: {#prop-show-compass}
+
+Shows the compass (only in a game that has one)
+
+### bool show_screen_markers = true: {#prop-show-screen-markers}
+
+Shows the markers on screen that point at what you follow (only in a game that has them)
+
+### bool show_route = true: {#prop-show-route}
+
+Shows the way to what you follow on the maps (only in a game that has it)
+
+### bool map_cursor_snap = true: {#prop-map-cursor-snap}
+
+With a gamepad, the cursor of the world map is drawn to the marker it is near
 
 *Display*
 

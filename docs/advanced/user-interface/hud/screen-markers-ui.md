@@ -4,7 +4,7 @@
 
 **Inherits:** [HUDUIElement](/advanced/user-interface/hud/hudui-element) < [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
 
-The followed target and the waypoints on the screen (World map M4): an icon where each is in the world (a little above it) with its distance under it. The followed target stays on the edge of the screen with an arrow while it is off the screen or behind the camera; a waypoint off the screen is not drawn. Hidden when the player is closer than `min_distance`. The distance of the target is along the route when there is one (MapNavigation). It fills the HUD and takes no mouse. Gameplay Config &gt; Map Quests and Routes &gt; Screen markers turns it on (on by default); the game's HUD gets one made in code when the HUD scene has none.
+The followed target and the waypoints on the screen (World map M4): an icon where each is in the world (a little above it) with its distance under it. The followed target stays on the edge of the screen with an arrow while it is off the screen or behind the camera; a waypoint off the screen is not drawn. Hidden when the player is closer than `min_distance`. The distance of the target is along the route when there is one (MapNavigation). It fills the HUD and takes no mouse. Gameplay Config &gt; Map Quests and Routes &gt; Screen markers turns it on (on by default); the game's HUD gets one made in code when the HUD scene has none. The player can hide them (Show Screen Markers) and chooses the size of the icons and the text (MapLook).
 
 ## Description
 

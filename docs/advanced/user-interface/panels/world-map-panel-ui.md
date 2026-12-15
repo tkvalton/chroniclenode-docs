@@ -46,12 +46,14 @@ The world map window: the picture of the world with its zones laid over it, in L
 | `bool` | [travel_mode](#var-travel-mode) | `false` |
 | `FastTravel` | [fast_travel](#var-fast-travel) | `null` |
 | `Button` | [travel_button](#var-travel-button) | `null` |
-| `ItemList` | [travel_list](#var-travel-list) | `null` |
+| `Tree` | [travel_list](#var-travel-list) | `null` |
 | `PanelContainer` | [travel_bar](#var-travel-bar) | `null` |
 | `Label` | [travel_info](#var-travel-info) | `null` |
 | `Button` | [travel_go](#var-travel-go) | `null` |
 | `Array[Dictionary]` | [travel_destinations](#var-travel-destinations) | `[]` |
 | `Dictionary` | [travel_selected](#var-travel-selected) | `{}` |
+| `WorldMapCursor` | [map_cursor](#var-map-cursor) | `null` |
+| `Label` | [cursor_hints](#var-cursor-hints) | `null` |
 
 ## Methods
 
@@ -92,6 +94,7 @@ The world map window: the picture of the world with its zones laid over it, in L
 | `void` | [refresh_travel](#method-refresh-travel)() |
 | `bool` | [select_travel](#method-select-travel)( `key: String, centre: bool = true` ) |
 | `bool` | [travel_to_selected](#method-travel-to-selected)() |
+| `PackedStringArray` | [get_travel_rows](#method-get-travel-rows)() |
 | `String` | [describe_travel](#method-describe-travel)( `destination: Dictionary` ) |
 
 ## Property descriptions
@@ -192,9 +195,9 @@ Fast travel read (null = the world container's; a check sets its own)
 
 The Travel button (made in code in the top row)
 
-### ItemList travel_list = null {#var-travel-list}
+### Tree travel_list = null {#var-travel-list}
 
-Where the party can go (an ItemList made in code under the list of the maps; shown in travel mode)
+Where the party can go (a Tree made in code under the list of the maps; shown in travel mode): a row per destination, its whole text wrapped over as many lines as it needs, under its world's name
 
 ### PanelContainer travel_bar = null {#var-travel-bar}
 
@@ -213,6 +216,14 @@ The bar under the map: what the place chosen costs, and Go
 The destinations listed now (FastTravel.destinations) and the one chosen (empty = none)
 
 ### Dictionary travel_selected =  {#var-travel-selected}
+
+*No description yet.*
+
+### WorldMapCursor map_cursor = null {#var-map-cursor}
+
+The gamepad cursor over the map (M6) and the line that says what its buttons do (shown while the cursor is)
+
+### Label cursor_hints = null {#var-cursor-hints}
 
 *No description yet.*
 
@@ -357,6 +368,10 @@ Chooses a destination by its key ("&lt;world&gt;:&lt;point&gt;" or "zone:&lt;id&
 ### bool travel_to_selected() {#method-travel-to-selected}
 
 Travels to the destination chosen; the window closes when the trip starts. False when it did not start
+
+### PackedStringArray get_travel_rows() {#method-get-travel-rows}
+
+The rows of the travel list as they read, from the top: the names of the worlds and the destinations
 
 ### String describe_travel( destination: Dictionary ) {#method-describe-travel}
 

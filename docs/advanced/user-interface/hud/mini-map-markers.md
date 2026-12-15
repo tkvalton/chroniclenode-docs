@@ -23,6 +23,10 @@ world (MapDiscovery.fog) is drawn under the icons, inside the round edge.
 
 or in the interior the player is in; dashed where it is a straight line) and the followed marker with a ring. MapNavigation gives the route; nothing is worked out here.
 
+- **The player's settings** (M6, MapLook): the size of the icons; the route is drawn only while the player wants it; what a marker is to the player as a shape behind it; high contrast darkens the
+
+picture under the icons and puts each on a dark disc with a light edge.
+
 ## Properties
 
 | | | |
@@ -59,6 +63,7 @@ or in the interior the player is in; dashed where it is a straight line) and the
 | `void` | [refresh](#method-refresh)() |
 | `Dictionary` | [get_quest_layers](#method-get-quest-layers)() |
 | `bool` | [shows](#method-shows)( `marker: MapMarkerInfo` ) |
+| `float` | [icon_side](#method-icon-side)() |
 | `bool` | [update_projection](#method-update-projection)() |
 | `Vector2` | [screen_of](#method-screen-of)( `ground: Vector2` ) |
 | `Vector2` | [world_at](#method-world-at)( `local_point: Vector2` ) |
@@ -160,6 +165,10 @@ What the quest layers drew the last time: &#123;"areas": [...], "route": [lines]
 ### bool shows( marker: MapMarkerInfo ) {#method-shows}
 
 Is a marker drawn on the mini map at all (on the mini map, shown, outdoors or in the player's interior; the party and the corpse always)?
+
+### float icon_side() {#method-icon-side}
+
+The side an icon is drawn with: icon_size in the player's icon size
 
 ### bool update_projection() {#method-update-projection}
 

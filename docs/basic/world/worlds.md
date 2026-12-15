@@ -53,6 +53,8 @@ A picture of the world from above, shown for you and used by the in-game [world 
 
 **Travel** (under Discovery) lists the world's [travel points](/basic/world/world-map#travel-points-the-travelpoint-node) (written when its scene is saved) and the **routes of the travel network** that start at them: **Add route**, **Remove route**, and for the route chosen its id, the two points (the other end in any world), both ways, the currency and cost, the minutes, when it is known, an optional ride and its conditions. A line says whether free travel and the network are on in Gameplay Config. See [The travel network](/basic/world/world-map#the-travel-network).
 
+**Map labels** (under Travel) are texts of your own on the world map: **Add label**, click its place on the picture, write it, and choose its zone, layers, font, size, angle and colours. See [Map labels](/basic/world/world-map#map-labels-texts-of-your-own).
+
 ### Config overrides
 
 A world uses the project's default **Time**, **Sun**, **Sky** and **Environment** configs. Choose another for this world here: a dungeon with no sun and heavy fog, a dream with fast time. See [World Configs](/basic/world/world-configs). *Default* means the project's.

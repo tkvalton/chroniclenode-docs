@@ -39,6 +39,7 @@ A source starts when a world is loaded and stops when it is unloaded (its marker
 | `void` | [remove_marker](#method-remove-marker)( `key: StringName` ) |
 | `MapMarkerInfo` | [get_marker](#method-get-marker)( `key: StringName` ) |
 | `Color` | [faction_tint](#method-faction-tint)( `icon_id: StringName, faction: FactionDefinition, hostile: bool = false` ) |
+| `StringName` | [relation_of](#method-relation-of)( `faction: FactionDefinition, hostile: bool = false` ) *static* |
 
 ## Variable descriptions
 
@@ -107,4 +108,8 @@ The marker of this source with this key (null when there is none)
 ### Color faction_tint( icon_id: StringName, faction: FactionDefinition, hostile: bool = false ) {#method-faction-tint}
 
 The colour of an icon for a thing of a faction (the faction colours of the settings for an icon tinted by faction, else the icon's own tint)
+
+### StringName relation_of( faction: FactionDefinition, hostile: bool = false ) {#method-relation-of}
+
+What a thing of a faction is to the player: MapMarkerInfo.FRIENDLY, HOSTILE or NEUTRAL
 

@@ -20,7 +20,9 @@ The icon of an NPC, the first that applies:
 
 5. its **rank** by entity tag, when it is hostile: `boss`, `elite`, `rare` (enemy_boss, enemy_elite, enemy_rare);
 
-6. its **faction**: hostile = enemy_normal, else npc_friendly (both tinted by the faction colours of the settings).
+6. its **faction**: hostile = enemy_normal, friendly = npc_friendly, neither = npc_neutral (tinted by the faction colours of the settings). An icon tinted by faction also says what the creature is to
+
+the player (MapMarkerInfo.get_relation: the shape behind it with the player setting Map Marker Shapes).
 
 An object (InteractableObject) gets a marker only when it has a Map icon, a tag that shows on the map, or a mark set by code. A dead entity, a destroyed object and (when Gameplay settings &gt; Fog of war &gt; Hide map markers is on) an entity in the fog are held back. The pictures of the old UI settings slots (minimap_entity_marker, minimap_quest_giver, minimap_quest_npc_enemy) still win when they are set.
 
@@ -50,7 +52,7 @@ The name shown to the developer *(from [MapMarkerSource](/advanced/world/runtime
 
 ### void refresh() {#method-refresh}
 
-Re-tints the entities whose relation to the player changed (no signal says so)
+Re-tints the entities whose relation to the player changed (no signal says so), and all of them when the colours of the settings did
 
 ### void update_entity( entity: Variant ) {#method-update-entity}
 
@@ -58,7 +60,7 @@ Makes or brings up to date the marker of an entity
 
 ### Dictionary describe_entity( entity: Entity ) {#method-describe-entity}
 
-What the marker of an entity is: &#123;"icon", "texture", "kind", "tint", "priority", "hostile"&#125;; empty for none
+What the marker of an entity is: &#123;"icon", "texture", "kind", "tint", "priority", "hostile", "relation" (only when its colour says what it is to the player)&#125;; empty for none
 
 ### void update_object( object: Variant ) {#method-update-object}
 

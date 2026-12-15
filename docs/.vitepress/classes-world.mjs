@@ -5,6 +5,11 @@ export const groups = [
     "slug": "world-data",
     "classes": [
       {
+        "name": "MapLabel",
+        "base": "Resource",
+        "file": "data_classes/world/map_label.gd"
+      },
+      {
         "name": "ShelterPreset",
         "base": "Resource",
         "file": "data_classes/world/shelter_preset.gd"
@@ -373,6 +378,11 @@ export const groups = [
         "name": "MapFog",
         "base": "RefCounted",
         "file": "runtime_classes/world/discovery/map_fog.gd"
+      },
+      {
+        "name": "MapLook",
+        "base": "RefCounted",
+        "file": "runtime_classes/world/map_markers/map_look.gd"
       },
       {
         "name": "MapMarker",

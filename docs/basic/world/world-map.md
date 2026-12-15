@@ -1,6 +1,6 @@
 # World map
 
-The **world map** is a window the player opens (the **M** key, panel number 4) that shows the world from above with its **zones** laid over it. It has **layers**: the **World**, a **Region** (a zone of the ground with a map of its own) and an **Interior** (a building, a cave, a dungeon). Move the mouse over the map and the zone under it lights up with its name; click a zone that has a map of its own and the map **goes into it**, with the world around it darkened. **Back** goes up one map, the **breadcrumb** at the top (*World > Elwynn > Fargodeep Mine*) can be clicked, an interior with several floors has a **floor drop-down**, the list on the left opens any map, and a marker shows where the party is. The map **opens on the player's layer**: inside a cave, M opens the map of the cave. **Markers** (quest givers, services, entrances, gathering nodes, the party, your corpse, places you mark) sit at their real places on every map and on the mini map, with a legend, filters and a search box ([Markers](#markers) below). With **discovery** on, the places start unknown and the player discovers them: by entering a zone, by walking off the map fog, at viewpoints, with map items and through events ([Discovery](#discovery) below). **Quests** put their objectives on the maps, the player **follows** one objective (or a waypoint of their own) with a **route**, its distance on the screen and an optional **compass bar** ([Quests and routes](#quests-and-routes) below). With **fast travel** on, the party travels to the places it knows, freely or along a network of routes ([Fast travel](#fast-travel) below).
+The **world map** is a window the player opens (the **M** key, panel number 4) that shows the world from above with its **zones** laid over it. It has **layers**: the **World**, a **Region** (a zone of the ground with a map of its own) and an **Interior** (a building, a cave, a dungeon). Move the mouse over the map and the zone under it lights up with its name; click a zone that has a map of its own and the map **goes into it**, with the world around it darkened. **Back** goes up one map, the **breadcrumb** at the top (*World > Elwynn > Fargodeep Mine*) can be clicked, an interior with several floors has a **floor drop-down**, the list on the left opens any map, and a marker shows where the party is. The map **opens on the player's layer**: inside a cave, M opens the map of the cave. **Markers** (quest givers, services, entrances, gathering nodes, the party, your corpse, places you mark) sit at their real places on every map and on the mini map, with a legend, filters and a search box ([Markers](#markers) below). With **discovery** on, the places start unknown and the player discovers them: by entering a zone, by walking off the map fog, at viewpoints, with map items and through events ([Discovery](#discovery) below). **Quests** put their objectives on the maps, the player **follows** one objective (or a waypoint of their own) with a **route**, its distance on the screen and an optional **compass bar** ([Quests and routes](#quests-and-routes) below). With **fast travel** on, the party travels to the places it knows, freely or along a network of routes ([Fast travel](#fast-travel) below). The player can **zoom in** on the open map and move it, with a mouse or a gamepad ([Zoom, pan and the gamepad](#zoom-pan-and-the-gamepad) below), and choose how the maps look to them ([The player's map settings](#the-player-s-map-settings) below).
 
 It is a [UI panel](/basic/user-interface/ui-panels) (`WorldMapPanelUI`, the panel name `world_map`) in the `UIPanels` of the in-game interface, so it opens, closes and gets its mini menu button like the quest log. It costs nothing until the player opens it.
 
@@ -13,7 +13,8 @@ It is a [UI panel](/basic/user-interface/ui-panels) (`WorldMapPanelUI`, the pane
 | The **picture of each map** | The **Generate Zone Maps** button (below): a picture of every zone with a map of its own and the area it covers, files in the maps folder of the world, listed in `WorldData.zone_maps` |
 | Which zones **have a map** | The **Map** choice of each zone ([Layers](#layers-world-region-interior) below) |
 | The **zones** | Worked out from the world every time the map is opened, so a zone you painted a minute ago is on it: the **default zone** of the world fills everything, the zones **painted on the terrain** go over it, and the **zone volumes** go over those (the highest priority on top). The same order the game uses to say which zone the party is in |
-| The **names** | The name of each zone, in the middle of its ground. The default zone is "everywhere else" and gets no name on the map |
+| The **names** | The name of each zone, in the middle of its ground, moved aside when a marker stands there ([Labels](#labels) below). The default zone is "everywhere else" and gets no name on the map |
+| The **map labels** | Texts you write on the map yourself: a sea, a mountain range, "Here be dragons" ([Labels](#labels)) |
 | The **colours** | The colour of each zone ([Zones](/basic/world/zones)) |
 | The **party marker** | The position and the direction of the current player |
 | The **markers** | One list of markers for the world, kept by the game while the world is loaded ([Markers](#markers)) |
@@ -127,7 +128,7 @@ You do not add most markers by hand: the game makes them from what is in the wor
 |---|---|---|
 | **Quests** | An NPC or object that gives or takes a quest (its conversation offers or takes quests, or it has a Grant Quest interaction). It **changes with the quests**: a quest the player can take = `quest_available`, a quest taken and not finished = `quest_in_progress`, a quest ready to hand in = `quest_complete` (this one wins). Nothing when its quests are done. Off when **Quest markers** are off in the gameplay config. Also an entity or object the quest system marks as a quest target | `quest_available`, `quest_in_progress`, `quest_complete` |
 | **Services** | An NPC or object by what it offers: a **vendor** = `shop`, a **trainer** = `trainer`, a **crafting station** = the icon of its profession (by the name of its craft school: *Blacksmithing* = `blacksmith`; `blacksmith` when nothing matches), a **Show UI Panel** interaction by the panel's name (*mail* = `mailbox`, *bank* = `bank`, *inn*, *tavern* or *rest* = `inn`, *shop*, *vendor* or *store* = `shop`, *train* = `trainer`). A **Map icon** you choose wins | by role |
-| **Creatures** | Every NPC: its chosen **Map icon**; else an [entity tag](/basic/types-and-groups/entity-tags) shown on the map (its own picture); else a hostile one by its rank (`enemy_boss`, `enemy_elite`, `enemy_rare`) or `enemy_normal`, a friendly one `npc_friendly`, in the faction colours. Objects only when you give them a Map icon or a tag. **Dead** ones and ones in the **fog** (when the fog hides map markers) are not drawn | by faction and rank |
+| **Creatures** | Every NPC: its chosen **Map icon**; else an [entity tag](/basic/types-and-groups/entity-tags) shown on the map (its own picture); else a hostile one by its rank (`enemy_boss`, `enemy_elite`, `enemy_rare`) or `enemy_normal`, a friendly one `npc_friendly`, one that is neither `npc_neutral` (the same figure, hollow), in the faction colours. Objects only when you give them a Map icon or a tag. **Dead** ones and ones in the **fog** (when the fog hides map markers) are not drawn | by faction and rank |
 | **Gathering** | A gathering node, by the name of its craft school (*herb*, *plant*, *flower* = `node_herb`, *wood*, *lumber*, *log*, *tree* = `node_wood`, *fish* = `node_fish`, else `node_ore`). Not drawn while it is used up | `node_ore` and the others |
 | **Entrances** | Every **interior with a map of its own** gets an entrance on the map it is opened from (its region, or the world): at each rabbit hole that leads into it (its Map icon, else `door`), else in the middle of the interior. **Click it** on the world map to open the interior's map | `door` |
 | **Places** | A **MapMarker** node you place in the world scene (below): a town, a point of interest, a landmark | your choice |
@@ -402,6 +403,67 @@ What the player knows of the points and the routes unlocked by events is kept wi
 
 Nothing while nobody travels. The network is built when it is first asked for after a change (a point or a route), and every trip from a point is worked out in one pass when the travel list is opened: a network of 40 points and 80 routes takes about a millisecond for both, one of 200 points and 600 routes 3 to 5 ms to build and 3 to 6 ms to search.
 
+## Labels
+
+### The names of the zones
+
+Every zone shown on the open map has its name written on it. A name **keeps clear of the markers** and of the other names: when a marker stands in the middle of a zone its name moves a little up, down or to the side, the nearest free place first, and stays inside its zone if it can. When nothing is free it covers as little of the markers as possible; a name that would cover another name is left out (the bigger zone keeps its name). A name does not jump while creatures walk past it, and a name too long for the map is written over two lines. On a very full map, where placing every name takes more than a few milliseconds, the names move along with the map while the player drags or zooms it and are placed again once it rests. A zone the player has not discovered has no name; one only heard of has a faded one.
+
+How they look is in [Gameplay Config > General > Map Look](/basic/game-settings/gameplay-config#map-look). With the defaults they look as plain as they can: one size, level, in the middle of the zone. For a map that reads like an atlas turn on **Map names inside zones** (the name stands where the zone is widest: never in the bay of a zone shaped like a C), **Map names size by area** (big zones have big names), **Map names tilt** (the name of a long valley follows the valley) and choose a **font**, capitals and some **letter spacing**.
+
+### Map labels: texts of your own
+
+A **map label** is a text you put on the world map: the name of a sea, of a mountain range, of a battlefield. In the **Worlds** editor, under the map preview, **Map labels** lists those of the world.
+
+1. Press **Add label** and click the place on the picture. (**Place on the map** lets you click again; you can also drag a label on the picture.)
+2. Write its **text** (it can have several lines) and set how it looks. Every change is saved with the world.
+
+| Field | What it does | Default |
+|---|---|---|
+| **Text** | What is written. Translated like the names of the zones: the [localization](/basic/game-settings/localization) tables list it | |
+| **x**, **z** | Where the middle of the text is, in metres of the world | |
+| **Zone** | The zone it belongs to. It is hidden until the player discovers the zone, and a label of a zone inside an **interior** is drawn on the map of that interior. *None* = an outdoor text that is always shown | None |
+| **Shown on** (World, Region, Interior) | The layers it is written on | all |
+| **At least (m)**, **At most (m)** | Shown only while the map shows at least / at most this many metres: a small bay that appears when the player zooms in. `0` = no limit | `0`, `0` |
+| **Priority** | Which label keeps its place when two want the same one (the names of zones have 0) | `10` |
+| **May be moved** | It goes out of the way of markers like the name of a zone. Off: it stays exactly where you put it and the names go round it | off |
+| **Font**, **Size** | The font (*none* = the font of the zone names) and the size in pixels while the whole map is shown | none, `22` |
+| **Grows with the map** | It grows as the player zooms in, as if it were painted on the map. Off: the same size at every zoom | off |
+| **Angle** | Degrees, clockwise | `0` |
+| **Colour**, **Outline**, **Outline width** | The outline in pixels (`0` = none) | white, black, `4` |
+| **Letter spacing**, **Capitals** | More room between the letters (pixels); written in capitals | `0`, off |
+
+## Zoom, pan and the gamepad
+
+**Mouse.** The **wheel** zooms in and out at the mouse, and while the map is zoomed in a **drag** with the left or the middle button moves it. It stays inside the open map: zoomed out all the way the whole map is shown, and the closest zoom is **Map zoom most** (8 times). Zooming never opens another map: a **click** goes into a zone, **Back** goes out. Every click does what it does on the whole map; while the map is zoomed in a left click counts when the button comes **up**, so that a drag is not a click. Markers and labels that are only for closer zooms come up on the way in.
+
+**Gamepad.** The map has a cursor of its own, shown as soon as a stick or a button of the gamepad is used while the window is open and hidden when the mouse moves:
+
+| Button | What it does |
+|---|---|
+| **Left stick** | Moves the cursor. It is slower over a marker, and let go near one it goes onto it (the player can turn that off). Pushed against the edge of a zoomed map it takes the map along |
+| **D-pad** | Jumps to the next marker in that direction |
+| **Right stick** | Moves the map |
+| **Right / left trigger** | Zooms in / out |
+| **A** | A left click: into a zone or an entrance, closer to a group of markers, follow a waypoint, choose a travel point; pressed again on the travel point chosen it travels there |
+| **X** | A right click: put or take off a waypoint, follow a marker |
+| **B** | Back: the map above; on the world map the window closes |
+| **Shoulder buttons** | The floor below / above of an interior |
+
+The name of what is under the cursor is written beside it, and a line under the map says what the buttons do. These actions (`map_cursor_...`) are made by the toolkit: you do not have to add them to the **Input Map** (if you do, yours are used). **Game Settings > Settings > Keybinds** lists them with the other actions: tick the ones the player may rebind (to a key, a button, a stick or a trigger).
+
+While the window is open the gamepad works for the map only. A game that moves the character with the same stick has to stop doing so while a window is open.
+
+## The player's map settings
+
+In the settings menu, under **UI > Maps** ([Game Settings](/basic/game-settings/settings#ui)). They work at once, without opening the map again, and never show a thing the game turned off:
+
+- **Map icon size** and **Map text size** for the world map, the mini map, the compass and the markers on the screen.
+- **Map high contrast**: the picture of the map is darker and has little colour, the borders are thicker and light, zones not discovered are hatched, names stand on a dark plate and icons on a dark disc with a light edge. The mini map is darkened under its icons, and the compass is a solid dark bar.
+- **Map marker shapes**: what a marker is to the player without its colour: a **friendly** one stands on a circle, a **neutral** one on a square, a **hostile** one on a diamond (the legend says so too), and the routes of the travel network are **double lines**, so they are not taken for the route to the followed target (a solid line, dashed where there is no walkable path).
+- **Show compass**, **Show screen markers**, **Show route**: hide a part the game has. A part the game does not have is not in the menu.
+- **Map cursor snap**: the gamepad cursor goes onto markers.
+
 ## Settings of the window
 
 On the root node of the panel scene:
@@ -410,7 +472,7 @@ On the root node of the panel scene:
 |---|---|---|
 | **Zoom seconds** | How long the map takes to zoom into a zone | 0.35 |
 | **Zoom margin** | How much room is left round a region with no picture of its own (1.35 = a third more than its box) | 1.35 |
-| **Minimum view** | The smallest part of the map a zoom into such a region shows | 0.06 |
+| **Minimum view** | The smallest part of the map shown by a zoom into such a region, or into a group of markers. How close the **player** can zoom is [Map zoom most](/basic/game-settings/gameplay-config#map-look) | 0.06 |
 | **Interior cell** | The cell of the map of an interior, in metres | 1 |
 | **Marker refresh seconds** | How often the open map reads the markers (real seconds) | 0.1 |
 | **Highlight seconds** | How long a marker found by the search stays lit | 2 |
@@ -420,9 +482,9 @@ The panel options of every panel ([UI panels](/basic/user-interface/ui-panels#op
 
 ## Not built yet (the next steps)
 
-The map space, the pictures, the layers, the markers, discovery, quests and routes and fast travel are done. Next, in this order:
+The map space, the pictures, the layers, the markers, discovery, quests and routes, fast travel, labels, the player's map settings and the zoom are done. Next, in this order:
 
-- **Looks**: picture styles (parchment, painted), placed labels, overlays (live events among them).
+- **Looks**: picture styles (parchment, painted) and overlays (live events among them).
 - **A level above the worlds** (several world scenes on one picture, a galaxy): later, as an optional picture of your own.
 
 ## For developers
@@ -442,5 +504,9 @@ The map space, the pictures, the layers, the markers, discovery, quests and rout
 - **Quests and routes.** `MapNavigation` (`world_container.map_navigation`, or `MapNavigation.current`): `track_objective(quest, objective)` (objective 0 = the hand-in), `track_waypoint(id)`, `track_marker(marker)`, `toggle_marker`, `stop_tracking`, `get_target`, `get_target_marker`, `get_target_position`, `get_target_distance`, `get_target_label`; `add_waypoint(position, label, world, follow)`, `remove_waypoint`, `clear_waypoints`, `get_waypoints(world)`; `route` (a `MapRoute`: `kind`, `points`, `length`, `remaining_from`, `runs_in(interior)`; `MapRoute.compute(map, from, to)` on its own); the signals `target_changed`, `waypoints_changed`, `route_changed`, `waypoint_reached`; `to_save_data` / `from_save_data` / `reset`. Where an objective is: `QuestMapLocator.places_of(objective, hub, registry)` (its `QuestMapPlace`, or worked out from the trigger); the markers come from `ObjectiveMarkerSource` (`markers_of(quest, objective)`) and `WaypointMarkerSource`. The HUD parts are `CompassUI` and `ScreenMarkersUI`.
 
 - **Fast travel.** `FastTravel` (`world_container.fast_travel`, or `FastTravel.current`): `destinations()` (each a Dictionary with its `key`, `mode`, `costs`, `minutes`, `legs` and a `blocker`: why not now), `destination_of(key)`, `travel(destination, check, pay)`, `travel_to_point(world, id)`, `start_blocker(mode)`, `blocker_of(destination)`, `point_here()`, `points_of(world)`, `get_point(world, id)`, `is_point_known`, `set_point_known`, `is_route_known`, `set_route_unlocked`, `get_network()` (a `TravelNetwork`: `plans_from(point key, pick, multi_stop)`, `plan(from, to)`), `cooldown_left`, `start_cooldown`, `cancel_trip()` (lets a trip go: the party stays where it is); the signals `travel_started`, `travel_finished` (`destination["arrived"]` is false when the trip ended on the way), `network_changed`; `to_save_data` / `from_save_data` / `reset`. The data: `TravelPointData` (`WorldData.travel_points`, written by `WorldScene.sync_travel_points()` on save), `TravelRoute` (`WorldData.travel_routes`). A ride is a `TravelRide` (`begin(rider, path, speed, start_at, mount)`). `WorldMapPanelUI.request_travel()` opens the next window in travel mode; `set_travel_mode(on)`, `select_travel(key)`, `travel_to_selected()`.
+
+- **Labels.** `MapLabel` (`WorldData.map_labels`, `get_map_label(id)`, `make_map_label_id()`) is the data; `WorldMapView.set_map_labels(list)` gives them to a view of your own. `WorldMapLabels` places and draws every text: give it entries and a function from the world to the screen and it works on any map. `ZoneMap.name_place_of(zone)` is the place of a zone farthest from its border, with the room there and the zone's long way. The layout is made again only when the part shown, a marker or a text changed.
+- **Zoom and pan.** `WorldMapView.zoom_at(point, factor)`, `pan_by(pixels)`, `get_zoom()`, `is_zoomed_in()`, the signal `view_moved`; `open_rect` is the part of the world they stay inside (empty = no zoom). `click_at(point, button)` and `hover_at(point)` are the mouse for code. `WorldMapCursor` is the gamepad cursor (`setup(view)`, its signals `select_pressed`, `waypoint_pressed`, `back_pressed`, `floor_asked`); `WorldMapCursor.ACTIONS` has its actions and their buttons.
+- **The player's map settings.** `MapLook` answers them (`icon_scale()`, `font_size(size)`, `high_contrast()`, `marker_shapes()`, `route_shown()` ...): ask it in a map of your own and it follows the settings live. `MapMarkerInfo.get_relation()` is what a marker is to the player; `MapMarkerDraw.draw_icon(..., relation)` draws the shape behind it.
 
 Related: [Zones](/basic/world/zones), [UI panels](/basic/user-interface/ui-panels), [Worlds](/basic/world/worlds#map-preview).

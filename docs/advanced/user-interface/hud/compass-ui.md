@@ -8,7 +8,7 @@ The compass bar (World map M4): a bar at the top of the screen that turns with t
 
 ## Description
 
-Cost: the markers near the player are read `refresh_seconds` apart (the cells of the marker grid round the player, at most `max_markers` kept, the nearest); every frame only their place on the bar is worked out again from the camera (a few angles). Gameplay Config &gt; Compass turns it on (off by default); the game's HUD gets one made in code when the HUD scene has none.
+Cost: the markers near the player are read `refresh_seconds` apart (the cells of the marker grid round the player, at most `max_markers` kept, the nearest); every frame only their place on the bar is worked out again from the camera (a few angles). Gameplay Config &gt; Compass turns it on (off by default); the game's HUD gets one made in code when the HUD scene has none. The player can hide it (Show Compass) and chooses the size of its icons and text, shapes behind markers and high contrast (a solid dark bar with light ticks and an edge; MapLook).
 
 ## Properties
 

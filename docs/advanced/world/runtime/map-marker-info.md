@@ -58,6 +58,7 @@ A marker that follows a node (`node`) takes the position of the node while the n
 | `Vector2` | [ground](#method-ground)() |
 | `bool` | [is_live](#method-is-live)() |
 | `State` | [get_state](#method-get-state)() |
+| `StringName` | [get_relation](#method-get-relation)() |
 | `bool` | [is_discoverable](#method-is-discoverable)() |
 | `bool` | [is_shown](#method-is-shown)() |
 | `bool` | [shows_on_layer](#method-shows-on-layer)( `layer_kind: int, view_width: float` ) |
@@ -89,6 +90,9 @@ How the player comes to know a marker when discovery is on (MapDiscovery; with d
 - `int` **LAYER_REGION** = `2`
 - `int` **LAYER_INTERIOR** = `4`
 - `int` **LAYER_ALL** = `7`
+- `StringName` **FRIENDLY** = `&"friendly"` - What a creature or an object is to the player (`data["relation"]`, get_relation): the colour of its icon says it, and the shape behind it with Map Marker Shapes
+- `StringName` **NEUTRAL** = `&"neutral"`
+- `StringName` **HOSTILE** = `&"hostile"`
 
 ## Variable descriptions
 
@@ -249,6 +253,10 @@ Does it follow a node that is still there?
 ### State get_state() {#method-get-state}
 
 How it is drawn: the lesser of what its source says (`state`) and what the player knows (`known`). Hidden by either is hidden; Heard of by discovery is Heard of; Cleared by either is Cleared
+
+### StringName get_relation() {#method-get-relation}
+
+What it is to the player (FRIENDLY, NEUTRAL or HOSTILE), when its colour says so; empty for a marker whose colour says nothing about that (a shop, a quest)
 
 ### bool is_discoverable() {#method-is-discoverable}
 

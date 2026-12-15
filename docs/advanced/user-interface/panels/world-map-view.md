@@ -16,6 +16,8 @@ The map itself, for the world map window: the picture of the world with the zone
 
 **Fast travel** (M5): a left click on a travel point asks the window to travel there (`travel_point_clicked`, when `travel_clicks`); in travel mode the window gives the routes of the network between known points (`set_travel_lines`: a line each, the trip chosen brighter, an arrow on a one-way route) and the place chosen (`travel_target`: a ring).
 
+**The player's map settings** (M6, MapLook): the size of icons and text, whether the route is drawn, high contrast (a calm dark picture, thick light borders, dark plates behind names and icons) and shapes (what a marker is to the player as a circle, square or diamond; travel routes as double lines). They are read when the map is drawn; the window calls `refresh_look` while it is open, which draws the map again only when one of them changed.
+
 ## Variables
 
 | | | |
@@ -31,6 +33,9 @@ The map itself, for the world map window: the picture of the world with the zone
 | `int` | [focus_zone](#var-focus-zone) | `0:` |
 | `int` | [hover_zone](#var-hover-zone) | `0` |
 | `bool` | [show_names](#var-show-names) | `true` |
+| `WorldMapLabels` | [labels](#var-labels) | `WorldMapLabels.new()` |
+| `int` | [layer_kind](#var-layer-kind) | `WorldMapLayers.Kind.WORLD` |
+| `Rect2` | [open_rect](#var-open-rect) | `Rect2()` |
 | `Variant` | [party_position](#var-party-position) | `null` |
 | `Vector2` | [party_facing](#var-party-facing) | `Vector2(0.0, -1.0)` |
 | `float` | [marker_size](#var-marker-size) | `22.0` |
@@ -70,6 +75,8 @@ The map itself, for the world map window: the picture of the world with the zone
 | `void` | [set_objective_zones](#method-set-objective-zones)( `ids: Array` ) |
 | `void` | [set_route](#method-set-route)( `runs: Array[PackedVector2Array], straight: bool = false` ) |
 | `void` | [refresh_party](#method-refresh-party)() |
+| `float` | [icon_side](#method-icon-side)() |
+| `bool` | [refresh_look](#method-refresh-look)() |
 | `void` | [set_markers](#method-set-markers)( `shown: Array, tracked: Array = []` ) |
 | `void` | [layout_markers](#method-layout-markers)() |
 | `Array[Dictionary]` | [get_marker_groups](#method-get-marker-groups)() |
@@ -77,6 +84,19 @@ The map itself, for the world map window: the picture of the world with the zone
 | `Dictionary` | [group_at](#method-group-at)( `local_position: Vector2` ) |
 | `Rect2` | [group_world_rect](#method-group-world-rect)( `group: Dictionary` ) |
 | `int` | [target_zone_at](#method-target-zone-at)( `local_position: Vector2` ) |
+| `void` | [stop_drag](#method-stop-drag)() |
+| `bool` | [is_dragging](#method-is-dragging)() |
+| `bool` | [click_at](#method-click-at)( `local_position: Vector2, button: MouseButton = MOUSE_BUTTON_LEFT` ) |
+| `void` | [hover_at](#method-hover-at)( `local_position: Vector2` ) |
+| `void` | [clear_hover](#method-clear-hover)() |
+| `bool` | [can_zoom](#method-can-zoom)() |
+| `bool` | [is_zoomed_in](#method-is-zoomed-in)() |
+| `float` | [get_zoom](#method-get-zoom)() |
+| `bool` | [zoom_at](#method-zoom-at)( `local_position: Vector2, factor: float` ) |
+| `bool` | [pan_by](#method-pan-by)( `pixels: Vector2` ) |
+| `void` | [set_map_labels](#method-set-map-labels)( `list: Array[MapLabel]` ) |
+| `void` | [refresh_labels](#method-refresh-labels)() |
+| `bool` | [is_route_drawn](#method-is-route-drawn)() |
 | `void` | [set_travel_lines](#method-set-travel-lines)( `lines: Array[Dictionary], target: Variant = null` ) |
 
 ## Signals
@@ -113,9 +133,15 @@ A left click on a waypoint (to follow it)
 
 A left click on a travel point (to travel there; only with `travel_clicks`)
 
+### view_moved() {#signal-view-moved}
+
+The player zoomed or moved the map
+
 ## Constants
 
 - `Shader` **SHADER** = `preload("res://addons/chroniclenode/assets/shaders/world_map.gdshader")`
+- `float` **ZOOM_STEP** = `1.25` - How much closer one step of the mouse wheel goes
+- `float` **DRAG_START** = `5.0` - How far the mouse moves with the button down before it is a drag and not a click (pixels)
 
 ## Variable descriptions
 
@@ -161,7 +187,19 @@ The zone the mouse is over, as the window treats it: the zone that lights up and
 
 ### bool show_names = true {#var-show-names}
 
-Draw the names of the zones
+Draw the names of the zones and the map labels
+
+### WorldMapLabels labels = WorldMapLabels.new() {#var-labels}
+
+The texts on the map: the names of the zones and the map labels, where they were put
+
+### int layer_kind = WorldMapLayers.Kind.WORLD {#var-layer-kind}
+
+The kind of layer the open map is (WorldMapLayers.Kind; the window gives it): which map labels are for it
+
+### Rect2 open_rect = Rect2() {#var-open-rect}
+
+The part of the world (x, z) the open map shows when it is not zoomed in (the window gives it): a text that grows with the map has its own size then
 
 ### Variant party_position = null {#var-party-position}
 
@@ -173,7 +211,7 @@ Where the party is (x, y, z in the world), or null; and the way it faces (a dire
 
 ### float marker_size = 22.0 {#var-marker-size}
 
-The side of a marker's icon (pixels)
+The side of a marker's icon (pixels; `icon_side` is the side in the player's icon size)
 
 ### float group_radius = 18.0 {#var-group-radius}
 
@@ -301,6 +339,14 @@ Gives the route to draw: runs of points of the ground, straight or walkable
 
 Draws the marker of the party again (it moved)
 
+### float icon_side() {#method-icon-side}
+
+The side an icon is drawn with: marker_size in the player's icon size
+
+### bool refresh_look() {#method-refresh-look}
+
+The player's map settings changed? Then the map is drawn again with them (the window asks while it is open). True when they did
+
 ### void set_markers( shown: Array, tracked: Array = [] ) {#method-set-markers}
 
 Gives the markers to draw (those of the open map) and the tracked ones (wherever they are)
@@ -328,6 +374,58 @@ The part of the world (x, z) the markers of a group cover, with room round it
 ### int target_zone_at( local_position: Vector2 ) {#method-target-zone-at}
 
 Which zone the mouse means, for a zone found at a place: in the world view the top zone of the place (its sub-zones come when it is opened); inside a zone the sub-zone of it that holds the place (or the zone itself on its own ground); 0 outside of everything
+
+### void stop_drag() {#method-stop-drag}
+
+Lets go of the map (the button came up, the window closed)
+
+### bool is_dragging() {#method-is-dragging}
+
+Is the map being dragged?
+
+### bool click_at( local_position: Vector2, button: MouseButton = MOUSE_BUTTON_LEFT ) {#method-click-at}
+
+A click at a point of this control: on a marker, on a zone (left), on the ground (right: a waypoint). True when it was for something
+
+### void hover_at( local_position: Vector2 ) {#method-hover-at}
+
+The mouse (or the gamepad cursor) is over a point of this control: the zone and the marker there light up
+
+### void clear_hover() {#method-clear-hover}
+
+Nothing is under the mouse
+
+### bool can_zoom() {#method-can-zoom}
+
+Can the player zoom and move this map (Gameplay Config &gt; Map Look; the window gave the part the open map shows)?
+
+### bool is_zoomed_in() {#method-is-zoomed-in}
+
+Is a part of the open map shown, so there is something to drag?
+
+### float get_zoom() {#method-get-zoom}
+
+How many times closer than the whole open map it is shown now (1 = all of it)
+
+### bool zoom_at( local_position: Vector2, factor: float ) {#method-zoom-at}
+
+Shows the map `factor` times closer (below 1: farther) with the place under a point of this control staying where it is, inside the open map and no closer than Map zoom most. The whole map when it is zoomed out all the way. True when the map moved
+
+### bool pan_by( pixels: Vector2 ) {#method-pan-by}
+
+Moves the map by pixels of this control (to the right: what lies to the left comes in), not past the edge of the open map. True when it moved
+
+### void set_map_labels( list: Array[MapLabel] ) {#method-set-map-labels}
+
+Gives the map labels of the world (WorldData.map_labels)
+
+### void refresh_labels() {#method-refresh-labels}
+
+Brings the texts of the map up to date: which there are (the open map, what the player knows, the language, the settings, the zoom) and where they stand (the markers, the part shown). Does nothing while nothing changed. Drawing the map does this; a check calls it
+
+### bool is_route_drawn() {#method-is-route-drawn}
+
+Is there a route to draw (one was given and the player wants it)?
 
 ### void set_travel_lines( lines: Array[Dictionary], target: Variant = null ) {#method-set-travel-lines}
 

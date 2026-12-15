@@ -32,6 +32,7 @@ Pure data storage for world information Contains only world metadata, spawn poin
 | `DiscoveryRule` | [map_fog](#prop-map-fog) | `DiscoveryRule.AS_PROJECT` |
 | `Array[TravelPointData]` | [travel_points](#prop-travel-points) | `[]` |
 | `Array[TravelRoute]` | [travel_routes](#prop-travel-routes) | `[]` |
+| `Array[MapLabel]` | [map_labels](#prop-map-labels) | `[]` |
 | `Texture` | [loading_screen_texture_override](#prop-loading-screen-texture-override) |  |
 | `SoundSource` | [music_source](#prop-music-source) |  |
 | `SoundSource` | [combat_source](#prop-combat-source) |  |
@@ -92,6 +93,8 @@ Pure data storage for world information Contains only world metadata, spawn poin
 | `PackedStringArray` | [get_travel_point_ids](#method-get-travel-point-ids)() |
 | `TravelRoute` | [get_travel_route](#method-get-travel-route)( `route_id: String` ) |
 | `String` | [make_travel_route_id](#method-make-travel-route-id)() |
+| `MapLabel` | [get_map_label](#method-get-map-label)( `label_id: String` ) |
+| `String` | [make_map_label_id](#method-make-map-label-id)() |
 
 ## Enumerations
 
@@ -201,6 +204,10 @@ The travel points of this world (World map M5): written from its TravelPoint nod
 ### Array[TravelRoute] travel_routes = [] {#prop-travel-routes}
 
 The routes of the travel network that start at a point of this world (World map M5): the other end can be in another world. Set in the Worlds editor &gt; Travel
+
+### Array[MapLabel] map_labels = [] {#prop-map-labels}
+
+The labels written on the map of this world (World map M6): the names of seas and mountains, texts on a hand-drawn map. Made and placed in the Worlds editor &gt; Map labels
 
 ### Texture loading_screen_texture_override {#prop-loading-screen-texture-override}
 
@@ -433,4 +440,12 @@ A route of this world by its id (null when there is none)
 ### String make_travel_route_id() {#method-make-travel-route-id}
 
 A route id not used in this world yet ("route_1", "route_2" ...)
+
+### MapLabel get_map_label( label_id: String ) {#method-get-map-label}
+
+A map label of this world by its id (null when there is none)
+
+### String make_map_label_id() {#method-make-map-label-id}
+
+A map label id not used in this world yet ("label_1", "label_2" ...). One that was taken out is not given again while a later one is there, so its translation does not land on another label
 

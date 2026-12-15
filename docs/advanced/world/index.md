@@ -75,6 +75,7 @@ The registry hooks the party for the [NPC level scaling](/advanced/entities/) ru
 <!-- classes:world/world-data -->
 | Class | What it is |
 |---|---|
+| [MapLabel](/advanced/world/world-data/map-label) | A text written on the map of a world (World map M6): the name of a sea, a mountain range, a warning on a hand-drawn map. |
 | [ShelterPreset](/advanced/world/world-data/shelter-preset) | The settings of a shelter volume that make it a wooden cabin, a cave or a tent: how much of the weather it keeps off, whether it stops the exposed effects, the audio profile and the weather sounds. |
 | [ShelterProfile](/advanced/world/world-data/shelter-profile) | What a kind of shelter does (a wooden cabin, a cave, a tent, a stone hall): how much of the weather it keeps off, what it does to the sound and which sound plays inside for each kind of weather. |
 | [ShelterWeatherSound](/advanced/world/world-data/shelter-weather-sound) | One line of the weather sounds of a shelter: for a kind of weather (rain, snow, wind ...) the track that plays while the camera is inside and that weather is on. |
@@ -145,6 +146,7 @@ The registry hooks the party for the [NPC level scaling](/advanced/entities/) ru
 | [Light](/advanced/world/runtime/light) | LightEffect manages light sources and associated audio effects in the game world. |
 | [MapDiscovery](/advanced/world/runtime/map-discovery) | What the player knows of the maps (M3, discovery): which zones are discovered, what is known of the placed markers and the entrances, and the map fog of each world. |
 | [MapFog](/advanced/world/runtime/map-fog) | The fog of the world map (M3, discovery): which parts of a world the player has explored, as a grid of cells over the one map space of the world (the minimap square: x and z in metres). |
+| [MapLook](/advanced/world/runtime/map-look) | What the player asks of the look of the maps (settings &gt; UI &gt; Maps), read by everything that draws markers: the world map (WorldMapView), the mini map (MiniMapMarkers), the compass (CompassUI) and the markers on screen (ScreenMarkersUI). |
 | [MapMarker](/advanced/world/runtime/map-marker) | A marker placed in a world by hand: an icon of the map icon catalog with a name, at the place of this node, on the mini map and the world map (a town, a point of interest, a graveyard, a mailbox, a hint, a cave mouth). |
 | [MapMarkerDraw](/advanced/world/runtime/map-marker-draw) | How map markers are drawn, the same on the mini map and the world map: the icon in its colour and its state (Heard of = faded with a dotted ring, Cleared = greyed with a tick), one icon per thing (the highest priority of the markers of one node), groups of markers that crowd together, and the arrow on the edge for a tracked marker that is off the map. |
 | [MapMarkerFilters](/advanced/world/runtime/map-marker-filters) | The kinds of map marker the player has turned off in the world map window (its legend: a tick per kind). |
