@@ -518,6 +518,10 @@ The entity gathered from a gathering node
 
 Level progression signals - Player-specific
 
+### entity_level_changed( entity: Entity, old_level: int, new_level: int ) {#signal-entity-level-changed}
+
+Emitted on every change of the level, up or down, also by a load or a level set outright (entity_leveled_up is only for a level gained)
+
 ### pointer_over_changed( target: Variant, over: bool ) {#signal-pointer-over-changed}
 
 Emitted when the pointer starts or stops being over this (its body or its nameplate): what the entity tooltip follows
@@ -1088,7 +1092,7 @@ Puts the effects of the types the entity has on it, and takes off the ones of th
 
 ### void restore_lasting_effects() {#method-restore-lasting-effects}
 
-Puts the effects back that the entity always has and that a load or a death took off: those of its passive abilities and of its types. The ones that still run stay as they are, so it can be called at any time and never gives an effect twice. (Gear gives its effects by itself when a load puts it on.)
+Puts the effects back that the entity always has and that a load or a death took off: those of its passive abilities, of its types and of its worn gear (its effects, gems, enchants, set and armor class bonuses; not of a piece that is switched off or broken). The ones that still run stay as they are, so it can be called at any time and never gives an effect twice
 
 ### Dictionary entity_tags_to_save() {#method-entity-tags-to-save}
 

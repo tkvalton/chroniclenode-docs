@@ -38,6 +38,10 @@ Comprehensive tooltip for all item types with vendor context support Now support
 | `bool` | [is_showing_instance_data](#method-is-showing-instance-data)() |
 | `void` | [set_item](#method-set-item)( `item_instance: ItemInstance, item_definition: ItemDefinition, context: String = "inventory", vendor_data: Dictionary = {}` ) |
 
+## Constants
+
+- `Color` **SWITCHED_OFF_COLOR** = `Color.RED` - The colour of the line of a worn item that is switched off (its wearer no longer meets its requirements)
+
 ## Property descriptions
 
 ### PackedScene socket_slot_scene {#prop-socket-slot-scene}

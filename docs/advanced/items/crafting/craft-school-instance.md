@@ -96,6 +96,10 @@ Emitted when the skill level changes: the old and the new level.
 
 Emitted when the school gains experience.
 
+### recipes_changed( recipe_id: int, known: bool ) {#signal-recipes-changed}
+
+Emitted when a recipe is learned (true) or forgotten (false)
+
 ## Variable descriptions
 
 ### CraftSchoolDefinition definition = null {#var-definition}

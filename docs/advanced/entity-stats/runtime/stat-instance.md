@@ -32,6 +32,7 @@ StatInstance with effect application logic removed for cached query system
 | `void` | [modify_multiplier](#method-modify-multiplier)( `amount: float` ) |
 | `void` | [set_multiplier](#method-set-multiplier)( `new_multiplier: float` ) |
 | `float` | [get_total](#method-get-total)() |
+| `float` | [get_total_without](#method-get-total-without)( `bonus_part: float, multiplier_part: float` ) |
 | `Array[StatEffect]` | [get_effects_by_type](#method-get-effects-by-type)( `effect_type: StatEffect.EffectType` ) |
 | `Array[StatEffect]` | [get_all_effects](#method-get-all-effects)() |
 | `Array` | [get_pool_restoration_effects](#method-get-pool-restoration-effects)( `trigger_type: String` ) |
@@ -119,6 +120,10 @@ Sets the multiplier outright
 ### float get_total() {#method-get-total}
 
 The value of the stat: `(base + growth + bonus) x multiplier`, kept between the minimum and the maximum of the definition and rounded as it says. 0 while the stat is inactive
+
+### float get_total_without( bonus_part: float, multiplier_part: float ) {#method-get-total-without}
+
+The value the stat would have without part of its bonus and of its multiplier (what one source gives it): the worn gear rule leaves out what an item gives itself
 
 ### Array[StatEffect] get_effects_by_type( effect_type: StatEffect.EffectType ) {#method-get-effects-by-type}
 

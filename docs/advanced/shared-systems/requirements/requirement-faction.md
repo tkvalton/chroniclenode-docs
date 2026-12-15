@@ -19,6 +19,7 @@ Requires entity to have a minimum reputation with a faction
 | | |
 |---|---|
 | `bool` | [check](#method-check)( `entity: Entity` ) |
+| `Array[String]` | [get_watched_changes](#method-get-watched-changes)() |
 | `Array[Dictionary]` | [validate](#method-validate)() |
 | `String` | [get_failure_message](#method-get-failure-message)( `entity: Entity` ) |
 | `String` | [get_summary](#method-get-summary)() |
@@ -42,6 +43,10 @@ Named reputation level (e.g., "Friendly", "Allied")
 ### bool check( entity: Entity ) {#method-check}
 
 Does the entity meet the requirement?
+
+### Array[String] get_watched_changes() {#method-get-watched-changes}
+
+The reputation of the character's faction changes it
 
 ### Array[Dictionary] validate() {#method-validate}
 

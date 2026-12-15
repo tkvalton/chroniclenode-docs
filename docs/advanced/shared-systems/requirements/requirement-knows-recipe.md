@@ -17,6 +17,7 @@ Needs the character to know a crafting recipe (learned, or given by the professi
 | | |
 |---|---|
 | `bool` | [check](#method-check)( `entity: Entity` ) |
+| `Array[String]` | [get_watched_changes](#method-get-watched-changes)() |
 | `String` | [get_failure_message](#method-get-failure-message)( `_entity: Entity` ) |
 | `String` | [get_summary](#method-get-summary)() |
 | `Array[Dictionary]` | [validate](#method-validate)() |
@@ -32,6 +33,10 @@ The recipe
 ### bool check( entity: Entity ) {#method-check}
 
 Does the entity meet the requirement?
+
+### Array[String] get_watched_changes() {#method-get-watched-changes}
+
+Learning or forgetting a recipe changes it (a profession or a specialization can give recipes too)
 
 ### String get_failure_message( _entity: Entity ) {#method-get-failure-message}
 

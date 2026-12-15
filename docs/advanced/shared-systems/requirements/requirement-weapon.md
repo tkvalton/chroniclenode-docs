@@ -18,6 +18,7 @@ Requires entity to have specific weapon types equipped
 | | |
 |---|---|
 | `bool` | [check](#method-check)( `entity: Entity` ) |
+| `Array[String]` | [get_watched_changes](#method-get-watched-changes)() |
 | `Array[Dictionary]` | [validate](#method-validate)() |
 | `String` | [get_failure_message](#method-get-failure-message)( `entity: Entity` ) |
 | `String` | [get_summary](#method-get-summary)() |
@@ -39,6 +40,10 @@ Required weapon type IDs - entity must have one of these equipped
 ### bool check( entity: Entity ) {#method-check}
 
 Does the entity meet the requirement?
+
+### Array[String] get_watched_changes() {#method-get-watched-changes}
+
+What is worn changes it. (Being disarmed too, which no signal tells: it is asked again with the next change of what is worn)
 
 ### Array[Dictionary] validate() {#method-validate}
 

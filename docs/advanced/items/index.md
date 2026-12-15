@@ -124,6 +124,7 @@ Instances save the stack, charges, cooldowns, enchantments with their remaining 
 | [DroppedItem](/advanced/items/runtime/dropped-item) | An item (or a pile of a currency) that lies in the world, where a character can pick it up. |
 | [EquipmentInventoryComponent](/advanced/items/runtime/equipment-inventory-component) | Equipment signals for Entity to connect to Emitted when stat bonuses are applied/removed from equipment |
 | [EquipmentSlotInstance](/advanced/items/runtime/equipment-slot-instance) | Equipment slot for single-item equipment storage |
+| [GearRequirements](/advanced/items/runtime/gear-requirements) | The rule Switch Off Unmet Gear (Gameplay Config &gt; Items &amp; Inventory &gt; Equipment Requirements) for the worn gear of one player: a worn item whose requirements the player no longer meets is switched off (it stays worn and keeps its look, and gives nothing: EquipmentInventoryComponent.set_item_switched_off), and it is switched on again, with everything it gives, when they are met again. |
 | [InventoryComponent](/advanced/items/runtime/inventory-component) | Universal inventory system for storing item instances and currency |
 | [InventorySlotInstance](/advanced/items/runtime/inventory-slot-instance) | Inventory slot with full stacking support and item management |
 | [ItemInstance](/advanced/items/runtime/item-instance) | Runtime instance of an item that references an ItemDefinition for configuration Handles individual item state, modifications, effects, and socket management |

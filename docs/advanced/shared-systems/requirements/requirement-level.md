@@ -26,6 +26,7 @@ Requires the entity to be at or above a level, and optionally at or below anothe
 | `bool` | [check](#method-check)( `entity: Entity` ) |
 | `String` | [get_failure_message](#method-get-failure-message)( `entity: Entity` ) |
 | `String` | [get_summary](#method-get-summary)() |
+| `Array[String]` | [get_watched_changes](#method-get-watched-changes)() |
 | `Array[Dictionary]` | [validate](#method-validate)() |
 | `void` | [connect_to_entity_signals](#method-connect-to-entity-signals)( `entity: Entity` ) |
 | `void` | [disconnect_from_entity_signals](#method-disconnect-from-entity-signals)( `entity: Entity` ) |
@@ -77,6 +78,10 @@ The reason shown when the entity does not meet the requirement.
 ### String get_summary() {#method-get-summary}
 
 A short text about the requirement and its settings.
+
+### Array[String] get_watched_changes() {#method-get-watched-changes}
+
+The level changes it (up, or down for a maximum)
 
 ### Array[Dictionary] validate() {#method-validate}
 

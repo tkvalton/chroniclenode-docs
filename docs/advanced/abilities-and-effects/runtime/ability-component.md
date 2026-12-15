@@ -96,6 +96,10 @@ Emitted when the entity learns an ability: the instance and its type (active or 
 
 Emitted when the entity loses an ability: the instance and its type.
 
+### ability_rank_changed( ability_instance: AbilityInstance, old_rank: int, new_rank: int ) {#signal-ability-rank-changed}
+
+Emitted when the rank of an active or passive ability of the entity changes (AbilityInstance.rank_changed of every one of them)
+
 ## Variable descriptions
 
 ### Entity user = null {#var-user}

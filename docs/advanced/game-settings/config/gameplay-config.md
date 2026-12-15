@@ -173,6 +173,7 @@ Configuration for gameplay rules and mechanics
 | `bool` | [durability_one_piece_per_hit](#prop-durability-one-piece-per-hit) | `false` |
 | `BrokenBehavior` | [durability_broken_behavior](#prop-durability-broken-behavior) | `BrokenBehavior.NO_EFFECT` |
 | `float` | [durability_repair_cost_multiplier](#prop-durability-repair-cost-multiplier) | `0.25` |
+| `bool` | [switch_off_unmet_gear](#prop-switch-off-unmet-gear) | `false` |
 | `InventoryStyle` | [character_inventory_style](#prop-character-inventory-style) | `InventoryStyle.new()` |
 | `InventoryStyle` | [container_inventory_style](#prop-container-inventory-style) | `InventoryStyle.new()` |
 | `CalculationFormula` | [item_budget_formula](#prop-item-budget-formula) |  |
@@ -1293,6 +1294,12 @@ What a piece of equipment that reaches 0 durability does
 ### float durability_repair_cost_multiplier = 0.25 {#prop-durability-repair-cost-multiplier}
 
 What a vendor charges to repair: the vendor value of the item times the share that is missing times this
+
+*Equipment Requirements*
+
+### bool switch_off_unmet_gear = false {#prop-switch-off-unmet-gear}
+
+On: a worn item whose requirements its wearer no longer meets (an update raised them, or a level, stat, faction standing, proficiency, skill or recipe was lost) is switched off. It stays worn and keeps its look but gives nothing: no stats or effects, no set or armor class count, no enchants or gems, no abilities, no basic attack. It is shown in red with the reason, and switches on again as soon as the wearer meets the requirements. Checked only when something its requirements ask about changes, and once at the end of a load. Players only. Off: worn gear always gives what it gives. Equipping an item still needs its requirements either way
 
 *Inventory Styles*
 

@@ -19,11 +19,18 @@ Requires entity to have a minimum value in a specific stat
 | | |
 |---|---|
 | `bool` | [check](#method-check)( `entity: Entity` ) |
+| `bool` | [check_in_context](#method-check-in-context)( `entity: Entity, context: Dictionary` ) |
+| `String` | [get_failure_message_in_context](#method-get-failure-message-in-context)( `entity: Entity, context: Dictionary` ) |
+| `Array[String]` | [get_watched_changes](#method-get-watched-changes)() |
 | `String` | [get_failure_message](#method-get-failure-message)( `entity: Entity` ) |
 | `String` | [get_summary](#method-get-summary)() |
 | `Array[Dictionary]` | [validate](#method-validate)() |
 | `void` | [connect_to_entity_signals](#method-connect-to-entity-signals)( `entity: Entity` ) |
 | `void` | [disconnect_from_entity_signals](#method-disconnect-from-entity-signals)( `entity: Entity` ) |
+
+## Constants
+
+- `String` **OWN_STATS_KEY** = `"own_stats"` - The key of a context that holds what the item the requirement guards adds to the stats itself: &#123;stat_id: &#123;"bonus": float, "multiplier": float&#125;&#125; (EquipmentInventoryComponent.get_own_stat_contributions). That share is left out, so an item never meets its own requirement with what it gives
 
 ## Property descriptions
 
@@ -44,6 +51,18 @@ If true, check base stat; if false, check modified stat
 ### bool check( entity: Entity ) {#method-check}
 
 Does the entity meet the requirement?
+
+### bool check_in_context( entity: Entity, context: Dictionary ) {#method-check-in-context}
+
+The same check without what the guarded item adds to the stat itself (OWN_STATS_KEY in the context)
+
+### String get_failure_message_in_context( entity: Entity, context: Dictionary ) {#method-get-failure-message-in-context}
+
+The reason shown, with the value the check used
+
+### Array[String] get_watched_changes() {#method-get-watched-changes}
+
+One stat changes it
 
 ### String get_failure_message( entity: Entity ) {#method-get-failure-message}
 

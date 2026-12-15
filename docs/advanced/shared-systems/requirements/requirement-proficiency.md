@@ -19,6 +19,7 @@ Requires a level in a proficiency (swords, heavy armor, lockpicking): "needs Pla
 | | |
 |---|---|
 | `bool` | [check](#method-check)( `entity: Entity` ) |
+| `Array[String]` | [get_watched_changes](#method-get-watched-changes)() |
 | `String` | [get_failure_message](#method-get-failure-message)( `entity: Entity` ) |
 | `String` | [get_summary](#method-get-summary)() |
 | `void` | [connect_to_entity_signals](#method-connect-to-entity-signals)( `entity: Entity` ) |
@@ -44,6 +45,10 @@ The tier the entity needs to be in, a number from 0 (0 = any tier)
 ### bool check( entity: Entity ) {#method-check}
 
 Does the entity meet the requirement?
+
+### Array[String] get_watched_changes() {#method-get-watched-changes}
+
+The proficiencies of the character change it
 
 ### String get_failure_message( entity: Entity ) {#method-get-failure-message}
 

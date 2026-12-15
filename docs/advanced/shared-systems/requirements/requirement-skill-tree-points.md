@@ -19,6 +19,7 @@ Needs a number of points spent in a skill tree of the player (and optionally not
 | | |
 |---|---|
 | `bool` | [check](#method-check)( `entity: Entity` ) |
+| `Array[String]` | [get_watched_changes](#method-get-watched-changes)() |
 | `String` | [get_failure_message](#method-get-failure-message)( `entity: Entity` ) |
 | `String` | [get_summary](#method-get-summary)() |
 | `Array[Dictionary]` | [validate](#method-validate)() |
@@ -42,6 +43,10 @@ At most this many points spent in the tree (-1 = no ceiling; 0 with a minimum of
 ### bool check( entity: Entity ) {#method-check}
 
 Does the entity meet the requirement?
+
+### Array[String] get_watched_changes() {#method-get-watched-changes}
+
+The skill trees of the character change it
 
 ### String get_failure_message( entity: Entity ) {#method-get-failure-message}
 

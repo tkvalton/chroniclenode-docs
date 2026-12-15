@@ -63,6 +63,7 @@ Every Entity owns one (`entity.components.stats()`), built from a StatsData. It 
 | `void` | [react_to_hit_dealt](#method-react-to-hit-dealt)( `result: DamageResult` ) |
 | `void` | [react_to_hit_received](#method-react-to-hit-received)( `result: DamageResult` ) |
 | `float` | [get_stat](#method-get-stat)( `stat_id: int` ) |
+| `float` | [get_stat_without](#method-get-stat-without)( `stat_id: int, parts: Dictionary` ) |
 | `bool` | [set_stat_base](#method-set-stat-base)( `stat_id: int, value: float` ) |
 | `bool` | [add_stat_bonus](#method-add-stat-bonus)( `stat_id: int, amount: float` ) |
 | `bool` | [modify_stat_multiplier](#method-modify-stat-multiplier)( `stat_id: int, amount: float` ) |
@@ -377,6 +378,10 @@ A hit on this entity was resolved (entity_hit_received): damage-taken restoratio
 ### float get_stat( stat_id: int ) {#method-get-stat}
 
 The total of a stat (`(base + growth + bonus) x multiplier`), or 0 when the entity does not have it. Multiplier effects of other stats are already inside the bonus
+
+### float get_stat_without( stat_id: int, parts: Dictionary ) {#method-get-stat-without}
+
+The total of a stat without what one source adds to it: `parts` = &#123;"bonus": float, "multiplier": float&#125;, what that source added to the bonus and to the multiplier (EquipmentInventoryComponent.get_own_stat_contributions gives them for a worn item). 0 when the entity does not have the stat
 
 ### bool set_stat_base( stat_id: int, value: float ) {#method-set-stat-base}
 

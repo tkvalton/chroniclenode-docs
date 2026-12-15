@@ -20,6 +20,7 @@ Fully Unified Slot UI - handles ALL slot types (inventory, equipment, vendor) No
 | `Color` | [default_color](#var-default-color) | `Color(0.25, 0.25, 0.25)` |
 | `Color` | [locked_color](#var-locked-color) | `Color(0.1, 0.1, 0.1, 0.8)` |
 | `Color` | [hover_color](#var-hover-color) | `Color(1.2, 1.2, 1.2, 1.0)` |
+| `Color` | [switched_off_color](#var-switched-off-color) | `Color(1.0, 0.3, 0.3)` |
 | `float` | [last_click_time](#var-last-click-time) | `0.0` |
 | `float` | [double_click_threshold](#var-double-click-threshold) | `0.3` |
 | `bool` | [needs_display_update](#var-needs-display-update) | `false` |
@@ -134,6 +135,10 @@ The color of a locked slot.
 ### Color hover_color = Color(1.2, 1.2, 1.2, 1.0) {#var-hover-color}
 
 The color of the slot under the mouse.
+
+### Color switched_off_color = Color(1.0, 0.3, 0.3) {#var-switched-off-color}
+
+The tint of the icon of a worn item that is switched off (its wearer no longer meets its requirements, Gameplay Config &gt; Switch Off Unmet Gear)
 
 ### float last_click_time = 0.0 {#var-last-click-time}
 

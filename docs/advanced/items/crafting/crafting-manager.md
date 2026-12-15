@@ -37,6 +37,12 @@ Who owns the professions is a project setting (GameplayConfig.professions_scope)
 | `Dictionary` | [to_save_data](#method-to-save-data)() |
 | `void` | [from_save_data](#method-from-save-data)( `chrono_manager: ChronoManager, save_data: Dictionary, crafter: Entity = null` ) |
 
+## Signals
+
+### professions_changed( owner_key: int, school_id: int, what: String ) {#signal-professions-changed}
+
+Emitted when a profession of a set changes: learned or forgotten, its level, tier or a specialization (`what` = "profession"), or a recipe is learned or forgotten (`what` = "recipe"). `owner_key` is the key of the set (key_for): PARTY_KEY when the party shares its professions
+
 ## Constants
 
 - `int` **PARTY_KEY** = `0` - The key of the one set of the party

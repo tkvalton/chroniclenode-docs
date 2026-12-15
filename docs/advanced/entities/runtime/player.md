@@ -129,6 +129,10 @@ Signal emitted when action bar configuration changes
 
 Signal emitted when player class changes
 
+### skill_trees_changed( tree_id: int ) {#signal-skill-trees-changed}
+
+Emitted when a node of one of the player's skill trees is unlocked, refunded, reset or changes its choice (by this player)
+
 ### target_lock_changed( is_locked: bool, locked_target: Variant ) {#signal-target-lock-changed}
 
 Signal emitted when target lock state changes

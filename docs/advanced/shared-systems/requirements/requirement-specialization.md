@@ -20,6 +20,7 @@ Needs a specialization of a proficiency or a profession (or needs that the chara
 | | |
 |---|---|
 | `bool` | [check](#method-check)( `entity: Entity` ) |
+| `Array[String]` | [get_watched_changes](#method-get-watched-changes)() |
 | `String` | [get_failure_message](#method-get-failure-message)( `_entity: Entity` ) |
 | `String` | [get_summary](#method-get-summary)() |
 | `Array[Dictionary]` | [validate](#method-validate)() |
@@ -56,6 +57,10 @@ On: the character must have it. Off: the character must not have it
 ### bool check( entity: Entity ) {#method-check}
 
 Does the entity meet the requirement?
+
+### Array[String] get_watched_changes() {#method-get-watched-changes}
+
+The proficiency or the profession it belongs to changes it
 
 ### String get_failure_message( _entity: Entity ) {#method-get-failure-message}
 

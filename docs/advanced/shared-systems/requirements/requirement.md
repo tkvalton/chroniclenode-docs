@@ -19,6 +19,8 @@ Base class for all requirement types in the game. Requirements determine whether
 | `String` | [get_failure_message](#method-get-failure-message)( `entity: Entity` ) |
 | `String` | [get_summary](#method-get-summary)() |
 | `Array[Dictionary]` | [validate](#method-validate)() |
+| `String` | [stat_change](#method-stat-change)( `stat_id: int` ) *static* |
+| `Array[String]` | [get_watched_changes](#method-get-watched-changes)() |
 | `void` | [connect_to_entity_signals](#method-connect-to-entity-signals)( `entity: Entity` ) |
 | `void` | [disconnect_from_entity_signals](#method-disconnect-from-entity-signals)( `entity: Entity` ) |
 
@@ -27,6 +29,20 @@ Base class for all requirement types in the game. Requirements determine whether
 ### requirement_state_changed( requirement: Requirement, entity: Entity ) {#signal-requirement-state-changed}
 
 Signal emitted when the requirement's state may have changed for an entity Passive abilities can connect to this to reactively check if they should activate/deactivate
+
+## Constants
+
+- `String` **CHANGE_ANY** = `"any"` - The kinds of change to a character that get_watched_changes can name
+- `String` **CHANGE_LEVEL** = `"level"` - The level, up or down
+- `String` **CHANGE_CLASS** = `"class"` - The class of a player
+- `String` **CHANGE_FACTION** = `"faction"` - The reputation of the character's faction with another
+- `String` **CHANGE_PROFICIENCY** = `"proficiency"` - A proficiency level, tier or specialization
+- `String` **CHANGE_PROFESSION** = `"profession"` - A profession: learned, its level, tier or specialization
+- `String` **CHANGE_RECIPE** = `"recipe"` - A recipe learned or forgotten
+- `String` **CHANGE_SKILL_TREE** = `"skill_tree"` - A node of a skill tree unlocked, refunded or changed
+- `String` **CHANGE_ABILITY** = `"ability"` - An ability learned or forgotten, or its rank
+- `String` **CHANGE_EQUIPMENT** = `"equipment"` - What is worn
+- `String` **CHANGE_STAT_PREFIX** = `"stat:"` - One stat: "stat:" and its id (stat_change gives it)
 
 ## Method descriptions
 
@@ -57,6 +73,14 @@ Get a summary of this requirement for tooltips/UI
 ### Array[Dictionary] validate() {#method-validate}
 
 Configuration problems of this requirement, as a list of &#123;"type", "message", "severity"&#125; ("warning" or "error"). An empty list is fine. Types override it to point out settings that make them useless. RequirementChecker.validate_requirements collects them for the editor
+
+### String stat_change( stat_id: int ) {#method-stat-change}
+
+The change of one stat, as get_watched_changes names it
+
+### Array[String] get_watched_changes() {#method-get-watched-changes}
+
+What changes to a character can change the answer of this requirement (the CHANGE_ kinds; one stat is stat_change(id)). An empty list: nothing can change it. The rule that switches off worn gear whose requirements are no longer met (GearRequirements) asks an item again only when one of these changes, so a requirement that asks about something else says so here. The default, CHANGE_ANY, is asked again on every change
 
 ### void connect_to_entity_signals( entity: Entity ) {#method-connect-to-entity-signals}
 

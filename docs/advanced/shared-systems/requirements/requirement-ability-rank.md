@@ -22,6 +22,7 @@ Only an effect that an ability uses has a rank to ask about. Anywhere else (no a
 | | |
 |---|---|
 | `bool` | [check](#method-check)( `_entity: Entity` ) |
+| `Array[String]` | [get_watched_changes](#method-get-watched-changes)() |
 | `bool` | [check_in_context](#method-check-in-context)( `_entity: Entity, context: Dictionary` ) |
 | `String` | [get_failure_message](#method-get-failure-message)( `_entity: Entity` ) |
 | `String` | [get_failure_message_in_context](#method-get-failure-message-in-context)( `_entity: Entity, context: Dictionary` ) |
@@ -43,6 +44,10 @@ The highest rank (0 = no limit): an effect that is replaced by a better one abov
 ### bool check( _entity: Entity ) {#method-check}
 
 Does the entity meet the requirement?
+
+### Array[String] get_watched_changes() {#method-get-watched-changes}
+
+Nothing about the character changes it (only the rank of the ability that uses the effect, which is not the character's)
 
 ### bool check_in_context( _entity: Entity, context: Dictionary ) {#method-check-in-context}
 

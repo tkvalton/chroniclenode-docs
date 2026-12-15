@@ -38,8 +38,9 @@ Base class for all item definitions with integrated Requirement system
 | | |
 |---|---|
 | `Dictionary` | [check_requirements](#method-check-requirements)( `user: Entity, item_instance: ItemInstance = null` ) |
-| `bool` | [meets_requirements](#method-meets-requirements)( `user: Entity, item_instance: ItemInstance = null` ) |
-| `String` | [get_requirement_failure_message](#method-get-requirement-failure-message)( `user: Entity, item_instance: ItemInstance = null` ) |
+| `bool` | [meets_requirements](#method-meets-requirements)( `user: Entity, item_instance: ItemInstance = null, extra_context: Dictionary = {}` ) |
+| `String` | [get_requirement_failure_message](#method-get-requirement-failure-message)( `user: Entity, item_instance: ItemInstance = null, extra_context: Dictionary = {}` ) |
+| `Array[Requirement]` | [get_all_requirements](#method-get-all-requirements)() |
 | `String` | [get_requirements_summary](#method-get-requirements-summary)( `item_instance: ItemInstance = null` ) |
 | `bool` | [can_drop_now](#method-can-drop-now)( `_system_hub: GameHost.SystemHub` ) |
 | `bool` | [is_kept_aside](#method-is-kept-aside)() |
@@ -155,13 +156,17 @@ Array of requirements that must be met to use/equip this item
 
 Check if user meets all requirements to use this item
 
-### bool meets_requirements( user: Entity, item_instance: ItemInstance = null ) {#method-meets-requirements}
+### bool meets_requirements( user: Entity, item_instance: ItemInstance = null, extra_context: Dictionary = &#123;&#125; ) {#method-meets-requirements}
 
-Quick check: can this item be used?
+Quick check: can this item be used? `extra_context` adds to what the requirements are told (RequirementStat.OWN_STATS_KEY: what a worn item gives itself)
 
-### String get_requirement_failure_message( user: Entity, item_instance: ItemInstance = null ) {#method-get-requirement-failure-message}
+### String get_requirement_failure_message( user: Entity, item_instance: ItemInstance = null, extra_context: Dictionary = &#123;&#125; ) {#method-get-requirement-failure-message}
 
-Get failure message for why requirements aren't met
+Get failure message for why requirements aren't met (`extra_context` as in meets_requirements)
+
+### Array[Requirement] get_all_requirements() {#method-get-all-requirements}
+
+Every requirement of the item: its own and the proficiencies that gate it
 
 ### String get_requirements_summary( item_instance: ItemInstance = null ) {#method-get-requirements-summary}
 

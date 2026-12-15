@@ -23,6 +23,7 @@ The lesson of the next tier uses "at the cap of the tier before": you cannot tra
 
 | | |
 |---|---|
+| `Array[String]` | [get_watched_changes](#method-get-watched-changes)() |
 | `bool` | [check](#method-check)( `entity: Entity` ) |
 | `String` | [get_failure_message](#method-get-failure-message)( `entity: Entity` ) |
 | `String` | [get_summary](#method-get-summary)() |
@@ -56,6 +57,10 @@ The lowest tier: a number from 0 (0 = the first tier)
 The level also has to be at the cap of that tier: the character is ready for the next one
 
 ## Method descriptions
+
+### Array[String] get_watched_changes() {#method-get-watched-changes}
+
+The proficiency or the profession it asks about changes it
 
 ### bool check( entity: Entity ) {#method-check}
 

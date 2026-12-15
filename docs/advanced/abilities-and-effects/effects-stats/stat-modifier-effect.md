@@ -25,6 +25,7 @@ StatModifierEffect modifies stats using the new stats system Can optionally tap 
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
 | `void` | [restore_after_load](#method-restore-after-load)( `effect_instance: EffectInstance` ) |
 | `void` | [on_stack_reapply](#method-on-stack-reapply)( `effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int` ) |
+| `Dictionary` | [get_stat_contributions](#method-get-stat-contributions)( `effect_instance: EffectInstance` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
 | `String` | [get_effect_description](#method-get-effect-description)() |
 | `String` | [get_editor_description](#method-get-editor-description)() |
@@ -101,6 +102,10 @@ After a load the stats get the stacks they carried when the game was saved. With
 ### void on_stack_reapply( effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int ) {#method-on-stack-reapply}
 
 Handle custom stack reapply logic - calculates delta between old and new stack totals
+
+### Dictionary get_stat_contributions( effect_instance: EffectInstance ) {#method-get-stat-contributions}
+
+What this running effect adds to the stats of its target now, as its removal would take it away: &#123;stat_id: &#123;"bonus": float, "multiplier": float&#125;&#125;. A stat it sets outright (Set base, Set multiplier) is left out: that cannot be taken apart. The worn gear rule uses it to leave out what an item gives itself
 
 ### void on_apply_finished( effect_instance: EffectInstance ) {#method-on-apply-finished}
 

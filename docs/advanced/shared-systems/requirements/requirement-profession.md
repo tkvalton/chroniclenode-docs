@@ -23,6 +23,7 @@ Needs a profession (a craft school): learned, and optionally at a skill level or
 | | |
 |---|---|
 | `bool` | [check](#method-check)( `entity: Entity` ) |
+| `Array[String]` | [get_watched_changes](#method-get-watched-changes)() |
 | `String` | [get_failure_message](#method-get-failure-message)( `entity: Entity` ) |
 | `String` | [get_summary](#method-get-summary)() |
 | `Array[Dictionary]` | [validate](#method-validate)() |
@@ -46,6 +47,10 @@ The tier needed: a number from 0 (0 = any tier)
 ### bool check( entity: Entity ) {#method-check}
 
 Does the entity meet the requirement?
+
+### Array[String] get_watched_changes() {#method-get-watched-changes}
+
+The professions of the character change it
 
 ### String get_failure_message( entity: Entity ) {#method-get-failure-message}
 

@@ -22,6 +22,7 @@ Needs the entity to have an ability, optionally at a rank: "needs Fireball to le
 | | |
 |---|---|
 | `bool` | [check](#method-check)( `entity: Entity` ) |
+| `Array[String]` | [get_watched_changes](#method-get-watched-changes)() |
 | `String` | [get_failure_message](#method-get-failure-message)( `entity: Entity` ) |
 | `String` | [get_summary](#method-get-summary)() |
 | `Array[Dictionary]` | [validate](#method-validate)() |
@@ -41,6 +42,10 @@ The lowest rank (1 = any rank)
 ### bool check( entity: Entity ) {#method-check}
 
 Does the entity meet the requirement?
+
+### Array[String] get_watched_changes() {#method-get-watched-changes}
+
+The abilities of the character and their ranks change it
 
 ### String get_failure_message( entity: Entity ) {#method-get-failure-message}
 

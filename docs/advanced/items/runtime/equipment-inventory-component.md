@@ -14,6 +14,7 @@ Equipment signals for Entity to connect to Emitted when stat bonuses are applied
 | `Entity` | [entity_owner](#var-entity-owner) | `null` |
 | `Dictionary` | [active_set_bonus_effects](#var-active-set-bonus-effects) | `{} # Key: SetBonusDefinition, Value: Array[EffectInstance]` |
 | `CombatManager` | [combat_manager](#var-combat-manager) |  |
+| `GearRequirements` | [gear_requirements](#var-gear-requirements) | `null` |
 | `Dictionary` | [active_armor_class_effects](#var-active-armor-class-effects) | `{}` |
 
 ## Methods
@@ -39,6 +40,10 @@ Equipment signals for Entity to connect to Emitted when stat bonuses are applied
 | `ItemInstance` | [get_equipped_item_from_slot_definition](#method-get-equipped-item-from-slot-definition)( `slot_def: EquipmentSlotDefinition` ) |
 | `Array[ItemInstance]` | [get_all_equipped_items_from_slot_definition](#method-get-all-equipped-items-from-slot-definition)( `slot_def: EquipmentSlotDefinition` ) |
 | `void` | [clear_all_equipment](#method-clear-all-equipment)() |
+| `void` | [check_gear_requirements](#method-check-gear-requirements)() |
+| `void` | [set_item_switched_off](#method-set-item-switched-off)( `item_instance: ItemInstance, off: bool` ) |
+| `Dictionary` | [get_own_stat_contributions](#method-get-own-stat-contributions)( `item_instance: ItemInstance` ) |
+| `void` | [restore_gear_effects](#method-restore-gear-effects)() |
 | `EquipmentSlotInstance` | [find_best_compatible_slot](#method-find-best-compatible-slot)( `item: ItemInstance` ) |
 | `EquipmentSlotInstance` | [find_compatible_unlocked_slot](#method-find-compatible-unlocked-slot)( `item: ItemInstance` ) |
 | `EquipmentSlotInstance` | [find_slot_with_item_instance](#method-find-slot-with-item-instance)( `item_instance: ItemInstance` ) |
@@ -71,6 +76,10 @@ Emitted when a worn piece reaches 0 durability and breaks.
 
 Emitted when set bonus effects are applied/removed
 
+### item_switched( item_instance: ItemInstance, switched_off: bool ) {#signal-item-switched}
+
+Emitted when a worn item is switched off (its wearer no longer meets its requirements: it stays worn and gives nothing) or on again (Gameplay Config &gt; Switch Off Unmet Gear)
+
 ## Variable descriptions
 
 ### Array[EquipmentSlotInstance] slots = [] {#var-slots}
@@ -88,6 +97,10 @@ Track active set bonus effects for proper removal
 ### CombatManager combat_manager {#var-combat-manager}
 
 The combat system manager
+
+### GearRequirements gear_requirements = null {#var-gear-requirements}
+
+What asks the requirements of the worn items again when something they ask about changes: only for a player, and only with the Gameplay Config rule Switch Off Unmet Gear on (null otherwise: nothing is connected)
 
 ### Dictionary active_armor_class_effects =  {#var-active-armor-class-effects}
 
@@ -170,6 +183,22 @@ Get all equipped items from slot definition
 ### void clear_all_equipment() {#method-clear-all-equipment}
 
 Clear all equipment Remove all equipped items and clear all slots
+
+### void check_gear_requirements() {#method-check-gear-requirements}
+
+Asks the requirements of every worn item now and switches them off or on (with the rule Switch Off Unmet Gear; nothing without it). The end of a load calls it
+
+### void set_item_switched_off( item_instance: ItemInstance, off: bool ) {#method-set-item-switched-off}
+
+Switches a worn item off (it stays worn and keeps its look, and gives nothing: stats, effects, gems, enchants, its count for set and armor class bonuses, its basic attack) or on again (it gives everything again). GearRequirements calls it when the requirements of the item say so
+
+### Dictionary get_own_stat_contributions( item_instance: ItemInstance ) {#method-get-own-stat-contributions}
+
+What a worn item adds to the stats of its wearer now, by itself: &#123;stat_id: &#123;"bonus": float, "multiplier": float&#125;&#125;. Its flat stat bonuses, and what its own stat effects, gems and enchants add (StatModifierEffect.get_stat_contributions). Empty for an item that is not worn here, is switched off or broken. The requirements of the item leave it out (RequirementStat.OWN_STATS_KEY): an item never meets its own requirement with what it gives
+
+### void restore_gear_effects() {#method-restore-gear-effects}
+
+Gives back what the worn gear gives and no longer runs on the wearer: a death took the effects off (EffectsComponent.remove_effects_on_death), and Entity.restore_lasting_effects calls this when the wearer comes back (and after a load). The effects of the items, their gems and enchants, the set and armor class bonuses. What still runs stays: nothing is given twice. A piece that is switched off or broken gives nothing; flat stat bonuses are not effects and stay through a death; an effect that acts once (immediate) did what it does when the piece went on and is not done again
 
 ### EquipmentSlotInstance find_best_compatible_slot( item: ItemInstance ) {#method-find-best-compatible-slot}
 

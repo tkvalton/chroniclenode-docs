@@ -263,6 +263,11 @@ export const groups = [
         "file": "runtime_classes/entity/components/inventory/equipment_slot_instance.gd"
       },
       {
+        "name": "GearRequirements",
+        "base": "RefCounted",
+        "file": "runtime_classes/entity/components/inventory/gear_requirements.gd"
+      },
+      {
         "name": "InventoryComponent",
         "base": "RefCounted",
         "file": "runtime_classes/entity/components/inventory/inventory_component.gd"

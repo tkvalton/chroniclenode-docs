@@ -21,6 +21,7 @@ Needs a node of a skill tree to be unlocked (a rank of it, or one choice of a ch
 | | |
 |---|---|
 | `bool` | [check](#method-check)( `entity: Entity` ) |
+| `Array[String]` | [get_watched_changes](#method-get-watched-changes)() |
 | `String` | [get_failure_message](#method-get-failure-message)( `_entity: Entity` ) |
 | `String` | [get_summary](#method-get-summary)() |
 | `Array[Dictionary]` | [validate](#method-validate)() |
@@ -52,6 +53,10 @@ On: the node must be unlocked. Off: it must not be
 ### bool check( entity: Entity ) {#method-check}
 
 Does the entity meet the requirement?
+
+### Array[String] get_watched_changes() {#method-get-watched-changes}
+
+The skill trees of the character change it
 
 ### String get_failure_message( _entity: Entity ) {#method-get-failure-message}
 

@@ -56,6 +56,10 @@ Enhanced faction definition with reputation levels and relationships
 
 Emitted when this faction's standing with another faction changes
 
+### reputation_changed( other_faction_id: int, old_reputation: int, new_reputation: int ) {#signal-reputation-changed}
+
+Emitted on every change of this faction's reputation with another faction, also within one standing (a requirement may ask for a number)
+
 ## Property descriptions
 
 ### Color faction_color = Color.WHITE {#prop-faction-color}
