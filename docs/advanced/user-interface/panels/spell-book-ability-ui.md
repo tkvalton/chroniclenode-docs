@@ -25,8 +25,6 @@ One ability in the spellbook: its icon and name. It asks for the tooltip on hove
 
 ### ability_tooltip_requested( ability: AbilityInstance ) {#signal-ability-tooltip-requested}
 
-========== SIGNALS ==========
-
 ### hide_tooltip( force_hide: bool ) {#signal-hide-tooltip}
 
 Asks the interface to hide the tooltip (force hides it at once).

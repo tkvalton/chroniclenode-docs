@@ -26,7 +26,7 @@ An **encounter** while the game runs: a group of NPCs that fights as one. It is 
 | `Array[EncounterReaction]` | [active_reactions](#var-active-reactions) | `[]` |
 | `ChronoManager` | [chrono_manager](#var-chrono-manager) |  |
 | `GameHost.SystemHub` | [system_hub](#var-system-hub) |  |
-| `Vector3:` | [global_position](#var-global-position) |  |
+| `Vector3` | [global_position](#var-global-position) |  |
 
 ## Methods
 
@@ -154,7 +154,7 @@ TimerSystem ref
 
 System hub for spawning/combat management
 
-### Vector3: global_position {#var-global-position}
+### Vector3 global_position {#var-global-position}
 
 Where the group is: the average position of its living members (all of them when none is alive). The old node had a place; this keeps the name for what asks for it.
 

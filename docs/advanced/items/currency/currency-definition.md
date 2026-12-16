@@ -11,8 +11,8 @@ CurrencyDefinition defines a currency type with display properties and limits Cr
 | | | |
 |---|---|---|
 | `int` | [max_value](#prop-max-value) | `0` |
-| `String` | [abbreviation](#prop-abbreviation) | `"":` |
-| `String` | [plural_name](#prop-plural-name) | `"":` |
+| `String` | [abbreviation](#prop-abbreviation) | `""` |
+| `String` | [plural_name](#prop-plural-name) | `""` |
 | `bool` | [show_in_wallet](#prop-show-in-wallet) | `true` |
 
 ## Methods
@@ -38,11 +38,11 @@ CurrencyDefinition defines a currency type with display properties and limits Cr
 
 Maximum amount that can be held (0 = unlimited)
 
-### String abbreviation = "": {#prop-abbreviation}
+### String abbreviation = "" {#prop-abbreviation}
 
 Short form for display (e.g., "GP", "G", "$")
 
-### String plural_name = "": {#prop-plural-name}
+### String plural_name = "" {#prop-plural-name}
 
 The name when the amount is not 1 ("Coins" for the currency "Coin"). Empty = the name is the same for every amount. Shown when there is no abbreviation
 

@@ -31,7 +31,7 @@ Multi-rank skill node with sequential rewards per rank
 
 ### Array[int] point_costs_per_rank {#prop-point-costs-per-rank}
 
-========== RANKED NODE PROPERTIES ==========
+*No description yet.*
 
 ### int max_ranks = 1 {#prop-max-ranks}
 
@@ -45,7 +45,7 @@ rewards_per_rank[0] = rank 1 rewards
 
 ### int get_max_ranks() {#method-get-max-ranks}
 
-========== IMPLEMENTATION OF ABSTRACT METHODS ==========
+Override in child classes to return maximum ranks for this node *(from [SkillNode](/advanced/abilities-and-effects/skill-trees/skill-node))*
 
 ### int get_point_cost_for_rank( rank: int ) {#method-get-point-cost-for-rank}
 
@@ -57,7 +57,7 @@ The rewards of a rank (the first rank is 1).
 
 ### void add_reward_to_rank( rank: int, reward: Reward ) {#method-add-reward-to-rank}
 
-========== REWARD MANAGEMENT ==========
+*No description yet.*
 
 ### bool remove_reward_from_rank( rank: int, reward: Reward ) {#method-remove-reward-from-rank}
 
@@ -73,5 +73,5 @@ How many rewards the node has over all its ranks.
 
 ### Array[Dictionary] validate() {#method-validate}
 
-========== VALIDATION ==========
+Checks the settings. Gives the problems found (empty when it is fine). *(from [SkillNode](/advanced/abilities-and-effects/skill-trees/skill-node))*
 

@@ -12,7 +12,7 @@ Conversation Editor for managing conversations Embeds the ConversationGraphEdito
 |---|---|---|
 | `PopupMenu` | [quest_hand_in_context_menu](#var-quest-hand-in-context-menu) |  |
 | `PopupMenu` | [offer_quests_context_menu](#var-offer-quests-context-menu) |  |
-| `Conversation:` | [current_conversation](#var-current-conversation) |  |
+| `Conversation` | [current_conversation](#var-current-conversation) |  |
 
 ## Methods
 
@@ -48,7 +48,7 @@ Conversation Editor for managing conversations Embeds the ConversationGraphEdito
 
 *No description yet.*
 
-### Conversation: current_conversation {#var-current-conversation}
+### Conversation current_conversation {#var-current-conversation}
 
 *No description yet.*
 

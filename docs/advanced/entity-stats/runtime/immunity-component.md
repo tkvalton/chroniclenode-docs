@@ -36,7 +36,7 @@ Manages ImmunityDefinition-based immunities (damage types, status effects, schoo
 
 ### immunity_activated( immunity_id: int, duration: float, immunity_type: ImmunityDefinition.ImmunityType, protected_targets: Array[int] ) {#signal-immunity-activated}
 
-========== SIGNALS ========== Immunity events
+Immunity events
 
 ### immunity_deactivated( immunity_id: int, immunity_type: ImmunityDefinition.ImmunityType, protected_targets: Array[int] ) {#signal-immunity-deactivated}
 
@@ -58,7 +58,7 @@ Emitted when an immunity stops a status effect: the status, the immunity, the so
 
 ### Dictionary active_immunities =  # Key: immunity_id, Value: ImmunityInstance {#var-active-immunities}
 
-========== CORE PROPERTIES ========== Active immunity instances - now self-managing via ImmunityInstance timers
+Active immunity instances - now self-managing via ImmunityInstance timers
 
 ## Method descriptions
 

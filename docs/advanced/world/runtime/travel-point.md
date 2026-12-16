@@ -14,8 +14,8 @@ When the world scene is saved in the editor its travel points are written into t
 
 | | | |
 |---|---|---|
-| `bool` | [free_travel](#prop-free-travel) | `true:` |
-| `bool` | [on_network](#prop-on-network) | `true:` |
+| `bool` | [free_travel](#prop-free-travel) | `true` |
+| `bool` | [on_network](#prop-on-network) | `true` |
 | `int` | [cost_override](#prop-cost-override) | `-1` |
 | `Array[Condition]` | [conditions](#prop-conditions) | `[]` |
 
@@ -34,11 +34,11 @@ When the world scene is saved in the editor its travel points are written into t
 
 *Travel point*
 
-### bool free_travel = true: {#prop-free-travel}
+### bool free_travel = true {#prop-free-travel}
 
 A destination of free travel (Gameplay Config &gt; Fast Travel &gt; Free travel)
 
-### bool on_network = true: {#prop-on-network}
+### bool on_network = true {#prop-on-network}
 
 A stop of the travel network (its routes: Worlds editor &gt; Travel)
 

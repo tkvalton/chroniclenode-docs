@@ -43,7 +43,7 @@ Enhanced crafting panel that integrates with the existing UI system Handles mult
 
 ### crafting_started( recipe: CraftingRecipeDefinition, quantity: int ) {#signal-crafting-started}
 
-========== SIGNALS ========== Note: window_closed signal is now inherited from PanelUI
+Note: window_closed signal is now inherited from PanelUI
 
 ### crafting_cancelled() {#signal-crafting-cancelled}
 
@@ -53,7 +53,7 @@ Emitted when the crafting is cancelled.
 
 ### PackedScene craft_material_icon_scene {#prop-craft-material-icon-scene}
 
-========== PRELOADED SCENES ==========
+*No description yet.*
 
 ### PackedScene recipe_button_scene {#prop-recipe-button-scene}
 
@@ -63,7 +63,7 @@ The scene of one recipe in the list.
 
 ### CraftingInteraction current_interaction = null {#var-current-interaction}
 
-========== DATA PROPERTIES ==========
+*No description yet.*
 
 ### Player current_player = null {#var-current-player}
 

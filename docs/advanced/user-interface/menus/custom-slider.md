@@ -10,11 +10,11 @@ CustomSlider - Labeled slider control for blend shape and other value adjustment
 
 | | | |
 |---|---|---|
-| `String` | [label_text](#prop-label-text) | `"":` |
-| `float` | [min_value](#prop-min-value) | `0.0:` |
-| `float` | [max_value](#prop-max-value) | `1.0:` |
-| `float` | [step](#prop-step) | `0.01:` |
-| `float` | [initial_value](#prop-initial-value) | `0.5:` |
+| `String` | [label_text](#prop-label-text) | `""` |
+| `float` | [min_value](#prop-min-value) | `0.0` |
+| `float` | [max_value](#prop-max-value) | `1.0` |
+| `float` | [step](#prop-step) | `0.01` |
+| `float` | [initial_value](#prop-initial-value) | `0.5` |
 | `bool` | [show_value_label](#prop-show-value-label) | `true` |
 
 ## Methods
@@ -35,23 +35,23 @@ Emitted when the slider moves: the new value.
 
 ## Property descriptions
 
-### String label_text = "": {#prop-label-text}
+### String label_text = "" {#prop-label-text}
 
 The text of the label.
 
-### float min_value = 0.0: {#prop-min-value}
+### float min_value = 0.0 {#prop-min-value}
 
 The lowest value.
 
-### float max_value = 1.0: {#prop-max-value}
+### float max_value = 1.0 {#prop-max-value}
 
 The highest value.
 
-### float step = 0.01: {#prop-step}
+### float step = 0.01 {#prop-step}
 
 How much the value changes in a step.
 
-### float initial_value = 0.5: {#prop-initial-value}
+### float initial_value = 0.5 {#prop-initial-value}
 
 The value the slider starts with.
 

@@ -70,9 +70,9 @@ Adds what the stat effects can filter a hit by to the context: the school of the
 
 ### Array[Dictionary] validate() {#method-validate}
 
-========== VALIDATION ==========
+*No description yet.*
 
 ### Dictionary get_debug_info() {#method-get-debug-info}
 
-========== UTILITY METHODS ==========
+*No description yet.*
 

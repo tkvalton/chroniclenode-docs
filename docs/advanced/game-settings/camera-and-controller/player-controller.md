@@ -43,8 +43,6 @@
 
 ### input_detected( action_name: String ) {#signal-input-detected}
 
----------- Signals ----------
-
 ### rquest_ui_panel( panel_name: String ) {#signal-rquest-ui-panel}
 
 A panel key opened or closed a panel (its name)
@@ -55,7 +53,7 @@ Emitted when the controller wants to tell the player something (out of range, no
 
 ## Constants
 
-- `const` **SELECTION_BOX_STYLE** = `preload("res://addons/chroniclenode/assets/targeting/selection_box_style.tres")` - ---------- Constants ----------
+- `const` **SELECTION_BOX_STYLE** = `preload("res://addons/chroniclenode/assets/targeting/selection_box_style.tres")`
 
 ## Variable descriptions
 
@@ -65,7 +63,7 @@ The controller logic in use.
 
 ### Node current_mouse_hover_target = null {#var-current-mouse-hover-target}
 
----------- Properties ----------
+*No description yet.*
 
 ### float mouse_hover_check_timer = 0.0 {#var-mouse-hover-check-timer}
 
@@ -85,7 +83,7 @@ The rectangle drawn while the player drags a selection.
 
 ### Dictionary current_targeting_context =  {#var-current-targeting-context}
 
----------- Targeting System (Universal) ----------
+*No description yet.*
 
 ### bool is_targeting_mode = false {#var-is-targeting-mode}
 
@@ -93,7 +91,7 @@ True while the player picks the target of an ability.
 
 ### PointMarker point_marker {#var-point-marker}
 
----------- Node References ----------
+*No description yet.*
 
 ### RadiusMarker radius_marker {#var-radius-marker}
 

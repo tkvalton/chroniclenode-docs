@@ -10,10 +10,10 @@ A 3D preview of a scene you can turn around: the scene is shown in a world of it
 
 | | | |
 |---|---|---|
-| `float` | [view_height](#prop-view-height) | `340.0:` |
+| `float` | [view_height](#prop-view-height) | `340.0` |
 | `float` | [max_frame_radius](#prop-max-frame-radius) | `40.0` |
 | `bool` | [show_figure_by_default](#prop-show-figure-by-default) | `false` |
-| `bool` | [figure_attach_enabled](#prop-figure-attach-enabled) | `false:` |
+| `bool` | [figure_attach_enabled](#prop-figure-attach-enabled) | `false` |
 
 ## Variables
 
@@ -112,7 +112,7 @@ The copy on the left hand was made (the VFX tab plays it, tints it and fades it 
 
 ## Property descriptions
 
-### float view_height = 340.0: {#prop-view-height}
+### float view_height = 340.0 {#prop-view-height}
 
 How tall the view is at least
 
@@ -124,7 +124,7 @@ The size of the biggest thing Frame fits in the view: a scene bigger than this (
 
 Is the 1.8 m figure shown to begin with?
 
-### bool figure_attach_enabled = false: {#prop-figure-attach-enabled}
+### bool figure_attach_enabled = false {#prop-figure-attach-enabled}
 
 Can what is in the view be put ON the figure (Attach: a hand, the head, the weapon in its hand ...)? The VFX preview and the Equipment Mesh editor turn it on
 

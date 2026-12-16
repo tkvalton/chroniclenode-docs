@@ -10,7 +10,7 @@ Stat Groups Editor: the groups stats can be in (Primary, Secondary, Offensive, D
 
 | | | |
 |---|---|---|
-| `StatGroupDefinition:` | [current_stat_group](#var-current-stat-group) |  |
+| `StatGroupDefinition` | [current_stat_group](#var-current-stat-group) |  |
 
 ## Methods
 
@@ -20,7 +20,7 @@ Stat Groups Editor: the groups stats can be in (Primary, Secondary, Offensive, D
 
 ## Variable descriptions
 
-### StatGroupDefinition: current_stat_group {#var-current-stat-group}
+### StatGroupDefinition current_stat_group {#var-current-stat-group}
 
 *No description yet.*
 

@@ -11,7 +11,7 @@ A **line**: something an entity says, or something that is described. Say and em
 | | | |
 |---|---|---|
 | `Kind` | [kind](#prop-kind) | `Kind.SAY` |
-| `String` | [text](#prop-text) | `"":` |
+| `String` | [text](#prop-text) | `""` |
 | `int` | [emote_id](#prop-emote-id) | `0` |
 | `AnimationSelectionSocial` | [animation](#prop-animation) |  |
 | `SFXSelection` | [sound](#prop-sound) |  |
@@ -52,7 +52,7 @@ Who receives the line
 
 Say, yell or emote
 
-### String text = "": {#prop-text}
+### String text = "" {#prop-text}
 
 The text of the line. Words in angle brackets are filled in: &lt;user&gt; (who says it), &lt;target name&gt;, &lt;player name&gt;. Empty with an emote picked: the text of the emote
 

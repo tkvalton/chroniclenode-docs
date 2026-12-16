@@ -44,7 +44,7 @@ Usage Example: var editor = DynamicDictionaryEditor.new() editor.setup(dialog_ma
 
 ### DialogManager dialog_manager {#var-dialog-manager}
 
-========== CONFIGURATION ==========
+*No description yet.*
 
 ### String dictionary_key = "items" {#var-dictionary-key}
 
@@ -64,11 +64,11 @@ Usage Example: var editor = DynamicDictionaryEditor.new() editor.setup(dialog_ma
 
 ### Dictionary current_dictionary =  {#var-current-dictionary}
 
-========== STATE ==========
+&#123;id: quantity/amount&#125;
 
 ### HBoxContainer header_row {#var-header-row}
 
-========== UI COMPONENTS ==========
+*No description yet.*
 
 ### Label header_label {#var-header-label}
 
@@ -94,7 +94,7 @@ Usage Example: var editor = DynamicDictionaryEditor.new() editor.setup(dialog_ma
 
 ### void load_dictionary( dictionary: Dictionary ) {#method-load-dictionary}
 
-========== PUBLIC API ==========
+*No description yet.*
 
 ### Dictionary get_dictionary() {#method-get-dictionary}
 
@@ -102,7 +102,7 @@ Usage Example: var editor = DynamicDictionaryEditor.new() editor.setup(dialog_ma
 
 ### bool is_valid() {#method-is-valid}
 
-========== VALIDATION ==========
+*No description yet.*
 
 ### Array[String] get_validation_errors() {#method-get-validation-errors}
 

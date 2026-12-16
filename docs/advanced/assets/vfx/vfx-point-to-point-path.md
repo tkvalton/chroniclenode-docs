@@ -154,7 +154,7 @@ True while the effects are placed one after the other.
 
 ### float default_fade_in() {#method-default-fade-in}
 
-========== INITIALIZATION ========== A path fades in over 0.2 s and out over 0.3 s
+A path fades in over 0.2 s and out over 0.3 s
 
 ### float default_fade_out() {#method-default-fade-out}
 

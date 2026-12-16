@@ -88,8 +88,6 @@ The options of scaling mode: linear, threshold, custom curve.
 
 ### enum ActiveTriggerType {#enum-activetriggertype}
 
-========== ACTIVE TRIGGER ==========
-
 - **PERMANENT** = `0`
 - **IN_COMBAT** = `1`
 

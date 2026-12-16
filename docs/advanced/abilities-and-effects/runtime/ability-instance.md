@@ -78,6 +78,8 @@ Runtime instance of an ability that references an AbilityDefinition for configur
 | `Dictionary` | [get_all_runtime_overrides](#method-get-all-runtime-overrides)() |
 | `void` | [clear_all_runtime_overrides](#method-clear-all-runtime-overrides)() |
 | `AbilityUseAttemptResult` | [use_ability](#method-use-ability)( `target: Variant = null, from_action: bool = false` ) |
+| `AbilityUseAttemptResult` | [use_ability_as](#method-use-ability-as)( `lent_user: Entity, target: Variant = null, from_action: bool = false` ) |
+| `bool` | [is_use_running](#method-is-use-running)() |
 | `void` | [apply_ability_effects](#method-apply-ability-effects)( `target: Variant` ) |
 | `AbilityUseAttemptResult` | [can_use](#method-can-use)( `from_action: bool = false` ) |
 | `void` | [refund_cost](#method-refund-cost)() |
@@ -241,7 +243,7 @@ Reference to the immutable ability definition (shared across instances)
 
 ### Entity user {#var-user}
 
-The entity that owns/uses this ability
+The entity that owns/uses this ability. An item's ability has no user of its own: each use is lent the user of the item (`use_ability_as`). A use keeps its user to its end (a cast, a channel, a delay before the effects, a toggle that is on), so all it does comes from them: a user set while it runs is not taken, and a lent user goes back when the use is over (`_give_back_lent_user`)
 
 ### SourceType source = SourceType.PERSISTENT {#var-source}
 
@@ -488,6 +490,14 @@ Clear all runtime overrides
 ### AbilityUseAttemptResult use_ability( target: Variant = null, from_action: bool = false ) {#method-use-ability}
 
 Execute the ability with optional target and action flag
+
+### AbilityUseAttemptResult use_ability_as( lent_user: Entity, target: Variant = null, from_action: bool = false ) {#method-use-ability-as}
+
+Uses the ability for a user it is lent to (an item's ability: whoever uses the item, ItemInstance). The use keeps that user to its end (a cast, a channel, a delay before the effects), then the ability has its own user again (an item's has none). While a use of another user runs it is BUSY
+
+### bool is_use_running() {#method-is-use-running}
+
+Is a use of the ability running: a cast or a channel, a toggle that is on, or the delay before its effects
 
 ### void apply_ability_effects( target: Variant ) {#method-apply-ability-effects}
 

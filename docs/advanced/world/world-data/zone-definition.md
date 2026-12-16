@@ -37,7 +37,7 @@ Where a zone is, is not stored here: it is painted on the terrain (the zone laye
 | `bool` | [show_banner](#prop-show-banner) | `true` |
 | `bool` | [discoverable](#prop-discoverable) | `true` |
 | `int` | [discovery_xp](#prop-discovery-xp) | `-1` |
-| `String` | [banner_subtitle](#prop-banner-subtitle) | `"":` |
+| `String` | [banner_subtitle](#prop-banner-subtitle) | `""` |
 | `int` | [map_faction_id](#prop-map-faction-id) | `0` |
 | `int` | [level_min](#prop-level-min) | `0` |
 | `int` | [level_max](#prop-level-max) | `0` |
@@ -165,7 +165,7 @@ With map discovery on (Gameplay Config &gt; Map Discovery): the zone starts unkn
 
 The experience the party gets for discovering it by entering it (-1 = the project's default, Gameplay Config &gt; Map Discovery; 0 = none)
 
-### String banner_subtitle = "": {#prop-banner-subtitle}
+### String banner_subtitle = "" {#prop-banner-subtitle}
 
 The line under the name on the banner ("Home of the old mill"). Empty = only the name. Reading it gives the translation when the game is played in another language (see Localization)
 

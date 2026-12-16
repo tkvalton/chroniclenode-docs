@@ -40,7 +40,7 @@ Individual socket slot display - supports both tooltip and interactive socket pa
 
 ### socket_item_removed( socket_index: int, removed_item: ItemInstance ) {#signal-socket-item-removed}
 
-========== SIGNALS ========== Emitted when the gem was taken out of the socket into the bag of the player.
+Emitted when the gem was taken out of the socket into the bag of the player.
 
 ### socket_item_refused( socket_index: int, reason: String ) {#signal-socket-item-refused}
 
@@ -58,7 +58,7 @@ Emitted when the mouse enters or leaves the socket.
 
 ### Texture2D socketable_texture {#prop-socketable-texture}
 
-========== EXPORT PROPERTIES (for tooltip compatibility) ==========
+Icon of socketed item (if any)
 
 ### String socketable_effect_text = "&lt;Empty&gt;" {#prop-socketable-effect-text}
 
@@ -68,7 +68,7 @@ Effect description or placeholder
 
 ### ItemInstance.SocketInstance socket_instance = null {#var-socket-instance}
 
-========== PROPERTIES ==========
+*No description yet.*
 
 ### int socket_index = -1 {#var-socket-index}
 
@@ -80,7 +80,7 @@ Socket border/background color
 
 ### Color hover_background_color = Color(0.5, 0.5, 0.5, 1.0) {#var-hover-background-color}
 
-========== VISUAL STATES ==========
+*No description yet.*
 
 ### Color can_accept_color = Color(0.2, 0.6, 0.2, 1.0) {#var-can-accept-color}
 

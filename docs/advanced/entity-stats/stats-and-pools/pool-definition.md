@@ -151,7 +151,7 @@ The damage types the pool absorbs. Empty = all of them
 
 ### Dictionary calculate_generation( current_value: float, max_value: float, delta_time: float ) {#method-calculate-generation}
 
-========== GENERATION/DECAY LOGIC ==========
+*No description yet.*
 
 ### String get_generation_description() {#method-get-generation-description}
 
@@ -159,7 +159,7 @@ A text about how the pool fills or drains by itself.
 
 ### bool should_absorb_damage_type( damage_type: int ) {#method-should-absorb-damage-type}
 
-========== DAMAGE ABSORPTION LOGIC ==========
+*No description yet.*
 
 ### float calculate_max_absorption( incoming_damage: float, damage_type: int ) {#method-calculate-max-absorption}
 
@@ -171,15 +171,15 @@ How much of the incoming damage the pool takes now, given what it holds.
 
 ### Dictionary calculate_healing_application( healing_amount: float, current_value: float, max_value: float, overfill_current: float = 0.0 ) {#method-calculate-healing-application}
 
-========== HEALING/RESTORATION LOGIC ==========
+*No description yet.*
 
 ### Dictionary calculate_overfill_decay( current_overfill: float, delta_time: float ) {#method-calculate-overfill-decay}
 
-========== OVERFILL DECAY LOGIC ==========
+*No description yet.*
 
 ### float apply_value_constraints( current_value: float ) {#method-apply-value-constraints}
 
-========== VALUE CONSTRAINTS ==========
+*No description yet.*
 
 ### float get_total_max_value() {#method-get-total-max-value}
 
@@ -187,9 +187,9 @@ The maximum of the pool including its overfill.
 
 ### PoolInstance create_instance( chorno_manager: ChronoManager, initial_current_value: float = -1.0 ) {#method-create-instance}
 
-========== INSTANCE CREATION ==========
+*No description yet.*
 
 ### String get_pool_description() {#method-get-pool-description}
 
-========== UTILITY METHODS ==========
+*No description yet.*
 

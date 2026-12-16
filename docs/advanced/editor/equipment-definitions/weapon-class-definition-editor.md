@@ -10,7 +10,7 @@ Weapon Class Definition Editor for managing weapon class definitions
 
 | | | |
 |---|---|---|
-| `WeaponClassDefinition:` | [current_weapon_class](#var-current-weapon-class) |  |
+| `WeaponClassDefinition` | [current_weapon_class](#var-current-weapon-class) |  |
 | `Array[String]` | [available_attack_tags](#var-available-attack-tags) | `[]` |
 | `Array[String]` | [available_aim_tags](#var-available-aim-tags) | `[]` |
 | `Array[String]` | [available_reload_tags](#var-available-reload-tags) | `[]` |
@@ -25,7 +25,7 @@ Weapon Class Definition Editor for managing weapon class definitions
 
 ## Variable descriptions
 
-### WeaponClassDefinition: current_weapon_class {#var-current-weapon-class}
+### WeaponClassDefinition current_weapon_class {#var-current-weapon-class}
 
 *No description yet.*
 

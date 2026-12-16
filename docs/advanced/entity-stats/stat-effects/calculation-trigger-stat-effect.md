@@ -15,9 +15,9 @@ Effect that rolls a chance (0 to 1, from the formula) to set trigger tags in cal
 | `String` | [trigger_tag](#prop-trigger-tag) | `""` |
 | `ChanceStyle` | [chance_style](#prop-chance-style) |  |
 | `SpecialEffectAnimation` | [special_effect_animation](#prop-special-effect-animation) | `SpecialEffectAnimation.NONE` |
-| `String` | [special_effect_message](#prop-special-effect-message) | `"":` |
+| `String` | [special_effect_message](#prop-special-effect-message) | `""` |
 | `TriggerRecord.Kind` | [kind](#prop-kind) | `TriggerRecord.Kind.NONE` |
-| `String` | [log_phrase](#prop-log-phrase) | `"":` |
+| `String` | [log_phrase](#prop-log-phrase) | `""` |
 | `Array[int]` | [affects_damage_types](#prop-affects-damage-types) | `[]` |
 
 ## Methods
@@ -82,7 +82,7 @@ How the chance is rolled: none = each roll on its own (as before); True PRD (the
 
 The animation played when the trigger fires
 
-### String special_effect_message = "": {#prop-special-effect-message}
+### String special_effect_message = "" {#prop-special-effect-message}
 
 *No description yet.*
 
@@ -92,7 +92,7 @@ The animation played when the trigger fires
 
 What this trigger IS. AVOID (dodge, parry): when it fires the hit does nothing at all, no modifier is needed. MITIGATE (block): sets the tag; modifiers that require it reduce the hit. BOOST (critical strike): sets the tag; modifiers that require it increase the hit. NONE: only sets the tag. AVOID only acts on damage taken.
 
-### String log_phrase = "": {#prop-log-phrase}
+### String log_phrase = "" {#prop-log-phrase}
 
 Combat log phrase when this trigger fires. Placeholders: &#123;attacker&#125; &#123;target&#125; &#123;ability&#125; &#123;damage&#125;. Example for Dodge: "&#123;target&#125; dodged &#123;attacker&#125;'s &#123;ability&#125;". Empty = the default for the kind
 
@@ -106,7 +106,7 @@ Empty = affects all damage types
 
 ### EffectType get_effect_type() {#method-get-effect-type}
 
-========== EFFECT IDENTIFICATION ==========
+Override in child classes to return effect type name *(from [StatEffect](/advanced/entity-stats/stat-effects/stat-effect))*
 
 ### String get_effect_category() {#method-get-effect-category}
 
@@ -126,15 +126,15 @@ The magnitude the tag carries before rules and stats add to it
 
 ### bool applies_to_context( context: Dictionary ) {#method-applies-to-context}
 
-========== CONTEXT VALIDATION ==========
+Check if this effect applies to the given context *(from [StatEffect](/advanced/entity-stats/stat-effects/stat-effect))*
 
 ### bool affects_calculation( calc_type: CalculationBase.CalculationType ) {#method-affects-calculation}
 
-========== TARGET VALIDATION ==========
+*No description yet.*
 
 ### float get_effective_trigger_chance( stat_points: float, formula_context: FormulaContext = null ) {#method-get-effective-trigger-chance}
 
-========== TRIGGER CHANCE CALCULATION ==========
+*No description yet.*
 
 ### Dictionary roll_trigger( stat_points: float, formula_context: FormulaContext = null, chance_bonus: float = 0.0, always: bool = false, user: Variant = null ) {#method-roll-trigger}
 
@@ -142,7 +142,7 @@ Rolls whether the trigger fires. Gives the result with the chance used. Always f
 
 ### Dictionary apply_to_calculation( current_value: float, stat_points: float, context: Dictionary = &#123;&#125;, formula_context: FormulaContext = null, rules: TriggerRuleSet = null ) {#method-apply-to-calculation}
 
-========== EFFECT APPLICATION ==========
+*No description yet.*
 
 ### TriggerRecord create_record( stat_id: int, stat_name: String, magnitude: float = 0.0 ) {#method-create-record}
 
@@ -150,7 +150,7 @@ The record a DamageResult / HealingResult keeps when this trigger fires
 
 ### Dictionary get_preview_info( stat_points: float ) {#method-get-preview-info}
 
-========== DISPLAY ==========
+*No description yet.*
 
 ### String get_short_description() {#method-get-short-description}
 
@@ -162,7 +162,7 @@ The tooltip text of the effect for a number of stat points.
 
 ### bool has_special_effect() {#method-has-special-effect}
 
-========== SPECIAL EFFECT HELPERS ==========
+*No description yet.*
 
 ### bool is_visual_mitigation_trigger() {#method-is-visual-mitigation-trigger}
 
@@ -170,5 +170,5 @@ Is this a trigger that shows on screen as a dodge, a parry or a block?
 
 ### Array[Dictionary] validate() {#method-validate}
 
-========== VALIDATION ==========
+Validate this effect's configuration - override in child classes *(from [StatEffect](/advanced/entity-stats/stat-effects/stat-effect))*
 

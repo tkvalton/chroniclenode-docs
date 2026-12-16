@@ -33,8 +33,6 @@ Dice roll / skill check node for conversation branching Supports multiple dice t
 
 ### enum RollType {#enum-rolltype}
 
-========== ENUMS ==========
-
 - **D4** = `0`
 - **D6** = `1`
 - **D8** = `2`
@@ -59,7 +57,7 @@ The options of modifier type: none, additive, percentage, dnd style.
 
 ### int id = 0 {#prop-id}
 
-========== EXPORTED PROPERTIES ==========
+*No description yet.*
 
 ### RollType roll_type = RollType.D20 {#prop-roll-type}
 

@@ -13,7 +13,7 @@ Lightweight coordinator for world management Handles world transitions and deleg
 | `ObjectRegistry` | [object_registry](#var-object-registry) |  |
 | `PartyManager` | [party_manager](#var-party-manager) |  |
 | `ChronoManager` | [chrono_manager](#var-chrono-manager) |  |
-| `WorldScene` | [current_world_scene](#var-current-world-scene) | `null :` |
+| `WorldScene` | [current_world_scene](#var-current-world-scene) | `null` |
 | `WorldData` | [current_world_data](#var-current-world-data) |  |
 | `bool` | [is_loading_world](#var-is-loading-world) | `false` |
 | `Dictionary` | [persistent_worlds_cache](#var-persistent-worlds-cache) | `{}` |
@@ -77,7 +77,7 @@ PartyManager refrence
 
 ChronoManager reference for time-based logic
 
-### WorldScene current_world_scene = null : {#var-current-world-scene}
+### WorldScene current_world_scene = null {#var-current-world-scene}
 
 Reference to the currently loaded WorldScene
 

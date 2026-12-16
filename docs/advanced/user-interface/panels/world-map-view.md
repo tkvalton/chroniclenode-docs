@@ -28,14 +28,14 @@ The map itself, for the world map window: the picture of the world with the zone
 | `Texture2D` | [detail_texture](#var-detail-texture) | `null` |
 | `Rect2` | [detail_rect](#var-detail-rect) | `Rect2()` |
 | `WorldMapLayers` | [layers](#var-layers) | `null` |
-| `Rect2` | [view_uv](#var-view-uv) | `Rect2(0.0, 0.0, 1.0, 1.0):` |
-| `Rect2:` | [view_world](#var-view-world) |  |
-| `int` | [focus_zone](#var-focus-zone) | `0:` |
+| `Rect2` | [view_uv](#var-view-uv) | `Rect2(0.0, 0.0, 1.0, 1.0)` |
+| `Rect2` | [view_world](#var-view-world) |  |
+| `int` | [focus_zone](#var-focus-zone) | `0` |
 | `int` | [hover_zone](#var-hover-zone) | `0` |
 | `bool` | [show_names](#var-show-names) | `true` |
 | `WorldMapLabels` | [labels](#var-labels) | `WorldMapLabels.new()` |
 | `WorldMapOverlays` | [overlays](#var-overlays) | `WorldMapOverlays.new()` |
-| `int` | [layer_kind](#var-layer-kind) | `WorldMapLayers.Kind.WORLD:` |
+| `int` | [layer_kind](#var-layer-kind) | `WorldMapLayers.Kind.WORLD` |
 | `MapStyle` | [world_style](#var-world-style) | `null` |
 | `bool` | [map_is_custom](#var-map-is-custom) | `false` |
 | `bool` | [detail_is_custom](#var-detail-is-custom) | `false` |
@@ -185,15 +185,15 @@ The picture of the open region or interior (null = none) and the area it covers
 
 The layers of the map (which zones have a map of their own): what the mouse means. Null = the zone under the mouse is the top zone in the world view and the sub-zone of the open zone inside one
 
-### Rect2 view_uv = Rect2(0.0, 0.0, 1.0, 1.0): {#var-view-uv}
+### Rect2 view_uv = Rect2(0.0, 0.0, 1.0, 1.0) {#var-view-uv}
 
 The part of the map that is shown, from 0 to 1 over the whole map (a square, as the map is)
 
-### Rect2: view_world {#var-view-world}
+### Rect2 view_world {#var-view-world}
 
 The part of the world that is shown (x, z in metres): the same as view_uv, in the world's own coordinates (it stays right when the zone picture changes, from the world to an interior)
 
-### int focus_zone = 0: {#var-focus-zone}
+### int focus_zone = 0 {#var-focus-zone}
 
 The zone that is open (0 = the whole world is shown): everything outside it is darker
 
@@ -213,7 +213,7 @@ The texts on the map: the names of the zones and the map labels, where they were
 
 What the overlays show (the window fills it; `refresh_overlays` draws it)
 
-### int layer_kind = WorldMapLayers.Kind.WORLD: {#var-layer-kind}
+### int layer_kind = WorldMapLayers.Kind.WORLD {#var-layer-kind}
 
 The kind of layer the open map is (WorldMapLayers.Kind; the window gives it): which map labels are for it, and no contour lines on an interior's map
 

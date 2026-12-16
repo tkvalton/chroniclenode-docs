@@ -19,7 +19,7 @@ A world has a default weather (World editor &gt; Weather) and an event changes i
 | `float` | [fade_seconds](#prop-fade-seconds) | `10.0` |
 | `StringName` | [map_icon_id](#prop-map-icon-id) | `&""` |
 | `bool` | [uses_own_wind](#prop-uses-own-wind) | `false` |
-| `Vector3` | [wind_direction](#prop-wind-direction) | `Vector3(1.0, 0.0, 0.0):` |
+| `Vector3` | [wind_direction](#prop-wind-direction) | `Vector3(1.0, 0.0, 0.0)` |
 | `float` | [wind_intensity](#prop-wind-intensity) | `0.5` |
 | `float` | [ground_wetness](#prop-ground-wetness) | `0.0` |
 | `Color` | [wet_tint](#prop-wet-tint) | `Color(0.6, 0.65, 0.75)` |
@@ -101,7 +101,7 @@ The icon of this weather on the world map, beside the names of the zones it is i
 
 Does this weather blow a wind of its own? Off = the wind of the world goes on (a clear weather, a fog)
 
-### Vector3 wind_direction = Vector3(1.0, 0.0, 0.0): {#prop-wind-direction}
+### Vector3 wind_direction = Vector3(1.0, 0.0, 0.0) {#prop-wind-direction}
 
 The direction the wind blows in (x, z on the ground)
 

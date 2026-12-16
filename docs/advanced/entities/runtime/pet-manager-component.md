@@ -33,7 +33,7 @@ Key features:
 
 ### pet_gained( pet: Pet ) {#signal-pet-gained}
 
-========== SIGNALS ========== Signal emitted when a pet is gained/summoned
+Signal emitted when a pet is gained/summoned
 
 ### pet_lost( pet: Pet ) {#signal-pet-lost}
 

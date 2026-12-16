@@ -35,8 +35,6 @@ Individual immunity instance that tracks a specific active immunity
 
 ### immunity_expired( immunity_instance: ImmunityInstance ) {#signal-immunity-expired}
 
-========== SIGNALS ==========
-
 ### time_remaining_changed( immunity_instance: ImmunityInstance, time_remaining: float ) {#signal-time-remaining-changed}
 
 Emitted when the time left of the immunity changes.
@@ -45,7 +43,7 @@ Emitted when the time left of the immunity changes.
 
 ### ImmunityDefinition definition {#var-definition}
 
-========== CORE PROPERTIES ==========
+*No description yet.*
 
 ### int immunity_id {#var-immunity-id}
 

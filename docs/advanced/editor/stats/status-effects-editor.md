@@ -10,7 +10,7 @@ Status Effect Editor for managing status effect definitions
 
 | | | |
 |---|---|---|
-| `StatusEffectDefinition:` | [current_status_effect](#var-current-status-effect) |  |
+| `StatusEffectDefinition` | [current_status_effect](#var-current-status-effect) |  |
 | `Array` | [available_immunities](#var-available-immunities) | `[]  # Array of {id: int, name: String}` |
 
 ## Methods
@@ -28,7 +28,7 @@ Status Effect Editor for managing status effect definitions
 
 ## Variable descriptions
 
-### StatusEffectDefinition: current_status_effect {#var-current-status-effect}
+### StatusEffectDefinition current_status_effect {#var-current-status-effect}
 
 *No description yet.*
 

@@ -10,7 +10,7 @@ Trigger Tags Editor: the tags a calculation can set on a hit (critical strike, d
 
 | | | |
 |---|---|---|
-| `TriggerTagDefinition:` | [current_trigger_tag](#var-current-trigger-tag) |  |
+| `TriggerTagDefinition` | [current_trigger_tag](#var-current-trigger-tag) |  |
 | `VBoxContainer` | [hit_stop_container](#var-hit-stop-container) | `null` |
 | `TimeStyleField` | [hit_stop_field](#var-hit-stop-field) | `null` |
 | `OptionButton` | [hit_stop_where_option](#var-hit-stop-where-option) | `null` |
@@ -23,7 +23,7 @@ Trigger Tags Editor: the tags a calculation can set on a hit (critical strike, d
 
 ## Variable descriptions
 
-### TriggerTagDefinition: current_trigger_tag {#var-current-trigger-tag}
+### TriggerTagDefinition current_trigger_tag {#var-current-trigger-tag}
 
 *No description yet.*
 

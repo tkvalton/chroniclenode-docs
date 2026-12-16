@@ -88,7 +88,7 @@ Higher = processed first in calculation pipeline (0 = default order)
 
 ### EffectType get_effect_type() {#method-get-effect-type}
 
-========== EFFECT IDENTIFICATION ==========
+Override in child classes to return effect type name *(from [StatEffect](/advanced/entity-stats/stat-effects/stat-effect))*
 
 ### String get_effect_category() {#method-get-effect-category}
 
@@ -96,23 +96,23 @@ The group of the effect in the editor.
 
 ### bool applies_to_context( context: Dictionary ) {#method-applies-to-context}
 
-========== CONTEXT VALIDATION ==========
+Check if this effect applies to the given context *(from [StatEffect](/advanced/entity-stats/stat-effects/stat-effect))*
 
 ### bool affects_calculation( calc_type: CalculationBase.CalculationType ) {#method-affects-calculation}
 
-========== TARGET VALIDATION ==========
+*No description yet.*
 
 ### float calculate_effect_value( stat_points: float, formula_context: FormulaContext = null ) {#method-calculate-effect-value}
 
-========== EFFECT VALUE CALCULATION ==========
+*No description yet.*
 
 ### Dictionary apply_to_calculation( current_value: float, stat_points: float, context: Dictionary = &#123;&#125;, formula_context: FormulaContext = null ) {#method-apply-to-calculation}
 
-========== EFFECT APPLICATION ==========
+*No description yet.*
 
 ### Dictionary get_preview_info( stat_points: float ) {#method-get-preview-info}
 
-========== DISPLAY ==========
+*No description yet.*
 
 ### String get_short_description() {#method-get-short-description}
 
@@ -124,5 +124,5 @@ The tooltip text of the effect for a number of stat points.
 
 ### Array[Dictionary] validate() {#method-validate}
 
-========== VALIDATION ==========
+Validate this effect's configuration - override in child classes *(from [StatEffect](/advanced/entity-stats/stat-effects/stat-effect))*
 

@@ -28,7 +28,7 @@ This class manages the action bar UI, including ability/items slots, resource ba
 |---|---|---|
 | `Array[ActionBarButton]` | [action_bar_slots](#var-action-bar-slots) |  |
 | `Player` | [current_actionbar_user](#var-current-actionbar-user) |  |
-| `int` | [action_bar_rows_visible](#var-action-bar-rows-visible) | `1:` |
+| `int` | [action_bar_rows_visible](#var-action-bar-rows-visible) | `1` |
 | `PoolInstance` | [current_health_pool](#var-current-health-pool) |  |
 | `PoolInstance` | [current_resource_pool](#var-current-resource-pool) |  |
 | `Array[Aura]` | [active_buff_auras](#var-active-buff-auras) | `[]` |
@@ -43,8 +43,6 @@ This class manages the action bar UI, including ability/items slots, resource ba
 ## Signals
 
 ### ability_drag_requested( ability: AbilityInstance ) {#signal-ability-drag-requested}
-
-========== DRAG SIGNALS ==========
 
 ### item_drag_requested( item: ItemInstance ) {#signal-item-drag-requested}
 
@@ -106,7 +104,7 @@ Array of action bar ability slot buttons
 
 The player entity that owns this action bar
 
-### int action_bar_rows_visible = 1: {#var-action-bar-rows-visible}
+### int action_bar_rows_visible = 1 {#var-action-bar-rows-visible}
 
 Number of action bar rows currently visible (1-3)
 

@@ -62,8 +62,6 @@ The definition (PoolDefinition) is shared; the instance holds what is particular
 
 ### value_changed( new_current: float, new_max: float ) {#signal-value-changed}
 
-========== SIGNALS ==========
-
 ### overfill_changed( new_overfill: float ) {#signal-overfill-changed}
 
 Emitted when the overfill changes: the new overfill.
@@ -92,7 +90,7 @@ Emitted when the pool is healed: the amount and where it came from.
 
 ### PoolDefinition definition {#var-definition}
 
-========== CORE PROPERTIES ==========
+*No description yet.*
 
 ### float current_value = 0.0 {#var-current-value}
 

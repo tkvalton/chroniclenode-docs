@@ -10,8 +10,8 @@ Material VFX selection - material overrides for entities
 
 | | | |
 |---|---|---|
-| `MaterialTarget` | [material_target](#prop-material-target) | `MaterialTarget.BODY:` |
-| `MaterialBlendMode` | [blend_mode](#prop-blend-mode) | `MaterialBlendMode.OVERLAY:` |
+| `MaterialTarget` | [material_target](#prop-material-target) | `MaterialTarget.BODY` |
+| `MaterialBlendMode` | [blend_mode](#prop-blend-mode) | `MaterialBlendMode.OVERLAY` |
 | `bool` | [auto_cleanup_on_entity_death](#prop-auto-cleanup-on-entity-death) | `true` |
 | `bool` | [allow_stacking](#prop-allow-stacking) | `true` |
 | `int` | [priority](#prop-priority) | `0` |
@@ -20,7 +20,7 @@ Material VFX selection - material overrides for entities
 | `VFXFade.Style` | [fade_style](#prop-fade-style) | `VFXFade.Style.DISSOLVE` |
 | `Color` | [eye_color](#prop-eye-color) | `Color(0.35, 0.8, 1.0)` |
 | `float` | [eye_glow_intensity](#prop-eye-glow-intensity) | `4.0` |
-| `String` | [target_material_slot](#prop-target-material-slot) | `"body":` |
+| `String` | [target_material_slot](#prop-target-material-slot) | `"body"` |
 
 ## Methods
 
@@ -44,8 +44,6 @@ Material VFX selection - material overrides for entities
 
 ### enum MaterialTarget {#enum-materialtarget}
 
-========== NEW MATERIAL TARGET SYSTEM ==========
-
 - **BODY** = `0`
 - **WEAPONS** = `1`
 - **MAIN_HAND** = `2`
@@ -62,11 +60,11 @@ The options of material blend mode: replace, overlay, additive, multiply.
 
 ## Property descriptions
 
-### MaterialTarget material_target = MaterialTarget.BODY: {#prop-material-target}
+### MaterialTarget material_target = MaterialTarget.BODY {#prop-material-target}
 
-========== UPDATED EXPORTS ==========
+*No description yet.*
 
-### MaterialBlendMode blend_mode = MaterialBlendMode.OVERLAY: {#prop-blend-mode}
+### MaterialBlendMode blend_mode = MaterialBlendMode.OVERLAY {#prop-blend-mode}
 
 How the material is combined with the material of the entity (overlay ...).
 
@@ -102,9 +100,9 @@ EYE GLOW (2026-11-16): the colour and the brightness of an eye glow material (on
 
 *No description yet.*
 
-### String target_material_slot = "body": {#prop-target-material-slot}
+### String target_material_slot = "body" {#prop-target-material-slot}
 
-========== BACKWARD COMPATIBILITY ========== Keep the old target_material_slot for existing content
+Keep the old target_material_slot for existing content
 
 ## Method descriptions
 
@@ -154,7 +152,7 @@ Get current VFX name (called by dialog system)
 
 ### bool is_valid_selection() {#method-is-valid-selection}
 
-========== VALIDATION HELPERS ==========
+*No description yet.*
 
 ### Material get_material_from_database() {#method-get-material-from-database}
 

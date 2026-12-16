@@ -10,7 +10,7 @@ Pool Stats Editor for managing pool definitions with damage type absorption
 
 | | | |
 |---|---|---|
-| `PoolDefinition:` | [current_pool_stat](#var-current-pool-stat) |  |
+| `PoolDefinition` | [current_pool_stat](#var-current-pool-stat) |  |
 | `Array` | [available_damage_types](#var-available-damage-types) | `[]  # Array of {id: int, name: String}` |
 
 ## Methods
@@ -23,9 +23,9 @@ Pool Stats Editor for managing pool definitions with damage type absorption
 
 ## Variable descriptions
 
-### PoolDefinition: current_pool_stat {#var-current-pool-stat}
+### PoolDefinition current_pool_stat {#var-current-pool-stat}
 
-========== CUSTOM PROPERTIES ==========
+*No description yet.*
 
 ### Array available_damage_types = []  # Array of id: int, name: String {#var-available-damage-types}
 

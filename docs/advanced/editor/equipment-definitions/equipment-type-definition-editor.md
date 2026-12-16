@@ -13,7 +13,7 @@ Equipment Type Definition Editor for managing equipment and weapon type definiti
 | `ConfirmationDialog` | [custom_create_dialog](#var-custom-create-dialog) |  |
 | `LineEdit` | [create_name_input](#var-create-name-input) |  |
 | `OptionButton` | [create_type_option](#var-create-type-option) |  |
-| `EquipmentTypeDefinition:` | [current_equipment_type](#var-current-equipment-type) |  |
+| `EquipmentTypeDefinition` | [current_equipment_type](#var-current-equipment-type) |  |
 | `Array[Dictionary]` | [body_part_controls](#var-body-part-controls) | `[]` |
 | `Array[Dictionary]` | [attachment_point_controls](#var-attachment-point-controls) | `[]` |
 | `Variant` | [equipment_type_options](#var-equipment-type-options) | `["EquipmentTypeDefinition", "WeaponTypeDefinition"]` |
@@ -40,7 +40,7 @@ Equipment Type Definition Editor for managing equipment and weapon type definiti
 
 *No description yet.*
 
-### EquipmentTypeDefinition: current_equipment_type {#var-current-equipment-type}
+### EquipmentTypeDefinition current_equipment_type {#var-current-equipment-type}
 
 *No description yet.*
 

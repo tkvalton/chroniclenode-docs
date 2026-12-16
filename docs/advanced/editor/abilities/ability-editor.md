@@ -12,7 +12,7 @@ Ability Editor for managing ability resources - refactored to use ResourceEditor
 |---|---|---|
 | `UseStrategyDynamicPanel` | [use_strategy_editor](#var-use-strategy-editor) |  |
 | `TargetStrategyDynamicPanel` | [target_strategy_editor](#var-target-strategy-editor) |  |
-| `AbilityDefinition:` | [current_ability](#var-current-ability) |  |
+| `AbilityDefinition` | [current_ability](#var-current-ability) |  |
 | `PopupMenu` | [requirements_context_menu](#var-requirements-context-menu) |  |
 
 ## Methods
@@ -48,7 +48,7 @@ Ability Editor for managing ability resources - refactored to use ResourceEditor
 
 *No description yet.*
 
-### AbilityDefinition: current_ability {#var-current-ability}
+### AbilityDefinition current_ability {#var-current-ability}
 
 *No description yet.*
 

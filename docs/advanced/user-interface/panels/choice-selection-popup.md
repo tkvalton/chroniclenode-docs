@@ -29,8 +29,6 @@ Popup UI for selecting between choice options in a ChoiceSkillNode Displays each
 
 ### choice_selected( choice_index: int ) {#signal-choice-selected}
 
-========== SIGNALS ==========
-
 ### skill_node_tooltip_requested( node: SkillNode ) {#signal-skill-node-tooltip-requested}
 
 Asks the interface to show the tooltip of a skill node.
@@ -53,7 +51,7 @@ The scene of one choice.
 
 ### ChoiceSkillNode choice_node {#var-choice-node}
 
-========== PROPERTIES ==========
+*No description yet.*
 
 ### Array[ChoiceButtonUI] choice_buttons = [] {#var-choice-buttons}
 

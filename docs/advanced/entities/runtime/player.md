@@ -21,15 +21,15 @@ Key features:
 
 | | | |
 |---|---|---|
-| `PlayerClassDefinition:` | [player_class](#prop-player-class) |  |
+| `PlayerClassDefinition` | [player_class](#prop-player-class) |  |
 
 ## Variables
 
 | | | |
 |---|---|---|
-| `int` | [experience](#var-experience) | `0:` |
+| `int` | [experience](#var-experience) | `0` |
 | `int` | [experience_requirement](#var-experience-requirement) |  |
-| `bool` | [follow_stance](#var-follow-stance) | `true:` |
+| `bool` | [follow_stance](#var-follow-stance) | `true` |
 | `bool` | [attack_stance](#var-attack-stance) | `true` |
 | `Array[ActionBarSlotData]` | [action_bar_configuration](#var-action-bar-configuration) | `[]` |
 | `Dictionary` | [action_bar_locked](#var-action-bar-locked) | `{}` |
@@ -46,7 +46,7 @@ Key features:
 | `Array` | [nearby_interactables](#var-nearby-interactables) | `[]` |
 | `Variant` | [current_interact_target](#var-current-interact-target) | `null` |
 | `bool` | [can_interact](#var-can-interact) | `false` |
-| `bool` | [target_locked](#var-target-locked) | `false:` |
+| `bool` | [target_locked](#var-target-locked) | `false` |
 | `PlayerController` | [player_controller](#var-player-controller) |  |
 | `PartyManager` | [party_manager](#var-party-manager) |  |
 | `Array[Reward]` | [pending_rewards](#var-pending-rewards) | `[]` |
@@ -151,13 +151,13 @@ Emitted when the player gains experience, with what was gained (after the experi
 
 ## Property descriptions
 
-### PlayerClassDefinition: player_class {#prop-player-class}
+### PlayerClassDefinition player_class {#prop-player-class}
 
 The PlayerClassDefinition resource that defines this player's class template
 
 ## Variable descriptions
 
-### int experience = 0: {#var-experience}
+### int experience = 0 {#var-experience}
 
 Current experience amount for this Player Experience towards the next level (what is left over after the levels it paid for; what a level costs is `get_experience_needed_for_next_level()`)
 
@@ -165,7 +165,7 @@ Current experience amount for this Player Experience towards the next level (wha
 
 Required amount of experience needed for next level up
 
-### bool follow_stance = true: {#var-follow-stance}
+### bool follow_stance = true {#var-follow-stance}
 
 Stance of a companion (while the player does not control this member): follow the member in control (off: stay where it is)
 
@@ -233,7 +233,7 @@ Current target detected by the interact raycast
 
 Whether the player can currently interact with a detected target
 
-### bool target_locked = false: {#var-target-locked}
+### bool target_locked = false {#var-target-locked}
 
 Whether player is locked onto current target
 

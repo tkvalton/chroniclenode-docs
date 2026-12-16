@@ -10,7 +10,7 @@ Set Bonus Definition Editor for managing equipment set bonus definitions
 
 | | | |
 |---|---|---|
-| `SetBonusDefinition:` | [current_set_bonus](#var-current-set-bonus) |  |
+| `SetBonusDefinition` | [current_set_bonus](#var-current-set-bonus) |  |
 | `Array[Dictionary]` | [set_bonus_effect_controls](#var-set-bonus-effect-controls) | `[]` |
 | `Dictionary` | [current_selecting_control](#var-current-selecting-control) | `{}  # Track which control is being edited` |
 
@@ -25,7 +25,7 @@ Set Bonus Definition Editor for managing equipment set bonus definitions
 
 ## Variable descriptions
 
-### SetBonusDefinition: current_set_bonus {#var-current-set-bonus}
+### SetBonusDefinition current_set_bonus {#var-current-set-bonus}
 
 *No description yet.*
 

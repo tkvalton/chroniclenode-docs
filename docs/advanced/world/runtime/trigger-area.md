@@ -25,14 +25,14 @@ Runtime Mode:
 | | | |
 |---|---|---|
 | `TriggerAreaData` | [trigger_area_data](#prop-trigger-area-data) |  |
-| `String` | [area_name](#prop-area-name) | `"":` |
-| `Color` | [debug_color](#prop-debug-color) | `VolumeDebug.TRIGGER_AREA:` |
+| `String` | [area_name](#prop-area-name) | `""` |
+| `Color` | [debug_color](#prop-debug-color) | `VolumeDebug.TRIGGER_AREA` |
 
 ## Variables
 
 | | | |
 |---|---|---|
-| `String:` | [display_name](#var-display-name) |  |
+| `String` | [display_name](#var-display-name) |  |
 | `bool` | [entity_entered](#var-entity-entered) | `false` |
 | `int` | [active_references](#var-active-references) | `0` |
 
@@ -53,17 +53,17 @@ Runtime Mode:
 
 Reference to this trigger area's data in the database
 
-### String area_name = "": {#prop-area-name}
+### String area_name = "" {#prop-area-name}
 
 Optional name for this area (used in quest descriptions) This is synced to trigger_area_data but kept as export for quick editor access
 
-### Color debug_color = VolumeDebug.TRIGGER_AREA: {#prop-debug-color}
+### Color debug_color = VolumeDebug.TRIGGER_AREA {#prop-debug-color}
 
 The colour of the shape in the editor (and with Visible Collision Shapes): choose one to tell your trigger areas apart. A clear colour (alpha 0) leaves the colour Godot gives a shape
 
 ## Variable descriptions
 
-### String: display_name {#var-display-name}
+### String display_name {#var-display-name}
 
 The name of the trigger area (the event triggers show it): the name set on the node, else the one of its data
 

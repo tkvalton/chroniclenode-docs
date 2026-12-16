@@ -12,7 +12,7 @@ Class representing the game settings
 |---|---|---|
 | `String` | [text_language](#prop-text-language) | `""` |
 | `String` | [voice_language](#prop-voice-language) | `""` |
-| `bool` | [subtitles_enabled](#prop-subtitles-enabled) | `false:` |
+| `bool` | [subtitles_enabled](#prop-subtitles-enabled) | `false` |
 | `bool` | [auto_save](#prop-auto-save) | `false` |
 | `float` | [auto_save_frequency](#prop-auto-save-frequency) | `300` |
 | `CrouchMode` | [crouch_mode](#prop-crouch-mode) | `CrouchMode.HOLD` |
@@ -21,59 +21,59 @@ Class representing the game settings
 | `float` | [mouse_y_axis_sensitivity](#prop-mouse-y-axis-sensitivity) | `1.0` |
 | `bool` | [invert_mouse_x_axis](#prop-invert-mouse-x-axis) | `false` |
 | `bool` | [invert_mouse_y_axis](#prop-invert-mouse-y-axis) | `false` |
-| `float` | [ui_scale](#prop-ui-scale) | `1.0:` |
-| `float` | [text_size](#prop-text-size) | `1.0:` |
-| `bool` | [nameplate_in_combat_only](#prop-nameplate-in-combat-only) | `false:` |
-| `bool` | [player_nameplates](#prop-player-nameplates) | `false:` |
-| `bool` | [player_nameplates_in_combat_only](#prop-player-nameplates-in-combat-only) | `false:` |
-| `bool` | [friendly_nameplates](#prop-friendly-nameplates) | `true:` |
-| `bool` | [friendly_nameplates_in_combat_only](#prop-friendly-nameplates-in-combat-only) | `true:` |
-| `AurasOptions` | [friendly_nameplates_auras](#prop-friendly-nameplates-auras) | `AurasOptions.BUFFS_AND_DEBUFFS:` |
-| `HealthDisplayOption` | [friendly_nameplates_health_text](#prop-friendly-nameplates-health-text) | `HealthDisplayOption.CURRENT_MAX:` |
-| `bool` | [friendly_nameplates_resource_bar](#prop-friendly-nameplates-resource-bar) | `false:` |
-| `bool` | [friendly_nameplates_cast_bar](#prop-friendly-nameplates-cast-bar) | `true:` |
-| `bool` | [class_colour_nameplates](#prop-class-colour-nameplates) | `true:` |
-| `bool` | [enemy_nameplates](#prop-enemy-nameplates) | `true:` |
-| `bool` | [enemy_nameplates_in_combat_only](#prop-enemy-nameplates-in-combat-only) | `false:` |
-| `AurasOptions` | [enemy_nameplates_auras](#prop-enemy-nameplates-auras) | `AurasOptions.BUFFS_AND_DEBUFFS:` |
-| `HealthDisplayOption` | [enemy_nameplates_health_text](#prop-enemy-nameplates-health-text) | `HealthDisplayOption.CURRENT_MAX:` |
-| `bool` | [enemy_nameplates_resource_bar](#prop-enemy-nameplates-resource-bar) | `true:` |
-| `bool` | [enemy_nameplates_cast_bar](#prop-enemy-nameplates-cast-bar) | `true:` |
-| `bool` | [pet_nameplates](#prop-pet-nameplates) | `true:` |
-| `bool` | [pet_nameplates_in_combat_only](#prop-pet-nameplates-in-combat-only) | `false:` |
-| `float` | [nameplate_max_distance](#prop-nameplate-max-distance) | `80.0:` |
-| `HealthDisplayOption` | [party_frames_health_text](#prop-party-frames-health-text) | `HealthDisplayOption.CURRENT_MAX:` |
-| `bool` | [party_frames_resource_bar](#prop-party-frames-resource-bar) | `true:` |
-| `AurasOptions` | [party_frames_display_debuffs](#prop-party-frames-display-debuffs) | `AurasOptions.BUFFS_AND_DEBUFFS:` |
-| `bool` | [party_frames_class_colour](#prop-party-frames-class-colour) | `true:` |
-| `bool` | [action_bar_button_cooldown_text](#prop-action-bar-button-cooldown-text) | `true:` |
-| `bool` | [action_bar_button_gcd_text](#prop-action-bar-button-gcd-text) | `true:` |
-| `bool` | [action_bar_button_left_click_use](#prop-action-bar-button-left-click-use) | `false:` |
-| `HealthDisplayOption` | [action_bar_health_text](#prop-action-bar-health-text) | `HealthDisplayOption.CURRENT_MAX:` |
-| `HealthDisplayOption` | [action_bar_resource_text](#prop-action-bar-resource-text) | `HealthDisplayOption.CURRENT_MAX:` |
-| `bool` | [action_bar_cast_bar](#prop-action-bar-cast-bar) | `true:` |
+| `float` | [ui_scale](#prop-ui-scale) | `1.0` |
+| `float` | [text_size](#prop-text-size) | `1.0` |
+| `bool` | [nameplate_in_combat_only](#prop-nameplate-in-combat-only) | `false` |
+| `bool` | [player_nameplates](#prop-player-nameplates) | `false` |
+| `bool` | [player_nameplates_in_combat_only](#prop-player-nameplates-in-combat-only) | `false` |
+| `bool` | [friendly_nameplates](#prop-friendly-nameplates) | `true` |
+| `bool` | [friendly_nameplates_in_combat_only](#prop-friendly-nameplates-in-combat-only) | `true` |
+| `AurasOptions` | [friendly_nameplates_auras](#prop-friendly-nameplates-auras) | `AurasOptions.BUFFS_AND_DEBUFFS` |
+| `HealthDisplayOption` | [friendly_nameplates_health_text](#prop-friendly-nameplates-health-text) | `HealthDisplayOption.CURRENT_MAX` |
+| `bool` | [friendly_nameplates_resource_bar](#prop-friendly-nameplates-resource-bar) | `false` |
+| `bool` | [friendly_nameplates_cast_bar](#prop-friendly-nameplates-cast-bar) | `true` |
+| `bool` | [class_colour_nameplates](#prop-class-colour-nameplates) | `true` |
+| `bool` | [enemy_nameplates](#prop-enemy-nameplates) | `true` |
+| `bool` | [enemy_nameplates_in_combat_only](#prop-enemy-nameplates-in-combat-only) | `false` |
+| `AurasOptions` | [enemy_nameplates_auras](#prop-enemy-nameplates-auras) | `AurasOptions.BUFFS_AND_DEBUFFS` |
+| `HealthDisplayOption` | [enemy_nameplates_health_text](#prop-enemy-nameplates-health-text) | `HealthDisplayOption.CURRENT_MAX` |
+| `bool` | [enemy_nameplates_resource_bar](#prop-enemy-nameplates-resource-bar) | `true` |
+| `bool` | [enemy_nameplates_cast_bar](#prop-enemy-nameplates-cast-bar) | `true` |
+| `bool` | [pet_nameplates](#prop-pet-nameplates) | `true` |
+| `bool` | [pet_nameplates_in_combat_only](#prop-pet-nameplates-in-combat-only) | `false` |
+| `float` | [nameplate_max_distance](#prop-nameplate-max-distance) | `80.0` |
+| `HealthDisplayOption` | [party_frames_health_text](#prop-party-frames-health-text) | `HealthDisplayOption.CURRENT_MAX` |
+| `bool` | [party_frames_resource_bar](#prop-party-frames-resource-bar) | `true` |
+| `AurasOptions` | [party_frames_display_debuffs](#prop-party-frames-display-debuffs) | `AurasOptions.BUFFS_AND_DEBUFFS` |
+| `bool` | [party_frames_class_colour](#prop-party-frames-class-colour) | `true` |
+| `bool` | [action_bar_button_cooldown_text](#prop-action-bar-button-cooldown-text) | `true` |
+| `bool` | [action_bar_button_gcd_text](#prop-action-bar-button-gcd-text) | `true` |
+| `bool` | [action_bar_button_left_click_use](#prop-action-bar-button-left-click-use) | `false` |
+| `HealthDisplayOption` | [action_bar_health_text](#prop-action-bar-health-text) | `HealthDisplayOption.CURRENT_MAX` |
+| `HealthDisplayOption` | [action_bar_resource_text](#prop-action-bar-resource-text) | `HealthDisplayOption.CURRENT_MAX` |
+| `bool` | [action_bar_cast_bar](#prop-action-bar-cast-bar) | `true` |
 | `ColourSetOption` | [colour_set](#prop-colour-set) | `ColourSetOption.DEFAULT` |
 | `Color` | [player_color](#prop-player-color) | `Color(0.2, 0.6, 1.0):  # Blue` |
-| `Color` | [friendly_color](#prop-friendly-color) | `Color(0.2, 1.0, 0.3):` |
-| `Color` | [hostile_color](#prop-hostile-color) | `Color(1.0, 0.2, 0.2):` |
-| `Color` | [neutral_color](#prop-neutral-color) | `Color(1.0, 1.0, 0.5):` |
-| `Color` | [pet_color](#prop-pet-color) | `Color(0.4, 0.8, 1.0):` |
+| `Color` | [friendly_color](#prop-friendly-color) | `Color(0.2, 1.0, 0.3)` |
+| `Color` | [hostile_color](#prop-hostile-color) | `Color(1.0, 0.2, 0.2)` |
+| `Color` | [neutral_color](#prop-neutral-color) | `Color(1.0, 1.0, 0.5)` |
+| `Color` | [pet_color](#prop-pet-color) | `Color(0.4, 0.8, 1.0)` |
 | `Color` | [cast_bar_interruptible_color](#prop-cast-bar-interruptible-color) | `Color(0.425, 0.781, 0.808):  # Cyan` |
-| `Color` | [cast_bar_uninterruptible_color](#prop-cast-bar-uninterruptible-color) | `Color(0.699, 0.699, 0.699):` |
-| `Color` | [action_bar_cast_bar_color](#prop-action-bar-cast-bar-color) | `Color(1.0, 0.843, 0.0):` |
-| `Color` | [action_bar_health_color](#prop-action-bar-health-color) | `Color(0.2, 0.8, 0.3):` |
-| `float` | [map_icon_size](#prop-map-icon-size) | `1.0:` |
-| `float` | [map_text_size](#prop-map-text-size) | `1.0:` |
-| `bool` | [map_high_contrast](#prop-map-high-contrast) | `false:` |
-| `bool` | [map_marker_shapes](#prop-map-marker-shapes) | `false:` |
-| `bool` | [show_compass](#prop-show-compass) | `true:` |
-| `bool` | [show_screen_markers](#prop-show-screen-markers) | `true:` |
-| `bool` | [show_route](#prop-show-route) | `true:` |
-| `bool` | [map_cursor_snap](#prop-map-cursor-snap) | `true:` |
-| `bool` | [map_show_weather](#prop-map-show-weather) | `true:` |
-| `bool` | [map_show_night](#prop-map-show-night) | `true:` |
-| `bool` | [map_show_territory](#prop-map-show-territory) | `true:` |
-| `bool` | [map_show_levels](#prop-map-show-levels) | `true:` |
+| `Color` | [cast_bar_uninterruptible_color](#prop-cast-bar-uninterruptible-color) | `Color(0.699, 0.699, 0.699)` |
+| `Color` | [action_bar_cast_bar_color](#prop-action-bar-cast-bar-color) | `Color(1.0, 0.843, 0.0)` |
+| `Color` | [action_bar_health_color](#prop-action-bar-health-color) | `Color(0.2, 0.8, 0.3)` |
+| `float` | [map_icon_size](#prop-map-icon-size) | `1.0` |
+| `float` | [map_text_size](#prop-map-text-size) | `1.0` |
+| `bool` | [map_high_contrast](#prop-map-high-contrast) | `false` |
+| `bool` | [map_marker_shapes](#prop-map-marker-shapes) | `false` |
+| `bool` | [show_compass](#prop-show-compass) | `true` |
+| `bool` | [show_screen_markers](#prop-show-screen-markers) | `true` |
+| `bool` | [show_route](#prop-show-route) | `true` |
+| `bool` | [map_cursor_snap](#prop-map-cursor-snap) | `true` |
+| `bool` | [map_show_weather](#prop-map-show-weather) | `true` |
+| `bool` | [map_show_night](#prop-map-show-night) | `true` |
+| `bool` | [map_show_territory](#prop-map-show-territory) | `true` |
+| `bool` | [map_show_levels](#prop-map-show-levels) | `true` |
 | `WindowModeOption` | [window_mode](#prop-window-mode) | `WindowModeOption.FULLSCREEN` |
 | `ResolutionOption` | [resolution](#prop-resolution) | `ResolutionOption._1920_X_1080` |
 | `float` | [resolution_scale_factor](#prop-resolution-scale-factor) | `1.0` |
@@ -84,10 +84,10 @@ Class representing the game settings
 | `ShadowSizeOption` | [shadow_size](#prop-shadow-size) | `ShadowSizeOption.MEDIUM` |
 | `ShadowQualityOption` | [shadow_quality](#prop-shadow-quality) | `ShadowQualityOption.MEDIUM` |
 | `MeshLodOption` | [mesh_lod](#prop-mesh-lod) | `MeshLodOption.HIGH` |
-| `float` | [view_distance_scale](#prop-view-distance-scale) | `1.0:` |
-| `TerrainDetailOption` | [terrain_detail](#prop-terrain-detail) | `TerrainDetailOption.HIGH:` |
-| `GroundClutterOption` | [ground_clutter](#prop-ground-clutter) | `GroundClutterOption.HIGH:` |
-| `FoliageDistanceOption` | [foliage_distance](#prop-foliage-distance) | `FoliageDistanceOption.HIGH:` |
+| `float` | [view_distance_scale](#prop-view-distance-scale) | `1.0` |
+| `TerrainDetailOption` | [terrain_detail](#prop-terrain-detail) | `TerrainDetailOption.HIGH` |
+| `GroundClutterOption` | [ground_clutter](#prop-ground-clutter) | `GroundClutterOption.HIGH` |
+| `FoliageDistanceOption` | [foliage_distance](#prop-foliage-distance) | `FoliageDistanceOption.HIGH` |
 | `ResolutionScalingOption` | [resolution_scaling_mode](#prop-resolution-scaling-mode) | `ResolutionScalingOption.BILINEAR` |
 | `float` | [fsr_sharpness](#prop-fsr-sharpness) | `1.0` |
 | `SSROption` | [SSR](#prop-ssr) | `SSROption.DISABLED` |
@@ -404,7 +404,7 @@ The language of the text of the game: the code of one of the languages of the Lo
 
 The language of the spoken voice lines (the files in the language folders of the voice lines). Empty = the language of the text. A line the language has no recording of is played in the source language
 
-### bool subtitles_enabled = false: {#prop-subtitles-enabled}
+### bool subtitles_enabled = false {#prop-subtitles-enabled}
 
 Are subtitles currently enabled? (The SubtitlesUI of the in-game interface shows the lines of voice lines while it is on)
 
@@ -442,133 +442,133 @@ True flips the up and down of the mouse look.
 
 *UI*
 
-### float ui_scale = 1.0: {#prop-ui-scale}
+### float ui_scale = 1.0 {#prop-ui-scale}
 
 Adjust scale of in game HUD &amp; Panels
 
-### float text_size = 1.0: {#prop-text-size}
+### float text_size = 1.0 {#prop-text-size}
 
 Adjust text size
 
 *Nameplates*
 
-### bool nameplate_in_combat_only = false: {#prop-nameplate-in-combat-only}
+### bool nameplate_in_combat_only = false {#prop-nameplate-in-combat-only}
 
 If every kind of nameplate shows only during combat (each kind has its own setting below as well)
 
-### bool player_nameplates = false: {#prop-player-nameplates}
+### bool player_nameplates = false {#prop-player-nameplates}
 
 Nameplates over the player characters that are friendly to you: yourself, your party, other players
 
-### bool player_nameplates_in_combat_only = false: {#prop-player-nameplates-in-combat-only}
+### bool player_nameplates_in_combat_only = false {#prop-player-nameplates-in-combat-only}
 
 Player nameplates show only while you or that player is in combat
 
-### bool friendly_nameplates = true: {#prop-friendly-nameplates}
+### bool friendly_nameplates = true {#prop-friendly-nameplates}
 
 Nameplates over friendly NPCs: vendors, quest givers, allies
 
-### bool friendly_nameplates_in_combat_only = true: {#prop-friendly-nameplates-in-combat-only}
+### bool friendly_nameplates_in_combat_only = true {#prop-friendly-nameplates-in-combat-only}
 
 Friendly NPC nameplates show only while you or that NPC is in combat
 
-### AurasOptions friendly_nameplates_auras = AurasOptions.BUFFS_AND_DEBUFFS: {#prop-friendly-nameplates-auras}
+### AurasOptions friendly_nameplates_auras = AurasOptions.BUFFS_AND_DEBUFFS {#prop-friendly-nameplates-auras}
 
 Friendly nameplates aura setting
 
-### HealthDisplayOption friendly_nameplates_health_text = HealthDisplayOption.CURRENT_MAX: {#prop-friendly-nameplates-health-text}
+### HealthDisplayOption friendly_nameplates_health_text = HealthDisplayOption.CURRENT_MAX {#prop-friendly-nameplates-health-text}
 
 Are friendly nameplates health text currently enabled?
 
-### bool friendly_nameplates_resource_bar = false: {#prop-friendly-nameplates-resource-bar}
+### bool friendly_nameplates_resource_bar = false {#prop-friendly-nameplates-resource-bar}
 
 Are friendly nameplates resource bars currently enabled?
 
-### bool friendly_nameplates_cast_bar = true: {#prop-friendly-nameplates-cast-bar}
+### bool friendly_nameplates_cast_bar = true {#prop-friendly-nameplates-cast-bar}
 
 Are friendly nameplates cast bars currently enabled?
 
-### bool class_colour_nameplates = true: {#prop-class-colour-nameplates}
+### bool class_colour_nameplates = true {#prop-class-colour-nameplates}
 
 Are class color nameplates currently enabled?
 
-### bool enemy_nameplates = true: {#prop-enemy-nameplates}
+### bool enemy_nameplates = true {#prop-enemy-nameplates}
 
 Are enemy nameplates currently enabled? (Hostile and neutral NPCs, and the players that are against you)
 
-### bool enemy_nameplates_in_combat_only = false: {#prop-enemy-nameplates-in-combat-only}
+### bool enemy_nameplates_in_combat_only = false {#prop-enemy-nameplates-in-combat-only}
 
 Enemy nameplates show only while that enemy is in combat
 
-### AurasOptions enemy_nameplates_auras = AurasOptions.BUFFS_AND_DEBUFFS: {#prop-enemy-nameplates-auras}
+### AurasOptions enemy_nameplates_auras = AurasOptions.BUFFS_AND_DEBUFFS {#prop-enemy-nameplates-auras}
 
 Enemy nameplates aura setting
 
-### HealthDisplayOption enemy_nameplates_health_text = HealthDisplayOption.CURRENT_MAX: {#prop-enemy-nameplates-health-text}
+### HealthDisplayOption enemy_nameplates_health_text = HealthDisplayOption.CURRENT_MAX {#prop-enemy-nameplates-health-text}
 
 Are enemy nameplates health text currently enabled?
 
-### bool enemy_nameplates_resource_bar = true: {#prop-enemy-nameplates-resource-bar}
+### bool enemy_nameplates_resource_bar = true {#prop-enemy-nameplates-resource-bar}
 
 Are enemy nameplates resource bars currently enabled?
 
-### bool enemy_nameplates_cast_bar = true: {#prop-enemy-nameplates-cast-bar}
+### bool enemy_nameplates_cast_bar = true {#prop-enemy-nameplates-cast-bar}
 
 Are enemy nameplates cast bars currently enabled?
 
-### bool pet_nameplates = true: {#prop-pet-nameplates}
+### bool pet_nameplates = true {#prop-pet-nameplates}
 
 Are pet nameplates currently enabled?
 
-### bool pet_nameplates_in_combat_only = false: {#prop-pet-nameplates-in-combat-only}
+### bool pet_nameplates_in_combat_only = false {#prop-pet-nameplates-in-combat-only}
 
 Pet nameplates show only while you or that pet is in combat
 
-### float nameplate_max_distance = 80.0: {#prop-nameplate-max-distance}
+### float nameplate_max_distance = 80.0 {#prop-nameplate-max-distance}
 
 Maximum distance to show nameplates (0 = unlimited)
 
 *Party Frames*
 
-### HealthDisplayOption party_frames_health_text = HealthDisplayOption.CURRENT_MAX: {#prop-party-frames-health-text}
+### HealthDisplayOption party_frames_health_text = HealthDisplayOption.CURRENT_MAX {#prop-party-frames-health-text}
 
 Is party frame health text currently enabled?
 
-### bool party_frames_resource_bar = true: {#prop-party-frames-resource-bar}
+### bool party_frames_resource_bar = true {#prop-party-frames-resource-bar}
 
 Are party frame resource bars currently enabled?
 
-### AurasOptions party_frames_display_debuffs = AurasOptions.BUFFS_AND_DEBUFFS: {#prop-party-frames-display-debuffs}
+### AurasOptions party_frames_display_debuffs = AurasOptions.BUFFS_AND_DEBUFFS {#prop-party-frames-display-debuffs}
 
 Are party frame debuffs currently displayed?
 
-### bool party_frames_class_colour = true: {#prop-party-frames-class-colour}
+### bool party_frames_class_colour = true {#prop-party-frames-class-colour}
 
 Use class colors for party frame health bars
 
 *Action Bar*
 
-### bool action_bar_button_cooldown_text = true: {#prop-action-bar-button-cooldown-text}
+### bool action_bar_button_cooldown_text = true {#prop-action-bar-button-cooldown-text}
 
 Button cooldown text
 
-### bool action_bar_button_gcd_text = true: {#prop-action-bar-button-gcd-text}
+### bool action_bar_button_gcd_text = true {#prop-action-bar-button-gcd-text}
 
 Button GCD text
 
-### bool action_bar_button_left_click_use = false: {#prop-action-bar-button-left-click-use}
+### bool action_bar_button_left_click_use = false {#prop-action-bar-button-left-click-use}
 
 Mouse Click Left use
 
-### HealthDisplayOption action_bar_health_text = HealthDisplayOption.CURRENT_MAX: {#prop-action-bar-health-text}
+### HealthDisplayOption action_bar_health_text = HealthDisplayOption.CURRENT_MAX {#prop-action-bar-health-text}
 
 Health bar text display mode
 
-### HealthDisplayOption action_bar_resource_text = HealthDisplayOption.CURRENT_MAX: {#prop-action-bar-resource-text}
+### HealthDisplayOption action_bar_resource_text = HealthDisplayOption.CURRENT_MAX {#prop-action-bar-resource-text}
 
 Resource bar text display mode
 
-### bool action_bar_cast_bar = true: {#prop-action-bar-cast-bar}
+### bool action_bar_cast_bar = true {#prop-action-bar-cast-bar}
 
 Action bar cast bar visibility
 
@@ -582,19 +582,19 @@ The colours of the interface below: the game's, or a colour-blind safe set (blue
 
 System-wide entity colors
 
-### Color friendly_color = Color(0.2, 1.0, 0.3): {#prop-friendly-color}
+### Color friendly_color = Color(0.2, 1.0, 0.3) {#prop-friendly-color}
 
 Green
 
-### Color hostile_color = Color(1.0, 0.2, 0.2): {#prop-hostile-color}
+### Color hostile_color = Color(1.0, 0.2, 0.2) {#prop-hostile-color}
 
 Red
 
-### Color neutral_color = Color(1.0, 1.0, 0.5): {#prop-neutral-color}
+### Color neutral_color = Color(1.0, 1.0, 0.5) {#prop-neutral-color}
 
 Yellow
 
-### Color pet_color = Color(0.4, 0.8, 1.0): {#prop-pet-color}
+### Color pet_color = Color(0.4, 0.8, 1.0) {#prop-pet-color}
 
 Light Blue
 
@@ -602,65 +602,65 @@ Light Blue
 
 Cast bar colors
 
-### Color cast_bar_uninterruptible_color = Color(0.699, 0.699, 0.699): {#prop-cast-bar-uninterruptible-color}
+### Color cast_bar_uninterruptible_color = Color(0.699, 0.699, 0.699) {#prop-cast-bar-uninterruptible-color}
 
 Gray
 
-### Color action_bar_cast_bar_color = Color(1.0, 0.843, 0.0): {#prop-action-bar-cast-bar-color}
+### Color action_bar_cast_bar_color = Color(1.0, 0.843, 0.0) {#prop-action-bar-cast-bar-color}
 
 Gold
 
-### Color action_bar_health_color = Color(0.2, 0.8, 0.3): {#prop-action-bar-health-color}
+### Color action_bar_health_color = Color(0.2, 0.8, 0.3) {#prop-action-bar-health-color}
 
 Action bar health bar color
 
 *Maps*
 
-### float map_icon_size = 1.0: {#prop-map-icon-size}
+### float map_icon_size = 1.0 {#prop-map-icon-size}
 
 How big the icons of the world map, the mini map, the compass and the screen markers are (1 = as the game made them)
 
-### float map_text_size = 1.0: {#prop-map-text-size}
+### float map_text_size = 1.0 {#prop-map-text-size}
 
 How big the text of the world map, the compass and the screen markers is, on top of Text Size (1 = as the game made it)
 
-### bool map_high_contrast = false: {#prop-map-high-contrast}
+### bool map_high_contrast = false {#prop-map-high-contrast}
 
 Maps that are easier to read: a calmer picture, thick borders, a dark plate behind names and a dark disc behind icons (the world map, the mini map and the compass)
 
-### bool map_marker_shapes = false: {#prop-map-marker-shapes}
+### bool map_marker_shapes = false {#prop-map-marker-shapes}
 
 Shapes and patterns instead of colour alone: friendly, neutral and hostile markers on a circle, a square or a diamond, the lines of the travel routes doubled
 
-### bool show_compass = true: {#prop-show-compass}
+### bool show_compass = true {#prop-show-compass}
 
 Shows the compass (only in a game that has one)
 
-### bool show_screen_markers = true: {#prop-show-screen-markers}
+### bool show_screen_markers = true {#prop-show-screen-markers}
 
 Shows the markers on screen that point at what you follow (only in a game that has them)
 
-### bool show_route = true: {#prop-show-route}
+### bool show_route = true {#prop-show-route}
 
 Shows the way to what you follow on the maps (only in a game that has it)
 
-### bool map_cursor_snap = true: {#prop-map-cursor-snap}
+### bool map_cursor_snap = true {#prop-map-cursor-snap}
 
 With a gamepad, the cursor of the world map is drawn to the marker it is near
 
-### bool map_show_weather = true: {#prop-map-show-weather}
+### bool map_show_weather = true {#prop-map-show-weather}
 
 Shows the weather of each zone beside its name on the world map (only in a game that has it)
 
-### bool map_show_night = true: {#prop-map-show-night}
+### bool map_show_night = true {#prop-map-show-night}
 
 The world map darkens at night (only in a game that has it)
 
-### bool map_show_territory = true: {#prop-map-show-territory}
+### bool map_show_territory = true {#prop-map-show-territory}
 
 Shades the zones held by factions on the world map (only in a game that has it)
 
-### bool map_show_levels = true: {#prop-map-show-levels}
+### bool map_show_levels = true {#prop-map-show-levels}
 
 Shows the levels of each zone under its name on the world map (only in a game that has them)
 
@@ -710,19 +710,19 @@ The currently selected shadow quality
 
 The currently selected mesh lod mode
 
-### float view_distance_scale = 1.0: {#prop-view-distance-scale}
+### float view_distance_scale = 1.0 {#prop-view-distance-scale}
 
 How far the world is drawn, as a scale of the distances the game sets: 1 = as set, 0.5 = half as far. Terrain, and whatever the game ties to it (foliage, props, optionally the AI of NPCs)
 
-### TerrainDetailOption terrain_detail = TerrainDetailOption.HIGH: {#prop-terrain-detail}
+### TerrainDetailOption terrain_detail = TerrainDetailOption.HIGH {#prop-terrain-detail}
 
 The level of terrain detail: how many textures of a chunk are drawn, how sharp they are and how far the detail reaches. What each level means is set by the game
 
-### GroundClutterOption ground_clutter = GroundClutterOption.HIGH: {#prop-ground-clutter}
+### GroundClutterOption ground_clutter = GroundClutterOption.HIGH {#prop-ground-clutter}
 
 How much grass, weeds and pebbles there are: Off, or one of three amounts the game sets (in percent) in its Terrain Settings. Trees and bushes are not touched (they are level design)
 
-### FoliageDistanceOption foliage_distance = FoliageDistanceOption.HIGH: {#prop-foliage-distance}
+### FoliageDistanceOption foliage_distance = FoliageDistanceOption.HIGH {#prop-foliage-distance}
 
 How far trees, bushes, rocks and ground scatter are drawn: Low, Medium or High, a share of their distances that the game sets (in percent) in its Terrain Settings. The View distance setting scales it further
 

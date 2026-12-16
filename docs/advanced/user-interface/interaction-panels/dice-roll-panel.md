@@ -57,7 +57,7 @@ How often to update the display during animation (in seconds)
 
 ### ConversationDiceRoll current_dice_roll = null {#var-current-dice-roll}
 
-========== STATE ==========
+*No description yet.*
 
 ### Entity current_player = null {#var-current-player}
 
@@ -87,7 +87,7 @@ How many seconds the animation has played.
 
 ### void initialize_ui( _system_hub: GameHost.SystemHub ) {#method-initialize-ui}
 
-========== INITIALIZATION ==========
+*No description yet.*
 
 ### void show_dice_roll( dice_roll: ConversationDiceRoll, player: Entity ) {#method-show-dice-roll}
 

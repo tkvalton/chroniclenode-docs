@@ -35,8 +35,6 @@ Tracks applications of a status effect for diminishing returns
 
 ### applications_reset( tracker: ApplicationTracker ) {#signal-applications-reset}
 
-========== SIGNALS ==========
-
 ### application_added( tracker: ApplicationTracker, new_count: int ) {#signal-application-added}
 
 Emitted when the status is applied again: the tracker and the new count.
@@ -45,7 +43,7 @@ Emitted when the status is applied again: the tracker and the new count.
 
 ### int status_effect_id {#var-status-effect-id}
 
-========== CORE PROPERTIES ==========
+*No description yet.*
 
 ### int application_count = 0 {#var-application-count}
 

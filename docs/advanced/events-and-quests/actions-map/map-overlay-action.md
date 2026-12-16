@@ -14,7 +14,7 @@ Changes the overlays of the world map from an event (World map M6, P7): "the orc
 | `int` | [zone_id](#prop-zone-id) | `0` |
 | `int` | [faction_id](#prop-faction-id) | `0` |
 | `String` | [event_key](#prop-event-key) | `""` |
-| `String` | [label](#prop-label) | `"":` |
+| `String` | [label](#prop-label) | `""` |
 | `int` | [world_id](#prop-world-id) | `0` |
 | `Vector3` | [position](#prop-position) | `Vector3.ZERO` |
 | `float` | [radius](#prop-radius) | `0.0` |
@@ -62,7 +62,7 @@ Set zone faction: the faction that holds it now (0 = none)
 
 Show / Hide event: the name of the event on the map (the same key moves or hides it)
 
-### String label = "": {#prop-label}
+### String label = "" {#prop-label}
 
 Show event: its name on the map (empty = the key). Translated like the text of a popup (the localization tables list it)
 

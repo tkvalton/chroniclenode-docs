@@ -11,7 +11,7 @@ Effect Editor for managing effect resources - refactored to use ResourceEditor b
 | | | |
 |---|---|---|
 | `CheckBox` | [follows_local_time_check_box](#var-follows-local-time-check-box) | `null` |
-| `Effect:` | [current_effect](#var-current-effect) |  |
+| `Effect` | [current_effect](#var-current-effect) |  |
 | `Array` | [available_effect_classes](#var-available-effect-classes) | `[]` |
 | `bool` | [is_creating_new_effect](#var-is-creating-new-effect) | `false` |
 | `Array[String]` | [immediate_blacklisted_effects](#var-immediate-blacklisted-effects) | `[ ... ]` |
@@ -31,7 +31,7 @@ Effect Editor for managing effect resources - refactored to use ResourceEditor b
 
 Follows local time (Effect.follows_local_time), made in code under the tick rate
 
-### Effect: current_effect {#var-current-effect}
+### Effect current_effect {#var-current-effect}
 
 *No description yet.*
 

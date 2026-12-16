@@ -15,7 +15,7 @@ The text is translated by the label's own id (`world/<world id>/map_label/<label
 | | | |
 |---|---|---|
 | `String` | [label_id](#prop-label-id) | `""` |
-| `String` | [text](#prop-text) | `"":` |
+| `String` | [text](#prop-text) | `""` |
 | `Vector2` | [position](#prop-position) | `Vector2.ZERO` |
 | `int` | [zone_id](#prop-zone-id) | `0` |
 | `int` | [layer_mask](#prop-layer-mask) | `MapMarkerInfo.LAYER_ALL` |
@@ -47,7 +47,7 @@ The text is translated by the label's own id (`world/<world id>/map_label/<label
 
 Its name in the world: the translation is kept by it. Made when the label is added; do not change it once the text is translated
 
-### String text = "": {#prop-text}
+### String text = "" {#prop-text}
 
 What it says. A new line starts a new line on the map
 

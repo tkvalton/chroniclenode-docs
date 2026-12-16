@@ -55,6 +55,7 @@ function parse(file) {
   info.description = esc(desc.join(' ').trim())
   let comment = []
   lines.forEach(line => {
+    if (/^##\s*[=\-]{3,}/.test(line)) { comment = []; return } // a section header of the file, not the doc of what follows
     if (line.startsWith('##')) { comment.push(line.replace(/^##\s?/, '')); return }
     const note = esc(comment.join(' ').trim())
     comment = []

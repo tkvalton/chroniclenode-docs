@@ -86,7 +86,7 @@ How the value is applied to the property (a percentage decrease shortens a coold
 
 ### EffectType get_effect_type() {#method-get-effect-type}
 
-========== EFFECT IDENTIFICATION ==========
+Override in child classes to return effect type name *(from [StatEffect](/advanced/entity-stats/stat-effects/stat-effect))*
 
 ### String get_effect_category() {#method-get-effect-category}
 
@@ -94,11 +94,11 @@ The group of the effect in the editor.
 
 ### bool affects_ability( ability_def: AbilityDefinition ) {#method-affects-ability}
 
-========== FILTER VALIDATION ==========
+*No description yet.*
 
 ### String get_property_name() {#method-get-property-name}
 
-========== PROPERTY HELPERS ==========
+*No description yet.*
 
 ### bool is_cooldown_property() {#method-is-cooldown-property}
 
@@ -114,15 +114,15 @@ Does the effect change what the ability gains?
 
 ### float calculate_effect_value( stat_points: float ) {#method-calculate-effect-value}
 
-========== EFFECT VALUE CALCULATION ==========
+*No description yet.*
 
 ### Dictionary apply_to_ability( ability_def: AbilityDefinition, stat_points: float ) {#method-apply-to-ability}
 
-========== EFFECT APPLICATION ==========
+*No description yet.*
 
 ### Dictionary get_preview_info( stat_points: float ) {#method-get-preview-info}
 
-========== DISPLAY ==========
+*No description yet.*
 
 ### String get_short_description() {#method-get-short-description}
 
@@ -134,7 +134,7 @@ The tooltip text of the effect for a number of stat points.
 
 ### Array[Dictionary] validate() {#method-validate}
 
-========== VALIDATION ==========
+Validate this effect's configuration - override in child classes *(from [StatEffect](/advanced/entity-stats/stat-effects/stat-effect))*
 
 ### String get_property_key() {#method-get-property-key}
 

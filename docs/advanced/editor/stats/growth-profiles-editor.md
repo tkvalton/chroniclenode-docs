@@ -10,7 +10,7 @@ Growth Profiles Editor: how a kind of entity grows with its level (Heavy, Caster
 
 | | | |
 |---|---|---|
-| `GrowthProfile:` | [current_profile](#var-current-profile) |  |
+| `GrowthProfile` | [current_profile](#var-current-profile) |  |
 
 ## Methods
 
@@ -20,7 +20,7 @@ Growth Profiles Editor: how a kind of entity grows with its level (Heavy, Caster
 
 ## Variable descriptions
 
-### GrowthProfile: current_profile {#var-current-profile}
+### GrowthProfile current_profile {#var-current-profile}
 
 *No description yet.*
 

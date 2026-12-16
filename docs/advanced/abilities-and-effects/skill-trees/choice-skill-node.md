@@ -36,7 +36,7 @@ Single-rank skill node where player chooses between multiple reward options
 
 ### int point_cost = 1  # Single cost since max rank is always 1 {#prop-point-cost}
 
-========== CHOICE NODE PROPERTIES ==========
+*No description yet.*
 
 ### Array[Array] choice_options = [] {#prop-choice-options}
 
@@ -50,7 +50,7 @@ Icon for each choice option
 
 ### int get_max_ranks() {#method-get-max-ranks}
 
-========== IMPLEMENTATION OF ABSTRACT METHODS ==========
+Override in child classes to return maximum ranks for this node *(from [SkillNode](/advanced/abilities-and-effects/skill-trees/skill-node))*
 
 ### int get_point_cost_for_rank( rank: int ) {#method-get-point-cost-for-rank}
 
@@ -58,7 +58,7 @@ The skill points the node costs (a choice node has one rank).
 
 ### int get_choice_count() {#method-get-choice-count}
 
-========== CHOICE-SPECIFIC METHODS ==========
+*No description yet.*
 
 ### Array[Array] get_choice_options() {#method-get-choice-options}
 
@@ -98,5 +98,5 @@ A short text about what an option gives.
 
 ### Array[Dictionary] validate() {#method-validate}
 
-========== VALIDATION ==========
+Checks the settings. Gives the problems found (empty when it is fine). *(from [SkillNode](/advanced/abilities-and-effects/skill-trees/skill-node))*
 

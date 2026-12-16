@@ -10,11 +10,11 @@ Affixes Editor: the bonuses an item can roll ("Heavy", "of the Monkey", a silent
 
 | | | |
 |---|---|---|
-| `Affix:` | [current_affix](#var-current-affix) |  |
+| `Affix` | [current_affix](#var-current-affix) |  |
 
 ## Variable descriptions
 
-### Affix: current_affix {#var-current-affix}
+### Affix current_affix {#var-current-affix}
 
 *No description yet.*
 

@@ -14,8 +14,8 @@ A single response option in a conversation Now includes chat_id to track which c
 | `int` | [chat_id](#prop-chat-id) | `0` |
 | `bool` | [active](#prop-active) | `true` |
 | `PackedStringArray` | [tags](#prop-tags) | `[]` |
-| `String` | [response_display_name](#prop-response-display-name) | `"":` |
-| `String` | [response_text](#prop-response-text) | `"":` |
+| `String` | [response_display_name](#prop-response-display-name) | `""` |
+| `String` | [response_text](#prop-response-text) | `""` |
 | `SFXSelection` | [voice_line_sfx](#prop-voice-line-sfx) |  |
 | `AnimationSelectionSocial` | [animation](#prop-animation) |  |
 | `Array[Requirement]` | [response_requirements](#prop-response-requirements) |  |
@@ -47,11 +47,11 @@ If response is allowed (Will remain hidden until set active)
 
 Tags for grouping responses (e.g., "quest_active", "merchant", "romance")
 
-### String response_display_name = "": {#prop-response-display-name}
+### String response_display_name = "" {#prop-response-display-name}
 
 Display name of response button (the text of the source language)
 
-### String response_text = "": {#prop-response-text}
+### String response_text = "" {#prop-response-text}
 
 Text to display on response (the text of the source language)
 

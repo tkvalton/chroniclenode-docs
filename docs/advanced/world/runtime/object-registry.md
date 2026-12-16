@@ -96,8 +96,6 @@ ObjectRegistry - manages all NPCs, Interactables, Trigger areas, and special Enc
 
 ### entity_registered( entity: Entity ) {#signal-entity-registered}
 
-========== SIGNALS ==========
-
 ### entity_unregistered( entity: Entity ) {#signal-entity-unregistered}
 
 Emitted when an entity is removed from the registry.
@@ -194,11 +192,11 @@ Performance monitoring - tracks count per LOD level
 
 ### bool behaviors_initialized = false {#var-behaviors-initialized}
 
-========== INITIALIZATION STATE ==========
+*No description yet.*
 
 ### Entity current_entity = null {#var-current-entity}
 
-========== INTERACTION MANAGEMENT ==========
+*No description yet.*
 
 ### Interaction current_interaction = null {#var-current-interaction}
 
@@ -210,11 +208,11 @@ Track active interactions across all NPCs
 
 ### WorldScene current_world_scene {#var-current-world-scene}
 
-========== ACTIVE WORLD SCENE ==========
+*No description yet.*
 
 ### GameHost.SystemHub system_hub {#var-system-hub}
 
-========== Required Systems ==========
+*No description yet.*
 
 ## Method descriptions
 

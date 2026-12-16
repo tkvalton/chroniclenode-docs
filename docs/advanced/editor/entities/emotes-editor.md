@@ -10,11 +10,11 @@ The Emotes editor (the EmoteDefinition database): the commands a player types (/
 
 | | | |
 |---|---|---|
-| `EmoteDefinition:` | [current_emote](#var-current-emote) |  |
+| `EmoteDefinition` | [current_emote](#var-current-emote) |  |
 
 ## Variable descriptions
 
-### EmoteDefinition: current_emote {#var-current-emote}
+### EmoteDefinition current_emote {#var-current-emote}
 
 *No description yet.*
 

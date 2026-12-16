@@ -84,7 +84,7 @@ Text for the decline quest button
 
 ### ConversationInstance active_conversation = null {#var-active-conversation}
 
-========== RUNTIME STATE ==========
+*No description yet.*
 
 ### ConversationInteraction active_interaction = null {#var-active-interaction}
 
@@ -92,7 +92,7 @@ The conversation interaction the panel shows.
 
 ### DiceRollPanel dice_roll_panel {#var-dice-roll-panel}
 
-========== UI REFERENCES ==========
+*No description yet.*
 
 ## Method descriptions
 

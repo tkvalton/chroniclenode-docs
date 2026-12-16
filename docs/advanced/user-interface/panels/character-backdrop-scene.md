@@ -23,7 +23,7 @@ This class represents the 3D scene setup for displaying character previews in th
 
 ### Array[CharacterPreviewManager] companion_previews {#var-companion-previews}
 
------------------------------------------ Properties -----------------------------------------
+*No description yet.*
 
 ### Array[Camera3D] cameras {#var-cameras}
 

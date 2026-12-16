@@ -40,7 +40,7 @@ UI panel for displaying readable items (books, scrolls, notes, etc.) Features mu
 
 ### Texture default_background_texture {#prop-default-background-texture}
 
-========== READABLE DATA ==========
+*No description yet.*
 
 ## Variable descriptions
 
@@ -60,7 +60,7 @@ The page shown now.
 
 ### void initialize_ui( p_system_hub: GameHost.SystemHub ) {#method-initialize-ui}
 
-========== INITIALIZATION ==========
+Sets the part up with the hub of the game systems: connects the signals it listens to and fills it. *(from [PanelUI](/advanced/user-interface/panels/panel-ui))*
 
 ### void display_readable_from_data( data: Dictionary ) {#method-display-readable-from-data}
 

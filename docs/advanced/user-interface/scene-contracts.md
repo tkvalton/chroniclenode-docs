@@ -1187,7 +1187,7 @@ Template scene: `ui_scenes/in_game/panels/interaction_panels/crafting_panel/craf
 
 | Node the script looks for | Type | Found as | What it is |
 |---|---|---|---|
-| `side_panel` | `MarginContainer` | `%SidePanel` | ========== NODE REFERENCES ========== Note: title_container is inherited from PanelUI |
+| `side_panel` | `MarginContainer` | `%SidePanel` | Note: title_container is inherited from PanelUI |
 | `recipe_panel` | `VBoxContainer` | `%RecipePanel` | The recipe panel (a VBoxContainer) of the scene, found by its unique name %RecipePanel. |
 | `crafting_item_tooltip` | `TooltipItem` | `%CraftingItemTooltip` | The crafting item tooltip (a TooltipItem) of the scene, found by its unique name %CraftingItemTooltip. |
 | `materials_panel` | `MarginContainer` | `%MaterialsPanel` | The materials panel (a MarginContainer) of the scene, found by its unique name %MaterialsPanel. |
@@ -1199,7 +1199,7 @@ Template scene: `ui_scenes/in_game/panels/interaction_panels/crafting_panel/craf
 
 | Export | Type | What it is |
 |---|---|---|
-| `craft_material_icon_scene` | `PackedScene` | ========== PRELOADED SCENES ========== |
+| `craft_material_icon_scene` | `PackedScene` |  |
 | `recipe_button_scene` | `PackedScene` | The scene of one recipe in the list. |
 
 Signals: `crafting_started(recipe: CraftingRecipeDefinition, quantity: int)`, `crafting_cancelled`
@@ -1232,7 +1232,7 @@ Template scene: `ui_scenes/in_game/panels/interaction_panels/converstaion_panel/
 
 | Node the script looks for | Type | Found as | What it is |
 |---|---|---|---|
-| `title_container` | `Control` | `%TitleContainer` | ========== UI REFERENCES ========== |
+| `title_container` | `Control` | `%TitleContainer` |  |
 | `roll_result_label` | `Label` | `%RollResultLabel` | The roll result label (a Label) of the scene, found by its unique name %RollResultLabel. |
 | `attribute_label` | `Label` | `%AttributeLabel` | The attribute label (a Label) of the scene, found by its unique name %AttributeLabel. |
 | `roll_button` | `Control` | `%RollButton` | The roll button (a Control) of the scene, found by its unique name %RollButton. |
@@ -1256,7 +1256,7 @@ Template scene: `ui_scenes/in_game/panels/interaction_panels/readable_panel/read
 
 | Node the script looks for | Type | Found as | What it is |
 |---|---|---|---|
-| `background_texture` | `TextureRect` | `%BackgroundTexture` | ========== UI REFERENCES ========== |
+| `background_texture` | `TextureRect` | `%BackgroundTexture` |  |
 | `readable_title_container` | `Control` | `%ReadableTitleContainer` | The readable title container (a Control) of the scene, found by its unique name %ReadableTitleContainer. |
 | `readable_title` | `Label` | `%ReadableTitle` | The readable title (a Label) of the scene, found by its unique name %ReadableTitle. |
 | `page_text` | `RichTextLabel` | `%ReadablePageText` | The page text (a RichTextLabel) of the scene, found by its unique name %ReadablePageText. |
@@ -1266,7 +1266,7 @@ Template scene: `ui_scenes/in_game/panels/interaction_panels/readable_panel/read
 
 | Export | Type | What it is |
 |---|---|---|
-| `default_background_texture` | `Texture` | ========== READABLE DATA ========== |
+| `default_background_texture` | `Texture` |  |
 
 ### ResponseButton {#class-response-button}
 
@@ -1297,7 +1297,7 @@ Template scene: `ui_scenes/in_game/panels/interaction_panels/socket_window/socke
 
 | Node the script looks for | Type | Found as | What it is |
 |---|---|---|---|
-| `item_title` | `Label` | `%ItemTitle` | ========== UI REFERENCES ========== |
+| `item_title` | `Label` | `%ItemTitle` |  |
 | `sockets_v_box_container` | `VBoxContainer` | `%SocketsVBoxContainer` | The sockets v box container (a VBoxContainer) of the scene, found by its unique name %SocketsVBoxContainer. |
 | `socket_bonus_label` | `Label` | `%SocketBonusLabel` | The socket bonus label (a Label) of the scene, found by its unique name %SocketBonusLabel. |
 
@@ -1317,7 +1317,7 @@ Template scenes: `ui_scenes/in_game/panels/interaction_panels/socket_window/sock
 
 | Node the script looks for | Type | Found as | What it is |
 |---|---|---|---|
-| `socket_slot_colour_rect` | `TextureRect` | `%SocketSlotColourRect` | ========== UI REFERENCES ========== |
+| `socket_slot_colour_rect` | `TextureRect` | `%SocketSlotColourRect` |  |
 | `socketable_texture_rect` | `TextureRect` | `%SocketableTextureRect` | The socketable texture rect (a TextureRect) of the scene, found by its unique name %SocketableTextureRect. |
 | `socketable_effect_label` | `Label` | `%SocketableEffectLabel` | The socketable effect label (a Label) of the scene, found by its unique name %SocketableEffectLabel. |
 
@@ -1325,7 +1325,7 @@ Template scenes: `ui_scenes/in_game/panels/interaction_panels/socket_window/sock
 |---|---|---|
 | `socketable_effect_text` | `String` |  |
 
-Signals: `socket_item_removed(socket_index: int, removed_item: ItemInstance)`, `socket_item_added(socket_index: int, added_item: ItemInstance)`, `socket_hovered(socket_slot: SocketSlotUI, is_hovering: bool)`
+Signals: `socket_item_removed(socket_index: int, removed_item: ItemInstance)`, `socket_item_refused(socket_index: int, reason: String)`, `socket_item_added(socket_index: int, added_item: ItemInstance)`, `socket_hovered(socket_slot: SocketSlotUI, is_hovering: bool)`
 
 ### TrainerPanelUI {#class-trainer-panel-ui}
 
@@ -1459,7 +1459,7 @@ Template scene: `ui_scenes/in_game/panels/character/character_panel_ui_template.
 
 | Export | Type | What it is |
 |---|---|---|
-| `character_backdrop` | `CharacterBackdropScene` | The 3D scene that shows the character. |
+| `character_backdrop` | `CharacterBackdropScene` | The 3D scene that shows the character (a CharacterBackdropScene): set it here, or give the panel a child of that kind with the unique name %CharacterBackdrop. None: the window shows no 3D preview of the character |
 
 ### CharacterPreviewManager {#class-character-preview-manager}
 
@@ -1521,7 +1521,7 @@ Template scene: `ui_scenes/in_game/panels/spellbook/skill_tree/choice_button_tem
 
 | Node the script looks for | Type | Found as | What it is |
 |---|---|---|---|
-| `border_texture` | `TextureRect` | `%BorderTexture` | ========== UI REFERENCES ========== |
+| `border_texture` | `TextureRect` | `%BorderTexture` |  |
 | `spell_icon` | `TextureRect` | `%SpellIcon` | The spell icon (a TextureRect) of the scene, found by its unique name %SpellIcon. |
 
 ### ChoiceSelectionPopup {#class-choice-selection-popup}
@@ -1536,7 +1536,7 @@ Template scene: `ui_scenes/in_game/panels/spellbook/skill_tree/choice_selection_
 
 | Node the script looks for | Type | Found as | What it is |
 |---|---|---|---|
-| `choices_container` | `HBoxContainer` | `%ChoicesContainer` | ========== UI REFERENCES ========== |
+| `choices_container` | `HBoxContainer` | `%ChoicesContainer` |  |
 
 | Export | Type | What it is |
 |---|---|---|
@@ -1740,7 +1740,7 @@ Template scene: `ui_scenes/in_game/panels/spellbook/skill_tree/skill_node_ui_tem
 
 | Node the script looks for | Type | Found as | What it is |
 |---|---|---|---|
-| `icon_texture` | `TextureRect` | `%IconTexture` | ========== UI ELEMENT REFERENCES ========== |
+| `icon_texture` | `TextureRect` | `%IconTexture` |  |
 | `border_texture` | `TextureRect` | `%BorderTexture` | The border texture (a TextureRect) of the scene, found by its unique name %BorderTexture. |
 | `disabled_overlay` | `TextureRect` | `%DisabledOverlay` | The disabled overlay (a TextureRect) of the scene, found by its unique name %DisabledOverlay. |
 | `rank_label` | `Label` | `%RankLabel` | The rank label (a Label) of the scene, found by its unique name %RankLabel. |
@@ -1759,7 +1759,7 @@ Template scene: `ui_scenes/in_game/panels/spellbook/skill_tree/skill_tree_panel_
 
 | Node the script looks for | Type | Found as | What it is |
 |---|---|---|---|
-| `tree_selector` | `OptionButton` | `%TreeSelector` | ========== UI REFERENCES ========== |
+| `tree_selector` | `OptionButton` | `%TreeSelector` |  |
 | `points_display_container` | `HBoxContainer` | `%PointsDisplayContainer` | The points display container (a HBoxContainer) of the scene, found by its unique name %PointsDisplayContainer. |
 | `canvas_container` | `Control` | `%CanvasContainer` | The canvas container (a Control) of the scene, found by its unique name %CanvasContainer. |
 | `background_panel` | `Panel` | `%BackgroundPanel` | The background panel (a Panel) of the scene, found by its unique name %BackgroundPanel. |
@@ -1847,6 +1847,16 @@ Signals: `select_pressed(at: Vector2)`, `waypoint_pressed(at: Vector2)`, `back_p
 The texts of the world map (World map M6): the names of the zones and the labels the developer wrote on the map (MapLabel in WorldData.map_labels).
 
 Script: `ui_scenes/in_game/panels/world_map/world_map_labels.gd`
+
+It looks for no nodes by name.
+
+### WorldMapOverlays {#class-world-map-overlays}
+
+`WorldMapOverlays` extends `RefCounted` ([class page](/advanced/user-interface/panels/world-map-overlays))
+
+What the overlays of the world map show (World map M6, parts P6 and P7), kept by the map (WorldMapView.overlays) and filled by the window (WorldMapPanelUI) about once a second: the weather icon of each zone, how dark the night is, which faction holds each zone, the level of the player for the colours of the level ranges.
+
+Script: `ui_scenes/in_game/panels/world_map/world_map_overlays.gd`
 
 It looks for no nodes by name.
 

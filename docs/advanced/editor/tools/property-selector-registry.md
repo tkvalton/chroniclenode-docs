@@ -23,7 +23,7 @@ Utility class for mapping property names to database/selector types Single sourc
 
 ## Constants
 
-- `Dictionary` **PROPERTY_SELECTORS** = `{` - ============================================================================= PROPERTY SELECTOR MAPPING (Single Source of Truth) Maps property names to their database/selector type for UI handling =============================================================================
+- `Dictionary` **PROPERTY_SELECTORS** = `{`
 
 ## Method descriptions
 

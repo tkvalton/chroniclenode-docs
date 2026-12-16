@@ -49,7 +49,7 @@ ADD / MINUS: flat. PERCENTAGE_INCREASE / PERCENTAGE_DECREASE: a percentage. MULT
 
 ### EffectType get_effect_type() {#method-get-effect-type}
 
-========== EFFECT IDENTIFICATION ==========
+Override in child classes to return effect type name *(from [StatEffect](/advanced/entity-stats/stat-effects/stat-effect))*
 
 ### String get_effect_category() {#method-get-effect-category}
 
@@ -73,5 +73,5 @@ The tooltip text of the effect for a number of stat points.
 
 ### Array[Dictionary] validate() {#method-validate}
 
-========== VALIDATION ==========
+Validate this effect's configuration - override in child classes *(from [StatEffect](/advanced/entity-stats/stat-effects/stat-effect))*
 

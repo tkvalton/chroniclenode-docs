@@ -22,8 +22,8 @@ Handles basic slot state, locking, and item assignment while allowing child clas
 
 | | | |
 |---|---|---|
-| `ItemInstance:` | [item_instance](#var-item-instance) |  |
-| `bool` | [is_locked](#var-is-locked) | `false:` |
+| `ItemInstance` | [item_instance](#var-item-instance) |  |
+| `bool` | [is_locked](#var-is-locked) | `false` |
 
 ## Methods
 
@@ -57,11 +57,11 @@ Emitted when slot lock state changes
 
 ## Variable descriptions
 
-### ItemInstance: item_instance {#var-item-instance}
+### ItemInstance item_instance {#var-item-instance}
 
 The item instance currently stored in this slot (null if empty)
 
-### bool is_locked = false: {#var-is-locked}
+### bool is_locked = false {#var-is-locked}
 
 Whether this slot is locked and cannot accept new items
 

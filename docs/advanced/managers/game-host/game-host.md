@@ -30,8 +30,6 @@ GameHost serves as the central coordinator for the entire game runtime. As a glo
 
 ### enum PauseType {#enum-pausetype}
 
-========== ENUMS ==========
-
 - **NONE** = `0`
 - **MENU_PAUSE** = `1`
 - **POPUP** = `2`

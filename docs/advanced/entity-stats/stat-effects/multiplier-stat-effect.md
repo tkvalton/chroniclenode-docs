@@ -43,7 +43,7 @@ How the value changes the target stat: add, subtract, multiply, increase or decr
 
 ### EffectType get_effect_type() {#method-get-effect-type}
 
-========== EFFECT IDENTIFICATION ==========
+Override in child classes to return effect type name *(from [StatEffect](/advanced/entity-stats/stat-effects/stat-effect))*
 
 ### String get_effect_category() {#method-get-effect-category}
 
@@ -51,7 +51,7 @@ The group of the effect in the editor.
 
 ### float calculate_effect_value( stat_points: float, formula_context: FormulaContext = null ) {#method-calculate-effect-value}
 
-========== EFFECT VALUE CALCULATION ==========
+*No description yet.*
 
 ### float calculate_bonus( current_target_value: float, stat_points: float, formula_context: FormulaContext = null ) {#method-calculate-bonus}
 
@@ -59,11 +59,11 @@ The bonus to add to the target stat for a number of stat points.
 
 ### Dictionary apply_effect( stats_component: StatsComponent, stat_points: float, context: Dictionary = &#123;&#125; ) {#method-apply-effect}
 
-========== EFFECT APPLICATION ==========
+Main method to apply this effect - OVERRIDE IN CHILD CLASSES Returns dictionary with effect results *(from [StatEffect](/advanced/entity-stats/stat-effects/stat-effect))*
 
 ### Dictionary get_preview_info( stat_points: float ) {#method-get-preview-info}
 
-========== DISPLAY ==========
+*No description yet.*
 
 ### String get_short_description() {#method-get-short-description}
 
@@ -75,5 +75,5 @@ The tooltip text of the effect for a number of stat points.
 
 ### Array[Dictionary] validate() {#method-validate}
 
-========== VALIDATION ==========
+Validate this effect's configuration - override in child classes *(from [StatEffect](/advanced/entity-stats/stat-effects/stat-effect))*
 

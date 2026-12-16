@@ -61,8 +61,8 @@ Asks the interface to show a warning.
 
 ## Constants
 
-- `float` **CONNECTION_WIDTH** = `3.0` - ========== VISUAL CONSTANTS ==========
-- `Color` **CONNECTION_LOCKED** = `Color(0.3, 0.3, 0.3, 0.8)       # Gray` - ========== COLORS ==========
+- `float` **CONNECTION_WIDTH** = `3.0`
+- `Color` **CONNECTION_LOCKED** = `Color(0.3, 0.3, 0.3, 0.8)       # Gray`
 - `Color` **CONNECTION_PARTIAL** = `Color(0.9, 0.8, 0.3, 1.0)` - Yellow/Gold
 - `Color` **CONNECTION_COMPLETE** = `Color(0.3, 0.8, 0.4, 1.0)` - Green
 - `Color` **CONNECTION_BLOCKED** = `Color(0.8, 0.3, 0.3, 1.0)` - Red
@@ -77,7 +77,7 @@ The scene of one node.
 
 ### Player current_player {#var-current-player}
 
-========== STATE ==========
+*No description yet.*
 
 ### SkillTree current_tree {#var-current-tree}
 
@@ -101,7 +101,7 @@ Track point label UI elements
 
 ### Vector2 camera_offset = Vector2.ZERO {#var-camera-offset}
 
-========== CANVAS STATE ==========
+*No description yet.*
 
 ### bool is_panning = false {#var-is-panning}
 

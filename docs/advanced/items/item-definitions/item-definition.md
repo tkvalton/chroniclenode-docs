@@ -190,7 +190,7 @@ Get the actual Quality resource from the ID
 
 ### Color get_quality_color() {#method-get-quality-color}
 
-========== QUALITY METHODS ==========
+*No description yet.*
 
 ### String get_quality_name() {#method-get-quality-name}
 

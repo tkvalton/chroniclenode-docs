@@ -44,7 +44,7 @@ The base of every window of the interface (the character sheet, the spellbook, t
 
 ### window_closed() {#signal-window-closed}
 
-========== COMMON SIGNALS ========== Window management
+Window management
 
 ### ability_tooltip_requested( ability: AbilityInstance ) {#signal-ability-tooltip-requested}
 

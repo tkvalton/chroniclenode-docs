@@ -34,13 +34,11 @@ Comprehensive debug menu for testing and debugging game systems Provides access 
 
 ### menu_closed() {#signal-menu-closed}
 
-========== SIGNALS ==========
-
 ## Variable descriptions
 
 ### PanelContainer main_panel {#var-main-panel}
 
-========== UI REFERENCES ==========
+*No description yet.*
 
 ### TabContainer tab_container {#var-tab-container}
 
@@ -84,7 +82,7 @@ The tab for the systems.
 
 ### GameHost.SystemHub system_hub {#var-system-hub}
 
-========== SYSTEM REFERENCES ==========
+*No description yet.*
 
 ## Method descriptions
 

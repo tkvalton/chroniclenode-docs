@@ -19,7 +19,7 @@ It is a map marker too (the same settings: icon, name, Discovery; Heard of until
 | `float` | [reveal_radius](#prop-reveal-radius) | `0.0` |
 | `MapMarkerInfo.State` | [reveal_as](#prop-reveal-as) | `MapMarkerInfo.State.HEARD_OF` |
 | `int` | [viewpoint_xp](#prop-viewpoint-xp) | `-1` |
-| `bool` | [hidden_until_found](#prop-hidden-until-found) | `false:` |
+| `bool` | [hidden_until_found](#prop-hidden-until-found) | `false` |
 
 ## Methods
 
@@ -56,7 +56,7 @@ What the places it shows become: Heard of (faded, the name only: the player stil
 
 The experience the party gets for reaching it (-1 = the project's default, Gameplay Config &gt; Map Discovery; 0 = none)
 
-### bool hidden_until_found = false: {#prop-hidden-until-found}
+### bool hidden_until_found = false {#prop-hidden-until-found}
 
 Not drawn at all until found (off: Heard of until found, so the player sees where to climb). It takes the place of the marker's Until Found
 

@@ -10,7 +10,7 @@ ColorButton - Button that displays and selects a color Used in character creatio
 
 | | | |
 |---|---|---|
-| `Color` | [button_color](#prop-button-color) | `Color.WHITE:` |
+| `Color` | [button_color](#prop-button-color) | `Color.WHITE` |
 | `Color` | [border_selected_color](#prop-border-selected-color) | `Color(1.0, 0.843, 0.0)` |
 | `Color` | [border_unselected_color](#prop-border-unselected-color) | `Color(0.5, 0.5, 0.5)` |
 
@@ -18,7 +18,7 @@ ColorButton - Button that displays and selects a color Used in character creatio
 
 | | | |
 |---|---|---|
-| `bool` | [selected](#var-selected) | `false:` |
+| `bool` | [selected](#var-selected) | `false` |
 
 ## Methods
 
@@ -41,7 +41,7 @@ Emitted when the color is picked.
 
 ## Property descriptions
 
-### Color button_color = Color.WHITE: {#prop-button-color}
+### Color button_color = Color.WHITE {#prop-button-color}
 
 The color the button shows and picks.
 
@@ -55,7 +55,7 @@ Grey
 
 ## Variable descriptions
 
-### bool selected = false: {#var-selected}
+### bool selected = false {#var-selected}
 
 True when this is the color picked.
 

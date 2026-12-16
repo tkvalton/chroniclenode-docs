@@ -11,9 +11,9 @@ One **kind of message** of the game: Level up, Loot, Warning, Combat (Personal) 
 | | | |
 |---|---|---|
 | `String` | [id](#prop-id) | `""` |
-| `String` | [display_name](#prop-display-name) | `"":` |
+| `String` | [display_name](#prop-display-name) | `""` |
 | `Color` | [color](#prop-color) | `Color.WHITE` |
-| `String` | [template](#prop-template) | `"":` |
+| `String` | [template](#prop-template) | `""` |
 | `bool` | [also_fading](#prop-also-fading) | `false` |
 | `float` | [range_meters](#prop-range-meters) | `0.0` |
 | `bool` | [keep_in_save](#prop-keep-in-save) | `false` |
@@ -25,7 +25,7 @@ One **kind of message** of the game: Level up, Loot, Warning, Combat (Personal) 
 
 The key of the channel (lower case, no spaces): what code and the viewers name it by ("level_up"). It does not change when the channel is renamed
 
-### String display_name = "": {#prop-display-name}
+### String display_name = "" {#prop-display-name}
 
 The name the player reads.
 
@@ -33,7 +33,7 @@ The name the player reads.
 
 The colour of the lines of the channel. The chat box, the toasts and the labels all use it
 
-### String template = "": {#prop-template}
+### String template = "" {#prop-template}
 
 The text a line of this channel is made from when a system gives no text of its own, with &#123;holes&#125; for the details ("You gain &#123;amount&#125; experience."). Empty = the system writes the line
 

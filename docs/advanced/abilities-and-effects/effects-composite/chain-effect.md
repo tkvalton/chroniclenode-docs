@@ -70,7 +70,7 @@ Clean up beam VFX when effect ends
 
 ### String get_effect_description() {#method-get-effect-description}
 
-========== DESCRIPTION ==========
+Get effect description for tooltips *(from [CompositeEffect](/advanced/abilities-and-effects/effects-composite/composite-effect))*
 
 ### String get_editor_description() {#method-get-editor-description}
 

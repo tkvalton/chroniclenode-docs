@@ -10,7 +10,7 @@ Trainers Editor: the lessons that NPCs and objects teach (a TrainerInteraction p
 
 | | | |
 |---|---|---|
-| `TrainerDefinition:` | [current_trainer](#var-current-trainer) |  |
+| `TrainerDefinition` | [current_trainer](#var-current-trainer) |  |
 
 ## Methods
 
@@ -24,7 +24,7 @@ Trainers Editor: the lessons that NPCs and objects teach (a TrainerInteraction p
 
 ## Variable descriptions
 
-### TrainerDefinition: current_trainer {#var-current-trainer}
+### TrainerDefinition current_trainer {#var-current-trainer}
 
 *No description yet.*
 

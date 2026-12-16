@@ -44,7 +44,7 @@ Accuracy raises the chance to hit of the owner's own attacks. Evasion lowers the
 
 ### EffectType get_effect_type() {#method-get-effect-type}
 
-========== EFFECT IDENTIFICATION ==========
+Override in child classes to return effect type name *(from [StatEffect](/advanced/entity-stats/stat-effects/stat-effect))*
 
 ### String get_effect_category() {#method-get-effect-category}
 
@@ -52,7 +52,7 @@ The group of the effect in the editor.
 
 ### String get_short_description() {#method-get-short-description}
 
-========== DISPLAY ==========
+Override in child classes for a one-line summary of what this effect does *(from [StatEffect](/advanced/entity-stats/stat-effects/stat-effect))*
 
 ### Dictionary get_preview_info( stat_points: float ) {#method-get-preview-info}
 
@@ -64,5 +64,5 @@ The tooltip text of the effect for a number of stat points.
 
 ### Array[Dictionary] validate() {#method-validate}
 
-========== VALIDATION ==========
+Validate this effect's configuration - override in child classes *(from [StatEffect](/advanced/entity-stats/stat-effects/stat-effect))*
 

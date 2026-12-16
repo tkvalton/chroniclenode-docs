@@ -10,7 +10,7 @@ Armor Class Definition Editor for managing armor class definitions: the name, de
 
 | | | |
 |---|---|---|
-| `ArmorClassDefinition:` | [current_armor_class](#var-current-armor-class) |  |
+| `ArmorClassDefinition` | [current_armor_class](#var-current-armor-class) |  |
 
 ## Methods
 
@@ -21,7 +21,7 @@ Armor Class Definition Editor for managing armor class definitions: the name, de
 
 ## Variable descriptions
 
-### ArmorClassDefinition: current_armor_class {#var-current-armor-class}
+### ArmorClassDefinition current_armor_class {#var-current-armor-class}
 
 *No description yet.*
 

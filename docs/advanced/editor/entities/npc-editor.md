@@ -10,7 +10,7 @@ Entity Editor for managing NPCDefinitions resources
 
 | | | |
 |---|---|---|
-| `NPCDefinition:` | [current_entity_data](#var-current-entity-data) |  |
+| `NPCDefinition` | [current_entity_data](#var-current-entity-data) |  |
 | `bool` | [is_editing_template](#var-is-editing-template) | `false` |
 | `Array[String]` | [available_collision_shapes](#var-available-collision-shapes) | `[]` |
 | `Array[String]` | [available_voice_types](#var-available-voice-types) | `[]` |
@@ -36,7 +36,7 @@ Entity Editor for managing NPCDefinitions resources
 
 ## Variable descriptions
 
-### NPCDefinition: current_entity_data {#var-current-entity-data}
+### NPCDefinition current_entity_data {#var-current-entity-data}
 
 *No description yet.*
 

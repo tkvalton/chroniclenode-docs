@@ -28,14 +28,14 @@ Dynamic property panel for Effect editing Replaces manual property components wi
 
 ## Constants
 
-- `Dictionary` **ID_LIST_DATABASES** = `{` - ========== LISTS ========== The databases the id lists of the effects choose from (property name -&gt; database type)
+- `Dictionary` **ID_LIST_DATABASES** = `{` - The databases the id lists of the effects choose from (property name -&gt; database type)
 - `Dictionary` **NAME_LISTS** = `{` - The choices of the lists of fixed names (property name -&gt; the names)
 
 ## Variable descriptions
 
 ### Effect current_effect {#var-current-effect}
 
-========== PROPERTIES ==========
+*No description yet.*
 
 ### DialogManager dialog_manager {#var-dialog-manager}
 

@@ -10,11 +10,11 @@ An enum (or int) property in a drop-down. Type the entries in the inspector, one
 
 | | | |
 |---|---|---|
-| `PackedStringArray` | [options](#prop-options) | `PackedStringArray():` |
+| `PackedStringArray` | [options](#prop-options) | `PackedStringArray()` |
 
 ## Property descriptions
 
-### PackedStringArray options = PackedStringArray(): {#prop-options}
+### PackedStringArray options = PackedStringArray() {#prop-options}
 
 *No description yet.*
 

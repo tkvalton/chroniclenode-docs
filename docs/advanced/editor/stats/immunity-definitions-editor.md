@@ -10,7 +10,7 @@ Immunity Definitions Editor for managing immunity definition resources
 
 | | | |
 |---|---|---|
-| `ImmunityDefinition:` | [current_immunity_definition](#var-current-immunity-definition) |  |
+| `ImmunityDefinition` | [current_immunity_definition](#var-current-immunity-definition) |  |
 | `Array` | [available_damage_types](#var-available-damage-types) | `[]  # Array of {id: int, name: String}` |
 | `Array` | [available_school_types](#var-available-school-types) | `[]  # Array of {id: int, name: String}` |
 | `Array` | [available_status_effects](#var-available-status-effects) | `[]  # Array of {id: int, name: String}` |
@@ -27,7 +27,7 @@ Immunity Definitions Editor for managing immunity definition resources
 
 ## Variable descriptions
 
-### ImmunityDefinition: current_immunity_definition {#var-current-immunity-definition}
+### ImmunityDefinition current_immunity_definition {#var-current-immunity-definition}
 
 *No description yet.*
 

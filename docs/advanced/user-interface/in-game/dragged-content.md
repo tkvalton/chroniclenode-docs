@@ -38,8 +38,6 @@ Unified visual component for dragging both items AND abilities Pure display - NO
 
 ### enum ContentType {#enum-contenttype}
 
-========== ENUMS ==========
-
 - **NONE** = `0`
 - **ITEM** = `1`
 - **ABILITY** = `2`
@@ -54,7 +52,7 @@ The options of display mode: normal, enchanting.
 
 ### ContentType current_content_type = ContentType.NONE {#var-current-content-type}
 
-========== STATE ==========
+*No description yet.*
 
 ### DisplayMode current_mode = DisplayMode.NORMAL {#var-current-mode}
 
@@ -70,7 +68,7 @@ The quantity shown on the dragged item.
 
 ### Color normal_modulate = Color.WHITE {#var-normal-modulate}
 
-========== VISUAL FEEDBACK ==========
+*No description yet.*
 
 ### Color enchanting_modulate = Color(0.8, 1.0, 0.8, 0.9) {#var-enchanting-modulate}
 

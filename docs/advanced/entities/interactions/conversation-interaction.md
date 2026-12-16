@@ -37,19 +37,17 @@ Interaction for dialogue/conversations with NPCs Uses the Conversation resource 
 
 ### conversation_ui_requested( conversation_instance: ConversationInstance, starting_chat: ConversationChat, interaction: ConversationInteraction ) {#signal-conversation-ui-requested}
 
-========== SIGNALS ==========
-
 ## Property descriptions
 
 ### int conversation_id {#prop-conversation-id}
 
-========== EXPORTED PROPERTIES ==========
+The conversation resource to use
 
 ## Variable descriptions
 
 ### ConversationInstance conversation_instance = null {#var-conversation-instance}
 
-========== RUNTIME PROPERTIES ==========
+Runtime instance wrapping the resource
 
 ## Method descriptions
 

@@ -34,8 +34,6 @@ A RichTextLabel that can type out text character by character Simplified version
 
 ### typing_started() {#signal-typing-started}
 
-========== SIGNALS ==========
-
 ### typing_finished() {#signal-typing-finished}
 
 Emitted when the whole text has been typed.
@@ -66,7 +64,7 @@ Duration of pause at punctuation (in seconds)
 
 ### bool is_typing = false {#var-is-typing}
 
-========== RUNTIME STATE ==========
+*No description yet.*
 
 ## Method descriptions
 

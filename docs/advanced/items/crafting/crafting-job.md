@@ -44,8 +44,6 @@ Represents an active crafting operation with progress tracking Uses a single com
 
 ### item_completed( item_index: int, total_items: int ) {#signal-item-completed}
 
-========== SIGNALS ==========
-
 ### job_completed() {#signal-job-completed}
 
 Emitted when the crafting is done.

@@ -105,7 +105,7 @@ How many reactions deep a hit may be and still be reflected. 1: a normal hit is 
 
 ### EffectType get_effect_type() {#method-get-effect-type}
 
-========== EFFECT IDENTIFICATION ==========
+Override in child classes to return effect type name *(from [StatEffect](/advanced/entity-stats/stat-effects/stat-effect))*
 
 ### String get_effect_category() {#method-get-effect-category}
 
@@ -125,7 +125,7 @@ How many times reflected damage may bounce back and forth (the setting of the ef
 
 ### String get_trigger_description() {#method-get-trigger-description}
 
-========== DISPLAY ==========
+*No description yet.*
 
 ### String get_scaling_description() {#method-get-scaling-description}
 
@@ -149,5 +149,5 @@ The tooltip text of the effect for a number of stat points.
 
 ### Array[Dictionary] validate() {#method-validate}
 
-========== VALIDATION ==========
+Validate this effect's configuration - override in child classes *(from [StatEffect](/advanced/entity-stats/stat-effects/stat-effect))*
 

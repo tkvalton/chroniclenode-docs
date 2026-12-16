@@ -42,7 +42,7 @@ A MATERIAL EFFECT on an entity: a material put on the meshes its selection targe
 
 ### Entity  # The entity this material effect is applied to target_entity {#var-target-entity}
 
-========== CORE PROPERTIES ==========
+*No description yet.*
 
 ### VFXSelectionMaterial material_selection {#var-material-selection}
 
@@ -78,7 +78,7 @@ True while it fades out (it is taken off after)
 
 ### bool is_active = false {#var-is-active}
 
-========== STATE TRACKING ==========
+*No description yet.*
 
 ### bool is_finished = false {#var-is-finished}
 

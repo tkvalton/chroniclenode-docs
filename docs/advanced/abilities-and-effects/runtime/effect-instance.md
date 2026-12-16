@@ -34,7 +34,7 @@ Lightweight runtime instance of an effect that references an EffectDefinition fo
 | `Variant` | [intended_target](#var-intended-target) | `null` |
 | `float` | [charge_fraction](#var-charge-fraction) | `1.0` |
 | `Array[Effect]` | [bonus_child_effects](#var-bonus-child-effects) | `[]` |
-| `EffectInstance:` | [parent_instance](#var-parent-instance) |  |
+| `EffectInstance` | [parent_instance](#var-parent-instance) |  |
 | `CastRecord` | [cast_record](#var-cast-record) | `null` |
 | `float` | [hit_multiplier](#var-hit-multiplier) | `1.0` |
 | `int` | [hit_outcome](#var-hit-outcome) | `0` |
@@ -114,7 +114,7 @@ The options of source type: intrinsic, external, stateful, persistent.
 
 ## Constants
 
-- `float` **MIN_DURATION** = `0.1` - ========== TIMING MANAGEMENT ==========
+- `float` **MIN_DURATION** = `0.1`
 
 ## Variable descriptions
 
@@ -214,7 +214,7 @@ How far the shot that caused this effect was drawn (0 to 1; 1 when it was not dr
 
 Effects a composite effect applies to its targets on top of its own children: the ammo of a shot (a poison arrow poisons whoever the arrow hits)
 
-### EffectInstance: parent_instance {#var-parent-instance}
+### EffectInstance parent_instance {#var-parent-instance}
 
 The effect that applied this one as one of its children (null for a root effect)
 

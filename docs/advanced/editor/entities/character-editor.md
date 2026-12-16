@@ -11,7 +11,7 @@ CharacterEditor for managing CharacterDefinition resources CharacterDefinition i
 | | | |
 |---|---|---|
 | `StarterEquipmentEditor` | [starter_equipment_editor](#var-starter-equipment-editor) |  |
-| `CharacterDefinition:` | [current_character](#var-current-character) |  |
+| `CharacterDefinition` | [current_character](#var-current-character) |  |
 | `Array[PlayerClassDefinition]` | [available_player_classes](#var-available-player-classes) | `[]` |
 | `Array[EquipmentSlotDefinition]` | [all_equipment_slots](#var-all-equipment-slots) | `[]` |
 | `Array[String]` | [available_collision_shapes](#var-available-collision-shapes) | `[]` |
@@ -43,7 +43,7 @@ CharacterEditor for managing CharacterDefinition resources CharacterDefinition i
 
 *No description yet.*
 
-### CharacterDefinition: current_character {#var-current-character}
+### CharacterDefinition current_character {#var-current-character}
 
 *No description yet.*
 

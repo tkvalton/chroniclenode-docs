@@ -17,7 +17,7 @@ ArrowSelectionButton - Cyclic selection control with arrow navigation Supports b
 
 | | | |
 |---|---|---|
-| `int` | [current_option](#var-current-option) | `1:` |
+| `int` | [current_option](#var-current-option) | `1` |
 
 ## Methods
 
@@ -50,7 +50,7 @@ Optional array of display strings for each option If empty, shows numeric values
 
 ## Variable descriptions
 
-### int current_option = 1: {#var-current-option}
+### int current_option = 1 {#var-current-option}
 
 The option picked now (the first is 1).
 

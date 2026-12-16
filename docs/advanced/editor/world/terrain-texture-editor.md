@@ -14,7 +14,7 @@ Files can be **dragged from the FileSystem dock** onto the Albedo, Normal, Rough
 
 | | | |
 |---|---|---|
-| `TerrainTextureDefinition:` | [current_texture](#var-current-texture) |  |
+| `TerrainTextureDefinition` | [current_texture](#var-current-texture) |  |
 | `LineEdit` | [library_search](#var-library-search) |  |
 | `Button` | [library_refresh](#var-library-refresh) |  |
 | `Label` | [library_status](#var-library-status) |  |
@@ -49,7 +49,7 @@ Files can be **dragged from the FileSystem dock** onto the Albedo, Normal, Rough
 
 ## Variable descriptions
 
-### TerrainTextureDefinition: current_texture {#var-current-texture}
+### TerrainTextureDefinition current_texture {#var-current-texture}
 
 *No description yet.*
 

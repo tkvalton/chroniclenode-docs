@@ -11,7 +11,7 @@ Currency Definition Editor for managing currency definitions
 | | | |
 |---|---|---|
 | `CheckBox` | [show_in_wallet_check_box](#var-show-in-wallet-check-box) |  |
-| `CurrencyDefinition:` | [current_currency](#var-current-currency) |  |
+| `CurrencyDefinition` | [current_currency](#var-current-currency) |  |
 
 ## Methods
 
@@ -28,7 +28,7 @@ Currency Definition Editor for managing currency definitions
 
 *No description yet.*
 
-### CurrencyDefinition: current_currency {#var-current-currency}
+### CurrencyDefinition current_currency {#var-current-currency}
 
 *No description yet.*
 

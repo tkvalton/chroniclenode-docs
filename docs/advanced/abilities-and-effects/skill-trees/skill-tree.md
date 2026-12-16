@@ -63,7 +63,7 @@ What a tree shows when the player cannot spend points in it yet
 
 ### CompressedTexture2D background_texture {#prop-background-texture}
 
-========== VISUAL THEMING (for UI display) ==========
+Optional background image for the skill tree UI
 
 ### Color background_color = Color(0.15, 0.15, 0.15, 1.0) {#prop-background-color}
 
@@ -91,7 +91,7 @@ The points a tree of the dedication group needs before the others open
 
 ### Array[SkillNode] skill_nodes = [] {#prop-skill-nodes}
 
-========== TREE STRUCTURE ==========
+*No description yet.*
 
 ### Array[SkillConnection] node_connections = [] {#prop-node-connections}
 
@@ -99,13 +99,13 @@ The connections between the nodes of the tree.
 
 ### Dictionary visual_layout_data =   # Store any editor metadata {#prop-visual-layout-data}
 
-========== VISUAL DATA (for future editor) ==========
+*No description yet.*
 
 ## Method descriptions
 
 ### void add_node( node: SkillNode ) {#method-add-node}
 
-========== TREE MANAGEMENT METHODS ==========
+*No description yet.*
 
 ### bool remove_node( node_id: int ) {#method-remove-node}
 
@@ -141,7 +141,7 @@ Check if a connection exists between two nodes
 
 ### Array[SkillNode] get_prerequisite_nodes( node_id: int ) {#method-get-prerequisite-nodes}
 
-========== PREREQUISITE ANALYSIS ==========
+*No description yet.*
 
 ### Array[SkillNode] get_dependent_nodes( node_id: int ) {#method-get-dependent-nodes}
 
@@ -185,7 +185,7 @@ Get node position from visual layout data
 
 ### String get_summary() {#method-get-summary}
 
-========== UTILITY METHODS ==========
+*No description yet.*
 
 ### Dictionary get_detailed_info() {#method-get-detailed-info}
 

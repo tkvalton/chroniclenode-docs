@@ -46,9 +46,9 @@ VOLUME CONTROL: Separate volume controls via setters: music_volume_db, ambience_
 |---|---|---|
 | `Dictionary` | [gameplay_sfx_cache](#var-gameplay-sfx-cache) | `{}` |
 | `SfxPlayerPool` | [sfx_pool](#var-sfx-pool) |  |
-| `Array[AudioStreamPlayer3D]:` | [sfx_3d_players](#var-sfx-3d-players) |  |
-| `Array[AudioStreamPlayer]:` | [sfx_2d_players](#var-sfx-2d-players) |  |
-| `Array[AudioStreamPlayer]:` | [ui_audio_players](#var-ui-audio-players) |  |
+| `Array[AudioStreamPlayer3D]` | [sfx_3d_players](#var-sfx-3d-players) |  |
+| `Array[AudioStreamPlayer]` | [sfx_2d_players](#var-sfx-2d-players) |  |
+| `Array[AudioStreamPlayer]` | [ui_audio_players](#var-ui-audio-players) |  |
 | `AudioStreamPlayer                    # Music player A (for crossfading)` | [music_player_a](#var-music-player-a) |  |
 | `AudioStreamPlayer` | [music_player_b](#var-music-player-b) |  |
 | `AudioStreamPlayer` | [ambience_player_a](#var-ambience-player-a) |  |
@@ -161,8 +161,6 @@ The sun went down or came up (the sources with a night version have crossfaded)
 
 ### enum UISound {#enum-uisound}
 
-========== UI SOUND ENUMS ==========
-
 - **CLICK** = `0`
 - **ERROR_CLICK** = `1`
 - **HOVER** = `2`
@@ -206,27 +204,27 @@ The sun went down or came up (the sources with a night version have crossfaded)
 
 ### Dictionary gameplay_sfx_cache =  {#var-gameplay-sfx-cache}
 
-========== CACHE STORAGE ==========
+Gameplay SFX (abilities, footsteps, voices)
 
 ### SfxPlayerPool sfx_pool {#var-sfx-pool}
 
-========== AUDIO PLAYER POOLS ========== The pools of the players of the sound effects (SfxPlayerPool); the lists below are its lists
+The pools of the players of the sound effects (SfxPlayerPool); the lists below are its lists
 
-### Array[AudioStreamPlayer3D]: sfx_3d_players {#var-sfx-3d-players}
+### Array[AudioStreamPlayer3D] sfx_3d_players {#var-sfx-3d-players}
 
 For positional SFX
 
-### Array[AudioStreamPlayer]: sfx_2d_players {#var-sfx-2d-players}
+### Array[AudioStreamPlayer] sfx_2d_players {#var-sfx-2d-players}
 
 For UI/global SFX
 
-### Array[AudioStreamPlayer]: ui_audio_players {#var-ui-audio-players}
+### Array[AudioStreamPlayer] ui_audio_players {#var-ui-audio-players}
 
 Dedicated UI audio players
 
 ### AudioStreamPlayer                    # Music player A (for crossfading) music_player_a {#var-music-player-a}
 
-========== GLOBAL MUSIC &amp; AMBIENCE PLAYERS ==========
+*No description yet.*
 
 ### AudioStreamPlayer music_player_b {#var-music-player-b}
 
@@ -262,7 +260,7 @@ The tween of the ambience crossfade.
 
 ### SoundLayers sound_layers = SoundLayers.new() {#var-sound-layers}
 
-========== SOUND LAYERS ========== The layers of the music and the ambience: the world, the zone, the weather, a shelter and an event can each say what plays (see SoundLayers)
+The layers of the music and the ambience: the world, the zone, the weather, a shelter and an event can each say what plays (see SoundLayers)
 
 ### SoundLayers combat_layers = SoundLayers.new() {#var-combat-layers}
 
@@ -278,7 +276,7 @@ Is it night (the sun has set)? The sources that have a night version play it, th
 
 ### bool ui_sfx_initialized = false {#var-ui-sfx-initialized}
 
-========== INITIALIZATION FLAGS ==========
+*No description yet.*
 
 ### bool gameplay_sfx_initialized = false {#var-gameplay-sfx-initialized}
 
@@ -290,7 +288,7 @@ True once the music and ambience layers are in use (a menu or a world has starte
 
 ### bool in_combat = false {#var-in-combat}
 
-========== STATE VARIABLES ==========
+*No description yet.*
 
 ### String current_game_state = "main_menu" {#var-current-game-state}
 

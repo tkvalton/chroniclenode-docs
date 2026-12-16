@@ -39,7 +39,7 @@ Whose points these are, and so which trees spend them. The points and the trees 
 
 ### Color pool_color = Color.CYAN {#prop-pool-color}
 
-========== BASIC PROPERTIES ==========
+*No description yet.*
 
 ### Scope scope = Scope.CHARACTER {#prop-scope}
 
@@ -47,13 +47,13 @@ The owner of the points of this pool
 
 ### int max_total_points = -1  # -1 = unlimited {#prop-max-total-points}
 
-========== POINT GENERATION ==========
+*No description yet.*
 
 ## Method descriptions
 
 ### bool has_point_cap() {#method-has-point-cap}
 
-========== POOL STATUS METHODS ==========
+*No description yet.*
 
 ### int get_point_cap() {#method-get-point-cap}
 

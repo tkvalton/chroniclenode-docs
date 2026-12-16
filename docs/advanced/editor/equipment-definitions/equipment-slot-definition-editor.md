@@ -10,7 +10,7 @@ Equipment Slot Definition Editor for managing equipment slot definitions
 
 | | | |
 |---|---|---|
-| `EquipmentSlotDefinition:` | [current_equipment_slot](#var-current-equipment-slot) |  |
+| `EquipmentSlotDefinition` | [current_equipment_slot](#var-current-equipment-slot) |  |
 | `Array[Dictionary]` | [equipment_type_controls](#var-equipment-type-controls) | `[]` |
 | `Array[Dictionary]` | [mesh_mapping_controls](#var-mesh-mapping-controls) | `[]` |
 
@@ -24,7 +24,7 @@ Equipment Slot Definition Editor for managing equipment slot definitions
 
 ## Variable descriptions
 
-### EquipmentSlotDefinition: current_equipment_slot {#var-current-equipment-slot}
+### EquipmentSlotDefinition current_equipment_slot {#var-current-equipment-slot}
 
 *No description yet.*
 

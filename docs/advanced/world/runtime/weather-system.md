@@ -11,7 +11,7 @@ Deals with weather application logic: which weather is wanted (an event's choice
 | | | |
 |---|---|---|
 | `VFXWeather` | [current_weather](#var-current-weather) | `null` |
-| `WorldData:` | [world_data](#var-world-data) |  |
+| `WorldData` | [world_data](#var-world-data) |  |
 | `TerrainWeatherDriver` | [ground](#var-ground) | `null` |
 | `FoliageWindDriver` | [wind](#var-wind) | `null` |
 | `GroundMarkManager` | [marks](#var-marks) | `null` |
@@ -21,7 +21,7 @@ Deals with weather application logic: which weather is wanted (an event's choice
 | `WeatherExposure` | [exposure](#var-exposure) | `null` |
 | `WeatherGround` | [ground_map](#var-ground-map) | `null` |
 | `GameHost.SystemHub` | [system_hub](#var-system-hub) |  |
-| `VFXManager:` | [vfx_manager](#var-vfx-manager) |  |
+| `VFXManager` | [vfx_manager](#var-vfx-manager) |  |
 
 ## Methods
 
@@ -82,7 +82,7 @@ Which weather a release takes away: the weather an event set for the whole world
 
 Current active weather VFX
 
-### WorldData: world_data {#var-world-data}
+### WorldData world_data {#var-world-data}
 
 The current worlds data (a new world starts with its own default weather again)
 
@@ -122,7 +122,7 @@ The height of the terrain around the camera as a picture, so rain lands on a ter
 
 The systems of the game (the VFX manager is made after this system, so it is asked for when needed)
 
-### VFXManager: vfx_manager {#var-vfx-manager}
+### VFXManager vfx_manager {#var-vfx-manager}
 
 The manager of visual effects (from the hub).
 

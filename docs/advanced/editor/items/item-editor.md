@@ -10,7 +10,7 @@ Base Item Data Editor for managing basic item properties with sub-editors
 
 | | | |
 |---|---|---|
-| `ItemDefinition:` | [current_item](#var-current-item) |  |
+| `ItemDefinition` | [current_item](#var-current-item) |  |
 | `Mesh` | [item_model_mesh](#var-item-model-mesh) |  |
 | `MeshRotationField` | [projectile_field](#var-projectile-field) |  |
 | `int` | [current_surface_index](#var-current-surface-index) | `0` |
@@ -27,7 +27,7 @@ Base Item Data Editor for managing basic item properties with sub-editors
 
 ## Variable descriptions
 
-### ItemDefinition: current_item {#var-current-item}
+### ItemDefinition current_item {#var-current-item}
 
 *No description yet.*
 

@@ -202,7 +202,7 @@ Anything the source keeps with it
 
 ### StringName discovery_key = &amp;"" {#var-discovery-key}
 
------ discovery (M3: MapDiscovery sets `known`; the source sets the rest) ----- The name what the player knows of it is kept by, in the save ("place:mill", "entrance:5300012"). Markers with the same name share it. "" = it is not part of discovery (always known)
+The name what the player knows of it is kept by, in the save ("place:mill", "entrance:5300012"). Markers with the same name share it. "" = it is not part of discovery (always known)
 
 ### Discovery discovery = Discovery.ALWAYS {#var-discovery}
 

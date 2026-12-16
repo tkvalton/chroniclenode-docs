@@ -62,8 +62,8 @@ SFX_CATEGORIES lists the categories (music, ambience, UI, voices, voicelines, fo
 
 ## Constants
 
-- `String` **AUDIO_RESOURCES_PATH** = `"res://src/data/audio/"` - ========== PATHS ==========
-- `Dictionary` **SFX_CATEGORIES** = `{` - ========== Audio CATEGORY DEFINITIONS ========== Organized by source/origin: Tracks, UI, Character Audio, Ability Audio, World Audio
+- `String` **AUDIO_RESOURCES_PATH** = `"res://src/data/audio/"`
+- `Dictionary` **SFX_CATEGORIES** = `{` - Organized by source/origin: Tracks, UI, Character Audio, Ability Audio, World Audio
 - `Dictionary` **FOLDER_HELP** = `{` - What the folder name of each category is for, in plain words (the Audio tab shows it when you add a folder)
 - `Dictionary` **SECTIONS** = `{` - The words of the sections of the Audio tab, and which categories belong to each
 - `String` **VOICES_PATH** = `"res://src/data/audio/entity_voices/"` - The folder of the voices

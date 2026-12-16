@@ -46,7 +46,7 @@ The options of connection type: prerequisite, visual only, mutual exclusive.
 
 ### int from_node_id {#prop-from-node-id}
 
-========== CONNECTION PROPERTIES ==========
+*No description yet.*
 
 ### int to_node_id {#prop-to-node-id}
 
@@ -58,7 +58,7 @@ What the connection means (a prerequisite, or a mutual exclusion).
 
 ### Color line_color = Color.WHITE {#prop-line-color}
 
-========== VISUAL STYLING ==========
+*No description yet.*
 
 ### float line_width = 2.0 {#prop-line-width}
 
@@ -76,7 +76,7 @@ How much curve if is_curved is true
 
 ### bool is_logical_connection() {#method-is-logical-connection}
 
-========== CONNECTION LOGIC ==========
+*No description yet.*
 
 ### bool is_prerequisite_connection() {#method-is-prerequisite-connection}
 
@@ -104,7 +104,7 @@ A text about the direction of the connection.
 
 ### String get_summary() {#method-get-summary}
 
-========== UTILITY METHODS ==========
+*No description yet.*
 
 ### Array[Dictionary] validate() {#method-validate}
 

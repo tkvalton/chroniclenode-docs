@@ -10,7 +10,7 @@ Mounts Editor: the mounts and vehicles of the game (Entities &gt; Mounts). A mou
 
 | | | |
 |---|---|---|
-| `MountDefinition:` | [current_mount](#var-current-mount) |  |
+| `MountDefinition` | [current_mount](#var-current-mount) |  |
 
 ## Methods
 
@@ -20,7 +20,7 @@ Mounts Editor: the mounts and vehicles of the game (Entities &gt; Mounts). A mou
 
 ## Variable descriptions
 
-### MountDefinition: current_mount {#var-current-mount}
+### MountDefinition current_mount {#var-current-mount}
 
 *No description yet.*
 

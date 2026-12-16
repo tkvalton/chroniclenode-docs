@@ -74,7 +74,7 @@ TRACKING:
 
 ### Array[VFX] active_vfx = [] {#var-active-vfx}
 
-========== VFX TRACKING ==========
+*No description yet.*
 
 ### Array[VFXMaterial] active_material_effects = [] {#var-active-material-effects}
 
@@ -86,7 +86,7 @@ The node the effects are placed under.
 
 ### Dictionary vfx_pools =  # "type/name" -&gt; Array[VFX] {#var-vfx-pools}
 
-========== POOLING ==========
+*No description yet.*
 
 ### int total_pooled = 0 {#var-total-pooled}
 
@@ -94,7 +94,7 @@ How many effects wait in the pool.
 
 ### bool is_initialized = false {#var-is-initialized}
 
-========== INITIALIZATION ==========
+*No description yet.*
 
 ## Method descriptions
 

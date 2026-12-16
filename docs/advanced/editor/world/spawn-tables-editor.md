@@ -10,7 +10,7 @@ The Spawn Tables editor (the SpawnTableDefinition database, World &gt; Spawn Tab
 
 | | | |
 |---|---|---|
-| `SpawnTableDefinition:` | [current_table](#var-current-table) |  |
+| `SpawnTableDefinition` | [current_table](#var-current-table) |  |
 | `FoldableContainer` | [entries_section](#var-entries-section) |  |
 | `VBoxContainer` | [entries_box](#var-entries-box) |  |
 | `Label` | [problems_label](#var-problems-label) |  |
@@ -21,7 +21,7 @@ The Spawn Tables editor (the SpawnTableDefinition database, World &gt; Spawn Tab
 
 ## Variable descriptions
 
-### SpawnTableDefinition: current_table {#var-current-table}
+### SpawnTableDefinition current_table {#var-current-table}
 
 *No description yet.*
 

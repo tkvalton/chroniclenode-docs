@@ -75,8 +75,6 @@ Emitted to open the socket window of the item in the slot.
 
 ### drag_requested( item: ItemInstance, quantity: int, slot_data: SlotInstance, slot_type: String ) {#signal-drag-requested}
 
-========== DRAG SIGNALS ==========
-
 ### split_drag_requested( item: ItemInstance, split_amount: int, slot_data: SlotInstance, slot_type: String ) {#signal-split-drag-requested}
 
 Asks the interface to start dragging part of a stack.

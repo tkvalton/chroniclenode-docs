@@ -11,8 +11,8 @@ Weather VFX selection - stores weather configuration including wind properties
 | | | |
 |---|---|---|
 | `String` | [weather_vfx_name](#prop-weather-vfx-name) | `""` |
-| `Vector3` | [wind_direction](#prop-wind-direction) | `Vector3(1.0, 0.0, 0.0):` |
-| `float` | [wind_intensity](#prop-wind-intensity) | `0.5:` |
+| `Vector3` | [wind_direction](#prop-wind-direction) | `Vector3(1.0, 0.0, 0.0)` |
+| `float` | [wind_intensity](#prop-wind-intensity) | `0.5` |
 | `bool` | [ground_auto](#prop-ground-auto) | `true` |
 | `float` | [ground_wetness](#prop-ground-wetness) | `0.0` |
 | `float` | [ground_snow](#prop-ground-snow) | `0.0` |
@@ -38,11 +38,11 @@ The specific weather VFX name from the database
 
 *Wind Settings*
 
-### Vector3 wind_direction = Vector3(1.0, 0.0, 0.0): {#prop-wind-direction}
+### Vector3 wind_direction = Vector3(1.0, 0.0, 0.0) {#prop-wind-direction}
 
 Wind direction (normalized direction vector)
 
-### float wind_intensity = 0.5: {#prop-wind-intensity}
+### float wind_intensity = 0.5 {#prop-wind-intensity}
 
 Wind intensity (0.0 to 1.0)
 

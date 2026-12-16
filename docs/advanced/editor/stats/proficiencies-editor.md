@@ -10,7 +10,7 @@ Proficiencies Editor: the skills a player gets better at by use or training (swo
 
 | | | |
 |---|---|---|
-| `ProficiencyDefinition:` | [current_proficiency](#var-current-proficiency) |  |
+| `ProficiencyDefinition` | [current_proficiency](#var-current-proficiency) |  |
 
 ## Methods
 
@@ -20,7 +20,7 @@ Proficiencies Editor: the skills a player gets better at by use or training (swo
 
 ## Variable descriptions
 
-### ProficiencyDefinition: current_proficiency {#var-current-proficiency}
+### ProficiencyDefinition current_proficiency {#var-current-proficiency}
 
 *No description yet.*
 

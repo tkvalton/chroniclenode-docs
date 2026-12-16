@@ -47,7 +47,7 @@ The options of transformation type: scale, polymorph, weapon swap.
 
 ### Entity  # The entity this transformation is applied to target_entity {#var-target-entity}
 
-========== CORE PROPERTIES ==========
+*No description yet.*
 
 ### VFXSelectionTransformation transformation_selection {#var-transformation-selection}
 
@@ -59,7 +59,7 @@ Timer controlling the effect duration
 
 ### bool is_active = false {#var-is-active}
 
-========== STATE TRACKING ==========
+*No description yet.*
 
 ### bool is_finished = false {#var-is-finished}
 
@@ -71,7 +71,7 @@ Which change it is (scale, polymorph, weapon swap).
 
 ### Vector3 original_scale {#var-original-scale}
 
-========== ORIGINAL STATE BACKUP ==========
+*No description yet.*
 
 ### PackedScene original_skeleton_scene {#var-original-skeleton-scene}
 

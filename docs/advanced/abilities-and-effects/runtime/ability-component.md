@@ -74,8 +74,6 @@ AbilityComponent orchestrates ability instances for an entity. Manages collectio
 
 ### ability_use_attempt_rejected( user: Entity, ability_instance: AbilityInstance, use_result: AbilityInstance.AbilityUseAttemptResult ) {#signal-ability-use-attempt-rejected}
 
-========== SIGNALS ==========
-
 ### ability_use_attempt_approved( user: Entity, ability_instance: AbilityInstance ) {#signal-ability-use-attempt-approved}
 
 Emitted when an attempt to use an ability passed every check and the ability is going to run.
@@ -104,7 +102,7 @@ Emitted when the rank of an active or passive ability of the entity changes (Abi
 
 ### Entity user = null {#var-user}
 
-========== PROPERTIES ==========
+*No description yet.*
 
 ### AbilityInstance basic_attack = null {#var-basic-attack}
 

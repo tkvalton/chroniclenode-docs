@@ -111,7 +111,7 @@ Signal emitted when the timer pool is running low (less than 10% available)
 
 ### enum TimeSource {#enum-timesource}
 
-========== TIME SOURCES ========== The clocks a feature that waits for hours across saves can use (quest cooldowns, vendor restocks)
+The clocks a feature that waits for hours across saves can use (quest cooldowns, vendor restocks)
 
 - **GAME** = `0` - Hours of the game world: follow the length of the day and the Advance Time action; stop when the game is paused
 - **PLAY** = `1` - Hours of play: real time, but only while the game runs (not paused, not closed): play time, so slow motion does not slow it
@@ -119,9 +119,9 @@ Signal emitted when the timer pool is running low (less than 10% available)
 
 ## Constants
 
-- `int` **TIMER_POOL_SIZE** = `300` - ========== TIMER POOL SETTINGS ========== Number of timers to pre-allocate in the pool
+- `int` **TIMER_POOL_SIZE** = `300` - Number of timers to pre-allocate in the pool
 - `int` **TIMER_POOL_GROWTH** = `100` - Timers added when the pool runs out
-- `float` **POOL_TICK_INTERVAL** = `0.1` - ========== SHARED POOL TICK ========== Pools that regenerate, decay or lose overfill are ticked from here (one tick for all of them) instead of owning a timer each
+- `float` **POOL_TICK_INTERVAL** = `0.1` - Pools that regenerate, decay or lose overfill are ticked from here (one tick for all of them) instead of owning a timer each
 - `StringName` **CLOCK_META** = `&"time_clock"` - The meta of a pooled timer on real or play time (its TimeScale.Clock; the time scale switches it)
 
 ## Variable descriptions
@@ -136,7 +136,7 @@ Hours of play since the game started: real time while the game runs, not paused 
 
 ### TimeConfig current_time_config {#var-current-time-config}
 
-========== TIME MANAGEMENT ==========
+*No description yet.*
 
 ### float game_time = 8.0 {#var-game-time}
 
@@ -172,11 +172,11 @@ The hour of the last tick.
 
 ### bool is_paused = false {#var-is-paused}
 
-========== PAUSE STATE ========== Stops the clocks and the pool tick here while true (a coder's own stop: the game's pause stops them by the time scale)
+Stops the clocks and the pool tick here while true (a coder's own stop: the game's pause stops them by the time scale)
 
 ### TimeScale time_scale {#var-time-scale}
 
-========== TIME SCALE ========== The time scale of the game: the requests that slow or stop time and the game, play and real clocks of the frame (see TimeScale)
+The time scale of the game: the requests that slow or stop time and the game, play and real clocks of the frame (see TimeScale)
 
 ### TimeScaleExtras extras = TimeScaleExtras.new() {#var-extras}
 
@@ -188,7 +188,7 @@ The hub of the game systems.
 
 ### Array[Timer] available_timers = [] {#var-available-timers}
 
-========== TIMER POOL STORAGE ========== Array of available timers
+Array of available timers
 
 ## Method descriptions
 
@@ -282,7 +282,7 @@ Load time state
 
 ### void register_pool_for_ticking( pool: PoolInstance ) {#method-register-pool-for-ticking}
 
-========== SHARED POOL TICK ==========
+*No description yet.*
 
 ### void unregister_pool_from_ticking( pool: PoolInstance ) {#method-unregister-pool-from-ticking}
 

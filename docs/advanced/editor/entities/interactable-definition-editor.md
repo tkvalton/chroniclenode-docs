@@ -10,7 +10,7 @@ Editor for InteractableDefinition resources
 
 | | | |
 |---|---|---|
-| `InteractableDefinition:` | [current_interactable](#var-current-interactable) |  |
+| `InteractableDefinition` | [current_interactable](#var-current-interactable) |  |
 | `Array[String]` | [available_collision_shapes](#var-available-collision-shapes) | `[]` |
 | `AssetViewport3D` | [model_preview](#var-model-preview) |  |
 | `MapIconPicker` | [map_icon_picker](#var-map-icon-picker) | `null` |
@@ -25,7 +25,7 @@ Editor for InteractableDefinition resources
 
 ## Variable descriptions
 
-### InteractableDefinition: current_interactable {#var-current-interactable}
+### InteractableDefinition current_interactable {#var-current-interactable}
 
 *No description yet.*
 

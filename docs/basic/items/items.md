@@ -166,7 +166,7 @@ The scroll also has **Override effect duration**, **Enchant category** and **Con
 | **Max charges** | The most charges the item can hold | `1` |
 | **Starting charges** | Charges a new copy has | `1` |
 | **Charges per use** | Charges one use takes | `1` |
-| **Consume on start** | On: the charges are taken when the use begins. Off: only when the ability completes | on |
+| **Consume on start** | On: the charges are taken when the use begins (only if it really begins). Off: once, when the ability completes; a cancelled or interrupted cast takes none | on |
 
 The item is spent when its last charge is used.
 

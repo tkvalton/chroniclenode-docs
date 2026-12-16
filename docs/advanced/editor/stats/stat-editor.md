@@ -10,7 +10,7 @@ Unified Stat Editor for managing stat definitions with composable StatEffect sys
 
 | | | |
 |---|---|---|
-| `StatDefinition:` | [current_stat](#var-current-stat) |  |
+| `StatDefinition` | [current_stat](#var-current-stat) |  |
 | `Array[StatEffectPropertyEditor]` | [stat_effect_editors](#var-stat-effect-editors) | `[]` |
 | `VBoxContainer` | [budget_box](#var-budget-box) |  |
 | `Label` | [problems_label](#var-problems-label) |  |
@@ -24,7 +24,7 @@ Unified Stat Editor for managing stat definitions with composable StatEffect sys
 
 ## Variable descriptions
 
-### StatDefinition: current_stat {#var-current-stat}
+### StatDefinition current_stat {#var-current-stat}
 
 *No description yet.*
 

@@ -26,7 +26,7 @@ a cloud. The Water and Lava presets come with a shader of the toolkit.
 | | | |
 |---|---|---|
 | `String` | [preset_name](#prop-preset-name) | `""` |
-| `Preset` | [preset](#prop-preset) | `Preset.CUSTOM:` |
+| `Preset` | [preset](#prop-preset) | `Preset.CUSTOM` |
 | `MovementClaim.Mode` | [mode](#prop-mode) | `MovementClaim.Mode.SWIM` |
 | `Affects` | [affects](#prop-affects) | `Affects.EVERYONE` |
 | `float` | [speed_multiplier](#prop-speed-multiplier) | `0.7` |
@@ -42,22 +42,22 @@ a cloud. The Water and Lava presets come with a shader of the toolkit.
 | `float` | [head_height](#prop-head-height) | `1.6` |
 | `Array[int]` | [effects_inside](#prop-effects-inside) | `[]` |
 | `NavigationRule` | [navigation](#prop-navigation) | `NavigationRule.WALK_THROUGH` |
-| `float` | [flow_strength](#prop-flow-strength) | `0.0:` |
-| `Vector3` | [flow_direction](#prop-flow-direction) | `Vector3(0.0, 0.0, -1.0):` |
+| `float` | [flow_strength](#prop-flow-strength) | `0.0` |
+| `Vector3` | [flow_direction](#prop-flow-direction) | `Vector3(0.0, 0.0, -1.0)` |
 | `bool` | [flow_pushes_walkers](#prop-flow-pushes-walkers) | `false` |
-| `VolumeLook.Faces` | [look_faces](#prop-look-faces) | `VolumeLook.Faces.NONE:` |
-| `Material` | [look_material](#prop-look-material) | `null:` |
-| `bool` | [look_follows_flow](#prop-look-follows-flow) | `true:` |
-| `Texture2D` | [look_texture](#prop-look-texture) | `null:` |
-| `Color` | [look_tint](#prop-look-tint) | `Color(0.2, 0.5, 0.7, 0.6):` |
-| `bool` | [look_double_sided](#prop-look-double-sided) | `true:` |
-| `int` | [look_grid](#prop-look-grid) | `24:` |
-| `bool` | [shore_effects](#prop-shore-effects) | `false:` |
-| `float` | [shore_wet_height](#prop-shore-wet-height) | `0.4:` |
-| `bool` | [reflection_probe](#prop-reflection-probe) | `false:` |
-| `bool` | [reflection_probe_updates](#prop-reflection-probe-updates) | `false:` |
-| `float` | [reflection_probe_height](#prop-reflection-probe-height) | `4.0:` |
-| `float` | [reflection_probe_range](#prop-reflection-probe-range) | `20.0:` |
+| `VolumeLook.Faces` | [look_faces](#prop-look-faces) | `VolumeLook.Faces.NONE` |
+| `Material` | [look_material](#prop-look-material) | `null` |
+| `bool` | [look_follows_flow](#prop-look-follows-flow) | `true` |
+| `Texture2D` | [look_texture](#prop-look-texture) | `null` |
+| `Color` | [look_tint](#prop-look-tint) | `Color(0.2, 0.5, 0.7, 0.6)` |
+| `bool` | [look_double_sided](#prop-look-double-sided) | `true` |
+| `int` | [look_grid](#prop-look-grid) | `24` |
+| `bool` | [shore_effects](#prop-shore-effects) | `false` |
+| `float` | [shore_wet_height](#prop-shore-wet-height) | `0.4` |
+| `bool` | [reflection_probe](#prop-reflection-probe) | `false` |
+| `bool` | [reflection_probe_updates](#prop-reflection-probe-updates) | `false` |
+| `float` | [reflection_probe_height](#prop-reflection-probe-height) | `4.0` |
+| `float` | [reflection_probe_range](#prop-reflection-probe-range) | `20.0` |
 | `bool` | [camera_effect_enabled](#prop-camera-effect-enabled) | `true` |
 | `Color` | [camera_tint](#prop-camera-tint) | `Color(0.1, 0.35, 0.45, 0.3)` |
 | `Color` | [camera_fog_color](#prop-camera-fog-color) | `Color(0.08, 0.28, 0.38)` |
@@ -127,7 +127,7 @@ When an entity inside holds its breath
 
 The name of the preset this volume was made from (the menu of the Unique Object panel; empty = none). It only says where the numbers came from: they are this volume's own now
 
-### Preset preset = Preset.CUSTOM: {#prop-preset}
+### Preset preset = Preset.CUSTOM {#prop-preset}
 
 *No description yet.*
 
@@ -203,11 +203,11 @@ What the navigation of NPCs does with this volume (see the bake of the terrain):
 
 *Flow*
 
-### float flow_strength = 0.0: {#prop-flow-strength}
+### float flow_strength = 0.0 {#prop-flow-strength}
 
 How fast the water or the air carries whoever is in it, in metres per second (0 = it is still). A river, a current, a wind
 
-### Vector3 flow_direction = Vector3(0.0, 0.0, -1.0): {#prop-flow-direction}
+### Vector3 flow_direction = Vector3(0.0, 0.0, -1.0) {#prop-flow-direction}
 
 The way it carries them, in the space of the volume: turn the volume to point it (the default is the front of the volume, -Z)
 
@@ -217,57 +217,57 @@ Carries entities that walk through it (shallow water) too, and not only the ones
 
 *Look*
 
-### VolumeLook.Faces look_faces = VolumeLook.Faces.NONE: {#prop-look-faces}
+### VolumeLook.Faces look_faces = VolumeLook.Faces.NONE {#prop-look-faces}
 
 What the volume draws: nothing, the top face (water), the bottom, or all six faces (a box of fog). It is made from a BOX shape; other shapes draw nothing
 
-### Material look_material = null: {#prop-look-material}
+### Material look_material = null {#prop-look-material}
 
 The material of the look: any material, a ShaderMaterial included. Empty = a plain material with the texture and the tint below
 
-### bool look_follows_flow = true: {#prop-look-follows-flow}
+### bool look_follows_flow = true {#prop-look-follows-flow}
 
 When the shader of the material has a flow direction and a flow speed (the river shader), they are the flow of this volume, set for you. Turn it off to set them yourself in the parameters below
 
-### Texture2D look_texture = null: {#prop-look-texture}
+### Texture2D look_texture = null {#prop-look-texture}
 
 A texture for the plain material (used when there is no material above)
 
-### Color look_tint = Color(0.2, 0.5, 0.7, 0.6): {#prop-look-tint}
+### Color look_tint = Color(0.2, 0.5, 0.7, 0.6) {#prop-look-tint}
 
 The tint of the plain material (the alpha makes it see-through)
 
-### bool look_double_sided = true: {#prop-look-double-sided}
+### bool look_double_sided = true {#prop-look-double-sided}
 
 Every face is made twice, looking both ways, so the surface is seen from under it too
 
-### int look_grid = 24: {#prop-look-grid}
+### int look_grid = 24 {#prop-look-grid}
 
 How many cells the top and the bottom are cut in along the long side: a shader that moves the surface (waves) needs the vertices. 0 = worked out from the size of the volume (about half a metre a cell, up to 128), which water wants
 
-### bool shore_effects = false: {#prop-shore-effects}
+### bool shore_effects = false {#prop-shore-effects}
 
 The ground near this water is wet (darker and shinier, the way each texture is when it rains) and the bed under it shows the light of caustics: the shimmer of water on a bottom. The terrain does it, from the height of the water (a map the volume gives it); the ground and the water must be in the world of a terrain. For water: the Water and River presets have it on
 
-### float shore_wet_height = 0.4: {#prop-shore-wet-height}
+### float shore_wet_height = 0.4 {#prop-shore-wet-height}
 
 How high above the water the ground is still wet, in metres: a flat bank is wet over a wide strip, a steep one over a narrow strip. 0 = no wet shore, only the caustics under the water
 
 *Reflections*
 
-### bool reflection_probe = false: {#prop-reflection-probe}
+### bool reflection_probe = false {#prop-reflection-probe}
 
 Gives the water a reflection probe: a picture of what is around it (trees, rocks, buildings, not only the sky), taken from above the water, that the water mirrors. For a box shape. The probe is only as exact as one picture from one point: good for a pond or a lake, rough for a long river (use several volumes). It also changes the reflections of what stands inside its box
 
-### bool reflection_probe_updates = false: {#prop-reflection-probe-updates}
+### bool reflection_probe_updates = false {#prop-reflection-probe-updates}
 
 Take the picture again every frame, so that what moves shows in the water (it costs more). Off: once, when the volume is made
 
-### float reflection_probe_height = 4.0: {#prop-reflection-probe-height}
+### float reflection_probe_height = 4.0 {#prop-reflection-probe-height}
 
 How high above the water the picture is taken, in metres
 
-### float reflection_probe_range = 20.0: {#prop-reflection-probe-range}
+### float reflection_probe_range = 20.0 {#prop-reflection-probe-range}
 
 How far around the volume the probe sees and reaches, in metres
 

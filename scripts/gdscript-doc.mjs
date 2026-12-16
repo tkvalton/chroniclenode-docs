@@ -12,6 +12,7 @@ function docBefore(lines, index) {
   const doc = []
   for (let i = index - 1; i >= 0; i--) {
     const t = lines[i].trim()
+    if (/^##\s*[=\-]{3,}/.test(t)) break // a section header of the file (## ===== NAME =====), not the doc of what follows
     if (t.startsWith('##')) doc.unshift(t.replace(/^##\s?/, ''))
     else if (t.startsWith('@') && !t.includes(' var ') && !t.includes(' func ')) continue // an annotation line of its own
     else break
@@ -92,6 +93,7 @@ export function parseClass(file) {
     }
     if (/^\s/.test(line) || line === '') continue // only the top level
     let m
+    const decl = line.replace(/\s*:\s*$/, '') // a variable with a setter or getter block ends in ':'
     if ((m = line.match(/^@export_(?:category|group|subgroup)\("([^"]*)"/))) {
       group = m[1]
       continue
@@ -136,10 +138,10 @@ export function parseClass(file) {
       info.enums.push({ name: m[1] ?? '', members, doc })
     } else if ((m = line.match(/^const\s+(\w+)\s*(?::\s*([^=]+?))?\s*=\s*(.+)$/))) {
       if (!m[1].startsWith('_')) info.constants.push({ name: m[1], type: (m[2] ?? '').trim(), value: m[3].trim(), doc })
-    } else if ((m = line.match(/^@export(?:_[a-z_]+)?(\(.*?\))?\s+(?:static\s+)?var\s+(\w+)\s*(?::\s*([^=]+?))?\s*(?::?=\s*(.+))?$/)) || (m = line.match(/^@export(?:_[a-z_]+)?(\(.*?\))?\s+(?:static\s+)?var\s+(\w+)\s*(?::\s*([^=]+?))?\s*(?::?=\s*(.+))?$/))) {
+    } else if ((m = decl.match(/^@export(?:_[a-z_]+)?(\(.*?\))?\s+(?:static\s+)?var\s+(\w+)\s*(?::\s*([^=]+?))?\s*(?::?=\s*(.+))?$/)) || (m = decl.match(/^@export(?:_[a-z_]+)?(\(.*?\))?\s+(?:static\s+)?var\s+(\w+)\s*(?::\s*([^=]+?))?\s*(?::?=\s*(.+))?$/))) {
       if (/^@export_storage/.test(line)) continue
       if (!m[2].startsWith('_')) info.properties.push({ name: m[2], type: (m[3] ?? '').trim(), default: shortValue((m[4] ?? '').trim()), doc, group })
-    } else if ((m = line.match(/^(?:static\s+)?var\s+(\w+)\s*(?::\s*([^=]+?))?\s*(?::?=\s*(.+))?$/))) {
+    } else if ((m = decl.match(/^(?:static\s+)?var\s+(\w+)\s*(?::\s*([^=]+?))?\s*(?::?=\s*(.+))?$/))) {
       if (!m[1].startsWith('_')) info.variables.push({ name: m[1], type: (m[2] ?? '').trim(), default: shortValue((m[3] ?? '').trim()), doc })
     } else if ((m = line.match(/^(static\s+)?func\s+(\w+)\s*\(/))) {
       if (m[2].startsWith('_')) continue

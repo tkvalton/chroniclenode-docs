@@ -17,9 +17,9 @@ A field that does not match a property of the resource stays as it is (and says 
 | | | |
 |---|---|---|
 | `StringName` | [property](#prop-property) | `&""` |
-| `String` | [label_text](#prop-label-text) | `"":` |
-| `String` | [help](#prop-help) | `"":` |
-| `float` | [label_width](#prop-label-width) | `180.0:` |
+| `String` | [label_text](#prop-label-text) | `""` |
+| `String` | [help](#prop-help) | `""` |
+| `float` | [label_width](#prop-label-width) | `180.0` |
 
 ## Variables
 
@@ -49,15 +49,15 @@ The person changed the value (the resource already has it)
 
 The name of the property of the resource this field shows and changes
 
-### String label_text = "": {#prop-label-text}
+### String label_text = "" {#prop-label-text}
 
 The text of the label
 
-### String help = "": {#prop-help}
+### String help = "" {#prop-help}
 
 What the field is for: the tooltip of the label and of the control
 
-### float label_width = 180.0: {#prop-label-width}
+### float label_width = 180.0 {#prop-label-width}
 
 The width of the label, so the controls of a column line up
 

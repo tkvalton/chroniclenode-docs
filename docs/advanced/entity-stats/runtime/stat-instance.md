@@ -47,13 +47,11 @@ StatInstance with effect application logic removed for cached query system
 
 ### stat_changed( stat_id: int, old_value: float, new_value: float ) {#signal-stat-changed}
 
-========== SIGNALS ==========
-
 ## Variable descriptions
 
 ### StatDefinition  # StatDefinition with stat_effects array definition {#var-definition}
 
-========== CORE PROPERTIES ==========
+*No description yet.*
 
 ### float base = 0.0 {#var-base}
 

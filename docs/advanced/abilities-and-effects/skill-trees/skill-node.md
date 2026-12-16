@@ -13,8 +13,8 @@ Base class for all skill node types
 | | | |
 |---|---|---|
 | `int` | [id](#prop-id) |  |
-| `String` | [display_name](#prop-display-name) | `"":` |
-| `String` | [description](#prop-description) | `"":` |
+| `String` | [display_name](#prop-display-name) | `""` |
+| `String` | [description](#prop-description) | `""` |
 | `CompressedTexture2D` | [icon](#prop-icon) |  |
 | `int` | [required_point_pool](#prop-required-point-pool) | `0  # Which pool to spend from (0 = no pool required)` |
 | `bool` | [can_refund](#prop-can-refund) | `true` |
@@ -47,13 +47,13 @@ Base class for all skill node types
 
 ### int id {#prop-id}
 
-========== BASIC PROPERTIES ==========
+*No description yet.*
 
-### String display_name = "": {#prop-display-name}
+### String display_name = "" {#prop-display-name}
 
 The name of the node.
 
-### String description = "": {#prop-description}
+### String description = "" {#prop-description}
 
 The text of the node.
 
@@ -63,7 +63,7 @@ The icon of the node.
 
 ### int required_point_pool = 0  # Which pool to spend from (0 = no pool required) {#prop-required-point-pool}
 
-========== POINT COST SYSTEM ==========
+*No description yet.*
 
 ### bool can_refund = true {#prop-can-refund}
 
@@ -71,7 +71,7 @@ Whether this node can be refunded
 
 ### Array[int] required_nodes = []  # Node IDs that must be unlocked first {#prop-required-nodes}
 
-========== PREREQUISITES ==========
+*No description yet.*
 
 ### int required_level = 1 {#prop-required-level}
 
@@ -87,7 +87,7 @@ Can't have both
 
 ### Vector2 editor_position = Vector2.ZERO {#prop-editor-position}
 
-========== VISUAL (for future editor) ==========
+*No description yet.*
 
 ### Color node_color = Color.WHITE {#prop-node-color}
 
@@ -117,7 +117,7 @@ Calculate total cost to reach a specific rank (uses child class implementation)
 
 ### bool has_node_prerequisite( node_id_to_check: int ) {#method-has-node-prerequisite}
 
-========== PREREQUISITE HELPERS ==========
+*No description yet.*
 
 ### void add_node_prerequisite( prereq_node_id: int ) {#method-add-node-prerequisite}
 
@@ -137,7 +137,7 @@ Removes a mutual exclusion. False when it was not there.
 
 ### String get_summary() {#method-get-summary}
 
-========== UTILITY METHODS ==========
+*No description yet.*
 
 ### Array[Dictionary] validate() {#method-validate}
 

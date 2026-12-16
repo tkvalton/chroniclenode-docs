@@ -67,8 +67,6 @@ It holds weapons (`equipment/weapons/<category>/`), the parts of modular charact
 
 ### enum MeshType {#enum-meshtype}
 
-========== ENUMS ==========
-
 - **SKELETON** = `0`
 - **WEAPON** = `1`
 - **BODY_PART** = `2`
@@ -78,20 +76,20 @@ It holds weapons (`equipment/weapons/<category>/`), the parts of modular charact
 
 ## Constants
 
-- `String` **EQUIPMENT_PATH** = `"res://src/data/meshes/equipment/"` - ========== PATHS ==========
+- `String` **EQUIPMENT_PATH** = `"res://src/data/meshes/equipment/"`
 - `String` **WEAPONS_PATH** = `"res://src/data/meshes/equipment/weapons/"` - The folder of the weapon meshes.
 - `String` **BODY_PARTS_PATH** = `"res://src/data/meshes/equipment/body_parts/"` - The folder of the body part meshes.
 - `String` **ATTACHMENTS_PATH** = `"res://src/data/meshes/equipment/attachments/"` - The folder of the attachment meshes.
 - `String` **FACIAL_PATH** = `"res://src/data/meshes/facial/"` - The folder of the facial meshes.
 - `String` **MATERIALS_PATH** = `"res://src/data/meshes/materials/"` - The folder of the materials.
-- `Array[String]` **MESH_EXTENSIONS** = `[".tres", ".res", ".obj", ".glb", ".gltf", ".fbx", ".blend"]` - ========== FILE EXTENSIONS ========== A model that Godot imports as a scene (.glb, .gltf, .fbx, .blend) is a mesh file if it holds one mesh node (see MeshSource).
+- `Array[String]` **MESH_EXTENSIONS** = `[".tres", ".res", ".obj", ".glb", ".gltf", ".fbx", ".blend"]` - A model that Godot imports as a scene (.glb, .gltf, .fbx, .blend) is a mesh file if it holds one mesh node (see MeshSource).
 - `Array[String]` **MATERIAL_EXTENSIONS** = `[".tres", ".res"]` - The file types that count as materials.
-- `String` **METADATA_ALLOWED_MATERIALS** = `"allowed_materials"` - ========== METADATA KEYS ==========
+- `String` **METADATA_ALLOWED_MATERIALS** = `"allowed_materials"`
 - `String` **METADATA_PREFERRED_MATERIAL** = `"preferred_material"` - The metadata key of the material a mesh prefers.
 - `String` **METADATA_MATERIAL_CATEGORIES** = `"material_categories"` - The metadata key of the material categories a mesh accepts.
-- `Array[String]` **BODY_PART_TYPES** = `[` - ========== DEFINITIONS ==========
+- `Array[String]` **BODY_PART_TYPES** = `[`
 - `Array[String]` **ATTACHMENT_TYPES** = `[` - The kinds of attachment mesh the folder can hold.
-- `String` **THUMBNAILS_PATH** = `"res://src/data/meshes/.thumbnails/"` - ========== THUMBNAIL MANAGEMENT ==========
+- `String` **THUMBNAILS_PATH** = `"res://src/data/meshes/.thumbnails/"`
 - `int` **THUMBNAIL_SIZE** = `64` - The size of the thumbnails, in pixels.
 - `String` **THUMBNAIL_EXTENSION** = `".png"` - The file type of the thumbnails.
 

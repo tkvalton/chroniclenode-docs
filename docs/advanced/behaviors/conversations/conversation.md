@@ -48,7 +48,7 @@ All runtime state is managed by ConversationInstance.
 
 ### Array[ConversationChat] conversation_chats = [] {#prop-conversation-chats}
 
-========== EXPORTED PROPERTIES ==========
+*No description yet.*
 
 ### Array[ConversationResponse] conversation_responses = [] {#prop-conversation-responses}
 
@@ -82,7 +82,7 @@ The conversations that take this quest in (it is in their hand-in list)
 
 ### int get_id() {#method-get-id}
 
-========== PUBLIC API - CHATS ==========
+*No description yet.*
 
 ### ConversationChat get_chat_by_id( chat_id: int ) {#method-get-chat-by-id}
 
@@ -106,7 +106,7 @@ The next free chat id.
 
 ### ConversationResponse get_response_by_id( response_id: int ) {#method-get-response-by-id}
 
-========== PUBLIC API - RESPONSES ==========
+*No description yet.*
 
 ### void add_response( response: ConversationResponse ) {#method-add-response}
 
@@ -126,7 +126,7 @@ The responses of a chat.
 
 ### ConversationDiceRoll get_dice_roll_by_id( dice_roll_id: int ) {#method-get-dice-roll-by-id}
 
-========== PUBLIC API - DICE ROLLS ==========
+*No description yet.*
 
 ### void add_dice_roll( dice_roll: ConversationDiceRoll ) {#method-add-dice-roll}
 

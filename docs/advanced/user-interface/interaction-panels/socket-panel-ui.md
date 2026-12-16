@@ -41,7 +41,7 @@ Custom Scenes
 
 ### ItemInstance current_equipment = null {#var-current-equipment}
 
-========== PROPERTIES ==========
+*No description yet.*
 
 ### Array[SocketSlotUI] socket_slot_uis = [] {#var-socket-slot-uis}
 
@@ -51,7 +51,7 @@ The slots of the sockets shown.
 
 ### void initialize_ui( p_system_hub: GameHost.SystemHub ) {#method-initialize-ui}
 
-========== INITIALIZATION ==========
+Sets the part up with the hub of the game systems: connects the signals it listens to and fills it. *(from [PanelUI](/advanced/user-interface/panels/panel-ui))*
 
 ### void open_for_equipment( equipment_item: ItemInstance ) {#method-open-for-equipment}
 
@@ -67,7 +67,7 @@ The text without its BBCode tags.
 
 ### ItemInstance get_current_equipment() {#method-get-current-equipment}
 
-========== PUBLIC GETTERS ==========
+*No description yet.*
 
 ### bool is_panel_open() {#method-is-panel-open}
 

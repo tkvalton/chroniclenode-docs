@@ -11,7 +11,7 @@ PlayerClassEditor for managing PlayerClassDefinition resources
 | | | |
 |---|---|---|
 | `StarterEquipmentEditor` | [starter_equipment_editor](#var-starter-equipment-editor) |  |
-| `PlayerClassDefinition:` | [current_player_class](#var-current-player-class) |  |
+| `PlayerClassDefinition` | [current_player_class](#var-current-player-class) |  |
 | `Array[String]` | [available_collision_shapes](#var-available-collision-shapes) | `[]` |
 | `Array[String]` | [available_voice_types](#var-available-voice-types) | `[]` |
 | `Array[String]` | [available_voice_variants](#var-available-voice-variants) | `[]` |
@@ -41,7 +41,7 @@ PlayerClassEditor for managing PlayerClassDefinition resources
 
 *No description yet.*
 
-### PlayerClassDefinition: current_player_class {#var-current-player-class}
+### PlayerClassDefinition current_player_class {#var-current-player-class}
 
 *No description yet.*
 

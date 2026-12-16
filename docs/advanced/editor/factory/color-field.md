@@ -10,11 +10,11 @@ A Color property in a colour button.
 
 | | | |
 |---|---|---|
-| `bool` | [with_alpha](#prop-with-alpha) | `true:` |
+| `bool` | [with_alpha](#prop-with-alpha) | `true` |
 
 ## Property descriptions
 
-### bool with_alpha = true: {#prop-with-alpha}
+### bool with_alpha = true {#prop-with-alpha}
 
 Does the colour have an alpha?
 

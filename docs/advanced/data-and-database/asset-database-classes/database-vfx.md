@@ -50,7 +50,7 @@ Each folder is a VFX TYPE (oneshot, loop, enchant, beam, path, weather, telegrap
 
 - `String` **VFX_RESOURCES_PATH** = `"res://src/data/vfx/"` - The folder the visual effects are read from.
 - `const` **VFX_TYPES** = `{` - VFX type definitions - maps directly to VFX classes
-- `const` **VFX_CLASS_MAPPING** = `{` - ========== VFX SCRIPT MAPPING ==========
+- `const` **VFX_CLASS_MAPPING** = `{`
 - `Dictionary` **VFX_SCRIPT_MAP** = `{` - Which script each folder of visual effects (oneshot, loop, beam ...) uses.
 - `String` **NAME_PREFIX** = `"vfx"` - The word every effect name starts with.
 - `String` **UNSORTED** = `"unsorted"` - What the editor shows for an effect whose name does not follow the rule.

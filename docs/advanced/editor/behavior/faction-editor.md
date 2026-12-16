@@ -11,7 +11,7 @@ Faction Editor for managing faction definitions
 | | | |
 |---|---|---|
 | `ReputationLevelDialog` | [reputation_level_dialog](#var-reputation-level-dialog) |  |
-| `FactionDefinition:` | [current_faction](#var-current-faction) |  |
+| `FactionDefinition` | [current_faction](#var-current-faction) |  |
 
 ## Methods
 
@@ -40,7 +40,7 @@ Faction Editor for managing faction definitions
 
 *No description yet.*
 
-### FactionDefinition: current_faction {#var-current-faction}
+### FactionDefinition current_faction {#var-current-faction}
 
 *No description yet.*
 

@@ -11,7 +11,7 @@ A single chat in a conversation References responses by ID instead of nesting th
 | | | |
 |---|---|---|
 | `int` | [id](#prop-id) | `0` |
-| `String` | [text](#prop-text) | `"":` |
+| `String` | [text](#prop-text) | `""` |
 | `SFXSelection` | [voice_line_sfx](#prop-voice-line-sfx) |  |
 | `AnimationSelectionSocial` | [animation](#prop-animation) |  |
 | `Array[int]` | [response_ids](#prop-response-ids) | `[]` |
@@ -39,7 +39,7 @@ A single chat in a conversation References responses by ID instead of nesting th
 
 The id of the chat.
 
-### String text = "": {#prop-text}
+### String text = "" {#prop-text}
 
 Text to display (the text of the source language: the other languages are translations in the Localization tab)
 
@@ -63,7 +63,7 @@ Adds &lt;End Conversation&gt; default ConversationResponse to chat
 
 ### int get_response_count() {#method-get-response-count}
 
-========== HELPER METHODS ==========
+*No description yet.*
 
 ### int add_response_slot() {#method-add-response-slot}
 

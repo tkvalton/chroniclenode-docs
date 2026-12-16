@@ -64,7 +64,7 @@ What the effect does to its target when it is applied.
 
 ### void on_apply_finished( effect_instance: EffectInstance ) {#method-on-apply-finished}
 
-========== LIFECYCLE ==========
+Handles the finishing of the effect, including cleanup and VFX/SFX (override in child classes if needed, call .super for cleanup) *(from [Effect](/advanced/abilities-and-effects/effects-base/effect))*
 
 ### bool is_one_off_application() {#method-is-one-off-application}
 

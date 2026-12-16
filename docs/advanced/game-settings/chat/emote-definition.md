@@ -17,11 +17,11 @@ An **emote**: a command the player types (/wave) and a library that the lines of
 | `TargetMode` | [target_mode](#prop-target-mode) | `TargetMode.NONE` |
 | `float` | [target_range](#prop-target-range) | `10.0` |
 | `float` | [audience_range](#prop-audience-range) | `0.0` |
-| `String` | [text_others](#prop-text-others) | `"":` |
-| `String` | [text_self](#prop-text-self) | `"":` |
-| `String` | [text_others_target](#prop-text-others-target) | `"":` |
-| `String` | [text_self_target](#prop-text-self-target) | `"":` |
-| `String` | [text_target](#prop-text-target) | `"":` |
+| `String` | [text_others](#prop-text-others) | `""` |
+| `String` | [text_self](#prop-text-self) | `""` |
+| `String` | [text_others_target](#prop-text-others-target) | `""` |
+| `String` | [text_self_target](#prop-text-self-target) | `""` |
+| `String` | [text_target](#prop-text-target) | `""` |
 
 ## Methods
 
@@ -71,23 +71,23 @@ How far the target can be, in metres
 
 How far the line is heard, in metres. 0 = the range of the Emote channel
 
-### String text_others = "": {#prop-text-others}
+### String text_others = "" {#prop-text-others}
 
 What everyone else reads when there is no target: "&lt;user&gt; waves."
 
-### String text_self = "": {#prop-text-self}
+### String text_self = "" {#prop-text-self}
 
 What the one who does it reads when there is no target: "You wave."
 
-### String text_others_target = "": {#prop-text-others-target}
+### String text_others_target = "" {#prop-text-others-target}
 
 What everyone else reads when there is a target: "&lt;user&gt; waves to &lt;target name&gt;."
 
-### String text_self_target = "": {#prop-text-self-target}
+### String text_self_target = "" {#prop-text-self-target}
 
 What the one who does it reads when there is a target: "You wave to &lt;target name&gt;."
 
-### String text_target = "": {#prop-text-target}
+### String text_target = "" {#prop-text-target}
 
 What the target reads: "&lt;user&gt; waves to you." Empty = the text of everyone else
 

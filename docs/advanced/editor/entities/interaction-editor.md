@@ -42,8 +42,6 @@ Editor for a single Interaction instance Combines category/type selection with d
 
 ### enum InteractionContext {#enum-interactioncontext}
 
-========== ENUMS ==========
-
 - **ENTITY** = `0` - For Entity-based interactions
 - **INTERACTABLE** = `1` - For InteractableObject interactions
 - **BOTH** = `2` - Show all interactions
@@ -59,7 +57,7 @@ Editor for a single Interaction instance Combines category/type selection with d
 
 ### InteractionContext current_context = InteractionContext.BOTH {#var-current-context}
 
-========== PROPERTIES ==========
+*No description yet.*
 
 ### DialogManager dialog_manager {#var-dialog-manager}
 
@@ -121,7 +119,7 @@ Setup the editor with a specific context and dialog manager
 
 ### void set_interaction( interaction: Interaction ) {#method-set-interaction}
 
-========== PUBLIC API ========== Load an existing interaction into the editor
+Load an existing interaction into the editor
 
 ### Interaction get_interaction() {#method-get-interaction}
 

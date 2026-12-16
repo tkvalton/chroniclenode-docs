@@ -48,8 +48,6 @@ Clean equipment panel using the unified ItemSlotUI system
 
 ### socket_panel_requested( equipment_item: ItemInstance ) {#signal-socket-panel-requested}
 
-========== SIGNALS ==========
-
 ### item_tooltip_requested( item: ItemInstance, definition: ItemDefinition, context: String, additional_data: Dictionary ) {#signal-item-tooltip-requested}
 
 Asks the interface to show the tooltip of an item: the item, its definition, where it is and extra data.
@@ -67,8 +65,6 @@ Asks the interface to show a message.
 Asks the interface to show a warning.
 
 ### drag_from_equipment_requested( item: ItemInstance, slot_data: SlotInstance ) {#signal-drag-from-equipment-requested}
-
-========== DRAG SIGNALS ==========
 
 ## Property descriptions
 

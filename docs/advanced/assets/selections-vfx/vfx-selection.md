@@ -12,7 +12,7 @@ Base VFX selection class - stores VFX configuration and references All VFX selec
 
 | | | |
 |---|---|---|
-| `String` | [vfx_type](#prop-vfx-type) | `"":` |
+| `String` | [vfx_type](#prop-vfx-type) | `""` |
 | `float` | [duration_override](#prop-duration-override) | `0.0` |
 | `bool` | [on_top_level](#prop-on-top-level) | `false` |
 | `bool` | [tint_enabled](#prop-tint-enabled) | `false` |
@@ -83,7 +83,7 @@ How the effect starts or ends (2026-11-19, the user: set whether an effect uses 
 
 ## Property descriptions
 
-### String vfx_type = "": {#prop-vfx-type}
+### String vfx_type = "" {#prop-vfx-type}
 
 Notify editor of change The visual effect that is picked, by name.
 

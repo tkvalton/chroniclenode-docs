@@ -88,8 +88,6 @@ Base class for all VFX nodes - handles pooling, lifecycle, and common functional
 
 ### vfx_started() {#signal-vfx-started}
 
-========== SIGNALS ==========
-
 ### vfx_finished() {#signal-vfx-finished}
 
 Emitted when the effect is done.
@@ -176,7 +174,7 @@ How it fades: Fade (the whole effect gets fainter) or Dissolve (it breaks up in 
 
 ### bool is_pooled = false  # Is this instance from a pool? {#var-is-pooled}
 
-========== RUNTIME STATE ==========
+*No description yet.*
 
 ### bool is_active = false {#var-is-active}
 

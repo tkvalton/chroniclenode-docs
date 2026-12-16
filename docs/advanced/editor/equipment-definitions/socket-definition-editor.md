@@ -10,7 +10,7 @@ Socket Definition Editor for managing socket type definitions
 
 | | | |
 |---|---|---|
-| `SocketDefinition:` | [current_socket](#var-current-socket) |  |
+| `SocketDefinition` | [current_socket](#var-current-socket) |  |
 
 ## Methods
 
@@ -24,7 +24,7 @@ Socket Definition Editor for managing socket type definitions
 
 ## Variable descriptions
 
-### SocketDefinition: current_socket {#var-current-socket}
+### SocketDefinition current_socket {#var-current-socket}
 
 *No description yet.*
 

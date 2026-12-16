@@ -40,8 +40,6 @@ Centralized drag-and-drop coordinator Handles all drag logic that was previously
 
 ### drag_started( item: ItemInstance, source_info: DragSourceInfo ) {#signal-drag-started}
 
-========== SIGNALS ==========
-
 ### drag_ended( success: bool ) {#signal-drag-ended}
 
 Emitted when a drag ends: whether it worked.
@@ -65,8 +63,6 @@ Emitted when a drop is refused, with the reason.
 ## Enumerations
 
 ### enum DragType {#enum-dragtype}
-
-========== ENUMS ==========
 
 - **NORMAL** = `0`
 - **ENCHANTING** = `1`
@@ -96,7 +92,7 @@ The options of drop target type: inventory slot, equipment slot, vendor slot, ac
 
 ### DragSourceInfo current_drag = null {#var-current-drag}
 
-========== STATE ==========
+*No description yet.*
 
 ### ContentType current_content_type = ContentType.NONE {#var-current-content-type}
 

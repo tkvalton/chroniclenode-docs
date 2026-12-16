@@ -13,8 +13,8 @@ Runtime instance of an item that references an ItemDefinition for configuration 
 | `ItemDefinition` | [definition](#var-definition) |  |
 | `String` | [instance_id](#var-instance-id) |  |
 | `GameHost.SystemHub` | [system_hub](#var-system-hub) |  |
-| `CombatManager:` | [combat_manager](#var-combat-manager) |  |
-| `int:` | [stack_size](#var-stack-size) |  |
+| `CombatManager` | [combat_manager](#var-combat-manager) |  |
+| `int` | [stack_size](#var-stack-size) |  |
 | `Dictionary` | [runtime_data](#var-runtime-data) | `{}` |
 | `Array[EffectInstance]` | [active_equipment_effects](#var-active-equipment-effects) | `[]` |
 | `bool` | [is_equipped](#var-is-equipped) | `false` |
@@ -28,7 +28,7 @@ Runtime instance of an item that references an ItemDefinition for configuration 
 | `int` | [current_charges](#var-current-charges) | `0` |
 | `AbilityInstance` | [ability_instance](#var-ability-instance) | `null` |
 | `Array[EnchantEntry]` | [enchants](#var-enchants) | `[]` |
-| `Effect:` | [current_enchant](#var-current-enchant) |  |
+| `Effect` | [current_enchant](#var-current-enchant) |  |
 
 ## Methods
 
@@ -168,11 +168,11 @@ Unique instance ID for save/load and tracking
 
 Combat system manager
 
-### CombatManager: combat_manager {#var-combat-manager}
+### CombatManager combat_manager {#var-combat-manager}
 
 The combat manager of the game: item definitions start their effects (consumables, socketed gems) through it
 
-### int: stack_size {#var-stack-size}
+### int stack_size {#var-stack-size}
 
 Current stack size for this item instance
 
@@ -228,7 +228,7 @@ Ability instance for on-use items (holds the runtime state of the item's ability
 
 The enchants of the item (see the enchant system below)
 
-### Effect: current_enchant {#var-current-enchant}
+### Effect current_enchant {#var-current-enchant}
 
 The first enchant effect (null if none), kept for older code
 

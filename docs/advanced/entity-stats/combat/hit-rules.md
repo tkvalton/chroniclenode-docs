@@ -55,7 +55,7 @@ The options of outcome: hit, glancing, miss.
 
 ### GameplayConfig config() {#method-config}
 
-========== THE PROJECT'S SETTINGS ==========
+*No description yet.*
 
 ### bool is_system_on() {#method-is-system-on}
 

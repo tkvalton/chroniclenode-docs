@@ -37,8 +37,6 @@ Paginated Ability Panel - Displays abilities in a 3x5 grid with page navigation 
 
 ### ability_tooltip_requested( ability: AbilityInstance ) {#signal-ability-tooltip-requested}
 
-========== SIGNALS ==========
-
 ### hide_tooltip( force_hide: bool ) {#signal-hide-tooltip}
 
 Asks the interface to hide the tooltip (force hides it at once).

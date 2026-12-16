@@ -73,7 +73,7 @@ Array to store log entries before batching
 
 ### Array[Timer] active_timers = [] {#var-active-timers}
 
-========== CHRONO MANAGER INTEGRATION ========== Track active timers so we can return them properly
+Track active timers so we can return them properly
 
 ### Timer batch_timer {#var-batch-timer}
 

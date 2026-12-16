@@ -89,7 +89,7 @@ Only react to hits of this damage type (0 = any)
 
 ### EffectType get_effect_type() {#method-get-effect-type}
 
-========== EFFECT IDENTIFICATION ==========
+Override in child classes to return effect type name *(from [StatEffect](/advanced/entity-stats/stat-effects/stat-effect))*
 
 ### String get_effect_category() {#method-get-effect-category}
 
@@ -97,7 +97,7 @@ The group of the effect in the editor.
 
 ### bool matches_trigger( event_type: String ) {#method-matches-trigger}
 
-========== TRIGGER MATCHING ==========
+*No description yet.*
 
 ### bool accepts_hit( result: DamageResult ) {#method-accepts-hit}
 
@@ -109,7 +109,7 @@ How much to restore. `result` is the hit reacted to (null for a kill), `pool_max
 
 ### String get_trigger_description() {#method-get-trigger-description}
 
-========== DISPLAY ==========
+*No description yet.*
 
 ### String get_scaling_description() {#method-get-scaling-description}
 
@@ -129,5 +129,5 @@ The tooltip text of the effect for a number of stat points.
 
 ### Array[Dictionary] validate() {#method-validate}
 
-========== VALIDATION ==========
+Validate this effect's configuration - override in child classes *(from [StatEffect](/advanced/entity-stats/stat-effects/stat-effect))*
 

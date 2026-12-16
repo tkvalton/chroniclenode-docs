@@ -21,7 +21,7 @@ Modern action bar button that handles both abilities and items
 | `Timer` | [ability_cooldown_timer](#var-ability-cooldown-timer) |  |
 | `Timer` | [global_cooldown_timer](#var-global-cooldown-timer) |  |
 | `String` | [slot_keybind](#var-slot-keybind) |  |
-| `bool` | [alert_effect_active](#var-alert-effect-active) | `false:` |
+| `bool` | [alert_effect_active](#var-alert-effect-active) | `false` |
 | `bool` | [bar_locked](#var-bar-locked) | `false` |
 | `bool` | [showing_charge_cooldown](#var-showing-charge-cooldown) | `false` |
 | `bool` | [is_showing_cooldown](#var-is-showing-cooldown) | `false` |
@@ -74,8 +74,6 @@ Asks the interface to show a warning.
 
 ### ability_drag_requested( ability: AbilityInstance ) {#signal-ability-drag-requested}
 
-========== DRAG SIGNALS ==========
-
 ### item_drag_requested( item: ItemInstance ) {#signal-item-drag-requested}
 
 Asks the interface to start dragging the item of the slot.
@@ -108,7 +106,7 @@ Timer for the entity's global cooldown
 
 The keybind string for this slot (e.g., "1", "Ctrl 2", etc.)
 
-### bool alert_effect_active = false: {#var-alert-effect-active}
+### bool alert_effect_active = false {#var-alert-effect-active}
 
 Whether the alert effect animation is currently active
 

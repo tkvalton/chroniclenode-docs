@@ -36,8 +36,6 @@ Visual representation of a skill node for player UI (runtime) Follows ActionBarB
 
 ### node_clicked( node: SkillNode ) {#signal-node-clicked}
 
-========== SIGNALS ==========
-
 ### node_right_clicked( node: SkillNode ) {#signal-node-right-clicked}
 
 Emitted when the node is right clicked (to refund it).
@@ -54,8 +52,6 @@ Emitted when the mouse leaves the node.
 
 ### enum NodeState {#enum-nodestate}
 
-========== NODE STATES ==========
-
 - **LOCKED** = `0`
 - **AVAILABLE** = `1`
 - **UNLOCKED** = `2`
@@ -63,8 +59,8 @@ Emitted when the mouse leaves the node.
 
 ## Constants
 
-- `Vector2` **NODE_SIZE** = `Vector2(50, 50)` - ========== VISUAL CONSTANTS ==========
-- `Color` **BORDER_LOCKED** = `Color(0.3, 0.3, 0.3, 1.0)         # Dark gray` - ========== COLORS ==========
+- `Vector2` **NODE_SIZE** = `Vector2(50, 50)`
+- `Color` **BORDER_LOCKED** = `Color(0.3, 0.3, 0.3, 1.0)         # Dark gray`
 - `Color` **BORDER_AVAILABLE** = `Color(1.0, 0.9, 0.3, 1.0)` - Bright gold
 - `Color` **BORDER_UNLOCKED** = `Color(0.4, 0.9, 0.5, 1.0)` - Bright green
 - `Color` **BORDER_MAXED** = `Color(0.4, 0.9, 1.0, 1.0)` - Bright cyan
@@ -77,7 +73,7 @@ Emitted when the mouse leaves the node.
 
 ### SkillNode skill_node {#var-skill-node}
 
-========== PROPERTIES ==========
+*No description yet.*
 
 ### SkillTreeInstance tree_instance {#var-tree-instance}
 
@@ -127,7 +123,7 @@ Check if player can afford the next rank
 
 ### SkillNode get_node_data() {#method-get-node-data}
 
-========== UTILITY METHODS ==========
+*No description yet.*
 
 ### Vector2 get_center_position() {#method-get-center-position}
 

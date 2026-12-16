@@ -64,8 +64,6 @@ EntityDefinition contains all visual, audio, and display configuration for entit
 
 ### enum EntityCollisionShape {#enum-entitycollisionshape}
 
-========== ENUMS ==========
-
 - **TINY** = `0`
 - **SMALL** = `1`
 - **NORMAL** = `2`

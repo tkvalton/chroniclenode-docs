@@ -12,7 +12,7 @@ A space in a world, given by the shape of its CollisionShape3D child (a box, sph
 
 | | | |
 |---|---|---|
-| `Color` | [debug_color](#prop-debug-color) | `Color(0.0, 0.0, 0.0, 0.0):` |
+| `Color` | [debug_color](#prop-debug-color) | `Color(0.0, 0.0, 0.0, 0.0)` |
 
 ## Variables
 
@@ -33,7 +33,7 @@ A space in a world, given by the shape of its CollisionShape3D child (a box, sph
 
 *Editor*
 
-### Color debug_color = Color(0.0, 0.0, 0.0, 0.0): {#prop-debug-color}
+### Color debug_color = Color(0.0, 0.0, 0.0, 0.0) {#prop-debug-color}
 
 The colour of the shape of this volume in the editor (and with Visible Collision Shapes): choose one to tell your volumes apart. A clear colour (alpha 0) leaves the colour Godot gives a shape
 

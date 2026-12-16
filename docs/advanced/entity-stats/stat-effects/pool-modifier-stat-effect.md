@@ -67,7 +67,7 @@ How the value changes the property: add, subtract, multiply, increase or decreas
 
 ### EffectType get_effect_type() {#method-get-effect-type}
 
-========== EFFECT IDENTIFICATION ==========
+Override in child classes to return effect type name *(from [StatEffect](/advanced/entity-stats/stat-effects/stat-effect))*
 
 ### String get_effect_category() {#method-get-effect-category}
 
@@ -75,11 +75,11 @@ The group of the effect in the editor.
 
 ### bool affects_pool( pool_id: int ) {#method-affects-pool}
 
-========== TARGET VALIDATION ==========
+*No description yet.*
 
 ### String get_property_name() {#method-get-property-name}
 
-========== PROPERTY HELPERS ==========
+*No description yet.*
 
 ### bool is_capacity_property() {#method-is-capacity-property}
 
@@ -95,7 +95,7 @@ Does the effect change the overfill of the pool?
 
 ### float calculate_effect_value( stat_points: float, formula_context: FormulaContext = null ) {#method-calculate-effect-value}
 
-========== EFFECT VALUE CALCULATION ==========
+*No description yet.*
 
 ### float modify( base_value: float, stat_points: float, formula_context: FormulaContext = null ) {#method-modify}
 
@@ -107,7 +107,7 @@ True for the properties the stats component applies to a pool instance. The thre
 
 ### Dictionary get_preview_info( stat_points: float ) {#method-get-preview-info}
 
-========== DISPLAY ==========
+*No description yet.*
 
 ### String get_short_description() {#method-get-short-description}
 
@@ -119,5 +119,5 @@ The tooltip text of the effect for a number of stat points.
 
 ### Array[Dictionary] validate() {#method-validate}
 
-========== VALIDATION ==========
+Validate this effect's configuration - override in child classes *(from [StatEffect](/advanced/entity-stats/stat-effects/stat-effect))*
 

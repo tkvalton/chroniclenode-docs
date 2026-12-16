@@ -178,7 +178,7 @@ Puts the crafter in a tier. A lower tier brings the level down to its cap. False
 
 ### bool has_specialization( spec_id: int ) {#method-has-specialization}
 
-========== SPECIALIZATIONS ==========
+*No description yet.*
 
 ### String get_specialization_blocker( spec_id: int ) {#method-get-specialization-blocker}
 

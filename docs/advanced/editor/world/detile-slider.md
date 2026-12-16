@@ -14,8 +14,8 @@ A slider with its number written next to it: the control of the detiling numbers
 | `Label` | [value_label](#var-value-label) |  |
 | `int` | [decimals](#var-decimals) | `2` |
 | `String` | [suffix](#var-suffix) | `""` |
-| `float:` | [value](#var-value) |  |
-| `bool:` | [editable](#var-editable) |  |
+| `float` | [value](#var-value) |  |
+| `bool` | [editable](#var-editable) |  |
 
 ## Methods
 
@@ -46,11 +46,11 @@ How many decimals the number shows (0 for a whole number).
 
 *No description yet.*
 
-### float: value {#var-value}
+### float value {#var-value}
 
 *No description yet.*
 
-### bool: editable {#var-editable}
+### bool editable {#var-editable}
 
 *No description yet.*
 
