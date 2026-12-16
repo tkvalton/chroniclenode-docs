@@ -155,5 +155,5 @@ The state of the spawner for a save: for each slot whether it is alive, empty or
 
 ### void from_save_data( data: Dictionary ) {#method-from-save-data}
 
-Puts a saved state back: what was alive is made again at the next look (a player is near), what waited keeps waiting for the time that was left.
+Puts a saved state back: what was there is made again at once, each one as it was saved (killed, wounded, looted, gone), without a `spawned`; the bodies of a slot that waits lie there again, and the slot keeps waiting for the time that was left. A Painted spawner keeps only the waits of its chunks.
 

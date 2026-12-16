@@ -71,9 +71,10 @@ A storage is given and gives back plain JSON data. Write whole numbers as whole 
 
 Each entry of `persistent_worlds` is what `_build_world_save_data` made: the id, the `exit_timestamp` (for a timed reset) and the **objects** of [`ObjectRegistry.to_save_data`](/advanced/world/runtime/object-registry):
 
-- `placed_entities`: for each NPC placed in the scene, its unique id and its state ([`NPC.to_save_data`](/advanced/entities/runtime/npc) on top of [`Entity.to_save_data`](/advanced/entities/runtime/entity): position and rotation, the stats and pools, the effects, the abilities, the movement and action states, the equipment and inventory (which holds the loot), its target, its threat table, its conversation or vendor state, and whether it is dead or counting down to a respawn);
+- `placed_entities`: for each NPC placed in the scene, its unique id and its state ([`NPC.to_save_data`](/advanced/entities/runtime/npc) on top of [`Entity.to_save_data`](/advanced/entities/runtime/entity): position and rotation, the stats and pools, the effects, the abilities, the movement and action states, the equipment and inventory (which holds the loot), its target, its threat table, its conversation or vendor state, and whether it is dead or counting down to a respawn). Also what an event changed: whether it is shown (`active`; one an event hid stays hidden), the interaction an event gave (`event_interaction`) and the behaviour and combat scripts an event gave (`event_behavior_script_id`, `event_combat_script_id` in its state component; it keeps them when it is switched off and on);
 - `dynamic_entities`: NPCs that were spawned while playing, with the id of their definition (they are made again on load);
-- `placed_interactables`, `dynamic_interactables`: the same for objects (open or closed, locked, health, the contents of a container);
+- `placed_interactables`, `dynamic_interactables`: the same for objects (open or closed, locked, health, the contents of a container, an interaction an event gave);
+- `spawners`: for each slot its state, the time it still waits, what it made (`plan`) and what became of each one (`members`: an NPC with its health, place and loot, alive or dead; an object with its contents; `{"gone": true}` for a body that was removed or an item that was taken). A slot that waits keeps the bodies that still lie there (`remains`). On a load the spawner makes the same things again at once and puts each saved state on them, without `spawned` (it is not a new spawn, so the spawner's events do not fire);
 - `placed_encounters`: the state and active flag of each encounter;
 - `known_placed`: the ids of every NPC and object placed in the scene that the world had, also the ones removed while playing (`ObjectRegistry.known_placed`). On a load, a placed one that is missing from the save is removed only when the save knew it. One it did not know was added to the world after the save was made (an update of the game) and stays. A save without the list removes every missing one: it cannot tell the two apart.
 
@@ -87,7 +88,7 @@ Each entry of `persistent_worlds` is what `_build_world_save_data` made: the id,
 
 Things to remember when you write your own `to_save_data`:
 
-- JSON has no integers, no `Vector3`, no objects. Numbers come back as floats, dictionary keys as strings, vectors must be arrays. **Convert on load** (`int(...)`), and never store a resource: store its id (or its index in a list, as the skill trees do for rewards).
+- JSON has no integers, no `Vector3`, no objects. Numbers come back as floats, dictionary keys as strings, vectors must be arrays. **Convert on load** (`int(...)`), and never store a resource: store its id (or its index in a list, as the skill trees do for rewards). A resource with no id and no file of its own (the interaction an event gives lives inside the event) is saved with `SaveValues.encode_resource`, by its class and the properties it stores, and made again with `SaveValues.decode_resource` (only project files and scripts are loaded, and only resources are made).
 - Save **state**, not configuration. If the definition can supply it, do not write it.
 - Do not save anything that is rebuilt by something else (VFX, timers, audio players).
 
@@ -103,7 +104,7 @@ Loading is split into phases because objects depend on each other: NPCs need pla
 | **3. World** | `TransitionManager` | The saved world id is read (`get_world_id_from_save`) and the world scene is loaded, which registers its placed objects |
 | **4. World objects** | `restore_all_state_from_save` | `ObjectRegistry.from_save_data`: placed NPCs and objects take their saved state, those the save knew and does not have are removed (one placed after the save stays), dynamic ones are spawned again, encounters take theirs |
 | **5. Players' state** | same | `Player.from_save_data` for each member, from the part of its id with its place put back: now every possible originator and target exists |
-| **6. The rest** | same | `CombatManager.load_data` (needs all originators), `EventManager.from_save_data` (which first resets everything to a new game and then puts the save on top), `CraftingManager.from_save_data` and the skill holders, put together from the world part and the characters' parts |
+| **6. The rest** | same | `CombatManager.load_data` (needs all originators), `EventManager.from_save_data` (which first resets everything to a new game and then puts the save on top), `CraftingManager.from_save_data` and the skill holders, put together from the world part and the characters' parts. A holder's trees give their rewards to their own character (the one in control for the party's holder). Then each member's action bar is settled (`Player.settle_action_bar_after_load`): a slot whose ability a tree gave back has it again, one whose ability did not come back is empty, and an item slot holds the item as it is in the bag now (with the party's shared bag every member puts the bag back in turn) |
 
 `SaveLoadUtil.load_game` runs all six in one call. It is the older path and the Transition Manager uses the split version.
 

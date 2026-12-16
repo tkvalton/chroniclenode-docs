@@ -18,6 +18,8 @@ Consolidated EntityStateComponent that manages all entity state systems. Uses cl
 | `ModularCombatScript` | [combat_script](#var-combat-script) |  |
 | `MovementStateComponent` | [movement_state_component](#var-movement-state-component) |  |
 | `NavigationController` | [navigation_controller](#var-navigation-controller) |  |
+| `int` | [event_behavior_script_id](#var-event-behavior-script-id) | `0` |
+| `int` | [event_combat_script_id](#var-event-combat-script-id) | `0` |
 | `Area3D` | [pull_range_area](#var-pull-range-area) |  |
 | `Area3D` | [attack_range_area](#var-attack-range-area) |  |
 | `Area3D` | [player_detection_area](#var-player-detection-area) |  |
@@ -69,6 +71,8 @@ Consolidated EntityStateComponent that manages all entity state systems. Uses cl
 | `void` | [handle_player_command_input](#method-handle-player-command-input)() |
 | `Array[Player]` | [get_players_detected](#method-get-players-detected)() |
 | `Dictionary` | [to_save_data](#method-to-save-data)() |
+| `void` | [replace_behavior_script](#method-replace-behavior-script)( `script: ModularBehaviorScript, system_hub: GameHost.SystemHub, start: bool = true` ) |
+| `void` | [replace_combat_script](#method-replace-combat-script)( `script: ModularCombatScript, system_hub: GameHost.SystemHub, start: bool = true` ) |
 | `void` | [from_save_data](#method-from-save-data)( `save_data: Dictionary` ) |
 | `void` | [cleanup_timers](#method-cleanup-timers)() |
 
@@ -143,6 +147,14 @@ Movement state component (kept separate as it's more complex)
 ### NavigationController navigation_controller {#var-navigation-controller}
 
 Navigation controller (kept separate as it's more complex)
+
+### int event_behavior_script_id = 0 {#var-event-behavior-script-id}
+
+The behaviour script and the combat script an event gave the entity (their database ids, 0 = its own ones). A save keeps them, and the entity keeps them when it is switched off and on again (finding S14 of the save audit)
+
+### int event_combat_script_id = 0 {#var-event-combat-script-id}
+
+*No description yet.*
 
 ### Area3D pull_range_area {#var-pull-range-area}
 
@@ -329,6 +341,14 @@ The players inside the player detection area now (a player that left the game is
 ### Dictionary to_save_data() {#method-to-save-data}
 
 Save runtime state for behavior and combat scripts
+
+### void replace_behavior_script( script: ModularBehaviorScript, system_hub: GameHost.SystemHub, start: bool = true ) {#method-replace-behavior-script}
+
+Gives the entity another behaviour script (SetEntityBehaviorScriptAction, or a load that puts back what an event gave): the old one is paused, the entity gets its own copy of the new one, and it runs when `start` and the entity is active
+
+### void replace_combat_script( script: ModularCombatScript, system_hub: GameHost.SystemHub, start: bool = true ) {#method-replace-combat-script}
+
+Gives the entity another combat script (SetEntityCombatScriptAction, or a load): the old one ends, the entity gets its own copy, which starts at once when `start` and the entity is in a fight
 
 ### void from_save_data( save_data: Dictionary ) {#method-from-save-data}
 

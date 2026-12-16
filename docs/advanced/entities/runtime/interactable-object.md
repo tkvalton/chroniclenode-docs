@@ -40,6 +40,7 @@ Unified interactable object class - uses InteractableDefinition + Interactions A
 | `Timer` | [interaction_cooldown_timer](#var-interaction-cooldown-timer) |  |
 | `bool` | [is_on_interaction_cooldown](#var-is-on-interaction-cooldown) | `false` |
 | `Interaction` | [interaction](#var-interaction) | `null` |
+| `bool` | [has_event_interaction](#var-has-event-interaction) | `false` |
 | `ChronoManager` | [chrono_manager](#var-chrono-manager) |  |
 | `Array` | [loot_rolled](#var-loot-rolled) | `[]` |
 | `ComponentsManager` | [components](#var-components) |  |
@@ -57,6 +58,7 @@ Unified interactable object class - uses InteractableDefinition + Interactions A
 | `void` | [hide_interact_prompt](#method-hide-interact-prompt)() |
 | `void` | [handle_destruction](#method-handle-destruction)() |
 | `bool` | [is_destroyed](#method-is-destroyed)() |
+| `void` | [set_event_interaction](#method-set-event-interaction)( `given: Interaction` ) |
 | `Array[LootRule]` | [get_loot_rules](#method-get-loot-rules)() |
 | `int` | [run_loot_rules](#method-run-loot-rules)( `trigger: LootRule.Trigger, receiver: Entity = null` ) |
 | `bool` | [has_pending_loot](#method-has-pending-loot)() |
@@ -275,6 +277,10 @@ True while the object cannot be used again because of its cooldown.
 
 The interaction of the object (a door, a container, a trap ...), made from its definition.
 
+### bool has_event_interaction = false {#var-has-event-interaction}
+
+Did an event give the object its interaction (SetPrimaryInteractionAction)? A save keeps such an interaction (finding S14 of the save audit)
+
 ### ChronoManager chrono_manager {#var-chrono-manager}
 
 SystemRefs
@@ -324,6 +330,10 @@ Destroys the object: plays its death, drops what it drops and tells everyone.
 ### bool is_destroyed() {#method-is-destroyed}
 
 Has the object been destroyed?
+
+### void set_event_interaction( given: Interaction ) {#method-set-event-interaction}
+
+Gives the object the interaction of an event in place of the one it has (its own copy, set up for this object). A save keeps it (finding S14 of the save audit)
 
 ### Array[LootRule] get_loot_rules() {#method-get-loot-rules}
 

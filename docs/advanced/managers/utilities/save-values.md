@@ -26,6 +26,8 @@ A typed list or dictionary comes back without its type: use assign() to put it i
 |---|---|
 | `Variant` | [encode](#method-encode)( `value: Variant` ) *static* |
 | `Variant` | [decode](#method-decode)( `value: Variant` ) *static* |
+| `Variant` | [encode_resource](#method-encode-resource)( `resource: Resource, depth: int = 0` ) *static* |
+| `Resource` | [decode_resource](#method-decode-resource)( `saved: Variant` ) *static* |
 | `bool` | [can_save](#method-can-save)( `value: Variant` ) *static* |
 | `int` | [read_int](#method-read-int)( `value: Variant, fallback: int = 0` ) *static* |
 | `Color` | [read_color](#method-read-color)( `value: Variant, fallback: Color = Color.WHITE` ) *static* |
@@ -35,6 +37,8 @@ A typed list or dictionary comes back without its type: use assign() to put it i
 ## Constants
 
 - `String` **TAG** = `"$"` - What the key of an encoded value starts with
+- `String` **RESOURCE_KEY** = `TAG + "Resource"` - The key of an encoded resource
+- `int` **MAX_RESOURCE_DEPTH** = `8` - How deep resources in resources are saved
 
 ## Method descriptions
 
@@ -45,6 +49,14 @@ The value as something JSON keeps. The result shares nothing with the value (lis
 ### Variant decode( value: Variant ) {#method-decode}
 
 The value that was encoded. Anything else (what an old save holds) comes back unchanged; lists and dictionaries are copied.
+
+### Variant encode_resource( resource: Resource, depth: int = 0 ) {#method-encode-resource}
+
+A resource as something JSON keeps. One of its own file is saved by its path; any other (one made inside an event, a scene or another resource) by its class and the properties it stores, the resources in them the same way. decode_resource makes it again. Its state while playing is not part of it (an interaction saves that itself: save_state). Resources nested deeper than MAX_RESOURCE_DEPTH are left out (a resource that holds itself)
+
+### Resource decode_resource( saved: Variant ) {#method-decode-resource}
+
+The resource encode_resource saved (null when it cannot be made: no such file or class, or a class that is not a resource). Only files and scripts of the project (res://) are loaded, and only resources are made: a save changed by hand makes nothing else
 
 ### bool can_save( value: Variant ) {#method-can-save}
 

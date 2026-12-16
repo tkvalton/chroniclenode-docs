@@ -57,5 +57,5 @@ The owners (professions, factions) for a save.
 
 ### void restore_from_save_data( data: Array, player: Player = null ) {#method-restore-from-save-data}
 
-Restores the owners from a save.
+Restores the owners from a save. The rewards of their trees (an ability a node teaches) go to the character who owns them: with professions of each character the one of the holder's key, else `player` (the one in control). A character who is not in the party any more keeps its trees and gets nothing (finding S37 of the save audit: every holder gave its rewards to the one in control)
 

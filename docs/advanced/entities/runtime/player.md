@@ -110,6 +110,7 @@ Key features:
 | `void` | [initialize_action_bar](#method-initialize-action-bar)( `slot_count: int = 10` ) |
 | `Array` | [serialize_action_bar](#method-serialize-action-bar)() |
 | `void` | [deserialize_action_bar](#method-deserialize-action-bar)( `serialized_bar: Array` ) |
+| `void` | [settle_action_bar_after_load](#method-settle-action-bar-after-load)() |
 | `String` | [get_player_class_name](#method-get-player-class-name)() |
 | `bool` | [has_valid_player_class](#method-has-valid-player-class)() |
 | `void` | [interact](#method-interact)() |
@@ -475,6 +476,10 @@ Serialize action bar configuration (what the player put on the slots: a slot an 
 ### void deserialize_action_bar( serialized_bar: Array ) {#method-deserialize-action-bar}
 
 Deserialize action bar configuration
+
+### void settle_action_bar_after_load() {#method-settle-action-bar-after-load}
+
+After a whole load (SaveLoadUtil.restore_all_state_from_data): a slot that waited for an ability the load did not give back is an ordinary empty slot again (it does not wait for good), and the items of the bar are the ones in the bag now: with the party's shared bag every member puts the bag back in turn, so a slot could be empty or hold an item of an earlier copy (finding S37)
 
 ### String get_player_class_name() {#method-get-player-class-name}
 

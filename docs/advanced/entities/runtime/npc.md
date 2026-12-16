@@ -35,6 +35,7 @@ Runtime Mode:
 | `Marker3D` | [spawn_point](#var-spawn-point) |  |
 | `Interaction` | [interaction](#var-interaction) | `null` |
 | `Label3D` | [interact_prompt_label](#var-interact-prompt-label) |  |
+| `bool` | [has_event_interaction](#var-has-event-interaction) | `false` |
 | `Timer` | [spawn_delay_timer](#var-spawn-delay-timer) | `null` |
 | `Timer` | [respawn_timer](#var-respawn-timer) | `null` |
 | `Timer` | [despawn_timer](#var-despawn-timer) | `null` |
@@ -50,6 +51,7 @@ Runtime Mode:
 |---|---|
 | `void` | [initialize_entity](#method-initialize-entity)( `system_hub: GameHost.SystemHub` ) |
 | `void` | [setup_mount_crew](#method-setup-mount-crew)() |
+| `void` | [set_event_interaction](#method-set-event-interaction)( `given: Interaction` ) |
 | `void` | [entity_death](#method-entity-death)( `announce: bool = true` ) |
 | `void` | [respawn_now](#method-respawn-now)() |
 | `void` | [set_encounter_id](#method-set-encounter-id)( `encounter_id: int` ) |
@@ -107,6 +109,10 @@ Entity Interactions - NPCs can have multiple interaction types (conversation, ve
 
 The label above the NPC that tells the player what the key does.
 
+### bool has_event_interaction = false {#var-has-event-interaction}
+
+Did an event give the NPC its interaction (SetPrimaryInteractionAction)? A save keeps such an interaction (finding S14 of the save audit)
+
 ### Timer spawn_delay_timer = null {#var-spawn-delay-timer}
 
 Spawn/Respawn/Despawn Timers (managed via ChronoManager)
@@ -148,6 +154,10 @@ Override initialize_entity to add NPC-specific setup ## Regsitry should initiali
 ### void setup_mount_crew() {#method-setup-mount-crew}
 
 Puts an AI crew on this NPC when its Mount interaction has seats with an AI that acts when nobody sits in them (a tank that drives and shoots by itself)
+
+### void set_event_interaction( given: Interaction ) {#method-set-event-interaction}
+
+Gives the NPC the interaction of an event in place of the one it has (its own copy, which knows its NPC). A save keeps it
 
 ### void entity_death( announce: bool = true ) {#method-entity-death}
 
