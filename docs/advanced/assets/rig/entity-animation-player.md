@@ -63,6 +63,7 @@ EntityAnimationPlayer A specialized AnimationPlayer for game entities with robus
 | `void` | [bind_time_owner](#method-bind-time-owner)( `entity: Entity` ) |
 | `void` | [refresh_time_factor](#method-refresh-time-factor)() |
 | `float` | [get_time_factor](#method-get-time-factor)() |
+| `float` | [get_ability_time_ratio](#method-get-ability-time-ratio)() |
 | `float` | [get_locomotion_scale](#method-get-locomotion-scale)() |
 | `void` | [cleanup_timers](#method-cleanup-timers)() |
 | `bool` | [is_animation_almost_complete](#method-is-animation-almost-complete)() |
@@ -427,11 +428,15 @@ Runs the animations in an entity's own time (LocalTime): the entity calls it onc
 
 ### void refresh_time_factor() {#method-refresh-time-factor}
 
-Takes the factors of the owner's time again: the whole tree at the animation factor (advanced by hand while it is not 1: slower, faster, or frozen in its pose at 0), the walk and run (MovingStateTimeScale) at the movement factor against it and at the movement speed
+Takes the factors of the owner's time again: the whole tree at the animation factor (advanced by hand while it is not 1: slower, faster, or frozen in its pose at 0), the walk and run (MovingStateTimeScale) at the movement factor against it and at the movement speed, and an ability's own animation at the pace of its cast: without the player speed (get_ability_time_ratio)
 
 ### float get_time_factor() {#method-get-time-factor}
 
 The animation factor the tree runs at now (1 normal, 0 frozen, above 1 faster)
+
+### float get_ability_time_ratio() {#method-get-ability-time-ratio}
+
+How fast an ability's own animation (its cast, channel or swing) runs against the rest of the tree now: below 1 while the player speed makes the tree faster, so the animation keeps to its cast; 1 otherwise
 
 ### float get_locomotion_scale() {#method-get-locomotion-scale}
 
