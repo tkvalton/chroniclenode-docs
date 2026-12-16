@@ -58,7 +58,7 @@ What the sounds of the world do while it is the slowest request: follow the scal
 
 ### float player_speed = 0.0 {#prop-player-speed}
 
-How fast the party moves and animates while this style sets the scale, as a share of normal speed (0 = they slow with the world). At 0.3 with 0.6 the party moves at 0.6 while the world crawls. Only movement and animation: casts, cooldowns and effects stay on game time. Never more than 3 times the world
+How fast the party moves and animates while this style sets the scale, as a share of normal speed (0 = they slow with the world). At 0.3 with 0.6 the party moves at 0.6 while the world crawls, with its pets and the mounts it rides. Only movement and animation: casts, cooldowns and effects stay on game time. Never more than 3 times the world
 
 ### float muffle = 0.0 {#prop-muffle}
 

@@ -8,7 +8,7 @@ What a time style does besides the scale: the party's speed in slow motion, the 
 
 ## Description
 
-**Player speed in slow motion.** Every character of the party (`party_manager.players`: in co-op, every player's character; never only "the current player") gets a source of local time, PLAYER_SPEED_KEY, on the Movement and Animation channels at the factor of the time scale: it moves and animates at max(scale, player speed) of normal while the world crawls; its own sounds (footsteps, casts; never its voice) too, as every entity's own sounds follow its local time (SfxPlayerPool.own_sound_factor: 0.6 here). Its casts, cooldowns, effects and actions stay on game time, and so does the animation of an ability (its cast, channel or swing: EntityAnimationPlayer.get_ability_time_ratio), so it keeps to its cast. The party is looked at again every frame while it lasts, so a member who joins, a character who respawns and the party on a new map get it too; a member who leaves, dies or goes to the reserve loses it. It is part of a style of the global time scale, not a local time effect: Gameplay Config's Local time effects switch does not turn it off (the switch of the request's kind does: a kind that is off makes no request).
+**Player speed in slow motion.** Every character of the party (`party_manager.players`: in co-op, every player's character; never only "the current player") gets a source of local time, PLAYER_SPEED_KEY, on the Movement and Animation channels at the factor of the time scale: it moves and animates at max(scale, player speed) of normal while the world crawls; its own sounds (footsteps, casts; never its voice) too, as every entity's own sounds follow its local time (SfxPlayerPool.own_sound_factor: 0.6 here). Its casts, cooldowns, effects and actions stay on game time, and so does the animation of an ability (its cast, channel or swing: EntityAnimationPlayer.get_ability_time_ratio), so it keeps to its cast. The party is looked at again every frame while it lasts, so a member who joins, a character who respawns and the party on a new map get it too; a member who leaves, dies or goes to the reserve loses it. It is part of a style of the global time scale, not a local time effect: Gameplay Config's Local time effects switch does not turn it off (the switch of the request's kind does: a kind that is off makes no request). **Pets, summons and mounts** (2026-12-16): what a living member brings along gets the same source (sped_with): the pets it owns (PetManagerComponent's `active_pets`: every summoned creature is a Pet) and their own pets in turn, and the creature or vehicle it rides (Entity.get_mount), so the horse does not crawl under a rider at the player speed. A pet summoned during the slow motion gets it on the next frame; a pet dismissed or dead, a ride that ends, and the pets of a member who leaves, goes to the reserve or dies (they are dismissed with it) lose it. A summoned object (an InteractableObject: a totem, a trap) has no local time and stays with the world.
 
 **Muffle.** A low-pass filter (AudioEffectLowPassFilter) on each bus of `muffle_buses` (SFX and Ambience), added while a style muffles and taken off when it is back to 0. 1 cuts above MUFFLE_FULL_HZ; the cutoff moves evenly in octaves. Music, Voice and UI are never muffled.
 
@@ -28,6 +28,7 @@ What a time style does besides the scale: the party's speed in slow motion, the 
 | | |
 |---|---|
 | `void` | [apply_party](#method-apply-party)( `players: Array, factor: float` ) |
+| `Array` | [sped_with](#method-sped-with)( `member: Entity` ) *static* |
 | `bool` | [has_sped](#method-has-sped)() |
 | `Array` | [get_sped](#method-get-sped)() |
 | `void` | [set_muffle](#method-set-muffle)( `muffle: float` ) |
@@ -66,13 +67,17 @@ The bus the music volume is put on
 
 Gives every living character of `players` the source PLAYER_SPEED_KEY at `factor` (1 = none: the source is taken away from all), and takes it from those that hold it but are not in the list any more (left the party, went to the reserve) or are dead. Cheap when nothing is sped up; the ChronoManager calls it when the factor changes and every frame while it is not 1
 
+### Array sped_with( member: Entity ) {#method-sped-with}
+
+A party member and what it brings along at its speed: the creature or vehicle it rides and the pets it owns, and their pets in turn (a living pet in the tree, once each; see the top of the class)
+
 ### bool has_sped() {#method-has-sped}
 
 Does any character hold the player speed now (so it must be taken away when the factor is back to 1)?
 
 ### Array get_sped() {#method-get-sped}
 
-The characters that hold the player speed now
+The characters that hold the player speed now (with their pets and mounts)
 
 ### void set_muffle( muffle: float ) {#method-set-muffle}
 
