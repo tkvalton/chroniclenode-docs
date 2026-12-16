@@ -8,13 +8,13 @@ HIT-STOPS: the short freeze that makes a hit feel heavy. It listens to CombatMan
 
 ## Description
 
-**What makes one.** The trigger tags of the hit that have a Hit-stop (TriggerTagDefinition: critical strike, parry, any tag of yours), a kill, a heavy hit and the player being hurt badly (Gameplay Config &gt; Combat &gt; Hit-stop). When a hit gives several, the longest plays. A tag of the attacker counts when the hit landed (a critical strike that was dodged stops nothing). The ticks of a damage over time and reflected damage never make one.
+**What makes one.** The trigger tags of the hit that have a Hit-stop (TriggerTagDefinition: critical strike, parry, any tag of yours), a kill, a heavy hit, the player being hurt badly (Gameplay Config &gt; Combat &gt; Hit-stop) and the damage effect's own Hit-stop (DamageEffect.hit_stop_mode on Style, when the hit landed). When a hit gives several, the longest plays. A damage effect with Hit-stop mode on None makes none at all. A tag of the attacker counts when the hit landed (a critical strike that was dodged stops nothing). The ticks of a damage over time and reflected damage never make one: a hit of a ticking effect, and also a hit that a ticking effect gives through its child effects (a poison cloud, an aura that ticks).
 
 **Whose hits.** The player's hits, the player's hits and hurts (the default), or any hit near the camera. With the first two a trigger tag counts only when the player made it happen: its own critical strike, or (with hurts) its own parry, block or dodge; an NPC's critical strike on the player freezes only when the hit is heavy. Near the camera every tag counts. A player's character is one that a person controls now (a companion of the party is not). "Near the camera" is for the whole world only: a hit-stop of the fighters holds characters, so it measures from the nearest member of the party instead, which is the same on every machine of an online game.
 
-**Where.** *Whole world*: a Hit-stop request of the global time scale, key "hitstop" (one at a time, with the minimum gap: TimeScale). *Only the fighters*: the attacker's and the target's own time (LocalTime) at the style's scale, on the Movement, Animation and VFX channels; their casts, swing timers, buffs and cooldowns go on, and so does the world. Both modes change the game for everyone, so neither is for online play: there a hit-stop is to be only a look on the screen of the player who landed the hit (not built yet). Each fighter has one at a time under a key of its own ("hitstop:&lt;number&gt;"): a new one replaces it only if it would end later, and none starts within the minimum gap of its last one. A trigger tag can choose its own Where.
+**Where.** *Whole world*: a Hit-stop request of the global time scale, key "hitstop" (one at a time, with the minimum gap: TimeScale). *Only the fighters*: the attacker's and the target's own time (LocalTime) at the style's scale, on the Movement, Animation and VFX channels; their casts, swing timers, buffs and cooldowns go on, and so does the world. Each fighter has one at a time under a key of its own ("hitstop:&lt;number&gt;"): a new one replaces it only if it would end later, and none starts within the minimum gap of its last one. *Only the look*: only what this screen shows of the attacker and the target stands still: the drawing of their pose (EntityRigComponent.hold_look, a LookHoldModifier on the skeleton) and the effects that run in their time (VFX.set_time_factor), at the style's scale for its hold; then the drawn pose glides back to the true one. It changes no LocalTime, no time scale and no animation: they go on moving, casting and fighting, every timer runs as before, and what the game reads of the pose (a point of the model) is the true one (EntityRigComponent.sync_true_pose). Whole world and Only the fighters are for single-player games; Only the look is the one for online games (multiplayer choice C4: there it is to run only on the screen of the player who landed the hit). One at a time and the gap work as for the fighters. A trigger tag and a damage effect can choose their own Where.
 
-Both count in play time and follow the player's setting Hit-stop (Settings &gt; Camera and Screen: it scales the hold, 0 = off), the switches of Gameplay Config &gt; General &gt; Time (Hit-stop slows time for the whole world, Local time effects for the fighters) and a Story request that holds off gameplay. It only reacts: the damage, the death and the rewards are done before it hears of the hit, and it needs no camera and no UI.
+All count in play time and follow the player's setting Hit-stop (Settings &gt; Camera and Screen: it scales the hold, 0 = off), the switches of Gameplay Config &gt; General &gt; Time (Hit-stop slows time for the whole world, Local time effects for the fighters; Only the look changes no time, so no switch turns it off) and a Story request that holds off gameplay. It only reacts: the damage, the death and the rewards are done before it hears of the hit, and it needs no UI.
 
 From code: `system_hub.combat_manager.hit_stop.play(style, GameplayConfig.HitStopWhere.ONLY_THE_FIGHTERS, attacker, target)`.
 
@@ -30,6 +30,8 @@ From code: `system_hub.combat_manager.hit_stop.play(style, GameplayConfig.HitSto
 |---|---|
 | `void` | [on_damage](#method-on-damage)( `result: DamageResult` ) |
 | `Dictionary` | [choose](#method-choose)( `result: DamageResult` ) |
+| `DamageEffect` | [damage_effect_of](#method-damage-effect-of)( `result: DamageResult` ) *static* |
+| `bool` | [is_tick](#method-is-tick)( `effect: EffectInstance` ) *static* |
 | `bool` | [play](#method-play)( `style: TimeStyle, where: GameplayConfig.HitStopWhere, attacker: Variant = null, target: Variant = null` ) |
 | `bool` | [is_where_enabled](#method-is-where-enabled)( `where: GameplayConfig.HitStopWhere` ) *static* |
 | `float` | [player_strength](#method-player-strength)() *static* |
@@ -38,12 +40,15 @@ From code: `system_hub.combat_manager.hit_stop.play(style, GameplayConfig.HitSto
 | `void` | [step](#method-step)( `seconds: float` ) |
 | `void` | [clear](#method-clear)() |
 | `bool` | [is_frozen](#method-is-frozen)( `entity: Entity` ) |
+| `bool` | [is_look_held](#method-is-look-held)( `entity: Entity` ) |
 
 ## Constants
 
 - `StringName` **WORLD_KEY** = `&"hitstop"` - The key of the whole world's request
 - `String` **LOCAL_KEY_PREFIX** = `"hitstop:"` - The prefix of the keys of the fighters' sources ("hitstop:&lt;number&gt;")
 - `int` **LOCAL_CHANNELS** = `LocalTime.Channel.MOVEMENT | LocalTime.Channel.ANIMATION | LocalTime.Channel.VFX` - What a fighter's hit-stop freezes: not its actions (a cast, the swing timer) and not its timers (buffs, cooldowns)
+- `String` **LOOK_KEY_PREFIX** = `"hitstop_look:"` - The prefix of the keys of a look hold on the effects of a fighter ("hitstop_look:&lt;number&gt;", a source of each effect's own time, not of the fighter's)
+- `int` **MAX_PARENT_DEPTH** = `16` - How many parent effects up a hit is looked at to know whether a ticking effect gave it
 
 ## Variable descriptions
 
@@ -59,19 +64,27 @@ A hit was resolved: plays the hit-stop it gives, if any
 
 ### Dictionary choose( result: DamageResult ) {#method-choose}
 
-The hit-stop a hit gives: &#123;"style": TimeStyle, "where": GameplayConfig.HitStopWhere&#125;, the longest of its trigger tags, the kill, the heavy hit and the player hurt badly; &#123;&#125; when there is none. One whose Where is turned off in Gameplay Config &gt; General &gt; Time does not count
+The hit-stop a hit gives: &#123;"style": TimeStyle, "where": GameplayConfig.HitStopWhere&#125;, the longest of its trigger tags, the kill, the heavy hit, the player hurt badly and the damage effect's own; &#123;&#125; when there is none (also for any hit of a damage effect with Hit-stop mode on None). One whose Where is turned off in Gameplay Config &gt; General &gt; Time does not count
+
+### DamageEffect damage_effect_of( result: DamageResult ) {#method-damage-effect-of}
+
+The damage effect that dealt a hit (null for damage from code, or from something else)
+
+### bool is_tick( effect: EffectInstance ) {#method-is-tick}
+
+Is a hit of this effect a tick of a damage over time: the effect ticks, or a ticking effect gave it as one of its children (a poison cloud, an aura that ticks: their damage is an immediate effect of its own on each tick)?
 
 ### bool play( style: TimeStyle, where: GameplayConfig.HitStopWhere, attacker: Variant = null, target: Variant = null ) {#method-play}
 
-Plays a hit-stop with a time style, on the whole world or only on the fighters (the attacker and the target; either may be null or no entity). False when none started: the player's setting is 0, the switch of its kind is off, a Story request holds off gameplay, or a longer one or the minimum gap is in the way
+Plays a hit-stop with a time style, on the whole world, only on the fighters or only on their look (the attacker and the target; either may be null or no entity). False when none started: the player's setting is 0, the switch of its kind is off, a Story request holds off gameplay, or a longer one or the minimum gap is in the way
 
 ### bool is_where_enabled( where: GameplayConfig.HitStopWhere ) {#method-is-where-enabled}
 
-Is a Where turned on in Gameplay Config &gt; General &gt; Time (Hit-stop slows time for the whole world, Local time effects for the fighters)?
+Is a Where turned on in Gameplay Config &gt; General &gt; Time (Hit-stop slows time for the whole world, Local time effects for the fighters)? Only the look changes no time: no switch there turns it off (Hit-stop On and the player's setting do)
 
 ### float player_strength() {#method-player-strength}
 
-The player's setting Hit-stop (0 = off, 1 = as the game made it). It belongs to this machine, which suits the look-only hit-stop planned for online games (each player's own screen)
+The player's setting Hit-stop (0 = off, 1 = as the game made it). It belongs to this machine, which suits Only the look (a look of this screen). With Only the fighters it decides how long a fighter is held, so in an online game the machine that decides the movement would have to decide it too
 
 ### float hold_of( style: TimeStyle ) {#method-hold-of}
 
@@ -83,13 +96,17 @@ How long a style lasts as a hit-stop, with its eases (the longest one of a hit p
 
 ### void step( seconds: float ) {#method-step}
 
-Moves the hit-stops of the fighters on by seconds of play time (_process calls it each frame while there are any; a test may call it with its own numbers)
+Moves the hit-stops of the fighters and the look holds on by seconds of play time (_process calls it each frame while there are any; a test may call it with its own numbers)
 
 ### void clear() {#method-clear}
 
-Ends every hit-stop of the fighters at once (a map change, a load, the way back to the main menu: GameHost.SystemHub.reset_time)
+Ends every hit-stop of the fighters and every look hold at once (a map change, a load, the way back to the main menu: GameHost.SystemHub.reset_time)
 
 ### bool is_frozen( entity: Entity ) {#method-is-frozen}
 
 Is this fighter in a hit-stop of its own now?
+
+### bool is_look_held( entity: Entity ) {#method-is-look-held}
+
+Is the look of this fighter held now (Only the look)?
 
