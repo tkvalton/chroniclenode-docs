@@ -33,5 +33,5 @@ Sets the player in control.
 
 ### Player get_current_player() {#method-get-current-player}
 
-The player in control now.
+The player in control now. null when there is none, also when the one that was set is gone (freed with the party of a game that ended)
 
