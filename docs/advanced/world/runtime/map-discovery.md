@@ -75,7 +75,7 @@ The WorldContainer has one (`world_container.map_discovery`); `MapDiscovery.curr
 | `void` | [from_save_data](#method-from-save-data)( `data: Dictionary` ) |
 | `void` | [reset](#method-reset)() |
 | `Dictionary` | [read_account](#method-read-account)() |
-| `void` | [write_account](#method-write-account)() |
+| `bool` | [write_account](#method-write-account)() |
 
 ## Signals
 
@@ -87,12 +87,17 @@ Something became known (or less known: an event can make the player forget). `wh
 
 Anything changed: a zone, a marker or the fog (the maps redraw)
 
+### account_write_failed( path: String ) {#signal-account-write-failed}
+
+The account file (account-wide discovery) could not be written: the one that was there is whole, and it is tried again a little later. The player is told once
+
 ## Constants
 
 - `String` **ACCOUNT_PATH** = `"user://map_discovery.json"` - The file account-wide discovery is kept in
 - `int` **SAVE_VERSION** = `1` - The version of the saved data
 - `float` **TICK_SECONDS** = `0.25` - Seconds (real time) between two looks at where the party is
 - `float` **ACCOUNT_WRITE_SECONDS** = `5.0` - Seconds (real time) account-wide discovery waits before it is written after a change
+- `String` **ACCOUNT_WRITE_FAILED** = `"What your characters discovered on the maps could not be saved." # Localizat...` - What the player is told when the account file cannot be written (the key of the text: show it with Localization.t)
 - `int` **HIDDEN** = `MapMarkerInfo.State.HIDDEN`
 - `int` **HEARD_OF** = `MapMarkerInfo.State.HEARD_OF`
 - `int` **DISCOVERED** = `MapMarkerInfo.State.DISCOVERED`
@@ -284,9 +289,9 @@ A new game knows nothing (with account-wide discovery: what the account knows)
 
 ### Dictionary read_account() {#method-read-account}
 
-What the account knows (the file of account-wide discovery; empty when there is none)
+What the account knows (the file of account-wide discovery; empty when there is none). A file that cannot be read gives way to its backup copy (&lt;path&gt;.bak, the file before the last write)
 
-### void write_account() {#method-write-account}
+### bool write_account() {#method-write-account}
 
-Writes what is known to the account file now (account-wide discovery)
+Writes what is known to the account file now (account-wide discovery). False when the file could not be written (see _write_account_data)
 

@@ -53,7 +53,7 @@ USAGE:
 
 | | |
 |---|---|
-| `void` | [initialize](#method-initialize)( `system_hub: GameHost.SystemHub` ) |
+| `void` | [initialize](#method-initialize)( `system_hub: GameHost.SystemHub, bind_triggers: bool = true` ) |
 | `void` | [setup_all_events](#method-setup-all-events)() |
 | `void` | [reset_for_new_game](#method-reset-for-new-game)() |
 | `bool` | [activate_quest_line](#method-activate-quest-line)( `quest_line_id: int` ) |
@@ -206,13 +206,13 @@ Dictionary storing all global variables
 
 ## Method descriptions
 
-### void initialize( system_hub: GameHost.SystemHub ) {#method-initialize}
+### void initialize( system_hub: GameHost.SystemHub, bind_triggers: bool = true ) {#method-initialize}
 
-Initialize EventManager with DUPLICATED resources from database This is the primary initialization method - call once at game system setup
+Initialize EventManager with DUPLICATED resources from database This is the primary initialization method - call once at game system setup. `bind_triggers` false: the triggers do not listen yet (the TransitionManager sets them up once the world and the party of a game exist: setup_all_events)
 
 ### void setup_all_events() {#method-setup-all-events}
 
-Setup all event triggers (called after loading events)
+Sets the triggers of every event listening (to the world, the party, the game). They are let go first, so a trigger never listens twice. The TransitionManager calls it once the world and the party exist: in a new game when the party is made, in a load when the saved state is back, and after every map change (finding S3)
 
 ### void reset_for_new_game() {#method-reset-for-new-game}
 

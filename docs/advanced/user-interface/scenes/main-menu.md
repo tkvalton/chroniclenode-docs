@@ -11,7 +11,7 @@ MainMenu manages the game's main menu interface and navigation. Handles new game
 Key features:
 
 - New game functionality via TransitionManager
-- Continue from autosave or latest save
+- Continue from the newest save (an autosave or not)
 - Save/load game menu integration
 - Settings menu management
 - Credits display with animation
@@ -61,7 +61,7 @@ Check if any save files exist (autosave or manual saves)
 
 ### String get_most_recent_save() {#method-get-most-recent-save}
 
-Get the most recent save file (prioritizes autosave, then latest manual save)
+The save Continue loads: the newest one, an autosave or a save of the player alike (finding S23, decision D8). "" when there is none
 
 ### void close_all_windows() {#method-close-all-windows}
 

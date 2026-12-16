@@ -34,7 +34,7 @@ TransitionManager - Clean state machine for game state transitions Handles three
 | `void` | [initialize_to_main_menu](#method-initialize-to-main-menu)( `splash_screen: SplashScreen = null` ) |
 | `void` | [transition_to_character_creation](#method-transition-to-character-creation)() |
 | `void` | [start_new_game](#method-start-new-game)( `custom_character_def: CustomCharacterDefinition = null` ) |
-| `void` | [load_saved_game](#method-load-saved-game)( `save_file_name: String` ) |
+| `void` | [load_saved_game](#method-load-saved-game)( `save_file_name: String, from_backup: bool = false` ) |
 | `void` | [return_to_main_menu](#method-return-to-main-menu)() |
 | `void` | [transition_to_world](#method-transition-to-world)( `world_data: WorldData, spawn_override: Dictionary = {}` ) |
 | `void` | [perform_full_cleanup](#method-perform-full-cleanup)() |
@@ -43,6 +43,12 @@ TransitionManager - Clean state machine for game state transitions Handles three
 | `void` | [transition_via_rabbit_hole](#method-transition-via-rabbit-hole)( `target_world_id: int, rabbit_hole_id: int` ) |
 | `void` | [transition_to_exact_position](#method-transition-to-exact-position)( `map_id: int, position: Vector3, rotation: Vector3 = Vector3.ZERO` ) |
 | `bool` | [is_map_transition_in_progress](#method-is-map-transition-in-progress)() |
+
+## Signals
+
+### load_refused( save_file_name: String, reason: String ) {#signal-load-refused}
+
+A save was not loaded: it is missing, damaged, not a save, its world is gone, or a load or a map change was under way. The running game (or the menu) goes on. `reason` is the key of a text (SaveLoadUtil.LOAD_FAILED_...): show it with Localization.t. The player is told already
 
 ## Enumerations
 
@@ -75,6 +81,10 @@ The steps of loading a game, in order (core systems, world, party, NPCs, systems
 - **LOAD_SAVED_GAME** = `7`
 - **CREATE_PLAYERS_FROM_SAVE** = `8`
 - **RESTORE_SAVED_STATE** = `9`
+
+## Constants
+
+- `StringName` **LOADING_TIME_KEY** = `&"loading"` - The key of the Pause request that holds the world while the loading screen of a load is up (TimeScale)
 
 ## Variable descriptions
 
@@ -156,9 +166,9 @@ Transition to character creation from main menu
 
 Start new game (from main menu or character creation)
 
-### void load_saved_game( save_file_name: String ) {#method-load-saved-game}
+### void load_saved_game( save_file_name: String, from_backup: bool = false ) {#method-load-saved-game}
 
-Load saved game from main menu
+Loads a save, from the main menu or in a game. The save is read and checked first (SaveLoadUtil.read_save_checked): one that cannot be loaded leaves the running game (or the menu) as it is, sends load_refused and tells the player why, with a button that loads the backup copy when the save has a good one (finding S4). `from_backup`: load the backup copy (&lt;name&gt;.json.bak). Nothing starts while a load, a new game or a map change runs (finding S26)
 
 ### void return_to_main_menu() {#method-return-to-main-menu}
 

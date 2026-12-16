@@ -71,6 +71,8 @@ Key features:
 | `Array[Player]` | [get_all_companions](#method-get-all-companions)() |
 | `void` | [force_game_over](#method-force-game-over)() |
 | `Player` | [get_main_character](#method-get-main-character)() |
+| `bool` | [is_party_wiped](#method-is-party-wiped)() |
+| `void` | [handle_party_wipe](#method-handle-party-wipe)() |
 | `void` | [respawn_player](#method-respawn-player)( `player: Player, respawn_point: Marker3D` ) |
 | `void` | [respawn_party_at_checkpoint](#method-respawn-party-at-checkpoint)() |
 | `int` | [get_party_size](#method-get-party-size)() |
@@ -324,6 +326,14 @@ Ends the game now (a quest that ends the game when it fails, an event): the game
 ### Player get_main_character() {#method-get-main-character}
 
 The main character: the member in slot 0 of the party (its death ends the game with the game over and permadeath behaviours; it cannot be put in the reserve). null when the project has no main character (Gameplay Config: Has main character off, with character switching allowed): any member can wait in the reserve and only the death of the whole party ends the game
+
+### bool is_party_wiped() {#method-is-party-wiped}
+
+Is the whole party dead (a party wipe)? False when there is no party. The game is not saved then (SystemHub.always_save_block_reason)
+
+### void handle_party_wipe() {#method-handle-party-wipe}
+
+What a party wipe in play does (the respawn prompt or the game over of the death behaviour), for a party that is all dead without a death now: a save made after a wipe was loaded. Does nothing while a member lives
 
 ### void respawn_player( player: Player, respawn_point: Marker3D ) {#method-respawn-player}
 
