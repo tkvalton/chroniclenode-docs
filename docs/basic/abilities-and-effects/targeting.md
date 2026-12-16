@@ -71,6 +71,8 @@ A marker is a picture shown on the ground or on the target while the player is c
 | **Points Expected** | How many points the player picks before the ability goes off | `2` |
 | **Fixed Points** | If set, the ability uses these points, measured from the caster, instead of asking the player | none |
 
+Every use asks for all its points again. Escape, a right click or another ability's key cancels the pick, and nothing of it is kept for the next use.
+
 ## What happens when the target is not valid
 
 Before an ability starts, the targeting strategy checks the target. If it is not valid (wrong faction, dead, out of range, out of sight) and the strategy has **Has Auto Target**, the game tries to pick a valid one. For an out-of-range target it does not pick another, it tells the player. If there is no valid target the ability does not start and the player gets a message, and nothing is spent.
