@@ -40,6 +40,9 @@ All the resources extend DatabaseResource. The database also makes the few resou
 | `bool` | [save_resource](#method-save-resource)( `type: String, res: DatabaseResource` ) *static* |
 | `DatabaseResource` | [get_resource](#method-get-resource)( `type: String, id: int` ) *static* |
 | `bool` | [delete_resource](#method-delete-resource)( `type: String, id: int` ) *static* |
+| `Dictionary` | [get_content_fingerprints](#method-get-content-fingerprints)() *static* |
+| `String` | [get_content_fingerprint](#method-get-content-fingerprint)( `prints: Dictionary = {}` ) *static* |
+| `Array[String]` | [compare_fingerprints](#method-compare-fingerprints)( `mine: Dictionary, theirs: Dictionary` ) *static* |
 | `Array[WorldData]` | [get_all_world_data](#method-get-all-world-data)() *static* |
 | `WorldData` | [get_world_data_by_scene_path](#method-get-world-data-by-scene-path)( `scene_path: String` ) *static* |
 | `int` | [get_next_world_id](#method-get-next-world-id)() *static* |
@@ -162,6 +165,18 @@ The resource of a type with this id, or null. The usual way to follow a referenc
 ### bool delete_resource( type: String, id: int ) {#method-delete-resource}
 
 Deletes the file of a resource and takes it out of the cache. Other resources that still refer to the id are not changed: they find nothing the next time they look it up.
+
+### Dictionary get_content_fingerprints() {#method-get-content-fingerprints}
+
+A fingerprint of the database's content: one md5 per type, of the names and the bytes of the files its cache reads. Two machines with the same fingerprints have the same content: a game several players share compares them when a player joins, so a missing or changed ability is found there, not later as an error. It reads every file (a moment); ask it once
+
+### String get_content_fingerprint( prints: Dictionary = &#123;&#125; ) {#method-get-content-fingerprint}
+
+One md5 of the whole content (of the fingerprints of every type; they are read when none are given)
+
+### Array[String] compare_fingerprints( mine: Dictionary, theirs: Dictionary ) {#method-compare-fingerprints}
+
+The types whose content differs between two sets of fingerprints (get_content_fingerprints), sorted. A type only one of them has counts as different. Empty: the same content
 
 ### Array[WorldData] get_all_world_data() {#method-get-all-world-data}
 

@@ -52,6 +52,8 @@ Start one with `Entity.start_mount(definition)` (a model) or `Entity.start_mount
 | `NavigationController` | [get_brain_navigation](#method-get-brain-navigation)() |
 | `Variant` | [get_ai_target](#method-get-ai-target)() |
 | `Entity` | [get_caster](#method-get-caster)() |
+| `void` | [steer](#method-steer)( `keys: Vector2, vertical: float = 0.0, view_yaw: float = NAN, view_look: Vector3 = Vector3.ZERO` ) |
+| `void` | [release_steering](#method-release-steering)() |
 | `void` | [set_move](#method-set-move)( `input: Vector2, speed: float, forward: Vector3` ) |
 | `float` | [get_top_speed](#method-get-top-speed)() |
 | `bool` | [is_body_free_moving](#method-is-body-free-moving)() |
@@ -77,6 +79,7 @@ Who acts for a seat
 ## Constants
 
 - `float` **DISMOUNT_DISTANCE** = `1.6` - How far from the mount the rider lands when it gets off
+- `int` **STEER_FRAMES** = `2` - How many physics frames the last steering counts for when it is not given again (then the keys count as let go)
 
 ## Variable descriptions
 
@@ -166,6 +169,14 @@ What an AI of the seat shoots at: the target of the rider, or the one of the mou
 
 Who casts the abilities of the seat for an AI: the rider, or the mount when nobody sits
 
+### void steer( keys: Vector2, vertical: float = 0.0, view_yaw: float = NAN, view_look: Vector3 = Vector3.ZERO ) {#method-steer}
+
+The steering of the player in control, for this frame: the keys (x right, y forward, each -1 to 1), up (1) or down (-1) for a mount that swims or flies, and the view the keys are relative to: its yaw in radians (NAN = none: the rider's facing) and the direction it looks (zero = none: flat)
+
+### void release_steering() {#method-release-steering}
+
+Lets go of the steering at once (gameplay input went off, the player let go of control)
+
 ### void set_move( input: Vector2, speed: float, forward: Vector3 ) {#method-set-move}
 
 Sends the movement to the body of the mount: the keys (x right, y forward), the speed and the direction that is forward
@@ -180,7 +191,7 @@ Is the body of the mount swimming or flying?
 
 ### Vector3 get_camera_direction( input: Vector2, use_pitch: bool ) {#method-get-camera-direction}
 
-The direction the keys ask for, relative to the camera (flat on the ground, along the pitch of the camera when the mount swims or flies). An AI acts for the seat relative to the mount itself: (0, 1) is straight ahead of it
+The direction the keys ask for, relative to the view of the steering (flat on the ground, along the look of the view when the mount swims or flies; the rider's facing when the steering gave no view). An AI acts for the seat relative to the mount itself: (0, 1) is straight ahead of it
 
 ### float find_water_surface( point: Vector3, tree: SceneTree ) {#method-find-water-surface}
 

@@ -20,6 +20,8 @@ Base class for all reward types
 | `bool` | [should_apply_on_load](#method-should-apply-on-load)() |
 | `String` | [get_summary](#method-get-summary)() |
 | `Array[Dictionary]` | [validate](#method-validate)() |
+| `Variant` | [get_shared_key](#method-get-shared-key)( `_player: Player` ) |
+| `Dictionary` | [grant_to_players](#method-grant-to-players)( `reward: Reward, players: Array, for_good: bool = false` ) *static* |
 
 ## Method descriptions
 
@@ -64,4 +66,12 @@ Get a user-facing summary of what this reward grants Override in child classes t
 ### Array[Dictionary] validate() {#method-validate}
 
 Validate reward configuration - override in child classes
+
+### Variant get_shared_key( _player: Player ) {#method-get-shared-key}
+
+What this reward changes that a player shares with others, as a key: players with the same key share it (the reputation of a faction is the faction's, so every player of that faction has it). A reward given to several of them counts once (grant_to_players). null (the default): what it gives is the player's own
+
+### Dictionary grant_to_players( reward: Reward, players: Array, for_good: bool = false ) {#method-grant-to-players}
+
+Gives the reward to several players at once (each member of a party gets it), but what they share counts once: the first player of a shared key (get_shared_key) gets it, and the others' answers are &#123;"success": true, "shared_with": that player&#125;. "+100 reputation" for a party of four is +100, not +400. Gives each player's answer, in the order of `players` (a player that is null or freed is left out)
 

@@ -22,6 +22,7 @@ ObjectRegistry - manages all NPCs, Interactables, Trigger areas, and special Enc
 | `Dictionary` | [dynamic_dropped_items](#var-dynamic-dropped-items) | `{}` |
 | `Dictionary` | [taken_placements](#var-taken-placements) | `{}` |
 | `Dictionary` | [trigger_areas](#var-trigger-areas) | `{}` |
+| `Dictionary` | [spawned_by_id](#var-spawned-by-id) | `{}` |
 | `Dictionary` | [active_controllers](#var-active-controllers) | `{}` |
 | `Dictionary` | [entity_lod_levels](#var-entity-lod-levels) | `{}` |
 | `float` | [optimization_timer](#var-optimization-timer) | `0.0` |
@@ -88,6 +89,7 @@ ObjectRegistry - manages all NPCs, Interactables, Trigger areas, and special Enc
 | `Array[DroppedItem]` | [get_all_dropped_items](#method-get-all-dropped-items)() |
 | `Dictionary` | [to_save_data](#method-to-save-data)() |
 | `void` | [from_save_data](#method-from-save-data)( `save_data: Dictionary, system_hub: GameHost.SystemHub` ) |
+| `Node` | [get_spawned](#method-get-spawned)( `spawn_id: int` ) |
 | `void` | [clear_all](#method-clear-all)() |
 
 ## Signals
@@ -165,6 +167,10 @@ The placed dropped items that were taken, by placement id: the seconds until the
 ### Dictionary trigger_areas =  {#var-trigger-areas}
 
 Dictionary of placed trigger areas keyed by unique_id for fast lookups
+
+### Dictionary spawned_by_id =  {#var-spawned-by-id}
+
+Everything spawned that is in the world now (entities, interactables, dropped items), by its spawn id: see get_spawned
 
 ### Dictionary active_controllers =  {#var-active-controllers}
 
@@ -417,6 +423,10 @@ Load instance runtime state - COMPREHENSIVE VERSION Handles:
 - Restoring placed interactables (with removal)
 - Spawning dynamic interactables from save data
 - Restoring encounters
+
+### Node get_spawned( spawn_id: int ) {#method-get-spawned}
+
+The spawned object (an entity, an interactable or a dropped item) with that spawn id, or null when none is in the world
 
 ### void clear_all() {#method-clear-all}
 

@@ -47,6 +47,7 @@ Key features:
 | `bool` | [setup_initial_party](#method-setup-initial-party)( `system_hub: GameHost.SystemHub, loading_screen: LoadingScreen = null` ) |
 | `bool` | [create_players_from_party_composition](#method-create-players-from-party-composition)( `system_hub: GameHost.SystemHub, p_party_composition: Array[CharacterDefinition], loading_screen: LoadingScreen = null` ) |
 | `Player` | [create_player_from_character](#method-create-player-from-character)( `system_hub: GameHost.SystemHub, character_def: CharacterDefinition` ) |
+| `int` | [new_character_id](#method-new-character-id)() |
 | `bool` | [add_player](#method-add-player)( `player: Player` ) |
 | `bool` | [remove_player](#method-remove-player)( `player: Player` ) |
 | `void` | [clear_all_players](#method-clear-all-players)() |
@@ -143,6 +144,11 @@ Where a recruit ended up
 - **PARTY** = `1`
 - **RESERVE** = `2`
 
+## Constants
+
+- `int` **CHARACTER_ID_MIN** = `1000000000000` - The range of a character's id (new_character_id): far above the slots 1, 2, 3 of older saves, and below 2^53, the largest whole number a save (JSON) keeps exactly
+- `int` **CHARACTER_ID_MAX** = `9007199254740991`
+
 ## Variable descriptions
 
 ### int max_party_slots = 4 {#var-max-party-slots}
@@ -175,7 +181,7 @@ Custom player definition from character creation (used as first party member)
 
 ### int next_player_unique_id = 1 {#var-next-player-unique-id}
 
-Tracks the next available player slot ID (starts at 1, increments)
+Counted up for each character made (kept in the save). Characters no longer take their id from it: see new_character_id
 
 ### bool players_in_combat = false {#var-players-in-combat}
 
@@ -230,6 +236,10 @@ Create players from party composition array of CharacterDefinitions
 ### Player create_player_from_character( system_hub: GameHost.SystemHub, character_def: CharacterDefinition ) {#method-create-player-from-character}
 
 Create a Player from a CharacterDefinition
+
+### int new_character_id() {#method-new-character-id}
+
+A new id for a character: random, so characters made on different machines (two players who join one game) never share one, and none of the members and companions there are now has it. A character keeps it for good: it is saved with it (to_save_data's "player_slot"), and its professions, its place in the save and, in a game several players share, the player it belongs to are found by it. Older saves keep their slots 1, 2, 3
 
 ### bool add_player( player: Player ) {#method-add-player}
 

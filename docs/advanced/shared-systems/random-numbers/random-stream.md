@@ -16,11 +16,21 @@ Use: if RandomStream.combat().chance(crit_chance): ...   (every chance of the to
 
 Gotcha for this file: inside a script that extends RandomNumberGenerator a bare randf() / randi() / randi_range() calls Godot's GLOBAL generator (the global functions win over the inherited methods). Every engine call here is written self.randf() and so on; keep it that way.
 
+## Variables
+
+| | | |
+|---|---|---|
+| `Array[StringName]` | [local_streams](#var-local-streams) | `[AUDIO, VISUAL]` |
+| `bool` | [rolls_gameplay](#var-rolls-gameplay) | `true` |
+
 ## Methods
 
 | | |
 |---|---|
 | `RandomStream` | [stream](#method-stream)( `stream_name: StringName` ) *static* |
+| `void` | [set_rolls_gameplay](#method-set-rolls-gameplay)( `on: bool` ) *static* |
+| `void` | [add_local_stream](#method-add-local-stream)( `stream_name: StringName` ) *static* |
+| `bool` | [is_local_stream](#method-is-local-stream)( `stream_name: StringName` ) *static* |
 | `RandomStream` | [shared](#method-shared)() *static* |
 | `RandomStream` | [combat](#method-combat)() *static* |
 | `RandomStream` | [loot](#method-loot)() *static* |
@@ -70,11 +80,33 @@ Gotcha for this file: inside a script that extends RandomNumberGenerator a bare 
 - `StringName` **AUDIO** = `&"audio"`
 - `StringName` **VISUAL** = `&"visual"`
 
+## Variable descriptions
+
+### Array[StringName] local_streams = [AUDIO, VISUAL] {#var-local-streams}
+
+The streams that roll for this machine only, never for the game itself: which sound plays, how a look varies. Every other stream rolls gameplay (what happens), which in a game several players share only the host rolls (add_local_stream adds one of a developer's own)
+
+### bool rolls_gameplay = true {#var-rolls-gameplay}
+
+Does this machine roll the gameplay? True in a game of one player and on the host. A guest's game sets it false when it joins: its gameplay comes from the host, so a gameplay stream asked for there is a mistake (a script that rolls what happens on the guest's machine), warned once per stream
+
 ## Method descriptions
 
 ### RandomStream stream( stream_name: StringName ) {#method-stream}
 
 The stream of that name, made on first use (from the master seed when seed_all was called, otherwise from a random seed)
+
+### void set_rolls_gameplay( on: bool ) {#method-set-rolls-gameplay}
+
+Says whether this machine rolls the gameplay (rolls_gameplay): a guest's game sets false when it joins, and true again when it leaves
+
+### void add_local_stream( stream_name: StringName ) {#method-add-local-stream}
+
+Makes a stream of a developer's own one that rolls for this machine only (a look, a sound), so a guest's game may use it without a warning
+
+### bool is_local_stream( stream_name: StringName ) {#method-is-local-stream}
+
+Is the stream of that name one that rolls for this machine only (local_streams)?
 
 ### RandomStream shared() {#method-shared}
 

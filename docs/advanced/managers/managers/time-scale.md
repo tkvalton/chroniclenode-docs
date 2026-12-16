@@ -33,11 +33,14 @@ Requests are not saved: a map change, a load and the way back to the main menu c
 
 **Switches.** Gameplay Config &gt; General &gt; Time has a switch per kind (KIND_SWITCHES, all on by default). A request of a kind that is off is refused (hold and pulse give false, nothing changes and no signal is sent), so the effects, actions, conditions and waits that would use it run as if time were normal: with Pause off the menu and the popups open over a running world. Turn the global kinds off for an online game; local time (LocalTime) works online.
 
+**A shared world.** In a game several players share, every kind is off whatever the switches say (set_shared_world): stopping or slowing the whole game would do it for everyone, so the menu and the popups open over a running world (D16 of the multiplayer audit). Local time still works.
+
 ## Variables
 
 | | | |
 |---|---|---|
 | `TimeScale` | [current](#var-current) |  |
+| `bool` | [shared_world](#var-shared-world) | `false` |
 | `TimeScaleBlend` | [blend](#var-blend) | `TimeScaleBlend.new()` |
 | `float` | [hit_stop_gap](#var-hit-stop-gap) | `0.0` |
 | `float` | [game_clock](#var-game-clock) | `0.0` |
@@ -89,6 +92,7 @@ Requests are not saved: a map change, a load and the way back to the main menu c
 | `String` | [clock_name](#method-clock-name)( `clock: int` ) *static* |
 | `String` | [kind_name](#method-kind-name)( `kind: int` ) *static* |
 | `bool` | [is_kind_enabled](#method-is-kind-enabled)( `kind: int` ) *static* |
+| `void` | [set_shared_world](#method-set-shared-world)( `on: bool` ) *static* |
 
 ## Signals
 
@@ -165,6 +169,10 @@ What the sounds of the world (the group EntitySFX: the 3D sounds of the pool, fo
 ### TimeScale current {#var-current}
 
 The time scale of the ChronoManager that runs now (null in the editor, between games and in a test that made none)
+
+### bool shared_world = false {#var-shared-world}
+
+Is this a world several players share (a co-op game)? Then every kind of request is off, whatever the switches of Gameplay Config say (is_kind_enabled). Set it with set_shared_world when the session starts and ends
 
 ### TimeScaleBlend blend = TimeScaleBlend.new() {#var-blend}
 
@@ -350,5 +358,9 @@ The name of a kind ("Pause", "Story" ...)
 
 ### bool is_kind_enabled( kind: int ) {#method-is-kind-enabled}
 
-Is a kind of request (Kind) turned on in Gameplay Config &gt; General &gt; Time? A request of a kind that is off is refused. On when the config has no such field
+Is a kind of request (Kind) turned on in Gameplay Config &gt; General &gt; Time? A request of a kind that is off is refused. On when the config has no such field. Off for every kind in a shared world (shared_world)
+
+### void set_shared_world( on: bool ) {#method-set-shared-world}
+
+Turns the rule of a world several players share on or off (the session does, when it starts and when it ends). On: the requests that live end at once (no ease), so nothing that was asked before stops or slows the world
 

@@ -43,6 +43,7 @@ Unified interactable object class - uses InteractableDefinition + Interactions A
 | `ChronoManager` | [chrono_manager](#var-chrono-manager) |  |
 | `Array` | [loot_rolled](#var-loot-rolled) | `[]` |
 | `ComponentsManager` | [components](#var-components) |  |
+| `int` | [spawn_id](#var-spawn-id) | `0` |
 
 ## Methods
 
@@ -285,6 +286,10 @@ The numbers of the loot rules that have rolled (a rule on Initialize or First Ac
 ### ComponentsManager components {#var-components}
 
 The components of the object (stats, effects, inventory, rig ...), made when it is initialized.
+
+### int spawn_id = 0 {#var-spawn-id}
+
+The id the object registry gave this object when it was spawned (ObjectRegistry.get_spawned finds it by it): one id for everything spawned, the same on every machine of a game several players share. 0 for a placed object (it is known by the id of its record) and before it is registered
 
 ## Method descriptions
 

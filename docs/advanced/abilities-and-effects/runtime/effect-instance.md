@@ -11,6 +11,7 @@ Lightweight runtime instance of an effect that references an EffectDefinition fo
 | | | |
 |---|---|---|
 | `Effect` | [definition](#var-definition) |  |
+| `int` | [run_id](#var-run-id) | `0` |
 | `bool` | [hit_was_crit](#var-hit-was-crit) | `false` |
 | `Variant` | [originator](#var-originator) |  |
 | `Variant` | [target](#var-target) |  |
@@ -120,6 +121,10 @@ The options of source type: intrinsic, external, stateful, persistent.
 ### Effect definition {#var-definition}
 
 Reference to the immutable effect definition (shared across all instances)
+
+### int run_id = 0 {#var-run-id}
+
+The id of this run of the effect: every start gets a new one, while the instance object itself is pooled and used again. It tells apart three copies of the same buff from three casters (EffectsComponent.find_effect_by_run_id): a request to remove one names it, and in a game several players share it is the same on every machine. 0 while the instance waits in the pool
 
 ### bool hit_was_crit = false {#var-hit-was-crit}
 

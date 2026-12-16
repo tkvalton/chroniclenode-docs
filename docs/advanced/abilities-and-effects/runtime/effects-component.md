@@ -40,6 +40,7 @@ Key features:
 | `bool` | [has_ability_blocking_effects](#method-has-ability-blocking-effects)() |
 | `Dictionary` | [get_status_effects_detail](#method-get-status-effects-detail)() |
 | `EffectInstance` | [find_existing_effect_by_stacking_rule](#method-find-existing-effect-by-stacking-rule)( `new_effect: Effect, originator: Variant` ) |
+| `EffectInstance` | [find_effect_by_run_id](#method-find-effect-by-run-id)( `run_id: int` ) |
 | `EffectInstance` | [find_effect_by_id](#method-find-effect-by-id)( `effect_id: int` ) |
 | `EffectInstance` | [find_effect_by_id_and_originator](#method-find-effect-by-id-and-originator)( `effect_id: int, originator: Variant` ) |
 | `Array[String]` | [get_all_active_status_effects](#method-get-all-active-status-effects)() |
@@ -127,6 +128,10 @@ Every active status effect: id -&gt; &#123;name, type, count, time_remaining (th
 ### EffectInstance find_existing_effect_by_stacking_rule( new_effect: Effect, originator: Variant ) {#method-find-existing-effect-by-stacking-rule}
 
 Finds existing effect based on the effect's stacking rule
+
+### EffectInstance find_effect_by_run_id( run_id: int ) {#method-find-effect-by-run-id}
+
+The effect on this entity with that run id (EffectInstance.run_id: one start of an effect), or null. It tells apart copies of the same effect
 
 ### EffectInstance find_effect_by_id( effect_id: int ) {#method-find-effect-by-id}
 

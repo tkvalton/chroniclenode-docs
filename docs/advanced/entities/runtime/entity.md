@@ -59,6 +59,7 @@ Entity is the base class for all characters and creatures in the game world. It 
 | `Marker3D:` | [nameplate_marker](#var-nameplate-marker) |  |
 | `ChronoManager` | [chrono_manager](#var-chrono-manager) |  |
 | `WorldContainer` | [world_container](#var-world-container) |  |
+| `int` | [spawn_id](#var-spawn-id) | `0` |
 | `bool` | [ground_locked](#var-ground-locked) | `false` |
 | `float` | [ground_locked_seconds](#var-ground-locked-seconds) | `0.0` |
 | `float` | [seconds_stationary](#var-seconds-stationary) | `0.0` |
@@ -123,6 +124,8 @@ Entity is the base class for all characters and creatures in the game world. It 
 | `bool` | [add_stat_multiplier](#method-add-stat-multiplier)( `stat_id: int, amount: float` ) |
 | `bool` | [set_stat_multiplier](#method-set-stat-multiplier)( `stat_id: int, multiplier: float` ) |
 | `bool` | [is_hostile_to](#method-is-hostile-to)( `other: Variant` ) |
+| `bool` | [is_friendly_to](#method-is-friendly-to)( `other: Variant` ) |
+| `bool` | [are_friends](#method-are-friends)( `a: Variant, b: Variant` ) *static* |
 | `bool` | [is_neutral_to](#method-is-neutral-to)( `other: Variant` ) |
 | `bool` | [can_attack](#method-can-attack)( `other: Variant` ) |
 | `void` | [make_hostile_to](#method-make-hostile-to)( `other: Entity` ) |
@@ -796,6 +799,10 @@ SystemRefs
 
 TODO: it's just 1 method, we should be able to get data from collision
 
+### int spawn_id = 0 {#var-spawn-id}
+
+The id the object registry gave this entity when it was spawned (ObjectRegistry.get_spawned finds it by it): one id for everything spawned, the same on every machine of a game several players share. 0 for a placed entity (it is known by the id of its record) and before it is registered
+
 ### bool ground_locked = false {#var-ground-locked}
 
 True while there is no solid ground under the entity (the terrain makes the ground solid only round the players): it stands still and does not fall. See Gameplay Config &gt; NPC LOD System &gt; Terrain Range.
@@ -1033,6 +1040,14 @@ Sets the multiplier of a stat as a percent (100 = no change).
 ### bool is_hostile_to( other: Variant ) {#method-is-hostile-to}
 
 Is `other` an enemy of this entity: its faction is hostile to the other's, or the two are temporarily hostile
+
+### bool is_friendly_to( other: Variant ) {#method-is-friendly-to}
+
+Is `other` a friend of this entity: the factions are friendly and the two are not enemies for now (make_hostile_to; later a duel between two players). Every "is this an ally" check (heals, buffs, friendly fire, targets, threat) asks this or are_friends, not the factions alone
+
+### bool are_friends( a: Variant, b: Variant ) {#method-are-friends}
+
+Are `a` and `b` friends: both have a faction, the factions are friendly, and neither is temporarily hostile to the other, nor are the ones they act for (a pet or a trap acts for its summoner: CombatManager.owner_of_summon). Takes entities and anything else with a faction (an object of the world, a trap); anything without one is nobody's friend
 
 ### bool is_neutral_to( other: Variant ) {#method-is-neutral-to}
 

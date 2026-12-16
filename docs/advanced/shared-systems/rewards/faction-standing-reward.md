@@ -20,6 +20,7 @@ Sets reputation to a specific standing level with a faction
 | `Dictionary` | [apply_to_player](#method-apply-to-player)( `player: Player` ) |
 | `bool` | [unapply_from_player](#method-unapply-from-player)( `player: Player, tracking_data: Dictionary` ) |
 | `bool` | [supports_unapply](#method-supports-unapply)() |
+| `Variant` | [get_shared_key](#method-get-shared-key)( `player: Player` ) |
 | `String` | [get_summary](#method-get-summary)() |
 | `void` | [set_faction_standing_reward](#method-set-faction-standing-reward)( `faction_def: int, standing_name: String` ) |
 | `Array[Dictionary]` | [validate](#method-validate)() |
@@ -47,6 +48,10 @@ Takes the reward back from the player (only for a reward that supports it).
 ### bool supports_unapply() {#method-supports-unapply}
 
 Can the reward be taken back?
+
+### Variant get_shared_key( player: Player ) {#method-get-shared-key}
+
+Reputation is the faction's, not the player's: every player of that faction shares it, so a reward given to the whole party counts once (Reward.grant_to_players) and the reputation from before, which undoing it puts back, is the one from before the first
 
 ### String get_summary() {#method-get-summary}
 

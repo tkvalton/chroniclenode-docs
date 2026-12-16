@@ -30,6 +30,7 @@ A dropped item comes from the player (dragging an item out of the bag), from loo
 
 | | | |
 |---|---|---|
+| `int` | [spawn_id](#var-spawn-id) | `0` |
 | `ItemInstance` | [item_instance](#var-item-instance) | `null` |
 | `GameHost.SystemHub` | [system_hub](#var-system-hub) | `null` |
 | `float` | [age](#var-age) | `0.0` |
@@ -146,6 +147,10 @@ Seconds after it is taken until a placed item lies there again (0 = never)
 Seconds before the item disappears (-1 = the project setting, 0 = never)
 
 ## Variable descriptions
+
+### int spawn_id = 0 {#var-spawn-id}
+
+The id the object registry gave this item when it was spawned (ObjectRegistry.get_spawned finds it by it): one id for everything spawned, the same on every machine of a game several players share. 0 for a placed item (it is known by its placement_id) and before it is registered
 
 ### ItemInstance item_instance = null {#var-item-instance}
 
