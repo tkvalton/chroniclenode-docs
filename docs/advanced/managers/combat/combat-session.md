@@ -79,6 +79,10 @@ Emitted when an entity joins the combat.
 
 Emitted when an entity leaves the combat.
 
+### participant_dropped( encounter: CombatSession, entity: Entity ) {#signal-participant-dropped}
+
+Emitted after participant_left when the encounter let a member go itself because it can no longer fight (see should_end_encounter): the combat manager finishes its leave
+
 ### encounter_ended( encounter: CombatSession, reason: String ) {#signal-encounter-ended}
 
 Emitted when the combat ends, with the reason.
@@ -149,7 +153,7 @@ Remove a unique encounter group from this instance
 
 ### bool should_end_encounter() {#method-should-end-encounter}
 
-Check if this encounter should end
+Check if this encounter should end: fewer than two participants can still fight. The ones that cannot (dead, out of combat) leave it first, the way a leave does: participant_left, then participant_dropped for the combat manager, which lets them go (a member that died or left combat while the fight was busy with another member, before the manager heard of it). A freed one is only taken off the list (the manager let it go when it left the tree)
 
 ### void end_encounter( reason: String ) {#method-end-encounter}
 

@@ -32,6 +32,7 @@ Paginated Ability Panel - Displays abilities in a 3x5 grid with page navigation 
 | `void` | [goto_page](#method-goto-page)( `page_index: int` ) |
 | `void` | [next_page](#method-next-page)() |
 | `void` | [previous_page](#method-previous-page)() |
+| `void` | [refresh_display](#method-refresh-display)() |
 
 ## Signals
 
@@ -104,4 +105,8 @@ Go to the next page
 ### void previous_page() {#method-previous-page}
 
 Go to the previous page
+
+### void refresh_display() {#method-refresh-display}
+
+Reads the abilities of the player again and shows them, on the same page while it is still there (SpellBookPanelUI.refresh_display asks this)
 

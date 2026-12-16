@@ -95,7 +95,7 @@ What the NPC hands out is a list of [loot rules](/basic/items/loot-rules): each 
 | **Rules** | **Add a rule (shared table)** or **(its own table)**. Each rule has *When*, the table, *Item level* and *The receiver changes it* |
 | **Move the older settings into loot rules** | Shown when the NPC still has the older **Loot table** / **logic** and fixed **Inventory**. They keep working, and this turns them into rules you can edit |
 
-When an NPC dies it becomes a **corpse** that can be looted, if it has anything (or a rule still waits for the first time it is looted). After the last item the corpse has nothing to loot. A placed NPC with a respawn timer comes back; one with *despawn on death* vanishes. A [placed NPC](/basic/world/uniques) can replace the rules of its definition.
+When an NPC dies it becomes a **corpse** that can be looted, if it has anything (or a rule still waits for the first time it is looted). After the last item the corpse has nothing to loot. A placed NPC with a respawn timer comes back; one with *despawn on death* vanishes. An NPC spawned while the game runs (a boss's adds, a spawner's, an event's) leaves its body for 5 minutes, then the body fades out and is gone for good; never while it still has something to loot, so a body looted after that time goes once it is empty. A [placed NPC](/basic/world/uniques) can replace the rules of its definition.
 
 ## Bag
 

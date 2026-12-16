@@ -80,7 +80,8 @@ The level of the NPC changed because the party changed (old level, new level)
 
 ## Constants
 
-- `float` **CORPSE_DESPAWN_SECONDS** = `300.0` - How long a corpse stays before it is hidden (when it has nothing left to loot)
+- `float` **CORPSE_DESPAWN_SECONDS** = `300.0` - How long a corpse stays before it is hidden, or freed for an NPC spawned while the game runs (when it has nothing left to loot)
+- `float` **SPAWNED_BODY_FADE_SECONDS** = `3.5` - How long the body of an NPC spawned while the game runs fades out before it is freed
 
 ## Property descriptions
 
