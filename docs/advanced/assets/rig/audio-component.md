@@ -18,6 +18,9 @@ Features:
 - Effect audio (impacts, spells, etc.) - uses SFX bus
 - Automatic cleanup and return of audio players
 - Support for exclusive playback and fade effects
+- The entity's own sounds (footsteps, voice sounds, effect sounds played with `own`: its casts) follow its local time (SfxPlayerPool.own_sound_factor)
+
+The entity's own sounds follow its local time: slowed by a Time Dilation or a Time Zone, paused while it is stopped, faster with the party's Player speed in slow motion (never above normal pitch); its hit-stops are left out. Voice lines and the sounds of effects on it as a target follow only the world's time.
 
 ## Variables
 
@@ -57,9 +60,9 @@ Features:
 | `bool` | [play_aggro_voice](#method-play-aggro-voice)() |
 | `bool` | [play_jump_start_voice](#method-play-jump-start-voice)() |
 | `bool` | [play_jump_end_voice](#method-play-jump-end-voice)() |
-| `bool` | [play_sound_stream](#method-play-sound-stream)( `stream: AudioStream, volume_db: float = 0.0, variation: SoundVariation = null, kind: String = "", list_key: String = ""` ) |
-| `bool` | [play_selection_stream](#method-play-selection-stream)( `selection: SFXSelection, stream: AudioStream, volume_modifier: float = 0.0` ) |
-| `bool` | [play_effect](#method-play-effect)( `sound: AudioStream, exclusive: bool = false, volume_db: float = 0.0, pitch_scale: float = 1.0, max_distance: float = 20.0, unit_size: float = 10.0, variation: SoundVariation = null, kind: String = "", list_key: String = ""` ) |
+| `bool` | [play_sound_stream](#method-play-sound-stream)( `stream: AudioStream, volume_db: float = 0.0, variation: SoundVariation = null, kind: String = "", list_key: String = "", own: bool = false` ) |
+| `bool` | [play_selection_stream](#method-play-selection-stream)( `selection: SFXSelection, stream: AudioStream, volume_modifier: float = 0.0, own: bool = false` ) |
+| `bool` | [play_effect](#method-play-effect)( `sound: AudioStream, exclusive: bool = false, volume_db: float = 0.0, pitch_scale: float = 1.0, max_distance: float = 20.0, unit_size: float = 10.0, variation: SoundVariation = null, kind: String = "", list_key: String = "", own: bool = false` ) |
 | `bool` | [play_sfx_selection](#method-play-sfx-selection)( `sfx_selection: SFXSelection, volume_modifier: float = 0.0` ) |
 | `bool` | [stop_effect](#method-stop-effect)( `sound: AudioStream` ) |
 | `void` | [stop_all_audio](#method-stop-all-audio)() |
@@ -190,17 +193,17 @@ Play a jump start voice
 
 Play a jump end voice
 
-### bool play_sound_stream( stream: AudioStream, volume_db: float = 0.0, variation: SoundVariation = null, kind: String = "", list_key: String = "" ) {#method-play-sound-stream}
+### bool play_sound_stream( stream: AudioStream, volume_db: float = 0.0, variation: SoundVariation = null, kind: String = "", list_key: String = "", own: bool = false ) {#method-play-sound-stream}
 
 Plays a sound stream where this object is (doors and containers use this name). `variation`, `kind` and `list_key`: how it varies (none: exactly as given)
 
-### bool play_selection_stream( selection: SFXSelection, stream: AudioStream, volume_modifier: float = 0.0 ) {#method-play-selection-stream}
+### bool play_selection_stream( selection: SFXSelection, stream: AudioStream, volume_modifier: float = 0.0, own: bool = false ) {#method-play-selection-stream}
 
-Plays the file a sound selection already picked where this object is (doors, chests, switches, traps, the on-cast sound of an ability), at the selection's volume (plus `volume_modifier`), pitch and reach (`max_distance`, `unit_size`), varied as the selection (its own variation, else its list's, else the row of its kind). With no selection: the stream at `volume_modifier` dB and pitch 1, exactly as given, with play_sound_stream's reach (20 m, unit size 10)
+Plays the file a sound selection already picked where this object is (doors, chests, switches, traps, the on-cast sound of an ability), at the selection's volume (plus `volume_modifier`), pitch and reach (`max_distance`, `unit_size`), varied as the selection (its own variation, else its list's, else the row of its kind). With no selection: the stream at `volume_modifier` dB and pitch 1, exactly as given, with play_sound_stream's reach (20 m, unit size 10). `own`: a sound of the entity's own (the on-cast sound of its ability), whose pitch follows its local time (see play_effect)
 
-### bool play_effect( sound: AudioStream, exclusive: bool = false, volume_db: float = 0.0, pitch_scale: float = 1.0, max_distance: float = 20.0, unit_size: float = 10.0, variation: SoundVariation = null, kind: String = "", list_key: String = "" ) {#method-play-effect}
+### bool play_effect( sound: AudioStream, exclusive: bool = false, volume_db: float = 0.0, pitch_scale: float = 1.0, max_distance: float = 20.0, unit_size: float = 10.0, variation: SoundVariation = null, kind: String = "", list_key: String = "", own: bool = false ) {#method-play-effect}
 
-Play an effect sound with various options. `variation`, `kind` (a category of the library or a row) and `list_key`: how it varies (none: exactly as given)
+Play an effect sound with various options. `variation`, `kind` (a category of the library or a row) and `list_key`: how it varies (none: exactly as given). `own`: a sound the entity makes itself (its cast, its swing), whose pitch follows its local time; false (the sound of an effect on this entity as a target, an interactable's sound): the world's time only
 
 ### bool play_sfx_selection( sfx_selection: SFXSelection, volume_modifier: float = 0.0 ) {#method-play-sfx-selection}
 

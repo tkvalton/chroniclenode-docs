@@ -48,6 +48,7 @@ It is per thing, so it works in multiplayer the same way: no global state but th
 | `Array` | [get_source_keys](#method-get-source-keys)() |
 | `void` | [clear](#method-clear)() |
 | `float` | [factor](#method-factor)( `channel: int = Channel.MOVEMENT` ) |
+| `float` | [factor_without](#method-factor-without)( `channel: int, prefixes: Array` ) |
 | `bool` | [is_stopped](#method-is-stopped)( `channel: int = Channel.MOVEMENT` ) |
 | `bool` | [is_normal](#method-is-normal)() |
 | `Timer` | [track_timer](#method-track-timer)( `timer: Timer, channel: int = Channel.ACTIONS` ) |
@@ -140,6 +141,10 @@ Takes every source away (death, a reset): the thing runs at normal speed again
 ### float factor( channel: int = Channel.MOVEMENT ) {#method-factor}
 
 How fast a channel runs now: 1 normal, 0 stopped, above 1 faster (the sources blended by LocalTimeBlend)
+
+### float factor_without( channel: int, prefixes: Array ) {#method-factor-without}
+
+How fast a channel runs without the sources whose key begins with one of `prefixes` (blended by the same rule). The sounds of an entity follow its animation without its hit-stops (SfxPlayerPool.own_sound_factor leaves out HitStopReactor's "hitstop:" sources: a hit-stop leaves the sounds alone)
 
 ### bool is_stopped( channel: int = Channel.MOVEMENT ) {#method-is-stopped}
 

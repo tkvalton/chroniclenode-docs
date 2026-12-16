@@ -145,6 +145,7 @@ VOLUME CONTROL: Separate volume controls via setters: music_volume_db, ambience_
 | `bool` | [play_sfx_at_position_by_name](#method-play-sfx-at-position-by-name)( `category: String, type: String, position: Vector3, volume_db: float = 0.0, pitch_scale: float = 1.0, variation: SoundVariation = null` ) |
 | `bool` | [play_sfx_global_by_name](#method-play-sfx-global-by-name)( `category: String, type: String, volume_db: float = 0.0, pitch_scale: float = 1.0, variation: SoundVariation = null` ) |
 | `void` | [update_entity_sfx_time_scale](#method-update-entity-sfx-time-scale)( `time_scale: float` ) |
+| `void` | [refresh_sfx_time](#method-refresh-sfx-time)( `audio_player: AudioStreamPlayer3D` ) |
 | `void` | [stop_all_audio](#method-stop-all-audio)() |
 | `void` | [pause_all_audio](#method-pause-all-audio)() |
 | `void` | [resume_all_audio](#method-resume-all-audio)() |
@@ -586,7 +587,11 @@ Play SFX by category/type globally (varied as its list, else its category's row;
 
 ### void update_entity_sfx_time_scale( time_scale: float ) {#method-update-entity-sfx-time-scale}
 
-Update pitch scale for time scaling: each sound of the entities and the world plays at its own pitch (the one it was played with, varied or not) times the time scale; 0 pauses them. The ChronoManager calls it with the factor of its time scale's sounds rule (the scale, never below TimeScale.MIN_SOUND_PITCH; 1 for a hit-stop that keeps the sounds; 0 for a pause). A sound that starts later gets the same factor from the pool (SfxPlayerPool.time_factor)
+Update pitch scale for time scaling: each sound of the entities and the world plays at its own pitch (the one it was played with, varied or not) times the time scale; 0 pauses them. The ChronoManager calls it with the factor of its time scale's sounds rule (the scale, never below TimeScale.MIN_SOUND_PITCH; 1 for a hit-stop that keeps the sounds; 0 for a pause). A sound that starts later gets the same factor from the pool (SfxPlayerPool.time_factor). An entity's own sound (its footsteps, voice, casts) follows that entity's local time on top (SfxPlayerPool.own_sound_factor); the ChronoManager calls this again when the scale changes, for those
+
+### void refresh_sfx_time( audio_player: AudioStreamPlayer3D ) {#method-refresh-sfx-time}
+
+Puts the time on one 3D sound again (its pitch, or paused): an AudioComponent calls it for its entity's own sounds when the entity's local time changes
 
 ### void stop_all_audio() {#method-stop-all-audio}
 
