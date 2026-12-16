@@ -102,7 +102,7 @@ Lets go of the look hold: the drawn pose glides back to the true pose (LookHoldM
 
 ### bool is_look_held() {#method-is-look-held}
 
-Is the drawing of the model held now (false while it glides back)?
+Is the drawing of the model held now (false while it glides back)? Its drawn feet stand still meanwhile, so its steps are silent (Entity._play_motion_sound)
 
 ### LookHoldModifier get_look_hold() {#method-get-look-hold}
 
