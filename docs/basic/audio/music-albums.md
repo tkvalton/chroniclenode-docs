@@ -68,7 +68,7 @@ When a world starts it looks through its zones, its weather and weather tables, 
 The menus take their music from the **Gameplay Config > Audio > Menu music**: the **main menu**, **character creation**, the **loading screen** and the **pause menu** each have a sound source (None, a Track or a Music Album, the same field as everywhere else). The tab that used to hold the "UI albums" is gone: a menu's music is a [Music Album](#the-music-albums-tab) like any other (kind **Music**), so it has the same orders, pauses, weights and fades.
 
 - The menu music plays through the [sound layers](/basic/world/sound-layers) as the **top layer**, over everything else. When the game starts a world, the menu layer goes and the world's music takes over.
-- The **pause menu** plays over the game: it replaces the music of the game, even in a fight, and when the game goes on the music of the game (or of the fight) comes back. A pause menu with no music leaves the music of the game on.
+- The **pause menu** plays over the game: it replaces the music of the game, even in a fight, and when the game goes on the music of the game (or of the fight) comes back. A pause menu with no music leaves the music of the game on. With the pause style *Keep running* it plays only when **Gameplay Config > General > Time > Pause menu music in Keep running** is on (see [Time](/basic/game-settings/gameplay-config#time)).
 - Going back from the game to a menu clears the sound of the world.
 - A menu with no music is silent.
 

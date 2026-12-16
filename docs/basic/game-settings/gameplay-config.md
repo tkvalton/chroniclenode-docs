@@ -181,12 +181,13 @@ How the walk and run animations follow the speed of an entity.
 
 What the pause menu does to time, and which ways of changing time the game allows.
 
-**The pause menu.** The first three settings decide what happens behind the in-game menu (Esc). In every style the menu shows and the player's character takes no keys and no clicks while it is open (it stands still and can be hit when the world runs on).
+**The pause menu.** The first four settings decide what happens behind the in-game menu (Esc). In every style the menu shows and the player's character takes no keys and no clicks while it is open (it stands still and can be hit when the world runs on).
 
 | Field | What it does | Default |
 |---|---|---|
 | **Pause style** | **Full pause**: the world stops while the menu is open. **Slow**: the world goes on very slowly, at the slow pause style. **Keep running**: the world goes on as if no menu were open (a Souls game, an online game) | Full pause |
 | **Slow pause style** | How slow, for Slow: a [time style](/basic/types-and-groups/time-styles) (a preset or one of its own) | none = the preset *Menu slow* (0.1) |
+| **Pause menu music in Keep running** | For Keep running. On: the pause menu's music plays over the game. Off: the game's music goes on under the menu, as the world and perhaps a fight do. Full pause and Slow always play it. While the pause menu's music plays, in any style, a time style's music duck (*Music volume in slow motion*) is lifted, so that music plays at its own volume; the muffle stays | Off |
 | **Save while the game runs** | When the player may save while the menu is open over a world that is not stopped (Slow, Keep running, or Full pause with *Pause stops time* off): **Never**, **Out of combat** or **Always**. The save window greys out Save and says why. A menu that stops the world always allows it. Loading is always allowed | Out of combat |
 
 During a fight, *Main menu* and *Exit* ask first in every style: the autosave they make is skipped in combat, so what happened since the last save would be lost.

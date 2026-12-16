@@ -12,7 +12,7 @@ What a time style does besides the scale: the party's speed in slow motion, the 
 
 **Muffle.** A low-pass filter (AudioEffectLowPassFilter) on each bus of `muffle_buses` (SFX and Ambience), added while a style muffles and taken off when it is back to 0. 1 cuts above MUFFLE_FULL_HZ; the cutoff moves evenly in octaves. Music, Voice and UI are never muffled.
 
-**Music volume.** An amplifier (AudioEffectAmplify) on `music_bus` (Music), taken off at 1. The music players (crossfades, Dynamic Music and its stinger duck, the pause menu's music) and the bus volume the player chose in the settings are never touched: this is an offset on top of them.
+**Music volume.** An amplifier (AudioEffectAmplify) on `music_bus` (Music), taken off at 1. The music players (crossfades, Dynamic Music and its stinger duck, the pause menu's music) and the bus volume the player chose in the settings are never touched: this is an offset on top of them. While the pause menu's music plays (in any pause style: set_menu_music) the duck is lifted over TimeScale.PAUSE_SOUND_FADE real seconds and comes back the same way when the menu closes, so that music plays at its own volume. The muffle stays: it is the world's (under Full pause the world's sounds are paused anyway). When the menu's music does not play (Keep running with Gameplay Config's pause_menu_music_keep_running off) the duck stays too: the game's music goes on.
 
 **Buses.** A bus that is missing is warned about once and left out. The effects are put after any the bus has (an audio zone's, AudioProfileStack); each owner takes off only its own.
 
@@ -32,6 +32,10 @@ What a time style does besides the scale: the party's speed in slow motion, the 
 | `Array` | [get_sped](#method-get-sped)() |
 | `void` | [set_muffle](#method-set-muffle)( `muffle: float` ) |
 | `void` | [set_music_volume](#method-set-music-volume)( `volume: float` ) |
+| `void` | [set_menu_music](#method-set-menu-music)( `on: bool` ) |
+| `void` | [advance](#method-advance)( `real_delta: float` ) |
+| `float` | [get_menu_music_lift](#method-get-menu-music-lift)() |
+| `float` | [get_applied_music_volume](#method-get-applied-music-volume)() |
 | `float` | [muffle_cutoff](#method-muffle-cutoff)( `muffle: float` ) *static* |
 | `float` | [music_volume_db](#method-music-volume-db)( `volume: float` ) *static* |
 | `AudioEffectLowPassFilter` | [get_filter](#method-get-filter)( `bus: StringName` ) |
@@ -76,7 +80,23 @@ Muffles the sounds of the world (0 = not at all, 1 = strongest): a low-pass on e
 
 ### void set_music_volume( volume: float ) {#method-set-music-volume}
 
-Sets the volume of the music (1 = untouched): an amplifier on music_bus, taken off at 1
+Sets the volume of the music (1 = untouched): an amplifier on music_bus, taken off at 1 (lifted while the pause menu's music plays: set_menu_music)
+
+### void set_menu_music( on: bool ) {#method-set-menu-music}
+
+The pause menu's music plays (on) or not (the ChronoManager says so every frame): while it plays the music duck is lifted, so it plays at its own volume. The lift moves over TimeScale.PAUSE_SOUND_FADE real seconds (advance)
+
+### void advance( real_delta: float ) {#method-advance}
+
+Moves the lift of the music duck on by a real delta (the ChronoManager calls it every frame)
+
+### float get_menu_music_lift() {#method-get-menu-music-lift}
+
+How far the music duck is lifted for the pause menu's music now (0 = not at all, 1 = fully)
+
+### float get_applied_music_volume() {#method-get-applied-music-volume}
+
+The volume the music bus is at now (1 = untouched): the styles' music volume, lifted while the pause menu's music plays
 
 ### float muffle_cutoff( muffle: float ) {#method-muffle-cutoff}
 

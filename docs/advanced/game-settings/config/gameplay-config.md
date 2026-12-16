@@ -31,6 +31,7 @@ Configuration for gameplay rules and mechanics
 | `bool` | [locomotion_follows_speed](#prop-locomotion-follows-speed) | `true` |
 | `PauseStyle` | [pause_style](#prop-pause-style) | `PauseStyle.FULL_PAUSE` |
 | `TimeStyle` | [pause_slow_style](#prop-pause-slow-style) |  |
+| `bool` | [pause_menu_music_keep_running](#prop-pause-menu-music-keep-running) | `false` |
 | `SaveWhileRunning` | [save_while_running](#prop-save-while-running) | `SaveWhileRunning.OUT_OF_COMBAT` |
 | `bool` | [pause_stops_time](#prop-pause-stops-time) | `true` |
 | `bool` | [story_slows_time](#prop-story-slows-time) | `true` |
@@ -701,6 +702,10 @@ What the in-game menu does to time. Full pause: the world stops. Slow: it goes o
 ### TimeStyle pause_slow_style {#prop-pause-slow-style}
 
 How slow time goes while the menu is open, for the Slow pause style: a preset of Types &amp; Groups &gt; Time Styles or a style of its own. None = the shipped preset Menu slow
+
+### bool pause_menu_music_keep_running = false {#prop-pause-menu-music-keep-running}
+
+Keep running: the pause menu's music plays. Off: the game's music goes on under the menu (the world, and perhaps a fight, go on under it). Full pause and Slow always play it. While it plays, the music duck of a time style is lifted
 
 ### SaveWhileRunning save_while_running = SaveWhileRunning.OUT_OF_COMBAT {#prop-save-while-running}
 

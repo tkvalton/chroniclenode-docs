@@ -119,6 +119,7 @@ VOLUME CONTROL: Separate volume controls via setters: music_volume_db, ambience_
 | `void` | [setup_audio_for_state](#method-setup-audio-for-state)( `game_state: String, world_id: String = "", play_now: bool = true` ) |
 | `SoundSource` | [get_menu_source](#method-get-menu-source)( `game_state: String` ) |
 | `void` | [switch_to_pause_menu](#method-switch-to-pause-menu)() |
+| `bool` | [is_pause_menu_music_on](#method-is-pause-menu-music-on)() |
 | `void` | [return_from_pause_menu](#method-return-from-pause-menu)() |
 | `String` | [get_ui_sound_name](#method-get-ui-sound-name)( `sound: UISound` ) *static* |
 | `AudioStreamPlayer` | [get_available_ui_player](#method-get-available-ui-player)() |
@@ -484,6 +485,10 @@ The sound source of a menu, from the Gameplay Config (null = the menu has no mus
 ### void switch_to_pause_menu() {#method-switch-to-pause-menu}
 
 Switch to the pause menu (it plays over the game: the music of the game comes back with return_from_pause_menu)
+
+### bool is_pause_menu_music_on() {#method-is-pause-menu-music-on}
+
+Does the pause menu's music play now, over the game? (the ChronoManager asks every frame: while it plays, the music duck of the time styles is lifted, TimeScaleExtras.set_menu_music)
 
 ### void return_from_pause_menu() {#method-return-from-pause-menu}
 
