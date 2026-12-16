@@ -20,7 +20,7 @@ This page is for developers who want to read or extend the parts of the weather 
 | `ShelterVolume` | `SpaceVolume` | A place with its own settings (`shelter_amount`, `stops_effects`, `audio_profile`, `weather_sounds` lines, `preset_name`); it is in the group `shelter_volumes` and only measures. An old `profile` (`ShelterProfile`, registry `"shelter"`) or `amount_override` in a scene is read into these settings by its setters |
 | `ShelterPreset` | `Resource` | The settings of a cabin, a cave, a tent: built-ins in code, yours in `res://src/data/shelter_presets/`; copied into a volume by the Unique Object panel (`MovementPresetBar` is given the class of the presets) |
 | `Shelter` | static queries | `volume_at`, `amount_at`, `protects_at`, `camera_position`, `amount_at_camera` |
-| `ShelteredCondition` | `Condition` | Is the camera sheltered by at least a given amount (or in the open) |
+| `ShelteredCondition` | `Condition` | Is a character (the entity it is checked on, the event's subject, the stat's owner, else the lead player) sheltered by at least a given amount, or in the open; never the camera |
 | `WeatherExposure` | `RefCounted` of the weather system | Gives and takes the exposed effects |
 | `SoundLayers` | `RefCounted` of the `AudioManager` | The layers and the resolver |
 

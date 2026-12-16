@@ -23,7 +23,7 @@ DamageRedirectionEffect redirects damage from the target to the originator. This
 | | |
 |---|---|
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
-| `Dictionary` | [process_damage_redirection](#method-process-damage-redirection)( `damage_amount: float, damage_type: int, damage_source: Entity, original_effect: EffectInstance, effect_instance: EffectInstance` ) |
+| `Dictionary` | [process_damage_redirection](#method-process-damage-redirection)( `damage_amount: float, damage_type: int, damage_source: Variant, original_effect: EffectInstance, effect_instance: EffectInstance` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
 | `int` | [get_damage_redirected](#method-get-damage-redirected)( `effect_instance: EffectInstance` ) |
 | `int` | [get_remaining_redirect_capacity](#method-get-remaining-redirect-capacity)( `effect_instance: EffectInstance` ) |
@@ -72,9 +72,9 @@ Whether redirected damage can be avoided by guardian
 
 Applies the specific logic for this effect, setting up damage redirection
 
-### Dictionary process_damage_redirection( damage_amount: float, damage_type: int, damage_source: Entity, original_effect: EffectInstance, effect_instance: EffectInstance ) {#method-process-damage-redirection}
+### Dictionary process_damage_redirection( damage_amount: float, damage_type: int, damage_source: Variant, original_effect: EffectInstance, effect_instance: EffectInstance ) {#method-process-damage-redirection}
 
-Process damage redirection for a specific incoming damage event This is called by StatsComponent during damage processing, BEFORE pipeline calculations
+Process damage redirection for a specific incoming damage event This is called by StatsComponent during damage processing, BEFORE pipeline calculations. The source is whoever or whatever dealt the hit: a character, a trap, the effects of the environment, or null (the world)
 
 ### void on_apply_finished( effect_instance: EffectInstance ) {#method-on-apply-finished}
 

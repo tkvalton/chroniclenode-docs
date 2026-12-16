@@ -45,6 +45,7 @@ Key features:
 |---|---|
 | `void` | [setup_mouse_area](#method-setup-mouse-area)( `area: Area3D` ) |
 | `void` | [connect_signals](#method-connect-signals)() |
+| `void` | [target_mode_trigger_on](#method-target-mode-trigger-on)() |
 | `void` | [target_mode_trigger_off](#method-target-mode-trigger-off)() |
 | `void` | [new_marker](#method-new-marker)( `location: TargetStrategyDefinition.AbilityMarkerLocation, is_marker_friendly: bool, texture_path: String, x: float, z: float, m: float, user: Variant, new_offset: float` ) |
 | `void` | [marker_default](#method-marker-default)() |
@@ -62,7 +63,6 @@ Key features:
 - `int` **ATTACK_RIBBON_SEGMENTS** = `20` - How many segments the attack ribbon has.
 - `float` **ATTACK_RIBBON_HEIGHT_OFFSET** = `1.5` - How high above the ground the attack ribbon is.
 - `float` **ATTACK_RIBBON_ARC_HEIGHT** = `2.0` - How high the middle of the arc should be
-- `int` **TERRAIN_MASK** = `1 << 5` - Terrain layer mask (layer 6 in Godot is 1&lt;&lt;5)
 
 ## Variable descriptions
 
@@ -147,6 +147,10 @@ Sets up the area that follows the mouse.
 ### void connect_signals() {#method-connect-signals}
 
 Connects all area signals for target selection and group selection
+
+### void target_mode_trigger_on() {#method-target-mode-trigger-on}
+
+Handles enabling target mode (the player controller calls it when a targeting starts, B18) The area of the marker watches the characters an area effect can touch, so the ones under it are marked. B24: it took the ability's Target Collision Layer, a faction relationship, as a key into a table of old layer numbers (Hostile watched only layer 4, so no NPC was ever marked)
 
 ### void target_mode_trigger_off() {#method-target-mode-trigger-off}
 

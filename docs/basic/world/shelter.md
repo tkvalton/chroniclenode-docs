@@ -60,7 +60,7 @@ A shelter volume does not stop rain. Put the volume where a roof or ceiling alre
 
 ## Asking whether the party is sheltered
 
-The condition **Sheltered** (`ShelteredCondition`, in the general conditions) is met when the camera is inside a shelter that keeps off at least **At least** of the weather (0.5 by default). Set **Sheltered** off for "in the open" (the party is *not* under a roof): a storm quest that waits for the party to come outside, or a camp that can only be made indoors.
+The condition **Sheltered** (`ShelteredCondition`, in the general conditions) is met when the character it is asked about stands inside a shelter that keeps off at least **At least** of the weather (0.5 by default): the subject of the event, the owner of the stat, or the character the condition is checked on; with none of them, the party's lead player. The camera plays no part: a tent with the camera outside it still shelters the character in it. Set **Sheltered** off for "in the open" (the party is *not* under a roof): a storm quest that waits for the party to come outside, or a camp that can only be made indoors.
 
 ## For developers
 

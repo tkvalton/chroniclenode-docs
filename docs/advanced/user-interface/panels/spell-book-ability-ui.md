@@ -4,13 +4,14 @@
 
 **Inherits:** `MarginContainer`
 
-One ability in the spellbook: its icon and name. It asks for the tooltip on hover (`ability_tooltip_requested`) and for a drag onto the action bar (`ability_drag_requested`).
+One ability in the spellbook: its icon and name. It asks for the tooltip on hover (`ability_tooltip_requested`) and for a drag onto the action bar (`ability_drag_requested`). A short click uses the ability the way the action bar does (PlayerController.use_ability_from_interface).
 
 ## Variables
 
 | | | |
 |---|---|---|
 | `AbilityInstance` | [current_ability](#var-current-ability) |  |
+| `PlayerController` | [player_controller](#var-player-controller) |  |
 | `bool` | [is_mouse_held](#var-is-mouse-held) | `false` |
 | `float` | [press_start_time](#var-press-start-time) | `0.0` |
 | `float` | [long_press_duration](#var-long-press-duration) | `0.1` |
@@ -38,6 +39,10 @@ Asks the interface to start dragging an ability (onto the action bar).
 ### AbilityInstance current_ability {#var-current-ability}
 
 The ability on this slot
+
+### PlayerController player_controller {#var-player-controller}
+
+The controller of the player: a click uses the ability through it, as a click on the action bar does (set by the ability panel)
 
 ### bool is_mouse_held = false {#var-is-mouse-held}
 

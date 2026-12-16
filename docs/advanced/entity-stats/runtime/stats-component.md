@@ -20,7 +20,7 @@ Every Entity owns one (`entity.components.stats()`), built from a StatsData. It 
 | `Array[EffectInstance]` | [active_redirection_effects](#var-active-redirection-effects) | `[]` |
 | `Array[PoolInstance]` | [health_pools](#var-health-pools) | `[]` |
 | `Dictionary` | [resource_pools](#var-resource-pools) | `{}` |
-| `Dictionary:` | [core_stats](#var-core-stats) |  |
+| `Dictionary` | [core_stats](#var-core-stats) |  |
 | `ImmunityComponent` | [immunity_component](#var-immunity-component) |  |
 | `StatusEffectComponent` | [status_effect_component](#var-status-effect-component) |  |
 | `int` | [master_pool_id](#var-master-pool-id) | `0` |
@@ -142,11 +142,11 @@ Emitted when a pool goes up from zero.
 
 Emitted when the master pool (health) reaches zero: the entity dies.
 
-### damage_incoming( damage_amount: float, damage_type: int, damage_source: Entity, effect: EffectInstance ) {#signal-damage-incoming}
+### damage_incoming( damage_amount: float, damage_type: int, damage_source: Variant, effect: EffectInstance ) {#signal-damage-incoming}
 
-Combat signals
+Combat signals (the source of a hit or a heal is whoever or whatever dealt it: an entity, a trap, the effects of the environment, or null)
 
-### damage_taken( damage_amount: float, damage_source: Entity, effect: EffectInstance, damage_type: int ) {#signal-damage-taken}
+### damage_taken( damage_amount: float, damage_source: Variant, effect: EffectInstance, damage_type: int ) {#signal-damage-taken}
 
 Emitted when the entity takes damage: the amount, the source, the effect and the damage type.
 
@@ -154,7 +154,7 @@ Emitted when the entity takes damage: the amount, the source, the effect and the
 
 Protective pool absorption (shields, barriers)
 
-### healing_applied( pool_id: int, amount: float, healing_source: Entity, effect: EffectInstance ) {#signal-healing-applied}
+### healing_applied( pool_id: int, amount: float, healing_source: Variant, effect: EffectInstance ) {#signal-healing-applied}
 
 Healing signals
 
@@ -203,7 +203,7 @@ The options of core stats: movement speed, attack speed, global cooldown duratio
 
 ### CombatManager combat_manager {#var-combat-manager}
 
-========== CORE PROPERTIES ==========
+*No description yet.*
 
 ### ChronoManager chrono_manager {#var-chrono-manager}
 
@@ -225,7 +225,7 @@ Pool systems
 
 The resource pools of the entity, by pool id.
 
-### Dictionary: core_stats {#var-core-stats}
+### Dictionary core_stats {#var-core-stats}
 
 The totals of all core stats (read-only snapshot)
 
@@ -259,7 +259,7 @@ The level growth and level-scaled formulas read (set by set_level; level 1 until
 
 ### Array[int] multiplier_stats = []  # Cache of multiplier stat names {#var-multiplier-stats}
 
-========== MULTIPLIER TRACKING ==========
+*No description yet.*
 
 ### Dictionary multiplier_bonuses =  {#var-multiplier-bonuses}
 

@@ -31,6 +31,7 @@ Subclasses implement different combat behaviors:
 |---|---|
 | `void` | [setup](#method-setup)( `system_hub: GameHost.SystemHub, entity_ref: Entity, script: ModularCombatScript` ) |
 | `bool` | [execute](#method-execute)( `delta: float` ) |
+| `void` | [end_combat](#method-end-combat)() |
 | `Dictionary` | [to_save_data](#method-to-save-data)() |
 | `void` | [from_save_data](#method-from-save-data)( `save_data: Dictionary` ) |
 | `void` | [cleanup](#method-cleanup)() |
@@ -58,6 +59,10 @@ Initialize the attack logic with entity and combat script references
 ### bool execute( delta: float ) {#method-execute}
 
 Called every frame when in ATTACKING state to decide what action to take Returns true if an action was executed, false if nothing was done If this returns false, the combat script will attempt a basic attack (if auto_basic_attack enabled)
+
+### void end_combat() {#method-end-combat}
+
+The fight is over (the entity left combat: a wipe, a leash, a death): the next fight starts the logic from its beginning. Override in subclasses that keep a state through a fight (a timeline)
 
 ### Dictionary to_save_data() {#method-to-save-data}
 

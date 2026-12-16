@@ -31,6 +31,7 @@
 | `void` | [clear_selection](#method-clear-selection)() |
 | `Entity` | [get_current_player](#method-get-current-player)() |
 | `Array[Entity]` | [get_selected_units](#method-get-selected-units)() |
+| `void` | [use_ability_from_interface](#method-use-ability-from-interface)( `ability: AbilityInstance` ) |
 | `bool` | [is_gameplay_input_off](#method-is-gameplay-input-off)() |
 | `void` | [handle_action_bar_button_click](#method-handle-action-bar-button-click)( `slot_number: int` ) |
 | `bool` | [start_ability_targeting](#method-start-ability-targeting)( `ability: AbilityInstance, initiator: Variant = null` ) |
@@ -123,6 +124,10 @@ The player the controller logic controls now.
 
 The entities the player has selected.
 
+### void use_ability_from_interface( ability: AbilityInstance ) {#method-use-ability-from-interface}
+
+Uses an ability clicked in a window (the spell book) the way a click on the action bar does: the same checks, the targeting of an ability that needs a click, the global cooldown (N30). Only an ability of the character in control, and nothing while gameplay input is off
+
 ### bool is_gameplay_input_off() {#method-is-gameplay-input-off}
 
 Is gameplay input off now (the menu, a popup or a window that stops time, a popup that blocks input)? For a click on the HUD, which does not come through the InputManager
@@ -137,7 +142,7 @@ Starts the picking of a target for an ability. False when the logic cannot.
 
 ### void create_new_radius_marker( user: Entity, is_marker_friendly: bool, marker_range: float ) {#method-create-new-radius-marker}
 
-Create radius marker for an entity
+Create radius marker for an entity: a ring round it at the ability's range, while the ability is aimed (B25: it was never drawn)
 
 ### Dictionary get_mouse_collision_info() {#method-get-mouse-collision-info}
 

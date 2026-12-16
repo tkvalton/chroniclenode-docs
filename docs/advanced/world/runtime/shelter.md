@@ -36,5 +36,5 @@ The position of the camera of the game (null when there is none)
 
 ### float amount_at_camera() {#method-amount-at-camera}
 
-How sheltered the camera of the game is now (0 in the open): what the screen look and the condition Is sheltered use
+How sheltered the camera of the game is now (0 in the open): what the screen look uses. The condition Is sheltered asks about a character (amount_at its place), not the camera (N12)
 

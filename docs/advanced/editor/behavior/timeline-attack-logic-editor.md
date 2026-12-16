@@ -12,6 +12,7 @@ Editor for managing TimelineAttackLogic - scripted sequence of actions at specif
 |---|---|---|
 | `ConfirmationDialog` | [time_input_dialog](#var-time-input-dialog) |  |
 | `SpinBox` | [time_input_field](#var-time-input-field) |  |
+| `SpinBox` | [retry_field](#var-retry-field) |  |
 | `TimelineAttackLogic` | [current_logic](#var-current-logic) |  |
 
 ## Methods
@@ -30,6 +31,10 @@ Editor for managing TimelineAttackLogic - scripted sequence of actions at specif
 ### SpinBox time_input_field {#var-time-input-field}
 
 *No description yet.*
+
+### SpinBox retry_field {#var-retry-field}
+
+Retry for: how long an entry that cannot go off is tried again (made in code, next to the loop check)
 
 ### TimelineAttackLogic current_logic {#var-current-logic}
 

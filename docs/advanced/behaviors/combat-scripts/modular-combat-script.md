@@ -36,6 +36,7 @@ The combat script owns and manages all action states, making decisions about whe
 | `Dictionary` | [action_states](#var-action-states) | `{}` |
 | `float` | [basic_attack_timer](#var-basic-attack-timer) | `0.0` |
 | `bool` | [executing_action](#var-executing-action) | `false` |
+| `Array` | [fight_adds](#var-fight-adds) | `[]` |
 
 ## Methods
 
@@ -45,6 +46,7 @@ The combat script owns and manages all action states, making decisions about whe
 | `void` | [set_encounter](#method-set-encounter)( `encounter: CombatSession` ) |
 | `void` | [start_combat](#method-start-combat)() |
 | `void` | [end_combat](#method-end-combat)() |
+| `void` | [add_fight_add](#method-add-fight-add)( `add: NPC` ) |
 | `void` | [process_combat](#method-process-combat)( `delta: float` ) |
 | `void` | [change_state](#method-change-state)( `state_name: ActionStateName, from_death: bool = false` ) |
 | `ActionStateName` | [get_current_state_name](#method-get-current-state-name)() |
@@ -159,6 +161,10 @@ Timer for basic attack intervals
 
 Whether we're currently executing an action
 
+### Array fight_adds = [] {#var-fight-adds}
+
+The NPCs this entity called into its current fight (see add_fight_add)
+
 ## Method descriptions
 
 ### void setup( system_hub: GameHost.SystemHub, entity_ref: Entity ) {#method-setup}
@@ -175,7 +181,11 @@ Starts the script: the phase system is told and the script is enabled.
 
 ### void end_combat() {#method-end-combat}
 
-Ends the combat part of the script: the entity left combat. A boss goes back to its first phase for its next fight. (Whether the script runs stays as it is: a companion waiting in the reserve stays off)
+Ends the combat part of the script: the entity left combat. A boss goes back to its first phase for its next fight, its attack logic starts again (a timeline at its first entry), and the adds it called go when it left the fight alive (a wipe, a leash). (Whether the script runs stays as it is: a companion waiting in the reserve stays off)
+
+### void add_fight_add( add: NPC ) {#method-add-fight-add}
+
+Remembers an NPC this entity called into its fight (a Spawn NPC action with Remove when the fight ends): it goes when the fight ends with this entity alive
 
 ### void process_combat( delta: float ) {#method-process-combat}
 

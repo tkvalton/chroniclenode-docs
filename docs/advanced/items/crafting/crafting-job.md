@@ -12,6 +12,7 @@ Represents an active crafting operation with progress tracking Uses a single com
 |---|---|---|
 | `CraftingRecipeDefinition` | [recipe](#var-recipe) | `null` |
 | `Entity` | [crafter](#var-crafter) | `null` |
+| `int` | [crafter_id](#var-crafter-id) | `-1` |
 | `CraftSchoolInstance` | [craft_school_instance](#var-craft-school-instance) | `null` |
 | `int` | [quantity](#var-quantity) | `1` |
 | `float` | [duration_per_item](#var-duration-per-item) | `1.0` |
@@ -61,6 +62,10 @@ The recipe being crafted
 ### Entity crafter = null {#var-crafter}
 
 The entity doing the crafting
+
+### int crafter_id = -1 {#var-crafter-id}
+
+The unique id of the crafter (a character's own id; -1 for an entity that has none): who the job is for, also once the crafter is gone
 
 ### CraftSchoolInstance craft_school_instance = null {#var-craft-school-instance}
 

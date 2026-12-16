@@ -35,7 +35,7 @@ id of the pet to call ability use
 
 ### void specific_effect_logic( effect_instance: EffectInstance ) {#method-specific-effect-logic}
 
-Applies the specific logic for this effect, commanding the pet to use an ability
+Applies the specific logic for this effect, commanding the pet to use an ability. The pet turns to the command's target and uses the ability on it (N85: it used it on the owner's selected target). A point of the ground is faced; the pet's target stays as it was
 
 ### String get_editor_description() {#method-get-editor-description}
 

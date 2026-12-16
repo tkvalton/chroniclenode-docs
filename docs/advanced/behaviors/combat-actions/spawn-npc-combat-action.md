@@ -15,6 +15,7 @@ Spawns an NPC during combat at a specific position
 | `bool` | [use_entity_position](#prop-use-entity-position) | `false` |
 | `Vector3` | [position_offset](#prop-position-offset) | `Vector3.ZERO` |
 | `bool` | [copy_target](#prop-copy-target) | `true` |
+| `bool` | [remove_when_fight_ends](#prop-remove-when-fight-ends) | `true` |
 
 ## Property descriptions
 
@@ -37,4 +38,8 @@ Offset from the chosen position
 ### bool copy_target = true {#prop-copy-target}
 
 Should spawned NPC target the same entity
+
+### bool remove_when_fight_ends = true {#prop-remove-when-fight-ends}
+
+The spawned NPC belongs to the fight of the one that called it: it is removed when that fight ends with the caller alive (a wipe, a leash). When the caller dies it stays and fights on. Off: it stays in the world whatever happens
 

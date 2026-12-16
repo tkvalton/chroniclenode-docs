@@ -52,15 +52,15 @@ This separation provides:
 
 ## Signals
 
-### damage_taken( amount: float, source: Entity, effect: EffectInstance, damage_type: int ) {#signal-damage-taken}
+### damage_taken( amount: float, source: Variant, effect: EffectInstance, damage_type: int ) {#signal-damage-taken}
 
-Combat signals
+Combat signals. The source of a hit or a heal is whoever or whatever dealt it: an entity, an interactable object (a trap), the effects of the environment, or null (the world)
 
-### damage_incoming( amount: float, damage_type: int, source: Entity, effect: EffectInstance ) {#signal-damage-incoming}
+### damage_incoming( amount: float, damage_type: int, source: Variant, effect: EffectInstance ) {#signal-damage-incoming}
 
 Emitted before damage lands: the amount, the damage type, the source and the effect.
 
-### healing_received( pool_id: int, amount: float, source: Entity, effect: EffectInstance ) {#signal-healing-received}
+### healing_received( pool_id: int, amount: float, source: Variant, effect: EffectInstance ) {#signal-healing-received}
 
 Emitted when a pool is healed: the pool, the amount, the source and the effect.
 
@@ -68,7 +68,7 @@ Emitted when a pool is healed: the pool, the amount, the source and the effect.
 
 Emitted when the entity dies.
 
-### damage_absorbed_by_pool( pool_id: int, amount: float, damage_type: int, source: Entity, effect: EffectInstance ) {#signal-damage-absorbed-by-pool}
+### damage_absorbed_by_pool( pool_id: int, amount: float, damage_type: int, source: Variant, effect: EffectInstance ) {#signal-damage-absorbed-by-pool}
 
 Mitigation signals
 

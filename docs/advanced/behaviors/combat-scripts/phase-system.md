@@ -89,7 +89,7 @@ Start the phase system when combat begins
 
 ### void end_combat() {#method-end-combat}
 
-The fight is over (a wipe, a leash, a death: the entity left combat). The phases go back to how they were before the first fight, so the next fight starts in the first phase and runs its entry actions again. No phase action runs now: the fight ended, no phase changed.
+The fight is over (a wipe, a leash, a death: the entity left combat). The phases go back to how they were before the first fight, so the next fight starts in the first phase and runs its entry actions again, and every phase's attack logic starts again (a timeline at 0:00). No phase action runs now: the fight ended, no phase changed.
 
 ### void check_phase_transition( delta: float ) {#method-check-phase-transition}
 

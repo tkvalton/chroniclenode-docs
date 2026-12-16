@@ -14,6 +14,8 @@ Key features:
 - Allows dynamic resizing of the marker
 - Integrates with the PartyManager for marker reset functionality
 
+While an ability with a marker is aimed, the player controller shows it as a ring round the caster at the ability's maximum range (show_round), drawn with the Gameplay Config's Max Distance Circle Marker texture; it follows the caster and is hidden when the aim ends (remove). Only a look: the ability works the same without it.
+
 ## Variables
 
 | | | |
@@ -26,6 +28,7 @@ Key features:
 |---|---|
 | `void` | [set_colour](#method-set-colour)( `is_marker_friendly: bool` ) |
 | `void` | [set_decal_size](#method-set-decal-size)( `x: float, z: float` ) |
+| `void` | [show_round](#method-show-round)( `entity: Node3D, range_radius: float` ) |
 | `void` | [remove](#method-remove)() |
 
 ## Variable descriptions
@@ -43,6 +46,10 @@ Sets the color of the marker based on is_marker_friendly friendly = green, hosti
 ### void set_decal_size( x: float, z: float ) {#method-set-decal-size}
 
 Sets the size of the decal (marker) x: width of the marker z: depth of the marker (usually same as width for circular markers)
+
+### void show_round( entity: Node3D, range_radius: float ) {#method-show-round}
+
+Shows the ring round an entity at a range (metres; the texture spans the circle's width). Nothing is shown when the range is 0 or less (no limit), or when the Gameplay Config has no Max Distance Circle Marker texture (clearing it turns the ring off)
 
 ### void remove() {#method-remove}
 

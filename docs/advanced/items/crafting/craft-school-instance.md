@@ -55,6 +55,7 @@ Runtime instance of a craft school for a specific entity Contains learned recipe
 | `float` | [get_skill_progress_percentage](#method-get-skill-progress-percentage)() |
 | `Array[CraftingJob]` | [start_craft](#method-start-craft)( `recipe: CraftingRecipeDefinition, crafter: Entity, quantity: int = 1` ) |
 | `bool` | [cancel_craft](#method-cancel-craft)() |
+| `int` | [cancel_jobs_of](#method-cancel-jobs-of)( `crafter: Entity` ) |
 | `bool` | [cancel_current_craft](#method-cancel-current-craft)() |
 | `bool` | [clear_queue](#method-clear-queue)() |
 | `int` | [get_total_craft_count](#method-get-total-craft-count)() |
@@ -263,6 +264,10 @@ Start crafting a recipe with queue support If quantity &gt; 1, creates multiple 
 ### bool cancel_craft() {#method-cancel-craft}
 
 Cancel active craft and clear queue. Every job gives back what it took (see _refund_job)
+
+### int cancel_jobs_of( crafter: Entity ) {#method-cancel-jobs-of}
+
+Cancels every job of a crafter (running or waiting): each gives back what it took to that crafter, while they still exist. The next job of another crafter starts. Gives how many jobs went
 
 ### bool cancel_current_craft() {#method-cancel-current-craft}
 

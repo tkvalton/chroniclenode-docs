@@ -11,7 +11,7 @@ Unified interactable object class - uses InteractableDefinition + Interactions A
 | | | |
 |---|---|---|
 | `UniqueInteractableData` | [unique_data](#prop-unique-data) |  |
-| `InteractableDefinition :` | [definition](#prop-definition) |  |
+| `InteractableDefinition` | [definition](#prop-definition) |  |
 
 ## Variables
 
@@ -19,7 +19,7 @@ Unified interactable object class - uses InteractableDefinition + Interactions A
 |---|---|---|
 | `int` | [map_marker_type](#var-map-marker-type) | `-1` |
 | `StringName` | [map_icon_override](#var-map-icon-override) | `&""` |
-| `String:` | [display_name](#var-display-name) |  |
+| `String` | [display_name](#var-display-name) |  |
 | `bool` | [is_initialized](#var-is-initialized) | `false` |
 | `Node3D` | [editor_visual](#var-editor-visual) |  |
 | `int` | [locked_by_item_id](#var-locked-by-item-id) | `-1` |
@@ -143,7 +143,7 @@ Emitted when the object is locked.
 
 Emitted when the object is unlocked.
 
-### object_damaged( damage_amount: int, damage_source: Entity ) {#signal-object-damaged}
+### object_damaged( damage_amount: int, damage_source: Variant ) {#signal-object-damaged}
 
 Emitted when the object is damaged (an object with stats can be hit).
 
@@ -177,7 +177,7 @@ Emitted when the health of the object changes, with the new health.
 
 The record of this object in the world (a placed object): its overrides, state and position.
 
-### InteractableDefinition : definition {#prop-definition}
+### InteractableDefinition definition {#prop-definition}
 
 What kind of object this is: the interactable definition it was made from.
 
@@ -191,7 +191,7 @@ The kind of mark the object has on the maps, set by code (set_map_marker_icon; -
 
 The Map icon given by the spawner that made the object (empty = none)
 
-### String: display_name {#var-display-name}
+### String display_name {#var-display-name}
 
 The name of the object: the one of its placed object or of its definition, when it is asked for (so it follows the language of the player); a name set by hand stays
 

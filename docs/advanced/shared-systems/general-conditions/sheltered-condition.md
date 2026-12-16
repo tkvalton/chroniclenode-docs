@@ -4,7 +4,7 @@
 
 **Inherits:** [Condition](/advanced/shared-systems/condition-bases/condition) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-Checks whether the party's view is inside a shelter (a ShelterVolume): "the party is under a roof" lets a camp be made, "the party is in the open" starts a storm quest. The shelter is the one at the camera, the same one that weakens the weather on the screen. See docs: World &gt; Shelter.
+Checks whether a character is inside a shelter (a ShelterVolume): "the character is under a roof" lets a camp be made, "the character is in the open" starts a storm quest. The character is the one the condition is asked about, at its own place: the entity it is checked against (in an event what its trigger is about, on a stat effect its owner), else the lead player (in a single-player game the one in control). Not the camera: a tent with the camera outside is a shelter (N12). See docs: World &gt; Shelter.
 
 ## Properties
 
@@ -17,7 +17,8 @@ Checks whether the party's view is inside a shelter (a ShelterVolume): "the part
 
 | | |
 |---|---|
-| `bool` | [evaluate](#method-evaluate)( `_argument: Variant = null` ) |
+| `bool` | [evaluate](#method-evaluate)( `argument: Variant = null` ) |
+| `Entity` | [get_subject](#method-get-subject)( `argument: Variant = null` ) |
 | `String` | [get_description](#method-get-description)() |
 | `String` | [get_function_description](#method-get-function-description)() |
 | `String` | [get_expected_argument_type](#method-get-expected-argument-type)() |
@@ -35,9 +36,13 @@ How much of the weather the shelter has to keep off to count (0 to 1): a tent of
 
 ## Method descriptions
 
-### bool evaluate( _argument: Variant = null ) {#method-evaluate}
+### bool evaluate( argument: Variant = null ) {#method-evaluate}
 
 Is the condition met?
+
+### Entity get_subject( argument: Variant = null ) {#method-get-subject}
+
+The character the condition asks about: the entity it is checked against (on a stat effect its owner, in an event what its trigger is about: Event.get_subject), else the lead player of the party. null when there is nobody (in the open)
 
 ### String get_description() {#method-get-description}
 

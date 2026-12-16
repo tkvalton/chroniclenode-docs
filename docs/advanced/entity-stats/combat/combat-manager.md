@@ -38,6 +38,7 @@ Complete combat orchestration system that handles damage calculations, effect po
 | `void` | [cleanup_environmental_effects](#method-cleanup-environmental-effects)() |
 | `void` | [handle_entity_entered_combat](#method-handle-entity-entered-combat)( `entity: Entity` ) |
 | `void` | [handle_entity_left_combat](#method-handle-entity-left-combat)( `entity: Entity` ) |
+| `void` | [join_encounter](#method-join-encounter)( `entity: Entity, encounter: CombatSession` ) |
 | `void` | [handle_unique_encounter_combat_started](#method-handle-unique-encounter-combat-started)( `encounter_node: EncounterGroup, initiating_entity: Entity` ) |
 | `void` | [handle_unique_encounter_combat_ended](#method-handle-unique-encounter-combat-ended)( `encounter_node: EncounterGroup, reason: String` ) |
 | `bool` | [is_entity_in_encounter](#method-is-entity-in-encounter)( `entity: Entity` ) |
@@ -193,6 +194,10 @@ Process entity entering combat - find or create encounter
 ### void handle_entity_left_combat( entity: Entity ) {#method-handle-entity-left-combat}
 
 Process entity leaving combat - remove from encounter
+
+### void join_encounter( entity: Entity, encounter: CombatSession ) {#method-join-encounter}
+
+Puts an entity that is in no fight into one that is going on (an add a boss calls fights in the boss's fight): it is on the side its faction gives it, and goes for one of its enemies there when it was not fighting. An entity in a fight already stays in its own
 
 ### void handle_unique_encounter_combat_started( encounter_node: EncounterGroup, initiating_entity: Entity ) {#method-handle-unique-encounter-combat-started}
 

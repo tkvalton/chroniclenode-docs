@@ -17,6 +17,8 @@ MouseUtility provides centralized functions for handling mouse interaction with 
 | `Vector3` | [get_mouse_world_position](#method-get-mouse-world-position)( `collision_mask: int = 0xFFFFFFFF` ) *static* |
 | `Dictionary` | [get_mouse_collision_info](#method-get-mouse-collision-info)( `collision_mask: int = 0xFFFFFFFF, collide_with_areas: bool = false, collide_with_bodies: bool = true` ) *static* |
 | `Dictionary` | [get_collision_from_screen_position](#method-get-collision-from-screen-position)( `screen_position: Vector2, collision_mask: int = 0xFFFFFFFF, collide_with_areas: bool = false, collide_with_bodies: bool = true` ) *static* |
+| `Dictionary` | [get_ground_at_screen_position](#method-get-ground-at-screen-position)( `screen_position: Vector2` ) *static* |
+| `Dictionary` | [get_ground_under_pointer](#method-get-ground-under-pointer)() *static* |
 | `Dictionary` | [get_terrain_intersection](#method-get-terrain-intersection)( `from: Vector3, normal: Vector3` ) *static* |
 | `Camera3D` | [get_viewport_camera](#method-get-viewport-camera)() *static* |
 | `Viewport` | [get_viewport](#method-get-viewport)() *static* |
@@ -51,6 +53,14 @@ Gets collision information for the mouse cursor position
 ### Dictionary get_collision_from_screen_position( screen_position: Vector2, collision_mask: int = 0xFFFFFFFF, collide_with_areas: bool = false, collide_with_bodies: bool = true ) {#method-get-collision-from-screen-position}
 
 Gets collision information from a specific screen position
+
+### Dictionary get_ground_at_screen_position( screen_position: Vector2 ) {#method-get-ground-at-screen-position}
+
+The ground under a screen position: &#123;&#125; or the hit ("position", "normal", "collider"). Only the ground of the world stops the ray (TerrainService: the world terrain layer, or what the terrain of the world says is ground), so a character or an object on the way does not
+
+### Dictionary get_ground_under_pointer() {#method-get-ground-under-pointer}
+
+The ground under the pointer (see get_ground_at_screen_position)
 
 ### Dictionary get_terrain_intersection( from: Vector3, normal: Vector3 ) {#method-get-terrain-intersection}
 

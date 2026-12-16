@@ -62,6 +62,8 @@ Runtime Mode:
 | `ThreatTableComponent` | [get_threat_table](#method-get-threat-table)() |
 | `Vector3` | [get_spawn_position](#method-get-spawn-position)() |
 | `void` | [reset_to_spawn](#method-reset-to-spawn)() |
+| `void` | [remember_effects_before_fight](#method-remember-effects-before-fight)() |
+| `void` | [recover_after_fight](#method-recover-after-fight)() |
 | `void` | [process_interaction](#method-process-interaction)( `entity: Entity` ) |
 | `void` | [show_interact_prompt](#method-show-interact-prompt)() |
 | `void` | [hide_interact_prompt](#method-hide-interact-prompt)() |
@@ -193,6 +195,14 @@ Get the spawn position for this NPC
 ### void reset_to_spawn() {#method-reset-to-spawn}
 
 Reset NPC to spawn position
+
+### void remember_effects_before_fight() {#method-remember-effects-before-fight}
+
+Its fight starts: what it has now is its own (its passives, a blessing an event gave it); what comes during the fight goes if it leaves the fight alive
+
+### void recover_after_fight() {#method-recover-after-fight}
+
+It left its fight alive (a wipe, a leash, nobody left to fight): it goes back to how it was before the fight, so the next pull starts clean (a health phase of a boss does not fire at once). Its health and every pool that starts full are full and a pool that starts empty (rage) is empty; the effects of the fight are gone (what came during it, and what an enemy put on it before), what it always has comes back (passives, its types, its gear); its threat is cleared. A shield an effect gave is left to that effect. A mount or vehicle that is ridden keeps its wounds. The toolkit has no setting for this: an NPC that leaves its fight alive always recovers
 
 ### void process_interaction( entity: Entity ) {#method-process-interaction}
 
