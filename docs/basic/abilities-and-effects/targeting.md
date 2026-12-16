@@ -50,6 +50,8 @@ A marker is a picture shown on the ground or on the target while the player is c
 | **Marker X**, **Marker Z** | Moves the marker sideways from its location | `0` |
 | **Marker Offset** | An extra offset applied to the marker | `0` |
 
+While an ability with a marker is aimed, a marker at the **Mouse** follows the ground under the pointer and marks the characters under it, and a ring round the user shows the ability's **Max Range** (drawn with the *Max distance circle marker* of the [Gameplay Config](/basic/game-settings/gameplay-config); no ring when that is empty or the range is `0`). Both go away however the aim ends: the ability used, the same key again, Escape, a right click, another key. They are only a look: the ability works the same without them.
+
 ## Settings of one strategy
 
 ### Ally

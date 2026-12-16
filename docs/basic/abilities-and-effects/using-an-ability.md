@@ -78,7 +78,7 @@ The ability keeps going for its **Channel Duration**, and its effects apply duri
 | Field | What it does | Default |
 |---|---|---|
 | **Channel Duration** | Seconds the channel lasts | `2` |
-| **Channel Mode** | **Tick Channel** applies the effects again on every tick. **Active Channel** applies them once at the start and removes them when the channel ends | Tick Channel |
+| **Channel Mode** | **Tick Channel** applies the effects again on every tick. **Active Channel** applies them once at the start and removes them when the channel ends (an effect that ends sooner on its own, it runs out or is dispelled, is let go and the channel goes on to its end) | Tick Channel |
 | **Channel Tick Rate** | Seconds between ticks (Tick Channel only) | `1` |
 | **Cooldown Starts** | The cooldown starts **At Start** of the channel or **At End** of it. The ability cannot be used again during the channel either way | At Start |
 | **Immobile During Cast** | The caster cannot move while channelling | on |

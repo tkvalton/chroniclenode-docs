@@ -347,7 +347,7 @@ The pictures and materials the game uses to show targeting, selection and the ta
 |---|---|---|
 | **Rig markers** | **Hitbox outline texture**, **Selection marker texture**, **Target marker texture** | The marks drawn under or around an entity |
 | **Outline materials** | **Hover outline material** (the entity under the mouse), **Selection outline material** (the selected entity) | The outline of a highlighted entity |
-| **Targeting visuals** | **Max distance circle marker** (the range of an ability), **Attack ribbon material** (the line from the user to the mouse) | Aiming an ability. *The range circle is not used yet* |
+| **Targeting visuals** | **Max distance circle marker** (the range of an ability), **Attack ribbon material** (the line from the user to the mouse) | Aiming an ability: the range circle is a ring round the user, as wide as the ability's Max Range, while an ability with a marker is aimed (none when it is empty) |
 | **Tactical view visuals** | **Path material**, **Destination material** | The line and the marker of a click-to-move path. *Not used yet* |
 | **Target textures** | **Ability target textures**: the pictures an ability can choose for its targeting marker | The ability's targeting marker |
 

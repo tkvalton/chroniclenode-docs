@@ -18,6 +18,10 @@ A fighting entity is always in one **state**. The script chooses which states it
 | **Attacking** | It is in range and fights. This is where the script's **attack logic** runs |
 | **Following** | It follows another entity: a companion behind the player, a pet behind its summoner |
 | **Player command** | It does what the player ordered (move to a point) and then returns to what it was doing |
+
+When an NPC's fight ends and it is still alive (everyone it fought is dead or gone, or it leashed), it **recovers** before the next pull: its health and its resources go back to where they start (full, or empty for one like rage), the effects put on it during the fight (and an enemy's opener) come off, and its threat is cleared. Effects it had from itself, a friend or the world stay. A mount or vehicle that is being ridden keeps its wounds.
+
+The first hit on an NPC that is not yet fighting, from an enemy at any range, puts both of them in the fight at once.
 | **Flee** | It runs away from the one who made it afraid, for as long as the effect lasts |
 | **Disoriented** | It wanders at random where it stands, for as long as the effect lasts |
 | **Incapacitated** | Stunned: no movement and no action, until the effect ends |
@@ -45,7 +49,7 @@ The logic is a small AI. Each kind suits one style of fight.
 |---|---|---|
 | **Simple** | Most enemies | It makes an action for each active ability by itself and cycles through them. Fields: **Min first delay**, **Max first delay** (a random wait before the first action, `2` to `5` s), **Rest after action** (`3` s) |
 | **Priority** | A caster that should use a special ability when something is true | A list of [actions](#combat-actions). Each has a **priority** and **conditions**; the highest-priority action whose conditions hold and that is ready is used. Fields: the **Actions** list, **Min/Max first delay** (`5` to `7` s), **Rest after action** (`0.5` s) |
-| **Timeline** | A scripted boss | The actions run at set times: *0 s fireball, 10 s summon adds, 20 s run to the center*. Fields: **Timeline actions**, **Action times** (one for each action), **Loop timeline** (on) |
+| **Timeline** | A scripted boss | The actions run at set times: *0 s fireball, 10 s summon adds, 20 s run to the center*. Fields: **Timeline actions**, **Action times** (one for each action), **Loop timeline** (on), **Retry for** (`5` s: an action that cannot go off yet, the target out of range or the boss busy, is tried again while the timeline waits for it, and given up after this time; `0` skips it at once). Every fight starts the timeline from the beginning |
 | **Tactical** | An action-RPG enemy that moves around | It manages its distance and picks actions by range. See below |
 | **Companion** | A party member the AI controls | Every 0.6 s it uses the first ready active ability that fits: an enemy ability on the target, an ally ability on the most hurt member below 70 % health. Fields: **Decision interval** (`0.6`), **Heal threshold** (`0.7`). Used by companions by default |
 
@@ -90,7 +94,7 @@ The kinds:
 | **Switch to Enemy**, **Switch to Ally** | Picks another target by criteria: nearest, lowest health, with or without an effect |
 | **Clear Target** | Drops the target and searches again |
 | **Call for Help** | Shouts: allies within a range join the fight, and an optional effect plays |
-| **Spawn NPC** | Spawns a creature at a position or at the caster (adds, reinforcements) |
+| **Spawn NPC** | Spawns a creature at a position or at the caster (adds, reinforcements). It joins the caster's fight on its side. With **Remove when the fight ends** (on) it goes away when the fight ends with the caster alive (a wipe, a leash); when the caster dies it fights on |
 | **Spawn Interactable** | Spawns an [interactable](/basic/entities/interactables) (a totem, a trap) |
 | **Spawn World Effect** | Spawns a ground effect |
 | **Trigger Event** | Triggers an [event](/basic/events-and-quests/events) of the world |
@@ -107,6 +111,8 @@ A **phase system** is a list of **phases**. A boss with three phases is the syst
 | **Phase attack logic** | The attack logic used while the phase is on |
 | **Phase transition** | When the phase ends: a list of [entity conditions](/basic/shared-systems/conditions) (health below 60 %, a time passed, an event) and whether **all** or **any** of them must be true |
 | **On enter actions**, **On exit actions** | Actions run when the phase begins and ends: summon adds, shout, become immune |
+
+When the fight ends (a wipe, a leash, the boss's death) the boss goes back to its first phase, and the next fight runs that phase's on enter actions again.
 
 ## Reactions
 
