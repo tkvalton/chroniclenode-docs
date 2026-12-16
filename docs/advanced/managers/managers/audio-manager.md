@@ -113,6 +113,8 @@ VOLUME CONTROL: Separate volume controls via setters: music_volume_db, ambience_
 | `void` | [clear_combat_layers](#method-clear-combat-layers)() |
 | `bool` | [set_music_state](#method-set-music-state)( `state_name: String, dynamic_id: int = 0` ) |
 | `void` | [set_music_intensity](#method-set-music-intensity)( `value: float, instant: bool = false` ) |
+| `Dictionary` | [event_sound_to_save_data](#method-event-sound-to-save-data)() |
+| `void` | [event_sound_from_save_data](#method-event-sound-from-save-data)( `data: Dictionary` ) |
 | `bool` | [play_stinger](#method-play-stinger)( `stinger_name: String, dynamic_id: int = 0` ) |
 | `void` | [combat_music_start](#method-combat-music-start)() |
 | `void` | [combat_music_end](#method-combat-music-end)() |
@@ -459,6 +461,14 @@ Changes the state of the Dynamic Music that plays (an event, a boss phase). With
 ### void set_music_intensity( value: float, instant: bool = false ) {#method-set-music-intensity}
 
 The intensity (0 to 1) of the Dynamic Music that plays: the layers whose "from intensity" is at most this play
+
+### Dictionary event_sound_to_save_data() {#method-event-sound-to-save-data}
+
+What events set for the sound, through a save (finding S18 of the save audit): the event layer (the music and ambience an event plays) and the state and intensity of the Dynamic Music that plays. Empty when there is nothing
+
+### void event_sound_from_save_data( data: Dictionary ) {#method-event-sound-from-save-data}
+
+Puts back what event_sound_to_save_data saved (after the world and its sound are loaded): the event layer plays at once, and the Dynamic Music that plays takes its saved state and intensity when it is the same music
 
 ### bool play_stinger( stinger_name: String, dynamic_id: int = 0 ) {#method-play-stinger}
 

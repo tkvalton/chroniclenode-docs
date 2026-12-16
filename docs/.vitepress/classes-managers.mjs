@@ -206,6 +206,11 @@ export const groups = [
         "name": "ViewDistance",
         "base": "RefCounted",
         "file": "runtime_classes/utility/view_distance.gd"
+      },
+      {
+        "name": "WorldChanges",
+        "base": "RefCounted",
+        "file": "runtime_classes/utility/world_changes.gd"
       }
     ]
   },

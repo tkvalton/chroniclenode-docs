@@ -218,9 +218,9 @@ Restore weather from saved data
 
 ### Dictionary to_save_data() {#method-to-save-data}
 
-Save weather state (minimal - weather resets on world entry)
+What events set for the weather of the world the party is in (finding S18 of the save audit): the weather of the world (`world`), the weather of zones (`zones`: [zone id, weather]) and the intensity scale. The weather a table picked is not saved (a world entered picks again), and nothing is saved of a world the party left: a new world starts with its own weather. Empty when no event changed anything
 
 ### void from_save_data( save_data: Dictionary ) {#method-from-save-data}
 
-Load weather state (minimal - weather resets on world entry)
+Puts back what to_save_data saved, after the world is loaded, and shows it at once
 

@@ -19,6 +19,8 @@ Who decides what music and ambience play: layers lie one over the other, and the
 | `void` | [set_layer](#method-set-layer)( `layer: Layer, music_tracks: PackedStringArray, ambience_tracks: PackedStringArray, music_db: float = 0.0, ambience_db: float = 0.0, loop: bool = true` ) |
 | `void` | [set_channel](#method-set-channel)( `layer: Layer, channel: StringName, tracks: PackedStringArray, volume_db: float = 0.0, loop: bool = true` ) |
 | `void` | [set_source](#method-set-source)( `layer: Layer, channel: StringName, source: SoundSource` ) |
+| `Dictionary` | [layer_to_save_data](#method-layer-to-save-data)( `layer: Layer` ) |
+| `void` | [layer_from_save_data](#method-layer-from-save-data)( `layer: Layer, data: Dictionary` ) |
 | `void` | [clear_layer](#method-clear-layer)( `layer: Layer` ) |
 | `void` | [clear_channel](#method-clear-channel)( `layer: Layer, channel: StringName` ) |
 | `void` | [clear](#method-clear)() |
@@ -66,6 +68,14 @@ Sets one channel of a layer from track paths and leaves the other as it is. `loo
 ### void set_source( layer: Layer, channel: StringName, source: SoundSource ) {#method-set-source}
 
 Sets one channel of a layer to a sound source (a track with its options, or an album). A source that says nothing takes the channel of the layer off
+
+### Dictionary layer_to_save_data( layer: Layer ) {#method-layer-to-save-data}
+
+One layer through a save (the event layer: finding S18 of the save audit): its tracks, volumes, loops and sources. Empty when the layer is not set
+
+### void layer_from_save_data( layer: Layer, data: Dictionary ) {#method-layer-from-save-data}
+
+Puts a saved layer back (an empty one takes the layer off)
 
 ### void clear_layer( layer: Layer ) {#method-clear-layer}
 

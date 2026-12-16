@@ -27,7 +27,8 @@ One file, in three parts. Each part has a version number of its own:
     "faction_manager":  { reputation },
     "crafting_manager": { the crafting of the party },
     "skill_holders":    [ skill trees and points of the professions and factions of the party ],
-    "random_styles":    { bad-luck streaks of placed NPCs and of no one in particular, by holder and user }
+    "random_styles":    { bad-luck streaks of placed NPCs and of no one in particular, by holder and user },
+    "world_changes":    { what events set in the world the party is in: weather, event sky and environment, a sun, event sound }
   },
   "characters": {
     "5185778092470686": {
@@ -104,9 +105,20 @@ Loading is split into phases because objects depend on each other: NPCs need pla
 | **3. World** | `TransitionManager` | The saved world id is read (`get_world_id_from_save`) and the world scene is loaded, which registers its placed objects |
 | **4. World objects** | `restore_all_state_from_save` | `ObjectRegistry.from_save_data`: placed NPCs and objects take their saved state, those the save knew and does not have are removed (one placed after the save stays), dynamic ones are spawned again, encounters take theirs |
 | **5. Players' state** | same | `Player.from_save_data` for each member, from the part of its id with its place put back: now every possible originator and target exists |
-| **6. The rest** | same | `CombatManager.load_data` (needs all originators), `EventManager.from_save_data` (which first resets everything to a new game and then puts the save on top), `CraftingManager.from_save_data` and the skill holders, put together from the world part and the characters' parts. A holder's trees give their rewards to their own character (the one in control for the party's holder). Then each member's action bar is settled (`Player.settle_action_bar_after_load`): a slot whose ability a tree gave back has it again, one whose ability did not come back is empty, and an item slot holds the item as it is in the bag now (with the party's shared bag every member puts the bag back in turn) |
+| **6. The rest** | same | `CombatManager.load_data` (needs all originators), `EventManager.from_save_data` (which first resets everything to a new game and then puts the save on top), `CraftingManager.from_save_data` and the skill holders, put together from the world part and the characters' parts. A holder's trees give their rewards to their own character (the one in control for the party's holder). Then each member's action bar is settled (`Player.settle_action_bar_after_load`): a slot whose ability a tree gave back has it again, one whose ability did not come back is empty, and an item slot holds the item as it is in the bag now (with the party's shared bag every member puts the bag back in turn). Last, what events set in the world comes back at once (`WorldChanges.restore`, see below) |
 
 `SaveLoadUtil.load_game` runs all six in one call. It is the older path and the Transition Manager uses the split version.
+
+### What events changed in the world
+
+An event runs its steps once: a step it already did does not run again after a load (an event that was running goes on from the step it was on). So what events set in the world the party is in is kept in its own section, `world_changes` (`WorldChanges.save` and `WorldChanges.restore`):
+
+- `weather`: the weather an event set for the world and for zones, and the intensity scale ([`WeatherSystem.to_save_data`](/advanced/world/runtime/weather-system)). A weather that a weather table picked is not kept: the world picks again
+- `look`: the sky and the environment of the event layer, and for each the seconds a held one still holds (`LookLayers.to_save_data`)
+- `sun`: a sun setup an event set, when it is not the world's own
+- `sound`: the music and ambience an event plays (the event layer of [`SoundLayers`](/advanced/managers/managers/sound-layers)), and the state and intensity of the Dynamic Music that plays ([`AudioManager.event_sound_to_save_data`](/advanced/managers/managers/audio-manager))
+
+They belong to the world the party is in: a new game and the next world start without them, as in play. A config made in the editor is saved by its file, one made in code by its values ([`SaveValues.encode_resource`](/advanced/managers/utilities/save-values)). Not kept yet: a screen look, ground levels an event holds, looping effects an event made, and a time slowdown an event holds.
 
 ### After a load
 

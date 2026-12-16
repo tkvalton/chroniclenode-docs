@@ -91,6 +91,7 @@ Not managers, but used the same way from anywhere: the [`Database`](/advanced/da
 | [SpeechDelivery](/advanced/managers/utilities/speech-delivery) | Delivers a line (SpeechLine) or an emote of the library (EmoteDefinition): the speaker plays the animation and the sound, and the players who are in the audience read the line in the chat. |
 | [SpeechLanguage](/advanced/managers/utilities/speech-language) | The languages of the game world (Common, Orcish, Elvish): a language is a **proficiency** with levels, so the understanding of it grows. |
 | [ViewDistance](/advanced/managers/utilities/view-distance) | The View distance setting of the player (Game Settings &gt; Quality), as a number everything that has a distance of its own can use: the terrain, foliage and props that hide at a distance, the distance the AI of NPCs gets simpler at (when the Gameplay Config says it follows). |
+| [WorldChanges](/advanced/managers/utilities/world-changes) | What events changed in the world the party is in, through a save (finding S18 of the save audit). |
 <!-- /classes -->
 
 ### Combat sessions
