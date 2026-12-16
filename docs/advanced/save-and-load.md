@@ -26,7 +26,8 @@ One file, in three parts. Each part has a version number of its own:
     "event_manager":    { events, the stories (quests, quest lines, variables), what events changed },
     "faction_manager":  { reputation },
     "crafting_manager": { the crafting of the party },
-    "skill_holders":    [ skill trees and points of the professions and factions of the party ]
+    "skill_holders":    [ skill trees and points of the professions and factions of the party ],
+    "random_styles":    { bad-luck streaks of placed NPCs and of no one in particular, by holder and user }
   },
   "characters": {
     "5185778092470686": {
@@ -35,6 +36,7 @@ One file, in three parts. Each part has a version number of its own:
       "crafting":      [ its own crafting, when professions belong to each character ],
       "skill_holders": [ its own profession trees and points, likewise ],
       "events":        { the quests its person tracks, the popups they saw },
+      "random_styles": { its own bad-luck streaks, by holder (RandomStyleStates) },
       "personal":      { map discovery and fog, followed things and waypoints, the wait of free travel, the chat }
     }
   }
@@ -48,6 +50,8 @@ One file, in three parts. Each part has a version number of its own:
 | `characters` | One part per character, by its **permanent id** (made once, when the character is made, and written as text). A part stands on its own: a storage can read or write one character without the rest. `events` is the own lists of the person who plays the character (`EventManager.get_character_save_data`). `personal` is the data of the person at the machine that saved: it is in the part of their character (`local_person`), whoever was in control |
 
 Where a character stands is in the world part, not in its own part. The crafting and profession trees go in the world part when professions belong to the party, and in each character's part when they belong to each character (*Gameplay Config > Professions belong to*).
+
+The bad-luck streaks of the [random styles](/advanced/shared-systems/random-styles) (`RandomStyleStates.save_all`) are split the same way: a character's go in its part, those of placed NPCs and of no one in particular in the world part. The markers of placed NPCs and objects on the map are named by their ids, so a followed one is found again after a load.
 
 ### Old saves and newer saves
 

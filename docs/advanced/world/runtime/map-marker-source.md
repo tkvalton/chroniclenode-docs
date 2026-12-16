@@ -91,7 +91,7 @@ Lets go of one signal connected with `listen`
 
 ### StringName key_for( thing: Variant, suffix: String = "" ) {#method-key-for}
 
-The key of a marker of this source for a thing (an object, a number or a name)
+The key of a marker of this source for a thing (an object, a number or a name). A placed NPC, a character or a placed object is named by its permanent id, the same after a load, so what the player follows is found again (finding S35 of the save audit); any other object by its instance id
 
 ### MapMarkerInfo add_marker( marker: MapMarkerInfo ) {#method-add-marker}
 

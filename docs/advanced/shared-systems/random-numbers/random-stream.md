@@ -166,7 +166,7 @@ True after seed_all() (until randomize_all())
 
 ### Dictionary save_states() {#method-save-states}
 
-Where every stream is now: &#123;stream name: state&#125;. Give it back to load_states() to roll the same numbers again
+Where every stream is now: &#123;stream name: state, as text&#125;. Give it back to load_states() to roll the same numbers again. The state is written as text: it is a 64-bit number, and a number of JSON would lose its last digits (finding C24 of the save audit)
 
 ### void load_states( states: Dictionary ) {#method-load-states}
 

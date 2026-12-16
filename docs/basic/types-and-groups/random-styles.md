@@ -86,7 +86,7 @@ Under a chance style the field shows the **real average chance**: how often the 
 
 The style is remembered **per user**: each player keeps their own pity count on a loot line, each spawner its own shuffle bag, each NPC its own last bark, each attacker its own crit streak, each zone its own weather bag, each crafter its own skill-up streak. One style can be shared by every line of the game and nobody's luck leaks into anyone else's.
 
-The counts are not saved with the game: after loading, every pity timer starts again.
+The counts are saved with the game: after loading, each character's pity count on a loot line is where it was, and so is each placed NPC's. A character's counts go with the character (its part of the save). A new game starts every count again, and so does loading a save made before the counts were saved. Counts of things that are made again each session (a spawned NPC, a projectile) start again after a load.
 
 ## Presets
 

@@ -66,13 +66,13 @@ func roll(rng: RandomNumberGenerator = null) -> int:
 
 ```gdscript
 RandomStream.seed_all(1234)                       # every stream, now and later, from one number
-var saved: Dictionary = RandomStream.save_states()   # {"combat": state, "loot": state, ...}
+var saved: Dictionary = RandomStream.save_states()   # {"combat": "8684680034543233", ...}: each state as text
 # ... roll ...
 RandomStream.load_states(saved)                   # the same rolls again
 RandomStream.randomize_all()                      # back to random
 ```
 
-This is for tests and for a game that wants rolls to repeat (a replay, or the same loot after reloading a save). ChronicleNode's save files do not store the states: add `save_states()` to your own save data if you want that.
+This is for tests and for a game that wants rolls to repeat (a replay, or the same loot after reloading a save). ChronicleNode's save files do not store the states: add `save_states()` to your own save data if you want that. The states are written as text, because a JSON number would lose their last digits; `load_states` reads text or numbers.
 
 Only give `load_states` (or `state`) values that came from `save_states` (or `state`): Godot's generator needs a state it made itself. Seed with `seed_all` for a number of your own.
 

@@ -32,7 +32,9 @@ A style keeps nothing: one preset can be used by every proc of the game. A style
 | `AudioComponent` (voices) | one state per call | the entity |
 | `Spawner` | the spawner node | the spawner |
 
-`RandomStyleStates.user_key(user)` is an object's instance id, a text itself, a number as `#n`, `""` for none. The states are not saved with the game.
+`RandomStyleStates.user_key(user)` is the same in every session for a character (`character:<id>`), a placed NPC (`npc:<id>`) and a resource of the project (its database class and id, or its path); any other object is its instance id; a text is itself, a number `#n`, `""` for none.
+
+**Saved with the game.** A holder makes its states with itself and the name of the field: `var _pick_states := RandomStyleStates.new(self, "pick")`. Its key (`save_key()`) is the class, id and field of a database resource (`LootTable#7741/pick`) or the path of another resource and the field. The states of one key are kept in one place, so a holder made again, or a copy of it, has the same streaks. `RandomStyleStates.save_all()` gives every streak of a user whose key is text; the save puts a character's in the character's part and the others in the world part (see [Save and load](/advanced/save-and-load)). `load_all(saved)` runs first in a load and with `{}` in a new game. States made without a holder (`RandomStyleStates.new()`) are not saved: use that for what should start again each session.
 
 ## Discovery
 
