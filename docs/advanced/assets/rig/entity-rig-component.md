@@ -90,11 +90,11 @@ The node of a point of the model (where a visual effect attaches, where a projec
 
 ### void sync_true_pose() {#method-sync-true-pose}
 
-The game reads the true pose. During a look hold (hold_look) the nodes on the bones (the points, the weapons) sit where the bones are drawn: this puts each of them on the true pose of its bone now (the next drawing puts them back on the drawn pose). Nothing when there is no look hold
+The game reads the true pose. During a look hold (hold_look) the model sits where it is drawn (its body held in place and facing) and the nodes on the bones (the points, the weapons) where the bones are drawn: this puts the model back on the true body and each node on the true pose of its bone now (the next drawing puts them back on the drawn ones). Nothing when there is no look hold
 
 ### void hold_look( scale: float ) {#method-hold-look}
 
-Holds what is drawn of the model (its pose, and the weapons and points on its bones) at `scale`: 0 = it stands still, 1 = it moves as the animation does. The animation, its timers and the true pose go on: only the drawing waits (LookHoldModifier). A second call changes the scale of the same hold
+Holds what is drawn of the model (its pose, its place and facing, and the weapons and points on it) at `scale`: 0 = it stands still, 1 = it moves as the animation and the body do. The animation, its timers, the true pose and the entity's body go on: only the drawing waits (LookHoldModifier). The rig itself (the rings and decals under the entity, effects on its base) stays on the body. A rider or a ridden mount holds only its pose, so the rider stays on its seat. A second call changes the scale of the same hold
 
 ### void let_go_look( at_once: bool = false ) {#method-let-go-look}
 

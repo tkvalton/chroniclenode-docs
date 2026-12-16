@@ -88,7 +88,9 @@ So by default an enemy's critical strike on the player does not freeze the game 
 
 #### Only the look
 
-With *Only the look* the attacker and the target look frozen for a moment: their pose, their weapons and the effects on them stand still on the screen. Nothing else changes. They keep moving, their casts, buffs and cooldowns keep running, and what the game checks (where a shot starts, what a swing hits, what a character can see) uses their real pose. After the hold the pose glides back in a moment.
+With *Only the look* the attacker and the target look frozen for a moment: their pose, where they stand and which way they face, their weapons and the effects on them stand still on the screen. Nothing else changes. Underneath they keep moving and turning, their casts, buffs and cooldowns keep running, and what the game checks (where a shot starts, what a swing hits, what a character can see) uses where they really are and their real pose. After the hold the model glides back to them in a moment.
+
+Their name plates, health bars and selection rings stay with the real character, and so does the camera, so they always show where the fighter really is. A rider, or a mount with a rider, freezes only its pose, so the rider stays in the saddle.
 
 ::: tip Online games
 *Whole world* and *Only the fighters* change the game for everyone, so they are for single-player games. For an online game, pick **Only the look**: a hit-stop there is only a look and never slows the shared fight. (Online it is to show only on the screen of the player who landed the hit. That part comes with the networking.)

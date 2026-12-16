@@ -8,15 +8,16 @@ Holds what is drawn of a model, and never the model itself.
 
 ## Description
 
-It is the look of a hit-stop whose Where is Only the look (multiplayer choice C4). EntityRigComponent.hold_look puts it on the skeleton as its last modifier. Each frame it draws the bones from where they were drawn last, moved by `look_scale` of how far the animation moved them: 0 holds the pose still, 1 moves it with the animation. When the hold lets go, it fades out (its influence goes to 0 over FADE_TIME, so the drawn pose glides back to the true one) and frees itself.
+It is the look of a hit-stop whose Where is Only the look (multiplayer choice C4). EntityRigComponent.hold_look puts it on the skeleton as its last modifier. Each frame it draws the bones from where they were drawn last, moved by `look_scale` of how far the animation moved them: 0 holds the pose still, 1 moves it with the animation. The drawn body is held the same way: the skeleton node (the model, with its meshes, weapons and points) stays where it was drawn, its place and its facing, while the entity's body moves and turns on. When the hold lets go, it fades out (its influence goes to 0 over FADE_TIME, so the drawn pose and body glide back to the true ones) and frees itself.
 
-Godot puts the pose of the animation back on the bones after each drawing, so the animation tree, its timers, the bones and every point the game reads (EntityRigComponent.get_attachment_point_node, sync_true_pose) keep the true pose. A hold changes nothing of the game. See docs/systems/time-scale-plan.md, Built (phase 5: hit-stop extras).
+Godot puts the pose of the animation back on the bones after each drawing, so the animation tree, its timers and the bones keep the true pose. The entity's body, its collision, the rig (its rings and decals) and the nameplate are never moved. What the game reads of the model goes through EntityRigComponent.sync_true_pose, which puts the model back on the true body and pose first (restore_body); the next drawing holds it again. A hold changes nothing of the game. See docs/systems/time-scale-plan.md, Built (phase 5: hit-stop extras).
 
 ## Variables
 
 | | | |
 |---|---|---|
 | `float` | [look_scale](#var-look-scale) | `0.0` |
+| `bool` | [hold_body](#var-hold-body) | `true` |
 
 ## Methods
 
@@ -25,6 +26,7 @@ Godot puts the pose of the animation back on the bones after each drawing, so th
 | `void` | [hold](#method-hold)( `scale: float` ) |
 | `void` | [let_go](#method-let-go)() |
 | `bool` | [is_holding](#method-is-holding)() |
+| `void` | [restore_body](#method-restore-body)() |
 
 ## Constants
 
@@ -35,6 +37,10 @@ Godot puts the pose of the animation back on the bones after each drawing, so th
 ### float look_scale = 0.0 {#var-look-scale}
 
 How fast the drawn pose follows the animation now: 0 = it stands still, 1 = it moves as the animation does
+
+### bool hold_body = true {#var-hold-body}
+
+Is the drawn body held too, its place and facing? EntityRigComponent.hold_look sets it: false for a rider or a ridden mount, whose model stays on its seat (only its pose is held)
 
 ## Method descriptions
 
@@ -49,4 +55,8 @@ Lets go: the drawn pose moves with the animation again and glides back to the tr
 ### bool is_holding() {#method-is-holding}
 
 Does it hold now (false while it fades out)?
+
+### void restore_body() {#method-restore-body}
+
+Puts the model back on the true body now (what the game reads must not depend on a look: EntityRigComponent.sync_true_pose). The next drawing holds it again
 
