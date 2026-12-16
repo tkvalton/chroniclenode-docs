@@ -53,6 +53,10 @@ Key features:
 | `void` | [clear_all_players](#method-clear-all-players)() |
 | `void` | [set_current_player](#method-set-current-player)( `player: Player` ) |
 | `Player` | [get_current_player](#method-get-current-player)() |
+| `Array[Player]` | [get_human_players](#method-get-human-players)() |
+| `Player` | [get_lead_player](#method-get-lead-player)() |
+| `Player` | [get_leader_of](#method-get-leader-of)( `member: Player` ) |
+| `Player` | [get_responsible_player](#method-get-responsible-player)( `unit: Variant` ) |
 | `Node3D` | [get_current_player_target](#method-get-current-player-target)() |
 | `String` | [get_switch_denial](#method-get-switch-denial)( `player: Player` ) |
 | `bool` | [can_switch_to](#method-can-switch-to)( `player: Player` ) |
@@ -92,7 +96,7 @@ Key features:
 
 ### player_added( player: Player, slot_index: int ) {#signal-player-added}
 
----------- Signals ---------- Signal emitted when a new player is added to party
+Signal emitted when a new player is added to party
 
 ### player_removed( player: Player, slot_index: int ) {#signal-player-removed}
 
@@ -153,7 +157,7 @@ Where a recruit ended up
 
 ### int max_party_slots = 4 {#var-max-party-slots}
 
----------- Core Properties ---------- Maximum number of party slots (the size of the active party, from the Gameplay Config)
+Maximum number of party slots (the size of the active party, from the Gameplay Config)
 
 ### Player current_player {#var-current-player}
 
@@ -259,7 +263,23 @@ Set the current player (the one being controlled). This is the raw call (setup, 
 
 ### Player get_current_player() {#method-get-current-player}
 
-Get the current player
+Get the current player: the member this machine controls (for the screen, the camera and the UI). Gameplay asks get_human_players, get_lead_player, get_leader_of or get_responsible_player instead
+
+### Array[Player] get_human_players() {#method-get-human-players}
+
+The members a person controls: the one this machine controls and, in co-op, the other players' characters (Entity.controlled_remotely). In a single-player game only the one in control
+
+### Player get_lead_player() {#method-get-lead-player}
+
+The player a rule falls back on when nobody in particular caused something (an event started by a timer, a quest nobody handed in): the main character when a person controls it, else the first member a person controls. In a single-player game the one in control. null when no person controls a member
+
+### Player get_leader_of( member: Player ) {#method-get-leader-of}
+
+The member a party member goes with: a member a person controls leads itself; an AI companion follows the nearest living member a person controls (in a single-player game the one in control). null when no living member is controlled by a person
+
+### Player get_responsible_player( unit: Variant ) {#method-get-responsible-player}
+
+Who answers for this unit: the member a person controls behind it. A pet or a summoned object answers through its summoner (CombatManager.owner_of_summon), an AI companion through the member it goes with (get_leader_of), a player character outside the party for itself. null for anything else (an NPC, nothing). Rewards and "who set this off" use it
 
 ### Node3D get_current_player_target() {#method-get-current-player-target}
 

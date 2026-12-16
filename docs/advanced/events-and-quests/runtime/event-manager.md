@@ -57,7 +57,7 @@ USAGE:
 | `void` | [setup_all_events](#method-setup-all-events)() |
 | `void` | [reset_for_new_game](#method-reset-for-new-game)() |
 | `bool` | [activate_quest_line](#method-activate-quest-line)( `quest_line_id: int` ) |
-| `bool` | [activate_quest](#method-activate-quest)( `quest_id: int, forced: bool = false` ) |
+| `bool` | [activate_quest](#method-activate-quest)( `quest_id: int, forced: bool = false, by: Player = null` ) |
 | `bool` | [track_quest](#method-track-quest)( `quest_id: int` ) |
 | `bool` | [untrack_quest](#method-untrack-quest)( `quest_id: int` ) |
 | `bool` | [is_quest_tracked](#method-is-quest-tracked)( `quest_id: int` ) |
@@ -222,9 +222,9 @@ Reset all state for new game (keeps resource instances, resets their state)
 
 Activates a quest line by ID, returns true if successful Note: Quest requirements are checked when activating individual quests
 
-### bool activate_quest( quest_id: int, forced: bool = false ) {#method-activate-quest}
+### bool activate_quest( quest_id: int, forced: bool = false, by: Player = null ) {#method-activate-quest}
 
-Activates an individual quest by ID, returns true if successful Checks player requirements before activation Automatically activates parent quest line if quest belongs to one `forced` is for the events (the Start quest action): the event decides, so the requirements, the limit of quests, a cooldown and a quest that was done or failed do not stop it
+Activates an individual quest by ID, returns true if successful Checks player requirements before activation Automatically activates parent quest line if quest belongs to one `forced` is for the events (the Start quest action): the event decides, so the requirements, the limit of quests, a cooldown and a quest that was done or failed do not stop it `by`: the player who takes it (the quest is for them: they pay its hand-in cost and get its rewards; null = the lead player of the party)
 
 ### bool track_quest( quest_id: int ) {#method-track-quest}
 

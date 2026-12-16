@@ -37,9 +37,9 @@ Base class for conditions that evaluate entity state. Can target different entit
 
 The options of entity target: argument entity, argument entity target, current player, any player, all player, summoner, unique id, opponent.
 
-- **ARGUMENT_ENTITY** = `0` - Use the entity passed as argument
+- **ARGUMENT_ENTITY** = `0` - Use the entity passed as argument (in an event: what its trigger is about, Event.get_subject)
 - **ARGUMENT_ENTITY_TARGET** = `1` - Use the argument entity's target
-- **CURRENT_PLAYER** = `2` - Use the current active player
+- **CURRENT_PLAYER** = `2` - The player in question: who set off the event, or the player behind the argument entity; else the lead player (in a single-player game always the one in control)
 - **ANY_PLAYER** = `3` - True when the condition holds for at least one member of the party
 - **ALL_PLAYER** = `4` - True when the condition holds for every member of the party
 - **SUMMONER** = `5` - Use the argument entity's owner

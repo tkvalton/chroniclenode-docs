@@ -78,8 +78,6 @@ Runtime instance of a Conversation resource Keeps the underlying resource immuta
 
 ### conversation_started( starting_chat: ConversationChat ) {#signal-conversation-started}
 
-========== SIGNALS ==========
-
 ### conversation_ended() {#signal-conversation-ended}
 
 Emitted when the conversation ends.

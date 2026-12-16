@@ -21,6 +21,7 @@ A sequence of quests organized into steps that form a complete storyline or miss
 |---|---|---|
 | `int` | [current_step](#var-current-step) | `0` |
 | `QuestLineState` | [state](#var-state) | `QuestLineState.INACTIVE` |
+| `Player` | [acting_player](#var-acting-player) | `null` |
 
 ## Methods
 
@@ -125,6 +126,10 @@ Current active step in the questline
 ### QuestLineState state = QuestLineState.INACTIVE {#var-state}
 
 Current state of the questline
+
+### Player acting_player = null {#var-acting-player}
+
+The player the line is for now: who started it, then who completed its last quest (they get the completion rewards and its actions are for them). null when nobody in particular did. Not saved
 
 ## Method descriptions
 

@@ -67,6 +67,7 @@ Consolidated EntityStateComponent that manages all entity state systems. Uses cl
 | `void` | [command_stop](#method-command-stop)() |
 | `void` | [set_approach_distance](#method-set-approach-distance)( `distance: float` ) |
 | `void` | [handle_player_command_input](#method-handle-player-command-input)() |
+| `Array[Player]` | [get_players_detected](#method-get-players-detected)() |
 | `Dictionary` | [to_save_data](#method-to-save-data)() |
 | `void` | [from_save_data](#method-from-save-data)( `save_data: Dictionary` ) |
 | `void` | [cleanup_timers](#method-cleanup-timers)() |
@@ -255,7 +256,7 @@ Activate player command state
 
 ### bool is_companion() {#method-is-companion}
 
-Is this a party member the player does not control (an AI companion)?
+Is this a party member no person controls (an AI companion)? In co-op the other players' characters are not
 
 ### void refresh_control_state() {#method-refresh-control-state}
 
@@ -320,6 +321,10 @@ Set approach distance
 ### void handle_player_command_input() {#method-handle-player-command-input}
 
 Handle player command input
+
+### Array[Player] get_players_detected() {#method-get-players-detected}
+
+The players inside the player detection area now (a player that left the game is dropped)
 
 ### Dictionary to_save_data() {#method-to-save-data}
 

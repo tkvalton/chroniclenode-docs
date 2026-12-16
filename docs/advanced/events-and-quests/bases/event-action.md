@@ -14,6 +14,7 @@ Base class for all event actions. Actions define behaviors that can be triggered
 |---|---|---|
 | `EventActionState` | [state](#var-state) | `EventActionState.NOT_STARTED` |
 | `GameHost.SystemHub` | [system_hub](#var-system-hub) |  |
+| `Player` | [instigator](#var-instigator) | `null` |
 
 ## Methods
 
@@ -22,6 +23,7 @@ Base class for all event actions. Actions define behaviors that can be triggered
 | `void` | [set_system_hub](#method-set-system-hub)( `p_system_hub: GameHost.SystemHub` ) |
 | `String` | [get_display_name](#method-get-display-name)() |
 | `String` | [get_function_description](#method-get-function-description)() |
+| `Player` | [get_instigator](#method-get-instigator)() |
 | `void` | [start](#method-start)() |
 | `void` | [cleanup](#method-cleanup)() |
 | `void` | [complete](#method-complete)() |
@@ -68,6 +70,10 @@ Current state of the action
 
 GameHost access for action flexability
 
+### Player instigator = null {#var-instigator}
+
+The player who set off what runs this action: given before it starts by its event (Event.get_instigator), its quest or quest line (who took it or handed it in) and by an If or Switch action to the actions inside. null when nobody did. See get_instigator
+
 ## Method descriptions
 
 ### void set_system_hub( p_system_hub: GameHost.SystemHub ) {#method-set-system-hub}
@@ -81,6 +87,10 @@ Return the display name of this Action
 ### String get_function_description() {#method-get-function-description}
 
 Return a description of this action with parameter placeholders
+
+### Player get_instigator() {#method-get-instigator}
+
+The player this action is for when it names no one: who set it off, else the lead player of the party (PartyManager.get_lead_player: in a single-player game the one in control). null without a party
 
 ### void start() {#method-start}
 

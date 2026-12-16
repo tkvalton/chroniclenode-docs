@@ -19,7 +19,7 @@ Main quest resource that handles objectives, rewards, and quest state
 | `Array[Reward]` | [rewards](#prop-rewards) | `[]` |
 | `Array[Requirement]` | [requirements](#prop-requirements) | `[]` |
 | `bool` | [requires_hand_in](#prop-requires-hand-in) | `false` |
-| `String` | [turn_in_text](#prop-turn-in-text) | `"":` |
+| `String` | [turn_in_text](#prop-turn-in-text) | `""` |
 | `SFXSelection` | [accept_voice_line](#prop-accept-voice-line) | `null` |
 | `SFXSelection` | [journal_voice_line](#prop-journal-voice-line) | `null` |
 | `SFXSelection` | [hand_in_voice_line](#prop-hand-in-voice-line) | `null` |
@@ -46,6 +46,7 @@ Main quest resource that handles objectives, rewards, and quest state
 | `float` | [cooldown_end_time](#var-cooldown-end-time) | `0.0` |
 | `ChronoManager` | [chrono_manager](#var-chrono-manager) |  |
 | `GameHost.SystemHub` | [system_hub](#var-system-hub) |  |
+| `Player` | [acting_player](#var-acting-player) | `null` |
 
 ## Methods
 
@@ -54,8 +55,8 @@ Main quest resource that handles objectives, rewards, and quest state
 | `void` | [assign_objective_numbers](#method-assign-objective-numbers)() |
 | `void` | [set_system_hub](#method-set-system-hub)( `p_system_hub: GameHost.SystemHub` ) |
 | `bool` | [can_start](#method-can-start)() |
-| `bool` | [activate](#method-activate)( `forced: bool = false` ) |
-| `bool` | [complete](#method-complete)() |
+| `bool` | [activate](#method-activate)( `forced: bool = false, by: Player = null` ) |
+| `bool` | [complete](#method-complete)( `by: Player = null` ) |
 | `void` | [fail](#method-fail)() |
 | `FailureBehavior` | [get_failure_behavior](#method-get-failure-behavior)() |
 | `bool` | [is_abandonable](#method-is-abandonable)() |
@@ -80,6 +81,7 @@ Main quest resource that handles objectives, rewards, and quest state
 | `int` | [get_remaining_repeats](#method-get-remaining-repeats)() |
 | `bool` | [is_on_cooldown](#method-is-on-cooldown)() |
 | `float` | [get_remaining_cooldown_hours](#method-get-remaining-cooldown-hours)() |
+| `Player` | [get_acting_player](#method-get-acting-player)() |
 | `bool` | [has_hand_in_cost](#method-has-hand-in-cost)() |
 | `String` | [get_hand_in_cost_text](#method-get-hand-in-cost-text)() |
 | `String` | [get_hand_in_blocker](#method-get-hand-in-blocker)( `player: Player = null` ) |
@@ -205,7 +207,7 @@ Requirements the player must meet to accept this quest
 
 If true, quest requires manual hand-in after objectives are complete
 
-### String turn_in_text = "": {#prop-turn-in-text}
+### String turn_in_text = "" {#prop-turn-in-text}
 
 Text displayed by NPC when handing in quest
 
@@ -295,6 +297,10 @@ System Refs
 
 The hub of the game systems.
 
+### Player acting_player = null {#var-acting-player}
+
+The player who took the quest or handed it in last: they pay the hand-in cost and get the rewards, and the quest's actions are for them (N4: in co-op the one who handed it in, not the host). null: the lead player of the party (_get_active_player). Not saved: after a load the lead player
+
 ## Method descriptions
 
 ### void assign_objective_numbers() {#method-assign-objective-numbers}
@@ -309,13 +315,13 @@ Gives the quest, its objectives and its rewards the hub of the game systems.
 
 Can the quest be started now? It must be waiting (not running, not handed in, not on a cooldown); a quest that was done once is only taken again when it is repeatable and has repeats left; a failed one only when failing does not end it for good (see get_failure_behavior)
 
-### bool activate( forced: bool = false ) {#method-activate}
+### bool activate( forced: bool = false, by: Player = null ) {#method-activate}
 
 Activates the quest and its objectives. False when it cannot start (see can_start). `forced` is for an event: the event decides, so a quest that was done, failed for good or is on a cooldown starts again from the beginning (a quest that is running stays as it is: false)
 
-### bool complete() {#method-complete}
+### bool complete( by: Player = null ) {#method-complete}
 
-Marks the quest as completed and grants rewards. False when it did not complete: when the player cannot pay the hand-in cost, or has no room for an item reward, the player is warned and the quest waits (it completes by itself when it is possible, a hand-in quest when it is handed in again)
+Marks the quest as completed and grants rewards. False when it did not complete: when the player cannot pay the hand-in cost, or has no room for an item reward, the player is warned and the quest waits (it completes by itself when it is possible, a hand-in quest when it is handed in again). `by`: the player who hands it in (they pay and are rewarded; null keeps the one who took it)
 
 ### void fail() {#method-fail}
 
@@ -412,6 +418,10 @@ Check if quest is on cooldown
 ### float get_remaining_cooldown_hours() {#method-get-remaining-cooldown-hours}
 
 Get remaining cooldown time in game hours (for duration cooldown)
+
+### Player get_acting_player() {#method-get-acting-player}
+
+The player the quest is for now: who took it or handed it in (acting_player), else the lead player of the party (in a single-player game the one in control). null without a party
 
 ### bool has_hand_in_cost() {#method-has-hand-in-cost}
 

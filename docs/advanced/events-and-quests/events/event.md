@@ -24,6 +24,8 @@ Self-managing event that handles its own trigger evaluation and condition checki
 | `EventState` | [state](#var-state) | `EventState.NOT_STARTED` |
 | `int` | [current_action_index](#var-current-action-index) | `0` |
 | `EventAction` | [current_action](#var-current-action) | `null` |
+| `Dictionary` | [trigger_data](#var-trigger-data) | `{}` |
+| `Player` | [instigator](#var-instigator) | `null` |
 
 ## Methods
 
@@ -35,10 +37,13 @@ Self-managing event that handles its own trigger evaluation and condition checki
 | `bool` | [check_conditions](#method-check-conditions)() |
 | `bool` | [can_trigger](#method-can-trigger)() |
 | `void` | [start](#method-start)() |
+| `Player` | [get_instigator](#method-get-instigator)() |
+| `Entity` | [get_subject](#method-get-subject)() |
+| `Player` | [find_instigator](#method-find-instigator)( `data: Dictionary, hub: GameHost.SystemHub` ) *static* |
 | `void` | [force_complete](#method-force-complete)() |
 | `void` | [fail](#method-fail)() |
 | `void` | [reset](#method-reset)() |
-| `bool` | [force_trigger](#method-force-trigger)() |
+| `bool` | [force_trigger](#method-force-trigger)( `event_data: Dictionary = {}` ) |
 | `bool` | [try_trigger](#method-try-trigger)( `event_data: Dictionary = {}` ) |
 | `String` | [get_action_progress](#method-get-action-progress)() |
 | `EventAction` | [get_current_action](#method-get-current-action)() |
@@ -100,6 +105,10 @@ The states of an event: not started, in progress, completed or failed.
 - **COMPLETED** = `2`
 - **FAILED** = `3`
 
+## Constants
+
+- `Array[String]` **INSTIGATOR_KEYS** = `["instigator", "player", "killer", "source_entity", "damage_source", "healing...` - The keys of the data of a trigger that can name who set an event off, in the order they are asked (find_instigator)
+
 ## Property descriptions
 
 ### bool enabled = true {#prop-enabled}
@@ -140,6 +149,14 @@ The place of the action that runs now.
 
 The action that runs now.
 
+### Dictionary trigger_data =  {#var-trigger-data}
+
+The data of the trigger that started the event this time (empty for an event started by hand without data). Kept while it runs: its conditions and actions read who set it off (get_instigator) and what it is about (get_subject)
+
+### Player instigator = null {#var-instigator}
+
+The player who set the event off this time (find_instigator); null when nobody did (a timer, the weather). Each action is given it
+
 ## Method descriptions
 
 ### void set_system_hub( system_hub: GameHost.SystemHub ) {#method-set-system-hub}
@@ -166,6 +183,18 @@ Check if the event can be triggered
 
 Start the event (conditions already checked)
 
+### Player get_instigator() {#method-get-instigator}
+
+The player who set the event off this time: a member a person controls (an AI companion's deed is its leader's, a pet's its summoner's). null when nobody did (a timer, the weather): an action then falls back on the lead player (EventAction.get_instigator)
+
+### Entity get_subject() {#method-get-subject}
+
+What the trigger that started the event is about: its "entity" (the one that entered, died, was hit), else its "player", else who set it off. An entity condition left on Argument Entity asks about it (N67)
+
+### Player find_instigator( data: Dictionary, hub: GameHost.SystemHub ) {#method-find-instigator}
+
+Who set off an event with this data: the first of INSTIGATOR_KEYS whose value a member a person controls answers for (PartyManager.get_responsible_player: a pet answers through its summoner, an AI companion through the member it goes with). Without a party, a Player itself. null when none does (a timer, an NPC that died of nothing)
+
 ### void force_complete() {#method-force-complete}
 
 Force-complete all actions in the event
@@ -178,9 +207,9 @@ Mark the event as failed
 
 Reset the event to its initial state
 
-### bool force_trigger() {#method-force-trigger}
+### bool force_trigger( event_data: Dictionary = &#123;&#125; ) {#method-force-trigger}
 
-Manually trigger this event (bypasses conditions)
+Manually trigger this event (bypasses conditions). The data says who set it off, as a trigger's would (&#123;"instigator": player&#125;)
 
 ### bool try_trigger( event_data: Dictionary = &#123;&#125; ) {#method-try-trigger}
 

@@ -4,7 +4,15 @@
 
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 
-Holds the player that is in control now (a static variable): `get_current_player` and `set_current_player`.
+Holds the player that is in control now (a static variable): `get_current_player` and `set_current_player`. It is the character this machine shows and controls: for the UI, the camera and the keys. Gameplay never asks it (rules, AI, events, conditions, rewards, quests), because in a co-op game several characters are controlled by a person. There are three questions instead:
+
+## Description
+
+- my character (the screen): get_current_player
+- controlled by a person (the AI): Entity.is_controlled_by_human, PartyManager.get_human_players
+- who caused this (events, rewards): Event.get_instigator, EventAction.get_instigator, PartyManager.get_responsible_player; nobody in
+
+particular: PartyManager.get_lead_player
 
 ## Variables
 

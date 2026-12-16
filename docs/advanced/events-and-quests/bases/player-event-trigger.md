@@ -27,6 +27,7 @@ Base class for triggers that monitor player(s). Child classes should override se
 | `Array[Player]` | [get_target_players](#method-get-target-players)() |
 | `void` | [setup](#method-setup)() |
 | `void` | [cleanup](#method-cleanup)() |
+| `void` | [refresh_players](#method-refresh-players)() |
 | `void` | [setup_player_connection](#method-setup-player-connection)( `player: Player` ) |
 | `void` | [cleanup_player_connection](#method-cleanup-player-connection)( `player: Player` ) |
 | `String` | [get_player_target_description](#method-get-player-target-description)() |
@@ -37,7 +38,7 @@ Base class for triggers that monitor player(s). Child classes should override se
 
 The options of player target: current player, all players, player 1, player 2, player 3, player 4, player 5, player 6, player 7, player 8 ....
 
-- **CURRENT_PLAYER** = `0` - The currently controlled player
+- **CURRENT_PLAYER** = `0` - The players a person controls (in a single-player game the one in control, also after a switch)
 - **ALL_PLAYERS** = `1` - All players in the party
 - **PLAYER_1** = `2` - Player in slot 1
 - **PLAYER_2** = `3` - Player in slot 2
@@ -80,11 +81,15 @@ Get the target players based on selection
 
 ### void setup() {#method-setup}
 
-Set up listeners for all target players
+Set up listeners for all target players. The trigger follows the party: when the player takes over another member or a member joins or leaves, it listens to the players its setting means then (refresh_players; N68)
 
 ### void cleanup() {#method-cleanup}
 
 Clean up listeners for all connected players
+
+### void refresh_players() {#method-refresh-players}
+
+Listens to the players the setting means now: stops listening to those it no longer means (the one in control before a switch, a member that left) and starts with the new ones. A co-op session calls it when a person takes over a character
 
 ### void setup_player_connection( player: Player ) {#method-setup-player-connection}
 

@@ -32,7 +32,7 @@ Base class for actions that target player(s). Child classes should override exec
 
 The options of player target: current player, player 1, player 2, player 3, player 4, player 5, player 6, player 7, player 8, player 9 ....
 
-- **CURRENT_PLAYER** = `0` - The currently controlled player
+- **CURRENT_PLAYER** = `0` - The player who set off the event (else the lead player: in a single-player game the one in control)
 - **PLAYER_1** = `1` - Player in slot 1
 - **PLAYER_2** = `2` - Player in slot 2
 - **PLAYER_3** = `3` - Player in slot 3
@@ -53,7 +53,7 @@ The options of player target: current player, player 1, player 2, player 3, play
 - **PLAYER_18** = `18` - Player in slot 18
 - **PLAYER_19** = `19` - Player in slot 19
 - **PLAYER_20** = `20` - Player in slot 20
-- **ANY_PLAYER** = `21`
+- **ANY_PLAYER** = `21` - One player: the one who set off the event, else the lead player (as Current Player)
 - **ALL_PLAYERS** = `22` - All players in the party
 
 ## Property descriptions
@@ -66,7 +66,7 @@ Target player(s) for this action
 
 ### bool target_matches( hub: GameHost.SystemHub, target: int, player: Player ) {#method-target-matches}
 
-Is this player one the target setting means? (ANY_PLAYER and ALL_PLAYERS: every player; CURRENT_PLAYER: the one in control; PLAYER_1 and up: the player in that slot of the party)
+Is this player one the target setting means? (ANY_PLAYER and ALL_PLAYERS: every player; CURRENT_PLAYER: one a person controls - in a single-player game the one in control; PLAYER_1 and up: the player in that slot of the party)
 
 ### int slot_number_of( hub: GameHost.SystemHub, player: Player ) {#method-slot-number-of}
 

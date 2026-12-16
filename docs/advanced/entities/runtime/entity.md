@@ -13,7 +13,7 @@ Entity is the base class for all characters and creatures in the game world. It 
 | | | |
 |---|---|---|
 | `UniqueEntityData` | [unique_data](#prop-unique-data) |  |
-| `EntityDefinition :` | [definition](#prop-definition) |  |
+| `EntityDefinition` | [definition](#prop-definition) |  |
 
 ## Variables
 
@@ -21,11 +21,11 @@ Entity is the base class for all characters and creatures in the game world. It 
 |---|---|---|
 | `float` | [jump_velocity](#var-jump-velocity) | `4.5` |
 | `bool` | [is_initialized](#var-is-initialized) | `false` |
-| `String:` | [display_name](#var-display-name) |  |
+| `String` | [display_name](#var-display-name) |  |
 | `Variant` | [target](#var-target) |  |
 | `int` | [spawn_level_override](#var-spawn-level-override) | `0` |
-| `int` | [current_level](#var-current-level) | `0:` |
-| `AbilityInstance` | [casting_ability](#var-casting-ability) | `null:` |
+| `int` | [current_level](#var-current-level) | `0` |
+| `AbilityInstance` | [casting_ability](#var-casting-ability) | `null` |
 | `FactionDefinition` | [faction](#var-faction) |  |
 | `Entity` | [last_damage_source](#var-last-damage-source) | `null` |
 | `Dictionary` | [meta_data](#var-meta-data) | `{}` |
@@ -39,24 +39,25 @@ Entity is the base class for all characters and creatures in the game world. It 
 | `bool` | [cast_immobile](#var-cast-immobile) | `false` |
 | `bool` | [is_falling](#var-is-falling) | `false` |
 | `bool` | [is_crouched](#var-is-crouched) | `false` |
-| `bool:` | [is_swimming](#var-is-swimming) |  |
+| `bool` | [is_swimming](#var-is-swimming) |  |
 | `bool` | [is_walking](#var-is-walking) | `false` |
-| `bool:` | [is_flying](#var-is-flying) |  |
+| `bool` | [is_flying](#var-is-flying) |  |
 | `bool` | [is_climbing](#var-is-climbing) | `false` |
 | `bool` | [fleeing](#var-fleeing) | `false` |
 | `bool` | [incapactiated](#var-incapactiated) | `false` |
 | `bool` | [disoriented](#var-disoriented) | `false` |
-| `bool` | [is_stealthed](#var-is-stealthed) | `false:` |
-| `GameplayConfig.LODLevel` | [lod_level](#var-lod-level) | `GameplayConfig.LODLevel.HIGH_DETAIL:` |
-| `GameplayConfig.FogState` | [fog_state](#var-fog-state) | `GameplayConfig.FogState.VISIBLE:` |
-| `bool` | [is_current_player](#var-is-current-player) | `false:` |
+| `bool` | [is_stealthed](#var-is-stealthed) | `false` |
+| `GameplayConfig.LODLevel` | [lod_level](#var-lod-level) | `GameplayConfig.LODLevel.HIGH_DETAIL` |
+| `GameplayConfig.FogState` | [fog_state](#var-fog-state) | `GameplayConfig.FogState.VISIBLE` |
+| `bool` | [is_current_player](#var-is-current-player) | `false` |
+| `bool` | [controlled_remotely](#var-controlled-remotely) | `false` |
 | `bool` | [is_fog_hidden](#var-is-fog-hidden) | `false` |
 | `EntityComponentRegistry` | [components](#var-components) |  |
 | `CollisionShape3D` | [entity_collision](#var-entity-collision) |  |
 | `MapMarkerType` | [map_marker_type](#var-map-marker-type) | `MapMarkerType.ENTITY` |
 | `StringName` | [map_icon_override](#var-map-icon-override) | `&""` |
-| `Nameplate:` | [nameplate](#var-nameplate) |  |
-| `Marker3D:` | [nameplate_marker](#var-nameplate-marker) |  |
+| `Nameplate` | [nameplate](#var-nameplate) |  |
+| `Marker3D` | [nameplate_marker](#var-nameplate-marker) |  |
 | `ChronoManager` | [chrono_manager](#var-chrono-manager) |  |
 | `WorldContainer` | [world_container](#var-world-container) |  |
 | `int` | [spawn_id](#var-spawn-id) | `0` |
@@ -68,7 +69,7 @@ Entity is the base class for all characters and creatures in the game world. It 
 | `Array[int]` | [runtime_entity_tags](#var-runtime-entity-tags) | `[]` |
 | `Array[int]` | [suppressed_entity_tags](#var-suppressed-entity-tags) | `[]` |
 | `Array[MovementClaim]` | [movement_claims](#var-movement-claims) | `[]` |
-| `MovementClaim.Mode:` | [movement_mode](#var-movement-mode) |  |
+| `MovementClaim.Mode` | [movement_mode](#var-movement-mode) |  |
 | `MountSession` | [mount_session](#var-mount-session) | `null` |
 | `Array[MountSession]` | [ridden_sessions](#var-ridden-sessions) | `[]` |
 | `Array[MountSession]` | [crew_sessions](#var-crew-sessions) | `[]` |
@@ -88,6 +89,7 @@ Entity is the base class for all characters and creatures in the game world. It 
 | | |
 |---|---|
 | `bool` | [is_loading_save_data](#method-is-loading-save-data)() |
+| `bool` | [is_controlled_by_human](#method-is-controlled-by-human)() |
 | `int` | [get_unique_id](#method-get-unique-id)() |
 | `void` | [initialize_entity](#method-initialize-entity)( `system_hub: GameHost.SystemHub` ) |
 | `void` | [update_movement_tracking](#method-update-movement-tracking)( `delta: float` ) |
@@ -633,7 +635,7 @@ What is turning the entity: its own navigation (it faces where it walks) or dire
 
 The record of this entity in the world (a placed NPC): its overrides, position and spawn settings. Empty for an entity that is not placed.
 
-### EntityDefinition : definition {#prop-definition}
+### EntityDefinition definition {#prop-definition}
 
 What kind of entity this is: the NPC, the character or the interactable definition it was made from.
 
@@ -647,7 +649,7 @@ Jump velocity applied when jump() is called
 
 True once initialize_entity has run and the entity has its components.
 
-### String: display_name {#var-display-name}
+### String display_name {#var-display-name}
 
 The name shown above the entity and in the interface. The name of the entity. An entity that was **named by hand** keeps that name (the character a player made, which is a name the player typed and is never translated). Any other entity shows the name of its placed NPC or of its definition **when the name is asked for**, so it is in the language of the player and follows a change of language
 
@@ -659,11 +661,11 @@ The entity or object this entity has targeted now (null when none).
 
 The level of the entity. Changing it recomputes the growth of its stats and pools. The level a spawner gave this NPC when it made it (0 = the level of its definition or its placed NPC). It is read when the NPC starts and keeps the level from then on.
 
-### int current_level = 0: {#var-current-level}
+### int current_level = 0 {#var-current-level}
 
 *No description yet.*
 
-### AbilityInstance casting_ability = null: {#var-casting-ability}
+### AbilityInstance casting_ability = null {#var-casting-ability}
 
 The ability the entity is casting now (null when it is not casting).
 
@@ -719,7 +721,7 @@ True while the entity is in the air.
 
 True while the entity is crouched.
 
-### bool: is_swimming {#var-is-swimming}
+### bool is_swimming {#var-is-swimming}
 
 True while the entity moves freely in 3D (swimming or flying): it uses the swim animations. Set by what the entity is in (a movement volume), see `add_movement_claim`.
 
@@ -727,7 +729,7 @@ True while the entity moves freely in 3D (swimming or flying): it uses the swim 
 
 True while the entity walks (instead of running).
 
-### bool: is_flying {#var-is-flying}
+### bool is_flying {#var-is-flying}
 
 True while the entity is flying (nothing pulls it down).
 
@@ -747,21 +749,25 @@ True while the entity is incapacitated (stunned or asleep): it cannot act.
 
 True while the entity is disoriented (it moves in a random direction).
 
-### bool is_stealthed = false: {#var-is-stealthed}
+### bool is_stealthed = false {#var-is-stealthed}
 
 True while the entity is hidden from others. Setting it tells the rig and the nameplate.
 
-### GameplayConfig.LODLevel lod_level = GameplayConfig.LODLevel.HIGH_DETAIL: {#var-lod-level}
+### GameplayConfig.LODLevel lod_level = GameplayConfig.LODLevel.HIGH_DETAIL {#var-lod-level}
 
 Current LOD level - managed by ObjectRegistry during batch optimization
 
-### GameplayConfig.FogState fog_state = GameplayConfig.FogState.VISIBLE: {#var-fog-state}
+### GameplayConfig.FogState fog_state = GameplayConfig.FogState.VISIBLE {#var-fog-state}
 
 Current fog state - managed by FogOfWarSystem
 
-### bool is_current_player = false: {#var-is-current-player}
+### bool is_current_player = false {#var-is-current-player}
 
-Whether this Player is the currently selected player character
+Whether this Player is the character this machine shows and its keys control (the screen, the camera, the UI). Gameplay asks is_controlled_by_human instead: in a co-op game the other players' characters are controlled by a person too
+
+### bool controlled_remotely = false {#var-controlled-remotely}
+
+A person on another machine controls this character (a co-op session sets it; always false in a single-player game). See is_controlled_by_human
 
 ### bool is_fog_hidden = false {#var-is-fog-hidden}
 
@@ -783,11 +789,11 @@ The kind of mark the entity has on the maps (set_map_marker_icon): ENTITY = its 
 
 The Map icon given by the spawner that made the entity (an id of the map icon catalog; empty = none): between the placed NPC's and the definition's (see get_map_icon_id)
 
-### Nameplate: nameplate {#var-nameplate}
+### Nameplate nameplate {#var-nameplate}
 
 Nameplate - delegated to EntityComponentRegistry for centralized lifecycle management
 
-### Marker3D: nameplate_marker {#var-nameplate-marker}
+### Marker3D nameplate_marker {#var-nameplate-marker}
 
 Nameplate marker - delegated to EntityComponentRegistry
 
@@ -835,7 +841,7 @@ Tags removed while the game runs even though the definition has them
 
 What is asking something of the movement of the entity (see MovementClaim)
 
-### MovementClaim.Mode: movement_mode {#var-movement-mode}
+### MovementClaim.Mode movement_mode {#var-movement-mode}
 
 How the entity moves now: on the ground, swimming or flying
 
@@ -896,6 +902,10 @@ Where a save puts this entity instead of where it is now (null = where it is). S
 ### bool is_loading_save_data() {#method-is-loading-save-data}
 
 Is the entity being put back from a save right now? What changes then (its health, its gear, its level) did not just happen: nothing reacts to it
+
+### bool is_controlled_by_human() {#method-is-controlled-by-human}
+
+Is this character controlled by a person: the one this machine controls, or (in co-op) another player's? A party member that is not is an AI companion: it follows, fights by itself and lets go of a drawn shot at full draw. False for anything that is not a Player
 
 ### int get_unique_id() {#method-get-unique-id}
 

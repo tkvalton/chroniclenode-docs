@@ -16,7 +16,7 @@ A dropped item comes from the player (dragging an item out of the bag), from loo
 
 | | | |
 |---|---|---|
-| `int` | [item_id](#prop-item-id) | `0:` |
+| `int` | [item_id](#prop-item-id) | `0` |
 | `int` | [quantity](#prop-quantity) | `1` |
 | `int` | [item_level](#prop-item-level) | `0` |
 | `int` | [currency_id](#prop-currency-id) | `0` |
@@ -108,7 +108,7 @@ Where the physics of the item comes from: the project setting, or one of the mod
 
 *Item*
 
-### int item_id = 0: {#prop-item-id}
+### int item_id = 0 {#prop-item-id}
 
 The item that lies here (an item of the project). Leave empty for a pile of currency
 
