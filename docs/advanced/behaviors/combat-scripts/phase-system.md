@@ -43,6 +43,7 @@ Example 3-phase boss:
 |---|---|
 | `void` | [setup](#method-setup)( `system_hub: GameHost.SystemHub, entity_ref: Entity, script: ModularCombatScript` ) |
 | `void` | [start_combat](#method-start-combat)() |
+| `void` | [end_combat](#method-end-combat)() |
 | `void` | [check_phase_transition](#method-check-phase-transition)( `delta: float` ) |
 | `BossPhase` | [get_current_phase](#method-get-current-phase)() |
 | `void` | [force_phase_transition](#method-force-phase-transition)( `phase_index: int` ) |
@@ -85,6 +86,10 @@ Setup the phase system
 ### void start_combat() {#method-start-combat}
 
 Start the phase system when combat begins
+
+### void end_combat() {#method-end-combat}
+
+The fight is over (a wipe, a leash, a death: the entity left combat). The phases go back to how they were before the first fight, so the next fight starts in the first phase and runs its entry actions again. No phase action runs now: the fight ended, no phase changed.
 
 ### void check_phase_transition( delta: float ) {#method-check-phase-transition}
 

@@ -36,7 +36,7 @@ A holder has `get_loot_rules()`: an NPC's `loot_rules` plus the rules its older 
 | Trigger | Called from |
 |---|---|
 | `ON_INITIALIZE` | `Entity.initialize_entity`, after the NPC's level is set (so *Holder level* is known); `InteractableObject.initialize_interactable`, after the interactions are set up |
-| `ON_DEATH` | `Entity.entity_death` (with the killer, `last_damage_source`, as receiver) |
+| `ON_DEATH` | `Entity.entity_death`, with the one the killer acts for as receiver ([`CombatManager.owner_of_summon`](/advanced/entity-stats/combat/combat-manager#method-owner-of-summon) of the attacker of the killing hit: a pet's or a summoned object's owner, anyone else itself; none for a death that is not a hit) |
 | `ON_DESTROYED` | `InteractableObject.handle_destruction` |
 | `ON_FIRST_ACCESS` | `ContainerInteraction._attempt_open_container` (opener as receiver), [`LootInteraction.start_interaction`](/advanced/entities/interactions/loot-interaction) (the body is looted), [`AccessEntityInventoryEffect`](/advanced/abilities-and-effects/effects-utility/access-entity-inventory-effect) (the pickpocket rolls the target's rules before it looks whether the inventory is empty) |
 

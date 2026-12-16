@@ -70,6 +70,8 @@ Complete combat orchestration system that handles damage calculations, effect po
 | `HealingResult` | [apply_healing](#method-apply-healing)( `healer_entity: Variant, target_entity: Variant, raw_healing: float, effect_instance: EffectInstance, chain_depth: int = 0, only_pool_id: int = 0` ) |
 | `HealingResult` | [run_healing_done](#method-run-healing-done)( `healer: Variant, raw_healing: float, effect_instance: EffectInstance = null` ) |
 | `int` | [cleanup_invalid_encounters](#method-cleanup-invalid-encounters)() |
+| `Variant` | [killer_of](#method-killer-of)( `entity: Entity` ) |
+| `Variant` | [owner_of_summon](#method-owner-of-summon)( `unit: Variant` ) *static* |
 | `void` | [cleanup](#method-cleanup)() |
 | `Dictionary` | [save_data](#method-save-data)() |
 | `void` | [load_data](#method-load-data)( `save_data: Dictionary, system_hub: GameHost.SystemHub` ) |
@@ -319,6 +321,14 @@ Runs only the healer's healing-done phase on a number and returns the HealingRes
 ### int cleanup_invalid_encounters() {#method-cleanup-invalid-encounters}
 
 Clean up invalid encounters and participants
+
+### Variant killer_of( entity: Entity ) {#method-killer-of}
+
+Who killed the entity: the attacker of the hit it is dying of (null for a hit of the world, or a death that was not a hit). Known only while it dies: Entity.entity_death keeps it in last_damage_source (on-kill reactions) and gives the loot to its owner (owner_of_summon), _on_entity_died gives the experience by it
+
+### Variant owner_of_summon( unit: Variant ) {#method-owner-of-summon}
+
+The one a unit acts for: a pet or a summoned object acts for its summoner, followed up to the top owner (a summon of a summon, at most 3 steps); any other unit acts for itself. A summoner that is gone (freed, or there never was one) ends the walk there. Null for no unit
 
 ### void cleanup() {#method-cleanup}
 

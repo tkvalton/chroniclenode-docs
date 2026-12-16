@@ -175,7 +175,7 @@ Starts the script: the phase system is told and the script is enabled.
 
 ### void end_combat() {#method-end-combat}
 
-Ends the combat part of the script.
+Ends the combat part of the script: the entity left combat. A boss goes back to its first phase for its next fight. (Whether the script runs stays as it is: a companion waiting in the reserve stays off)
 
 ### void process_combat( delta: float ) {#method-process-combat}
 

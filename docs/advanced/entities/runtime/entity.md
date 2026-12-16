@@ -670,7 +670,7 @@ The faction of the entity. It decides who it attacks and who it helps.
 
 ### Entity last_damage_source = null {#var-last-damage-source}
 
-Track last entity that damaged this entity (for kill credit)
+The last entity that damaged this entity. When it dies: its killer, the one whose hit it died of (null when that was not an entity's hit, or the death was not a hit). The killer gets the on-kill reactions; the loot goes to the one it acts for (a pet's or a summoned object's owner)
 
 ### Dictionary meta_data =  {#var-meta-data}
 

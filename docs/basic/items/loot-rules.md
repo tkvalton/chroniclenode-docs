@@ -12,7 +12,7 @@ Loot rules replace the old fixed **Inventory** and the single **Loot table** of 
 | **Drops** | Where the drops go: **Project default** (the Gameplay Config says: *Npc loot delivery* and *Object loot delivery*), **In its inventory** (the player opens a window and takes what they want) or **On the ground** (dropped items around the holder; only for On Death and On Destroyed). See [Where the drops go](#where-the-drops-go) | Project default |
 | **Table** | A **shared table** from Items > Loot Tables, or **its own table** edited right there on the rule: "this guard carries the key" needs no entry in the shared list |
 | **Item level** | Where the item level of generated items comes from, with an offset and a lowest and highest level ([below](#where-the-item-level-comes-from)) |
-| **The receiver changes it** | The one who gets the loot (the killer, the one who opens the chest) changes the **amount** with its *loot quantity* and the **quality** with its *magic find* ([Loot Tables](/basic/items/loot-tables#stats-that-change-loot)). On by default |
+| **The receiver changes it** | The one who gets the loot (the killer, the one who opens the chest; a pet's or a summoned object's kill counts as its owner's) changes the **amount** with its *loot quantity* and the **quality** with its *magic find* ([Loot Tables](/basic/items/loot-tables#stats-that-change-loot)). On by default |
 
 ### When
 
@@ -58,7 +58,7 @@ Each rule and each loot table can name a **level source**. The first one that sa
 | **Inherit** | The next one in the order above decides |
 | **Fixed level** | A number you write |
 | **Holder level** | The NPC's own level (an object has no level, so it uses the party's) |
-| **Receiver level** | The level of whoever gets the loot: the killer, the one who opens the chest |
+| **Receiver level** | The level of whoever gets the loot: the killer (the owner, when a pet or a summoned object made the kill), the one who opens the chest |
 | **Party level** | The level of the party (the average or the highest, as the [NPC level scaling](/basic/game-settings/gameplay-config) setting says) |
 | **World level** | The **item level of the loot** of the [world](/basic/world/worlds#loot) the holder is in |
 

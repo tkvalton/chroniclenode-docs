@@ -100,7 +100,7 @@ Older NPCs and containers that still use the single **Loot table** field keep wo
 
 ## Stats that change loot
 
-Two [gain channels](/basic/entity-stats/stats#the-effect-types) of the **receiver** (the killer, the one who opens the chest) change a roll:
+Two [gain channels](/basic/entity-stats/stats#the-effect-types) of the **receiver** (the killer, the one who opens the chest; when a pet or a summoned object makes the kill, its owner) change a roll:
 
 | Channel | What it does |
 |---|---|
