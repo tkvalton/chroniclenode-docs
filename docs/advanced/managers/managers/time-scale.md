@@ -29,6 +29,8 @@ or a wait: `await TimeScale.wait_real(node, seconds)`
 
 Requests are not saved: a map change, a load and the way back to the main menu clear them (GameHost.SystemHub.reset_time).
 
+**The extras of a style** (phase 5, 2026-12-16). A request can also carry a *player speed* (the party moves and animates at max(scale, player speed) of normal while it sets the scale: the leader of the blend), a *muffle* (a low-pass on the SFX and Ambience buses; the strongest wins) and a *music volume* (the Music bus; the quietest wins). The muffle and the music ease with the request's ease in and out. A Pause request gives none of them, and while the game is paused the muffle and the music are lifted over PAUSE_SOUND_FADE real seconds (the pause menu's music plays at its own volume). Read them with get_muffle, get_music_volume, get_player_speed and get_player_time_factor; the ChronoManager puts them on the game (TimeScaleExtras).
+
 **Switches.** Gameplay Config &gt; General &gt; Time has a switch per kind (KIND_SWITCHES, all on by default). A request of a kind that is off is refused (hold and pulse give false, nothing changes and no signal is sent), so the effects, actions, conditions and waits that would use it run as if time were normal: with Pause off the menu and the popups open over a running world. Turn the global kinds off for an online game; local time (LocalTime) works online.
 
 ## Variables
@@ -59,6 +61,10 @@ Requests are not saved: a map change, a load and the way back to the main menu c
 | `float` | [get_play_delta](#method-get-play-delta)() |
 | `float` | [get_game_seconds](#method-get-game-seconds)() |
 | `float` | [get_sound_factor](#method-get-sound-factor)() |
+| `float` | [get_muffle](#method-get-muffle)() |
+| `float` | [get_music_volume](#method-get-music-volume)() |
+| `float` | [get_player_speed](#method-get-player-speed)() |
+| `float` | [get_player_time_factor](#method-get-player-time-factor)() |
 | `Request` | [get_request](#method-get-request)( `key: StringName` ) |
 | `bool` | [has_request](#method-has-request)( `key: StringName` ) |
 | `Array[Request]` | [get_requests](#method-get-requests)() |
@@ -106,6 +112,18 @@ A request ended: its hold ran out, it was released (after its ease out), replace
 
 The game was paused (a Pause request came) or goes on (the last one went): play time stops or runs again
 
+### muffle_changed( muffle: float ) {#signal-muffle-changed}
+
+How muffled the sounds of the world are changed (0 = not at all, 1 = strongest): the ChronoManager puts it on the SFX and Ambience buses (TimeScaleExtras)
+
+### music_volume_changed( volume: float ) {#signal-music-volume-changed}
+
+The volume of the music changed (1 = untouched): the ChronoManager puts it on the Music bus (TimeScaleExtras)
+
+### player_time_factor_changed( factor: float ) {#signal-player-time-factor-changed}
+
+How much faster than the world the party runs changed (1 = with the world; 2 at a scale of 0.3 with a player speed of 0.6): the ChronoManager gives every character of the party a source of local time with it (TimeScaleExtras)
+
 ## Enumerations
 
 ### enum Kind {#enum-kind}
@@ -139,6 +157,7 @@ What the sounds of the world (the group EntitySFX: the 3D sounds of the pool, fo
 - `float` **MIN_SOUND_PITCH** = `0.5` - The lowest a sound's pitch goes when it follows the scale (a voice still reads at half its pitch)
 - `float` **MAX_REAL_DELTA** = `0.25` - The longest real frame counted while the real time is measured (seconds): a hitch or a load does not jump the real and play clocks
 - `float` **PULSE_DEFAULT_HOLD** = `0.1` - The hold of a pulse when neither its style nor its options give one (seconds)
+- `float` **PAUSE_SOUND_FADE** = `0.25` - The real seconds the pause takes to lift the muffle and the music volume of the styles, and to give them back when it ends
 - `Dictionary` **KIND_SWITCHES** = `{` - The switch of each kind in Gameplay Config &gt; General &gt; Time (a config with no such field counts as on)
 
 ## Variable descriptions
@@ -220,6 +239,22 @@ A time stamp of game time in seconds (TimeScale.game_seconds): the wall clock wh
 ### float get_sound_factor() {#method-get-sound-factor}
 
 What the pitch of the world's sounds is multiplied by now (0 = they are paused)
+
+### float get_muffle() {#method-get-muffle}
+
+How muffled the sounds of the world are now (the SFX and Ambience buses): 0 = not at all, 1 = strongest. The strongest muffle of the requests that count, after their eases; lifted while the game is paused
+
+### float get_music_volume() {#method-get-music-volume}
+
+The volume of the music now (the Music bus): 1 = untouched. The quietest of the requests that count, after their eases; lifted while the game is paused
+
+### float get_player_speed() {#method-get-player-speed}
+
+How fast the party moves and animates now, as a share of normal speed: max(scale, the Player speed in slow motion of the request that sets the scale), at most LocalTime.MAX_FACTOR times the scale. The scale when no request gives a player speed (1 when nothing slows time), 0 while the game is stopped
+
+### float get_player_time_factor() {#method-get-player-time-factor}
+
+How much faster than the world the party runs now (the factor of its local time source TimeScaleExtras.PLAYER_SPEED_KEY): 1 = with the world; 2 at a scale of 0.3 with a player speed of 0.6. Never while the game is paused or stopped
 
 ### Request get_request( key: StringName ) {#method-get-request}
 

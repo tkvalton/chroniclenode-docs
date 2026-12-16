@@ -30,7 +30,7 @@ INITIALIZATION: Call initialize(system_hub) to keep the hub.
 
 USAGE: Timers: Get from pool, use, return when done (or let callback return automatically) Time: apply_time_config() to set day length and starting time Events: Connect to game_minute_passed / game_hour_passed signals
 
-TIME SCALE: `time_scale` (a TimeScale, made here; `TimeScale.current` while this is in the tree) holds the requests that slow or stop time: the pause menu, a popup that pauses, later effects, events and hit-stops. The ChronoManager moves it on every frame (first of all nodes: it also measures the real and play time of the frame) and is the only thing that writes `Engine.time_scale` and the pitch of the world's sounds under it.
+TIME SCALE: `time_scale` (a TimeScale, made here; `TimeScale.current` while this is in the tree) holds the requests that slow or stop time: the pause menu, a popup that pauses, later effects, events and hit-stops. The ChronoManager moves it on every frame (first of all nodes: it also measures the real and play time of the frame) and is the only thing that writes `Engine.time_scale` and the pitch of the world's sounds under it. `extras` (a TimeScaleExtras) puts what a time style does besides the scale on the game: the party's speed in slow motion (a source of local time on every character of the party), the muffle of the SFX and Ambience buses and the volume of the Music bus.
 
 PAUSE HANDLING: The game clock runs on game time: it slows with slow motion and stops with the time scale (the pause is a time scale of 0). The PLAY clock (play_hours) and second_passed run on play time (TimeScale.play_delta: real seconds, stopped while the game is paused), so slow motion does not slow them. `is_paused` stops everything here (a coder's own stop; the game's pause no longer sets it).
 
@@ -51,6 +51,7 @@ PAUSE HANDLING: The game clock runs on game time: it slows with slow motion and 
 | `int` | [previous_hour](#var-previous-hour) | `-1` |
 | `bool` | [is_paused](#var-is-paused) | `false` |
 | `TimeScale` | [time_scale](#var-time-scale) |  |
+| `TimeScaleExtras` | [extras](#var-extras) | `TimeScaleExtras.new()` |
 | `GameHost.SystemHub` | [system_hub](#var-system-hub) | `null` |
 | `Array[Timer]` | [available_timers](#var-available-timers) | `[]` |
 
@@ -59,6 +60,7 @@ PAUSE HANDLING: The game clock runs on game time: it slows with slow motion and 
 | | |
 |---|---|
 | `bool` | [try_style](#method-try-style)( `options: Dictionary` ) |
+| `Array` | [get_party_players](#method-get-party-players)() |
 | `void` | [initialize](#method-initialize)( `hub: GameHost.SystemHub` ) |
 | `void` | [step](#method-step)( `delta: float, real_delta: float` ) |
 | `float` | [get_real_seconds](#method-get-real-seconds)() |
@@ -176,6 +178,10 @@ The hour of the last tick.
 
 ========== TIME SCALE ========== The time scale of the game: the requests that slow or stop time and the game, play and real clocks of the frame (see TimeScale)
 
+### TimeScaleExtras extras = TimeScaleExtras.new() {#var-extras}
+
+What the time styles do besides the scale, put on the game: the party's speed, the muffle and the music volume (see TimeScaleExtras)
+
 ### GameHost.SystemHub system_hub = null {#var-system-hub}
 
 The hub of the game systems.
@@ -189,6 +195,10 @@ The hub of the game systems.
 ### bool try_style( options: Dictionary ) {#method-try-style}
 
 Plays a time style tried from the editor (the fields of TimeStyles.try_options) as a Story pulse with the key TimeStyles.TRY_KEY. False when it was refused
+
+### Array get_party_players() {#method-get-party-players}
+
+The characters of the party (every one: the player speed of a style is for all of them, in co-op every player's). Empty with no party
 
 ### void initialize( hub: GameHost.SystemHub ) {#method-initialize}
 

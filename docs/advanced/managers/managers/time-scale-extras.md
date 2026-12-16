@@ -1,0 +1,100 @@
+<!-- generated from the code comments by scripts/scan-classes.mjs: change the comments in the code, not this page -->
+
+# TimeScaleExtras
+
+**Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
+
+What a time style does besides the scale: the party's speed in slow motion, the muffle of the world's sounds and the volume of the music. The TimeScale works the values out from its requests (get_player_time_factor, get_muffle, get_music_volume); the ChronoManager holds one of these (`chrono_manager.extras`) and puts them on the game. Phase 5 of the time scale (2026-12-16): see docs/systems/time-scale-plan.md, "Built (phase 5: player speed, muffle and music)".
+
+## Description
+
+**Player speed in slow motion.** Every character of the party (`party_manager.players`: in co-op, every player's character; never only "the current player") gets a source of local time, PLAYER_SPEED_KEY, on the Movement and Animation channels at the factor of the time scale: it moves and animates at max(scale, player speed) of normal while the world crawls. Its casts, cooldowns, effects and actions stay on game time. The party is looked at again every frame while it lasts, so a member who joins, a character who respawns and the party on a new map get it too; a member who leaves, dies or goes to the reserve loses it. It is part of a style of the global time scale, not a local time effect: Gameplay Config's Local time effects switch does not turn it off (the switch of the request's kind does: a kind that is off makes no request).
+
+**Muffle.** A low-pass filter (AudioEffectLowPassFilter) on each bus of `muffle_buses` (SFX and Ambience), added while a style muffles and taken off when it is back to 0. 1 cuts above MUFFLE_FULL_HZ; the cutoff moves evenly in octaves. Music, Voice and UI are never muffled.
+
+**Music volume.** An amplifier (AudioEffectAmplify) on `music_bus` (Music), taken off at 1. The music players (crossfades, Dynamic Music and its stinger duck, the pause menu's music) and the bus volume the player chose in the settings are never touched: this is an offset on top of them.
+
+**Buses.** A bus that is missing is warned about once and left out. The effects are put after any the bus has (an audio zone's, AudioProfileStack); each owner takes off only its own.
+
+## Variables
+
+| | | |
+|---|---|---|
+| `Array[StringName]` | [muffle_buses](#var-muffle-buses) | `[&"SFX", &"Ambience"]` |
+| `StringName` | [music_bus](#var-music-bus) | `&"Music"` |
+
+## Methods
+
+| | |
+|---|---|
+| `void` | [apply_party](#method-apply-party)( `players: Array, factor: float` ) |
+| `bool` | [has_sped](#method-has-sped)() |
+| `Array` | [get_sped](#method-get-sped)() |
+| `void` | [set_muffle](#method-set-muffle)( `muffle: float` ) |
+| `void` | [set_music_volume](#method-set-music-volume)( `volume: float` ) |
+| `float` | [muffle_cutoff](#method-muffle-cutoff)( `muffle: float` ) *static* |
+| `float` | [music_volume_db](#method-music-volume-db)( `volume: float` ) *static* |
+| `AudioEffectLowPassFilter` | [get_filter](#method-get-filter)( `bus: StringName` ) |
+| `AudioEffectAmplify` | [get_amplifier](#method-get-amplifier)() |
+| `void` | [clear](#method-clear)() |
+
+## Constants
+
+- `StringName` **PLAYER_SPEED_KEY** = `&"player_speed"` - The key of the party's source of local time
+- `int` **PLAYER_SPEED_CHANNELS** = `LocalTime.Channel.MOVEMENT | LocalTime.Channel.ANIMATION` - The channels the player speed changes: movement and animation only (decision 14 of the plan)
+- `float` **NO_FILTER_HZ** = `20500.0` - The cutoff of the low-pass at a muffle of 0 (lets everything through; the filter is taken off there anyway)
+- `float` **MUFFLE_FULL_HZ** = `800.0` - The cutoff of the low-pass at a muffle of 1 (a strong muffle, as through a wall)
+- `float` **SILENT_DB** = `-80.0` - The quietest the amplifier goes (a music volume of 0)
+
+## Variable descriptions
+
+### Array[StringName] muffle_buses = [&amp;"SFX", &amp;"Ambience"] {#var-muffle-buses}
+
+The buses the muffle is put on (the toolkit's names, AudioBusUtility.REQUIRED_BUSES). A coder may change the list before a style muffles
+
+### StringName music_bus = &amp;"Music" {#var-music-bus}
+
+The bus the music volume is put on
+
+## Method descriptions
+
+### void apply_party( players: Array, factor: float ) {#method-apply-party}
+
+Gives every living character of `players` the source PLAYER_SPEED_KEY at `factor` (1 = none: the source is taken away from all), and takes it from those that hold it but are not in the list any more (left the party, went to the reserve) or are dead. Cheap when nothing is sped up; the ChronoManager calls it when the factor changes and every frame while it is not 1
+
+### bool has_sped() {#method-has-sped}
+
+Does any character hold the player speed now (so it must be taken away when the factor is back to 1)?
+
+### Array get_sped() {#method-get-sped}
+
+The characters that hold the player speed now
+
+### void set_muffle( muffle: float ) {#method-set-muffle}
+
+Muffles the sounds of the world (0 = not at all, 1 = strongest): a low-pass on each bus of muffle_buses, taken off at 0
+
+### void set_music_volume( volume: float ) {#method-set-music-volume}
+
+Sets the volume of the music (1 = untouched): an amplifier on music_bus, taken off at 1
+
+### float muffle_cutoff( muffle: float ) {#method-muffle-cutoff}
+
+The cutoff of the low-pass for a muffle (0 to 1): from NO_FILTER_HZ to MUFFLE_FULL_HZ, evenly in octaves (0.6 is about 2.9 kHz)
+
+### float music_volume_db( volume: float ) {#method-music-volume-db}
+
+The amplifier's dB for a music volume (0 to 1): 0.5 is about -6 dB, 0 is SILENT_DB
+
+### AudioEffectLowPassFilter get_filter( bus: StringName ) {#method-get-filter}
+
+The low-pass this put on a bus (null when there is none: no muffle now, or the bus is missing)
+
+### AudioEffectAmplify get_amplifier() {#method-get-amplifier}
+
+The amplifier this put on the music bus (null when the music is untouched)
+
+### void clear() {#method-clear}
+
+Takes everything away at once: the effects on the buses and the party's source (the ChronoManager leaves the tree)
+

@@ -104,6 +104,11 @@ export const groups = [
         "name": "TimeScaleBlend",
         "base": "RefCounted",
         "file": "runtime_classes/system_managers/time_scale_blend.gd"
+      },
+      {
+        "name": "TimeScaleExtras",
+        "base": "RefCounted",
+        "file": "runtime_classes/system_managers/time_scale_extras.gd"
       }
     ]
   },
