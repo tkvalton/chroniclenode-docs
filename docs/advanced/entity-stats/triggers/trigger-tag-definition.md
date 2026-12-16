@@ -62,6 +62,7 @@ What the hit-stop of the tag freezes
 - **DEFAULT** = `0` - As Gameplay Config &gt; Combat &gt; Hit-stop says
 - **WHOLE_WORLD** = `1` - The whole game
 - **ONLY_THE_FIGHTERS** = `2` - Only the attacker and the target
+- **ONLY_THE_LOOK** = `3` - Only what this screen shows of the attacker and the target (their pose and their effects): nothing of the game changes
 
 ## Property descriptions
 
@@ -137,7 +138,7 @@ The hit freezes for a moment when the trigger fires (a critical strike): a prese
 
 ### HitStopWhere hit_stop_where = HitStopWhere.DEFAULT {#prop-hit-stop-where}
 
-What the hit-stop freezes: as the Gameplay Config says, the whole world, or only the two fighters
+What the hit-stop freezes: as the Gameplay Config says, the whole world, only the two fighters, or only their look (the one for online games: nothing of the game changes)
 
 *Forcing*
 

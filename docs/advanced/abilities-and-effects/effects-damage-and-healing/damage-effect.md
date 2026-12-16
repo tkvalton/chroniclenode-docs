@@ -22,6 +22,9 @@ DamageEffect is a an effect that applies damage to the target entity.
 | `float` | [repeat_damage_percent](#prop-repeat-damage-percent) | `50.0` |
 | `CombatOptions.BasisChoice` | [threat_basis](#prop-threat-basis) | `CombatOptions.BasisChoice.PROJECT_DEFAULT` |
 | `CombatOptions.BasisChoice` | [leech_basis](#prop-leech-basis) | `CombatOptions.BasisChoice.PROJECT_DEFAULT` |
+| `HitStopMode` | [hit_stop_mode](#prop-hit-stop-mode) | `HitStopMode.DEFAULT` |
+| `TimeStyle` | [hit_stop](#prop-hit-stop) |  |
+| `TriggerTagDefinition.HitStopWhere` | [hit_stop_where](#prop-hit-stop-where) | `TriggerTagDefinition.HitStopWhere.DEFAULT` |
 
 ## Methods
 
@@ -30,7 +33,20 @@ DamageEffect is a an effect that applies damage to the target entity.
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
 | `String` | [get_effect_description](#method-get-effect-description)() |
 | `String` | [get_editor_description](#method-get-editor-description)() |
+| `TimeStyle` | [get_hit_stop_style](#method-get-hit-stop-style)() |
+| `Dictionary` | [get_style_default](#method-get-style-default)( `property: StringName` ) |
+| `TimeStyle` | [get_default_time_style](#method-get-default-time-style)( `property: StringName` ) |
 | `bool` | [is_one_off_application](#method-is-one-off-application)() |
+
+## Enumerations
+
+### enum HitStopMode {#enum-hitstopmode}
+
+The hit-stop of this effect's hits (the short freeze that makes a hit feel heavy: Gameplay Config &gt; Combat &gt; Hit-stop)
+
+- **DEFAULT** = `0` - As for any hit: its trigger tags, a kill, a heavy hit, the player hurt badly
+- **NONE** = `1` - This effect's hits never make a hit-stop, not even a kill (a weak hit, many small hits)
+- **STYLE** = `2` - This effect's hits always ask for the style of Hit-stop (a slam): with the tags, the kill and the heavy hit of the hit, the longest plays
 
 ## Property descriptions
 
@@ -82,6 +98,18 @@ Which number of the hit generates threat. Project default: GameplayConfig, Comba
 
 Which number of the hit the life leech is taken from. Project default: GameplayConfig, Combat, Damage Results
 
+### HitStopMode hit_stop_mode = HitStopMode.DEFAULT {#prop-hit-stop-mode}
+
+The hit-stop of this effect's hits: Default (as for any hit), None (never one), or Style (always the style below, when the hit lands). Every rule of Gameplay Config &gt; Combat &gt; Hit-stop still counts: whose hits, the minimum gap, the switches of General &gt; Time, the player's own Hit-stop setting. The ticks of a damage over time and reflected damage never make one
+
+### TimeStyle hit_stop {#prop-hit-stop}
+
+The style of the hit-stop with Hit-stop mode on Style: a preset of Types &amp; Groups &gt; Time Styles or a style of its own. Default: the preset Hit-stop light
+
+### TriggerTagDefinition.HitStopWhere hit_stop_where = TriggerTagDefinition.HitStopWhere.DEFAULT {#prop-hit-stop-where}
+
+What the hit-stop of this effect freezes, with Hit-stop mode on Style: as the Gameplay Config says (Default), the whole world, only the two fighters, or only their look (the one for online games)
+
 ## Method descriptions
 
 ### void specific_effect_logic( effect_instance: EffectInstance ) {#method-specific-effect-logic}
@@ -95,6 +123,18 @@ Calculates damage for tooltip display
 ### String get_editor_description() {#method-get-editor-description}
 
 A short text for the effect editor that says what the effect does.
+
+### TimeStyle get_hit_stop_style() {#method-get-hit-stop-style}
+
+The style a hit of this effect asks for: its own, else Hit-stop light (with Hit-stop mode on Style; null otherwise)
+
+### Dictionary get_style_default( property: StringName ) {#method-get-style-default}
+
+What Default of the Hit-stop field stands for (the time style field of the editor)
+
+### TimeStyle get_default_time_style( property: StringName ) {#method-get-default-time-style}
+
+The style an own style of the editor starts from
 
 ### bool is_one_off_application() {#method-is-one-off-application}
 

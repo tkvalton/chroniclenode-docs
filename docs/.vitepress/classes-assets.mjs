@@ -326,6 +326,11 @@ export const groups = [
         "file": "runtime_classes/entity/components/rig/bodies/interactable_body.gd"
       },
       {
+        "name": "LookHoldModifier",
+        "base": "SkeletonModifier3D",
+        "file": "runtime_classes/entity/components/rig/look_hold_modifier.gd"
+      },
+      {
         "name": "ModularSkeleton",
         "base": "GeneralSkeleton",
         "file": "runtime_classes/entity/components/rig/bodies/modular_skeleton.gd"

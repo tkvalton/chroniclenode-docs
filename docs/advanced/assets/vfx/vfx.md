@@ -65,6 +65,7 @@ Base class for all VFX nodes - handles pooling, lifecycle, and common functional
 | `void` | [remove_time_factor](#method-remove-time-factor)( `key: StringName` ) |
 | `void` | [follow_time_of](#method-follow-time-of)( `target: Variant` ) |
 | `bool` | [is_following_time](#method-is-following-time)() |
+| `bool` | [follows_time_of](#method-follows-time-of)( `target: Variant` ) |
 | `bool` | [is_attached_to_entity](#method-is-attached-to-entity)() |
 | `Entity` | [get_attached_entity](#method-get-attached-entity)() |
 | `void` | [apply_variance](#method-apply-variance)() |
@@ -294,6 +295,10 @@ Runs the effect in the time of `target` (anything with a local_time(): an entity
 ### bool is_following_time() {#method-is-following-time}
 
 Does the effect run in the time of something it is on (an entity, a projectile)? A time zone leaves those to their owner
+
+### bool follows_time_of( target: Variant ) {#method-follows-time-of}
+
+Does the effect run in the time of `target` (an entity it is on)? A hit-stop of Only the look holds the effects that do, with the target's pose
 
 ### bool is_attached_to_entity() {#method-is-attached-to-entity}
 

@@ -549,6 +549,11 @@ export const groups = [
         "name": "TimerTrigger",
         "base": "EventTrigger",
         "file": "data_classes/events/event_triggers/time/timer_trigger.gd"
+      },
+      {
+        "name": "TimeScaleChangedTrigger",
+        "base": "EventTrigger",
+        "file": "data_classes/events/event_triggers/time/time_scale_changed_trigger.gd"
       }
     ]
   },

@@ -70,8 +70,8 @@ A **hit-stop** is a very short freeze at the moment a hit lands. It makes a hit 
 | **On** | Hits may make hit-stops | on |
 | **Whose hits** | **The player's hits**, **the player's hits and hurts** (also the heavy hits the player takes, and the player's own parry, block or dodge), or **any hit near the camera**. See [below](#whose-hits-count). The player is the character you control: a companion that the AI plays does not count | The player's hits and hurts |
 | **Camera radius** | For *Near the camera*: how many metres from the camera a fighter counts as near. With *Only the fighters* it is the distance to the nearest member of the party | `30` |
-| **Where** | What freezes. **Whole world**: the whole game. **Only the fighters**: the attacker and the target stop moving and animating, and so do the effects on them, while the world goes on; their buffs, cooldowns and casts keep running | Whole world |
-| **Minimum gap** | The least seconds between the end of a hit-stop and the next one, so a fast fight does not stutter. With *Only the fighters* it counts for each fighter on its own | `0.15` |
+| **Where** | What freezes. **Whole world**: the whole game. **Only the fighters**: the attacker and the target stop moving and animating, and so do the effects on them, while the world goes on; their buffs, cooldowns and casts keep running. **Only the look**: only what the screen shows of the attacker and the target stands still, their pose and their effects; the game itself does not change at all. See [below](#only-the-look) | Whole world |
+| **Minimum gap** | The least seconds between the end of a hit-stop and the next one, so a fast fight does not stutter. With *Only the fighters* and *Only the look* it counts for each fighter on its own | `0.15` |
 | **On a kill** and its **style** | A hit that kills its target. The style is a [time style](/basic/types-and-groups/time-styles): how slow, how long, how it eases back. None = the preset *Kill* | on |
 | **On a heavy hit**, **from (% of health)** and its **style** | A hit that takes at least that share of the target's maximum health. None = the preset *Hit-stop heavy* | on, `25` |
 | **When the player is hurt badly** and its **style** | A hit that takes that same share of the player's own health. None = the preset *Hit-stop heavy* | on |
@@ -86,12 +86,28 @@ A **hit-stop** is a very short freeze at the moment a hit lands. It makes a hit 
 
 So by default an enemy's critical strike on the player does not freeze the game because it is a critical strike, only when it takes enough health to hurt the player badly. An enemy that parries the player's hit freezes nothing, and neither does a fight between NPCs.
 
+#### Only the look
+
+With *Only the look* the attacker and the target look frozen for a moment: their pose, their weapons and the effects on them stand still on the screen. Nothing else changes. They keep moving, their casts, buffs and cooldowns keep running, and what the game checks (where a shot starts, what a swing hits, what a character can see) uses their real pose. After the hold the pose glides back in a moment.
+
 ::: tip Online games
-Both *Where* modes change the game for everyone, so both are for single-player games. Online, a hit-stop is to be only a look, on the screen of the player who landed the hit, and never slows the shared fight. That look-only hit-stop is not built yet.
+*Whole world* and *Only the fighters* change the game for everyone, so they are for single-player games. For an online game, pick **Only the look**: a hit-stop there is only a look and never slows the shared fight. (Online it is to show only on the screen of the player who landed the hit. That part comes with the networking.)
 :::
 
 A critical strike, a parry or any other [trigger tag](/basic/entity-stats/trigger-tags#entity-reactions) has a **Hit-stop** of its own, and can choose its own *Where*. When one hit asks for several (a critical strike that kills), the longest one plays. There is one hit-stop at a time: a new one takes over only if it would end later.
 
-The ticks of damage over time and reflected damage never make a hit-stop, nor does a critical strike that was dodged.
+#### A damage effect's own hit-stop
 
-Two switches of [General > Time](/basic/game-settings/gameplay-config#time) turn them off as a kind: *Hit-stop slows time* for the whole world, *Local time effects* for only the fighters. Players can shorten them or turn them off with **Hit-stop** in their own [settings](/basic/game-settings/settings).
+A [Damage effect](/basic/abilities-and-effects/effect-types#damage-and-healing) has a **Hit-stop mode**:
+
+| Hit-stop mode | What it does |
+|---|---|
+| **Default** | As for any hit: its trigger tags, a kill, a heavy hit, the player hurt badly |
+| **None** | Its hits never make a hit-stop, not even a kill. For weak hits or many small ones |
+| **Style** | Its hits always ask for a hit-stop of the style in **Hit-stop** (empty = the preset *Hit-stop light*). For a slam that should always feel heavy. **Hit-stop where** can choose its own *Where* |
+
+With *Style* the effect's hit-stop joins the others of the hit, and the longest one plays. All the rules above still count: *Whose hits* (the effect's style counts like a kill or a heavy hit), the minimum gap, the switches and the player's own setting.
+
+The ticks of damage over time and reflected damage never make a hit-stop, nor does a critical strike that was dodged. This also holds for damage over time built from a ticking effect with a Damage effect inside it, such as a poison cloud.
+
+Two switches of [General > Time](/basic/game-settings/gameplay-config#time) turn them off as a kind: *Hit-stop slows time* for the whole world, *Local time effects* for only the fighters. *Only the look* changes no time, so no switch turns it off. Players can shorten all of them or turn them off with **Hit-stop** in their own [settings](/basic/game-settings/settings).

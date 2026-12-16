@@ -486,6 +486,7 @@ What a hit-stop freezes (Hit-stop)
 
 - **WHOLE_WORLD** = `0` - The whole game, for a moment (the global time scale)
 - **ONLY_THE_FIGHTERS** = `1` - Only the attacker and the target (their local time): the world goes on
+- **ONLY_THE_LOOK** = `2` - Only what this screen shows of the attacker and the target (their pose and their effects): nothing of the game changes. The one for online games
 
 ### enum CapacityRule {#enum-capacityrule}
 
@@ -719,7 +720,7 @@ Effects may slow the whole game (Gameplay requests: the Time Scale effect, bulle
 
 ### bool hit_stop_slows_time = true {#prop-hit-stop-slows-time}
 
-Hit-stops may freeze the whole game for a moment (Hit-stop requests: Combat &gt; Hit-stop with Where on Whole world). Off: none of those; a hit-stop of Only the fighters follows Local time effects instead
+Hit-stops may freeze the whole game for a moment (Hit-stop requests: Combat &gt; Hit-stop with Where on Whole world). Off: none of those; a hit-stop of Only the fighters follows Local time effects instead, and one of Only the look changes no time, so no switch here turns it off
 
 ### bool interface_slows_time = true {#prop-interface-slows-time}
 
@@ -727,7 +728,7 @@ Windows and popups with Time while open on Slow, and the menu in its Slow pause 
 
 ### bool local_time_effects = true {#prop-local-time-effects}
 
-The local time effects: Time Dilation (the own time of one entity, slower, stopped or faster), Time Zone (a place where time runs at another speed) and the hit-stops of Only the fighters (Combat &gt; Hit-stop). Time Dilation and Time Zone change only what they touch, so they work in an online game; a hit-stop of Only the fighters does not (online, a hit-stop is only a look on the screen of the player who landed the hit: multiplayer choice C4). Off: they change no one's time (a Time Zone still plays as an area: its look and child effects; those hit-stops do not happen)
+The local time effects: Time Dilation (the own time of one entity, slower, stopped or faster), Time Zone (a place where time runs at another speed) and the hit-stops of Only the fighters (Combat &gt; Hit-stop). Time Dilation and Time Zone change only what they touch, so they work in an online game; a hit-stop of Only the fighters does not (online, a hit-stop is only a look on the screen of the player who landed the hit: Where on Only the look, multiplayer choice C4). Off: they change no one's time (a Time Zone still plays as an area: its look and child effects; those hit-stops do not happen)
 
 *Voices*
 
@@ -1719,7 +1720,7 @@ Do the other effects of a glancing hit (statuses, buffs, debuffs) still apply? O
 
 ### bool hit_stop_enabled = true {#prop-hit-stop-enabled}
 
-A hit freezes the game (or the two fighters) for a moment, so it feels heavy: the trigger tags with a Hit-stop (Entity Stats &gt; Trigger Tags: a critical strike), kills, heavy hits and when the player is hurt badly. Off: no hit-stops at all. The damage of a ticking effect and reflected damage never make one
+A hit freezes the game (or the two fighters, or only their look) for a moment, so it feels heavy: the trigger tags with a Hit-stop (Entity Stats &gt; Trigger Tags: a critical strike), the damage effects with a Hit-stop of their own (a slam), kills, heavy hits and when the player is hurt badly. Off: no hit-stops at all. The ticks of a damage over time (also the hits a ticking effect gives through its child effects) and reflected damage never make one
 
 ### HitStopHits hit_stop_whose_hits = HitStopHits.PLAYER_HITS_AND_HURTS {#prop-hit-stop-whose-hits}
 
@@ -1727,15 +1728,15 @@ Whose hits count: only the player's hits, the player's hits and hurts (also a he
 
 ### float hit_stop_camera_radius = 30.0 {#prop-hit-stop-camera-radius}
 
-For any hit near the camera: the metres from the camera within which the attacker or the target counts as near (with Only the fighters: the metres from the nearest member of the party)
+For any hit near the camera: the metres from the camera within which the attacker or the target counts as near (with Only the fighters: the metres from the nearest member of the party; Only the look measures from the camera, as it is a look of this screen)
 
 ### HitStopWhere hit_stop_where = HitStopWhere.WHOLE_WORLD {#prop-hit-stop-where}
 
-What freezes. Whole world: the whole game. Only the fighters: the attacker and the target (they stop moving and animating, and so do the effects on them) while the world goes on; their buffs and cooldowns keep running. Both change the game for everyone, so both are for single-player games: online, a hit-stop is to be only a look on the screen of the player who landed the hit (multiplayer choice C4, not built yet). A trigger tag can say otherwise for itself
+What freezes. Whole world: the whole game. Only the fighters: the attacker and the target (they stop moving and animating, and so do the effects on them) while the world goes on; their buffs and cooldowns keep running. Only the look: only what this screen shows of the attacker and the target stands still (their pose and the effects on them), for the style's hold; they go on moving, casting and fighting as if there were no hit-stop, and then the pose glides back to the true one. Whole world and Only the fighters change the game for everyone, so they are for single-player games. Only the look is the one for online games: there a hit-stop is only a look on the screen of the player who landed the hit (multiplayer choice C4). A trigger tag or a damage effect can say otherwise for itself
 
 ### float hit_stop_min_gap = 0.15 {#prop-hit-stop-min-gap}
 
-The least seconds between the end of a hit-stop and the next one (play time), so a fast fight does not stutter. With Only the fighters it counts for each fighter on its own
+The least seconds between the end of a hit-stop and the next one (play time), so a fast fight does not stutter. With Only the fighters and Only the look it counts for each fighter on its own
 
 ### bool hit_stop_on_kill = true {#prop-hit-stop-on-kill}
 

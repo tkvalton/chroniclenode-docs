@@ -2,7 +2,7 @@
 
 <!-- generated from the code comments by scripts/event-lists.mjs: change the comments in the code, not this page -->
 
-A **trigger** is the *when* of an [event](/basic/events-and-quests/events) (and of the objectives of a [quest](/basic/events-and-quests/quests)). An event can have several triggers; any one of them can start it. There are 81 kinds, in 15 categories. Choose one with **Add Trigger** in the event editor; its own fields appear below. The class name is the name in the code, and the link goes to the page of the class.
+A **trigger** is the *when* of an [event](/basic/events-and-quests/events) (and of the objectives of a [quest](/basic/events-and-quests/quests)). An event can have several triggers; any one of them can start it. There are 82 kinds, in 15 categories. Choose one with **Add Trigger** in the event editor; its own fields appear below. The class name is the name in the code, and the link goes to the page of the class.
 
 ## Conversation
 
@@ -180,13 +180,14 @@ Something happens at a [spawner](/basic/world/spawners).
 
 ## Time
 
-A time of day arrives, a timer runs out, or the game starts.
+A time of day arrives, a timer runs out, the game starts, or the time of the whole game slows down or speeds up.
 
 | Trigger | What it does |
 |---|---|
 | [**Game Start**](/advanced/events-and-quests/triggers-time/game-start-trigger) (`GameStartTrigger`) | Triggers when the game starts |
 | [**Game Time**](/advanced/events-and-quests/triggers-time/game-time-trigger) (`GameTimeTrigger`) | Triggers when a specific game time is reached |
 | [**Timer**](/advanced/events-and-quests/triggers-time/timer-trigger) (`TimerTrigger`) | Triggers after a specific time has elapsed |
+| [**Time Scale Changed**](/advanced/events-and-quests/triggers-time/time-scale-changed-trigger) (`TimeScaleChangedTrigger`) | Triggers when a slow motion, a stop or a pause of the whole game starts or ends: a Time Scale action, a Time Scale effect, a hit-stop, a window, the pause. **When**: started, ended or either. **Key**: empty for any, or the Key of a Time Scale action. **Kind**: which kind counts; hit-stops come very often in a fight, so the default, *Any but hit-stops*, leaves them out |
 
 ## User interface
 
