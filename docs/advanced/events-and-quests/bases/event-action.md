@@ -8,6 +8,12 @@
 
 Base class for all event actions. Actions define behaviors that can be triggered as part of an event. This is an abstract class that should be extended by specific action types.
 
+## Properties
+
+| | | |
+|---|---|---|
+| `Audience` | [applies_to](#prop-applies-to) | `Audience.EVERYONE` |
+
 ## Variables
 
 | | | |
@@ -24,6 +30,8 @@ Base class for all event actions. Actions define behaviors that can be triggered
 | `String` | [get_display_name](#method-get-display-name)() |
 | `String` | [get_function_description](#method-get-function-description)() |
 | `Player` | [get_instigator](#method-get-instigator)() |
+| `bool` | [changes_world](#method-changes-world)() |
+| `Array[String]` | [get_changed_ids](#method-get-changed-ids)() |
 | `void` | [start](#method-start)() |
 | `void` | [cleanup](#method-cleanup)() |
 | `void` | [complete](#method-complete)() |
@@ -60,6 +68,24 @@ Possible states for an action
 - **COMPLETED** = `2` - Action has successfully completed
 - **FAILED** = `3` - Action has failed to complete
 
+### enum Audience {#enum-audience}
+
+Who a change an action makes to the world is for (multiplayer audit D20, B6)
+
+- **EVERYONE** = `0` - The world's, for everyone (as always)
+- **PARTY** = `1` - For the party of whoever set it off
+- **PLAYER** = `2` - For whoever set it off alone
+
+## Constants
+
+- `Array[String]` **WORLD_TARGET_KEYS** = `["entity_unique_id", "interactable_unique_id", "encounter_id", "spawner_id", ...` - The settings of an action that name what in the world it changes (get_changed_ids): the actions that have one change the world (changes_world)
+
+## Property descriptions
+
+### Audience applies_to = Audience.EVERYONE {#prop-applies-to}
+
+Who the change this action makes to the world is for. Shown on the actions that change the world (changes_world). In a single-player or a co-op game the change is everyone's whatever this says; it is kept with the change (EventManager.phases: WorldPhases), so a game on a server can show it only to them
+
 ## Variable descriptions
 
 ### EventActionState state = EventActionState.NOT_STARTED {#var-state}
@@ -91,6 +117,14 @@ Return a description of this action with parameter placeholders
 ### Player get_instigator() {#method-get-instigator}
 
 The player this action is for when it names no one: who set it off, else the lead player of the party (PartyManager.get_lead_player: in a single-player game the one in control). null without a party
+
+### bool changes_world() {#method-changes-world}
+
+Does this action change the world (open a door, hide an NPC, start an encounter ...)? Those show "Applies To" and keep who their change is for. An action that names a placed entity or object, an encounter or a spawner does; one that changes the world another way says so itself
+
+### Array[String] get_changed_ids() {#method-get-changed-ids}
+
+What in the world this action changes, as "setting=id" (its settings of WORLD_TARGET_KEYS and the definitions it spawns): kept with a change that is not for everyone, so a game on a server knows what to show or hide
 
 ### void start() {#method-start}
 

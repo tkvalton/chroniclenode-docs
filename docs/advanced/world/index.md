@@ -191,6 +191,7 @@ The registry hooks the party for the [NPC level scaling](/advanced/entities/) ru
 | [WorldContainer](/advanced/world/runtime/world-container) | Lightweight coordinator for world management Handles world transitions and delegates object queries to the current WorldScene |
 | [WorldMapLayers](/advanced/world/runtime/world-map-layers) | The layers of the world map: which zones have a map of their own and how the maps hang together. |
 | [WorldMapMaker](/advanced/world/runtime/world-map-maker) | What is worked out and written when the pictures of a world's map are made (the buttons Generate Map Preview, Generate Zone Maps and Generate Reference Sheet of the WorldScene): which area each zone's picture covers and how high the camera goes, where the files go and what they are called, and the reference sheet a person who draws a stylized map traces. |
+| [WorldPhases](/advanced/world/runtime/world-phases) | Who a change to the world is for, and "does this exist for this player?" (multiplayer audit B6, D20). |
 | [WorldScene](/advanced/world/runtime/world-scene) | WorldScene manages all objects within a specific map/scene Handles object discovery, tracking, and provides query methods |
 | [WorldSkyEnvironment](/advanced/world/runtime/world-sky-environment) | Preloaded stylized sky shader |
 | [WorldSun](/advanced/world/runtime/world-sun) | The sun of the game: a DirectionalLight3D that follows the game clock. |

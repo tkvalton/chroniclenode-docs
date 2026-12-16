@@ -38,6 +38,11 @@ export const groups = [
         "name": "QuestObjective",
         "base": "Resource",
         "file": "data_classes/events/event_triggers/quest_objective.gd"
+      },
+      {
+        "name": "Story",
+        "base": "RefCounted",
+        "file": "data_classes/events/story.gd"
       }
     ]
   },

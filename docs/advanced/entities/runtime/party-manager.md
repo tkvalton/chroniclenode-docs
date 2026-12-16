@@ -29,6 +29,7 @@ Key features:
 | `Array[CharacterDefinition]` | [party_composition](#var-party-composition) | `[]` |
 | `CustomCharacterDefinition` | [custom_player_start_definition](#var-custom-player-start-definition) | `null` |
 | `int` | [next_player_unique_id](#var-next-player-unique-id) | `1` |
+| `int` | [party_id](#var-party-id) | `0` |
 | `bool` | [players_in_combat](#var-players-in-combat) | `false` |
 | `PlayerController` | [player_controller](#var-player-controller) |  |
 | `CameraController` | [camera_controller](#var-camera-controller) |  |
@@ -48,6 +49,9 @@ Key features:
 | `bool` | [create_players_from_party_composition](#method-create-players-from-party-composition)( `system_hub: GameHost.SystemHub, p_party_composition: Array[CharacterDefinition], loading_screen: LoadingScreen = null` ) |
 | `Player` | [create_player_from_character](#method-create-player-from-character)( `system_hub: GameHost.SystemHub, character_def: CharacterDefinition` ) |
 | `int` | [new_character_id](#method-new-character-id)() |
+| `int` | [get_party_id](#method-get-party-id)() |
+| `int` | [new_party_id](#method-new-party-id)() *static* |
+| `int` | [get_party_id_of](#method-get-party-id-of)( `unit: Node` ) |
 | `bool` | [add_player](#method-add-player)( `player: Player` ) |
 | `bool` | [remove_player](#method-remove-player)( `player: Player` ) |
 | `void` | [clear_all_players](#method-clear-all-players)() |
@@ -187,6 +191,10 @@ Custom player definition from character creation (used as first party member)
 
 Counted up for each character made (kept in the save). Characters no longer take their id from it: see new_character_id
 
+### int party_id = 0 {#var-party-id}
+
+The id of the party (multiplayer audit B7): random, made with a new game and kept in the save ("party_id"). The party's story is owned by it (Story.owner_id); a game with several parties (on a server) tells them apart by it. 0 until the party has one: get_party_id makes it
+
 ### bool players_in_combat = false {#var-players-in-combat}
 
 Combat status flag
@@ -244,6 +252,18 @@ Create a Player from a CharacterDefinition
 ### int new_character_id() {#method-new-character-id}
 
 A new id for a character: random, so characters made on different machines (two players who join one game) never share one, and none of the members and companions there are now has it. A character keeps it for good: it is saved with it (to_save_data's "player_slot"), and its professions, its place in the save and, in a game several players share, the player it belongs to are found by it. Older saves keep their slots 1, 2, 3
+
+### int get_party_id() {#method-get-party-id}
+
+The id of this party (party_id), made now if it has none yet
+
+### int new_party_id() {#method-new-party-id}
+
+A new id for a party: random, in the range of the characters' (new_character_id), so parties made on different machines or servers never share one
+
+### int get_party_id_of( unit: Node ) {#method-get-party-id-of}
+
+The party a unit belongs to (B7): this party's id for a member or a companion in reserve, or for a pet of one; 0 for anyone else (an NPC, or a player of another party on a server, which a game with several parties answers for itself)
 
 ### bool add_player( player: Player ) {#method-add-player}
 

@@ -605,6 +605,11 @@ export const groups = [
         "file": "runtime_classes/world/world_map_maker.gd"
       },
       {
+        "name": "WorldPhases",
+        "base": "RefCounted",
+        "file": "runtime_classes/world/world_phases.gd"
+      },
+      {
         "name": "WorldScene",
         "base": "Node3D",
         "file": "runtime_classes/world/world_scene.gd"

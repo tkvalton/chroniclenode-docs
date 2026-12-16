@@ -40,6 +40,8 @@ FactionManager - Global singleton that orchestrates faction relationships Delega
 | `bool` | [add_player_reputation](#method-add-player-reputation)( `other_faction_id: int, amount: int` ) |
 | `bool` | [set_player_reputation](#method-set-player-reputation)( `other_faction_id: int, amount: int` ) |
 | `int` | [get_player_reputation](#method-get-player-reputation)( `other_faction_id: int` ) |
+| `Dictionary` | [get_player_reputation_table](#method-get-player-reputation-table)() |
+| `void` | [load_player_reputation](#method-load-player-reputation)( `table: Dictionary` ) |
 | `ReputationLevel` | [get_player_standing_level](#method-get-player-standing-level)( `other_faction_id: int` ) |
 | `String` | [get_player_standing_name](#method-get-player-standing-name)( `other_faction_id: int` ) |
 | `void` | [refresh_all_data](#method-refresh-all-data)() |
@@ -162,6 +164,14 @@ Set reputation for player's faction with another faction
 ### int get_player_reputation( other_faction_id: int ) {#method-get-player-reputation}
 
 Get reputation for player's faction with another faction
+
+### Dictionary get_player_reputation_table() {#method-get-player-reputation-table}
+
+The player faction's standing with every other faction (faction id -&gt; reputation). The party's story saves it (Story.reputation: the party shares it, D13)
+
+### void load_player_reputation( table: Dictionary ) {#method-load-player-reputation}
+
+Sets the player faction's standing with the other factions (a loaded story: Story.reputation), on both sides and with no signals, as a load does. A faction the game no longer has is skipped
 
 ### ReputationLevel get_player_standing_level( other_faction_id: int ) {#method-get-player-standing-level}
 

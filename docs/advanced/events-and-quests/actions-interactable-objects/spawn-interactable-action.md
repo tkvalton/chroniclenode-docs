@@ -29,6 +29,7 @@ Action to spawn a new dynamic interactable at a specific position Creates intera
 | `String` | [get_function_description](#method-get-function-description)() |
 | `Dictionary` | [save](#method-save)() |
 | `void` | [load_data](#method-load-data)( `data: Dictionary` ) |
+| `bool` | [changes_world](#method-changes-world)() |
 
 ## Property descriptions
 
@@ -71,4 +72,8 @@ Save action state to a dictionary
 ### void load_data( data: Dictionary ) {#method-load-data}
 
 Load action state from a dictionary
+
+### bool changes_world() {#method-changes-world}
+
+A spawn changes the world (who it is for: applies_to)
 

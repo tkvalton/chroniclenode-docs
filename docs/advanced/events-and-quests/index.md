@@ -80,6 +80,7 @@ Rules for triggers: connect with a handler you keep (a bound `Callable` made onc
 | [QuestLine](/advanced/events-and-quests/events/quest-line) | A sequence of quests organized into steps that form a complete storyline or mission chain |
 | [QuestMapPlace](/advanced/events-and-quests/events/quest-map-place) | Where a quest objective is on the map (World map M4): the place its marker and its area are drawn, what super-tracking, the route, the compass and the beam point at. |
 | [QuestObjective](/advanced/events-and-quests/events/quest-objective) | Base class for all quest objectives that can be extended for different objective types |
+| [Story](/advanced/events-and-quests/events/story) | Whose story it is (multiplayer audit D21, G11): the quests, the quest lines, the global variables and the players' side of the reputation belong to one story, and a story has an owner: a party or one character. |
 <!-- /classes -->
 
 ### Trigger and action base classes

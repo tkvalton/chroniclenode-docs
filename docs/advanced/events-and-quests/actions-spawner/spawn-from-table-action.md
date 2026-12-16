@@ -28,6 +28,7 @@ Rolls a spawn table and makes what comes up at a place, once: an ambush from the
 |---|---|
 | `String` | [get_display_name](#method-get-display-name)() |
 | `String` | [get_function_description](#method-get-function-description)() |
+| `bool` | [changes_world](#method-changes-world)() |
 
 ## Property descriptions
 
@@ -66,4 +67,8 @@ Return the display name of this Action
 ### String get_function_description() {#method-get-function-description}
 
 Return a description of this action with parameter placeholders
+
+### bool changes_world() {#method-changes-world}
+
+A spawn changes the world (who it is for: applies_to)
 

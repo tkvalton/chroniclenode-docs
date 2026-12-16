@@ -207,6 +207,7 @@ const SYSTEMS = {
           ['runtime_classes/world/light.gd', false],
           ['runtime_classes/world/terrain_provider', true],
           ['runtime_classes/world/fog', true],
+          ['runtime_classes/world/world_phases.gd', false],
         ],
       },
       {
@@ -232,6 +233,7 @@ const SYSTEMS = {
           ['data_classes/events/quest_line.gd', false],
           ['data_classes/events/event_triggers/quest_objective.gd', false],
           ['data_classes/events/quest_map_place.gd', false],
+          ['data_classes/events/story.gd', false],
           ['data_classes/variables', false],
         ],
       },

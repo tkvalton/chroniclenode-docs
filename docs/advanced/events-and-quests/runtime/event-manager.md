@@ -38,57 +38,69 @@ USAGE:
 | `Array` | [active_events](#var-active-events) | `[]` |
 | `Array` | [completed_events](#var-completed-events) | `[]` |
 | `Array` | [failed_events](#var-failed-events) | `[]` |
-| `Dictionary` | [quest_lines](#var-quest-lines) | `{}  # int -> QuestLine` |
-| `Dictionary` | [quests](#var-quests) | `{}       # int -> Quest` |
-| `Array` | [popups_seen](#var-popups-seen) | `[]` |
+| `Story` | [story](#var-story) | `Story.new()` |
+| `Array[Story]` | [stories](#var-stories) | `[]` |
+| `Dictionary` | [quest_lines](#var-quest-lines) |  |
+| `Dictionary` | [quests](#var-quests) |  |
+| `Array` | [active_quest_lines](#var-active-quest-lines) |  |
+| `Array` | [active_quests](#var-active-quests) |  |
+| `Array` | [completed_quests](#var-completed-quests) |  |
+| `Array` | [completed_quest_lines](#var-completed-quest-lines) |  |
+| `Dictionary` | [variables](#var-variables) |  |
 | `bool` | [game_start_done](#var-game-start-done) | `false` |
-| `Array` | [active_quest_lines](#var-active-quest-lines) | `[]` |
-| `Array` | [active_quests](#var-active-quests) | `[]` |
-| `Array` | [completed_quests](#var-completed-quests) | `[]` |
-| `Array` | [completed_quest_lines](#var-completed-quest-lines) | `[]` |
-| `Array` | [tracked_quests](#var-tracked-quests) | `[]` |
-| `Dictionary` | [variables](#var-variables) | `{}` |
+| `WorldPhases` | [phases](#var-phases) | `WorldPhases.new()` |
+| `Array` | [tracked_quests](#var-tracked-quests) |  |
+| `Array` | [popups_seen](#var-popups-seen) |  |
 
 ## Methods
 
 | | |
 |---|---|
+| `void` | [set_phases](#method-set-phases)( `rule: WorldPhases` ) |
 | `void` | [initialize](#method-initialize)( `system_hub: GameHost.SystemHub, bind_triggers: bool = true` ) |
 | `void` | [setup_all_events](#method-setup-all-events)() |
 | `void` | [reset_for_new_game](#method-reset-for-new-game)() |
-| `bool` | [activate_quest_line](#method-activate-quest-line)( `quest_line_id: int` ) |
+| `Story` | [get_story_for](#method-get-story-for)( `player: Entity = null` ) |
+| `Story` | [get_story](#method-get-story)( `owner_kind: Story.OwnerKind, owner_id: int` ) |
+| `Story` | [add_story](#method-add-story)( `owner_kind: Story.OwnerKind, owner_id: int` ) |
+| `bool` | [remove_story](#method-remove-story)( `removed: Story` ) |
+| `bool` | [activate_quest_line](#method-activate-quest-line)( `quest_line_id: int, by: Player = null` ) |
 | `bool` | [activate_quest](#method-activate-quest)( `quest_id: int, forced: bool = false, by: Player = null` ) |
-| `bool` | [track_quest](#method-track-quest)( `quest_id: int` ) |
-| `bool` | [untrack_quest](#method-untrack-quest)( `quest_id: int` ) |
-| `bool` | [is_quest_tracked](#method-is-quest-tracked)( `quest_id: int` ) |
-| `Array[Quest]` | [get_tracked_quests](#method-get-tracked-quests)() |
+| `int` | [get_person_id](#method-get-person-id)( `player: Entity = null` ) |
+| `int` | [get_local_person_id](#method-get-local-person-id)() |
+| `bool` | [track_quest](#method-track-quest)( `quest_id: int, for_player: Player = null` ) |
+| `bool` | [untrack_quest](#method-untrack-quest)( `quest_id: int, for_player: Player = null` ) |
+| `bool` | [is_quest_tracked](#method-is-quest-tracked)( `quest_id: int, for_player: Player = null` ) |
+| `Array[Quest]` | [get_tracked_quests](#method-get-tracked-quests)( `for_player: Player = null` ) |
 | `bool` | [force_trigger_event](#method-force-trigger-event)( `event_id: int` ) |
 | `bool` | [try_trigger_event](#method-try-trigger-event)( `event_id: int, event_data: Dictionary = {}` ) |
 | `Event` | [get_event](#method-get-event)( `event_id: int` ) |
 | `bool` | [is_event_completed](#method-is-event-completed)( `event_id: int` ) |
 | `bool` | [is_event_active](#method-is-event-active)( `event_id: int` ) |
 | `bool` | [is_event_failed](#method-is-event-failed)( `event_id: int` ) |
-| `bool` | [can_accept_quest](#method-can-accept-quest)( `quest_id: int` ) |
-| `Array[String]` | [get_quest_requirement_failures](#method-get-quest-requirement-failures)( `quest_id: int` ) |
-| `bool` | [abandon_quest](#method-abandon-quest)( `quest_id: int` ) |
-| `bool` | [complete_quest_objective](#method-complete-quest-objective)( `quest_id: int, objective_id: int` ) |
-| `Array[QuestLine]` | [get_active_quest_lines](#method-get-active-quest-lines)() |
-| `Array[Quest]` | [get_active_quests](#method-get-active-quests)() |
-| `Array[Dictionary]` | [get_objectives_concerning](#method-get-objectives-concerning)( `target: Variant` ) |
-| `Array[Quest]` | [get_completed_quests](#method-get-completed-quests)() |
-| `Array[QuestLine]` | [get_completed_quest_lines](#method-get-completed-quest-lines)() |
-| `bool` | [has_seen_popup](#method-has-seen-popup)( `popup_id: int` ) |
-| `void` | [mark_popup_seen](#method-mark-popup-seen)( `popup_id: int` ) |
+| `bool` | [can_accept_quest](#method-can-accept-quest)( `quest_id: int, by: Player = null` ) |
+| `Array[String]` | [get_quest_requirement_failures](#method-get-quest-requirement-failures)( `quest_id: int, by: Player = null` ) |
+| `bool` | [abandon_quest](#method-abandon-quest)( `quest_id: int, by: Player = null` ) |
+| `bool` | [complete_quest_objective](#method-complete-quest-objective)( `quest_id: int, objective_id: int, by: Player = null` ) |
+| `Array[QuestLine]` | [get_active_quest_lines](#method-get-active-quest-lines)( `for_player: Player = null` ) |
+| `Array[Quest]` | [get_active_quests](#method-get-active-quests)( `for_player: Player = null` ) |
+| `Array[Dictionary]` | [get_objectives_concerning](#method-get-objectives-concerning)( `target: Variant, for_player: Player = null` ) |
+| `Array[Quest]` | [get_completed_quests](#method-get-completed-quests)( `for_player: Player = null` ) |
+| `Array[QuestLine]` | [get_completed_quest_lines](#method-get-completed-quest-lines)( `for_player: Player = null` ) |
+| `bool` | [has_seen_popup](#method-has-seen-popup)( `popup_id: int, for_player: Player = null` ) |
+| `void` | [mark_popup_seen](#method-mark-popup-seen)( `popup_id: int, for_player: Player = null` ) |
 | `bool` | [has_quest](#method-has-quest)( `quest_id: int` ) |
-| `Quest` | [get_quest](#method-get-quest)( `quest_id: int` ) |
-| `QuestLine` | [get_quest_line](#method-get-quest-line)( `quest_line_id: int` ) |
-| `QuestLine` | [get_quest_line_for_quest](#method-get-quest-line-for-quest)( `quest_id: int` ) |
-| `Variant` | [get_variable](#method-get-variable)( `key: String, default_value: Variant = null` ) |
-| `void` | [set_variable](#method-set-variable)( `key: String, value: Variant` ) |
-| `bool` | [has_variable](#method-has-variable)( `key: String` ) |
+| `Quest` | [get_quest](#method-get-quest)( `quest_id: int, for_player: Player = null` ) |
+| `QuestLine` | [get_quest_line](#method-get-quest-line)( `quest_line_id: int, for_player: Player = null` ) |
+| `QuestLine` | [get_quest_line_for_quest](#method-get-quest-line-for-quest)( `quest_id: int, for_player: Player = null` ) |
+| `Variant` | [get_variable](#method-get-variable)( `key: String, default_value: Variant = null, for_player: Player = null` ) |
+| `void` | [set_variable](#method-set-variable)( `key: String, value: Variant, for_player: Player = null` ) |
+| `bool` | [has_variable](#method-has-variable)( `key: String, for_player: Player = null` ) |
 | `void` | [update_objective_signals](#method-update-objective-signals)() |
 | `void` | [disconnect_objective_signals](#method-disconnect-objective-signals)() |
-| `Dictionary` | [to_save_data](#method-to-save-data)() |
+| `Dictionary` | [to_save_data](#method-to-save-data)( `include_personal: bool = true` ) |
+| `Dictionary` | [get_character_save_data](#method-get-character-save-data)( `person_id: int` ) |
+| `void` | [load_character_save_data](#method-load-character-save-data)( `person_id: int, data: Dictionary` ) |
 | `void` | [from_save_data](#method-from-save-data)( `save_data: Dictionary` ) |
 | `void` | [cleanup_event_triggers](#method-cleanup-event-triggers)() |
 
@@ -146,6 +158,14 @@ Emitted when an objective within a quest is completed
 
 Emitted when a quest's tracking status changes
 
+### story_added( story: Story ) {#signal-story-added}
+
+Emitted when a story is added (add_story: a game on a server can give a character a story of its own)
+
+### person_tracking_changed( person_id: int, quest: Quest, is_tracked: bool ) {#signal-person-tracking-changed}
+
+Emitted when a person tracks a quest or stops tracking it: any person (quest_tracking_changed is for the person at this machine only, whose tracker shows it)
+
 ## Variable descriptions
 
 ### Dictionary events =  {#var-events}
@@ -164,47 +184,63 @@ The ids of the events that are done.
 
 The ids of the events that failed.
 
-### Dictionary quest_lines =   # int -&gt; QuestLine {#var-quest-lines}
+### Story story = Story.new() {#var-story}
 
-Dictionary to store all registered quest lines by their ID
+The party's story: the quests, the quest lines and the variables of the game. Every function that is given no player uses it, and in a single-player or a co-op game there is no other. The lists below (quests, active_quests, variables ...) are this story's
 
-### Dictionary quests =        # int -&gt; Quest {#var-quests}
+### Array[Story] stories = [] {#var-stories}
 
-Dictionary to store all registered quests by their ID
+Every story of the game, the party's first. A game on a server can give each character one (add_story), and the functions given a player use theirs (get_story_for)
 
-### Array popups_seen = [] {#var-popups-seen}
+### Dictionary quest_lines {#var-quest-lines}
 
-The popups that were shown and are shown once only (PopupData.show_once)
+The quest lines of the party's story by id
+
+### Dictionary quests {#var-quests}
+
+The quests of the party's story by id
+
+### Array active_quest_lines {#var-active-quest-lines}
+
+The ids of the party's quest lines in progress
+
+### Array active_quests {#var-active-quests}
+
+The ids of the party's quests in progress
+
+### Array completed_quests {#var-completed-quests}
+
+The ids of the party's quests that are done
+
+### Array completed_quest_lines {#var-completed-quest-lines}
+
+The ids of the party's quest lines that are done
+
+### Dictionary variables {#var-variables}
+
+The global variables of the party's story
 
 ### bool game_start_done = false {#var-game-start-done}
 
 Has the game start been announced in this game? (the game start triggers fire once per game: not when a save is loaded or the world changes)
 
-### Array active_quest_lines = [] {#var-active-quest-lines}
+### WorldPhases phases = WorldPhases.new() {#var-phases}
 
-Array of IDs for currently active quest lines
+Who the changes events made to the world are for, and "does this exist for this player?" (B6, D20: WorldPhases). Its records are saved with the world
 
-### Array active_quests = [] {#var-active-quests}
+### Array tracked_quests {#var-tracked-quests}
 
-Array of IDs for currently active quests
+The quests the person at this machine tracks in the UI
 
-### Array completed_quests = [] {#var-completed-quests}
+### Array popups_seen {#var-popups-seen}
 
-Array of IDs for completed quests
-
-### Array completed_quest_lines = [] {#var-completed-quest-lines}
-
-Array of IDs for completed quest lines
-
-### Array tracked_quests = [] {#var-tracked-quests}
-
-Stores IDs of quests that are currently being tracked in the UI
-
-### Dictionary variables =  {#var-variables}
-
-Dictionary storing all global variables
+The popups the person at this machine saw that are shown once only (PopupData.show_once)
 
 ## Method descriptions
+
+### void set_phases( rule: WorldPhases ) {#method-set-phases}
+
+Puts a game's own rule of phases in place (a class that extends WorldPhases), keeping the changes kept so far
 
 ### void initialize( system_hub: GameHost.SystemHub, bind_triggers: bool = true ) {#method-initialize}
 
@@ -218,29 +254,53 @@ Sets the triggers of every event listening (to the world, the party, the game). 
 
 Reset all state for new game (keeps resource instances, resets their state)
 
-### bool activate_quest_line( quest_line_id: int ) {#method-activate-quest-line}
+### Story get_story_for( player: Entity = null ) {#method-get-story-for}
 
-Activates a quest line by ID, returns true if successful Note: Quest requirements are checked when activating individual quests
+The story a player's quests, quest lines and variables are in: a story of their own if they have one (add_story; a pet or a companion counts as the player it acts for), else the party's. null or no player: the party's
+
+### Story get_story( owner_kind: Story.OwnerKind, owner_id: int ) {#method-get-story}
+
+The story with this owner, or null
+
+### Story add_story( owner_kind: Story.OwnerKind, owner_id: int ) {#method-add-story}
+
+Adds a story with its own copies of every quest and quest line, and the variables as the database starts them (a story of one character, for a game on a server; Story.OwnerKind). The story there is if this owner has one already
+
+### bool remove_story( removed: Story ) {#method-remove-story}
+
+Removes a story that is not the party's (its quests stop listening to the world). False for the party's story
+
+### bool activate_quest_line( quest_line_id: int, by: Player = null ) {#method-activate-quest-line}
+
+Activates a quest line by ID, returns true if successful Note: Quest requirements are checked when activating individual quests. `by`: the player it is for (their story: get_story_for)
 
 ### bool activate_quest( quest_id: int, forced: bool = false, by: Player = null ) {#method-activate-quest}
 
-Activates an individual quest by ID, returns true if successful Checks player requirements before activation Automatically activates parent quest line if quest belongs to one `forced` is for the events (the Start quest action): the event decides, so the requirements, the limit of quests, a cooldown and a quest that was done or failed do not stop it `by`: the player who takes it (the quest is for them: they pay its hand-in cost and get its rewards; null = the lead player of the party)
+Activates an individual quest by ID, returns true if successful Checks player requirements before activation Automatically activates parent quest line if quest belongs to one `forced` is for the events (the Start quest action): the event decides, so the requirements, the limit of quests, a cooldown and a quest that was done or failed do not stop it `by`: the player who takes it (the quest is for them: they pay its hand-in cost and get its rewards; null = the lead player of the party). It is their story's quest (get_story_for: the party's, unless they have a story of their own)
 
-### bool track_quest( quest_id: int ) {#method-track-quest}
+### int get_person_id( player: Entity = null ) {#method-get-person-id}
 
-Tracks a quest in the UI
+The person whose own lists (tracked quests, seen popups) a player's actions use. A person playing on another machine (controlled_remotely) is their character; the person at this machine is the character they had first (get_local_person_id: changing whom they control does not change their lists)
 
-### bool untrack_quest( quest_id: int ) {#method-untrack-quest}
+### int get_local_person_id() {#method-get-local-person-id}
 
-Stops tracking a quest in the UI
+The person at this machine: the id of the first member of the party a person here controls (in a single-player game the first member). Kept for the whole game. 0 while there is no party
 
-### bool is_quest_tracked( quest_id: int ) {#method-is-quest-tracked}
+### bool track_quest( quest_id: int, for_player: Player = null ) {#method-track-quest}
 
-Returns whether a quest is currently being tracked
+Tracks a quest in the UI, for a player's person (null: the person at this machine)
 
-### Array[Quest] get_tracked_quests() {#method-get-tracked-quests}
+### bool untrack_quest( quest_id: int, for_player: Player = null ) {#method-untrack-quest}
 
-Returns an array of all tracked quests
+Stops tracking a quest in the UI, for a player's person (null: the person at this machine)
+
+### bool is_quest_tracked( quest_id: int, for_player: Player = null ) {#method-is-quest-tracked}
+
+Returns whether a quest is currently being tracked (by a player's person; null: the person at this machine)
+
+### Array[Quest] get_tracked_quests( for_player: Player = null ) {#method-get-tracked-quests}
+
+Returns an array of all tracked quests (of a player's person; null: the person at this machine)
 
 ### bool force_trigger_event( event_id: int ) {#method-force-trigger-event}
 
@@ -266,93 +326,101 @@ Is the event in progress?
 
 Did the event fail?
 
-### bool can_accept_quest( quest_id: int ) {#method-can-accept-quest}
+### bool can_accept_quest( quest_id: int, by: Player = null ) {#method-can-accept-quest}
 
-Check if a quest can be accepted by the current player
+Check if a quest can be accepted (by a player; null = the lead player), in their story
 
-### Array[String] get_quest_requirement_failures( quest_id: int ) {#method-get-quest-requirement-failures}
+### Array[String] get_quest_requirement_failures( quest_id: int, by: Player = null ) {#method-get-quest-requirement-failures}
 
 Get failure messages for why a quest cannot be accepted
 
-### bool abandon_quest( quest_id: int ) {#method-abandon-quest}
+### bool abandon_quest( quest_id: int, by: Player = null ) {#method-abandon-quest}
 
 The player gives a quest up (when the quest and the settings allow it): it goes back to the start and can be taken again. False when it cannot be given up
 
-### bool complete_quest_objective( quest_id: int, objective_id: int ) {#method-complete-quest-objective}
+### bool complete_quest_objective( quest_id: int, objective_id: int, by: Player = null ) {#method-complete-quest-objective}
 
 Marks a specific objective as completed for a quest
 
-### Array[QuestLine] get_active_quest_lines() {#method-get-active-quest-lines}
+### Array[QuestLine] get_active_quest_lines( for_player: Player = null ) {#method-get-active-quest-lines}
 
-Returns an array of all active quest lines
+Returns an array of all active quest lines (of a player's story; null: the party's)
 
-### Array[Quest] get_active_quests() {#method-get-active-quests}
+### Array[Quest] get_active_quests( for_player: Player = null ) {#method-get-active-quests}
 
-Returns an array of all active quests
+Returns an array of all active quests (of a player's story; null: the party's)
 
-### Array[Dictionary] get_objectives_concerning( target: Variant ) {#method-get-objectives-concerning}
+### Array[Dictionary] get_objectives_concerning( target: Variant, for_player: Player = null ) {#method-get-objectives-concerning}
 
 The active objectives of the active quests that are about this entity or object (kill it, talk to it, open it ...): a list of &#123;quest, objective&#125;. What the tooltip of an entity shows
 
-### Array[Quest] get_completed_quests() {#method-get-completed-quests}
+### Array[Quest] get_completed_quests( for_player: Player = null ) {#method-get-completed-quests}
 
-Returns an array of all completed quests
+Returns an array of all completed quests (of a player's story; null: the party's)
 
-### Array[QuestLine] get_completed_quest_lines() {#method-get-completed-quest-lines}
+### Array[QuestLine] get_completed_quest_lines( for_player: Player = null ) {#method-get-completed-quest-lines}
 
-Returns an array of all completed quest lines
+Returns an array of all completed quest lines (of a player's story; null: the party's)
 
-### bool has_seen_popup( popup_id: int ) {#method-has-seen-popup}
+### bool has_seen_popup( popup_id: int, for_player: Player = null ) {#method-has-seen-popup}
 
-Was this popup shown in this game? (only popups that are shown once are remembered)
+Was this popup shown in this game (to a player's person; null: the person at this machine)? Only popups that are shown once are remembered
 
-### void mark_popup_seen( popup_id: int ) {#method-mark-popup-seen}
+### void mark_popup_seen( popup_id: int, for_player: Player = null ) {#method-mark-popup-seen}
 
-Remembers that a popup was shown (a popup that shows once does not show again).
+Remembers that a popup was shown (a popup that shows once does not show again to that person).
 
 ### bool has_quest( quest_id: int ) {#method-has-quest}
 
 Is there a quest with this id?
 
-### Quest get_quest( quest_id: int ) {#method-get-quest}
+### Quest get_quest( quest_id: int, for_player: Player = null ) {#method-get-quest}
 
-Get a quest by ID, returns null if not found
+Get a quest by ID, returns null if not found (a player's story's copy; null: the party's)
 
-### QuestLine get_quest_line( quest_line_id: int ) {#method-get-quest-line}
+### QuestLine get_quest_line( quest_line_id: int, for_player: Player = null ) {#method-get-quest-line}
 
-Get a quest line by ID, returns null if not found
+Get a quest line by ID, returns null if not found (a player's story's copy; null: the party's)
 
-### QuestLine get_quest_line_for_quest( quest_id: int ) {#method-get-quest-line-for-quest}
+### QuestLine get_quest_line_for_quest( quest_id: int, for_player: Player = null ) {#method-get-quest-line-for-quest}
 
 Find the quest line that contains a specific quest, returns null if not in any quest line
 
-### Variant get_variable( key: String, default_value: Variant = null ) {#method-get-variable}
+### Variant get_variable( key: String, default_value: Variant = null, for_player: Player = null ) {#method-get-variable}
 
-Get a variable value with optional default
+Get a variable value with optional default (a player's story's; null: the party's)
 
-### void set_variable( key: String, value: Variant ) {#method-set-variable}
+### void set_variable( key: String, value: Variant, for_player: Player = null ) {#method-set-variable}
 
-Set a variable (runtime only - doesn't save to database)
+Set a variable (runtime only - doesn't save to database), in a player's story (null: the party's)
 
-### bool has_variable( key: String ) {#method-has-variable}
+### bool has_variable( key: String, for_player: Player = null ) {#method-has-variable}
 
-Check if variable exists
+Check if variable exists (in a player's story; null: the party's)
 
 ### void update_objective_signals() {#method-update-objective-signals}
 
-Updates signal connections for all active objectives Should be called after level loading is complete
+Updates signal connections for all active objectives (of every story) Should be called after level loading is complete
 
 ### void disconnect_objective_signals() {#method-disconnect-objective-signals}
 
-Disconnects all signal connections for all active objectives Should be called before level unloading
+Disconnects all signal connections for all active objectives (of every story) Should be called before level unloading
 
-### Dictionary to_save_data() {#method-to-save-data}
+### Dictionary to_save_data( include_personal: bool = true ) {#method-to-save-data}
 
-Save complete event manager state (events, quests, questlines, variables)
+Save the event manager's state: the events (the world's), the stories (each with its owner: Story.to_save_data) and, unless `include_personal` is false, each person's own lists ("personal", by person id; a save that keeps them with each character asks get_character_save_data instead)
+
+### Dictionary get_character_save_data( person_id: int ) {#method-get-character-save-data}
+
+A person's own lists, to keep with their character (person id = the character's id): the quests they track and the popups they saw
+
+### void load_character_save_data( person_id: int, data: Dictionary ) {#method-load-character-save-data}
+
+Loads a person's own lists (get_character_save_data). A tracked quest the story does not have is dropped
 
 ### void from_save_data( save_data: Dictionary ) {#method-from-save-data}
 
-Load complete event manager state (events, quests, questlines, variables). Everything the save does not mention starts over: the game that is loaded may be one that went further than the save
+Load the event manager's state (to_save_data; a save from before stories has the party's story in its own keys and the lists of the person at that machine beside them). Everything the save does not mention starts over: the game that is loaded may be one that went further than the save
 
 ### void cleanup_event_triggers() {#method-cleanup-event-triggers}
 

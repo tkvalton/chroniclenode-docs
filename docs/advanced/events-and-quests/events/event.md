@@ -108,6 +108,7 @@ The states of an event: not started, in progress, completed or failed.
 ## Constants
 
 - `Array[String]` **INSTIGATOR_KEYS** = `["instigator", "player", "killer", "source_entity", "damage_source", "healing...` - The keys of the data of a trigger that can name who set an event off, in the order they are asked (find_instigator)
+- `int` **MAX_WAITING_TRIGGERS** = `8` - The most triggers an event keeps waiting (one per person; a game has up to 8 players)
 
 ## Property descriptions
 
