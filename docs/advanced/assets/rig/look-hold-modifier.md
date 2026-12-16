@@ -31,6 +31,7 @@ Godot puts the pose of the animation back on the bones after each drawing, so th
 ## Constants
 
 - `float` **FADE_TIME** = `0.12` - How long the drawn pose takes to glide back to the true pose when the hold lets go (seconds)
+- `float` **JUMP_DISTANCE** = `3.0` - A body that moves this far between two drawings was put somewhere (a teleport, a blink, a respawn): the drawn body starts again where the body is, with no glide (metres)
 
 ## Variable descriptions
 
