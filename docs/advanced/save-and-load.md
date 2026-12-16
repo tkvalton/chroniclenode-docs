@@ -18,11 +18,12 @@ One file, in three parts. Each part has a version number of its own:
   "world": {
     "version": 1,
     "party":            { "members": ["5185778092470686", ...], "reserve": [], "current": "5185778092470686",
+                          "local_person": "5185778092470686", "party_id": "3150228757371851",
                           "places": { "5185778092470686": { "position": [...], "rotation": [...] } }, "max_party_size": 4, ... },
     "chrono_manager":   { "game_time": 14.5, "total_game_hours": 130.5, ... },
     "world_container":  { "current_world_id": ..., "persistent_worlds": { ... }, "map_overlays": { ... } },
     "combat_manager":   { world effects that are running },
-    "event_manager":    { events, quests, quest lines, global variables },
+    "event_manager":    { events, the stories (quests, quest lines, variables), what events changed },
     "faction_manager":  { reputation },
     "crafting_manager": { the crafting of the party },
     "skill_holders":    [ skill trees and points of the professions and factions of the party ]
@@ -33,6 +34,7 @@ One file, in three parts. Each part has a version number of its own:
       "player":        { the character: Player.to_save_data without its place },
       "crafting":      [ its own crafting, when professions belong to each character ],
       "skill_holders": [ its own profession trees and points, likewise ],
+      "events":        { the quests its person tracks, the popups they saw },
       "personal":      { map discovery and fog, followed things and waypoints, the wait of free travel, the chat }
     }
   }
@@ -42,8 +44,8 @@ One file, in three parts. Each part has a version number of its own:
 | Part | What it keeps |
 |---|---|
 | `header` | What a save menu shows without reading the rest: the name, when it was saved (Unix seconds), the version of the game (*Project Settings > Application > Config > Version*), the world, and a line per character |
-| `world` | What the host of the game owns. `party`: who is in it, by **character id**, in which order, who is in control and where each one stands. The other sections are written by the systems: [`ChronoManager.to_save_data`](/advanced/managers/managers/chrono-manager) (the time of day, the **running clock** `total_game_hours`, the day length and speed), [`WorldContainer.to_save_data`](/advanced/world/runtime/world-container) (the current world; the **world states** by id in `persistent_worlds`: the current world exactly as it is, and the worlds the party left that remember something), [`CombatManager.save_data`](/advanced/entity-stats/combat/combat-manager) (areas and auras without an owner), [`EventManager.to_save_data`](/advanced/events-and-quests/runtime/event-manager) (see [Events & Quests](/advanced/events-and-quests/#saving)), [`FactionManager.to_save_data`](/advanced/managers/managers/faction-manager) (the standings), [`CraftingManager.to_save_data`](/advanced/items/crafting/crafting-manager) and the skill holders of the party |
-| `characters` | One part per character, by its **permanent id** (made once, when the character is made, and written as text). A part stands on its own: a storage can read or write one character without the rest. `personal` is the data of the player who controls the character: it is in the part of the one in control |
+| `world` | What the host of the game owns. `party`: who is in it, by **character id**, in which order, who is in control, where each one stands, the id of the party (its story is owned by it) and the **person at the machine** that saved (`local_person`: the character they had first, [`EventManager.get_local_person_id`](/advanced/events-and-quests/runtime/event-manager)). The other sections are written by the systems: [`ChronoManager.to_save_data`](/advanced/managers/managers/chrono-manager) (the time of day, the **running clock** `total_game_hours`, the day length and speed), [`WorldContainer.to_save_data`](/advanced/world/runtime/world-container) (the current world; the **world states** by id in `persistent_worlds`: the current world exactly as it is, and the worlds the party left that remember something), [`CombatManager.save_data`](/advanced/entity-stats/combat/combat-manager) (areas and auras without an owner), [`EventManager.to_save_data`](/advanced/events-and-quests/runtime/event-manager) (see [Events & Quests](/advanced/events-and-quests/#saving)), [`FactionManager.to_save_data`](/advanced/managers/managers/faction-manager) (the standings), [`CraftingManager.to_save_data`](/advanced/items/crafting/crafting-manager) and the skill holders of the party |
+| `characters` | One part per character, by its **permanent id** (made once, when the character is made, and written as text). A part stands on its own: a storage can read or write one character without the rest. `events` is the own lists of the person who plays the character (`EventManager.get_character_save_data`). `personal` is the data of the person at the machine that saved: it is in the part of their character (`local_person`), whoever was in control |
 
 Where a character stands is in the world part, not in its own part. The crafting and profession trees go in the world part when professions belong to the party, and in each character's part when they belong to each character (*Gameplay Config > Professions belong to*).
 
@@ -68,11 +70,12 @@ Each entry of `persistent_worlds` is what `_build_world_save_data` made: the id,
 - `placed_entities`: for each NPC placed in the scene, its unique id and its state ([`NPC.to_save_data`](/advanced/entities/runtime/npc) on top of [`Entity.to_save_data`](/advanced/entities/runtime/entity): position and rotation, the stats and pools, the effects, the abilities, the movement and action states, the equipment and inventory (which holds the loot), its target, its threat table, its conversation or vendor state, and whether it is dead or counting down to a respawn);
 - `dynamic_entities`: NPCs that were spawned while playing, with the id of their definition (they are made again on load);
 - `placed_interactables`, `dynamic_interactables`: the same for objects (open or closed, locked, health, the contents of a container);
-- `placed_encounters`: the state and active flag of each encounter.
+- `placed_encounters`: the state and active flag of each encounter;
+- `known_placed`: the ids of every NPC and object placed in the scene that the world had, also the ones removed while playing (`ObjectRegistry.known_placed`). On a load, a placed one that is missing from the save is removed only when the save knew it. One it did not know was added to the world after the save was made (an update of the game) and stays. A save without the list removes every missing one: it cannot tell the two apart.
 
 ### A player
 
-[`Player.to_save_data`](/advanced/entities/runtime/player) (on top of `Entity.to_save_data`): the character (`character_definition_id`, or for a character the player made `is_custom_character` with `custom_character_data`), its **id** (`player_slot`, the same as the key of its part), level and experience, whether it is dead or in combat, its faction, the stats and pools ([`StatsComponent.to_save_data`](/advanced/entity-stats/runtime/stats-component)), the effects with their remaining time, the abilities with their cooldowns and charges, the inventory and equipment ([`ItemInstance.to_save_data`](/advanced/items/runtime/item-instance) keeps the stack, charges, enchantments, sockets, durability), the skill trees (ranks and applied rewards), the skill point pools, the proficiencies, the equipment slots that are unlocked, the action bar, the follow and attack stances of a companion, the rewards waiting for room in the bag, and its `meta_data`.
+[`Player.to_save_data`](/advanced/entities/runtime/player) (on top of `Entity.to_save_data`): the character (`character_definition_id`, or for a character the player made `is_custom_character` with `custom_character_data`), its **id** (`player_slot`, the same as the key of its part), level and experience, whether it is dead or in combat, its faction, the stats and pools ([`StatsComponent.to_save_data`](/advanced/entity-stats/runtime/stats-component)), the effects with their remaining time, the abilities with their cooldowns and charges, the inventory and equipment ([`ItemInstance.to_save_data`](/advanced/items/runtime/item-instance) keeps the stack, charges, enchantments, sockets, durability), the skill trees (ranks and applied rewards), the skill point pools, the proficiencies, the equipment slots that are unlocked, the action bar, the follow and attack stances of a companion, the rewards waiting for room in the bag, and its `meta_data`. A member of the party who is dead is saved in full too, with `is_dead` true: it loads dead, and brought back it has its gear, level and abilities (only the corpse of an NPC is saved short).
 
 ## Saving
 
@@ -94,7 +97,7 @@ Loading is split into phases because objects depend on each other: NPCs need pla
 | **1. Systems** | `create_player_entities_from_save` | `ChronoManager`, `FactionManager` and the `WorldContainer` caches (the world states, and the player's own map data from the part of the character in control) are restored. They have no entity dependencies. Factions come before any entity exists, so NPCs spawn with the right attitudes |
 | **2. Players** | same | The party is cleared and every member and reserve companion is **created** from the part of **its own id** (`_restore_party_entities_only`), with no state. A character whose part cannot be rebuilt is left out, and the others still get their own. A custom character is rebuilt from its saved choices (`_recreate_custom_character_definition`: find the profile by id, apply the snapshot) |
 | **3. World** | `TransitionManager` | The saved world id is read (`get_world_id_from_save`) and the world scene is loaded, which registers its placed objects |
-| **4. World objects** | `restore_all_state_from_save` | `ObjectRegistry.from_save_data`: placed NPCs and objects take their saved state, those that are not in the save are removed, dynamic ones are spawned again, encounters take theirs |
+| **4. World objects** | `restore_all_state_from_save` | `ObjectRegistry.from_save_data`: placed NPCs and objects take their saved state, those the save knew and does not have are removed (one placed after the save stays), dynamic ones are spawned again, encounters take theirs |
 | **5. Players' state** | same | `Player.from_save_data` for each member, from the part of its id with its place put back: now every possible originator and target exists |
 | **6. The rest** | same | `CombatManager.load_data` (needs all originators), `EventManager.from_save_data` (which first resets everything to a new game and then puts the save on top), `CraftingManager.from_save_data` and the skill holders, put together from the world part and the characters' parts |
 

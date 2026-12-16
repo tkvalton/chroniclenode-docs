@@ -23,6 +23,7 @@ ObjectRegistry - manages all NPCs, Interactables, Trigger areas, and special Enc
 | `Dictionary` | [taken_placements](#var-taken-placements) | `{}` |
 | `Dictionary` | [trigger_areas](#var-trigger-areas) | `{}` |
 | `Dictionary` | [spawned_by_id](#var-spawned-by-id) | `{}` |
+| `Dictionary` | [known_placed](#var-known-placed) | `{"entities": {}, "interactables": {}}` |
 | `Dictionary` | [active_controllers](#var-active-controllers) | `{}` |
 | `Dictionary` | [entity_lod_levels](#var-entity-lod-levels) | `{}` |
 | `float` | [optimization_timer](#var-optimization-timer) | `0.0` |
@@ -169,6 +170,10 @@ Dictionary of placed trigger areas keyed by unique_id for fast lookups
 ### Dictionary spawned_by_id =  {#var-spawned-by-id}
 
 Everything spawned that is in the world now (entities, interactables, dropped items), by its spawn id: see get_spawned
+
+### Dictionary known_placed = "entities": , "interactables":  {#var-known-placed}
+
+Every placed entity and interactable this world has had since it was loaded, by unique id (&#123;"entities": &#123;id: true&#125;, "interactables": &#123;id: true&#125;&#125;), also the ones removed since. A save keeps the list ("known_placed"): on a load, a placed object that is not in the save is removed only when the save knew it (it was removed while playing); one the save did not know was added to the world after the save was made, and stays (finding S13)
 
 ### Dictionary active_controllers =  {#var-active-controllers}
 
