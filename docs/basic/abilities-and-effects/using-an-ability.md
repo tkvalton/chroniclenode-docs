@@ -102,6 +102,8 @@ A toggle ability switches on when used and off when used again: a stance, an aur
 | **Max Active Duration** | Seconds it can stay on before it switches off by itself. `-1` means no limit | `-1` |
 | **Active Icon** | The icon shown while it is on, in place of the ability's icon | none |
 
+A toggle also switches off by itself when one of its effects ends on its own: it runs out, it is dispelled or purged, or its target dies. Its other effects are taken off, the drain stops, the button shows the ability's icon again and an On Deactivate cooldown starts; no switch-off cost is paid.
+
 ### Resource drain
 
 A toggle can use up a resource for as long as it is on.
