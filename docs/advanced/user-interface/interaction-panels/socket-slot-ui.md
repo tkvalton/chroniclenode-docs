@@ -40,7 +40,11 @@ Individual socket slot display - supports both tooltip and interactive socket pa
 
 ### socket_item_removed( socket_index: int, removed_item: ItemInstance ) {#signal-socket-item-removed}
 
-========== SIGNALS ==========
+========== SIGNALS ========== Emitted when the gem was taken out of the socket into the bag of the player.
+
+### socket_item_refused( socket_index: int, reason: String ) {#signal-socket-item-refused}
+
+Emitted when the gem could not be taken out (no room in the bag): it stays in the socket. The reason is a text to show.
 
 ### socket_item_added( socket_index: int, added_item: ItemInstance ) {#signal-socket-item-added}
 

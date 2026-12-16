@@ -15,7 +15,7 @@ Every interaction panel is a [`PanelUI`](/advanced/user-interface/panels/panel-u
 | **Crafting** | [`CraftingPanelUI`](/advanced/user-interface/interaction-panels/crafting-panel-ui) | The [Crafting](/basic/items/craft-schools) interaction | The recipes of a school, the materials, the queue and the progress |
 | **External inventory** | [`InventoryUI`](/advanced/user-interface/panels/inventory-ui) (as *External inventory*) | A **Container**, a **Loot** interaction (a body), and **Gather** with the loot window | The contents of a chest, a body or a gathering node. Drag items out, or right-click to take them |
 | **Readable** | [`ReadablePanelUI`](/advanced/user-interface/interaction-panels/readable-panel-ui) | A readable object or item (a book, a sign, a letter) | Pages, with next and previous, and a background |
-| **Socket** | [`SocketPanelUI`](/advanced/user-interface/interaction-panels/socket-panel-ui) | Shift + right-click on equipment that has [sockets](/basic/types-and-groups/socket) | The sockets of the item, to put gems in and take them out |
+| **Socket** | [`SocketPanelUI`](/advanced/user-interface/interaction-panels/socket-panel-ui) | Shift + right-click on equipment that has [sockets](/basic/types-and-groups/socket) | The sockets of the item, to put gems in and take them out (right-click; with a full bag the gem stays in and the window says why) |
 
 ## How a window is opened
 

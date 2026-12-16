@@ -262,15 +262,15 @@ Start crafting a recipe with queue support If quantity &gt; 1, creates multiple 
 
 ### bool cancel_craft() {#method-cancel-craft}
 
-Cancel active craft and clear queue
+Cancel active craft and clear queue. Every job gives back what it took (see _refund_job)
 
 ### bool cancel_current_craft() {#method-cancel-current-craft}
 
-Cancel only the current active job, keep queue
+Cancel only the current active job, keep queue. The job gives back what it took (see _refund_job)
 
 ### bool clear_queue() {#method-clear-queue}
 
-Cancel all queued crafts but not the active one
+Cancel all queued crafts but not the active one. Each gives back what it took (see _refund_job)
 
 ### int get_total_craft_count() {#method-get-total-craft-count}
 

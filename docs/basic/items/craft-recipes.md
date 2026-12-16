@@ -36,7 +36,7 @@ In a profession that raises skill by [points](/basic/items/craft-schools#points-
 
 1. The player chooses a recipe and a quantity. The game checks that the recipe is known, that the **skill level** and the **requirements** are met, and that the bag holds the **materials** for the whole quantity.
 2. The materials are taken at once. The game then checks that the **result fits** in the bag. If it does not, the materials are given back and the craft does not start.
-3. Each piece is a job in a **queue** and runs for the *craft duration*, one after the other. A craft can be cancelled; the materials of the jobs that did not run are given back.
+3. Each piece is a job in a **queue** and runs for the *craft duration*, one after the other. The materials of every job are taken when the jobs are queued. A craft can be cancelled: every job that has not finished, the running one too, gives back the materials of its own recipe to the character who queued it.
 4. A finished job puts the item in the bag and adds the *skill points per craft* to the school. If the bag is full when a job finishes, the item waits in the school and is delivered as soon as there is room.
 
 A craft in progress is saved with the game and continues after a load.

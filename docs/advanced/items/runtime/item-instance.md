@@ -40,6 +40,7 @@ Runtime instance of an item that references an ItemDefinition for configuration 
 | `bool` | [are_all_sockets_filled](#method-are-all-sockets-filled)() |
 | `bool` | [socket_item_at_index](#method-socket-item-at-index)( `index: int, item: ItemInstance` ) |
 | `ItemInstance` | [unsocket_item_at_index](#method-unsocket-item-at-index)( `index: int` ) |
+| `String` | [unsocket_item_to_bag](#method-unsocket-item-to-bag)( `index: int, taker: Entity` ) |
 | `int` | [find_available_socket_for_item](#method-find-available-socket-for-item)( `item: ItemInstance` ) |
 | `bool` | [auto_socket_item](#method-auto-socket-item)( `item: ItemInstance` ) |
 | `Array[ItemInstance]` | [get_socketed_items](#method-get-socketed-items)() |
@@ -256,6 +257,10 @@ Socket an item into a specific socket
 ### ItemInstance unsocket_item_at_index( index: int ) {#method-unsocket-item-at-index}
 
 Remove item from a specific socket
+
+### String unsocket_item_to_bag( index: int, taker: Entity ) {#method-unsocket-item-to-bag}
+
+Takes the gem out of a socket into the bag of `taker` (the checked way a player does it). Gives "" when it worked, or why not. With no room in the bag the gem stays in its socket (a worn item keeps its effect): it is never lost
 
 ### int find_available_socket_for_item( item: ItemInstance ) {#method-find-available-socket-for-item}
 
