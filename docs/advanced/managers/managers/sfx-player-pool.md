@@ -10,7 +10,9 @@ The pools of players of the sound effects, taken out of AudioManager: 3D players
 
 **Sound variation.** Every sound of the pool can carry a variation, a kind and a list (SoundVariations.resolve says which variation it plays with: its own, its list's, its row's; none for dialogue, music and ambience, and for a sound with neither a kind nor a list). The pool changes the pitch and the volume of each play (SoundVariation.vary on the audio stream, a state per list: pitch = the sound's pitch x (1 + change), volume = its volume + change) and keeps the copies of one list under the variation's limit: a new copy over the limit stops the oldest copy of the same list (its owners hear "finished", as if it had ended). The pitch a player plays with is kept on it (meta "played_pitch"), so the time scale of the game multiplies it instead of replacing it (AudioManager.update_entity_sfx_time_scale). A 3D sound that starts during slow motion gets the time scale's factor at once (`time_factor`), and one that starts while the world's sounds are paused starts paused. (A 3D player hands its sound to the audio server on the next physics frame, and a pause asked before that is lost: pause_player keeps such a player muted and pauses it again each frame until the pause holds.) A paused player is busy: the pool does not take it for another sound.
 
-**An entity's own sounds follow its own time** (2026-12-16). A 3D sound that an entity makes itself (its footsteps, its voice calls, the sounds of its casts: AudioPlayerRequest.sound_owner, which AudioComponent sets) plays at the world's speed times the entity's local time, the factor its animation runs at (LocalTime, ANIMATION channel: Time Dilation, a Time Zone, the party's Player speed in slow motion of a time style), never below TimeScale.MIN_SOUND_PITCH and never above 1 (a haste does not make it squeak). An entity stopped at 0 has its own sounds paused until it moves again. Hit-stops are left out (a hit-stop leaves the sounds alone). Sounds at a target (impacts, the sounds of effects on a target), voice lines and the world's sounds follow the world only. See own_sound_factor; AudioComponent asks again (refresh_time) when the entity's local time changes, the AudioManager when the world's does.
+**An entity's own sounds follow its own time** (2026-12-16). A 3D sound that an entity makes itself (its footsteps, the sounds of its casts: AudioPlayerRequest.sound_owner, which AudioComponent sets) plays at the world's speed times the entity's local time, the factor its animation runs at (LocalTime, ANIMATION channel: Time Dilation, a Time Zone, the party's Player speed in slow motion of a time style), never below TimeScale.MIN_SOUND_PITCH and never above 1 (a haste does not make it squeak). An entity stopped at 0 has its own sounds paused until it moves again. Hit-stops are left out (a hit-stop leaves the sounds alone). Sounds at a target (impacts, the sounds of effects on a target) and the world's sounds follow the world only. See own_sound_factor; AudioComponent asks again (refresh_time) when the entity's local time changes, the AudioManager when the world's does.
+
+**Spoken lines are never pitched** (2026-12-16, decision 7 of the time scale plan: music, interface sounds and dialogue are never pitched). A 3D player on the Voice bus (VOICE_BUS: a voice line of a conversation or at a place, an entity's voice calls and barks, the voice sound of an ability) plays at its own pitch whatever the world's time or its speaker's: no slow motion, Time Dilation or Player speed changes it, and a stopped speaker does not pause it. Only the world's pause pauses it (its sounds at 0), as it pauses every sound of the pool. A narrator's line (AudioManager.play_voice_global) is 2D and never touched.
 
 ## Variables
 
@@ -36,6 +38,7 @@ The pools of players of the sound effects, taken out of AudioManager: 3D players
 | `void` | [refresh_time](#method-refresh-time)( `player: AudioStreamPlayer3D` ) |
 | `float` | [factor_for](#method-factor-for)( `player: Node` ) |
 | `float` | [own_sound_factor](#method-own-sound-factor)( `entity: Entity, world_factor: float` ) *static* |
+| `bool` | [is_voice](#method-is-voice)( `player: Node` ) *static* |
 | `bool` | [is_busy](#method-is-busy)( `player: Node` ) *static* |
 | `void` | [pause_player](#method-pause-player)( `player: AudioStreamPlayer3D` ) |
 | `void` | [stop_audio_from_requester](#method-stop-audio-from-requester)( `requester_id: String` ) |
@@ -47,6 +50,7 @@ The pools of players of the sound effects, taken out of AudioManager: 3D players
 
 ## Constants
 
+- `StringName` **VOICE_BUS** = `&"Voice"` - The bus of spoken lines: a 3D player on it is never pitched by time (see the top of the class)
 - `StringName` **PLAYED_PITCH_META** = `&"played_pitch"` - The meta of a player with the pitch it plays with, before the time scale of the game
 - `StringName` **LIST_META** = `&"sound_list"` - The meta of a player with the list its copy counts in (only for a variation with a limit)
 - `StringName` **REQUESTER_META** = `&"requester_id"` - The meta of a 3D player with the requester that asked for it (AudioPlayerRequest.requester_id), while it plays for it
@@ -116,11 +120,15 @@ Puts a 3D player's time on it now: its pitch at its played pitch times factor_fo
 
 ### float factor_for( player: Node ) {#method-factor-for}
 
-What the pitch of a 3D player's sound is multiplied by now (0 = paused): the time scale's factor (time_factor); for an entity's own sound (OWNER_META), the factor of that entity's own time on top (own_sound_factor)
+What the pitch of a 3D player's sound is multiplied by now (0 = paused): the time scale's factor (time_factor); for an entity's own sound (OWNER_META), the factor of that entity's own time on top (own_sound_factor); for a spoken line (is_voice) 1, or 0 while the world's sounds are paused
 
 ### float own_sound_factor( entity: Entity, world_factor: float ) {#method-own-sound-factor}
 
 The factor of the pitch of an entity's own sound, from the world's (`world_factor`: the factor of the time scale's sounds rule, 0 when they are paused) and the entity's local time (its ANIMATION factor without its hit-stops, SILENT_TIME_PREFIXES). At 1 (or with no entity) it is the world's factor, exactly as any sound of the world. Stopped at 0 it is 0: its sounds pause, and play on when it moves again. Otherwise it is the speed of the world's sounds (the scale while they follow it, 1 while a request keeps them) times its factor, between TimeScale.MIN_SOUND_PITCH and 1: at a scale of 0.3 a party member with Player speed 60 % (factor 2) sounds at 0.6, a target of a Time Dilation of 0.5 at 0.5, a haste of 2 at 1
+
+### bool is_voice( player: Node ) {#method-is-voice}
+
+Does a player speak a line (it plays on the Voice bus)? Its pitch never follows time (see the top of the class)
 
 ### bool is_busy( player: Node ) {#method-is-busy}
 

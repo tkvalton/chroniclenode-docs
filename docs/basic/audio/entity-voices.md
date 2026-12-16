@@ -23,6 +23,8 @@ src/data/audio/entity_voices/
 - A **voice** is one of them: *Male_01*, *Orc_Grunt*. The NPC or character editor's **Voice audio** setting picks the kind and the voice.
 - A **call** is a folder named for what happens. Put several files in it for variety.
 
+A call plays on the **Voice** bus. Slow motion and an entity's own time never change its pitch: speech stays readable.
+
 Which file of a call plays, and how much its pitch and volume change, is the voice's [sound variation](/basic/audio/sound-variation): the **Sound variation** of the voice in this tab, else the **Entity voices** row of Gameplay Config > General > Sound variation (by default the *Voice* preset: ±2% pitch, ±1 dB, never the same file twice in a row). Each entity keeps its own memory of the files, per call; so does a speaker when a voice comes straight from the library (the character creation preview, an ability's entity voice sound).
 
 ## The calls

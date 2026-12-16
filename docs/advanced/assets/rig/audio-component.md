@@ -18,9 +18,9 @@ Features:
 - Effect audio (impacts, spells, etc.) - uses SFX bus
 - Automatic cleanup and return of audio players
 - Support for exclusive playback and fade effects
-- The entity's own sounds (footsteps, voice sounds, effect sounds played with `own`: its casts) follow its local time (SfxPlayerPool.own_sound_factor)
+- The entity's own sounds (footsteps, effect sounds played with `own`: its casts) follow its local time (SfxPlayerPool.own_sound_factor)
 
-The entity's own sounds follow its local time: slowed by a Time Dilation or a Time Zone, paused while it is stopped, faster with the party's Player speed in slow motion (never above normal pitch); its hit-stops are left out. Voice lines and the sounds of effects on it as a target follow only the world's time.
+The entity's own sounds follow its local time: slowed by a Time Dilation or a Time Zone, paused while it is stopped, faster with the party's Player speed in slow motion (never above normal pitch); its hit-stops are left out. The sounds of effects on it as a target follow only the world's time. What it says (its voice calls and barks, its voice lines: the Voice bus) is never pitched by time, the world's or its own (SfxPlayerPool.VOICE_BUS); the world's pause pauses it.
 
 ## Variables
 

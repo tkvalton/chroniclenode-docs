@@ -62,6 +62,8 @@ Voice lines and dialogue, music, ambience, music albums and the [Dynamic Music](
 
 When the game's time scale changes, the sounds of the world go lower or higher with it and come back to the pitch they play with, varied or not.
 
+Spoken lines never do: voice lines, and an entity's [voice](/basic/audio/entity-voices) calls and barks (everything on the **Voice** bus) keep the pitch they play with in slow motion, under a Time Dilation and when their speaker is stopped. The pause menu still pauses them.
+
 ## Write your own variation
 
 A variation is a GDScript class that extends `SoundVariation`. The editors find it by its `class_name`, as any [random style](/basic/types-and-groups/random-styles#write-your-own-style). Override what you need:

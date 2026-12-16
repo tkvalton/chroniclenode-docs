@@ -150,7 +150,7 @@ The clocks a duration or a timer can count in
 
 ### enum Sounds {#enum-sounds}
 
-What the sounds of the world (the group EntitySFX: the 3D sounds of the pool, footsteps, barks, AmbientSound) do under a request
+What the sounds of the world (the group EntitySFX: the 3D sounds of the pool, footsteps, AmbientSound) do under a request. Spoken lines (the Voice bus: voice lines, voice calls, barks) are never pitched; only a pause (Pause, or a factor of 0) pauses them (SfxPlayerPool.VOICE_BUS)
 
 - **FOLLOW** = `0` - Their pitch goes down with the scale (never below MIN_SOUND_PITCH); at 0 they pause
 - **KEEP** = `1` - Untouched (a hit-stop: the impact must sound)
@@ -158,7 +158,7 @@ What the sounds of the world (the group EntitySFX: the 3D sounds of the pool, fo
 
 ## Constants
 
-- `float` **MIN_SOUND_PITCH** = `0.5` - The lowest a sound's pitch goes when it follows the scale (a voice still reads at half its pitch)
+- `float` **MIN_SOUND_PITCH** = `0.5` - The lowest a sound's pitch goes when it follows the scale (a speech-like sound still reads at half its pitch)
 - `float` **MAX_REAL_DELTA** = `0.25` - The longest real frame counted while the real time is measured (seconds): a hitch or a load does not jump the real and play clocks
 - `float` **PULSE_DEFAULT_HOLD** = `0.1` - The hold of a pulse when neither its style nor its options give one (seconds)
 - `float` **PAUSE_SOUND_FADE** = `0.25` - The real seconds the pause takes to lift the muffle and the music volume of the styles, and to give them back when it ends
