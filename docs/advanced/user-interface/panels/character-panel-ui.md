@@ -10,7 +10,7 @@ Character Panel UI - A fully self-sufficient character information interface Get
 
 | | | |
 |---|---|---|
-| `CharacterBackdropScene` | [character_backdrop](#prop-character-backdrop) | `%CharacterBackdrop` |
+| `CharacterBackdropScene` | [character_backdrop](#prop-character-backdrop) |  |
 
 ## Variables
 
@@ -35,9 +35,9 @@ The options of display mode: stats, active effects.
 
 ## Property descriptions
 
-### CharacterBackdropScene character_backdrop = %CharacterBackdrop {#prop-character-backdrop}
+### CharacterBackdropScene character_backdrop {#prop-character-backdrop}
 
-The 3D scene that shows the character.
+The 3D scene that shows the character (a CharacterBackdropScene): set it here, or give the panel a child of that kind with the unique name %CharacterBackdrop. None: the window shows no 3D preview of the character
 
 ## Variable descriptions
 
