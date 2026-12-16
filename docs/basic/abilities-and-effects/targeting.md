@@ -32,7 +32,7 @@ Every strategy has these. A strategy ignores the ones that make no sense for it 
 | **Has Auto Target** | The game can pick a target for the ability when none is selected, such as the nearest enemy | on |
 | **Requires Targeting Input** | The player must choose the target by hand, and the automatic pick is turned off | off |
 | **Can Target Dead** | Dead entities are valid targets. Turn it on for a resurrection | off |
-| **Max Range** | The farthest distance from the caster a target can be. `0` means unlimited | `3` |
+| **Max Range** | The farthest distance from the caster a target can be. `0` means unlimited: any click counts, and the automatic pick takes the caster's own target at any distance but never searches the whole world for the nearest one (with nothing targeted, the player clicks). Range bonuses and penalties (an *Ability Range* effect) count for the click, the automatic pick, the ring and the walk to an enemy. The smallest range is 1 m | `3` |
 | **Requires Line Of Sight** | The caster must be able to see the target | on |
 | **Target Collision Layer** | Which faction relationship counts as a valid target: **Hostile**, **Neutral** or **Friendly** | Hostile |
 | **Target Collision Radius** | A radius around the target point used to find entities. `0` means a single point | `0` |
