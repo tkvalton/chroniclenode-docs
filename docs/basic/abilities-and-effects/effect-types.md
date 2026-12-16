@@ -104,7 +104,7 @@ A conditional effect applies its child effects only when a condition is true. Th
 
 ## Projectiles and shots
 
-A projectile effect launches something that flies, and applies its child effects when it arrives. The child effects are where the damage, healing or status goes.
+A projectile effect launches something that flies, and applies its child effects when it arrives. The child effects are where the damage, healing or status goes. It applies them **once** per hit or arrival, whatever its trigger (a hit on a target, the ground it was aimed at, its destination, its timer), and a chain projectile once on each target. Until 2026-12-16 a shot aimed at the ground and a shot with a Destination trigger applied them twice, and a chain twice per target and four times on the last: tune such abilities again if they were balanced around that.
 
 | Type | What it does |
 |---|---|
