@@ -4,7 +4,13 @@
 
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 
-SaveLoadUtil - Manages saving and loading game state to/from JSON files Coordinates with SystemHub to gather and restore state from all game systems Uses dependency-aware loading order to ensure entities exist before effects/AI states
+SaveLoadUtil - Manages saving and loading game state Coordinates with SystemHub to gather and restore state from all game systems Uses dependency-aware loading order to ensure entities exist before effects/AI states A save is laid out as SaveFormat says (a header, a world part and one part per character by its id) and kept by `storage` (local files by default)
+
+## Variables
+
+| | | |
+|---|---|---|
+| `SaveStorage` | [storage](#var-storage) | `SaveStorage.new()` |
 
 ## Methods
 
@@ -41,6 +47,13 @@ SaveLoadUtil - Manages saving and loading game state to/from JSON files Coordina
 - `String` **LOAD_FAILED_BUSY** = `"The game cannot be loaded while it loads or the map changes." # Localization...`
 - `String` **LOAD_BACKUP_FOUND** = `"A backup copy of this save was found. You can load it instead." # Localizati...`
 - `String` **LOAD_BACKUP_BUTTON** = `"Load the backup copy" # Localization.t("Load the backup copy")`
+- `String` **LOAD_FAILED_NEWER** = `"This save was made with a newer version of the game." # Localization.t("This...`
+
+## Variable descriptions
+
+### SaveStorage storage = SaveStorage.new() {#var-storage}
+
+Where the saves are kept: local files by default. A team that keeps them elsewhere sets its own class here once at start (see SaveStorage)
 
 ## Method descriptions
 
@@ -58,11 +71,11 @@ Loads a save into the running game as it is, with no loading screen and no clean
 
 ### Dictionary read_save_checked( save_file_name: String, from_backup: bool = false ) {#method-read-save-checked}
 
-Reads a save and checks that it can be loaded, before anything of the running game is touched: &#123;"data": the save, "reason": ""&#125; when it can, else &#123;"data": &#123;&#125;, "reason": one of the LOAD_FAILED_ texts (show it with Localization.t)&#125;. The file must exist, be JSON, be a save (a party with players) and its world must be in the database (a save without a world loads in the starting map). `from_backup`: the backup copy of the save (&lt;name&gt;.json.bak)
+Reads a save and checks that it can be loaded, before anything of the running game is touched: &#123;"data": the save, "reason": ""&#125; when it can, else &#123;"data": &#123;&#125;, "reason": one of the LOAD_FAILED_ texts (show it with Localization.t)&#125;. The save must exist, be JSON, be a save (a party with players), not be of a newer game, and its world must be in the database (a save without a world loads in the starting map). A save of an older layout comes back in the layout of now (SaveFormat). `from_backup`: the backup copy of the save (&lt;name&gt;.json.bak)
 
 ### Dictionary read_save( save_file_name: String, from_backup: bool = false ) {#method-read-save}
 
-The save as a Dictionary, read from its file (empty when it is missing, damaged or not a save: read_save_checked says which)
+The save as a Dictionary in the layout of now (empty when it is missing, damaged, not a save or of a newer game: read_save_checked says which)
 
 ### bool has_good_backup( save_file_name: String ) {#method-has-good-backup}
 
@@ -102,5 +115,5 @@ Read world ID from save file without loading the entire game Returns -1 if file 
 
 ### int get_world_id_from_data( save_data: Dictionary ) {#method-get-world-id-from-data}
 
-The id of the world a save was made in (-1 when it does not say: the starting map is loaded then)
+The id of the world a save was made in (-1 when it does not say: the starting map is loaded then). `save_data` as read_save gives it
 

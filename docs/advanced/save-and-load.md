@@ -1,34 +1,65 @@
 # Save and load
 
-A save is **one JSON file** that holds the state of every system that changes while you play. The code is in [`SaveLoadUtil`](/advanced/managers/save-and-load/save-load-util) (`runtime_classes/utility/save_load_util.gd`), a static class that asks each system for its state when saving, and hands the state back in a careful order when loading.
+A save is **one JSON file** that holds the state of every system that changes while you play. The code is in [`SaveLoadUtil`](/advanced/managers/save-and-load/save-load-util) (`runtime_classes/utility/save_load_util.gd`), a static class that asks each system for its state when saving, and hands the state back in a careful order when loading. [`SaveFormat`](/advanced/managers/save-and-load/save-format) lays the file out in its parts, and [`SaveStorage`](/advanced/managers/save-and-load/save-storage) keeps it.
 
 The files are in `user://saves/<name>.json`. **Definitions are never saved**: a save holds *ids* and *what changed* (a rank, a time left, a position), never a copy of an ability or an item. A change you make to a definition therefore reaches old saves. See [Definitions and instances](/advanced/definitions-and-instances).
 
 ## The file
 
+One file, in three parts. Each part has a version number of its own:
+
 ```json
 {
-  "version": "1.0",
-  "timestamp": 1790000000,
-  "chrono_manager":   { "game_time": 14.5, "total_game_hours": 130.5, ... },
-  "world_container":  { "current_world_id": ..., "fog_exploration_cache": ..., "persistent_worlds": { ... } },
-  "party_manager":    { "players": [ ... ], "reserve_players": [ ... ], "current_player_unique_id": 1, ... },
-  "combat_manager":   { world effects that are running },
-  "event_manager":    { events, quests, quest lines, global variables },
-  "faction_manager":  { reputation },
-  "crafting_manager": { skill levels, known recipes, active crafts }
+  "version": "2.0",
+  "header": {
+    "version": 1, "save_name": "slot_1", "saved_at": 1790000000, "game_version": "1.2", "world_id": 7778597,
+    "characters": [ { "id": "5185778092470686", "name": "Anna", "level": 3, "class_id": 12, "dead": false }, ... ]
+  },
+  "world": {
+    "version": 1,
+    "party":            { "members": ["5185778092470686", ...], "reserve": [], "current": "5185778092470686",
+                          "places": { "5185778092470686": { "position": [...], "rotation": [...] } }, "max_party_size": 4, ... },
+    "chrono_manager":   { "game_time": 14.5, "total_game_hours": 130.5, ... },
+    "world_container":  { "current_world_id": ..., "persistent_worlds": { ... }, "map_overlays": { ... } },
+    "combat_manager":   { world effects that are running },
+    "event_manager":    { events, quests, quest lines, global variables },
+    "faction_manager":  { reputation },
+    "crafting_manager": { the crafting of the party },
+    "skill_holders":    [ skill trees and points of the professions and factions of the party ]
+  },
+  "characters": {
+    "5185778092470686": {
+      "version": 1,
+      "player":        { the character: Player.to_save_data without its place },
+      "crafting":      [ its own crafting, when professions belong to each character ],
+      "skill_holders": [ its own profession trees and points, likewise ],
+      "personal":      { map discovery and fog, followed things and waypoints, the wait of free travel, the chat }
+    }
+  }
 }
 ```
 
-| Section | Written by | What it keeps |
-|---|---|---|
-| `chrono_manager` | [`ChronoManager.to_save_data`](/advanced/managers/managers/chrono-manager) | The time of day, the **running clock** (`total_game_hours`, which never wraps), the day length and speed |
-| `world_container` | [`WorldContainer.to_save_data`](/advanced/world/runtime/world-container) | The id of the current world; the **world states** by id (`persistent_worlds`): the current world exactly as it is, and the worlds the party left that remember something; the explored fog (as base64 images) |
-| `party_manager` | [`PartyManager.to_save_data`](/advanced/entities/runtime/party-manager) | The next player id, the party size, who is in control, who is in combat, every member (`players`) and the companions in the reserve (`reserve_players`) |
-| `combat_manager` | [`CombatManager.save_data`](/advanced/entity-stats/combat/combat-manager) | World effects that are running (areas, auras without an owner) |
-| `event_manager` | [`EventManager.to_save_data`](/advanced/events-and-quests/runtime/event-manager) | See [Events & Quests](/advanced/events-and-quests/#saving) |
-| `faction_manager` | [`FactionManager.to_save_data`](/advanced/managers/managers/faction-manager) | The standings between factions |
-| `crafting_manager` | [`CraftingManager.to_save_data`](/advanced/items/crafting/crafting-manager) | The party's crafting |
+| Part | What it keeps |
+|---|---|
+| `header` | What a save menu shows without reading the rest: the name, when it was saved (Unix seconds), the version of the game (*Project Settings > Application > Config > Version*), the world, and a line per character |
+| `world` | What the host of the game owns. `party`: who is in it, by **character id**, in which order, who is in control and where each one stands. The other sections are written by the systems: [`ChronoManager.to_save_data`](/advanced/managers/managers/chrono-manager) (the time of day, the **running clock** `total_game_hours`, the day length and speed), [`WorldContainer.to_save_data`](/advanced/world/runtime/world-container) (the current world; the **world states** by id in `persistent_worlds`: the current world exactly as it is, and the worlds the party left that remember something), [`CombatManager.save_data`](/advanced/entity-stats/combat/combat-manager) (areas and auras without an owner), [`EventManager.to_save_data`](/advanced/events-and-quests/runtime/event-manager) (see [Events & Quests](/advanced/events-and-quests/#saving)), [`FactionManager.to_save_data`](/advanced/managers/managers/faction-manager) (the standings), [`CraftingManager.to_save_data`](/advanced/items/crafting/crafting-manager) and the skill holders of the party |
+| `characters` | One part per character, by its **permanent id** (made once, when the character is made, and written as text). A part stands on its own: a storage can read or write one character without the rest. `personal` is the data of the player who controls the character: it is in the part of the one in control |
+
+Where a character stands is in the world part, not in its own part. The crafting and profession trees go in the world part when professions belong to the party, and in each character's part when they belong to each character (*Gameplay Config > Professions belong to*).
+
+### Old saves and newer saves
+
+A save of the first layout (version `"1.0"`: one section per system, the players in a list) is converted when it is read, so old saves load. It is written in the new layout the next time the game is saved. A save, or a part of one, with a higher version than the game knows was made by a newer version of the game: it is **refused**, and the player is told so (`SaveLoadUtil.LOAD_FAILED_NEWER`). The running game is left as it is.
+
+### Where the saves are kept
+
+[`SaveStorage`](/advanced/managers/save-and-load/save-storage) keeps the saves as local files, written safely: a new save is written beside the old one first and only takes its place once it was read back whole, and the old one is kept as a backup copy (`<name>.json.bak`). To keep saves somewhere else, a server's database for example, make a class that extends `SaveStorage`, override the calls you need (`list_saves`, `has_save`, `load_save`, `store_save`, `delete_save`, and for parts on their own `load_world`, `store_world`, `load_character`, `store_character`), and set it once at start:
+
+```gdscript
+SaveLoadUtil.storage = MyStorage.new()
+```
+
+A storage is given and gives back plain JSON data. Write whole numbers as whole numbers (`SaveStorage.whole_numbers`): JSON gives every number back as a decimal, and Godot writes a decimal of 16 digits with its last digit wrong, which would change a character id.
 
 ### A world state
 
@@ -41,11 +72,11 @@ Each entry of `persistent_worlds` is what `_build_world_save_data` made: the id,
 
 ### A player
 
-[`Player.to_save_data`](/advanced/entities/runtime/player) (on top of `Entity.to_save_data`): the character (`character_definition_id`, or for a character the player made `is_custom_character` with `custom_character_data`), the **slot** it has in the party, level and experience, position and rotation, whether it is dead or in combat, its faction, the stats and pools ([`StatsComponent.to_save_data`](/advanced/entity-stats/runtime/stats-component)), the effects with their remaining time, the abilities with their cooldowns and charges, the inventory and equipment ([`ItemInstance.to_save_data`](/advanced/items/runtime/item-instance) keeps the stack, charges, enchantments, sockets, durability), the skill trees (ranks and applied rewards), the skill point pools, the proficiencies, the equipment slots that are unlocked, the action bar, the follow and attack stances of a companion, the rewards waiting for room in the bag, and its `meta_data`.
+[`Player.to_save_data`](/advanced/entities/runtime/player) (on top of `Entity.to_save_data`): the character (`character_definition_id`, or for a character the player made `is_custom_character` with `custom_character_data`), its **id** (`player_slot`, the same as the key of its part), level and experience, whether it is dead or in combat, its faction, the stats and pools ([`StatsComponent.to_save_data`](/advanced/entity-stats/runtime/stats-component)), the effects with their remaining time, the abilities with their cooldowns and charges, the inventory and equipment ([`ItemInstance.to_save_data`](/advanced/items/runtime/item-instance) keeps the stack, charges, enchantments, sockets, durability), the skill trees (ranks and applied rewards), the skill point pools, the proficiencies, the equipment slots that are unlocked, the action bar, the follow and attack stances of a companion, the rewards waiting for room in the bag, and its `meta_data`.
 
 ## Saving
 
-[`SystemHub.save_game(name)`](/advanced/managers/game-host/game-host) calls `SaveLoadUtil.save_game(hub, name)`: it makes sure `user://saves` exists, builds the dictionary (`_build_save_data`) and writes it with `JSON.stringify`. Before the world container builds its part, the current world is captured **as it is** whatever its persistence logic. `auto_save()` saves as `autosave`, and only when the party is not in combat. The pause menu calls it when the player goes to the main menu or quits; the load/save menu and the debug panel call `save_game` with a name.
+[`SystemHub.save_game(name)`](/advanced/managers/game-host/game-host) calls `SaveLoadUtil.save_game(hub, name)`: every system gives its section (`_collect_sections`), `SaveFormat.split` puts each piece in its part, and the storage keeps it. A save that cannot be written leaves the old one as it was, sends `SystemHub.save_failed` and tells the player. Before the world container builds its part, the current world is captured **as it is** whatever its persistence logic. `auto_save()` saves as `autosave`, and only when the party is not in combat. The pause menu calls it when the player goes to the main menu or quits; the load/save menu and the debug panel call `save_game` with a name.
 
 Things to remember when you write your own `to_save_data`:
 
@@ -59,12 +90,13 @@ Loading is split into phases because objects depend on each other: NPCs need pla
 
 | Phase | Where | What |
 |---|---|---|
-| **1. Systems** | `create_player_entities_from_save` | `ChronoManager`, `FactionManager` and the `WorldContainer` caches (the world states, the fog) are restored. They have no entity dependencies. Factions come before any entity exists, so NPCs spawn with the right attitudes |
-| **2. Players** | same | The party is cleared and every member and reserve companion is **created** (`_restore_party_entities_only`), with no state. A custom character is rebuilt from its saved choices (`_recreate_custom_character_definition`: find the profile by id, apply the snapshot) |
+| **0. Reading** | `read_save_checked` | The save is read from the storage, converted when it is of the first layout, and checked: it must be a save, not of a newer game, and its world must exist. Nothing of the running game is touched before this |
+| **1. Systems** | `create_player_entities_from_save` | `ChronoManager`, `FactionManager` and the `WorldContainer` caches (the world states, and the player's own map data from the part of the character in control) are restored. They have no entity dependencies. Factions come before any entity exists, so NPCs spawn with the right attitudes |
+| **2. Players** | same | The party is cleared and every member and reserve companion is **created** from the part of **its own id** (`_restore_party_entities_only`), with no state. A character whose part cannot be rebuilt is left out, and the others still get their own. A custom character is rebuilt from its saved choices (`_recreate_custom_character_definition`: find the profile by id, apply the snapshot) |
 | **3. World** | `TransitionManager` | The saved world id is read (`get_world_id_from_save`) and the world scene is loaded, which registers its placed objects |
 | **4. World objects** | `restore_all_state_from_save` | `ObjectRegistry.from_save_data`: placed NPCs and objects take their saved state, those that are not in the save are removed, dynamic ones are spawned again, encounters take theirs |
-| **5. Players' state** | same | `Player.from_save_data` for each member: now every possible originator and target exists |
-| **6. The rest** | same | `CombatManager.load_data` (needs all originators), `EventManager.from_save_data` (which first resets everything to a new game and then puts the save on top), `CraftingManager.from_save_data` |
+| **5. Players' state** | same | `Player.from_save_data` for each member, from the part of its id with its place put back: now every possible originator and target exists |
+| **6. The rest** | same | `CombatManager.load_data` (needs all originators), `EventManager.from_save_data` (which first resets everything to a new game and then puts the save on top), `CraftingManager.from_save_data` and the skill holders, put together from the world part and the characters' parts |
 
 `SaveLoadUtil.load_game` runs all six in one call. It is the older path and the Transition Manager uses the split version.
 
@@ -80,13 +112,14 @@ The *Save/Load Rules* (`allow_manual_save`, `allow_save_during_combat`, `max_sav
 
 | Function | Does |
 |---|---|
-| `save_file_exists(name)`, `delete_save_file(name)` | As they say |
-| `get_save_file_list()` | The names (without `.json`) of the files in the folder |
+| `save_file_exists(name)`, `delete_save_file(name)` | As they say, through the storage |
+| `get_save_file_list()` | The names of the saves the storage has |
+| `read_save(name)`, `read_save_checked(name)` | A save in the layout of now; the checked one also says why a save cannot be loaded |
 | `get_world_id_from_save(name)` | The world id of a save without loading it (`-1` if unreadable) |
 
 ## Extending
 
-To save a new system: give it `to_save_data()` and `from_save_data(data)`, add its key to `_build_save_data`, and restore it in the right phase of `_restore_save_data` **and** of `restore_all_state_from_save` (the two paths must stay equal). Ask whether it depends on entities (then phase 5 or 6) or not (phase 1). Add a `version` check if you change a format: `"version": "1.0"` is written but not yet read.
+To save a new system: give it `to_save_data()` and `from_save_data(data)`, add its section to `_collect_sections`, decide in `SaveFormat.split` whether it belongs to the world or to a character, and restore it in the right phase of `create_player_entities_from_data` or `restore_all_state_from_data` (the older path, `load_game`, runs these two). Ask whether it depends on entities (then phase 5 or 6) or not (phase 1). When you change what a part holds, raise its version in `SaveFormat` and add a step that brings an older part up to date.
 
 ## See also
 

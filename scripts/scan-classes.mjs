@@ -463,7 +463,7 @@ const SYSTEMS = {
     groups: [
       { text: 'Game host', slug: 'game-host', dirs: [['runtime_classes/main/game_host.gd', false], ['runtime_classes/system_managers/transition_manager.gd', false], ['runtime_classes/system_managers/ui_manager.gd', false], ['runtime_classes/utility/debug_menu_factory.gd', false]] },
       { text: 'Managers', slug: 'managers', dirs: [['runtime_classes/system_managers', false]] },
-      { text: 'Save and load', slug: 'save-and-load', dirs: [['runtime_classes/utility/save_load_util.gd', false]] },
+      { text: 'Save and load', slug: 'save-and-load', dirs: [['runtime_classes/utility/save_load_util.gd', false], ['runtime_classes/utility/save_format.gd', false], ['runtime_classes/utility/save_storage.gd', false]] },
       { text: 'Utilities', slug: 'utilities', dirs: [['runtime_classes/utility', false]] },
       { text: 'Combat sessions', slug: 'combat', dirs: [['runtime_classes/combat', false]] },
       { text: 'Cutscenes', slug: 'cutscenes', dirs: [['runtime_classes/cutscenes', true]] },

@@ -67,7 +67,9 @@ Not managers, but used the same way from anywhere: the [`Database`](/advanced/da
 <!-- classes:managers/save-and-load -->
 | Class | What it is |
 |---|---|
-| [SaveLoadUtil](/advanced/managers/save-and-load/save-load-util) | SaveLoadUtil - Manages saving and loading game state to/from JSON files Coordinates with SystemHub to gather and restore state from all game systems Uses dependency-aware loading order to ensure entities exist before effects/AI states |
+| [SaveFormat](/advanced/managers/save-and-load/save-format) | The layout of a save, and the steps that bring an older save up to it. |
+| [SaveLoadUtil](/advanced/managers/save-and-load/save-load-util) | SaveLoadUtil - Manages saving and loading game state Coordinates with SystemHub to gather and restore state from all game systems Uses dependency-aware loading order to ensure entities exist before effects/AI states A save is laid out as SaveFormat says (a header, a world part and one part per character by its id) and kept by `storage` (local files by default) |
+| [SaveStorage](/advanced/managers/save-and-load/save-storage) | Where the saves are kept. |
 <!-- /classes -->
 
 ### Utilities

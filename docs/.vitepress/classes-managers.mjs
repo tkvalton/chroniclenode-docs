@@ -117,9 +117,19 @@ export const groups = [
     "slug": "save-and-load",
     "classes": [
       {
+        "name": "SaveFormat",
+        "base": "RefCounted",
+        "file": "runtime_classes/utility/save_format.gd"
+      },
+      {
         "name": "SaveLoadUtil",
         "base": "RefCounted",
         "file": "runtime_classes/utility/save_load_util.gd"
+      },
+      {
+        "name": "SaveStorage",
+        "base": "RefCounted",
+        "file": "runtime_classes/utility/save_storage.gd"
       }
     ]
   },
