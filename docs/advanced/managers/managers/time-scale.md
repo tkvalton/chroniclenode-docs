@@ -27,7 +27,7 @@ or a wait: `await TimeScale.wait_real(node, seconds)`
 
 **Asking for slow motion** (code): `TimeScale.current.hold(&"boss_rage", 0.4, TimeScale.Kind.STORY, {"ease_in": 0.3})`, `release(&"boss_rage", 0.5)`, `pulse(&"slam", style_or_scale)`, `release_kind(kind)`, `clear_all()`; reading: `get_scale()`, `is_stopped()`, `is_paused()` (or the static `TimeScale.scale_now()`, `stopped_now()`, `paused_now()`, which also answer when no ChronoManager runs).
 
-Requests are not saved: a map change, a load and the way back to the main menu clear them (GameHost.SystemHub.reset_time).
+A map change, a load and the way back to the main menu clear the requests (GameHost.SystemHub.reset_time). The requests of events (keys "event:&lt;key&gt;": the Time Scale event action) are saved: to_save_data gives them with the time they have left, from_save_data puts them back after the load has cleared the rest . The others are not: an effect asks again when it is restored, a menu or a popup when it opens.
 
 **The extras of a style** (phase 5, 2026-12-16). A request can also carry a *player speed* (the party, its pets and the mounts it rides move and animate at max(scale, player speed) of normal while it sets the scale: the leader of the blend), a *muffle* (a low-pass on the SFX and Ambience buses; the strongest wins) and a *music volume* (the Music bus; the quietest wins). The muffle and the music ease with the request's ease in and out. A Pause request gives none of them, and while the game is paused the muffle and the music are lifted over PAUSE_SOUND_FADE real seconds (the pause menu's music plays at its own volume). Read them with get_muffle, get_music_volume, get_player_speed and get_player_time_factor; the ChronoManager puts them on the game (TimeScaleExtras).
 
@@ -56,6 +56,8 @@ Requests are not saved: a map change, a load and the way back to the main menu c
 | `bool` | [release](#method-release)( `key: StringName, ease_out: float = -1.0` ) |
 | `void` | [release_kind](#method-release-kind)( `kind: int, ease_out: float = -1.0` ) |
 | `void` | [clear_all](#method-clear-all)() |
+| `Dictionary` | [to_save_data](#method-to-save-data)() |
+| `void` | [from_save_data](#method-from-save-data)( `data: Dictionary` ) |
 | `float` | [get_scale](#method-get-scale)() |
 | `bool` | [is_stopped](#method-is-stopped)() |
 | `bool` | [is_paused](#method-is-paused)() |
@@ -163,6 +165,8 @@ What the sounds of the world (the group EntitySFX: the 3D sounds of the pool, fo
 - `float` **PULSE_DEFAULT_HOLD** = `0.1` - The hold of a pulse when neither its style nor its options give one (seconds)
 - `float` **PAUSE_SOUND_FADE** = `0.25` - The real seconds the pause takes to lift the muffle and the music volume of the styles, and to give them back when it ends
 - `Dictionary` **KIND_SWITCHES** = `{` - The switch of each kind in Gameplay Config &gt; General &gt; Time (a config with no such field counts as on)
+- `String` **SAVED_KEY_PREFIX** = `"event:"` - The keys of the requests that are saved start with this (the requests of events: TimeScaleAction.KEY_PREFIX)
+- `Array[String]` **SAVED_FIELDS** = `["scale", "hold", "counts_in", "ease_in", "ease_out", "sounds", "holds_off_ga...` - The fields of a request that a save keeps (with its key and kind). Its age and release age are its time so far in its own clock: hold - age is the time it has left
 
 ## Variable descriptions
 
@@ -215,6 +219,14 @@ Ends every request of a kind (Kind), as release does
 ### void clear_all() {#method-clear-all}
 
 Ends every request at once (no ease): a map change, a load, the way back to the main menu
+
+### Dictionary to_save_data() {#method-to-save-data}
+
+The requests of events (keys "event:&lt;key&gt;") for a save: &#123;"requests": [one dictionary per request, oldest first]&#125;. A timed one keeps the time it has left in its own clock (play or game time), one that lasts until it is released keeps lasting, one that eases in or out goes on from where it is. Plain numbers, bools and strings only (it goes into the JSON save file). The other requests (the menu, a popup, effects, hit-stops) are not in it
+
+### void from_save_data( data: Dictionary ) {#method-from-save-data}
+
+Puts back the requests of events from to_save_data, after a load cleared the requests (GameHost.SystemHub.reset_time). A request whose key lives already (an action that ran again first) takes the saved one's numbers in its place. Nothing is sent for them: a load is not a new start (the trigger Time Scale Changed does not fire again), and an action that waits on its request (Wait until it ends) still hears when it ends. A request of a kind that is off now (Gameplay Config &gt; General &gt; Time, or a shared world) is left out
 
 ### float get_scale() {#method-get-scale}
 
