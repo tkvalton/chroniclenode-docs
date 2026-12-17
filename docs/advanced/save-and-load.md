@@ -30,6 +30,7 @@ One file, in three parts. Each part has a version number of its own:
     "skill_holders":    [ skill trees and points of the professions and factions of the party ],
     "random_styles":    { bad-luck streaks of placed NPCs and of no one in particular, by holder and user },
     "world_changes":    { what events set in the world the party is in: weather, event sky and environment, a sun, event sound },
+    "time_scale":       { "requests": [ the slow motion events asked for, with the time it has left ] },
     "play_seconds":     7500
   },
   "characters": {
@@ -120,7 +121,9 @@ An event runs its steps once: a step it already did does not run again after a l
 - `sun`: a sun setup an event set, when it is not the world's own
 - `sound`: the music and ambience an event plays (the event layer of [`SoundLayers`](/advanced/managers/managers/sound-layers)), and the state and intensity of the Dynamic Music that plays ([`AudioManager.event_sound_to_save_data`](/advanced/managers/managers/audio-manager))
 
-They belong to the world the party is in: a new game and the next world start without them, as in play. A config made in the editor is saved by its file, one made in code by its values ([`SaveValues.encode_resource`](/advanced/managers/utilities/save-values)). Not kept yet: a screen look, ground levels an event holds, looping effects an event made, and a time slowdown an event holds.
+They belong to the world the party is in: a new game and the next world start without them, as in play. A config made in the editor is saved by its file, one made in code by its values ([`SaveValues.encode_resource`](/advanced/managers/utilities/save-values)). Not kept yet: a screen look, ground levels an event holds, and looping effects an event made.
+
+The slow motion events asked for (Time Scale actions) is kept in its own section of the world part, `time_scale` ([`TimeScale.to_save_data`](/advanced/managers/managers/time-scale)): each request of an event with the time it has left, or lasting until it is released. A load puts it back before the events go on, so a Time Scale action that waited for its slow motion to end waits on the one put back. The other requests (the menu, effects, hit-stops) are not saved: they ask again.
 
 ### After a load
 
