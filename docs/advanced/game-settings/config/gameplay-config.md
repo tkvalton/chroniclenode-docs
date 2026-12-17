@@ -142,7 +142,10 @@ Configuration for gameplay rules and mechanics
 | `bool` | [allow_save_during_combat](#prop-allow-save-during-combat) | `false` |
 | `int` | [max_save_slots](#prop-max-save-slots) | `10` |
 | `String` | [save_directory](#prop-save-directory) | `"user://saves/"` |
-| `bool` | [save_on_area_transition](#prop-save-on-area-transition) | `false` |
+| `bool` | [save_on_area_transition](#prop-save-on-area-transition) | `true` |
+| `bool` | [autosave_on_close](#prop-autosave-on-close) | `true` |
+| `int` | [autosaves_kept](#prop-autosaves-kept) | `3` |
+| `bool` | [quick_save_enabled](#prop-quick-save-enabled) | `false` |
 | `BreathUsers` | [breath_users](#prop-breath-users) | `BreathUsers.PLAYERS` |
 | `float` | [breath_duration](#prop-breath-duration) | `20.0` |
 | `float` | [breath_recovery_speed](#prop-breath-recovery-speed) | `4.0` |
@@ -1151,23 +1154,35 @@ The territory in each faction's own colour (the Faction's colour, shaded only, n
 
 ### bool allow_manual_save = true {#prop-allow-manual-save}
 
-Allow manual saving
+The player can save from the menu (off: only the autosaves keep the game)
 
 ### bool allow_save_during_combat = false {#prop-allow-save-during-combat}
 
-Allow saving during combat
+The player can save during a fight, also when the menu stops time (off: Save is grey in a fight; an autosave waits until the fight ends)
 
 ### int max_save_slots = 10 {#prop-max-save-slots}
 
-Maximum number of save slots (0 = unlimited)
+How many saves of their own the player can keep for each character (0 = no limit). Saving over one of them is always allowed; autosaves do not count
 
 ### String save_directory = "user://saves/" {#prop-save-directory}
 
-Save directory path
+The folder the saves go in (a user:// path; empty = user://saves)
 
-### bool save_on_area_transition = false {#prop-save-on-area-transition}
+### bool save_on_area_transition = true {#prop-save-on-area-transition}
 
-Save on area transition
+Autosave when the party arrives in another map
+
+### bool autosave_on_close = true {#prop-autosave-on-close}
+
+Autosave when the player closes the window during a game
+
+### int autosaves_kept = 3 {#prop-autosaves-kept}
+
+How many autosaves each character keeps: a new one takes the place of the oldest (at least 1)
+
+### bool quick_save_enabled = false {#prop-quick-save-enabled}
+
+Quick save and quick load with a key (the input actions quick_save and quick_load; F5 and F9 when the project has no such actions). One quick save per character, saved over each time. It follows the rules of the player's saves (Allow Manual Save, Allow Save During Combat)
 
 *Breath*
 

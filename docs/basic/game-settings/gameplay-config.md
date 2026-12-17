@@ -190,7 +190,7 @@ What the pause menu does to time, and which ways of changing time the game allow
 | **Pause menu music in Keep running** | For Keep running. On: the pause menu's music plays over the game. Off: the game's music goes on under the menu, as the world and perhaps a fight do. Full pause and Slow always play it. While the pause menu's music plays, in any style, a time style's music duck (*Music volume in slow motion*) is lifted, so that music plays at its own volume; the muffle stays | Off |
 | **Save while the game runs** | When the player may save while the menu is open over a world that is not stopped (Slow, Keep running, or Full pause with *Pause stops time* off): **Never**, **Out of combat** or **Always**. The save window greys out Save and says why. A menu that stops the world always allows it. Loading is always allowed | Out of combat |
 
-During a fight, *Main menu* and *Exit* ask first in every style: the autosave they make is skipped in combat, so what happened since the last save would be lost.
+During a fight, *Main menu* and *Exit* ask first in every style: they autosave, but a load starts out of the fight.
 
 **The switches.** The next five are the kinds of the global time scale: they change the time of the whole game. In an online game one player cannot stop or slow everyone's world, so turn them off there. With a kind off, whatever asks for it (an effect, an event action, a menu, a window) goes on as if time were normal, and nothing waits for it. The last one is the local time effects: they change only what they touch, so they work online.
 
@@ -260,13 +260,16 @@ Set a row to **Off** to play its sounds exactly as they are. Voice lines, music 
 
 | Field | What it does | Default |
 |---|---|---|
-| **Allow manual save** | Players can save when they like | on |
-| **Allow save during combat** | Saving while the party is in combat | off |
-| **Max save slots** | `0` = unlimited | `10` |
-| **Save directory** | Where the saves go | `user://saves/` |
-| **Save on area transition** | Save automatically when the party changes world | off |
+| **Allow manual save** | The player can save from the menu. Off: only the autosaves keep the game | on |
+| **Allow save during combat** | The player can save during a fight, also when the menu stops time. Off: Save is grey in a fight, and an autosave waits until the fight ends | off |
+| **Max save slots** | How many saves of their own the player can keep for each character (`0` = no limit). Saving over one is always allowed; autosaves and the quick save do not count | `10` |
+| **Save directory** | The folder the saves go in (a `user://` path) | `user://saves/` |
+| **Save on area transition** | Autosave when the party arrives in another map | on |
+| **Autosave on close** | Autosave when the player closes the window during a game | on |
+| **Autosaves kept** | How many autosaves each character keeps; a new one takes the place of the oldest | `3` |
+| **Quick save enabled** | Quick save and quick load with a key (the input actions `quick_save` and `quick_load`, F5 and F9 when your project has none). One quick save per character, saved over each time | off |
 
-*These five are not used yet: they are stored, but nothing reads them. The game saves into `user://saves/` whatever the setting says, and autosaves when the player leaves to the menu or quits (and not while the party is in combat). See [Save and load](/advanced/save-and-load).*
+The game also autosaves when the player leaves through the menu, and every few minutes when the player turns on *Auto Save* in the settings menu. Each character has its own autosaves. The save menu groups the saves by character, shows their details, asks before saving over or deleting a save, and checks the names. See [Save and load](/advanced/save-and-load).
 
 ## Items & Inventory
 

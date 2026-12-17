@@ -15,7 +15,7 @@ Key features:
 - Settings menu access
 - Return to main menu via TransitionManager
 - Exit game with autosave
-- Main Menu and Exit Game during a fight ask first (the autosave is skipped in combat)
+- Main Menu and Exit Game during a fight ask first (the fight is not kept: a load starts out of it)
 
 ## Variables
 

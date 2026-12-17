@@ -143,6 +143,11 @@ export const groups = [
         "file": "runtime_classes/utility/asset_thumbnails.gd"
       },
       {
+        "name": "Autosaver",
+        "base": "Node",
+        "file": "runtime_classes/utility/autosaver.gd"
+      },
+      {
         "name": "Durability",
         "base": "RefCounted",
         "file": "runtime_classes/utility/durability.gd"

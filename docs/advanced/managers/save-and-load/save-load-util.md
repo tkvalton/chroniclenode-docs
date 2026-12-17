@@ -29,12 +29,25 @@ SaveLoadUtil - Manages saving and loading game state Coordinates with SystemHub 
 | `bool` | [save_file_exists](#method-save-file-exists)( `save_file_name: String` ) *static* |
 | `bool` | [delete_save_file](#method-delete-save-file)( `save_file_name: String` ) *static* |
 | `Array[String]` | [get_save_file_list](#method-get-save-file-list)() *static* |
+| `String` | [save_folder](#method-save-folder)() *static* |
+| `String` | [check_save_name](#method-check-save-name)( `save_name: String` ) *static* |
+| `bool` | [is_quick_save](#method-is-quick-save)( `save_name: String` ) *static* |
+| `String` | [clean_save_name](#method-clean-save-name)( `save_name: String` ) *static* |
+| `bool` | [is_autosave](#method-is-autosave)( `save_name: String` ) *static* |
+| `String` | [character_id_of](#method-character-id-of)( `system_hub: GameHost.SystemHub` ) *static* |
+| `Array[String]` | [autosaves_of](#method-autosaves-of)( `character_id: String` ) *static* |
+| `String` | [quick_save_name](#method-quick-save-name)( `character_id: String` ) *static* |
+| `String` | [new_autosave_name](#method-new-autosave-name)( `character_id: String, msec: int = 0` ) *static* |
+| `Dictionary` | [read_header](#method-read-header)( `save_file_name: String` ) *static* |
+| `Array[String]` | [own_saves_of](#method-own-saves-of)( `character_id: String` ) *static* |
 | `int` | [get_world_id_from_save](#method-get-world-id-from-save)( `save_file_name: String` ) *static* |
 | `int` | [get_world_id_from_data](#method-get-world-id-from-data)( `save_data: Dictionary` ) *static* |
 
 ## Constants
 
-- `String` **SAVE_FILE_PATH** = `"user://saves"` - The folder the saves go in.
+- `String` **QUICK_SAVE_NAME** = `"quicksave"` - The name of the quick save (Gameplay Config &gt; Save/Load Rules &gt; Quick Save): quicksave_&lt;character id&gt;
+- `String` **SAVE_FILE_PATH** = `"user://saves"` - The folder the saves go in when Gameplay Config &gt; Save/Load Rules &gt; Save Directory says none (see save_folder)
+- `String` **AUTOSAVE_PREFIX** = `"autosave"` - The name of an autosave starts with this: autosave_&lt;character id&gt;_&lt;time&gt;. (A save called just "autosave" is one of before phase 3: one for every character)
 - `String` **SAVE_FILE_EXTENSION** = `".json"` - The extension of a save file.
 - `String` **BACKUP_EXTENSION** = `".bak"` - Added to the path of a file for the last good copy of it, beside it: &lt;name&gt;.json.bak. Saving over a save that can be read keeps that one here
 - `String` **TEMP_EXTENSION** = `".tmp"` - Added to the path of a file while it is written: &lt;name&gt;.json.tmp. It takes the place of the file only once it is whole
@@ -48,6 +61,14 @@ SaveLoadUtil - Manages saving and loading game state Coordinates with SystemHub 
 - `String` **LOAD_BACKUP_FOUND** = `"A backup copy of this save was found. You can load it instead." # Localizati...`
 - `String` **LOAD_BACKUP_BUTTON** = `"Load the backup copy" # Localization.t("Load the backup copy")`
 - `String` **LOAD_FAILED_NEWER** = `"This save was made with a newer version of the game." # Localization.t("This...`
+- `String` **SAVED** = `"Game saved." # Localization.t("Game saved.")`
+- `String` **QUICK_SAVED** = `"Quick save done." # Localization.t("Quick save done.")`
+- `String` **NO_QUICK_SAVE** = `"There is no quick save yet." # Localization.t("There is no quick save yet.")`
+- `String` **NAME_EMPTY** = `"Give the save a name." # Localization.t("Give the save a name.")`
+- `String` **NAME_TOO_LONG** = `"The name is too long." # Localization.t("The name is too long.")`
+- `String` **NAME_SIGNS** = `"A name cannot have these signs: / \\ : * ? \" < > |" # Localization.t("A nam...`
+- `String` **NAME_KEPT** = `"This name cannot be used." # Localization.t("This name cannot be used.")`
+- `int` **MAX_NAME_LENGTH** = `60` - The longest name a save can have
 
 ## Variable descriptions
 
@@ -108,6 +129,50 @@ Delete a save file (its backup copy goes with it)
 ### Array[String] get_save_file_list() {#method-get-save-file-list}
 
 Get list of all save files
+
+### String save_folder() {#method-save-folder}
+
+The folder the saves go in: Gameplay Config &gt; Save/Load Rules &gt; Save Directory (a user:// path), else user://saves
+
+### String check_save_name( save_name: String ) {#method-check-save-name}
+
+Can the player give a save this name (finding S25: a name is a file name)? The key of a text (see the constants above) that says why not, "" when it can. The name is checked as the player typed it with the spaces at its ends taken off (clean_save_name)
+
+### bool is_quick_save( save_name: String ) {#method-is-quick-save}
+
+Is this the name of a quick save (quicksave_&lt;character id&gt;)?
+
+### String clean_save_name( save_name: String ) {#method-clean-save-name}
+
+A name as it is kept: without the spaces at its ends
+
+### bool is_autosave( save_name: String ) {#method-is-autosave}
+
+Is this the name of an autosave (one of a character, or the old one for all)?
+
+### String character_id_of( system_hub: GameHost.SystemHub ) {#method-character-id-of}
+
+The character a save of now is of: the person at this machine when they are in the party, else the character in control (as the save's header says it, SaveFormat). "" without a party
+
+### Array[String] autosaves_of( character_id: String ) {#method-autosaves-of}
+
+The autosaves of a character, oldest first (their names end in the time they were made)
+
+### String quick_save_name( character_id: String ) {#method-quick-save-name}
+
+The name of the quick save of a character
+
+### String new_autosave_name( character_id: String, msec: int = 0 ) {#method-new-autosave-name}
+
+The name a new autosave of a character gets: its time in milliseconds (now, or `msec`), 13 digits, so the names sort by time
+
+### Dictionary read_header( save_file_name: String ) {#method-read-header}
+
+The header of a save (who it is of, where, when: SaveFormat), without loading the game. Empty when it cannot be read
+
+### Array[String] own_saves_of( character_id: String ) {#method-own-saves-of}
+
+The saves of the player's own (not autosaves or the quick save) that are of a character, by the headers
 
 ### int get_world_id_from_save( save_file_name: String ) {#method-get-world-id-from-save}
 

@@ -4,7 +4,7 @@
 
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 
-Where the saves are kept. The game reads and writes its saves only through this (SaveLoadUtil.storage). This class keeps them as local files, one JSON file per save in user://saves, written safely (SaveLoadUtil.write_text_safely: beside the old file first, the old one kept as a backup copy).
+Where the saves are kept. The game reads and writes its saves only through this (SaveLoadUtil.storage). This class keeps them as local files, one JSON file per save in the save folder (SaveLoadUtil.save_folder: Gameplay Config &gt; Save Directory, else user://saves), written safely (SaveLoadUtil.write_text_safely: beside the old file first, the old one kept as a backup copy).
 
 ## Description
 
@@ -19,6 +19,8 @@ To keep saves somewhere else (the database of a server), make a class that exten
 | `Dictionary` | [load_save](#method-load-save)( `save_name: String, from_backup: bool = false` ) |
 | `Error` | [store_save](#method-store-save)( `save_name: String, data: Dictionary, is_good: Callable = Callable()` ) |
 | `bool` | [delete_save](#method-delete-save)( `save_name: String` ) |
+| `Dictionary` | [load_header](#method-load-header)( `save_name: String` ) |
+| `int` | [get_saved_time](#method-get-saved-time)( `save_name: String` ) |
 | `Dictionary` | [load_world](#method-load-world)( `save_name: String` ) |
 | `Error` | [store_world](#method-store-world)( `save_name: String, world: Dictionary` ) |
 | `Dictionary` | [load_character](#method-load-character)( `save_name: String, character_id: String` ) |
@@ -47,6 +49,14 @@ Keeps a whole save under a name. OK, or the error: then the save that was there 
 ### bool delete_save( save_name: String ) {#method-delete-save}
 
 Removes a save (its backup copy goes with it). False when there was none or it could not be removed
+
+### Dictionary load_header( save_name: String ) {#method-load-header}
+
+The header of a save (SaveFormat: who it is of, where, when), in the layout of now; empty when the save cannot be read. A storage that keeps the header apart can give it without reading the rest
+
+### int get_saved_time( save_name: String ) {#method-get-saved-time}
+
+When a save was written (seconds since 1970, by the clock of this computer): what the menu sorts by. 0 when there is none
 
 ### Dictionary load_world( save_name: String ) {#method-load-world}
 

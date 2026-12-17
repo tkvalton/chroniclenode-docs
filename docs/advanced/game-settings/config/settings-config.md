@@ -410,11 +410,11 @@ Are subtitles currently enabled? (The SubtitlesUI of the in-game interface shows
 
 ### bool auto_save = false {#prop-auto-save}
 
-Allow autosaves
+Autosave every few minutes while playing (the game also autosaves when you leave, change maps or close the window)
 
 ### float auto_save_frequency = 300 {#prop-auto-save-frequency}
 
-Frequency of autosaves
+The seconds between two autosaves of the timer (any autosave starts the count again)
 
 ### CrouchMode crouch_mode = CrouchMode.HOLD {#prop-crouch-mode}
 

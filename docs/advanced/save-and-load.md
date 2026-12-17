@@ -13,6 +13,7 @@ One file, in three parts. Each part has a version number of its own:
   "version": "2.0",
   "header": {
     "version": 1, "save_name": "slot_1", "saved_at": 1790000000, "game_version": "1.2", "world_id": 7778597,
+    "character": "5185778092470686", "play_seconds": 7500,
     "characters": [ { "id": "5185778092470686", "name": "Anna", "level": 3, "class_id": 12, "dead": false }, ... ]
   },
   "world": {
@@ -28,7 +29,8 @@ One file, in three parts. Each part has a version number of its own:
     "crafting_manager": { the crafting of the party },
     "skill_holders":    [ skill trees and points of the professions and factions of the party ],
     "random_styles":    { bad-luck streaks of placed NPCs and of no one in particular, by holder and user },
-    "world_changes":    { what events set in the world the party is in: weather, event sky and environment, a sun, event sound }
+    "world_changes":    { what events set in the world the party is in: weather, event sky and environment, a sun, event sound },
+    "play_seconds":     7500
   },
   "characters": {
     "5185778092470686": {
@@ -60,7 +62,7 @@ A save of the first layout (version `"1.0"`: one section per system, the players
 
 ### Where the saves are kept
 
-[`SaveStorage`](/advanced/managers/save-and-load/save-storage) keeps the saves as local files, written safely: a new save is written beside the old one first and only takes its place once it was read back whole, and the old one is kept as a backup copy (`<name>.json.bak`). To keep saves somewhere else, a server's database for example, make a class that extends `SaveStorage`, override the calls you need (`list_saves`, `has_save`, `load_save`, `store_save`, `delete_save`, and for parts on their own `load_world`, `store_world`, `load_character`, `store_character`), and set it once at start:
+[`SaveStorage`](/advanced/managers/save-and-load/save-storage) keeps the saves as local files in the save folder (`SaveLoadUtil.save_folder()`, see below), written safely: a new save is written beside the old one first and only takes its place once it was read back whole, and the old one is kept as a backup copy (`<name>.json.bak`). To keep saves somewhere else, a server's database for example, make a class that extends `SaveStorage`, override the calls you need (`list_saves`, `has_save`, `load_save`, `store_save`, `delete_save`, and for parts on their own `load_world`, `store_world`, `load_character`, `store_character`), and set it once at start:
 
 ```gdscript
 SaveLoadUtil.storage = MyStorage.new()
@@ -126,7 +128,34 @@ The event manager does not announce again what had happened. A `GameStart` trigg
 
 ## The rules of the Gameplay Config
 
-The *Save/Load Rules* (`allow_manual_save`, `allow_save_during_combat`, `max_save_slots`, `save_directory`, `save_on_area_transition`) are stored in the [`GameplayConfig`](/advanced/game-settings/config/gameplay-config) but **nothing reads them yet**: the directory is the constant `SAVE_FILE_PATH`, `auto_save` is the only save that checks combat, and a menu can write any number of slots. If you need a rule, check it where you call `save_game`.
+*Gameplay Config > Save/Load Rules* decides what the player may save and when the game saves by itself:
+
+| Setting | What it does |
+|---|---|
+| `allow_manual_save` | Off: the player cannot save from the menu (Save is grey); only the autosaves keep the game |
+| `allow_save_during_combat` | Off (the default): no save the player asks for during a fight, also when the menu stops time. An autosave in a fight waits until the fight ends |
+| `max_save_slots` | How many saves of their own the player can keep for each character (0 = no limit). Saving over one is always allowed; autosaves and the quick save do not count |
+| `save_directory` | The folder the saves go in (a `user://` path; empty = `user://saves`): `SaveLoadUtil.save_folder()` |
+| `save_on_area_transition` | Autosave when the party arrives in another map (on) |
+| `autosave_on_close` | Autosave when the window is closed during a game (on) |
+| `autosaves_kept` | How many autosaves each character keeps (3): a new one takes the place of the oldest |
+| `quick_save_enabled` | Quick save and quick load with a key (off) |
+
+`SystemHub.save_game(name)` is a save the player asks for: the rules that always count (a load or a map change under way, the whole party dead) and the rules above can refuse it (`player_save_block_reason`). `save_block_reason()` adds the pause style of the menu; the save menu greys out Save and shows it. Code that must save whatever the rules calls `SaveLoadUtil.save_game(system_hub, name)`.
+
+### Autosaves
+
+The [`Autosaver`](/advanced/managers/utilities/autosaver) (`system_hub.autosaver`) saves by itself: when the player leaves through the menu, after a map change, every few minutes when the player turned on *Settings > Auto Save* (`auto_save`, `auto_save_frequency`), and when the window is closed. Each character has its own autosaves, `autosave_<character id>_<time>`, and keeps the newest few. An autosave that comes in a fight is made when the fight ends; leaving and closing save at once. No autosave is made of a dead party. It also counts the play time (`play_seconds`), which the save keeps.
+
+`SystemHub.auto_save(now = true)` makes one (`now = false`: wait for the end of a fight), and `autosaver.autosaved` is sent after each.
+
+### Quick save
+
+With `quick_save_enabled`, the input actions `quick_save` and `quick_load` (F5 and F9 when the project has none) call `SystemHub.quick_save()` and `quick_load()`. Each character has one quick save, `quicksave_<character id>`, saved over each time; it follows the rules of a save the player asks for.
+
+### The save menu
+
+The save menu (`SaveLoadMenu`) shows the saves grouped by the character they are of (the header's `character`), the character played now first, newest first, each with its details (character, level, place, play time) and the time in the player's own time. Save asks before saving over a save, and a new name is checked (`SaveLoadUtil.check_save_name`: no signs of a path, no `..`, not the name of an autosave, 60 letters at most). Delete asks first. A scene of your own can have a Button `%DeleteButton` and a ConfirmationDialog `%QuestionDialog`; without them the menu makes them.
 
 ## Helpers
 
