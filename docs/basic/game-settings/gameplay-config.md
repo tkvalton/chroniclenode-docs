@@ -14,8 +14,9 @@ The **Gameplay Config** holds the rules of your game that are not about one thin
 | | Leveling, Kill Experience, NPC Level Scaling | [Leveling and experience](/basic/game-settings/leveling-and-experience) |
 | **Combat** | Death & Revival, Threat, Damage Results, Pools, Hit-stop | [Combat](/basic/game-settings/gameplay-combat) |
 | | Hit Rules (what can miss, accuracy and evasion, melee and ranged) | [Hit Rules](/basic/game-settings/hit-rules) |
-| **General** | [Quests](/basic/events-and-quests/quests), Fog of War, Map Discovery, Map Quests and Routes, Fast Travel, Map Look, Footsteps, Voices, Sound variation, Developer, Save/Load Rules, Breath | [below](#general) |
+| **General** | [Quests](/basic/events-and-quests/quests), Fog of War, Map Discovery, Map Quests and Routes, Fast Travel, Map Look, Footsteps, Voices, Sound variation, Developer, Breath | [below](#general) |
 | **Items & Inventory** | Item Generation, Inventory Styles, Items and inventory, Durability, Dropped Items | [below](#items-inventory) |
+| **Saving** | Player Saves, Autosaves, Save Files | [below](#saving) |
 | **Visuals** | Rig Markers, Outline Materials, Targeting Visuals, Tactical View Visuals, Target Textures | [below](#visuals) |
 | **Audio** | Music and ambience: how the world loads its tracks, the default fade, the combat music fade and end delay | [below](#audio) |
 | **NPC LOD System** | LOD distance thresholds, Terrain Range, update intervals, batch processing | [below](#npc-lod-system) |
@@ -256,21 +257,6 @@ Set a row to **Off** to play its sounds exactly as they are. Voice lines, music 
 |---|---|---|
 | **Developer commands** | The developer commands of the [chat box](/basic/game-settings/chat#developer-commands) (`/give`, `/xp`, `/level`, `/money`, `/addtime`, `/settime`, `/quest`). Turn it off for a release | off |
 
-### Save/Load rules
-
-| Field | What it does | Default |
-|---|---|---|
-| **Allow manual save** | The player can save from the menu. Off: only the autosaves keep the game | on |
-| **Allow save during combat** | The player can save during a fight, also when the menu stops time. Off: Save is grey in a fight, and an autosave waits until the fight ends | off |
-| **Max save slots** | How many saves of their own the player can keep for each character (`0` = no limit). Saving over one is always allowed; autosaves and the quick save do not count | `10` |
-| **Save directory** | The folder the saves go in (a `user://` path) | `user://saves/` |
-| **Save on area transition** | Autosave when the party arrives in another map | on |
-| **Autosave on close** | Autosave when the player closes the window during a game | on |
-| **Autosaves kept** | How many autosaves each character keeps; a new one takes the place of the oldest | `3` |
-| **Quick save enabled** | Quick save and quick load with a key (the input actions `quick_save` and `quick_load`, F5 and F9 when your project has none). One quick save per character, saved over each time | off |
-
-The game also autosaves when the player leaves through the menu, and every few minutes when the player turns on *Auto Save* in the settings menu. Each character has its own autosaves. The save menu groups the saves by character, shows their details, asks before saving over or deleting a save, and checks the names. See [Save and load](/advanced/save-and-load).
-
 ## Items & Inventory
 
 The rules about items have a tab of their own: how generated items get their stats, how bags work, what wears out, and what lies on the ground.
@@ -341,6 +327,42 @@ Items that lie in the world: see [Dropped items](/basic/items/dropped-items) for
 | **Max in world** | The most items in the world at once (`0` = no limit); past it the oldest goes | `0` |
 | **Saved to map** | Items dropped while playing are kept in the save and when the player leaves a world and comes back | on |
 | **Scene** | The scene a dropped item is made from (empty = the one of the toolkit). Copy `dropped_item.tscn` to change how it looks; see [how they are built](/advanced/items/dropped-items#changing-how-an-item-looks) | the toolkit's |
+
+## Saving
+
+What the player may save, when the game saves by itself, and how the files are written. How saving works: [Save and load](/advanced/save-and-load); syncing the saves between computers: [Cloud saves](/advanced/cloud-saves).
+
+### Player saves
+
+| Field | What it does | Default |
+|---|---|---|
+| **Allow manual save** | The player can save from the menu. Off: only the autosaves keep the game | on |
+| **Allow save during combat** | The player can save during a fight, also when the menu stops time. Off: Save is grey in a fight, and an autosave waits until the fight ends | off |
+| **Max save slots** | How many saves of their own the player can keep for each character (`0` = no limit). Saving over one is always allowed; autosaves and the quick save do not count | `10` |
+| **Quick save enabled** | Quick save and quick load with a key (the input actions `quick_save` and `quick_load`, F5 and F9 when your project has none). One quick save per character, saved over each time | off |
+
+### Autosaves
+
+| Field | What it does | Default |
+|---|---|---|
+| **Save on area transition** | Autosave when the party arrives in another map | on |
+| **Autosave on close** | Autosave when the player closes the window during a game | on |
+| **Autosaves kept** | How many autosaves each character keeps; a new one takes the place of the oldest | `3` |
+
+The timer of autosaves is the player's: *Settings > Auto Save* and its frequency.
+
+### Save files
+
+| Field | What it does | Default |
+|---|---|---|
+| **Save directory** | The folder the saves go in (a `user://` path) | `user://saves/` |
+| **Save compressed** | Saves are written compressed: much smaller, not readable as text. Saves of either kind load | off |
+| **Save checked** | Saves carry a check value; a save changed outside the game, or with none, is refused. Turn it on before you ship: saves made before stop loading | off |
+| **Save check key** | The secret text of the check value. Empty: one made from the project's name. Changing it makes older saves refuse to load | empty |
+
+::: warning
+*Save checked* notices edited saves; it cannot stop a determined player, because the game holds the key. See [Compressed and checked files](/advanced/save-and-load#compressed-and-checked-files).
+:::
 
 ## Visuals
 

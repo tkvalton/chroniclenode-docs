@@ -131,7 +131,7 @@ The event manager does not announce again what had happened. A `GameStart` trigg
 
 ## The rules of the Gameplay Config
 
-*Gameplay Config > Save/Load Rules* decides what the player may save and when the game saves by itself:
+The *Saving* tab of the Gameplay Config decides what the player may save, when the game saves by itself, and how the files are written:
 
 | Setting | What it does |
 |---|---|
@@ -143,6 +143,9 @@ The event manager does not announce again what had happened. A `GameStart` trigg
 | `autosave_on_close` | Autosave when the window is closed during a game (on) |
 | `autosaves_kept` | How many autosaves each character keeps (3): a new one takes the place of the oldest |
 | `quick_save_enabled` | Quick save and quick load with a key (off) |
+| `save_compressed` | The files are written compressed (off): much smaller, not readable as text. See [below](#compressed-and-checked-files) |
+| `save_checked` | The files carry a check value, and a save changed outside the game is refused (off) |
+| `save_check_key` | The secret text of the check value (empty: one made from the project's name) |
 
 `SystemHub.save_game(name)` is a save the player asks for: the rules that always count (a load or a map change under way, the whole party dead) and the rules above can refuse it (`player_save_block_reason`). `save_block_reason()` adds the pause style of the menu; the save menu greys out Save and shows it. Code that must save whatever the rules calls `SaveLoadUtil.save_game(system_hub, name)`.
 
@@ -160,6 +163,69 @@ With `quick_save_enabled`, the input actions `quick_save` and `quick_load` (F5 a
 
 The save menu (`SaveLoadMenu`) shows the saves grouped by the character they are of (the header's `character`), the character played now first, newest first, each with its details (character, level, place, play time) and the time in the player's own time. Save asks before saving over a save, and a new name is checked (`SaveLoadUtil.check_save_name`: no signs of a path, no `..`, not the name of an autosave, 60 letters at most). Delete asks first. A scene of your own can have a Button `%DeleteButton` and a ConfirmationDialog `%QuestionDialog`; without them the menu makes them.
 
+## Compressed and checked files
+
+Both are off by default, and both are switches of the *Saving* tab. With either on, a save file is a small JSON wrapper instead of the save's JSON:
+
+```json
+{ "chroniclenode_save": 1, "compressed": true, "size": 163912, "body": "KLUv/WC...", "check": "9f2c..." }
+```
+
+- **Save compressed** packs the save (Zstandard, then Base64 in `body`). A save is usually a twentieth of its size or less. It is no longer readable as text, which also keeps most players from opening it.
+- **Save checked** adds `check`, an HMAC-SHA256 of the body made with **Save check key**. A save whose check value does not match is refused with `SaveLoadUtil.LOAD_FAILED_EDITED` ("This save was changed outside the game"), and so is a save with no check value at all, so turn it on before your game ships: saves made before it was on stop loading. Changing the key does the same to every save made with the old one.
+
+Saves of every kind load whatever the switches are now (a plain save loads with compression on, a compressed one with it off); only *Save checked* refuses. `SaveStorage.encode(data)` and `SaveStorage.parse(text)` do the work, so a storage of your own gets it too.
+
+::: warning A save on the player's computer cannot be made safe
+The check notices a save that was edited by hand or with a save editor. It cannot stop a determined player: the game itself holds the key, and whoever takes the game apart finds it. Use it to stop casual edits, not cheating that matters (in an online game the server must keep the saves).
+:::
+
+## Saving your own systems
+
+[`SaveSections`](/advanced/managers/utilities/save-sections) puts the data of a system of your own into every save and gives it back with every load. Register a section once, from code that runs before the first save and load (an autoload, or a node of your game that is always there):
+
+```gdscript
+func _ready() -> void:
+    # the world: save() -> data, load(data)
+    SaveSections.register("my_farm", _save_farm, _load_farm)
+    # each character: save(player) -> data, load(player, data)
+    SaveSections.register("my_pet_names", _save_names, _load_names, SaveSections.Scope.CHARACTER)
+    # across games: save() -> data, load(data)
+    SaveSections.register("my_unlocks", _save_unlocks, _load_unlocks, SaveSections.Scope.ACCOUNT)
+
+func _save_farm() -> Variant:
+    return {"crops": crops, "field": field_name}
+
+func _load_farm(data: Variant) -> void:
+    crops = data.get("crops", 0)
+    field_name = data.get("field", "")
+```
+
+| Scope | Where it goes | Called with |
+|---|---|---|
+| `WORLD` (default) | The world part of the save, under `custom` | `save()`, `load(data)` |
+| `CHARACTER` | The part of each character, under `custom`, by its id: it comes back to the same character, in any order and any party | `save(player)` for each member and reserve member, `load(player, data)` for each one the save has data for |
+| `ACCOUNT` | `account.data` in the save folder, apart from the saves: what goes across games (settings, unlocks) | `save()`, `load(data)`. Written with every save; loaded when the section is registered, and with every load |
+
+A fifth argument says **when** a section loads: `Phase.EARLY` (right after the clock, before the world objects and the party come back), `Phase.AFTER_ENTITIES` (after the NPCs, objects, party and mounts, before fights, events and crafting) or `Phase.LAST` (the default: at the very end). Within a phase, sections load in the order they were registered.
+
+- The data must be **plain JSON values**: Dictionaries, Arrays, text, numbers and true/false. Turn a Vector3 into an Array, and a resource into its path or with `SaveValues.encode_resource`. A whole number comes back as a whole number.
+- A save function that returns `null` leaves the section out. A section in a save that nobody registered now is skipped quietly.
+- The **key** is how a section is found again: keep it the same in every version of your game. When you change what a section holds, put a version number in its data and convert older data in your load function.
+- `unregister(key)`, `is_registered(key)` and `clear()` do as they say.
+
+Signals, on `SaveSections.events`:
+
+| Signal | When |
+|---|---|
+| `before_save(save_name)` | A game is about to be saved, before anything is collected |
+| `saved(save_name, ok)` | The save was written, or failed |
+| `loaded(save_name)` | A save was loaded and everything in it is back |
+
+```gdscript
+SaveSections.events.loaded.connect(func(save_name: String) -> void: print("loaded ", save_name))
+```
+
 ## Helpers
 
 | Function | Does |
@@ -169,10 +235,11 @@ The save menu (`SaveLoadMenu`) shows the saves grouped by the character they are
 | `read_save(name)`, `read_save_checked(name)` | A save in the layout of now; the checked one also says why a save cannot be loaded |
 | `get_world_id_from_save(name)` | The world id of a save without loading it (`-1` if unreadable) |
 
-## Extending
+## Extending the toolkit itself
 
-To save a new system: give it `to_save_data()` and `from_save_data(data)`, add its section to `_collect_sections`, decide in `SaveFormat.split` whether it belongs to the world or to a character, and restore it in the right phase of `create_player_entities_from_data` or `restore_all_state_from_data` (the older path, `load_game`, runs these two). Ask whether it depends on entities (then phase 5 or 6) or not (phase 1). When you change what a part holds, raise its version in `SaveFormat` and add a step that brings an older part up to date.
+`SaveSections` is the way for systems of your game. To save a new system **of the toolkit** the way its own systems are saved: give it `to_save_data()` and `from_save_data(data)`, add its section to `_collect_sections`, decide in `SaveFormat.split` whether it belongs to the world or to a character, and restore it in the right phase of `create_player_entities_from_data` or `restore_all_state_from_data` (the older path, `load_game`, runs these two). Ask whether it depends on entities (then phase 5 or 6) or not (phase 1). When you change what a part holds, raise its version in `SaveFormat` and add a step that brings an older part up to date.
 
 ## See also
 
+- [Cloud saves](/advanced/cloud-saves): Steam Cloud and other syncs.
 - [Game host](/advanced/game-host), [World: persistence](/advanced/world/#persistence), [Definitions and instances](/advanced/definitions-and-instances).

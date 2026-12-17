@@ -86,6 +86,7 @@ Not managers, but used the same way from anywhere: the [`Database`](/advanced/da
 | [MountSaves](/advanced/managers/utilities/mount-saves) | Puts the rides back after a game is loaded. |
 | [PlayerUtility](/advanced/managers/utilities/player-utility) | Holds the player that is in control now (a static variable): `get_current_player` and `set_current_player`. |
 | [RangeQueryUtil](/advanced/managers/utilities/range-query-util) | RangeQueryUtil is a global system providing various helper functions for game logic, particularly focusing on spatial queries and entity relationships within the game world. |
+| [SaveSections](/advanced/managers/utilities/save-sections) | Saving your own systems (save plan D19): register a section with a save and a load function, and it goes into every save and comes back with every load, in the part of the save it belongs to. |
 | [SaveValues](/advanced/managers/utilities/save-values) | Keeps values what they are through a save file. |
 | [SceneStateReader](/advanced/managers/utilities/scene-state-reader) | Reads the nodes of a PackedScene from its saved state, without making the nodes. |
 | [SpeechAudio](/advanced/managers/utilities/speech-audio) | The one way to speak a sound: a voice line of a conversation, a Speak interaction, a quest, a Say line, the Play Voice Line event action. |

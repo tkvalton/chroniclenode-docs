@@ -486,6 +486,7 @@ export const sidebar = [
       page('The game host and managers', '/advanced/game-host'),
       dataAndDatabase,
       page('Save and load', '/advanced/save-and-load'),
+      page('Cloud saves', '/advanced/cloud-saves'),
       page('Extending the toolkit', '/advanced/extending'),
       advancedShared,
       { text: 'Systems', collapsed: true, items: advancedSystems },

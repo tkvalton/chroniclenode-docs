@@ -183,6 +183,11 @@ export const groups = [
         "file": "runtime_classes/utility/range_quary_util.gd"
       },
       {
+        "name": "SaveSections",
+        "base": "RefCounted",
+        "file": "runtime_classes/utility/save_sections.gd"
+      },
+      {
         "name": "SaveValues",
         "base": "RefCounted",
         "file": "runtime_classes/utility/save_values.gd"

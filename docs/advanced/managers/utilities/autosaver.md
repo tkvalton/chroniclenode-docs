@@ -4,7 +4,7 @@
 
 **Inherits:** [Node](https://docs.godotengine.org/en/stable/classes/class_node.html)
 
-When the game saves by itself (decision D6 of the save audit). Each character has autosaves of its own: autosave_&lt;character id&gt;_&lt;time&gt;, and it keeps the newest few (Gameplay Config &gt; Save/Load Rules &gt; Autosaves Kept, 3); a new one takes the place of the oldest.
+When the game saves by itself (decision D6 of the save audit). Each character has autosaves of its own: autosave_&lt;character id&gt;_&lt;time&gt;, and it keeps the newest few (Gameplay Config &gt; Saving &gt; Autosaves Kept, 3); a new one takes the place of the oldest.
 
 ## Description
 
@@ -17,7 +17,7 @@ The game autosaves:
 
 An autosave that comes in a fight waits until the fight ends (except leaving and closing: the game ends then). None is made while a game loads, the map changes or the whole party is dead (SystemHub.always_save_block_reason). Made by the GameHost: system_hub.autosaver
 
-It also takes the keys of quick save and quick load (Gameplay Config &gt; Save/Load Rules &gt; Quick Save: SystemHub.quick_save and quick_load). Their input actions are quick_save and quick_load; a project that has none gets them with F5 and F9
+It also takes the keys of quick save and quick load (Gameplay Config &gt; Saving &gt; Quick Save: SystemHub.quick_save and quick_load). Their input actions are quick_save and quick_load; a project that has none gets them with F5 and F9
 
 ## Variables
 

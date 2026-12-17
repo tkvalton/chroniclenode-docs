@@ -138,14 +138,6 @@ Configuration for gameplay rules and mechanics
 | `bool` | [map_territory](#prop-map-territory) | `false` |
 | `bool` | [map_territory_faction_colors](#prop-map-territory-faction-colors) | `false` |
 | `bool` | [map_level_ranges](#prop-map-level-ranges) | `false` |
-| `bool` | [allow_manual_save](#prop-allow-manual-save) | `true` |
-| `bool` | [allow_save_during_combat](#prop-allow-save-during-combat) | `false` |
-| `int` | [max_save_slots](#prop-max-save-slots) | `10` |
-| `String` | [save_directory](#prop-save-directory) | `"user://saves/"` |
-| `bool` | [save_on_area_transition](#prop-save-on-area-transition) | `true` |
-| `bool` | [autosave_on_close](#prop-autosave-on-close) | `true` |
-| `int` | [autosaves_kept](#prop-autosaves-kept) | `3` |
-| `bool` | [quick_save_enabled](#prop-quick-save-enabled) | `false` |
 | `BreathUsers` | [breath_users](#prop-breath-users) | `BreathUsers.PLAYERS` |
 | `float` | [breath_duration](#prop-breath-duration) | `20.0` |
 | `float` | [breath_recovery_speed](#prop-breath-recovery-speed) | `4.0` |
@@ -184,6 +176,17 @@ Configuration for gameplay rules and mechanics
 | `LootLevelSource.Source` | [default_npc_loot_level](#prop-default-npc-loot-level) | `LootLevelSource.Source.HOLDER` |
 | `LootLevelSource.Source` | [default_object_loot_level](#prop-default-object-loot-level) | `LootLevelSource.Source.PARTY` |
 | `int` | [fallback_item_level](#prop-fallback-item-level) | `1` |
+| `bool` | [allow_manual_save](#prop-allow-manual-save) | `true` |
+| `bool` | [allow_save_during_combat](#prop-allow-save-during-combat) | `false` |
+| `int` | [max_save_slots](#prop-max-save-slots) | `10` |
+| `bool` | [quick_save_enabled](#prop-quick-save-enabled) | `false` |
+| `bool` | [save_on_area_transition](#prop-save-on-area-transition) | `true` |
+| `bool` | [autosave_on_close](#prop-autosave-on-close) | `true` |
+| `int` | [autosaves_kept](#prop-autosaves-kept) | `3` |
+| `String` | [save_directory](#prop-save-directory) | `"user://saves/"` |
+| `bool` | [save_compressed](#prop-save-compressed) | `false` |
+| `bool` | [save_checked](#prop-save-checked) | `false` |
+| `String` | [save_check_key](#prop-save-check-key) | `""` |
 | `Texture2D` | [hitbox_outline_texture](#prop-hitbox-outline-texture) | `null` |
 | `Texture2D` | [selection_marker_texture](#prop-selection-marker-texture) | `null` |
 | `Texture2D` | [target_marker_texture](#prop-target-marker-texture) | `null` |
@@ -1150,40 +1153,6 @@ The territory in each faction's own colour (the Faction's colour, shaded only, n
 
 "Lv 10-15" under the name of each zone that has levels (Worlds editor &gt; Zones &gt; Levels), coloured by how hard it is for the player. Never shown while NPC Level Scaling is on. The player can turn it off
 
-*Save/Load Rules*
-
-### bool allow_manual_save = true {#prop-allow-manual-save}
-
-The player can save from the menu (off: only the autosaves keep the game)
-
-### bool allow_save_during_combat = false {#prop-allow-save-during-combat}
-
-The player can save during a fight, also when the menu stops time (off: Save is grey in a fight; an autosave waits until the fight ends)
-
-### int max_save_slots = 10 {#prop-max-save-slots}
-
-How many saves of their own the player can keep for each character (0 = no limit). Saving over one of them is always allowed; autosaves do not count
-
-### String save_directory = "user://saves/" {#prop-save-directory}
-
-The folder the saves go in (a user:// path; empty = user://saves)
-
-### bool save_on_area_transition = true {#prop-save-on-area-transition}
-
-Autosave when the party arrives in another map
-
-### bool autosave_on_close = true {#prop-autosave-on-close}
-
-Autosave when the player closes the window during a game
-
-### int autosaves_kept = 3 {#prop-autosaves-kept}
-
-How many autosaves each character keeps: a new one takes the place of the oldest (at least 1)
-
-### bool quick_save_enabled = false {#prop-quick-save-enabled}
-
-Quick save and quick load with a key (the input actions quick_save and quick_load; F5 and F9 when the project has no such actions). One quick save per character, saved over each time. It follows the rules of the player's saves (Allow Manual Save, Allow Save During Combat)
-
 *Breath*
 
 ### BreathUsers breath_users = BreathUsers.PLAYERS {#prop-breath-users}
@@ -1349,6 +1318,56 @@ The same for chests, crates and other objects (an object has no level of its own
 ### int fallback_item_level = 1 {#prop-fallback-item-level}
 
 The item level used when a source cannot give one (no party yet, no world level)
+
+*Player Saves*
+
+### bool allow_manual_save = true {#prop-allow-manual-save}
+
+The player can save from the menu (off: only the autosaves keep the game)
+
+### bool allow_save_during_combat = false {#prop-allow-save-during-combat}
+
+The player can save during a fight, also when the menu stops time (off: Save is grey in a fight; an autosave waits until the fight ends)
+
+### int max_save_slots = 10 {#prop-max-save-slots}
+
+How many saves of their own the player can keep for each character (0 = no limit). Saving over one of them is always allowed; autosaves do not count
+
+### bool quick_save_enabled = false {#prop-quick-save-enabled}
+
+Quick save and quick load with a key (the input actions quick_save and quick_load; F5 and F9 when the project has no such actions). One quick save per character, saved over each time. It follows the rules of the player's saves (Allow Manual Save, Allow Save During Combat)
+
+*Autosaves*
+
+### bool save_on_area_transition = true {#prop-save-on-area-transition}
+
+Autosave when the party arrives in another map
+
+### bool autosave_on_close = true {#prop-autosave-on-close}
+
+Autosave when the player closes the window during a game
+
+### int autosaves_kept = 3 {#prop-autosaves-kept}
+
+How many autosaves each character keeps: a new one takes the place of the oldest (at least 1)
+
+*Save Files*
+
+### String save_directory = "user://saves/" {#prop-save-directory}
+
+The folder the saves go in (a user:// path; empty = user://saves). Steam Cloud and other syncs keep this one folder
+
+### bool save_compressed = false {#prop-save-compressed}
+
+Saves are written compressed: much smaller files, not readable as text. Saves of either kind load
+
+### bool save_checked = false {#prop-save-checked}
+
+Saves carry a check value, and a save whose check value does not match (changed outside the game, or with none) is refused. It notices edits; it cannot stop a determined player, since the game itself holds the key
+
+### String save_check_key = "" {#prop-save-check-key}
+
+The secret text the check value is made with. Empty: one made from the project's name. Changing it makes the saves made before refuse to load
 
 *Rig Markers*
 

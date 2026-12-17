@@ -45,8 +45,8 @@ SaveLoadUtil - Manages saving and loading game state Coordinates with SystemHub 
 
 ## Constants
 
-- `String` **QUICK_SAVE_NAME** = `"quicksave"` - The name of the quick save (Gameplay Config &gt; Save/Load Rules &gt; Quick Save): quicksave_&lt;character id&gt;
-- `String` **SAVE_FILE_PATH** = `"user://saves"` - The folder the saves go in when Gameplay Config &gt; Save/Load Rules &gt; Save Directory says none (see save_folder)
+- `String` **QUICK_SAVE_NAME** = `"quicksave"` - The name of the quick save (Gameplay Config &gt; Saving &gt; Quick Save): quicksave_&lt;character id&gt;
+- `String` **SAVE_FILE_PATH** = `"user://saves"` - The folder the saves go in when Gameplay Config &gt; Saving &gt; Save Directory says none (see save_folder)
 - `String` **AUTOSAVE_PREFIX** = `"autosave"` - The name of an autosave starts with this: autosave_&lt;character id&gt;_&lt;time&gt;. (A save called just "autosave" is one of before phase 3: one for every character)
 - `String` **SAVE_FILE_EXTENSION** = `".json"` - The extension of a save file.
 - `String` **BACKUP_EXTENSION** = `".bak"` - Added to the path of a file for the last good copy of it, beside it: &lt;name&gt;.json.bak. Saving over a save that can be read keeps that one here
@@ -60,6 +60,7 @@ SaveLoadUtil - Manages saving and loading game state Coordinates with SystemHub 
 - `String` **LOAD_FAILED_BUSY** = `"The game cannot be loaded while it loads or the map changes." # Localization...`
 - `String` **LOAD_BACKUP_FOUND** = `"A backup copy of this save was found. You can load it instead." # Localizati...`
 - `String` **LOAD_BACKUP_BUTTON** = `"Load the backup copy" # Localization.t("Load the backup copy")`
+- `String` **LOAD_FAILED_EDITED** = `"This save was changed outside the game and cannot be loaded." # Localization...`
 - `String` **LOAD_FAILED_NEWER** = `"This save was made with a newer version of the game." # Localization.t("This...`
 - `String` **SAVED** = `"Game saved." # Localization.t("Game saved.")`
 - `String` **QUICK_SAVED** = `"Quick save done." # Localization.t("Quick save done.")`
@@ -132,7 +133,7 @@ Get list of all save files
 
 ### String save_folder() {#method-save-folder}
 
-The folder the saves go in: Gameplay Config &gt; Save/Load Rules &gt; Save Directory (a user:// path), else user://saves
+The folder the saves go in: Gameplay Config &gt; Saving &gt; Save Directory (a user:// path), else user://saves
 
 ### String check_save_name( save_name: String ) {#method-check-save-name}
 

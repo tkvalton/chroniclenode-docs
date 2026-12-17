@@ -4,7 +4,7 @@
 
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 
-Where the saves are kept. The game reads and writes its saves only through this (SaveLoadUtil.storage). This class keeps them as local files, one JSON file per save in the save folder (SaveLoadUtil.save_folder: Gameplay Config &gt; Save Directory, else user://saves), written safely (SaveLoadUtil.write_text_safely: beside the old file first, the old one kept as a backup copy).
+Where the saves are kept. The game reads and writes its saves only through this (SaveLoadUtil.storage). This class keeps them as local files, one JSON file per save in the save folder (SaveLoadUtil.save_folder: Gameplay Config &gt; Saving &gt; Save Directory, else user://saves), compressed or with a check value when Gameplay Config &gt; Saving says so (encode, parse), written safely (SaveLoadUtil.write_text_safely: beside the old file first, the old one kept as a backup copy).
 
 ## Description
 
@@ -25,8 +25,17 @@ To keep saves somewhere else (the database of a server), make a class that exten
 | `Error` | [store_world](#method-store-world)( `save_name: String, world: Dictionary` ) |
 | `Dictionary` | [load_character](#method-load-character)( `save_name: String, character_id: String` ) |
 | `Error` | [store_character](#method-store-character)( `save_name: String, character_id: String, part: Dictionary` ) |
+| `Dictionary` | [load_account](#method-load-account)() |
+| `Error` | [store_account](#method-store-account)( `data: Dictionary` ) |
+| `String` | [encode](#method-encode)( `data: Dictionary` ) *static* |
+| `String` | [check_value](#method-check-value)( `body: String` ) *static* |
 | `Dictionary` | [parse](#method-parse)( `text: String` ) *static* |
 | `Variant` | [whole_numbers](#method-whole-numbers)( `value: Variant` ) *static* |
+
+## Constants
+
+- `String` **ACCOUNT_FILE_NAME** = `"account.data"` - The file of the account data in the save folder (not a .json, so it is not listed as a save)
+- `String` **WRAPPER_KEY** = `"chroniclenode_save"` - A file written with Gameplay Config &gt; Saving &gt; Save Compressed or Save Checked is a small JSON wrapper with this key: &#123;"chroniclenode_save": 1, "compressed": true/false, "size": the bytes of the save's JSON, "body": the save's JSON, or its bytes compressed (Zstandard) as Base64, "check": the check value of the body&#125;. A file without it is the save's JSON as it is. Both kinds load, whatever the settings are now; only Save Checked refuses a file with no (or a wrong) check value
 
 ## Method descriptions
 
@@ -74,9 +83,25 @@ The part of one character, by its id (empty when the save has none)
 
 Replaces or adds the part of one character and leaves the rest of the save as it is
 
+### Dictionary load_account() {#method-load-account}
+
+The data the game keeps that is no game: what SaveSections of the ACCOUNT scope give (settings that go across games, things unlocked for good). Empty when there is none. Kept in the save folder as account.data, so a sync of the folder takes it along
+
+### Error store_account( data: Dictionary ) {#method-store-account}
+
+Keeps the account data (written when a game is saved). OK, or the error
+
+### String encode( data: Dictionary ) {#method-encode}
+
+The text of a save file for this data, as Gameplay Config &gt; Saving says: plain JSON, or the wrapper (compressed and/or with a check value)
+
+### String check_value( body: String ) {#method-check-value}
+
+The check value of a body: an HMAC-SHA256 with Gameplay Config &gt; Saving &gt; Save Check Key (empty: a key made from the project's name), as hex text
+
 ### Dictionary parse( text: String ) {#method-parse}
 
-The text of a save file as a Dictionary: &#123;"data", "reason"&#125; as load_save gives them
+The text of a save file as a Dictionary: &#123;"data", "reason"&#125; as load_save gives them. A wrapped file (compressed or checked) is opened; with Save Checked on, a file whose check value is missing or wrong gives SaveLoadUtil.LOAD_FAILED_EDITED
 
 ### Variant whole_numbers( value: Variant ) {#method-whole-numbers}
 
