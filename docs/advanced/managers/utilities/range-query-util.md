@@ -59,7 +59,7 @@ Gets the entities within a given range of the caller, sorted by distance
 
 ### Entity get_nearest_entity( caller: Entity, max_range: float ) {#method-get-nearest-entity}
 
-Gets the nearest entity within a given range of the caller, if it exists, null otherwise
+Gets the nearest entity of any side within a given range of the caller (never the caller itself), if it exists, null otherwise. B33: it gave the nearest ally, the caller first
 
 ### Array[Entity] get_nearest_allies( caller: Entity, max_range: float ) {#method-get-nearest-allies}
 
