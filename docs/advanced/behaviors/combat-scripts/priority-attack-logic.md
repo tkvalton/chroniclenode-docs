@@ -38,6 +38,7 @@ Actions are checked from highest to lowest priority. The first action whose cond
 |---|---|
 | `void` | [setup](#method-setup)( `system_hub: GameHost.SystemHub, entity_ref: Entity, script: ModularCombatScript` ) |
 | `bool` | [execute](#method-execute)( `delta: float` ) |
+| `void` | [end_combat](#method-end-combat)() |
 | `Dictionary` | [to_save_data](#method-to-save-data)() |
 | `void` | [from_save_data](#method-from-save-data)( `save_data: Dictionary` ) |
 | `void` | [cleanup](#method-cleanup)() |
@@ -83,6 +84,10 @@ Setup the priority logic
 ### bool execute( delta: float ) {#method-execute}
 
 Execute the highest priority valid action
+
+### void end_combat() {#method-end-combat}
+
+The fight is over: the next fight waits for its first ability again, with a new random delay
 
 ### Dictionary to_save_data() {#method-to-save-data}
 

@@ -157,7 +157,7 @@ ChronoManager system ref
 
 ### Array pending_outputs = [] {#var-pending-outputs}
 
-Items that were made and wait for room in the bag of the crafter
+Items that were made and wait for room in the bag of their crafter: &#123;"item_id", "quantity", "crafter_id"&#125; (the crafter's unique id). Each goes to its own crafter's bag only; one of a crafter who is not here (freed) waits on, and is saved
 
 ## Method descriptions
 

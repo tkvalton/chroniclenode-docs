@@ -126,6 +126,10 @@ Signal emitted when the player could not switch to a member (the reason is a sho
 
 Signal emitted when a member enters or leaves the reserve
 
+### reserve_member_dismissed( player: Player ) {#signal-reserve-member-dismissed}
+
+A companion of the reserve is dismissed (sent before it is freed; player_removed was sent when it left the active party)
+
 ### party_levels_changed() {#signal-party-levels-changed}
 
 Signal emitted when a member of the party levels up (the level the NPCs scale to may have changed)
