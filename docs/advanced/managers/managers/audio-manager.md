@@ -137,14 +137,15 @@ VOLUME CONTROL: Separate volume controls via setters: music_volume_db, ambience_
 | `bool` | [has_voice](#method-has-voice)( `voice: String, action: String` ) |
 | `AudioStream` | [get_footstep](#method-get-footstep)( `entity_type: String, surface: String, movement: String, variation: SoundVariation = null` ) |
 | `AudioStream` | [get_voice](#method-get-voice)( `voice: String, action: String, pick_state: Dictionary = {}, variation: SoundVariation = null` ) |
-| `bool` | [play_sfx_at_position](#method-play-sfx-at-position)( `audio: AudioStream, position: Vector3, volume_db: float = 0.0, pitch_scale: float = 1.0, variation: SoundVariation = null, kind: String = "", list_key: String = ""` ) |
-| `bool` | [play_sfx_selection_at_position](#method-play-sfx-selection-at-position)( `selection: SFXSelection, position: Vector3, stream: AudioStream = null` ) |
-| `bool` | [play_sfx_selection_global](#method-play-sfx-selection-global)( `selection: SFXSelection, stream: AudioStream = null` ) |
+| `bool` | [play_sfx_at_position](#method-play-sfx-at-position)( `audio: AudioStream, position: Vector3, volume_db: float = 0.0, pitch_scale: float = 1.0, variation: SoundVariation = null, kind: String = "", list_key: String = "", sound_owner: Node = null` ) |
+| `bool` | [play_sfx_selection_at_position](#method-play-sfx-selection-at-position)( `selection: SFXSelection, position: Vector3, stream: AudioStream = null, sound_owner: Node = null` ) |
+| `bool` | [play_sfx_selection_global](#method-play-sfx-selection-global)( `selection: SFXSelection, stream: AudioStream = null, sound_owner: Node = null` ) |
 | `bool` | [play_voice_global](#method-play-voice-global)( `audio: AudioStream, volume_db: float = 0.0` ) |
 | `void` | [stop_voice_global](#method-stop-voice-global)() |
 | `bool` | [play_voice_selection_global](#method-play-voice-selection-global)( `hub: GameHost.SystemHub, selection: SFXSelection` ) |
 | `bool` | [play_voice_selection_at_position](#method-play-voice-selection-at-position)( `hub: GameHost.SystemHub, selection: SFXSelection, position: Vector3` ) |
-| `bool` | [play_sfx_global](#method-play-sfx-global)( `audio: AudioStream, volume_db: float = 0.0, pitch_scale: float = 1.0, variation: SoundVariation = null, kind: String = "", list_key: String = ""` ) |
+| `bool` | [play_sfx_global](#method-play-sfx-global)( `audio: AudioStream, volume_db: float = 0.0, pitch_scale: float = 1.0, variation: SoundVariation = null, kind: String = "", list_key: String = "", sound_owner: Node = null` ) |
+| `void` | [set_sound_owner](#method-set-sound-owner)( `sound: AudioStreamPlayer3D, sound_owner: Node` ) |
 | `bool` | [play_sfx_at_position_by_name](#method-play-sfx-at-position-by-name)( `category: String, type: String, position: Vector3, volume_db: float = 0.0, pitch_scale: float = 1.0, variation: SoundVariation = null` ) |
 | `bool` | [play_sfx_global_by_name](#method-play-sfx-global-by-name)( `category: String, type: String, volume_db: float = 0.0, pitch_scale: float = 1.0, variation: SoundVariation = null` ) |
 | `void` | [update_entity_sfx_time_scale](#method-update-entity-sfx-time-scale)( `time_scale: float` ) |
@@ -558,17 +559,17 @@ Get random footstep audio from cache (picked with the footsteps' variation: `var
 
 Get random voice audio from cache, picked with the voice's variation (`variation`, else the voice's list's, else the Entity voices row). `pick_state`: the caller's, one per entity and call
 
-### bool play_sfx_at_position( audio: AudioStream, position: Vector3, volume_db: float = 0.0, pitch_scale: float = 1.0, variation: SoundVariation = null, kind: String = "", list_key: String = "" ) {#method-play-sfx-at-position}
+### bool play_sfx_at_position( audio: AudioStream, position: Vector3, volume_db: float = 0.0, pitch_scale: float = 1.0, variation: SoundVariation = null, kind: String = "", list_key: String = "", sound_owner: Node = null ) {#method-play-sfx-at-position}
 
-Play SFX at a 3D position. `variation`, `kind` (a category of the library or a row) and `list_key` ("sfx/impact/sword"): how the sound varies (its own, its list's, its kind's row); none of them = exactly as asked
+Play SFX at a 3D position. `variation`, `kind` (a category of the library or a row) and `list_key` ("sfx/impact/sword"): how the sound varies (its own, its list's, its kind's row); none of them = exactly as asked `sound_owner`: the entity whose own sound this is (it follows the entity's local time: SfxPlayerPool, "An entity's own sounds"); null = a sound of the world
 
-### bool play_sfx_selection_at_position( selection: SFXSelection, position: Vector3, stream: AudioStream = null ) {#method-play-sfx-selection-at-position}
+### bool play_sfx_selection_at_position( selection: SFXSelection, position: Vector3, stream: AudioStream = null, sound_owner: Node = null ) {#method-play-sfx-selection-at-position}
 
-Plays a sound selection at a point of the world with its volume, pitch and variation. `stream`: the file when it is already picked (else the selection picks one)
+Plays a sound selection at a point of the world with its volume, pitch and variation. `stream`: the file when it is already picked (else the selection picks one) `sound_owner`: the entity whose own sound this is (null = a sound of the world)
 
-### bool play_sfx_selection_global( selection: SFXSelection, stream: AudioStream = null ) {#method-play-sfx-selection-global}
+### bool play_sfx_selection_global( selection: SFXSelection, stream: AudioStream = null, sound_owner: Node = null ) {#method-play-sfx-selection-global}
 
-Plays a sound selection from nowhere (2D) with its volume, pitch and variation. `stream`: the file when it is already picked (else the selection picks one)
+Plays a sound selection from nowhere (2D) with its volume, pitch and variation. `stream`: the file when it is already picked (else the selection picks one) `sound_owner`: the entity whose own sound this is (null = a sound of the world, which keeps no time)
 
 ### bool play_voice_global( audio: AudioStream, volume_db: float = 0.0 ) {#method-play-voice-global}
 
@@ -586,9 +587,13 @@ Plays a voice line selection heard from nowhere on the Voice bus and shows its s
 
 Plays a voice line selection from a point of the world (3D, on the Voice bus) and shows its subtitle. Does nothing for a selection that is not a voice line. Returns true when something played.
 
-### bool play_sfx_global( audio: AudioStream, volume_db: float = 0.0, pitch_scale: float = 1.0, variation: SoundVariation = null, kind: String = "", list_key: String = "" ) {#method-play-sfx-global}
+### bool play_sfx_global( audio: AudioStream, volume_db: float = 0.0, pitch_scale: float = 1.0, variation: SoundVariation = null, kind: String = "", list_key: String = "", sound_owner: Node = null ) {#method-play-sfx-global}
 
-Play SFX globally (2D). `variation`, `kind` and `list_key`: how the sound varies; none of them = exactly as asked
+Play SFX globally (2D). `variation`, `kind` and `list_key`: how the sound varies; none of them = exactly as asked `sound_owner`: the entity whose own sound this is (it follows the entity's local time); null = a sound of the world, which keeps no time
+
+### void set_sound_owner( sound: AudioStreamPlayer3D, sound_owner: Node ) {#method-set-sound-owner}
+
+Makes a sound spawned in the world (an AmbientSound) the own sound of an entity: it follows the entity's local time from now (null: the world's)
 
 ### bool play_sfx_at_position_by_name( category: String, type: String, position: Vector3, volume_db: float = 0.0, pitch_scale: float = 1.0, variation: SoundVariation = null ) {#method-play-sfx-at-position-by-name}
 

@@ -31,3 +31,5 @@ The [Spawn Sound](/basic/events-and-quests/event-actions) action makes a 3D soun
 | **Sound name** | The name to stop it by. Spawning a sound under a name that is playing replaces it |
 
 A sound that does not loop and has no name is simply played once and forgotten. A sound with a name or a loop stays in the world until **Stop Sound** (a **Fade** in seconds) takes it away.
+
+A sound spawned at an **Entity** is that entity's own sound, like its footsteps: when the entity is slowed or sped up (a Time Dilation, a Time Zone, the party's Player speed in slow motion) its pitch follows, never above normal and never below half, and it waits while the entity is stopped. A sound at a position, a marker or an interactable follows the world's time only.
