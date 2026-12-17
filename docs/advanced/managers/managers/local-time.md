@@ -45,6 +45,7 @@ It is per thing, so it works in multiplayer the same way: no global state but th
 | `void` | [ease_source](#method-ease-source)( `key: StringName, factor: float, channels: int, seconds: float, node: Node, remove_at_end: bool = false` ) |
 | `bool` | [has_source](#method-has-source)( `key: StringName` ) |
 | `float` | [get_source_factor](#method-get-source-factor)( `key: StringName` ) |
+| `int` | [get_source_channels](#method-get-source-channels)( `key: StringName` ) |
 | `Array` | [get_source_keys](#method-get-source-keys)() |
 | `void` | [clear](#method-clear)() |
 | `float` | [factor](#method-factor)( `channel: int = Channel.MOVEMENT` ) |
@@ -129,6 +130,10 @@ Is there a source with this key?
 ### float get_source_factor( key: StringName ) {#method-get-source-factor}
 
 The factor of a source (1 when there is none)
+
+### int get_source_channels( key: StringName ) {#method-get-source-channels}
+
+The channels of a source (a mask of Channel; 0 when there is none)
 
 ### Array get_source_keys() {#method-get-source-keys}
 

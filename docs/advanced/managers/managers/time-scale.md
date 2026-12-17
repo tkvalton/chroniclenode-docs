@@ -29,7 +29,7 @@ or a wait: `await TimeScale.wait_real(node, seconds)`
 
 A map change, a load and the way back to the main menu clear the requests (GameHost.SystemHub.reset_time). The requests of events (keys "event:&lt;key&gt;": the Time Scale event action) are saved: to_save_data gives them with the time they have left, from_save_data puts them back after the load has cleared the rest . The others are not: an effect asks again when it is restored, a menu or a popup when it opens.
 
-**The extras of a style** (phase 5, 2026-12-16). A request can also carry a *player speed* (the party, its pets and the mounts it rides move and animate at max(scale, player speed) of normal while it sets the scale: the leader of the blend), a *muffle* (a low-pass on the SFX and Ambience buses; the strongest wins) and a *music volume* (the Music bus; the quietest wins). The muffle and the music ease with the request's ease in and out. A Pause request gives none of them, and while the game is paused the muffle and the music are lifted over PAUSE_SOUND_FADE real seconds (the pause menu's music plays at its own volume). Read them with get_muffle, get_music_volume, get_player_speed and get_player_time_factor; the ChronoManager puts them on the game (TimeScaleExtras).
+**The extras of a style** (phase 5, 2026-12-16). A request can also carry a *player speed* (the party, its pets and the mounts it rides move and animate at max(scale, player speed) of normal while it sets the scale: the leader of the blend), a *muffle* (a low-pass on the SFX and Ambience buses; the strongest wins) and a *music volume* (the Music bus; the quietest wins). The muffle and the music ease with the request's ease in and out. A Pause request gives none of them, and while the game is paused the muffle and the music are lifted over PAUSE_SOUND_FADE real seconds (the pause menu's music plays at its own volume). Read them with get_muffle, get_music_volume, get_player_speed and get_player_time_factor; the ChronoManager puts them on the game (TimeScaleExtras). With *Player speed also covers casts and attacks* (player_speed_covers_actions, 2026-12-17) the party's casts, swing timer and cooldowns run at the player speed too (get_player_speed_covers_actions).
 
 **Switches.** Gameplay Config &gt; General &gt; Time has a switch per kind (KIND_SWITCHES, all on by default). A request of a kind that is off is refused (hold and pulse give false, nothing changes and no signal is sent), so the effects, actions, conditions and waits that would use it run as if time were normal: with Pause off the menu and the popups open over a running world. Turn the global kinds off for an online game; local time (LocalTime) works online.
 
@@ -70,6 +70,7 @@ A map change, a load and the way back to the main menu clear the requests (GameH
 | `float` | [get_music_volume](#method-get-music-volume)() |
 | `float` | [get_player_speed](#method-get-player-speed)() |
 | `float` | [get_player_time_factor](#method-get-player-time-factor)() |
+| `bool` | [get_player_speed_covers_actions](#method-get-player-speed-covers-actions)() |
 | `Request` | [get_request](#method-get-request)( `key: StringName` ) |
 | `bool` | [has_request](#method-has-request)( `key: StringName` ) |
 | `Array[Request]` | [get_requests](#method-get-requests)() |
@@ -275,6 +276,10 @@ How fast the party moves and animates now, as a share of normal speed: max(scale
 ### float get_player_time_factor() {#method-get-player-time-factor}
 
 How much faster than the world the party runs now (the factor of its local time source TimeScaleExtras.PLAYER_SPEED_KEY): 1 = with the world; 2 at a scale of 0.3 with a player speed of 0.6. Never while the game is paused or stopped
+
+### bool get_player_speed_covers_actions() {#method-get-player-speed-covers-actions}
+
+Does the player speed also cover the party's casts and attacks now (the request that sets the scale has TimeStyle.player_speed_covers_actions, and there is a player speed)? Then TimeScaleExtras puts the party's source on the Actions and Timers channels too
 
 ### Request get_request( key: StringName ) {#method-get-request}
 

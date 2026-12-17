@@ -8,7 +8,7 @@ What a time style does besides the scale: the party's speed in slow motion, the 
 
 ## Description
 
-**Player speed in slow motion.** Every character of the party (`party_manager.players`: in co-op, every player's character; never only "the current player") gets a source of local time, PLAYER_SPEED_KEY, on the Movement and Animation channels at the factor of the time scale: it moves and animates at max(scale, player speed) of normal while the world crawls; its own sounds (footsteps, casts; never its voice) too, as every entity's own sounds follow its local time (SfxPlayerPool.own_sound_factor: 0.6 here). Its casts, cooldowns, effects and actions stay on game time, and so does the animation of an ability (its cast, channel or swing: EntityAnimationPlayer.get_ability_time_ratio), so it keeps to its cast. The party is looked at again every frame while it lasts, so a member who joins, a character who respawns and the party on a new map get it too; a member who leaves, dies or goes to the reserve loses it. It is part of a style of the global time scale, not a local time effect: Gameplay Config's Local time effects switch does not turn it off (the switch of the request's kind does: a kind that is off makes no request). **Pets, summons and mounts** (2026-12-16): what a living member brings along gets the same source (sped_with): the pets it owns (PetManagerComponent's `active_pets`: every summoned creature is a Pet) and their own pets in turn, and the creature or vehicle it rides (Entity.get_mount), so the horse does not crawl under a rider at the player speed. A pet summoned during the slow motion gets it on the next frame; a pet dismissed or dead, a ride that ends, and the pets of a member who leaves, goes to the reserve or dies (they are dismissed with it) lose it. A summoned object (an InteractableObject: a totem, a trap) has no local time and stays with the world.
+**Player speed in slow motion.** Every character of the party (`party_manager.players`: in co-op, every player's character; never only "the current player") gets a source of local time, PLAYER_SPEED_KEY, on the Movement and Animation channels at the factor of the time scale: it moves and animates at max(scale, player speed) of normal while the world crawls; its own sounds (footsteps, casts; never its voice) too, as every entity's own sounds follow its local time (SfxPlayerPool.own_sound_factor: 0.6 here). Its casts, cooldowns, effects and actions stay on game time, and so does the animation of an ability (its cast, channel or swing: EntityAnimationPlayer.get_ability_time_ratio), so it keeps to its cast. The party is looked at again every frame while it lasts, so a member who joins, a character who respawns and the party on a new map get it too; a member who leaves, dies or goes to the reserve loses it. With the style's *Player speed also covers casts and attacks* (TimeStyle.player_speed_covers_actions, 2026-12-17) the source also takes the Actions and Timers channels (PLAYER_SPEED_ACTION_CHANNELS): casts, channels, the swing timer, cooldowns and the global cooldown follow it through local time, and the animation of an ability plays at its own speed (its ratio stays 1). It is part of a style of the global time scale, not a local time effect: Gameplay Config's Local time effects switch does not turn it off (the switch of the request's kind does: a kind that is off makes no request). **Pets, summons and mounts** (2026-12-16): what a living member brings along gets the same source (sped_with): the pets it owns (PetManagerComponent's `active_pets`: every summoned creature is a Pet) and their own pets in turn, and the creature or vehicle it rides (Entity.get_mount), so the horse does not crawl under a rider at the player speed. A pet summoned during the slow motion gets it on the next frame; a pet dismissed or dead, a ride that ends, and the pets of a member who leaves, goes to the reserve or dies (they are dismissed with it) lose it. A summoned object (an InteractableObject: a totem, a trap) has no local time and stays with the world.
 
 **Muffle.** A low-pass filter (AudioEffectLowPassFilter) on each bus of `muffle_buses` (SFX and Ambience), added while a style muffles and taken off when it is back to 0. 1 cuts above MUFFLE_FULL_HZ; the cutoff moves evenly in octaves. Music, Voice and UI are never muffled.
 
@@ -27,9 +27,10 @@ What a time style does besides the scale: the party's speed in slow motion, the 
 
 | | |
 |---|---|
-| `void` | [apply_party](#method-apply-party)( `players: Array, factor: float` ) |
+| `void` | [apply_party](#method-apply-party)( `players: Array, factor: float, covers_actions: bool = false` ) |
 | `Array` | [sped_with](#method-sped-with)( `member: Entity` ) *static* |
 | `bool` | [has_sped](#method-has-sped)() |
+| `bool` | [covers_actions](#method-covers-actions)() |
 | `Array` | [get_sped](#method-get-sped)() |
 | `void` | [set_muffle](#method-set-muffle)( `muffle: float` ) |
 | `void` | [set_music_volume](#method-set-music-volume)( `volume: float` ) |
@@ -47,6 +48,7 @@ What a time style does besides the scale: the party's speed in slow motion, the 
 
 - `StringName` **PLAYER_SPEED_KEY** = `&"player_speed"` - The key of the party's source of local time
 - `int` **PLAYER_SPEED_CHANNELS** = `LocalTime.Channel.MOVEMENT | LocalTime.Channel.ANIMATION` - The channels the player speed changes: movement and animation only (decision 14 of the plan)
+- `int` **PLAYER_SPEED_ACTION_CHANNELS** = `LocalTime.Channel.ACTIONS | LocalTime.Channel.TIMERS` - The channels it adds when the style's player speed also covers casts and attacks: the casts, channels and swing timer (Actions) and the cooldowns (Timers)
 - `float` **NO_FILTER_HZ** = `20500.0` - The cutoff of the low-pass at a muffle of 0 (lets everything through; the filter is taken off there anyway)
 - `float` **MUFFLE_FULL_HZ** = `800.0` - The cutoff of the low-pass at a muffle of 1 (a strong muffle, as through a wall)
 - `float` **SILENT_DB** = `-80.0` - The quietest the amplifier goes (a music volume of 0)
@@ -63,9 +65,9 @@ The bus the music volume is put on
 
 ## Method descriptions
 
-### void apply_party( players: Array, factor: float ) {#method-apply-party}
+### void apply_party( players: Array, factor: float, covers_actions: bool = false ) {#method-apply-party}
 
-Gives every living character of `players` the source PLAYER_SPEED_KEY at `factor` (1 = none: the source is taken away from all), and takes it from those that hold it but are not in the list any more (left the party, went to the reserve) or are dead. Cheap when nothing is sped up; the ChronoManager calls it when the factor changes and every frame while it is not 1
+Gives every living character of `players` the source PLAYER_SPEED_KEY at `factor` (1 = none: the source is taken away from all), and takes it from those that hold it but are not in the list any more (left the party, went to the reserve) or are dead. `covers_actions`: the source also takes the Actions and Timers channels (casts and cooldowns). Cheap when nothing is sped up; the ChronoManager calls it when the factor changes and every frame while it is not 1
 
 ### Array sped_with( member: Entity ) {#method-sped-with}
 
@@ -74,6 +76,10 @@ A party member and what it brings along at its speed: the creature or vehicle it
 ### bool has_sped() {#method-has-sped}
 
 Does any character hold the player speed now (so it must be taken away when the factor is back to 1)?
+
+### bool covers_actions() {#method-covers-actions}
+
+Does the party's source cover its casts and attacks now (the Actions and Timers channels)?
 
 ### Array get_sped() {#method-get-sped}
 

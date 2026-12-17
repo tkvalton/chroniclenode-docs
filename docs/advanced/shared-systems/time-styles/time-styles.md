@@ -46,7 +46,7 @@ Time while open: what a window (PanelUI) or a popup (PopupUI) does to time while
 - `int` **INVENTORY_SLOW_ID** = `5320006`
 - `int` **MENU_SLOW_ID** = `5320007`
 - `int` **PLAYER_DEATH_ID** = `5320008`
-- `Dictionary` **SHIPPED** = `{` - The shipped presets: id -&gt; &#123;"name", "scale", "hold", "ease_in", "ease_out", "sounds"&#125; and, when not the default, "muffle", "player_speed", "music_volume" (the numbers a missing preset is built with). Section 6 of the plan: only Bullet time is muffled; no preset changes the player speed or the music
+- `Dictionary` **SHIPPED** = `{` - The shipped presets: id -&gt; &#123;"name", "scale", "hold", "ease_in", "ease_out", "sounds"&#125; and, when not the default, "muffle", "player_speed", "player_speed_covers_actions", "music_volume" (the numbers a missing preset is built with). Section 6 of the plan: only Bullet time is muffled; no preset changes the player speed or the music
 - `int` **WHILE_OPEN_ID** = `INVENTORY_SLOW_ID` - The preset a window or a popup on Slow uses with no style of its own
 - `StringName` **TRY_KEY** = `&"try_time_style"` - The key of the request "Try it" makes in the game
 - `float` **TRY_SECONDS** = `2.0` - How long "Try it" holds a style that has no hold of its own (seconds of play time), before its ease out

@@ -16,6 +16,7 @@ A style of slow motion or of a stop: how slow, how long, how it eases in and out
 | `float` | [ease_out_seconds](#prop-ease-out-seconds) | `0.0` |
 | `TimeScale.Sounds` | [sounds](#prop-sounds) | `TimeScale.Sounds.FOLLOW` |
 | `float` | [player_speed](#prop-player-speed) | `0.0` |
+| `bool` | [player_speed_covers_actions](#prop-player-speed-covers-actions) | `false` |
 | `float` | [muffle](#prop-muffle) | `0.0` |
 | `float` | [music_volume](#prop-music-volume) | `1.0` |
 
@@ -30,7 +31,7 @@ A style of slow motion or of a stop: how slow, how long, how it eases in and out
 
 ## Constants
 
-- `Array[String]` **EXTRA_FIELDS** = `["player_speed", "muffle", "music_volume"]` - The settings of the group "Player speed and sound" (the Time Styles tab draws them under their own heading)
+- `Array[String]` **EXTRA_FIELDS** = `["player_speed", "player_speed_covers_actions", "muffle", "music_volume"]` - The settings of the group "Player speed and sound" (the Time Styles tab draws them under their own heading)
 
 ## Property descriptions
 
@@ -58,7 +59,11 @@ What the sounds of the world do while it is the slowest request: follow the scal
 
 ### float player_speed = 0.0 {#prop-player-speed}
 
-How fast the party moves and animates while this style sets the scale, as a share of normal speed (0 = they slow with the world). At 0.3 with 0.6 the party moves at 0.6 while the world crawls, with its pets and the mounts it rides. Only movement and animation: casts, cooldowns and effects stay on game time. Never more than 3 times the world
+How fast the party moves and animates while this style sets the scale, as a share of normal speed (0 = they slow with the world). At 0.3 with 0.6 the party moves at 0.6 while the world crawls, with its pets and the mounts it rides. Only movement and animation (unless player_speed_covers_actions): casts, cooldowns and effects stay on game time. Never more than 3 times the world
+
+### bool player_speed_covers_actions = false {#prop-player-speed-covers-actions}
+
+The player speed also covers casts and attacks: the party's casts, channels, swing timer, cooldowns and global cooldown run at the player speed too (the Actions and Timers channels of its local time), with its pets and mounts, and a cast's animation plays at its own speed (it keeps to the cast by itself). Off by default. On, the party casts and attacks faster in real seconds while the world crawls: a balance choice, above all in co-op, where every player's character gets it. Effects, their durations and ticks stay on game time
 
 ### float muffle = 0.0 {#prop-muffle}
 
@@ -72,11 +77,11 @@ The volume of the music while it lasts (the Music bus): 1 = untouched, 0.5 = hal
 
 ### Dictionary to_options() {#method-to-options}
 
-The fields of a request this style gives (TimeScale.hold / pulse read them): scale, hold, ease_in, ease_out, sounds, player_speed, muffle, music_volume
+The fields of a request this style gives (TimeScale.hold / pulse read them): scale, hold, ease_in, ease_out, sounds, player_speed, player_speed_covers_actions, muffle, music_volume
 
 ### String describe() {#method-describe}
 
-A short text: "0.30, 4 s, ease 0.2 / 0.3 s, sounds follow" (then "player 60 %", "muffled 60 %", "music 50 %" when the style changes them)
+A short text: "0.30, 4 s, ease 0.2 / 0.3 s, sounds follow" (then "player 60 %" or "player 60 % with casts", "muffled 60 %", "music 50 %" when the style changes them)
 
 ### Dictionary get_field_descriptions() {#method-get-field-descriptions}
 
