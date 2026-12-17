@@ -108,7 +108,7 @@ The weather changes when the party walks into the zone, as a fade over the fade 
 
 ## What the party sees and what the game can ask
 
-The game looks at the player in control a few times a second. When the zone changes:
+The game looks at where the party is a few times a second. The **screen** (the banner, the zone's look, its music and weather on the screen, the map) follows the character you control. The **rules** follow every person of the party: in a game with several players, the party is in a zone while at least one of them is, and an event knows who walked in or out. In a single-player game both are the character you control. When the zone changes:
 
 - The **banner** shows: the zone's name large, and a small line under it. When the party arrives in a sub-zone from outside, the zone's name is large and the sub-zone's name the small line (*Elderwood*, *The Old Mill*). Walking between a zone and its own sub-zone does not show the parent's banner again, and neither does walking back across a border within half a minute.
 - **Events** can react (below).
@@ -119,8 +119,8 @@ A zone with **Banner** off is silent. The banner is a simple piece of interface 
 
 | Where | What |
 |---|---|
-| Trigger **Zone Entered Or Left** | Fires when the party enters, leaves or both. It counts a zone as entered when the party arrives in it **or in one of its sub-zones**, and not when it walks between the two |
-| Condition **Party Is In Zone** | True while the party is in the zone or a sub-zone of it (or false, when you ask for absence) |
+| Trigger **Zone Entered Or Left** | Fires when the party enters, leaves or both. It counts a zone as entered when the party arrives in it **or in one of its sub-zones**, and not when it walks between the two. With several players it fires when the first walks in and when the last walks out, set off by that player; turn on **Each Person** to fire it for every player who walks in or out |
+| Condition **Party Is In Zone** | True while the party is in the zone or a sub-zone of it (or false, when you ask for absence). In an event set off by a player, it asks about that player's own place |
 | **Quest objective** | The trigger is the objective *Reach Elderwood*: an objective that starts while the party is already there is done at once |
 | `<zone>` and `<sub zone>` | [Text tokens](/basic/shared-systems/text-tokens): `<zone>` is the top zone ("Elderwood"), `<sub zone>` the innermost ("The Old Mill", or the zone again when there is no sub-zone) |
 

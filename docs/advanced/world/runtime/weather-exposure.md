@@ -16,7 +16,7 @@ until the entity has been out of the weather and back in.
 
 - Refreshed: every `interval` seconds the effect is given again; one the entity already has gets its duration renewed (no extra stack). When the entity is sheltered or the weather ends nothing renews it: it runs out by itself.
 
-The effect that is put on is the ordinary effect of the project, from the environment as the originator (like the effects of a movement volume).
+The effect that is put on is the ordinary effect of the project, from the environment as the originator (like the effects of a movement volume). Each one stands in the weather of its own place (multiplayer audit G5, N11, D15): `update_each` asks the weather system for the weather of every one (the zone it is in), so a member in the desert gets nothing from the blizzard another member stands in. The NPCs are looked at when the weather of a member of the party has an effect for Everyone, each in the weather of its own place.
 
 ## Variables
 
@@ -29,7 +29,9 @@ The effect that is put on is the ordinary effect of the project, from the enviro
 | | |
 |---|---|
 | `void` | [update](#method-update)( `config: WeatherConfig, tree: SceneTree, delta: float` ) |
+| `void` | [update_each](#method-update-each)( `weather_of: Callable, tree: SceneTree, delta: float` ) |
 | `void` | [apply](#method-apply)( `config: WeatherConfig, tree: SceneTree, step: float` ) |
+| `void` | [apply_each](#method-apply-each)( `weather_of: Callable, tree: SceneTree, step: float` ) |
 | `void` | [clear](#method-clear)() |
 | `int` | [held_count](#method-held-count)() |
 | `bool` | [is_holding](#method-is-holding)( `entity: Entity, effect_id: int` ) |
@@ -51,9 +53,17 @@ The systems of the game
 
 Looks at who is exposed to this weather (null = clear) once every EXPOSURE_INTERVAL seconds; `delta` is the time since the last call
 
+### void update_each( weather_of: Callable, tree: SceneTree, delta: float ) {#method-update-each}
+
+Like update, with the weather of each one's own place: `weather_of` takes an entity and gives its weather (a WeatherConfig, null = none or clear)
+
 ### void apply( config: WeatherConfig, tree: SceneTree, step: float ) {#method-apply}
 
-The exposure now, whatever the time: `step` is the seconds since the last one (the refresh timers run on it)
+The exposure now, whatever the time, with one weather for everyone: `step` is the seconds since the last one (the refresh timers run on it)
+
+### void apply_each( weather_of: Callable, tree: SceneTree, step: float ) {#method-apply-each}
+
+The exposure now with the weather of each one's own place (see update_each)
 
 ### void clear() {#method-clear}
 

@@ -4,7 +4,7 @@
 
 **Inherits:** [EventTrigger](/advanced/events-and-quests/bases/event-trigger) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-Triggers when the party enters or leaves a zone. The zone counts when the party is in it or in one of its **sub-zones**: a trigger for *Elderwood* fires when the party walks into *Elderwood* from outside, whether it arrives in the forest itself or straight in *The Old Mill* inside it, and does not fire when it walks between the two. As the trigger of a quest objective it is "Reach the zone" (an objective is complete at once when the party is already there when it starts). See docs: World &gt; Zones.
+Triggers when the party enters or leaves a zone. The zone counts when the party is in it or in one of its **sub-zones**: a trigger for *Elderwood* fires when the party walks into *Elderwood* from outside, whether it arrives in the forest itself or straight in *The Old Mill* inside it, and does not fire when it walks between the two. As the trigger of a quest objective it is "Reach the zone" (an objective is complete at once when the party is already there when it starts). See docs: World &gt; Zones. The party is in a zone when one of its people is (each member a person controls, multiplayer audit G5): the trigger fires when the first walks in and when the last walks out, with that person as who set it off. **Each Person** fires it for every person instead. In a single-player game: the one in control.
 
 ## Properties
 
@@ -12,6 +12,7 @@ Triggers when the party enters or leaves a zone. The zone counts when the party 
 |---|---|---|
 | `int` | [zone_id](#prop-zone-id) | `0` |
 | `TriggerMode` | [trigger_mode](#prop-trigger-mode) | `TriggerMode.ON_ENTER` |
+| `bool` | [each_person](#prop-each-person) | `false` |
 
 ## Methods
 
@@ -45,6 +46,10 @@ The zone to watch (a Zone of the database: World &gt; Zones)
 
 When to trigger (enter, exit, or both)
 
+### bool each_person = false {#prop-each-person}
+
+Fire for each person who walks in or out, not only when the party is newly in the zone or no longer in it (a co-op game: each player gets the curse of the swamp). The same in a single-player game
+
 ## Method descriptions
 
 ### String get_display_name() {#method-get-display-name}
@@ -65,7 +70,7 @@ Stops listening: disconnects the signals of the tracker.
 
 ### void poll() {#method-poll}
 
-The party may be in the zone already when an objective starts to listen.
+The party may be in the zone already when an objective starts to listen (the first person in it set it off).
 
 ### bool is_triggered( event_data: Dictionary ) {#method-is-triggered}
 

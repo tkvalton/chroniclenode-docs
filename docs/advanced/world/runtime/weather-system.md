@@ -35,12 +35,13 @@ Deals with weather application logic: which weather is wanted (an event's choice
 | `float` | [get_intensity](#method-get-intensity)() |
 | `void` | [set_intensity](#method-set-intensity)( `scale: float, seconds: float = 3.0` ) |
 | `WeatherConfig` | [get_current_config](#method-get-current-config)() |
+| `WeatherConfig` | [weather_for](#method-weather-for)( `entity: Node` ) |
 | `VFXSelectionWeather` | [get_current_selection](#method-get-current-selection)() |
 | `Dictionary` | [weather_of_zone](#method-weather-of-zone)( `zone_id: int` ) |
 | `void` | [on_zone_changed](#method-on-zone-changed)( `_old_zone_id: int, _new_zone_id: int` ) |
 | `void` | [refresh](#method-refresh)( `seconds: float = -1.0` ) |
-| `bool` | [set_zone_weather](#method-set-zone-weather)( `weather: Resource, camera_controller: CameraController, seconds: float, scale: float = 1.0` ) |
-| `void` | [release_weather](#method-release-weather)( `scope: int, seconds: float = 5.0` ) |
+| `bool` | [set_zone_weather](#method-set-zone-weather)( `weather: Resource, camera_controller: CameraController, seconds: float, scale: float = 1.0, for_entity: Node = null` ) |
+| `void` | [release_weather](#method-release-weather)( `scope: int, seconds: float = 5.0, for_entity: Node = null` ) |
 | `void` | [set_weather](#method-set-weather)( `weather: Resource, camera_controller: CameraController, scale: float = 1.0` ) |
 | `void` | [stop_world_weather](#method-stop-world-weather)() |
 | `void` | [transition_to_weather](#method-transition-to-weather)( `new_weather: Resource, camera_controller: CameraController, transition_duration: float = 5.0, scale: float = 1.0` ) |
@@ -160,6 +161,10 @@ Makes the weather lighter or heavier while it lasts (`scale` 0 to 1 times the in
 
 The weather that is wanted now (null = clear): see _wanted
 
+### WeatherConfig weather_for( entity: Node ) {#method-weather-for}
+
+The weather a character stands in, as its effects take it (multiplayer audit G5, N11, D15): the weather of the zone it is in, in the same order as the screen's (_wanted), times the runtime scale. null when it is clear or not blowing (intensity 0)
+
 ### VFXSelectionWeather get_current_selection() {#method-get-current-selection}
 
 The particles and the wind of the weather wanted now, as the spawner of the weather VFX takes them (null = clear)
@@ -176,13 +181,13 @@ The party walked into another zone (the zone tracker says so): the weather of th
 
 Looks at which weather is wanted and changes into it if it is another one than is shown. `seconds` &lt; 0 = the fade seconds of the weather that comes (of the one that goes when it is a clear sky)
 
-### bool set_zone_weather( weather: Resource, camera_controller: CameraController, seconds: float, scale: float = 1.0 ) {#method-set-zone-weather}
+### bool set_zone_weather( weather: Resource, camera_controller: CameraController, seconds: float, scale: float = 1.0, for_entity: Node = null ) {#method-set-zone-weather}
 
-An event sets the weather for the zone the party is in (and the zones in it): it stays until it is released. Returns false when the party is in no zone (nothing was set)
+An event sets the weather for the zone the party is in (and the zones in it): it stays until it is released. Returns false when the party is in no zone (nothing was set). `for_entity`: whose zone (the one who set the event off); null = the zone of the character on this screen
 
-### void release_weather( scope: int, seconds: float = 5.0 ) {#method-release-weather}
+### void release_weather( scope: int, seconds: float = 5.0, for_entity: Node = null ) {#method-release-weather}
 
-Takes away what events set: `scope` is Scope.WORLD (the weather set for the whole world), CURRENT_ZONE (the one set for the zone the party is in, or the nearest zone above it that has one) or ALL (both, and every zone's). The weather then goes back to the zones and the world
+Takes away what events set: `scope` is Scope.WORLD (the weather set for the whole world), CURRENT_ZONE (the one set for the zone the party is in, or the nearest zone above it that has one) or ALL (both, and every zone's). The weather then goes back to the zones and the world `for_entity`: whose zone CURRENT_ZONE is (the one who set the event off); null = the zone of the character on this screen
 
 ### void set_weather( weather: Resource, camera_controller: CameraController, scale: float = 1.0 ) {#method-set-weather}
 

@@ -4,7 +4,7 @@
 
 **Inherits:** [Condition](/advanced/shared-systems/condition-bases/condition) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-Checks whether the party is in a zone. The zone counts when the party is in it or in one of its sub-zones: "the party is in Elderwood" is true in The Old Mill. See docs: World &gt; Zones.
+Checks whether the party is in a zone. The zone counts when the party is in it or in one of its sub-zones: "the party is in Elderwood" is true in The Old Mill. See docs: World &gt; Zones. Asked about a member of the party (in an event: the person who set it off, Event.get_subject), it is that member's place; else the party is in a zone when one of its people is (multiplayer audit G5). In a single-player game: the one in control.
 
 ## Properties
 
@@ -17,7 +17,7 @@ Checks whether the party is in a zone. The zone counts when the party is in it o
 
 | | |
 |---|---|
-| `bool` | [evaluate](#method-evaluate)( `_argument: Variant = null` ) |
+| `bool` | [evaluate](#method-evaluate)( `argument: Variant = null` ) |
 | `String` | [get_description](#method-get-description)() |
 | `String` | [get_function_description](#method-get-function-description)() |
 | `String` | [get_expected_argument_type](#method-get-expected-argument-type)() |
@@ -37,7 +37,7 @@ Whether the party should be in the zone (true) or outside it (false)
 
 ## Method descriptions
 
-### bool evaluate( _argument: Variant = null ) {#method-evaluate}
+### bool evaluate( argument: Variant = null ) {#method-evaluate}
 
 Is the condition met?
 

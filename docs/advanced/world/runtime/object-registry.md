@@ -76,6 +76,7 @@ ObjectRegistry - manages all NPCs, Interactables, Trigger areas, and special Enc
 | `void` | [settle_local_events](#method-settle-local-events)() |
 | `void` | [register_controller](#method-register-controller)( `entity: Entity, controller: EntityStateComponent` ) |
 | `void` | [unregister_controller](#method-unregister-controller)( `entity: Entity` ) |
+| `Array[Vector3]` | [get_detail_places](#method-get-detail-places)() |
 | `void` | [force_lod_update](#method-force-lod-update)( `entity: Entity` ) |
 | `void` | [set_entity_lod_level](#method-set-entity-lod-level)( `entity: Entity, level: GameplayConfig.LODLevel` ) |
 | `NPC` | [spawn_npc](#method-spawn-npc)( `entity_id: int, position: Vector3, level: int = 0` ) |
@@ -223,7 +224,7 @@ Track active interactions across all NPCs
 
 ### void process_lod( delta: float ) {#method-process-lod}
 
-Thins out the behaviour of what is far from the player (called every frame by the WorldContainer: a RefCounted has no process of its own)
+Thins out the behaviour of what is far from every player (get_detail_places; called every frame by the WorldContainer: a RefCounted has no process of its own)
 
 ### void register_world_objects( entities: Array, interactables: Array, trigger_areas: Array, dropped_items: Array = [], spawners: Array = [], local_events: Array = [] ) {#method-register-world-objects}
 
@@ -364,6 +365,10 @@ Register a behavior controller
 ### void unregister_controller( entity: Entity ) {#method-unregister-controller}
 
 Unregister a behavior controller
+
+### Array[Vector3] get_detail_places() {#method-get-detail-places}
+
+Where the detail of the NPCs is measured from (multiplayer audit G5, N9): every member of the party a person controls, so the NPCs near player 2 think as well as those near the host (in a single-player game the one in control). The one in control when the party has nobody a person controls (a test, no party)
 
 ### void force_lod_update( entity: Entity ) {#method-force-lod-update}
 

@@ -49,7 +49,7 @@ The **Weather effect** of the **Look** container is a **drop-down of the Weather
 
 The **Exposed Effects** container is a **list**: each entry is an effect of the project, **how** the weather gives it (**Held**: given while the entity is in the weather and taken away when it is not; **Refreshed**: applied again every *interval* seconds, so its duration keeps renewing and it runs out by itself after the weather) and **who** gets it (the **party**, or **every entity**). **Add an exposed effect** adds an entry; each has **Move up**, **Move down** and **Remove**.
 
-The game looks at who is out in the weather **twice a second**. An entity is **exposed** when it is alive and **not under a [shelter](/basic/world/shelter) that stops effects**. The weather must be on (an intensity above 0).
+The game looks at who is out in the weather **twice a second**. Each character feels the weather of the zone it stands in: a companion left in a blizzard zone gets its effects while you stand in the clear desert next door. An entity is **exposed** when it is alive and **not under a [shelter](/basic/world/shelter) that stops effects**. The weather must be on (an intensity above 0).
 
 | Mode | While exposed | When sheltered, or the weather ends or changes into one without the effect |
 |---|---|---|
