@@ -20,7 +20,7 @@ Features:
 - Support for exclusive playback and fade effects
 - The entity's own sounds (footsteps, effect sounds played with `own`: its casts) follow its local time (SfxPlayerPool.own_sound_factor)
 
-The entity's own sounds follow its local time: slowed by a Time Dilation or a Time Zone, paused while it is stopped, faster with the party's Player speed in slow motion (never above normal pitch); its hit-stops are left out. The sounds of effects on it as a target follow only the world's time. What it says (its voice calls and barks, its voice lines: the Voice bus) is never pitched by time, the world's or its own (SfxPlayerPool.VOICE_BUS); the world's pause pauses it.
+The entity's own sounds follow its local time: slowed by a Time Dilation or a Time Zone, paused while it is stopped, faster with the party's Player speed in slow motion (never above normal pitch); its hit-stops are left out. The sounds of its casts keep to the cast: the Player speed counts for them only when the style's Player speed also covers casts and attacks; its footsteps and motion sounds keep the Player speed. The sounds of effects on it as a target follow only the world's time. What it says (its voice calls and barks, its voice lines: the Voice bus) is never pitched by time, the world's or its own (SfxPlayerPool.VOICE_BUS); the world's pause pauses it.
 
 ## Variables
 
@@ -203,7 +203,7 @@ Plays the file a sound selection already picked where this object is (doors, che
 
 ### bool play_effect( sound: AudioStream, exclusive: bool = false, volume_db: float = 0.0, pitch_scale: float = 1.0, max_distance: float = 20.0, unit_size: float = 10.0, variation: SoundVariation = null, kind: String = "", list_key: String = "", own: bool = false ) {#method-play-effect}
 
-Play an effect sound with various options. `variation`, `kind` (a category of the library or a row) and `list_key`: how it varies (none: exactly as given). `own`: a sound the entity makes itself (its cast, its swing), whose pitch follows its local time; false (the sound of an effect on this entity as a target, an interactable's sound): the world's time only
+Play an effect sound with various options. `variation`, `kind` (a category of the library or a row) and `list_key`: how it varies (none: exactly as given). `own`: a sound the entity makes itself (its cast, its swing), whose pitch follows its local time as its cast does (without the party's Player speed unless that covers casts and attacks: SfxPlayerPool.own_sound_factor); false (the sound of an effect on this entity as a target, an interactable's sound): the world's time only
 
 ### bool play_sfx_selection( sfx_selection: SFXSelection, volume_modifier: float = 0.0 ) {#method-play-sfx-selection}
 
