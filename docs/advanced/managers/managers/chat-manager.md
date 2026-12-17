@@ -21,8 +21,9 @@ The **message manager**: everything the game wants to tell the player goes throu
 | `void` | [start_listening](#method-start-listening)() |
 | `ChatConfig` | [get_config](#method-get-config)() |
 | `ChatChannel` | [get_channel](#method-get-channel)( `channel_id: String` ) |
-| `ChatMessage` | [post](#method-post)( `channel_id: String, text: String, data: Dictionary = {}, extra_channels: PackedStringArray = PackedStringArray()` ) |
-| `ChatMessage` | [post_template](#method-post-template)( `channel_id: String, values: Dictionary, fallback_text: String, data: Dictionary = {}` ) |
+| `ChatMessage` | [post](#method-post)( `channel_id: String, text: String, data: Dictionary = {}, extra_channels: PackedStringArray = PackedStringArray(), for_player: Variant = null` ) |
+| `ChatMessage` | [post_template](#method-post-template)( `channel_id: String, values: Dictionary, fallback_text: String, data: Dictionary = {}, for_player: Variant = null` ) |
+| `bool` | [is_for_this_screen](#method-is-for-this-screen)( `message: ChatMessage` ) |
 | `ChatMessage` | [ingest](#method-ingest)( `source: Dictionary` ) |
 | `Array[ChatMessage]` | [get_history](#method-get-history)( `channel_ids: PackedStringArray = PackedStringArray(), limit: int = 0` ) |
 | `void` | [clear_history](#method-clear-history)() |
@@ -71,13 +72,17 @@ The settings of the channels
 
 The channel with this id, or null
 
-### ChatMessage post( channel_id: String, text: String, data: Dictionary = &#123;&#125;, extra_channels: PackedStringArray = PackedStringArray() ) {#method-post}
+### ChatMessage post( channel_id: String, text: String, data: Dictionary = &#123;&#125;, extra_channels: PackedStringArray = PackedStringArray(), for_player: Variant = null ) {#method-post}
 
-Posts a message to a channel. The text is finished; data is what it was made from (ids and numbers). Returns the message
+Posts a message to a channel. The text is finished; data is what it was made from (ids and numbers). `for_player`: the character the line tells about ("You gain ..."), shown only on the screen of the person it belongs to; null = everyone. Returns the message
 
-### ChatMessage post_template( channel_id: String, values: Dictionary, fallback_text: String, data: Dictionary = &#123;&#125; ) {#method-post-template}
+### ChatMessage post_template( channel_id: String, values: Dictionary, fallback_text: String, data: Dictionary = &#123;&#125;, for_player: Variant = null ) {#method-post-template}
 
 Posts a line of a channel that has a template ("You gain &#123;amount&#125; experience."): the &#123;holes&#125; are filled from values. A channel without a template uses the fallback text
+
+### bool is_for_this_screen( message: ChatMessage ) {#method-is-for-this-screen}
+
+Is the line for the one in control of this screen? A line for nobody in particular is; a line for a character is when that character belongs to the person of this screen (PlayerScreens.is_on_this_screen). A character that is no longer in the party: its lines are not shown
 
 ### ChatMessage ingest( source: Dictionary ) {#method-ingest}
 

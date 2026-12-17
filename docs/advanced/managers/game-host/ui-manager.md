@@ -39,6 +39,10 @@ Manages UI layers, scene transitions, and overlay systems. Handles loading scree
 | `void` | [message](#method-message)( `message_sent: String` ) |
 | `void` | [warning_message](#method-warning-message)( `warning_message_sent: String` ) |
 | `void` | [yellow_message](#method-yellow-message)( `yellow_message_sent: String` ) |
+| `void` | [show_message](#method-show-message)( `kind: StringName, text: String` ) |
+| `bool` | [open_request](#method-open-request)( `player: Player, what: StringName, args: Dictionary` ) |
+| `void` | [close_request](#method-close-request)( `what: StringName, args: Dictionary` ) |
+| `bool` | [is_request_open](#method-is-request-open)( `what: StringName, args: Dictionary` ) |
 | `void` | [show_item_tooltip](#method-show-item-tooltip)( `item_instance: ItemInstance, item_definition: ItemDefinition, context: String = "inventory", vendor_data: Dictionary = {}` ) |
 | `void` | [show_ability_tooltip](#method-show-ability-tooltip)( `ability: Variant` ) |
 | `void` | [show_effect_tooltip](#method-show-effect-tooltip)( `effect: EffectInstance` ) |
@@ -190,6 +194,22 @@ Display a warning message to the player (red/orange color)
 ### void yellow_message( yellow_message_sent: String ) {#method-yellow-message}
 
 Display a highlighted message to the player (yellow/gold color)
+
+### void show_message( kind: StringName, text: String ) {#method-show-message}
+
+Shows a message of a kind (PlayerScreens.WARNING, YELLOW, PLAIN) whose text is finished on this screen
+
+### bool open_request( player: Player, what: StringName, args: Dictionary ) {#method-open-request}
+
+Opens a window gameplay asked for the one in control of this screen (see PlayerScreens for what and its values). False when this interface cannot show it
+
+### void close_request( what: StringName, args: Dictionary ) {#method-close-request}
+
+Closes a window gameplay opened (see open_request)
+
+### bool is_request_open( what: StringName, args: Dictionary ) {#method-is-request-open}
+
+Is a window gameplay asked for open? (only panels by name are known)
 
 ### void show_item_tooltip( item_instance: ItemInstance, item_definition: ItemDefinition, context: String = "inventory", vendor_data: Dictionary = &#123;&#125; ) {#method-show-item-tooltip}
 

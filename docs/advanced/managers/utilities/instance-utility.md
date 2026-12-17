@@ -17,8 +17,8 @@ Utility script to help item/ability creation anywhere.
 | | |
 |---|---|
 | `void` | [initialize](#method-initialize)( `p_system_hub: GameHost.SystemHub` ) *static* |
-| `void` | [warn_player](#method-warn-player)( `text: String` ) *static* |
-| `void` | [tell_player](#method-tell-player)( `channel_id: String, text: String, data: Dictionary = {}` ) *static* |
+| `void` | [warn_player](#method-warn-player)( `player: Variant, key: String, values: Dictionary = {}` ) *static* |
+| `void` | [tell_player](#method-tell-player)( `channel_id: String, text: String, data: Dictionary = {}, for_player: Variant = null` ) *static* |
 | `ItemInstance` | [create_item_instance](#method-create-item-instance)( `item_id: int` ) *static* |
 | `ItemInstance` | [create_item_instance_from_definition](#method-create-item-instance-from-definition)( `item_def: ItemDefinition` ) *static* |
 | `Array[ItemInstance]` | [create_item_instances](#method-create-item-instances)( `item_id: int, quantity: int` ) *static* |
@@ -39,13 +39,13 @@ The hub of the game systems.
 
 Initialize the utility Call this from GameHost on startup
 
-### void warn_player( text: String ) {#method-warn-player}
+### void warn_player( player: Variant, key: String, values: Dictionary = &#123;&#125; ) {#method-warn-player}
 
-Tells the player something in the message area (a reward that does not fit, a craft without room). Does nothing without a UI
+Tells a player something in the message area of their screen (a reward that does not fit, a craft without room): a key (an English text with &#123;holes&#125;, written as Localization.key("...")) and its values, translated on the screen that shows it (PlayerScreens.tell). Nobody is told when the player is an NPC
 
-### void tell_player( channel_id: String, text: String, data: Dictionary = &#123;&#125; ) {#method-tell-player}
+### void tell_player( channel_id: String, text: String, data: Dictionary = &#123;&#125;, for_player: Variant = null ) {#method-tell-player}
 
-Writes a line in the chat, on a channel of the message manager (Loot, Trade, Discovery ...). Does nothing without a chat
+Writes a line in the chat, on a channel of the message manager (Loot, Trade, Discovery ...). `for_player`: the character the line tells about (shown on the screen of the person it belongs to, ChatMessage.recipient); null = everyone. Does nothing without a chat
 
 ### ItemInstance create_item_instance( item_id: int ) {#method-create-item-instance}
 

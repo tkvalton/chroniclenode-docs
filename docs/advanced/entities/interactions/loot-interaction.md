@@ -30,6 +30,8 @@ LIFECYCLE:
 | | |
 |---|---|
 | `bool` | [can_interact](#method-can-interact)( `player: Player` ) |
+| `String` | [get_block_reason](#method-get-block-reason)( `user: Entity` ) |
+| `Dictionary` | [get_block_values](#method-get-block-values)( `_user: Entity` ) |
 | `void` | [start_interaction](#method-start-interaction)( `player: Player` ) |
 | `void` | [end_interaction](#method-end-interaction)() |
 | `void` | [force_close_loot](#method-force-close-loot)() |
@@ -79,6 +81,14 @@ Distance check timer from ChronoManager
 ### bool can_interact( player: Player ) {#method-can-interact}
 
 Check if the player can interact with this loot
+
+### String get_block_reason( user: Entity ) {#method-get-block-reason}
+
+Someone else uses it now: the user is told who (a key and its values, PlayerScreens.tell)
+
+### Dictionary get_block_values( _user: Entity ) {#method-get-block-values}
+
+The values of the &#123;holes&#125; of the block reason (the reason is a key, translated on the screen of the one told: PlayerScreens.tell) *(from [Interaction](/advanced/entities/interactions/interaction))*
 
 ### void start_interaction( player: Player ) {#method-start-interaction}
 

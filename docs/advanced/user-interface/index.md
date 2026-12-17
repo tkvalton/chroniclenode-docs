@@ -41,7 +41,11 @@ ActionBarButton  ─ item_tooltip_requested ─►  ActionBarUI ─►  InGameUI
 
 ## Calls from the game into the interface
 
-Interactions and systems never reference scene nodes. They call a method of the UI manager (`open_vendor_panel`, `toggle_external_inventory`, `open_crafting_interface`, `show_readable_data`, `toggle_panel_number`...). The manager passes it to `current_ui` **only if `current_ui.has_method(...)`**. An interface scene without the method ignores the request, and a [custom interface](/basic/user-interface/in-game#changing-what-the-interface-does) adds its own methods.
+Interactions and systems never reference scene nodes, and never open a window themselves. They ask [`PlayerScreens`](/advanced/managers/managers/player-screens) (`system_hub.screens`) to open something **for a named player**: `open_for(player, PlayerScreens.VENDOR, {...})`, `open_inventory_for(player, bag, owner)`, `close_for(...)`. The window opens on the screen of the person that player belongs to: here when it is the one in control of this machine (or a companion they lead), otherwise the request goes to `PlayerScreens.forward`, the place a network fills in.
+
+On this screen the [UI manager](/advanced/managers/game-host/ui-manager) turns the request into a call on `current_ui` (`toggle_external_inventory`, `open_vendor_panel`, `open_crafting_interface`, `open_trainer_panel`, `toggle_conversation_panel`, `show_readable_panel`, `show_respawn_prompt`, a panel by name), **only if `current_ui.has_method(...)`**. An interface scene without the method ignores the request, and a [custom interface](/basic/user-interface/in-game#changing-what-the-interface-does) adds its own methods.
+
+Messages work the same way: `system_hub.screens.tell(player, Localization.key("{item} broke"), {"item": name})` (or `InstanceUtility.warn_player(player, key, values)`) sends a key and its values, and the screen that shows it translates the key in its own language. Write the key with `Localization.key("...")` so the Localization tab collects it.
 
 ## Windows
 

@@ -73,6 +73,7 @@ A full-screen root Control left at the default STOP swallows every world click. 
 | `void` | [open_crafting_interface](#method-open-crafting-interface)( `interaction: CraftingInteraction, player: Player, school: CraftSchoolDefinition` ) |
 | `void` | [close_crafting_interface](#method-close-crafting-interface)() |
 | `void` | [update_crafting_progress](#method-update-crafting-progress)( `job: CraftingJob` ) |
+| `bool` | [show_respawn_prompt](#method-show-respawn-prompt)( `player: Player, respawn_point: Marker3D` ) |
 | `void` | [hide_game_over_panel](#method-hide-game-over-panel)() |
 
 ## Constants
@@ -243,6 +244,10 @@ Close crafting panel
 ### void update_crafting_progress( job: CraftingJob ) {#method-update-crafting-progress}
 
 Update crafting progress
+
+### bool show_respawn_prompt( player: Player, respawn_point: Marker3D ) {#method-show-respawn-prompt}
+
+Offers the one in control of this screen to come back after a death (PartyManager asks through PlayerScreens.RESPAWN). False when this interface has no death panel
 
 ### void hide_game_over_panel() {#method-hide-game-over-panel}
 

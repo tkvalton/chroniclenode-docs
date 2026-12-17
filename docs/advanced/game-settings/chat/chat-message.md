@@ -16,6 +16,7 @@ One line of the message manager: the channel it was posted to, the text, and the
 | `String` | [text](#var-text) | `""` |
 | `Dictionary` | [data](#var-data) | `{}` |
 | `float` | [game_hours](#var-game-hours) | `0.0` |
+| `int` | [recipient](#var-recipient) | `0` |
 
 ## Methods
 
@@ -51,6 +52,10 @@ What the line was made from: ids and numbers (a viewer may use them: a toast sho
 ### float game_hours = 0.0 {#var-game-hours}
 
 The game time it was posted at (ChronoManager.total_game_hours)
+
+### int recipient = 0 {#var-recipient}
+
+Who the line is for: the unique id of the character it tells about ("You gain 50 experience."). Shown on the screen of the person that character belongs to (PlayerScreens). 0 = for everyone who shows the channel
 
 ## Method descriptions
 

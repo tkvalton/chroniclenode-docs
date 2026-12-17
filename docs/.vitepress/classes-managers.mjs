@@ -81,6 +81,11 @@ export const groups = [
         "file": "runtime_classes/system_managers/local_time_blend.gd"
       },
       {
+        "name": "PlayerScreens",
+        "base": "RefCounted",
+        "file": "runtime_classes/system_managers/player_screens.gd"
+      },
+      {
         "name": "SfxCache",
         "base": "RefCounted",
         "file": "runtime_classes/system_managers/sfx_cache.gd"

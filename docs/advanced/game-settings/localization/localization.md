@@ -46,6 +46,7 @@ translates), and code that saves at run time wraps the save in `Localization.sav
 | `String` | [text_of](#method-text-of)( `resource: Object, field: String, stored: String` ) *static* |
 | `Array[String]` | [list_of](#method-list-of)( `resource: Object, field: String, stored: Array[String]` ) *static* |
 | `String` | [text_for_key](#method-text-for-key)( `key: String, stored: String` ) *static* |
+| `String` | [key](#method-key)( `english: String` ) *static* |
 | `String` | [t](#method-t)( `english: String` ) *static* |
 | `String` | [t_n](#method-t-n)( `singular: String, plural: String, count: int` ) *static* |
 | `Array[String]` | [plural_categories](#method-plural-categories)( `code: String` ) *static* |
@@ -150,9 +151,13 @@ A list of texts in the active language (readable pages, combo step names): each 
 
 The text of a key in the active language, else `stored`. For a part that knows its own key.
 
+### String key( english: String ) {#method-key}
+
+A word or sentence of the toolkit's interface (or of your own code) in the active language: found by the English text itself. `Localization.t("Load Game")`. A text without a translation is returned as it is. Keep the holes (%s, %d, &#123;name&#125;) in the English text; the translator moves them. Marks a text as a key to translate later, on the screen that shows it (a message sent to a player: PlayerScreens.tell). Returns it as it is; the Localization tab collects it like Localization.t
+
 ### String t( english: String ) {#method-t}
 
-A word or sentence of the toolkit's interface (or of your own code) in the active language: found by the English text itself. `Localization.t("Load Game")`. A text without a translation is returned as it is. Keep the holes (%s, %d, &#123;name&#125;) in the English text; the translator moves them.
+*No description yet.*
 
 ### String t_n( singular: String, plural: String, count: int ) {#method-t-n}
 
