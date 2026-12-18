@@ -46,6 +46,7 @@ Not managers, but used the same way from anywhere: the [`Database`](/advanced/da
 |---|---|
 | [AudioManager](/advanced/managers/managers/audio-manager) | Centralized audio system managing music, ambience, and sound effects with pooled players and phased initialization for fast startup. |
 | [AudioPreload](/advanced/managers/managers/audio-preload) | Walks a world for every track it can need and gives their paths, so the AudioManager asks for them when the world loads (and the sources that start later find them ready). |
+| [CharacterMoves](/advanced/managers/managers/character-moves) | The one place that moves a character other than by its own walking (G7 of the multiplayer plan, N28): a teleport, a respawn, travel, a swap, an event that puts someone somewhere (`place`: a jump, which must not be smoothed), and the moves over time that something else drives (a dash, a leap, a charge, an orbit, a knockback, a ladder, a ride: `begin`, `step` each frame, `end`). |
 | [ChatCommands](/advanced/managers/managers/chat-commands) | What the player types in the chat box. |
 | [ChatListeners](/advanced/managers/managers/chat-listeners) | Turns what happens in the game into messages: it listens to the signals that exist already (a level up, an item received, a quest accepted ...) and posts a line to the right channel of the message manager, so no system has to know about the chat. |
 | [ChatManager](/advanced/managers/managers/chat-manager) | The **message manager**: everything the game wants to tell the player goes through here. |

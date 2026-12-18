@@ -41,6 +41,11 @@ export const groups = [
         "file": "runtime_classes/system_managers/audio_preload.gd"
       },
       {
+        "name": "CharacterMoves",
+        "base": "RefCounted",
+        "file": "runtime_classes/system_managers/character_moves.gd"
+      },
+      {
         "name": "ChatCommands",
         "base": "RefCounted",
         "file": "runtime_classes/system_managers/chat_commands.gd"
