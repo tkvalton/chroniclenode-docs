@@ -569,7 +569,7 @@ Plays a sound selection at a point of the world with its volume, pitch and varia
 
 ### bool play_sfx_selection_global( selection: SFXSelection, stream: AudioStream = null, sound_owner: Node = null ) {#method-play-sfx-selection-global}
 
-Plays a sound selection from nowhere (2D) with its volume, pitch and variation. `stream`: the file when it is already picked (else the selection picks one) `sound_owner`: the entity whose own sound this is (null = a sound of the world, which keeps no time)
+Plays a sound selection from nowhere (2D) with its volume, pitch and variation. `stream`: the file when it is already picked (else the selection picks one) `sound_owner`: the entity whose own sound this is (null = a sound of the world, which follows the world's time)
 
 ### bool play_voice_global( audio: AudioStream, volume_db: float = 0.0 ) {#method-play-voice-global}
 
@@ -589,7 +589,7 @@ Plays a voice line selection from a point of the world (3D, on the Voice bus) an
 
 ### bool play_sfx_global( audio: AudioStream, volume_db: float = 0.0, pitch_scale: float = 1.0, variation: SoundVariation = null, kind: String = "", list_key: String = "", sound_owner: Node = null ) {#method-play-sfx-global}
 
-Play SFX globally (2D). `variation`, `kind` and `list_key`: how the sound varies; none of them = exactly as asked `sound_owner`: the entity whose own sound this is (it follows the entity's local time); null = a sound of the world, which keeps no time
+Play SFX globally (2D). `variation`, `kind` and `list_key`: how the sound varies; none of them = exactly as asked `sound_owner`: the entity whose own sound this is (it follows the entity's local time); null = a sound of the world, which follows the world's time as the world's 3D sounds do (the interface sounds, an interface sound played here by its selection or by name, and play_voice_global keep none)
 
 ### void set_sound_owner( sound: AudioStreamPlayer3D, sound_owner: Node ) {#method-set-sound-owner}
 

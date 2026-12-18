@@ -153,7 +153,7 @@ The clocks a duration or a timer can count in
 
 ### enum Sounds {#enum-sounds}
 
-What the sounds of the world (the group EntitySFX: the 3D sounds of the pool, footsteps, AmbientSound) do under a request. Spoken lines (the Voice bus: voice lines, voice calls, barks) are never pitched; only a pause (Pause, or a factor of 0) pauses them (SfxPlayerPool.VOICE_BUS)
+What the sounds of the world (the group EntitySFX: the 3D sounds of the pool, footsteps, AmbientSound; and the 2D sounds of the pool) do under a request. Spoken lines (the Voice bus: voice lines, voice calls, barks) are never pitched; only a pause (Pause, or a factor of 0) pauses them (SfxPlayerPool.VOICE_BUS)
 
 - **FOLLOW** = `0` - Their pitch goes down with the scale (never below MIN_SOUND_PITCH); at 0 they pause
 - **KEEP** = `1` - Untouched (a hit-stop: the impact must sound)

@@ -62,6 +62,8 @@ Voice lines and dialogue, music, ambience, music albums and the [Dynamic Music](
 
 When the game's time scale changes, the sounds of the world go lower or higher with it and come back to the pitch they play with, varied or not.
 
+That counts for the sounds heard from nowhere too (Play SFX Global): in slow motion they go lower, never below half their pitch, and the pause menu pauses them until it closes. Interface sounds never do, also one that Play SFX Global plays.
+
 Spoken lines never do: voice lines, and an entity's [voice](/basic/audio/entity-voices) calls and barks (everything on the **Voice** bus) keep the pitch they play with in slow motion, under a Time Dilation and when their speaker is stopped. The pause menu still pauses them.
 
 ## Write your own variation
