@@ -36,6 +36,15 @@ Two places to extend (multiplayer audit, section 7): `check` looks at every requ
 | `String` | [interact](#method-interact)( `player: Entity, thing: Variant` ) |
 | `bool` | [is_in_reach](#method-is-in-reach)( `player: Entity, thing: Variant` ) *static* |
 | `String` | [take_item](#method-take-item)( `player: Entity, pile: InventoryComponent, item: ItemInstance, quantity: int = -1, source: Variant = null` ) |
+| `String` | [move_item](#method-move-item)( `player: Entity, item: ItemInstance, to_slot: InventorySlotInstance, quantity: int = -1, from_slot_seen: InventorySlotInstance = null` ) |
+| `String` | [equip_to_slot](#method-equip-to-slot)( `player: Entity, item: ItemInstance, slot: EquipmentSlotInstance, wearer: Entity = null` ) |
+| `String` | [unequip_to](#method-unequip-to)( `player: Entity, slot: EquipmentSlotInstance, to_slot: InventorySlotInstance = null, wearer: Entity = null` ) |
+| `String` | [drop_item](#method-drop-item)( `player: Entity, item: ItemInstance, quantity: int = -1` ) |
+| `String` | [socket](#method-socket)( `player: Entity, gem: ItemInstance, gear: ItemInstance, socket_index: int` ) |
+| `String` | [unsocket](#method-unsocket)( `player: Entity, gear: ItemInstance, socket_index: int` ) |
+| `String` | [enchant](#method-enchant)( `player: Entity, scroll: ItemInstance, target: ItemInstance` ) |
+| `bool` | [may_use_bag](#method-may-use-bag)( `player: Entity, bag: InventoryComponent` ) |
+| `InventorySlotInstance` | [find_item_slot](#method-find-item-slot)( `player: Entity, item: ItemInstance` ) |
 | `Dictionary` | [buy](#method-buy)( `player: Entity, vendor: VendorInventoryComponent, item_id: int, quantity: int` ) |
 | `Dictionary` | [sell](#method-sell)( `player: Entity, vendor: VendorInventoryComponent, item: ItemInstance, quantity: int` ) |
 | `Dictionary` | [repair](#method-repair)( `player: Entity, vendor: VendorInventoryComponent, item: ItemInstance = null` ) |
@@ -73,6 +82,13 @@ A request ran (the system's own function may still have said no: its result is g
 - `StringName` **CRAFT** = `&"craft"` - &#123;"station": CraftingInteraction, "recipe": CraftingRecipeDefinition, "quantity": int&#125;
 - `StringName` **UNLOCK_NODE** = `&"unlock_node"` - &#123;"tree": SkillTreeInstance, "node_id": int, "choice": int&#125;
 - `StringName` **REFUND_NODE** = `&"refund_node"` - &#123;"tree": SkillTreeInstance, "node_id": int, "full": bool&#125;
+- `StringName` **MOVE_ITEM** = `&"move_item"` - &#123;"item", "to_slot": InventorySlotInstance, "quantity": int, "from_slot": the slot the window took it from&#125;
+- `StringName` **EQUIP_TO_SLOT** = `&"equip_to_slot"` - &#123;"item", "slot": EquipmentSlotInstance, "wearer": Entity&#125;
+- `StringName` **UNEQUIP_TO** = `&"unequip_to"` - &#123;"slot": EquipmentSlotInstance, "to_slot": InventorySlotInstance or null, "wearer"&#125;
+- `StringName` **DROP_ITEM** = `&"drop_item"` - &#123;"item", "quantity": int&#125;: on the ground in front of the player
+- `StringName` **SOCKET** = `&"socket"` - &#123;"gem", "gear", "socket_index": int&#125;
+- `StringName` **UNSOCKET** = `&"unsocket"` - &#123;"gear", "socket_index": int&#125;
+- `StringName` **ENCHANT** = `&"enchant"` - &#123;"scroll", "target": ItemInstance&#125;
 - `StringName` **ANSWER** = `&"answer"` - &#123;"conversation": ConversationInstance, "step": one of the steps below, "response", "quest", "interaction"&#125;
 - `StringName` **RESPONSE** = `&"response"` - The steps of a conversation a player can take (ANSWER)
 - `StringName` **HAND_IN** = `&"hand_in"` - start handing in a quest ("quest")
@@ -147,6 +163,42 @@ Is the thing close enough for the player to use: the interact key found it, or t
 ### String take_item( player: Entity, pile: InventoryComponent, item: ItemInstance, quantity: int = -1, source: Variant = null ) {#method-take-item}
 
 The player takes an item (all of `quantity`, or what fits) from a pile that is open to them: a corpse, a chest, a bag. The item must still be in the pile (another player may have taken it: N41), and nobody else may be using the pile (`source`: what the pile belongs to, the corpse or the chest; the pile's owner when not given). It leaves the pile before it goes into the bag, and goes back if the bag refuses it. "" = it was taken (or the part that fits)
+
+### String move_item( player: Entity, item: ItemInstance, to_slot: InventorySlotInstance, quantity: int = -1, from_slot_seen: InventorySlotInstance = null ) {#method-move-item}
+
+The player moves an item (all of it, or `quantity` of a stack) to a slot of a bag: within a bag, between the bags of the party, or out of a pile that is open to them (a corpse, a chest: then it is `take_item`). Onto the same item it joins the stack, onto another it swaps (a whole stack only). `from_slot`: the slot the window took the item from (it tells a pile from the party's bags). "" = it moved
+
+### String equip_to_slot( player: Entity, item: ItemInstance, slot: EquipmentSlotInstance, wearer: Entity = null ) {#method-equip-to-slot}
+
+The player puts a piece on, in one slot of a character: their own, or a member of the party they may dress. The piece comes from a bag of the party or from another slot of that character (it moves). What the slot held goes into the bag. "" = it is worn
+
+### String unequip_to( player: Entity, slot: EquipmentSlotInstance, to_slot: InventorySlotInstance = null, wearer: Entity = null ) {#method-unequip-to}
+
+The player takes off what a slot of a character holds, into a slot of a bag (or anywhere in the bag with no slot). Onto a piece that fits the slot, the two swap. "" = it is off and in the bag
+
+### String drop_item( player: Entity, item: ItemInstance, quantity: int = -1 ) {#method-drop-item}
+
+The player drops an item of their bag (all of it or `quantity`), or a piece they wear, on the ground in front of them. "" = it lies there
+
+### String socket( player: Entity, gem: ItemInstance, gear: ItemInstance, socket_index: int ) {#method-socket}
+
+The player puts one gem of their bag in a free socket of a piece of the party (worn or in a bag). "" = it is in the socket
+
+### String unsocket( player: Entity, gear: ItemInstance, socket_index: int ) {#method-unsocket}
+
+The player takes the gem out of a socket of a piece of the party, into their bag. "" = it is in the bag
+
+### String enchant( player: Entity, scroll: ItemInstance, target: ItemInstance ) {#method-enchant}
+
+The player uses an enchant scroll of their bag on a piece of the party (worn or in a bag). "" = it is enchanted
+
+### bool may_use_bag( player: Entity, bag: InventoryComponent ) {#method-may-use-bag}
+
+The bags the player may move items in: their own, and the bags of the members of their party (BG3: the party shares its things)
+
+### InventorySlotInstance find_item_slot( player: Entity, item: ItemInstance ) {#method-find-item-slot}
+
+The slot of a bag of the party that holds the item, or null
 
 ### Dictionary buy( player: Entity, vendor: VendorInventoryComponent, item_id: int, quantity: int ) {#method-buy}
 
