@@ -279,7 +279,7 @@ A viewpoint is used **once**: it is then drawn as *cleared* on the map.
 
 ### Saving
 
-What the player knows (zones, markers, the map fog of each world) is saved with the game, under the world container. A new game knows nothing. With **account wide** on it is also written to `user://map_discovery.json` (with every save, when a world unloads, and a few seconds after a change); a new character starts with what the account knows, and a loaded character gets what other characters found since. Experience is given when the party finds a place, never again when a game is loaded.
+What the player knows (zones, markers, the map fog of each world) is saved with the game, under the world container. A new game knows nothing. With **account wide** on it is also written to `user://map_discovery.json` (with every save, when a world unloads, and a few seconds after a change); a new character starts with what the account knows, and a loaded character gets what other characters found since. Each game also keeps what it found itself, with the character: a place the account knows but this game never found shows on the map, and gives its experience and the "Discovered" message once when the party gets there. So a load does not cost a reward: a place found after the save that was loaded gives it again. Experience is given once per game, never for what the game had already found.
 
 ### What it costs
 
