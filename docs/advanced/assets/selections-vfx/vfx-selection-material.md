@@ -18,7 +18,7 @@ Material VFX selection - material overrides for entities
 | `float` | [fade_in](#prop-fade-in) | `0.4` |
 | `float` | [fade_out](#prop-fade-out) | `0.4` |
 | `VFXFade.Style` | [fade_style](#prop-fade-style) | `VFXFade.Style.DISSOLVE` |
-| `Color` | [eye_color](#prop-eye-color) | `Color(0.35, 0.8, 1.0)` |
+| `Color` | [eye_color](#prop-eye-color) | `MATERIAL_EYE_COLOR` |
 | `float` | [eye_glow_intensity](#prop-eye-glow-intensity) | `4.0` |
 | `String` | [target_material_slot](#prop-target-material-slot) | `"body"` |
 
@@ -27,6 +27,8 @@ Material VFX selection - material overrides for entities
 | | |
 |---|---|
 | `bool` | [is_eye_material](#method-is-eye-material)( `material: Material` ) *static* |
+| `Color` | [material_eye_color](#method-material-eye-color)( `material: Material` ) *static* |
+| `bool` | [uses_material_eye_color](#method-uses-material-eye-color)() |
 | `void` | [apply_eye_settings](#method-apply-eye-settings)( `material: Material` ) |
 | `Array[VFX]` | [spawn_vfx](#method-spawn-vfx)( `vfx_manager: VFXManager, target: Variant = null, originator: Variant = null, timer: Timer = null` ) |
 | `Variant` | [prepare_target_for_vfx_type](#method-prepare-target-for-vfx-type)( `target: Variant, originator: Variant = null` ) |
@@ -57,6 +59,10 @@ The options of material blend mode: replace, overlay, additive, multiply.
 - **REPLACE** = `0`
 - **OVERLAY** = `1`
 - **ADDITIVE** = `2`
+
+## Constants
+
+- `Color` **MATERIAL_EYE_COLOR** = `Color(1.0, 1.0, 1.0, 0.0)` - "The eye material's own colour": the eye colour of a selection that has not picked one (no alpha)
 
 ## Property descriptions
 
@@ -92,9 +98,9 @@ How long the material takes to go when it ends (its time is up, the effect ends,
 
 How it comes and goes: Fade (it gets fainter) or Dissolve (it spreads over the body in patches, and breaks up the same way)
 
-### Color eye_color = Color(0.35, 0.8, 1.0) {#prop-eye-color}
+### Color eye_color = MATERIAL_EYE_COLOR {#prop-eye-color}
 
-EYE GLOW (2026-11-16): the colour and the brightness of an eye glow material (one with eye_color and glow_intensity, fx_mat_eye), set on this selection's own copy; other materials ignore them
+EYE GLOW (2026-11-16): the colour and the brightness of an eye glow material (one with eye_color and glow_intensity, fx_mat_eye), set on this selection's own copy; other materials ignore them. The colour is the material's own until one is picked (2026-12-18; before, every selection set light blue (0.35, 0.8, 1.0), whatever the material's colour): MATERIAL_EYE_COLOR leaves the copy's colour as it is. A colour picked before then was saved, so it stays.
 
 ### float eye_glow_intensity = 4.0 {#prop-eye-glow-intensity}
 
@@ -110,9 +116,17 @@ Keep the old target_material_slot for existing content
 
 True when the material is an eye glow (it has the eye colour and glow settings)
 
+### Color material_eye_color( material: Material ) {#method-material-eye-color}
+
+The eye colour an eye glow material draws in: its own setting, or its shader's default when it sets none
+
+### bool uses_material_eye_color() {#method-uses-material-eye-color}
+
+True when this selection keeps the eye material's own colour (it has picked none)
+
 ### void apply_eye_settings( material: Material ) {#method-apply-eye-settings}
 
-Puts this selection's eye colour and glow on a material (its own copy) when it is an eye glow
+Puts this selection's eye colour (when it picked one) and glow on a material (its own copy) when it is an eye glow
 
 ### Array[VFX] spawn_vfx( vfx_manager: VFXManager, target: Variant = null, originator: Variant = null, timer: Timer = null ) {#method-spawn-vfx}
 

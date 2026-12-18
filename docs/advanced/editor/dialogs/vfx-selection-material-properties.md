@@ -25,6 +25,7 @@ Property panel for Material VFX selections
 | `HBoxContainer` | [eye_row](#var-eye-row) |  |
 | `ColorPickerButton` | [eye_color_button](#var-eye-color-button) |  |
 | `SpinBox` | [eye_glow_spin](#var-eye-glow-spin) |  |
+| `Button` | [eye_reset_button](#var-eye-reset-button) |  |
 
 ## Methods
 
@@ -93,6 +94,10 @@ The eye glow's colour and brightness (an eye glow material only)
 ### SpinBox eye_glow_spin {#var-eye-glow-spin}
 
 *No description yet.*
+
+### Button eye_reset_button {#var-eye-reset-button}
+
+Back to the eye material's own colour (shown once a colour is picked)
 
 ## Method descriptions
 
