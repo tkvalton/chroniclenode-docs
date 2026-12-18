@@ -180,6 +180,8 @@ Configuration for gameplay rules and mechanics
 | `bool` | [allow_save_during_combat](#prop-allow-save-during-combat) | `false` |
 | `int` | [max_save_slots](#prop-max-save-slots) | `10` |
 | `bool` | [quick_save_enabled](#prop-quick-save-enabled) | `false` |
+| `bool` | [save_pictures](#prop-save-pictures) | `false` |
+| `int` | [save_picture_width](#prop-save-picture-width) | `320` |
 | `bool` | [save_on_area_transition](#prop-save-on-area-transition) | `true` |
 | `bool` | [autosave_on_close](#prop-autosave-on-close) | `true` |
 | `int` | [autosaves_kept](#prop-autosaves-kept) | `3` |
@@ -1336,6 +1338,14 @@ How many saves of their own the player can keep for each character (0 = no limit
 ### bool quick_save_enabled = false {#prop-quick-save-enabled}
 
 Quick save and quick load with a key (the input actions quick_save and quick_load; F5 and F9 when the project has no such actions). One quick save per character, saved over each time. It follows the rules of the player's saves (Allow Manual Save, Allow Save During Combat)
+
+### bool save_pictures = false {#prop-save-pictures}
+
+Each save keeps a small picture of the game (the save menu shows it). A picture of a save made from the menu is the game as it was when the menu opened
+
+### int save_picture_width = 320 {#prop-save-picture-width}
+
+How wide the picture of a save is, in pixels (its height follows the shape of the window)
 
 *Autosaves*
 

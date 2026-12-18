@@ -14,17 +14,31 @@ Saved (the "world_changes" section of the world part):
 - `look`: the sky and the environment of the event layer, with the seconds a held one still holds (LookLayers.to_save_data)
 - `sun`: a sun setup an event set (one that is not the world's own)
 - `sound`: the music and ambience an event plays, and the state and intensity of the Dynamic Music (AudioManager.event_sound_to_save_data)
+- `screen`: the screen looks events put on, with the time a held one still holds (CameraLook.event_looks_to_save_data)
+- `ground`: how wet and covered the ground is, what an event holds it at, and a tint an event gave (TerrainWeatherDriver.to_save_data)
+- `vfx`: the looping effects events made at a place that are still there (Create VFX with a loop: note_event_vfx)
+- `time_config`: a Time config an event set (one that is not the world's own; the clock itself is saved by the ChronoManager)
 
-They are of the world the party is in: the next world starts without them, as in play. Not saved (yet): a screen look, the levels an event holds on the ground, looping effects an event made, a time slowdown an event holds (the Time session's), the active Time config (S20).
+They are of the world the party is in: the next world starts without them, as in play. A time slowdown an event holds is saved by the time scale (TimeScale.to_save_data).
 
 ## Methods
 
 | | |
 |---|---|
+| `void` | [note_event_vfx](#method-note-event-vfx)( `selection: VFXSelection, position: Vector3, nodes: Array` ) *static* |
+| `void` | [forget_event_vfx](#method-forget-event-vfx)() *static* |
 | `Dictionary` | [save](#method-save)( `system_hub: GameHost.SystemHub` ) *static* |
 | `void` | [restore](#method-restore)( `system_hub: GameHost.SystemHub, data: Dictionary` ) *static* |
 
 ## Method descriptions
+
+### void note_event_vfx( selection: VFXSelection, position: Vector3, nodes: Array ) {#method-note-event-vfx}
+
+An event made an effect at a place (CreateVFXAction): a loop that is still there when the game is saved is made again after a load
+
+### void forget_event_vfx() {#method-forget-event-vfx}
+
+Forgets the effects events made (a new game, a world that unloads take them away)
 
 ### Dictionary save( system_hub: GameHost.SystemHub ) {#method-save}
 

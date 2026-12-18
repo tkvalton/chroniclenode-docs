@@ -39,6 +39,10 @@ One saved game in the list of the load menu: its name and details, with colors f
 
 Emitted when the button is clicked.
 
+## Constants
+
+- `float` **PICTURE_HEIGHT** = `54.0` - How tall a picture made by the button is, in pixels
+
 ## Property descriptions
 
 ### Color unselected_background_colour {#prop-unselected-background-colour}

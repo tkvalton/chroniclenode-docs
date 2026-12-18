@@ -21,8 +21,12 @@ What the player's camera does besides following: the LOOK of the screen (tint, v
 |---|---|
 | `void` | [attach](#method-attach)( `p_camera: Camera3D` ) |
 | `void` | [set_layer](#method-set-layer)( `key: Variant, look: ScreenLook, priority: int = 0, fade_in: float = 0.3, essential: bool = false` ) |
+| `void` | [hold_layer](#method-hold-layer)( `key: Variant, seconds: float, fade_out: float = 0.3` ) |
 | `void` | [clear_layer](#method-clear-layer)( `key: Variant, fade_out: float = 0.3` ) |
 | `bool` | [has_layer](#method-has-layer)( `key: Variant` ) |
+| `Dictionary` | [event_looks_to_save_data](#method-event-looks-to-save-data)() |
+| `void` | [event_looks_from_save_data](#method-event-looks-from-save-data)( `data: Dictionary` ) |
+| `void` | [clear_event_looks](#method-clear-event-looks)() |
 | `ScreenLook` | [get_combined](#method-get-combined)() |
 | `void` | [shake](#method-shake)( `amount: float, duration: float = 0.5, source: Variant = null, radius: float = 0.0` ) |
 | `void` | [set_continuous_shake](#method-set-continuous-shake)( `key: Variant, amount: float` ) |
@@ -47,6 +51,7 @@ What the player's camera does besides following: the LOOK of the screen (tint, v
 - `float` **SHAKE_OFFSET** = `0.15` - How far a full shake moves the picture sideways and up (metres at the camera) and rolls it (degrees), and how fast the noise moves
 - `float` **SHAKE_ROLL** = `3.0`
 - `float` **SHAKE_SPEED** = `25.0`
+- `String` **EVENT_PREFIX** = `"event_"` - The prefix of the keys of the layers events put on (ScreenLookAction)
 
 ## Variable descriptions
 
@@ -76,6 +81,10 @@ Points it at the camera (the field of view it finds is the base)
 
 Puts a look on the screen under a key (the same key again replaces the look of that layer). `fade_in` is the seconds it takes to come to full strength, `essential` keeps it when the player turned the screen effects off
 
+### void hold_layer( key: Variant, seconds: float, fade_out: float = 0.3 ) {#method-hold-layer}
+
+A layer goes by itself after `seconds` (in the time the looks run on), fading out over `fade_out` seconds. An event's look that has a time to hold uses it; a save keeps the time left
+
 ### void clear_layer( key: Variant, fade_out: float = 0.3 ) {#method-clear-layer}
 
 Takes a layer off, fading it out over `fade_out` seconds
@@ -83,6 +92,18 @@ Takes a layer off, fading it out over `fade_out` seconds
 ### bool has_layer( key: Variant ) {#method-has-layer}
 
 *No description yet.*
+
+### Dictionary event_looks_to_save_data() {#method-event-looks-to-save-data}
+
+The looks events put on the screen and that are still there, for a save: &#123;key: &#123;the look's numbers, "hold_left", "hold_fade"&#125;&#125;. Empty when there is none
+
+### void event_looks_from_save_data( data: Dictionary ) {#method-event-looks-from-save-data}
+
+Puts the looks of a save back at once (event_looks_to_save_data), each with the time it still held
+
+### void clear_event_looks() {#method-clear-event-looks}
+
+Takes every look events put on off at once (a new game)
 
 ### ScreenLook get_combined() {#method-get-combined}
 

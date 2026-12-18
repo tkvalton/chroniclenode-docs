@@ -19,6 +19,9 @@ To keep saves somewhere else (the database of a server), make a class that exten
 | `Dictionary` | [load_save](#method-load-save)( `save_name: String, from_backup: bool = false` ) |
 | `Error` | [store_save](#method-store-save)( `save_name: String, data: Dictionary, is_good: Callable = Callable()` ) |
 | `bool` | [delete_save](#method-delete-save)( `save_name: String` ) |
+| `Error` | [store_picture](#method-store-picture)( `save_name: String, jpeg: PackedByteArray` ) |
+| `Image` | [load_picture](#method-load-picture)( `save_name: String` ) |
+| `void` | [delete_picture](#method-delete-picture)( `save_name: String` ) |
 | `Dictionary` | [load_header](#method-load-header)( `save_name: String` ) |
 | `int` | [get_saved_time](#method-get-saved-time)( `save_name: String` ) |
 | `Dictionary` | [load_world](#method-load-world)( `save_name: String` ) |
@@ -34,6 +37,7 @@ To keep saves somewhere else (the database of a server), make a class that exten
 
 ## Constants
 
+- `String` **PICTURE_EXTENSION** = `".jpg"` - The file ending of the picture of a save: &lt;name&gt;.jpg beside &lt;name&gt;.json
 - `String` **ACCOUNT_FILE_NAME** = `"account.data"` - The file of the account data in the save folder (not a .json, so it is not listed as a save)
 - `String` **WRAPPER_KEY** = `"chroniclenode_save"` - A file written with Gameplay Config &gt; Saving &gt; Save Compressed or Save Checked is a small JSON wrapper with this key: &#123;"chroniclenode_save": 1, "compressed": true/false, "size": the bytes of the save's JSON, "body": the save's JSON, or its bytes compressed (Zstandard) as Base64, "check": the check value of the body&#125;. A file without it is the save's JSON as it is. Both kinds load, whatever the settings are now; only Save Checked refuses a file with no (or a wrong) check value
 
@@ -58,6 +62,18 @@ Keeps a whole save under a name. OK, or the error: then the save that was there 
 ### bool delete_save( save_name: String ) {#method-delete-save}
 
 Removes a save (its backup copy goes with it). False when there was none or it could not be removed
+
+### Error store_picture( save_name: String, jpeg: PackedByteArray ) {#method-store-picture}
+
+Keeps the picture of a save (a JPEG). OK, or the error. A storage of its own can keep it anywhere, or not at all
+
+### Image load_picture( save_name: String ) {#method-load-picture}
+
+The picture of a save, or null when it has none
+
+### void delete_picture( save_name: String ) {#method-delete-picture}
+
+Removes the picture of a save (a save that is deleted, or saved over with pictures off)
 
 ### Dictionary load_header( save_name: String ) {#method-load-header}
 

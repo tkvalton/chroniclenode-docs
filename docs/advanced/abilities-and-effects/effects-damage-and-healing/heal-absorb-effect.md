@@ -20,6 +20,7 @@ It is the opposite of a shield (a shield soaks damage). Use it for a curse that 
 
 | | |
 |---|---|
+| `void` | [restore_after_load](#method-restore-after-load)( `effect_instance: EffectInstance` ) |
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
 | `String` | [get_effect_description](#method-get-effect-description)() |
@@ -34,6 +35,10 @@ It is the opposite of a shield (a shield soaks damage). Use it for a curse that 
 How much healing the effect soaks up before it is used up
 
 ## Method descriptions
+
+### void restore_after_load( effect_instance: EffectInstance ) {#method-restore-after-load}
+
+After a load the absorb soaks what was left of it when the game was saved, not a full one
 
 ### void specific_effect_logic( effect_instance: EffectInstance ) {#method-specific-effect-logic}
 

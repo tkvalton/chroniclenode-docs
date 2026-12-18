@@ -45,8 +45,6 @@ Runtime instance of a targeting strategy that references a TargetStrategyDefinit
 | `void` | [clear_multi_points](#method-clear-multi-points)() |
 | `bool` | [requires_targeting_input](#method-requires-targeting-input)() |
 | `bool` | [has_auto_targeting](#method-has-auto-targeting)() |
-| `Dictionary` | [to_save_data](#method-to-save-data)() |
-| `void` | [from_save_data](#method-from-save-data)( `save_data: Dictionary` ) |
 | `void` | [reset](#method-reset)() |
 
 ## Variable descriptions
@@ -172,14 +170,6 @@ Check if this strategy requires manual targeting input
 ### bool has_auto_targeting() {#method-has-auto-targeting}
 
 Check if this strategy has auto-targeting capability
-
-### Dictionary to_save_data() {#method-to-save-data}
-
-Save runtime state to dictionary
-
-### void from_save_data( save_data: Dictionary ) {#method-from-save-data}
-
-Load runtime state from dictionary
 
 ### void reset() {#method-reset}
 

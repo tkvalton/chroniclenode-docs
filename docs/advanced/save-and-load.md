@@ -29,7 +29,7 @@ One file, in three parts. Each part has a version number of its own:
     "crafting_manager": { the crafting of the party },
     "skill_holders":    [ skill trees and points of the professions and factions of the party ],
     "random_styles":    { bad-luck streaks of placed NPCs and of no one in particular, by holder and user },
-    "world_changes":    { what events set in the world the party is in: weather, event sky and environment, a sun, event sound },
+    "world_changes":    { what events set in the world the party is in: weather, event sky and environment, a sun, event sound, screen looks, the ground, looping effects, a Time config },
     "time_scale":       { "requests": [ the slow motion events asked for, with the time it has left ] },
     "play_seconds":     7500
   },
@@ -110,7 +110,7 @@ Loading is split into phases because objects depend on each other: NPCs need pla
 | **5. Players' state** | same | `Player.from_save_data` for each member, from the part of its id with its place put back: now every possible originator and target exists |
 | **6. The rest** | same | `CombatManager.load_data` (needs all originators), `EventManager.from_save_data` (which first resets everything to a new game and then puts the save on top), `CraftingManager.from_save_data` and the skill holders, put together from the world part and the characters' parts. A holder's trees give their rewards to their own character (the one in control for the party's holder). Then each member's action bar is settled (`Player.settle_action_bar_after_load`): a slot whose ability a tree gave back has it again, one whose ability did not come back is empty, and an item slot holds the item as it is in the bag now (with the party's shared bag every member puts the bag back in turn). Last, what events set in the world comes back at once (`WorldChanges.restore`, see below) |
 
-`SaveLoadUtil.load_game` runs all six in one call. It is the older path and the Transition Manager uses the split version.
+The Transition Manager runs them in this order; there is no call that loads a save in one go outside of it.
 
 ### What events changed in the world
 
@@ -120,8 +120,12 @@ An event runs its steps once: a step it already did does not run again after a l
 - `look`: the sky and the environment of the event layer, and for each the seconds a held one still holds (`LookLayers.to_save_data`)
 - `sun`: a sun setup an event set, when it is not the world's own
 - `sound`: the music and ambience an event plays (the event layer of [`SoundLayers`](/advanced/managers/managers/sound-layers)), and the state and intensity of the Dynamic Music that plays ([`AudioManager.event_sound_to_save_data`](/advanced/managers/managers/audio-manager))
+- `screen`: the screen looks events put on (Screen Look), with the time a held one still holds ([`CameraLook.event_looks_to_save_data`](/advanced/game-settings/camera-and-controller/camera-look))
+- `ground`: how wet and covered the ground is, the levels an event holds it at, and a tint an event gave it (`TerrainWeatherDriver.to_save_data`)
+- `vfx`: the looping effects Create VFX made at a place that are still there; they are made again after the load
+- `time_config`: a Time config an event set (Set Time Config), when it is not the world's own. The hour comes from the clock of the save, not from the config's start
 
-They belong to the world the party is in: a new game and the next world start without them, as in play. A config made in the editor is saved by its file, one made in code by its values ([`SaveValues.encode_resource`](/advanced/managers/utilities/save-values)). Not kept yet: a screen look, ground levels an event holds, and looping effects an event made.
+They belong to the world the party is in: a new game and the next world start without them, as in play. A config made in the editor is saved by its file, one made in code by its values ([`SaveValues.encode_resource`](/advanced/managers/utilities/save-values)).
 
 The slow motion events asked for (Time Scale actions) is kept in its own section of the world part, `time_scale` ([`TimeScale.to_save_data`](/advanced/managers/managers/time-scale)): each request of an event with the time it has left, or lasting until it is released. A load puts it back before the events go on, so a Time Scale action that waited for its slow motion to end waits on the one put back. The other requests (the menu, effects, hit-stops) are not saved: they ask again.
 
@@ -143,6 +147,8 @@ The *Saving* tab of the Gameplay Config decides what the player may save, when t
 | `autosave_on_close` | Autosave when the window is closed during a game (on) |
 | `autosaves_kept` | How many autosaves each character keeps (3): a new one takes the place of the oldest |
 | `quick_save_enabled` | Quick save and quick load with a key (off) |
+| `save_pictures` | Each save keeps a small picture of the game, shown in the save menu (off). See [below](#pictures-of-saves) |
+| `save_picture_width` | How wide that picture is, in pixels (320); its height follows the window |
 | `save_compressed` | The files are written compressed (off): much smaller, not readable as text. See [below](#compressed-and-checked-files) |
 | `save_checked` | The files carry a check value, and a save changed outside the game is refused (off) |
 | `save_check_key` | The secret text of the check value (empty: one made from the project's name) |
@@ -162,6 +168,10 @@ With `quick_save_enabled`, the input actions `quick_save` and `quick_load` (F5 a
 ### The save menu
 
 The save menu (`SaveLoadMenu`) shows the saves grouped by the character they are of (the header's `character`), the character played now first, newest first, each with its details (character, level, place, play time) and the time in the player's own time. Save asks before saving over a save, and a new name is checked (`SaveLoadUtil.check_save_name`: no signs of a path, no `..`, not the name of an autosave, 60 letters at most). Delete asks first. A scene of your own can have a Button `%DeleteButton` and a ConfirmationDialog `%QuestionDialog`; without them the menu makes them.
+
+### Pictures of saves
+
+With `save_pictures` on, each save keeps a small JPEG of the game, `<name>.jpg` beside `<name>.json` in the save folder, and its row in the menu shows it before the name (a TextureRect `%PictureRect` of your row scene, else one the row makes). A save made from the menu shows the game as it was when the menu opened (the in-game interface calls `SaveLoadUtil.remember_picture()`), not the menu itself; an autosave and a quick save show the game when they were made. A save written with it off, or deleted, loses its picture. A storage of your own keeps pictures where it wants by overriding `store_picture`, `load_picture` and `delete_picture` of [`SaveStorage`](/advanced/managers/save-and-load/save-storage).
 
 ## Compressed and checked files
 

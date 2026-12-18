@@ -82,8 +82,8 @@ ObjectRegistry - manages all NPCs, Interactables, Trigger areas, and special Enc
 | `NPC` | [spawn_npc](#method-spawn-npc)( `entity_id: int, position: Vector3, level: int = 0` ) |
 | `Pet` | [spawn_pet](#method-spawn-pet)( `entity_id: int, summoner: Entity, position: Vector3` ) |
 | `InteractableObject` | [spawn_interactable](#method-spawn-interactable)( `interactable_id: int, position: Vector3, summoner: Entity = null` ) |
-| `Entity` | [spawn_dynamic_entity](#method-spawn-dynamic-entity)( `definition: EntityDefinition, position: Vector3, summoner: Entity = null` ) |
-| `InteractableObject` | [spawn_dynamic_interactable](#method-spawn-dynamic-interactable)( `definition: InteractableDefinition, position: Vector3, summoner: Entity = null` ) |
+| `Entity` | [spawn_dynamic_entity](#method-spawn-dynamic-entity)( `definition: EntityDefinition, position: Vector3, summoner: Entity = null, saved_spawn_id: int = 0` ) |
+| `InteractableObject` | [spawn_dynamic_interactable](#method-spawn-dynamic-interactable)( `definition: InteractableDefinition, position: Vector3, summoner: Entity = null, saved_spawn_id: int = 0` ) |
 | `DroppedItem` | [spawn_dropped_item](#method-spawn-dropped-item)( `instance: ItemInstance, position: Vector3, launch: bool = true, velocity: Vector3 = Vector3.ZERO` ) |
 | `DroppedItem` | [spawn_dropped_currency](#method-spawn-dropped-currency)( `currency_id: int, amount: int, position: Vector3, launch: bool = true` ) |
 | `void` | [register_dropped_item](#method-register-dropped-item)( `dropped: DroppedItem, launch: bool = false, velocity: Vector3 = Vector3.ZERO, restoring: bool = false` ) |
@@ -390,11 +390,11 @@ Spawn Pet (temporary, no UniqueEntityData)
 
 Spawn interactable at specified position
 
-### Entity spawn_dynamic_entity( definition: EntityDefinition, position: Vector3, summoner: Entity = null ) {#method-spawn-dynamic-entity}
+### Entity spawn_dynamic_entity( definition: EntityDefinition, position: Vector3, summoner: Entity = null, saved_spawn_id: int = 0 ) {#method-spawn-dynamic-entity}
 
 Spawn dynamic entity (for save/load restoration of dynamic NPCs) This spawns an entity without UniqueEntityData (dynamic entity)
 
-### InteractableObject spawn_dynamic_interactable( definition: InteractableDefinition, position: Vector3, summoner: Entity = null ) {#method-spawn-dynamic-interactable}
+### InteractableObject spawn_dynamic_interactable( definition: InteractableDefinition, position: Vector3, summoner: Entity = null, saved_spawn_id: int = 0 ) {#method-spawn-dynamic-interactable}
 
 Spawn dynamic interactable (for save/load restoration of dynamic interactables) This spawns an interactable without UniqueInteractableData (dynamic interactable)
 

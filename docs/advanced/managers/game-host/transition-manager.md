@@ -78,9 +78,8 @@ The steps of loading a game, in order (core systems, world, party, NPCs, systems
 - **SETUP_NPCS** = `4`
 - **SETUP_GAME_SYSTEMS** = `5`
 - **START_AUDIO** = `6`
-- **LOAD_SAVED_GAME** = `7`
-- **CREATE_PLAYERS_FROM_SAVE** = `8`
-- **RESTORE_SAVED_STATE** = `9`
+- **CREATE_PLAYERS_FROM_SAVE** = `7`
+- **RESTORE_SAVED_STATE** = `8`
 
 ## Constants
 

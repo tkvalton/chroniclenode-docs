@@ -17,8 +17,11 @@ SaveLoadUtil - Manages saving and loading game state Coordinates with SystemHub 
 | | |
 |---|---|
 | `bool` | [save_game](#method-save-game)( `system_hub: GameHost.SystemHub, save_file_name: String` ) *static* |
+| `Image` | [take_picture](#method-take-picture)( `width: int = 320` ) *static* |
+| `Image` | [picture_of](#method-picture-of)( `image: Image, width: int = 320` ) *static* |
+| `void` | [remember_picture](#method-remember-picture)() *static* |
+| `Image` | [read_picture](#method-read-picture)( `save_file_name: String` ) *static* |
 | `Error` | [write_text_safely](#method-write-text-safely)( `path: String, text: String, is_good: Callable = Callable()` ) *static* |
-| `bool` | [load_game](#method-load-game)( `system_hub: GameHost.SystemHub, save_file_name: String` ) *static* |
 | `Dictionary` | [read_save_checked](#method-read-save-checked)( `save_file_name: String, from_backup: bool = false` ) *static* |
 | `Dictionary` | [read_save](#method-read-save)( `save_file_name: String, from_backup: bool = false` ) *static* |
 | `bool` | [has_good_backup](#method-has-good-backup)( `save_file_name: String` ) *static* |
@@ -83,13 +86,25 @@ Where the saves are kept: local files by default. A team that keeps them elsewhe
 
 Saves the game state to a JSON file. The file is written beside the old one first and takes its place only once it was read back whole; the old one is kept as the backup copy (&lt;name&gt;.json.bak) when it could be read. A save that cannot be written leaves the old file as it was, sends SystemHub.save_failed and tells the player. Whether a save is allowed now is the hub's (SystemHub.save_game): this writes
 
+### Image take_picture( width: int = 320 ) {#method-take-picture}
+
+The game as it is on the screen now, made `width` pixels wide (its height follows the window). Null when there is no picture to take (a game without a window, the headless tests)
+
+### Image picture_of( image: Image, width: int = 320 ) {#method-picture-of}
+
+A copy of an image at `width` pixels wide, its height in the same shape, in plain RGB (what a JPEG holds)
+
+### void remember_picture() {#method-remember-picture}
+
+Takes the picture of the game now, for the saves made while the menu is open (the in-game interface calls it when the menu opens; it does nothing with Save Pictures off)
+
+### Image read_picture( save_file_name: String ) {#method-read-picture}
+
+The picture of a save, or null when it has none (the save menu shows it)
+
 ### Error write_text_safely( path: String, text: String, is_good: Callable = Callable() ) {#method-write-text-safely}
 
 Writes a text file so that a write cut off halfway never takes the place of the file that was there: the text goes to &lt;path&gt;.tmp, is read back, and only a whole copy is put in place. The file it replaces becomes the backup copy &lt;path&gt;.bak when it is good (`is_good` is called with its text; empty Callable: a JSON dictionary); a file that is not good is dropped, so the backup copy stays the last good one. Returns OK, or the error: then the file at `path` is as it was
-
-### bool load_game( system_hub: GameHost.SystemHub, save_file_name: String ) {#method-load-game}
-
-Loads a save into the running game as it is, with no loading screen and no clean-up (the game loads with TransitionManager.load_saved_game). False when the save cannot be read
 
 ### Dictionary read_save_checked( save_file_name: String, from_backup: bool = false ) {#method-read-save-checked}
 

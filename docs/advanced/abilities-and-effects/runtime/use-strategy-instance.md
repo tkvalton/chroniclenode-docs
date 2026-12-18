@@ -48,8 +48,6 @@ Runtime instance of a use strategy that references a UseStrategyDefinition for c
 | `Dictionary` | [get_strategy_summary](#method-get-strategy-summary)() |
 | `void` | [reset](#method-reset)() |
 | `void` | [cleanup_timers](#method-cleanup-timers)() |
-| `Dictionary` | [to_save_data](#method-to-save-data)() |
-| `void` | [from_save_data](#method-from-save-data)( `save_data: Dictionary` ) |
 
 ## Signals
 
@@ -192,12 +190,4 @@ Reset instance state (for reuse)
 ### void cleanup_timers() {#method-cleanup-timers}
 
 Cleanup all timers (delegates to definition for strategy-specific cleanup)
-
-### Dictionary to_save_data() {#method-to-save-data}
-
-Save runtime state to dictionary
-
-### void from_save_data( save_data: Dictionary ) {#method-from-save-data}
-
-Load runtime state from dictionary
 

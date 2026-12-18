@@ -89,6 +89,7 @@ Key features:
 | `bool` | [is_party_full](#method-is-party-full)() |
 | `Player` | [get_player](#method-get-player)( `index: int` ) |
 | `Player` | [get_player_by_unique_id](#method-get-player-by-unique-id)( `unique_id: int` ) |
+| `Player` | [get_member_by_unique_id](#method-get-member-by-unique-id)( `unique_id: int` ) |
 | `bool` | [is_party_empty](#method-is-party-empty)() |
 | `void` | [set_custom_player_definition](#method-set-custom-player-definition)( `definition: CustomCharacterDefinition` ) |
 | `void` | [clear_custom_player_definition](#method-clear-custom-player-definition)() |
@@ -416,6 +417,10 @@ Get player by index (0-based)
 ### Player get_player_by_unique_id( unique_id: int ) {#method-get-player-by-unique-id}
 
 Get player by their unique ID (slot number)
+
+### Player get_member_by_unique_id( unique_id: int ) {#method-get-member-by-unique-id}
+
+The member of the party with this unique id, also one in the reserve (null when none)
 
 ### bool is_party_empty() {#method-is-party-empty}
 

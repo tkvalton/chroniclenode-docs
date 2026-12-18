@@ -181,7 +181,7 @@ Save current game state (called by SaveLoadUtil.save_game)
 
 ### void from_save_data( save_data: Dictionary ) {#method-from-save-data}
 
-Load game state (called by SaveLoadUtil.load_game)
+Load game state (called by SaveLoadUtil.create_player_entities_from_data)
 
 ### void reset_session_state() {#method-reset-session-state}
 
