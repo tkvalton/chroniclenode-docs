@@ -78,10 +78,13 @@ Key features:
 | `void` | [set_max_party_size](#method-set-max-party-size)( `new_size: int` ) |
 | `bool` | [has_companion_of_definition](#method-has-companion-of-definition)( `character_definition_id: int` ) |
 | `Array[Player]` | [get_all_companions](#method-get-all-companions)() |
+| `bool` | [is_coop](#method-is-coop)() |
 | `void` | [force_game_over](#method-force-game-over)() |
 | `Player` | [get_main_character](#method-get-main-character)() |
 | `bool` | [is_party_wiped](#method-is-party-wiped)() |
 | `void` | [handle_party_wipe](#method-handle-party-wipe)() |
+| `bool` | [has_respawn_offer](#method-has-respawn-offer)( `member: Player` ) |
+| `bool` | [take_respawn](#method-take-respawn)( `member: Player` ) |
 | `void` | [respawn_player](#method-respawn-player)( `player: Player, respawn_point: Marker3D` ) |
 | `void` | [respawn_party_at_checkpoint](#method-respawn-party-at-checkpoint)() |
 | `int` | [get_party_size](#method-get-party-size)() |
@@ -94,7 +97,7 @@ Key features:
 | `void` | [set_custom_player_definition](#method-set-custom-player-definition)( `definition: CustomCharacterDefinition` ) |
 | `void` | [clear_custom_player_definition](#method-clear-custom-player-definition)() |
 | `bool` | [has_custom_player_definition](#method-has-custom-player-definition)() |
-| `void` | [grant_party_experience](#method-grant-party-experience)( `amount: int` ) |
+| `void` | [grant_party_experience](#method-grant-party-experience)( `amount: int, source: Node3D = null, fought: Array = []` ) |
 | `Dictionary` | [to_save_data](#method-to-save-data)() |
 
 ## Signals
@@ -374,6 +377,10 @@ Is a companion made from this character definition already here (in the party or
 
 Every companion the player has (the party and the reserve)
 
+### bool is_coop() {#method-is-coop}
+
+Is this a co-op game: two people or more control members of the party (a single-player game has one)
+
 ### void force_game_over() {#method-force-game-over}
 
 Ends the game now (a quest that ends the game when it fails, an event): the game over, whatever the death behaviour of the settings says
@@ -389,6 +396,14 @@ Is the whole party dead (a party wipe)? False when there is no party. The game i
 ### void handle_party_wipe() {#method-handle-party-wipe}
 
 What a party wipe in play does (the respawn prompt or the game over of the death behaviour), for a party that is all dead without a death now: a save made after a wipe was loaded. Does nothing while a member lives
+
+### bool has_respawn_offer( member: Player ) {#method-has-respawn-offer}
+
+Was this member offered a respawn they have not taken yet (and are they still down: a member revived by someone has no respawn to take)?
+
+### bool take_respawn( member: Player ) {#method-take-respawn}
+
+The member takes the respawn they were offered, at its point. False with no offer
 
 ### void respawn_player( player: Player, respawn_point: Marker3D ) {#method-respawn-player}
 
@@ -438,9 +453,9 @@ Clear the custom player definition
 
 Check if a custom player definition is set
 
-### void grant_party_experience( amount: int ) {#method-grant-party-experience}
+### void grant_party_experience( amount: int, source: Node3D = null, fought: Array = [] ) {#method-grant-party-experience}
 
-Grant experience: the party gets all of it, the companions in the reserve a share of it (when the reserve experience is on)
+Grant experience: the party gets all of it, the companions in the reserve a share of it (when the reserve experience is on) Gives experience to the party. For a kill (`source`: the NPC, `fought`: the members in the fight with it) the members the party's experience rule names get it (Gameplay Config: everyone, those near the NPC, those who fought); with no source (a zone found) every member does. The reserve gets its share either way
 
 ### Dictionary to_save_data() {#method-to-save-data}
 

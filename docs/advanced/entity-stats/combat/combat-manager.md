@@ -91,6 +91,10 @@ Emitted when an encounter ends with the reason
 
 Emitted when an NPC dies in combat with players, requesting experience grant
 
+### kill_experience_requested( amount: int, source: Node3D, fought: Array ) {#signal-kill-experience-requested}
+
+The same experience, with the NPC it is for and the members of the party who fought it (the rule of who gets it: GameplayConfig.party_experience_rule)
+
 ### damage_pipeline_completed( result: DamageResult ) {#signal-damage-pipeline-completed}
 
 Emitted when a hit has been fully resolved, with the typed result (also emitted on both entities)

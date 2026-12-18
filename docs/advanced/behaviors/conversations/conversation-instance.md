@@ -11,9 +11,10 @@ Runtime instance of a Conversation resource Keeps the underlying resource immuta
 | | | |
 |---|---|---|
 | `Conversation` | [conversation](#var-conversation) |  |
-| `Dictionary` | [response_states](#var-response-states) | `{}` |
-| `Dictionary` | [response_history](#var-response-history) | `{}` |
-| `int` | [starting_chat_override](#var-starting-chat-override) | `0` |
+| `ConversationMemory` | [memory](#var-memory) | `ConversationMemory.new()` |
+| `Dictionary` | [response_states](#var-response-states) |  |
+| `Dictionary` | [response_history](#var-response-history) |  |
+| `int` | [starting_chat_override](#var-starting-chat-override) |  |
 | `ConversationChat` | [active_chat](#var-active-chat) | `null` |
 | `Entity` | [active_player](#var-active-player) | `null` |
 | `Variant` | [source_entity](#var-source-entity) | `null` |
@@ -63,6 +64,7 @@ Runtime instance of a Conversation resource Keeps the underlying resource immuta
 | `void` | [start_quest_offer](#method-start-quest-offer)( `quest: Quest` ) |
 | `void` | [accept_quest_offer](#method-accept-quest-offer)() |
 | `void` | [decline_quest_offer](#method-decline-quest-offer)() |
+| `bool` | [is_talking_with_other](#method-is-talking-with-other)( `player: Entity` ) |
 | `ConversationChat` | [start_conversation](#method-start-conversation)( `player: Entity, npc: NPC = null` ) |
 | `void` | [end_conversation](#method-end-conversation)() |
 | `void` | [proceed_to_chat](#method-proceed-to-chat)( `target_chat: ConversationChat, _player: Entity` ) |
@@ -120,15 +122,19 @@ Emitted when the player declines the offered quest.
 
 The underlying conversation resource (immutable)
 
-### Dictionary response_states =  {#var-response-states}
+### ConversationMemory memory = ConversationMemory.new() {#var-memory}
+
+What the conversation remembers between talks (the responses on and off, those chosen, where it starts): apart from the talk that runs now, so a game can give each story its own (ConversationMemory). The three values below are this memory's
+
+### Dictionary response_states {#var-response-states}
 
 Runtime state - response active states (response_id -&gt; bool)
 
-### Dictionary response_history =  {#var-response-history}
+### Dictionary response_history {#var-response-history}
 
 Response history - tracks which responses the player has selected (response_id -&gt; true)
 
-### int starting_chat_override = 0 {#var-starting-chat-override}
+### int starting_chat_override {#var-starting-chat-override}
 
 Override for starting chat (0 = use default start_entries evaluation)
 
@@ -309,6 +315,10 @@ Accept the current quest offer
 ### void decline_quest_offer() {#method-decline-quest-offer}
 
 Decline the current quest offer and return to normal conversation
+
+### bool is_talking_with_other( player: Entity ) {#method-is-talking-with-other}
+
+Is the conversation running with someone other than this player (the NPC is busy for them: C20 of the multiplayer audit)? A speaker who is gone frees it
 
 ### ConversationChat start_conversation( player: Entity, npc: NPC = null ) {#method-start-conversation}
 

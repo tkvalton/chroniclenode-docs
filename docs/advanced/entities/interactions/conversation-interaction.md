@@ -23,6 +23,10 @@ Interaction for dialogue/conversations with NPCs Uses the Conversation resource 
 | | |
 |---|---|
 | `void` | [set_entity_reference](#method-set-entity-reference)( `new_entity: Variant, p_system_hub: GameHost.SystemHub` ) |
+| `bool` | [can_interact](#method-can-interact)( `player: Player` ) |
+| `String` | [get_block_reason](#method-get-block-reason)( `entity: Entity` ) |
+| `Dictionary` | [get_block_values](#method-get-block-values)( `entity: Entity` ) |
+| `Entity` | [get_current_user](#method-get-current-user)() |
 | `void` | [start_interaction](#method-start-interaction)( `player: Player` ) |
 | `void` | [end_interaction](#method-end-interaction)() |
 | `void` | [on_response_selected](#method-on-response-selected)( `response: ConversationResponse, player: Entity = null` ) |
@@ -54,6 +58,22 @@ Runtime instance wrapping the resource
 ### void set_entity_reference( new_entity: Variant, p_system_hub: GameHost.SystemHub ) {#method-set-entity-reference}
 
 Called by NPC when setting up interactions Creates the ConversationInstance here so it persists for the session
+
+### bool can_interact( player: Player ) {#method-can-interact}
+
+Someone else is talking with the NPC: it is busy for the others (N6, C20 of the multiplayer audit: one speaker at a time; listening comes later)
+
+### String get_block_reason( entity: Entity ) {#method-get-block-reason}
+
+Why the interaction cannot start now ("" = it can, or it says nothing): the user is told when `can_interact` is false *(from [Interaction](/advanced/entities/interactions/interaction))*
+
+### Dictionary get_block_values( entity: Entity ) {#method-get-block-values}
+
+The values of the &#123;holes&#125; of the block reason (the reason is a key, translated on the screen of the one told: PlayerScreens.tell) *(from [Interaction](/advanced/entities/interactions/interaction))*
+
+### Entity get_current_user() {#method-get-current-user}
+
+The one talking now, or null
 
 ### void start_interaction( player: Player ) {#method-start-interaction}
 

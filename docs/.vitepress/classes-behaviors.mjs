@@ -415,6 +415,11 @@ export const groups = [
         "file": "runtime_classes/conversation/conversation_instance.gd"
       },
       {
+        "name": "ConversationMemory",
+        "base": "RefCounted",
+        "file": "runtime_classes/conversation/conversation_memory.gd"
+      },
+      {
         "name": "ConversationResponse",
         "base": "Resource",
         "file": "data_classes/conversation/conversation_response.gd"

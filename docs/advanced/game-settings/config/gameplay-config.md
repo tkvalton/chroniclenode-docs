@@ -202,6 +202,8 @@ Configuration for gameplay rules and mechanics
 | `int` | [max_party_size](#prop-max-party-size) | `4` |
 | `bool` | [reserve_experience_enabled](#prop-reserve-experience-enabled) | `true` |
 | `float` | [reserve_experience_percentage](#prop-reserve-experience-percentage) | `0.5` |
+| `PartyExperienceRule` | [party_experience_rule](#prop-party-experience-rule) | `PartyExperienceRule.NEARBY` |
+| `float` | [party_experience_range](#prop-party-experience-range) | `60.0` |
 | `int` | [max_reserve_companions](#prop-max-reserve-companions) | `6` |
 | `InventorySharing` | [inventory_sharing](#prop-inventory-sharing) | `InventorySharing.PER_CHARACTER` |
 | `int` | [shared_bag_slots](#prop-shared-bag-slots) | `40` |
@@ -239,6 +241,7 @@ Configuration for gameplay rules and mechanics
 | `DeathBehavior` | [death_behavior](#prop-death-behavior) | `DeathBehavior.RESPAWN_CHECKPOINT` |
 | `Array[DeathCurrencyLoss]` | [death_currency_losses](#prop-death-currency-losses) | `[]` |
 | `float` | [death_experience_penalty](#prop-death-experience-penalty) | `0.0` |
+| `CoopDeathRule` | [coop_death_rule](#prop-coop-death-rule) | `CoopDeathRule.RESPAWN_ALONE` |
 | `DeathItemLoss` | [death_item_loss](#prop-death-item-loss) | `DeathItemLoss.KEEP` |
 | `DeathItemLoss` | [death_equipment_loss](#prop-death-equipment-loss) | `DeathItemLoss.KEEP` |
 | `float` | [death_item_loss_chance](#prop-death-item-loss-chance) | `1.0` |
@@ -580,6 +583,14 @@ Who has to hold its breath where a movement volume asks for it (under water): no
 - **PLAYERS** = `1`
 - **EVERYONE** = `2`
 
+### enum PartyExperienceRule {#enum-partyexperiencerule}
+
+Who in the party gets the experience of a defeated NPC: everyone, the members near it, or the members who fought it (in the fight with it, or their pet killed it).
+
+- **EVERYONE** = `0`
+- **NEARBY** = `1`
+- **FOUGHT** = `2`
+
 ### enum DurabilityMode {#enum-durabilitymode}
 
 Whether equipment wears out: off, or it loses durability when its owner deals and takes damage.
@@ -602,6 +613,13 @@ What happens to the items of a player who dies: they are kept, dropped on the gr
 - **KEEP** = `0`
 - **DROP** = `1`
 - **DESTROY** = `2`
+
+### enum CoopDeathRule {#enum-coopdeathrule}
+
+In co-op, what a member who falls does while others still stand: respawn alone, or wait for a revive.
+
+- **RESPAWN_ALONE** = `0`
+- **WAIT_FOR_REVIVE** = `1`
 
 ### enum AudioPreloadMode {#enum-audiopreloadmode}
 
@@ -1443,6 +1461,14 @@ Reserve party members gain reduced experience
 
 Experience percentage for reserve members (0.0 - 1.0)
 
+### PartyExperienceRule party_experience_rule = PartyExperienceRule.NEARBY {#prop-party-experience-rule}
+
+Who in the party gets the experience of a defeated NPC: Everyone (wherever they are), Nearby (within the range below of the NPC, the default), or Fought (only the members in the fight with it). The members waiting in the reserve get their share as before. Experience that is not for a kill (a zone found) goes to everyone
+
+### float party_experience_range = 60.0 {#prop-party-experience-range}
+
+Nearby: how far (in metres) from the defeated NPC a member still gets its experience
+
 ### int max_reserve_companions = 6 {#prop-max-reserve-companions}
 
 How many recruited companions can wait in reserve besides the active party (0 = no reserve: a recruit with a full party is turned down)
@@ -1610,6 +1636,10 @@ The money a player loses on death: a list of rules, each for one currency (or al
 ### float death_experience_penalty = 0.0 {#prop-death-experience-penalty}
 
 Experience penalty on death (percentage lost, 0.0 - 1.0)
+
+### CoopDeathRule coop_death_rule = CoopDeathRule.RESPAWN_ALONE {#prop-coop-death-rule}
+
+Co-op only (two people or more in the party; a single-player game is not changed). Respawn alone: the one who falls is offered the respawn at once (Respawn checkpoint). Wait for a revive: they stay down until someone revives them, and are offered the respawn only when the whole party has fallen. In co-op the death of one person never ends the game: with Game over and Permadeath only the whole party falling does
 
 ### DeathItemLoss death_item_loss = DeathItemLoss.KEEP {#prop-death-item-loss}
 

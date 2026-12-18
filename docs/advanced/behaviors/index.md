@@ -181,6 +181,7 @@ Texts, voice lines and display names are arrays with one entry per language.
 | [ConversationChat](/advanced/behaviors/conversations/conversation-chat) | A single chat in a conversation References responses by ID instead of nesting them |
 | [ConversationDiceRoll](/advanced/behaviors/conversations/conversation-dice-roll) | Dice roll / skill check node for conversation branching Supports multiple dice types and stat modifier calculations |
 | [ConversationInstance](/advanced/behaviors/conversations/conversation-instance) | Runtime instance of a Conversation resource Keeps the underlying resource immutable by tracking all mutable state here |
+| [ConversationMemory](/advanced/behaviors/conversations/conversation-memory) | What a conversation remembers between talks (G8 of the multiplayer plan): which responses are switched on or off, which were chosen, and the chat it starts from next time. |
 | [ConversationResponse](/advanced/behaviors/conversations/conversation-response) | A single response option in a conversation Now includes chat_id to track which chat it belongs to |
 <!-- /classes -->
 

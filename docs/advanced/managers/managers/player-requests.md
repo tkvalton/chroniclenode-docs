@@ -45,6 +45,7 @@ Two places to extend (multiplayer audit, section 7): `check` looks at every requ
 | `String` | [enchant](#method-enchant)( `player: Entity, scroll: ItemInstance, target: ItemInstance` ) |
 | `bool` | [may_use_bag](#method-may-use-bag)( `player: Entity, bag: InventoryComponent` ) |
 | `InventorySlotInstance` | [find_item_slot](#method-find-item-slot)( `player: Entity, item: ItemInstance` ) |
+| `String` | [respawn](#method-respawn)( `player: Entity, member: Entity = null` ) |
 | `Dictionary` | [buy](#method-buy)( `player: Entity, vendor: VendorInventoryComponent, item_id: int, quantity: int` ) |
 | `Dictionary` | [sell](#method-sell)( `player: Entity, vendor: VendorInventoryComponent, item: ItemInstance, quantity: int` ) |
 | `Dictionary` | [repair](#method-repair)( `player: Entity, vendor: VendorInventoryComponent, item: ItemInstance = null` ) |
@@ -89,6 +90,7 @@ A request ran (the system's own function may still have said no: its result is g
 - `StringName` **SOCKET** = `&"socket"` - &#123;"gem", "gear", "socket_index": int&#125;
 - `StringName` **UNSOCKET** = `&"unsocket"` - &#123;"gear", "socket_index": int&#125;
 - `StringName` **ENCHANT** = `&"enchant"` - &#123;"scroll", "target": ItemInstance&#125;
+- `StringName` **RESPAWN** = `&"respawn"` - &#123;"member": the one who fell&#125;: takes the respawn the party offered them
 - `StringName` **ANSWER** = `&"answer"` - &#123;"conversation": ConversationInstance, "step": one of the steps below, "response", "quest", "interaction"&#125;
 - `StringName` **RESPONSE** = `&"response"` - The steps of a conversation a player can take (ANSWER)
 - `StringName` **HAND_IN** = `&"hand_in"` - start handing in a quest ("quest")
@@ -199,6 +201,10 @@ The bags the player may move items in: their own, and the bags of the members of
 ### InventorySlotInstance find_item_slot( player: Entity, item: ItemInstance ) {#method-find-item-slot}
 
 The slot of a bag of the party that holds the item, or null
+
+### String respawn( player: Entity, member: Entity = null ) {#method-respawn}
+
+The player takes the respawn offered to a member who fell: themselves, or a companion they lead. Only a respawn the party offered (PartyManager: the death behaviour and the co-op death rule decide), at the point it chose. "" = they are back
 
 ### Dictionary buy( player: Entity, vendor: VendorInventoryComponent, item_id: int, quantity: int ) {#method-buy}
 
