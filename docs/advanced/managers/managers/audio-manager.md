@@ -617,9 +617,9 @@ Stop all audio (emergency stop)
 
 ### void pause_all_audio() {#method-pause-all-audio}
 
-Pause all audio
+Pause all audio (a cinematic, a cutscene: UIManager). The sounds of the pool and the AmbientSounds that play are held: a change of time does not play them on until resume_all_audio (SfxPlayerPool.pause_all_3d, pause_all_2d)
 
 ### void resume_all_audio() {#method-resume-all-audio}
 
-Resume all audio
+Resume all audio. The sounds of the pool and the AmbientSounds go back to the time: they play on at the time of now, or stay paused while a Pause request lives (SfxPlayerPool.resume_all_3d, resume_all_2d)
 
