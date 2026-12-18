@@ -14,7 +14,7 @@ thing more. A 0.5 here during a global 0.5 is a quarter of real time. Nothing he
 
 - **Sources.** Anything can change the thing's time with a key and a factor (0..MAX_FACTOR), like the global requests: `set_source(&"my_key", 0.5)`,
 
-`remove_source(&"my_key")`. Several make one factor by the rule of LocalTimeBlend: the slowest of the slows times the fastest of the fasts (two slows of 0.5 give 0.5, a slow of 0.5 and a haste of 2 give 1), any 0 stops. The Time Dilation effect uses `effect:<instance id>`, a time zone `zone:<instance id>:<count>`.
+`remove_source(&"my_key")`. Several make one factor by the rule of LocalTimeBlend: the slowest of the slows times the fastest of the fasts (two slows of 0.5 give 0.5, a slow of 0.5 and a haste of 2 give 1), any 0 stops; a hit-stop holds what it says (the player speed does not count beside it). The Time Dilation effect uses `effect:<instance id>`, a time zone `zone:<instance id>:<count>`.
 
 - **Channels.** A source says what it changes: MOVEMENT (walking, falling, knockbacks, turning), ANIMATION (the whole animation tree), ACTIONS (casts, channels,
 
