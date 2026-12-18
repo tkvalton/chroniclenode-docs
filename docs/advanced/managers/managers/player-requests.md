@@ -1,0 +1,182 @@
+<!-- generated from the code comments by scripts/scan-classes.mjs: change the comments in the code, not this page -->
+
+# PlayerRequests
+
+**Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
+
+Where a player's input asks for a change in the game (multiplayer rule 4, G2). The controller and the windows never change the game themselves: a key, a click or a button asks here (use this ability, take this item, buy that, answer this), the request is checked, and the checked function of the system does it. Each request names the character that asks, so a host can run the requests of every player the same way.
+
+## Description
+
+The checks here are the ones every game needs: the thing still exists and is the player's, the player is close enough, nobody else uses the window. The rules of each system (cost, cooldown, requirements, room in the bag) stay in that system's own checked function, which the request calls. A refused request tells the player why (a key with values, PlayerScreens.tell) and gives the reason back.
+
+Two places to extend (multiplayer audit, section 7): `check` looks at every request before it runs (limits per second, logging, cheat checks: B8), and `send` takes every request on a game that does not decide for itself (a guest's game sends them to the host, whose PlayerRequests runs them).
+
+## Variables
+
+| | | |
+|---|---|---|
+| `GameHost.SystemHub` | [system_hub](#var-system-hub) |  |
+| `Callable` | [check](#var-check) | `Callable()` |
+| `Callable` | [send](#var-send) | `Callable()` |
+
+## Methods
+
+| | |
+|---|---|
+| `PlayerRequests` | [ask](#method-ask)() *static* |
+| `AbilityInstance.AbilityUseAttemptResult` | [use_ability](#method-use-ability)( `player: Entity, ability: AbilityInstance, target: Variant = null, from_action: bool = true` ) |
+| `AbilityInstance.AbilityUseAttemptResult` | [basic_attack](#method-basic-attack)( `player: Entity` ) |
+| `bool` | [complete_early](#method-complete-early)( `player: Entity, ability: AbilityInstance` ) |
+| `void` | [release](#method-release)( `player: Entity, ability: AbilityInstance` ) |
+| `void` | [cancel_cast](#method-cancel-cast)( `player: Entity` ) |
+| `bool` | [set_target](#method-set-target)( `player: Entity, target: Variant` ) |
+| `String` | [use_item](#method-use-item)( `player: Entity, item: ItemInstance, target: Variant = null, has_target: bool = false` ) |
+| `bool` | [owns_item](#method-owns-item)( `player: Entity, item: ItemInstance` ) *static* |
+| `String` | [interact](#method-interact)( `player: Entity, thing: Variant` ) |
+| `bool` | [is_in_reach](#method-is-in-reach)( `player: Entity, thing: Variant` ) *static* |
+| `String` | [take_item](#method-take-item)( `player: Entity, pile: InventoryComponent, item: ItemInstance, quantity: int = -1, source: Variant = null` ) |
+| `Dictionary` | [buy](#method-buy)( `player: Entity, vendor: VendorInventoryComponent, item_id: int, quantity: int` ) |
+| `Dictionary` | [sell](#method-sell)( `player: Entity, vendor: VendorInventoryComponent, item: ItemInstance, quantity: int` ) |
+| `Dictionary` | [repair](#method-repair)( `player: Entity, vendor: VendorInventoryComponent, item: ItemInstance = null` ) |
+| `Dictionary` | [learn](#method-learn)( `player: Entity, trainer: TrainerInteraction, lesson: TrainerLesson` ) |
+| `bool` | [craft](#method-craft)( `player: Entity, station: CraftingInteraction, recipe: CraftingRecipeDefinition, quantity: int = 1` ) |
+| `bool` | [unlock_node](#method-unlock-node)( `player: Entity, tree: SkillTreeInstance, node_id: int, choice: int = -1` ) |
+| `bool` | [refund_node](#method-refund-node)( `player: Entity, tree: SkillTreeInstance, node_id: int, full: bool = false` ) |
+| `String` | [answer](#method-answer)( `player: Entity, conversation: ConversationInstance, step: StringName, what: Variant = null, interaction: Interaction = null` ) |
+
+## Signals
+
+### refused( player: Variant, kind: StringName, args: Dictionary, reason: String, values: Dictionary ) {#signal-refused}
+
+A request was refused: the reason is a key (an English text with &#123;holes&#125;) and `values` fill the holes
+
+### done( player: Variant, kind: StringName, args: Dictionary ) {#signal-done}
+
+A request ran (the system's own function may still have said no: its result is given back to the one who asked)
+
+## Constants
+
+- `StringName` **USE_ABILITY** = `&"use_ability"` - The kinds of request, and the values each carries in `args`
+- `StringName` **BASIC_ATTACK** = `&"basic_attack"` - &#123;&#125;
+- `StringName` **COMPLETE_EARLY** = `&"complete_early"` - &#123;"ability"&#125;: a power-up that is being charged goes off now
+- `StringName` **RELEASE** = `&"release"` - &#123;"ability"&#125;: the key of a held ability went up (a drawn shot is loosed)
+- `StringName` **CANCEL_CAST** = `&"cancel_cast"` - &#123;&#125;: the player stops their own cast (they moved, jumped, chose another target)
+- `StringName` **SET_TARGET** = `&"set_target"` - &#123;"target": an entity, an object or null&#125;
+- `StringName` **USE_ITEM** = `&"use_item"` - &#123;"item": ItemInstance, "target", "has_target": bool (false = the user's own target)&#125;
+- `StringName` **INTERACT** = `&"interact"` - &#123;"thing": an NPC, an object, a dropped item&#125;
+- `StringName` **TAKE_ITEM** = `&"take_item"` - &#123;"pile": InventoryComponent, "item": ItemInstance, "quantity": int, "source": what the pile belongs to&#125;: from a corpse, a chest, a bag that is open
+- `StringName` **BUY** = `&"buy"` - &#123;"vendor": VendorInventoryComponent, "item_id": int, "quantity": int&#125;
+- `StringName` **SELL** = `&"sell"` - &#123;"vendor", "item": ItemInstance, "quantity": int&#125;
+- `StringName` **REPAIR** = `&"repair"` - &#123;"vendor", "item": one piece, or null for everything worn&#125;
+- `StringName` **LEARN** = `&"learn"` - &#123;"trainer": TrainerInteraction, "lesson": TrainerLesson&#125;
+- `StringName` **CRAFT** = `&"craft"` - &#123;"station": CraftingInteraction, "recipe": CraftingRecipeDefinition, "quantity": int&#125;
+- `StringName` **UNLOCK_NODE** = `&"unlock_node"` - &#123;"tree": SkillTreeInstance, "node_id": int, "choice": int&#125;
+- `StringName` **REFUND_NODE** = `&"refund_node"` - &#123;"tree": SkillTreeInstance, "node_id": int, "full": bool&#125;
+- `StringName` **ANSWER** = `&"answer"` - &#123;"conversation": ConversationInstance, "step": one of the steps below, "response", "quest", "interaction"&#125;
+- `StringName` **RESPONSE** = `&"response"` - The steps of a conversation a player can take (ANSWER)
+- `StringName` **HAND_IN** = `&"hand_in"` - start handing in a quest ("quest")
+- `StringName` **COMPLETE_HAND_IN** = `&"complete_hand_in"` - finish the hand-in that was started
+- `StringName` **OFFER** = `&"offer"` - look at a quest the speaker offers ("quest")
+- `StringName` **ACCEPT** = `&"accept"` - take the quest that is offered
+- `StringName` **DECLINE** = `&"decline"` - say no to it
+- `StringName` **END** = `&"end"` - end the conversation
+- `float` **REACH_SLACK** = `0.5` - How far past its use distance a thing can still be used: the interact key finds things a little further away than a walk to them stops
+- `float` **DEFAULT_REACH** = `3.0` - The reach of a thing that says none (a dropped item): the radius in which the interact key finds things (Player._setup_interaction_area)
+
+## Variable descriptions
+
+### GameHost.SystemHub system_hub {#var-system-hub}
+
+*No description yet.*
+
+### Callable check = Callable() {#var-check}
+
+B8: looks at every request before it runs. func(player: Entity, kind: StringName, args: Dictionary) -&gt; String: a reason (a key) refuses the request, "" lets it run. Empty = every request runs
+
+### Callable send = Callable() {#var-send}
+
+A game that does not decide for itself (a guest's): func(player: Entity, kind: StringName, args: Dictionary) -&gt; void takes every request instead of running it here; the network sends it to the host. Empty = this game decides (single player, the host)
+
+## Method descriptions
+
+### PlayerRequests ask() {#method-ask}
+
+The requests of the game that runs now, or, with no game (a tool, a test with no host), requests that run with no hub
+
+### AbilityInstance.AbilityUseAttemptResult use_ability( player: Entity, ability: AbilityInstance, target: Variant = null, from_action: bool = true ) {#method-use-ability}
+
+Uses one of the player's own abilities on a target (an entity, a point, or null for the player's target). The result says whether it ran or why not, as AbilityComponent.attempt_use_ability_instance (which starts the global cooldown). An ability of an item goes through `use_item`
+
+### AbilityInstance.AbilityUseAttemptResult basic_attack( player: Entity ) {#method-basic-attack}
+
+Uses the player's basic attack on their target (the attack of the weapon, or the character's own)
+
+### bool complete_early( player: Entity, ability: AbilityInstance ) {#method-complete-early}
+
+A power-up the player is charging goes off now, at the tier it has reached. False when that ability is not being charged by the player
+
+### void release( player: Entity, ability: AbilityInstance ) {#method-release}
+
+The key of a held ability went up: the ability is told (a drawn shot is loosed). Only an ability the player uses (their own, or an item's lent to them)
+
+### void cancel_cast( player: Entity ) {#method-cancel-cast}
+
+The player stops their own cast or channel (they moved, jumped, or turned to another target)
+
+### bool set_target( player: Entity, target: Variant ) {#method-set-target}
+
+The player chooses a target (an entity, an object), or none (null). A target that does not exist for this player (a phase) is refused
+
+### String use_item( player: Entity, item: ItemInstance, target: Variant = null, has_target: bool = false ) {#method-use-item}
+
+Uses an item of the player (in their bag, or worn by them). With `has_target` its ability goes to `target` (a target the player clicked); without, to the player's own target. Equipment that is not worn is put on (and leaves the bag); worn equipment with an ability uses it. "" = it was used
+
+### bool owns_item( player: Entity, item: ItemInstance ) {#method-owns-item}
+
+Is the item the player's: in the bag they carry (a party's shared bag too) or worn by them
+
+### String interact( player: Entity, thing: Variant ) {#method-interact}
+
+The player uses a thing: talks to an NPC, opens a chest, pulls a lever, picks up a dropped item. Refused when the player is too far from it (N59). The thing's own checks follow (locked, requirements, busy, its cooldown). "" = it was asked to run
+
+### bool is_in_reach( player: Entity, thing: Variant ) {#method-is-in-reach}
+
+Is the thing close enough for the player to use: the interact key found it, or the player is within its use distance (and a little more)
+
+### String take_item( player: Entity, pile: InventoryComponent, item: ItemInstance, quantity: int = -1, source: Variant = null ) {#method-take-item}
+
+The player takes an item (all of `quantity`, or what fits) from a pile that is open to them: a corpse, a chest, a bag. The item must still be in the pile (another player may have taken it: N41), and nobody else may be using the pile (`source`: what the pile belongs to, the corpse or the chest; the pile's owner when not given). It leaves the pile before it goes into the bag, and goes back if the bag refuses it. "" = it was taken (or the part that fits)
+
+### Dictionary buy( player: Entity, vendor: VendorInventoryComponent, item_id: int, quantity: int ) {#method-buy}
+
+The player buys from a vendor whose shop they have open. The result is the vendor's (VendorInventoryComponent.sell_item_to_player)
+
+### Dictionary sell( player: Entity, vendor: VendorInventoryComponent, item: ItemInstance, quantity: int ) {#method-sell}
+
+The player sells an item of their bag (`quantity` of that stack, never more than the stack: N42) to a vendor whose shop they have open. The result is the vendor's (VendorInventoryComponent.buy_item_from_player)
+
+### Dictionary repair( player: Entity, vendor: VendorInventoryComponent, item: ItemInstance = null ) {#method-repair}
+
+The player has a vendor repair one piece, or everything they wear (null). The result is the vendor's (VendorInventoryComponent.repair_equipment)
+
+### Dictionary learn( player: Entity, trainer: TrainerInteraction, lesson: TrainerLesson ) {#method-learn}
+
+The player learns a lesson from a trainer they are learning from. The result is the trainer's (TrainerInteraction.learn: "success", "reason")
+
+### bool craft( player: Entity, station: CraftingInteraction, recipe: CraftingRecipeDefinition, quantity: int = 1 ) {#method-craft}
+
+The player starts crafting a recipe at a station they are using. True when the crafting started (CraftingInteraction.start_craft)
+
+### bool unlock_node( player: Entity, tree: SkillTreeInstance, node_id: int, choice: int = -1 ) {#method-unlock-node}
+
+The player takes the next rank of a node of one of their trees (a choice node takes the choice the first time). The node's level, prerequisites, exclusions and points are checked (SkillTreeInstance.can_unlock_node) before the tree spends them (N60). True when the rank was taken
+
+### bool refund_node( player: Entity, tree: SkillTreeInstance, node_id: int, full: bool = false ) {#method-refund-node}
+
+The player gives back a rank of a node (or all of it with `full`): only a node that can be refunded and whose rewards can be taken back. True when it was
+
+### String answer( player: Entity, conversation: ConversationInstance, step: StringName, what: Variant = null, interaction: Interaction = null ) {#method-answer}
+
+The player takes a step in a conversation they are in: a response, a quest to hand in or to look at, accept, decline, the end. Only the one who speaks (the conversation's active player), and only a response or a quest that is open to them now. "" = the step was taken
+

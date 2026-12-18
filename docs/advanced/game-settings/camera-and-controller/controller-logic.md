@@ -40,6 +40,7 @@ Child classes:
 | | |
 |---|---|
 | `void` | [initialize](#method-initialize)( `p_system_hub: GameHost.SystemHub` ) |
+| `PlayerRequests` | [requests](#method-requests)() |
 | `void` | [setup](#method-setup)( `controller: PlayerController` ) |
 | `bool` | [is_typing](#method-is-typing)() |
 | `bool` | [is_input_off](#method-is-input-off)() |
@@ -132,6 +133,10 @@ The player this logic controls now.
 ### void initialize( p_system_hub: GameHost.SystemHub ) {#method-initialize}
 
 Initialize with system hub reference - called by PlayerController
+
+### PlayerRequests requests() {#method-requests}
+
+Where the keys and clicks ask for changes in the game (use, target, interact, stop a cast): they never make them themselves (G2)
 
 ### void setup( controller: PlayerController ) {#method-setup}
 

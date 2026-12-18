@@ -17,6 +17,7 @@ Stock-based vendor inventory that manages item availability and creates instance
 | `Array[Dictionary]` | [transaction_history](#var-transaction-history) | `[]` |
 | `Dictionary` | [vendor_currency_reserves](#var-vendor-currency-reserves) | `{}` |
 | `ChronoManager` | [chrono_manager](#var-chrono-manager) |  |
+| `Interaction` | [shop](#var-shop) | `null` |
 
 ## Methods
 
@@ -113,6 +114,10 @@ Vendor's current currency reserves for buying items from players (-1 = unlimited
 ### ChronoManager chrono_manager {#var-chrono-manager}
 
 The combat system manager
+
+### Interaction shop = null {#var-shop}
+
+The interaction that runs this shop: only its customer trades here (PlayerRequests). null = a shop with no interaction (a test, a tool)
 
 ## Method descriptions
 

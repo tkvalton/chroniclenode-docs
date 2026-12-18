@@ -222,6 +222,7 @@ The options of ability use attempt result: ok, entity dead, on global cooldown, 
 - **SCHOOL_LOCKED** = `15`
 - **TOGGLE_TOO_SOON** = `16`
 - **NO_AMMO** = `17`
+- **REFUSED** = `18`
 
 ### enum SourceType {#enum-sourcetype}
 

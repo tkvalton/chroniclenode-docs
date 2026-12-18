@@ -47,6 +47,12 @@ On this screen the [UI manager](/advanced/managers/game-host/ui-manager) turns t
 
 Messages work the same way: `system_hub.screens.tell(player, Localization.key("{item} broke"), {"item": name})` (or `InstanceUtility.warn_player(player, key, values)`) sends a key and its values, and the screen that shows it translates the key in its own language. Write the key with `Localization.key("...")` so the Localization tab collects it.
 
+## Calls from the interface into the game
+
+The other way round, the interface never changes the game itself. A key, a click or a window button asks [`PlayerRequests`](/advanced/managers/managers/player-requests) (`system_hub.requests`, or `PlayerRequests.ask()` from a script with no hub): `use_ability(player, ability, target)`, `use_item(player, item)`, `interact(player, thing)`, `take_item(player, pile, item, quantity, owner)`, `buy`, `sell`, `repair`, `learn`, `craft`, `unlock_node`, `refund_node`, `answer(player, conversation, step, ...)`. Each request names the character that asks, checks what every game needs (the item is still there and is theirs, they are close enough, nobody else uses the window), then calls the system's own checked function. A refused request tells the player why, on their screen.
+
+Two places are left to extend: `PlayerRequests.check` looks at every request before it runs (limits, logging, cheat checks), and `PlayerRequests.send` takes every request on a game that does not decide for itself, so a network can send it to the host. A custom window asks the same requests, and a new kind of change gets its own request there.
+
 ## Windows
 
 `InGameUI` keeps three arrays:

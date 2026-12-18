@@ -37,6 +37,7 @@ LIFECYCLE:
 | `void` | [force_close_loot](#method-force-close-loot)() |
 | `bool` | [is_open](#method-is-open)() |
 | `Player` | [get_looting_player](#method-get-looting-player)() |
+| `Entity` | [get_current_user](#method-get-current-user)() |
 | `bool` | [has_loot](#method-has-loot)() |
 | `void` | [cleanup](#method-cleanup)() |
 
@@ -109,6 +110,10 @@ Check if loot window is currently open
 ### Player get_looting_player() {#method-get-looting-player}
 
 Get the player currently looting
+
+### Entity get_current_user() {#method-get-current-user}
+
+The one using the interaction now (the looter of a corpse, the customer of a shop, the one at a station), or null: nobody, or it serves anyone. A request of another player is refused while someone uses it (PlayerRequests) *(from [Interaction](/advanced/entities/interactions/interaction))*
 
 ### bool has_loot() {#method-has-loot}
 

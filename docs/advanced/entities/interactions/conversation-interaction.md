@@ -25,8 +25,8 @@ Interaction for dialogue/conversations with NPCs Uses the Conversation resource 
 | `void` | [set_entity_reference](#method-set-entity-reference)( `new_entity: Variant, p_system_hub: GameHost.SystemHub` ) |
 | `void` | [start_interaction](#method-start-interaction)( `player: Player` ) |
 | `void` | [end_interaction](#method-end-interaction)() |
-| `void` | [on_response_selected](#method-on-response-selected)( `response: ConversationResponse` ) |
-| `void` | [switch_to_interaction](#method-switch-to-interaction)( `target_interaction: Interaction` ) |
+| `void` | [on_response_selected](#method-on-response-selected)( `response: ConversationResponse, player: Entity = null` ) |
+| `void` | [switch_to_interaction](#method-switch-to-interaction)( `target_interaction: Interaction, player: Entity = null` ) |
 | `ConversationInstance` | [get_conversation_instance](#method-get-conversation-instance)() |
 | `Dictionary` | [get_save_data](#method-get-save-data)() |
 | `void` | [load_save_data](#method-load-save-data)( `data: Dictionary` ) |
@@ -63,13 +63,13 @@ Starts the conversation for the player (the conversation instance, then the firs
 
 Ends the conversation if it is running.
 
-### void on_response_selected( response: ConversationResponse ) {#method-on-response-selected}
+### void on_response_selected( response: ConversationResponse, player: Entity = null ) {#method-on-response-selected}
 
 Called when user selects a response
 
-### void switch_to_interaction( target_interaction: Interaction ) {#method-switch-to-interaction}
+### void switch_to_interaction( target_interaction: Interaction, player: Entity = null ) {#method-switch-to-interaction}
 
-Switch to a different interaction on the same entity
+Switch to a different interaction on the same entity, for the one who spoke (`player`; the character in control when nobody is named)
 
 ### ConversationInstance get_conversation_instance() {#method-get-conversation-instance}
 

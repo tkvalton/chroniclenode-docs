@@ -25,6 +25,7 @@ Base class for all entity interactions Provides the foundation for different typ
 | `bool` | [can_interact](#method-can-interact)( `player: Player` ) |
 | `String` | [get_block_reason](#method-get-block-reason)( `_entity: Entity` ) |
 | `Dictionary` | [get_block_values](#method-get-block-values)( `_entity: Entity` ) |
+| `Entity` | [get_current_user](#method-get-current-user)() |
 | `bool` | [needs_use_time](#method-needs-use-time)( `_entity: Entity` ) |
 | `void` | [start_interaction](#method-start-interaction)( `_player: Player` ) |
 | `void` | [end_interaction](#method-end-interaction)() |
@@ -64,6 +65,10 @@ Why the interaction cannot start now ("" = it can, or it says nothing): the user
 ### Dictionary get_block_values( _entity: Entity ) {#method-get-block-values}
 
 The values of the &#123;holes&#125; of the block reason (the reason is a key, translated on the screen of the one told: PlayerScreens.tell)
+
+### Entity get_current_user() {#method-get-current-user}
+
+The one using the interaction now (the looter of a corpse, the customer of a shop, the one at a station), or null: nobody, or it serves anyone. A request of another player is refused while someone uses it (PlayerRequests)
 
 ### bool needs_use_time( _entity: Entity ) {#method-needs-use-time}
 
