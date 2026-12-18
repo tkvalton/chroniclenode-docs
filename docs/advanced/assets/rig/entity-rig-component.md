@@ -30,6 +30,7 @@ EntityRigComponent manages visual representation and effects for entities. Exten
 | `void` | [hold_look](#method-hold-look)( `scale: float` ) |
 | `void` | [let_go_look](#method-let-go-look)( `at_once: bool = false` ) |
 | `bool` | [is_look_held](#method-is-look-held)() |
+| `bool` | [look_skips_step](#method-look-skips-step)() |
 | `LookHoldModifier` | [get_look_hold](#method-get-look-hold)() |
 | `Node3D` | [get_drawn_point_node](#method-get-drawn-point-node)( `location: VFXSelection.VfxLocation` ) |
 | `void` | [set_skeleton_invisible](#method-set-skeleton-invisible)() |
@@ -102,7 +103,11 @@ Lets go of the look hold: the drawn pose glides back to the true pose (LookHoldM
 
 ### bool is_look_held() {#method-is-look-held}
 
-Is the drawing of the model held now (false while it glides back)? Its drawn feet stand still meanwhile, so its steps are silent (Entity._play_motion_sound)
+Is the drawing of the model held now (false while it glides back)? Its drawn feet stand still or move slowly meanwhile (look_skips_step)
+
+### bool look_skips_step() {#method-look-skips-step}
+
+Is a step made now skipped because the look is held (Entity._play_motion_sound)? At a look scale of 0 every one; above it the share the drawn legs do not make (LookHoldModifier.step_through: at 0.25 three in four are skipped). Asking counts the step
 
 ### LookHoldModifier get_look_hold() {#method-get-look-hold}
 

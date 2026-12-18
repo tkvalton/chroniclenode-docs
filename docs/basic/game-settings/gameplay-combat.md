@@ -92,7 +92,7 @@ With *Only the look* the attacker and the target look frozen for a moment: their
 
 Their name plates, health bars and selection rings stay with the real character, and so does the camera, so they always show where the fighter really is. A rider, or a mount with a rider, freezes only its pose, so the rider stays in the saddle.
 
-While they are frozen their feet are silent: a footstep or a swim stroke that falls in the freeze is skipped, not played late, whether the walk animation or the movement makes it. Jumps, landings, casts, hits and voices are heard as always, and the steps come back as soon as the model starts to glide back.
+While they are frozen their feet are silent: a footstep or a swim stroke that falls in the freeze is skipped, not played late, whether the walk animation or the movement makes it. Jumps, landings, casts, hits and voices are heard as always, and the steps come back as soon as the model starts to glide back. With a style scale above 0 the model moves slowly instead, and so do its steps: at 0.25 about one step in four is heard, at 0.5 one in two, at their normal pitch; the others are skipped, never played late.
 
 ::: tip Online games
 *Whole world* and *Only the fighters* change the game for everyone, so they are for single-player games. For an online game, pick **Only the look**: a hit-stop there is only a look and never slows the shared fight. (Online it is to show only on the screen of the player who landed the hit. That part comes with the networking.)
