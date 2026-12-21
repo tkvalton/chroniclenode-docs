@@ -32,6 +32,7 @@ Base class for all event actions. Actions define behaviors that can be triggered
 | `Player` | [get_instigator](#method-get-instigator)() |
 | `bool` | [changes_world](#method-changes-world)() |
 | `Array[String]` | [get_changed_ids](#method-get-changed-ids)() |
+| `bool` | [is_presentation](#method-is-presentation)() |
 | `void` | [start](#method-start)() |
 | `void` | [cleanup](#method-cleanup)() |
 | `void` | [complete](#method-complete)() |
@@ -125,6 +126,10 @@ Does this action change the world (open a door, hide an NPC, start an encounter 
 ### Array[String] get_changed_ids() {#method-get-changed-ids}
 
 What in the world this action changes, as "setting=id" (its settings of WORLD_TARGET_KEYS and the definitions it spawns): kept with a change that is not for everyone, so a game on a server knows what to show or hide
+
+### bool is_presentation() {#method-is-presentation}
+
+Does this action only show or sound something (a cutscene, a video, a sound, a popup, a camera shake, a screen look, a VFX)? Without a presentation (SystemHub.presentation: a server) it finishes at once, and when it fails the event goes on: a missing cutscene does not stop a quest (G9, N22)
 
 ### void start() {#method-start}
 

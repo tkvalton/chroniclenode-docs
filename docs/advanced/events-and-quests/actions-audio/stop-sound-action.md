@@ -18,6 +18,7 @@ Stops a sound that the Spawn Sound action made, by its name: it fades out over t
 | | |
 |---|---|
 | `String` | [get_function_description](#method-get-function-description)() |
+| `bool` | [is_presentation](#method-is-presentation)() |
 
 ## Property descriptions
 
@@ -34,4 +35,8 @@ Seconds the sound takes to fade out (0 = it stops at once)
 ### String get_function_description() {#method-get-function-description}
 
 Return a description of this action with parameter placeholders *(from [EventAction](/advanced/events-and-quests/bases/event-action))*
+
+### bool is_presentation() {#method-is-presentation}
+
+Only shows or sounds something: skipped without a presentation, and its failure does not stop the event (G9)
 

@@ -22,6 +22,7 @@ Shakes the camera of the player: a quake in a cutscene, an explosion in the vall
 |---|---|
 | `String` | [get_display_name](#method-get-display-name)() |
 | `String` | [get_function_description](#method-get-function-description)() |
+| `bool` | [is_presentation](#method-is-presentation)() |
 
 ## Property descriptions
 
@@ -54,4 +55,8 @@ Return the display name of this Action
 ### String get_function_description() {#method-get-function-description}
 
 Return a description of this action with parameter placeholders
+
+### bool is_presentation() {#method-is-presentation}
+
+Only shows or sounds something: skipped without a presentation, and its failure does not stop the event (G9)
 

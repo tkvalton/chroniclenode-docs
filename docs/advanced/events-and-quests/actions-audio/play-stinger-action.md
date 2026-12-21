@@ -18,6 +18,7 @@ Plays a stinger of a Dynamic Music over the music: a short sound that marks a mo
 | | |
 |---|---|
 | `String` | [get_function_description](#method-get-function-description)() |
+| `bool` | [is_presentation](#method-is-presentation)() |
 
 ## Property descriptions
 
@@ -34,4 +35,8 @@ The Dynamic Music (Audio &gt; Dynamic Music). 0 = the one that plays now
 ### String get_function_description() {#method-get-function-description}
 
 Return a description of this action with parameter placeholders *(from [EventAction](/advanced/events-and-quests/bases/event-action))*
+
+### bool is_presentation() {#method-is-presentation}
+
+Only shows or sounds something: skipped without a presentation, and its failure does not stop the event (G9)
 

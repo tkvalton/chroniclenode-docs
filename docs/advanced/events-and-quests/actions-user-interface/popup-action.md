@@ -4,7 +4,7 @@
 
 **Inherits:** [EventAction](/advanced/events-and-quests/bases/event-action) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-Shows or hides a popup (a scene built on PopupUI: a tutorial, a message, a toast, an achievement). What the popup does (pause, ESC, closing by itself, once only) is set on the popup. Fails when the popup does not exist.
+Shows or hides a popup (a scene built on PopupUI: a tutorial, a message, a toast, an achievement). What the popup does (pause, ESC, closing by itself, once only) is set on the popup. When the popup does not exist it is skipped with a warning: the event goes on (G9).
 
 ## Properties
 
@@ -22,6 +22,7 @@ Shows or hides a popup (a scene built on PopupUI: a tutorial, a message, a toast
 |---|---|
 | `String` | [get_function_description](#method-get-function-description)() |
 | `void` | [cleanup](#method-cleanup)() |
+| `bool` | [is_presentation](#method-is-presentation)() |
 
 ## Enumerations
 
@@ -63,4 +64,8 @@ The sentence the editor shows for the action, with &#123;placeholders&#125; for 
 ### void cleanup() {#method-cleanup}
 
 Stops what the action started (timers, connections) when the event ends.
+
+### bool is_presentation() {#method-is-presentation}
+
+Only shows or sounds something: skipped without a presentation, and its failure does not stop the event (G9)
 

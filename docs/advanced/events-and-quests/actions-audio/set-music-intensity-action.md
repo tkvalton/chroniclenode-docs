@@ -18,6 +18,7 @@ Sets the intensity (0 to 1) of the Dynamic Music that plays: the layers whose "f
 | | |
 |---|---|
 | `String` | [get_function_description](#method-get-function-description)() |
+| `bool` | [is_presentation](#method-is-presentation)() |
 
 ## Property descriptions
 
@@ -34,4 +35,8 @@ The layers jump to it at once instead of fading over the music's fade seconds
 ### String get_function_description() {#method-get-function-description}
 
 Return a description of this action with parameter placeholders *(from [EventAction](/advanced/events-and-quests/bases/event-action))*
+
+### bool is_presentation() {#method-is-presentation}
+
+Only shows or sounds something: skipped without a presentation, and its failure does not stop the event (G9)
 

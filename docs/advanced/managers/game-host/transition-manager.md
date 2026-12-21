@@ -39,6 +39,7 @@ TransitionManager - Clean state machine for game state transitions Handles three
 | `void` | [transition_to_world](#method-transition-to-world)( `world_data: WorldData, spawn_override: Dictionary = {}` ) |
 | `void` | [perform_full_cleanup](#method-perform-full-cleanup)() |
 | `void` | [initialize_core_game_systems](#method-initialize-core-game-systems)() |
+| `void` | [close_loading_screen](#method-close-loading-screen)() |
 | `void` | [transition_to_map_by_id](#method-transition-to-map-by-id)( `map_id: int, spawn_override: Dictionary = {}` ) |
 | `void` | [transition_via_rabbit_hole](#method-transition-via-rabbit-hole)( `target_world_id: int, rabbit_hole_id: int` ) |
 | `void` | [transition_to_exact_position](#method-transition-to-exact-position)( `map_id: int, position: Vector3, rotation: Vector3 = Vector3.ZERO` ) |
@@ -184,6 +185,10 @@ Complete cleanup when exiting MainGame or loading a save This is the master clea
 ### void initialize_core_game_systems() {#method-initialize-core-game-systems}
 
 Initialize core game systems that must be ready before entity creation
+
+### void close_loading_screen() {#method-close-loading-screen}
+
+The loading screen has shown its last step and goes, behind a fade to black (nothing to wait for without a presentation or a loading screen, G9). The caller fades back in
 
 ### void transition_to_map_by_id( map_id: int, spawn_override: Dictionary = &#123;&#125; ) {#method-transition-to-map-by-id}
 

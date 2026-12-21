@@ -29,6 +29,7 @@ Changes how the screen looks: a flash, a red vignette, a blurred grey picture, a
 |---|---|
 | `String` | [get_display_name](#method-get-display-name)() |
 | `String` | [get_function_description](#method-get-function-description)() |
+| `bool` | [is_presentation](#method-is-presentation)() |
 
 ## Enumerations
 
@@ -98,4 +99,8 @@ Return the display name of this Action
 ### String get_function_description() {#method-get-function-description}
 
 Return a description of this action with parameter placeholders
+
+### bool is_presentation() {#method-is-presentation}
+
+Only shows or sounds something: skipped without a presentation, and its failure does not stop the event (G9)
 

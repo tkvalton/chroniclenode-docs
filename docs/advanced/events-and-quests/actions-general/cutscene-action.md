@@ -21,6 +21,7 @@ Action to play or stop an in-game cutscene Uses UIContainer.cutscene_container (
 | `String` | [get_function_description](#method-get-function-description)() |
 | `Dictionary` | [save](#method-save)() |
 | `void` | [load_data](#method-load-data)( `data: Dictionary` ) |
+| `bool` | [is_presentation](#method-is-presentation)() |
 
 ## Enumerations
 
@@ -58,4 +59,8 @@ Save action state to a dictionary
 ### void load_data( data: Dictionary ) {#method-load-data}
 
 Load action state from a dictionary
+
+### bool is_presentation() {#method-is-presentation}
+
+Only shows or sounds something: skipped without a presentation, and its failure does not stop the event (G9)
 

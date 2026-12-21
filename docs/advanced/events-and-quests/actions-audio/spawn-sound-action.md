@@ -28,6 +28,7 @@ Spawns a sound in the world at a place: a bell from a tower, a growl from the da
 |---|---|
 | `String` | [get_function_description](#method-get-function-description)() |
 | `Node3D` | [resolve_place](#method-resolve-place)() |
+| `bool` | [is_presentation](#method-is-presentation)() |
 
 ## Enumerations
 
@@ -95,4 +96,8 @@ Return a description of this action with parameter placeholders *(from [EventAct
 ### Node3D resolve_place() {#method-resolve-place}
 
 The node the place names (null for a position, or when nothing is found)
+
+### bool is_presentation() {#method-is-presentation}
+
+Only shows or sounds something: skipped without a presentation, and its failure does not stop the event (G9)
 
