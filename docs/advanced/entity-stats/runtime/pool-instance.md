@@ -24,6 +24,7 @@ The definition (PoolDefinition) is shared; the instance holds what is particular
 | `float` | [gen_rate](#var-gen-rate) | `0.0` |
 | `float` | [gen_value](#var-gen-value) | `0.0` |
 | `bool` | [regeneration_blocked](#var-regeneration-blocked) | `false` |
+| `bool` | [shown_only](#var-shown-only) | `false` |
 | `ChronoManager` | [chrono_manager](#var-chrono-manager) |  |
 
 ## Methods
@@ -51,6 +52,7 @@ The definition (PoolDefinition) is shared; the instance holds what is particular
 | `bool` | [has_overfill](#method-has-overfill)() |
 | `bool` | [can_absorb_damage](#method-can-absorb-damage)() |
 | `void` | [set_current_value](#method-set-current-value)( `new_value: float` ) |
+| `void` | [show_values](#method-show-values)( `current: float, maximum: float = -1.0, overfill: float = 0.0` ) |
 | `void` | [set_max_value](#method-set-max-value)( `new_max: float` ) |
 | `String` | [get_display_string](#method-get-display-string)() |
 | `void` | [cleanup](#method-cleanup)() |
@@ -127,6 +129,10 @@ Amount per tick
 ### bool regeneration_blocked = false {#var-regeneration-blocked}
 
 Set by the stats component while its owner is dead
+
+### bool shown_only = false {#var-shown-only}
+
+Another machine has the value of this pool, and this one only shows it (Entity.is_shown_only): it does not refill, drain or decay by itself. Set by the stats component; the values come with show_values
 
 ### ChronoManager chrono_manager {#var-chrono-manager}
 
@@ -217,6 +223,10 @@ True while the pool has anything to absorb damage with
 ### void set_current_value( new_value: float ) {#method-set-current-value}
 
 Sets the current value outright, kept inside the limits of the definition. Emits `value_changed`, and `pool_restored` when it rises from empty or `pool_depleted` when it falls to empty
+
+### void show_values( current: float, maximum: float = -1.0, overfill: float = 0.0 ) {#method-show-values}
+
+Shows the values another machine has: the current value, the maximum (below 0: as it is) and the overfill. Whoever shows the pool is told; nothing follows from it here (no `pool_depleted` or `pool_restored`, so an empty pool kills nobody). See StatsComponent.show_pool
 
 ### void set_max_value( new_max: float ) {#method-set-max-value}
 

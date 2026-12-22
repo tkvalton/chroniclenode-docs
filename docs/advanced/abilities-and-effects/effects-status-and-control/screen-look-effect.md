@@ -29,6 +29,8 @@ ScreenLookEffect changes how the screen of the player looks while it lasts: a re
 |---|---|
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
+| `void` | [show_look](#method-show-look)( `effect_instance: EffectInstance` ) |
+| `void` | [end_look](#method-end-look)( `effect_instance: EffectInstance` ) |
 | `bool` | [is_one_off_application](#method-is-one-off-application)() |
 | `String` | [get_effect_description](#method-get-effect-description)() |
 | `String` | [get_editor_description](#method-get-editor-description)() |
@@ -97,6 +99,14 @@ Puts the look on the screen (once per instance, so two of these end independentl
 ### void on_apply_finished( effect_instance: EffectInstance ) {#method-on-apply-finished}
 
 Called when the effect ends: the look fades out
+
+### void show_look( effect_instance: EffectInstance ) {#method-show-look}
+
+The look alone is all this effect does (see Effect.show_look)
+
+### void end_look( effect_instance: EffectInstance ) {#method-end-look}
+
+Ends what show_look and the VFX of an effect that is only shown play (override it with show_look, and call super) *(from [Effect](/advanced/abilities-and-effects/effects-base/effect))*
 
 ### bool is_one_off_application() {#method-is-one-off-application}
 

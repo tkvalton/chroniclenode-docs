@@ -68,6 +68,11 @@ Complete combat orchestration system that handles damage calculations, effect po
 | `DamageResult` | [apply_damage](#method-apply-damage)( `attacker: Variant, target: Variant, raw_damage: float, damage_type: int, effect_instance: EffectInstance, can_be_avoided: bool = true, chain_depth: int = 0` ) |
 | `void` | [announce_miss](#method-announce-miss)( `attacker: Entity, target: Entity, effect_instance: EffectInstance` ) |
 | `DamageResult` | [run_damage_done](#method-run-damage-done)( `attacker: Variant, raw_damage: float, damage_type: int, effect_instance: EffectInstance = null` ) |
+| `bool` | [shows_only](#method-shows-only)() |
+| `void` | [show_damage](#method-show-damage)( `result: DamageResult` ) |
+| `void` | [show_healing](#method-show-healing)( `result: HealingResult` ) |
+| `EffectInstance` | [show_effect](#method-show-effect)( `effect: Effect, originator: Variant, target: Variant, run_id: int = 0, stacks: int = 1, time_left: float = -1.0, crit: bool = false` ) |
+| `bool` | [hide_effect](#method-hide-effect)( `run_id: int, on: Variant = null, reason: EffectInstance.EndReason = EffectInstance.EndReason.REMOVED` ) |
 | `HealingResult` | [apply_healing](#method-apply-healing)( `healer_entity: Variant, target_entity: Variant, raw_healing: float, effect_instance: EffectInstance, chain_depth: int = 0, only_pool_id: int = 0` ) |
 | `HealingResult` | [run_healing_done](#method-run-healing-done)( `healer: Variant, raw_healing: float, effect_instance: EffectInstance = null` ) |
 | `int` | [cleanup_invalid_encounters](#method-cleanup-invalid-encounters)() |
@@ -102,6 +107,10 @@ Emitted when a hit has been fully resolved, with the typed result (also emitted 
 ### healing_pipeline_completed( result: HealingResult ) {#signal-healing-pipeline-completed}
 
 Emitted when a heal has been fully resolved, with the typed result (also emitted on both entities)
+
+## Constants
+
+- `String` **SHOWN_ONLY** = `"Only shown here"` - Why a hit, a heal or an effect did nothing: another machine has the rules of what it was for (Entity.is_shown_only)
 
 ## Variable descriptions
 
@@ -318,6 +327,26 @@ Tells everyone that an attack missed (the outcome of a failed hit roll)
 ### DamageResult run_damage_done( attacker: Variant, raw_damage: float, damage_type: int, effect_instance: EffectInstance = null ) {#method-run-damage-done}
 
 Runs only the attacker's damage-done phase (crits, attack power ...) on a number and returns the DamageResult (`done` is the final number; the triggers and steps are recorded). For effects that apply a number of their own (the pool and stat modifier effects) instead of hitting a target.
+
+### bool shows_only() {#method-shows-only}
+
+Does this game only show what another one decides (SystemHub.shows_only)?
+
+### void show_damage( result: DamageResult ) {#method-show-damage}
+
+Shows a hit another machine resolved, on a target that is only shown here: the number, the log line, the hit-stop, the voices and the flinch. It takes no health (StatsComponent.show_pool), wears no gear, sets off no procs or events and starts no fight
+
+### void show_healing( result: HealingResult ) {#method-show-healing}
+
+Shows a heal another machine resolved, on a target that is only shown here: the number and the log line
+
+### EffectInstance show_effect( effect: Effect, originator: Variant, target: Variant, run_id: int = 0, stacks: int = 1, time_left: float = -1.0, crit: bool = false ) {#method-show-effect}
+
+Shows an effect another machine started: its VFX, its sound, its icon and its time left (below 0: its whole duration). It does nothing else, and it stays until hide_effect. `run_id` is the one the other machine gave it; an effect with that id that is shown already gets the new stacks and time instead. `crit`: its hit was a critical strike. Null when nothing is shown
+
+### bool hide_effect( run_id: int, on: Variant = null, reason: EffectInstance.EndReason = EffectInstance.EndReason.REMOVED ) {#method-hide-effect}
+
+Ends an effect that show_effect shows, by its run id: its look goes, and it does nothing else. `on` is the unit it is on (null: an effect of the world)
 
 ### HealingResult apply_healing( healer_entity: Variant, target_entity: Variant, raw_healing: float, effect_instance: EffectInstance, chain_depth: int = 0, only_pool_id: int = 0 ) {#method-apply-healing}
 

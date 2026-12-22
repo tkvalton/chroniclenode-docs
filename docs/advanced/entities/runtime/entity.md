@@ -51,6 +51,7 @@ Entity is the base class for all characters and creatures in the game world. It 
 | `GameplayConfig.FogState` | [fog_state](#var-fog-state) | `GameplayConfig.FogState.VISIBLE` |
 | `bool` | [is_current_player](#var-is-current-player) | `false` |
 | `bool` | [controlled_remotely](#var-controlled-remotely) | `false` |
+| `bool` | [shown_only](#var-shown-only) | `false` |
 | `bool` | [is_fog_hidden](#var-is-fog-hidden) | `false` |
 | `EntityComponentRegistry` | [components](#var-components) |  |
 | `CollisionShape3D` | [entity_collision](#var-entity-collision) |  |
@@ -90,6 +91,8 @@ Entity is the base class for all characters and creatures in the game world. It 
 |---|---|
 | `bool` | [is_loading_save_data](#method-is-loading-save-data)() |
 | `bool` | [is_controlled_by_human](#method-is-controlled-by-human)() |
+| `bool` | [is_shown_only](#method-is-shown-only)() |
+| `bool` | [only_shown](#method-only-shown)( `unit: Variant` ) *static* |
 | `int` | [get_unique_id](#method-get-unique-id)() |
 | `void` | [initialize_entity](#method-initialize-entity)( `system_hub: GameHost.SystemHub` ) |
 | `void` | [update_movement_tracking](#method-update-movement-tracking)( `delta: float` ) |
@@ -221,6 +224,7 @@ Entity is the base class for all characters and creatures in the game world. It 
 | `void` | [restore_breath](#method-restore-breath)() |
 | `int` | [get_navigation_domain](#method-get-navigation-domain)() |
 | `GameHost.SystemHub` | [get_system_hub](#method-get-system-hub)() |
+| `void` | [show_breath](#method-show-breath)( `seconds: float, drowning: bool = false` ) |
 | `void` | [entity_face_direction](#method-entity-face-direction)( `look_at_direction: Vector3, speed: int = FaceTargetSpeed.INSTANT` ) |
 | `void` | [entity_look_at_object](#method-entity-look-at-object)( `object: Node3D, speed: int = FaceTargetSpeed.INSTANT` ) |
 | `void` | [set_approach_distance](#method-set-approach-distance)( `distance: float` ) |
@@ -246,12 +250,15 @@ Entity is the base class for all characters and creatures in the game world. It 
 | `void` | [enter_combat](#method-enter-combat)( `target_entity: Entity = null` ) |
 | `void` | [exit_combat](#method-exit-combat)() |
 | `void` | [change_combat_state](#method-change-combat-state)( `value: bool` ) |
+| `void` | [show_combat_state](#method-show-combat-state)( `value: bool` ) |
 | `void` | [set_encounter](#method-set-encounter)( `encounter: CombatSession` ) |
 | `void` | [leave_encounter](#method-leave-encounter)() |
 | `Node3D` | [get_attachment_point_node](#method-get-attachment-point-node)( `location: VFXSelection.VfxLocation` ) |
 | `DamageResult` | [take_damage](#method-take-damage)( `result: DamageResult` ) |
 | `HealingResult` | [take_healing](#method-take-healing)( `result: HealingResult` ) |
 | `bool` | [can_apply_school_effect](#method-can-apply-school-effect)( `school_id: int, source_entity: Variant = null, effect: EffectInstance = null` ) |
+| `void` | [show_hit_dealt](#method-show-hit-dealt)( `result: DamageResult` ) |
+| `void` | [show_hit_received](#method-show-hit-received)( `result: DamageResult` ) |
 | `String` | [get_weapon_animation_tag](#method-get-weapon-animation-tag)() |
 | `EffectInstance` | [get_effect](#method-get-effect)( `effect_id: int` ) |
 | `EffectInstance` | [get_effect_from_caller](#method-get-effect-from-caller)( `effect_id: int, originator: Entity` ) |
@@ -306,6 +313,8 @@ Entity is the base class for all characters and creatures in the game world. It 
 | `int` | [run_loot_rules](#method-run-loot-rules)( `trigger: LootRule.Trigger, receiver: Entity = null` ) |
 | `bool` | [has_pending_loot](#method-has-pending-loot)() |
 | `void` | [entity_death](#method-entity-death)( `announce: bool = true` ) |
+| `void` | [show_death](#method-show-death)() |
+| `void` | [show_life](#method-show-life)() |
 | `void` | [resurrect](#method-resurrect)() |
 | `void` | [set_pointer_over](#method-set-pointer-over)( `over: bool` ) |
 | `void` | [set_current_target_hover](#method-set-current-target-hover)() |
@@ -374,6 +383,10 @@ Emitted when the entity dies.
 ### entity_corpse_restored( entity: Entity ) {#signal-entity-corpse-restored}
 
 A saved corpse was put back on load: its death is not announced again (entity_died would count a kill, ask the party for a respawn ...), only what shows a corpse listens
+
+### entity_combat_shown( entity: Entity, in_combat: bool ) {#signal-entity-combat-shown}
+
+Emitted when an entity that is only shown here (is_shown_only) enters or leaves combat: for what shows it. The rules listen to entity_combat_state_changed, which such an entity never emits
 
 ### damage_reflected( attacker: Variant, amount: float, effect: EffectInstance ) {#signal-damage-reflected}
 
@@ -769,6 +782,10 @@ Whether this Player is the character this machine shows and its keys control (th
 
 A person on another machine controls this character (a co-op session sets it; always false in a single-player game). See is_controlled_by_human
 
+### bool shown_only = false {#var-shown-only}
+
+Another machine decides what happens to this character, and this one only shows it (G6 of the multiplayer plan; always false in single player and on a host). See is_shown_only. A guest sets SystemHub.shows_only instead, which counts for everything in its world
+
 ### bool is_fog_hidden = false {#var-is-fog-hidden}
 
 Whether this entity is currently hidden due to fog
@@ -906,6 +923,14 @@ Is the entity being put back from a save right now? What changes then (its healt
 ### bool is_controlled_by_human() {#method-is-controlled-by-human}
 
 Is this character controlled by a person: the one this machine controls, or (in co-op) another player's? A party member that is not is an AI companion: it follows, fights by itself and lets go of a drawn shot at full draw. False for anything that is not a Player
+
+### bool is_shown_only() {#method-is-shown-only}
+
+Is this character only shown here: another machine has its rules? Then nothing here takes its health, heals it, refills its pools, puts an effect on it, kills it, starts its fights or thinks for it. What the other machine tells is shown by the functions that only show: `show_pool` of its stats, CombatManager.show_damage, show_healing, show_effect and hide_effect, and show_death, show_life, show_combat_state and show_breath here
+
+### bool only_shown( unit: Variant ) {#method-only-shown}
+
+is_shown_only for anything that can be hit or carry an effect (an entity, an object of the world; false for a position or nothing)
 
 ### int get_unique_id() {#method-get-unique-id}
 
@@ -1431,6 +1456,10 @@ Where this entity can go (EntityDefinition.NavigationDomain): the party members 
 
 The hub of the game systems this entity was made with (or null before it was made)
 
+### void show_breath( seconds: float, drowning: bool = false ) {#method-show-breath}
+
+Shows the breath of an entity that is only shown here: the seconds left, and whether it drowns. The drowning effect itself comes like any other effect
+
 ### void entity_face_direction( look_at_direction: Vector3, speed: int = FaceTargetSpeed.INSTANT ) {#method-entity-face-direction}
 
 Turns the entity to a direction, at a speed (instantly by default).
@@ -1531,6 +1560,10 @@ The fight is over for the entity: a neutral that was attacked is neutral again.
 
 Sets whether the entity is in combat and tells the components.
 
+### void show_combat_state( value: bool ) {#method-show-combat-state}
+
+Shows an entity that is only shown here in combat, or out of it: the battle cry, the weapon drawn or put away, the outline and the stance. No fight starts or ends here, and nobody is pulled
+
 ### void set_encounter( encounter: CombatSession ) {#method-set-encounter}
 
 Set the current encounter and notify all combat reactions
@@ -1554,6 +1587,14 @@ Completes the HealingResult for a heal on this entity (see StatsComponent.take_h
 ### bool can_apply_school_effect( school_id: int, source_entity: Variant = null, effect: EffectInstance = null ) {#method-can-apply-school-effect}
 
 Can an effect of this school land on the entity (it is not immune and not locked)?
+
+### void show_hit_dealt( result: DamageResult ) {#method-show-hit-dealt}
+
+Shows a hit this entity dealt: the triggers it fired (a critical strike ...) make their voice and animation here and their sound at the target
+
+### void show_hit_received( result: DamageResult ) {#method-show-hit-received}
+
+Shows a hit on this entity: the flinch, the dodge or the block, and the voice. It changes nothing
 
 ### String get_weapon_animation_tag() {#method-get-weapon-animation-tag}
 
@@ -1769,7 +1810,15 @@ Is there a loot rule of this NPC that rolls the first time its inventory is open
 
 ### void entity_death( announce: bool = true ) {#method-entity-death}
 
-`announce` false puts a saved corpse back (loading): the entity becomes a corpse but nobody is told it died
+`announce` false puts a saved corpse back (loading): the entity becomes a corpse but nobody is told it died An entity that is only shown here does not die by itself: see show_death
+
+### void show_death() {#method-show-death}
+
+Shows the death of an entity that is only shown here: it falls, its effects and its marks go. Nothing follows from it here: no killer, loot, experience, lost items, respawn or event
+
+### void show_life() {#method-show-life}
+
+Shows an entity that is only shown here alive again (a revive, a respawn). Its health and its effects come on their own
 
 ### void resurrect() {#method-resurrect}
 

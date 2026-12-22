@@ -58,6 +58,7 @@ TRACKING:
 | `Array[VFX]` | [play_vfx_from_selection](#method-play-vfx-from-selection)( `selection: VFXSelection, target: Variant = null, timer: Timer = null` ) |
 | `VFXMaterial` | [apply_material](#method-apply-material)( `material_sel: VFXSelectionMaterial, target: Variant, timer: Timer = null, item: Object = null` ) |
 | `void` | [stop_material_effects_on_entity](#method-stop-material-effects-on-entity)( `entity: Entity` ) |
+| `void` | [let_go_of_the_dead](#method-let-go-of-the-dead)( `entity: Entity` ) |
 | `void` | [stop_material_effect](#method-stop-material-effect)( `material_effect: VFXMaterial` ) |
 | `Array[VFXMaterial]` | [get_material_effects_for_entity](#method-get-material-effects-for-entity)( `entity: Entity` ) |
 | `bool` | [entity_has_material_effect](#method-entity-has-material-effect)( `entity: Entity, target: VFXSelectionMaterial.MaterialTarget` ) |
@@ -117,6 +118,10 @@ Puts a material effect on an entity and gives it back (null when it could not go
 ### void stop_material_effects_on_entity( entity: Entity ) {#method-stop-material-effects-on-entity}
 
 Stop all material effects on a specific entity
+
+### void let_go_of_the_dead( entity: Entity ) {#method-let-go-of-the-dead}
+
+An entity that is only shown here died (Entity.show_death, which does not emit entity_died): its loops stop, its one-shots stay where they are and its materials come off, as at any death
 
 ### void stop_material_effect( material_effect: VFXMaterial ) {#method-stop-material-effect}
 

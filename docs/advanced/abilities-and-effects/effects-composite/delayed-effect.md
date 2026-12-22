@@ -21,6 +21,8 @@ DelayedEffect applies child effects after a specified delay Can also be configur
 | `void` | [process_before_start](#method-process-before-start)( `effect_instance: EffectInstance` ) |
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `_effect_instance: EffectInstance` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
+| `void` | [show_look](#method-show-look)( `effect_instance: EffectInstance` ) |
+| `void` | [end_look](#method-end-look)( `effect_instance: EffectInstance` ) |
 | `float` | [get_delay_duration](#method-get-delay-duration)() |
 | `bool` | [is_delay_pending](#method-is-delay-pending)( `effect_instance: EffectInstance` ) |
 | `String` | [get_effect_type_description](#method-get-effect-type-description)() |
@@ -60,6 +62,14 @@ Override Delay Effect instead applies child effects on finished
 ### void on_apply_finished( effect_instance: EffectInstance ) {#method-on-apply-finished}
 
 Apply child effects when the delay timer finishes
+
+### void show_look( effect_instance: EffectInstance ) {#method-show-look}
+
+The look alone: the telegraph (see Effect.show_look)
+
+### void end_look( effect_instance: EffectInstance ) {#method-end-look}
+
+Ends what show_look and the VFX of an effect that is only shown play (override it with show_look, and call super) *(from [Effect](/advanced/abilities-and-effects/effects-base/effect))*
 
 ### float get_delay_duration() {#method-get-delay-duration}
 

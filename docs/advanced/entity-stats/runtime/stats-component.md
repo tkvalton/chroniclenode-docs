@@ -89,6 +89,9 @@ Every Entity owns one (`entity.components.stats()`), built from a StatsData. It 
 | `bool` | [remove_resource_pool](#method-remove-resource-pool)( `pool_id: int` ) |
 | `PoolInstance` | [get_master_pool](#method-get-master-pool)() |
 | `PoolInstance` | [get_health_pool](#method-get-health-pool)( `pool_id: int` ) |
+| `bool` | [is_shown_only](#method-is-shown-only)() |
+| `void` | [refresh_shown_only](#method-refresh-shown-only)() |
+| `bool` | [show_pool](#method-show-pool)( `pool_id: int, current: float, maximum: float = -1.0, overfill: float = 0.0` ) |
 | `PoolInstance` | [get_resource_pool](#method-get-resource-pool)( `pool_id: int` ) |
 | `DamageResult` | [take_damage](#method-take-damage)( `result: DamageResult` ) |
 | `void` | [register_redirection_effect](#method-register-redirection-effect)( `effect_instance: EffectInstance` ) |
@@ -482,6 +485,18 @@ The pool whose depletion kills: the master pool, or the first health pool when n
 ### PoolInstance get_health_pool( pool_id: int ) {#method-get-health-pool}
 
 A pool of the health store by its definition id, or null
+
+### bool is_shown_only() {#method-is-shown-only}
+
+Are these the stats of a unit that is only shown here (Entity.is_shown_only)? Its pools are another machine's
+
+### void refresh_shown_only() {#method-refresh-shown-only}
+
+The unit became, or stopped being, only shown here: its pools stop or start counting by themselves
+
+### bool show_pool( pool_id: int, current: float, maximum: float = -1.0, overfill: float = 0.0 ) {#method-show-pool}
+
+Shows the values another machine has for a pool of a unit that is only shown here (a health of 0 kills nobody: Entity.show_death shows a death). False when the unit has no such pool, or its rules are here
 
 ### PoolInstance get_resource_pool( pool_id: int ) {#method-get-resource-pool}
 

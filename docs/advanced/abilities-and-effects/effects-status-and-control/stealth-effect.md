@@ -21,6 +21,8 @@ StealthEffect grants stealth/invisibility to target
 |---|---|
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
+| `void` | [show_look](#method-show-look)( `effect_instance: EffectInstance` ) |
+| `void` | [end_look](#method-end-look)( `effect_instance: EffectInstance` ) |
 | `String` | [get_effect_description](#method-get-effect-description)() |
 | `String` | [get_editor_description](#method-get-editor-description)() |
 
@@ -53,6 +55,14 @@ Applies the specific logic for this effect, granting stealth
 ### void on_apply_finished( effect_instance: EffectInstance ) {#method-on-apply-finished}
 
 Handles the finishing of the effect, removing stealth
+
+### void show_look( effect_instance: EffectInstance ) {#method-show-look}
+
+The look alone: the target is seen as hidden (see Effect.show_look). What breaks the stealth is the other machine's
+
+### void end_look( effect_instance: EffectInstance ) {#method-end-look}
+
+Ends what show_look and the VFX of an effect that is only shown play (override it with show_look, and call super) *(from [Effect](/advanced/abilities-and-effects/effects-base/effect))*
 
 ### String get_effect_description() {#method-get-effect-description}
 

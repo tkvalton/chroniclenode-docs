@@ -56,6 +56,7 @@ Unified interactable object class - uses InteractableDefinition + Interactions A
 | `void` | [initialize_interactable](#method-initialize-interactable)( `system_hub: GameHost.SystemHub` ) |
 | `void` | [show_interact_prompt](#method-show-interact-prompt)() |
 | `void` | [hide_interact_prompt](#method-hide-interact-prompt)() |
+| `bool` | [is_shown_only](#method-is-shown-only)() |
 | `void` | [handle_destruction](#method-handle-destruction)() |
 | `bool` | [is_destroyed](#method-is-destroyed)() |
 | `void` | [set_event_interaction](#method-set-event-interaction)( `given: Interaction` ) |
@@ -322,6 +323,10 @@ Shows the prompt above the object (only to a player who can use it).
 ### void hide_interact_prompt() {#method-hide-interact-prompt}
 
 Hides the prompt above the object.
+
+### bool is_shown_only() {#method-is-shown-only}
+
+Is this object only shown here: another machine has its rules (a guest of a co-op game, SystemHub.shows_only)? See Entity.is_shown_only
 
 ### void handle_destruction() {#method-handle-destruction}
 

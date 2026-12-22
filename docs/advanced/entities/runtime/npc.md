@@ -53,6 +53,9 @@ Runtime Mode:
 | `void` | [setup_mount_crew](#method-setup-mount-crew)() |
 | `void` | [set_event_interaction](#method-set-event-interaction)( `given: Interaction` ) |
 | `void` | [entity_death](#method-entity-death)( `announce: bool = true` ) |
+| `void` | [show_death](#method-show-death)() |
+| `void` | [show_life](#method-show-life)() |
+| `void` | [show_corpse_gone](#method-show-corpse-gone)() |
 | `void` | [respawn_now](#method-respawn-now)() |
 | `void` | [set_encounter_id](#method-set-encounter-id)( `encounter_id: int` ) |
 | `int` | [get_encounter_id](#method-get-encounter-id)() |
@@ -162,6 +165,18 @@ Gives the NPC the interaction of an event in place of the one it has (its own co
 ### void entity_death( announce: bool = true ) {#method-entity-death}
 
 Kills the NPC: the death, the loot, the experience, and the timers of the respawn and the despawn.
+
+### void show_death() {#method-show-death}
+
+Shows the death of an NPC that is only shown here. It cannot be talked to any more; its loot, its respawn and when its corpse goes are the other machine's
+
+### void show_life() {#method-show-life}
+
+Shows an NPC that is only shown here alive again, with its interaction (and its body, when the corpse was gone)
+
+### void show_corpse_gone() {#method-show-corpse-gone}
+
+Hides the corpse of an NPC that is only shown here (its time is over, or its loot is taken)
 
 ### void respawn_now() {#method-respawn-now}
 

@@ -30,6 +30,7 @@ Lightweight runtime instance of an effect that references an EffectDefinition fo
 | `bool` | [rejected](#var-rejected) | `false` |
 | `String` | [rejection_reason](#var-rejection-reason) | `""` |
 | `EndReason` | [end_reason](#var-end-reason) | `EndReason.REMOVED` |
+| `bool` | [shown](#var-shown) | `false` |
 | `bool` | [restoring](#var-restoring) | `false` |
 | `Variant` | [intended_target](#var-intended-target) | `null` |
 | `float` | [charge_fraction](#var-charge-fraction) | `1.0` |
@@ -57,6 +58,8 @@ Lightweight runtime instance of an effect that references an EffectDefinition fo
 | `void` | [initialize](#method-initialize)( `system_hub: GameHost.SystemHub, effect_def: Effect, new_originator: Variant = null, new_target: Variant = null` ) |
 | `Dictionary` | [get_requirement_context](#method-get-requirement-context)() |
 | `void` | [start_effect](#method-start-effect)() |
+| `bool` | [start_shown](#method-start-shown)( `shown_run_id: int = 0, stacks: int = 1, time_left: float = -1.0, crit: bool = false` ) |
+| `void` | [show_change](#method-show-change)( `stacks: int, time_left: float = -1.0` ) |
 | `LocalTime` | [get_local_time](#method-get-local-time)() |
 | `void` | [update_duration](#method-update-duration)( `new_duration: float` ) |
 | `void` | [remove_effect](#method-remove-effect)( `reason: EndReason = EndReason.REMOVED` ) |
@@ -198,6 +201,10 @@ Why the effect was rejected (a requirement it did not meet, an exclusive group t
 
 Why the effect ended (set just before `effect_ended` is emitted; EXPIRED when the duration ran out)
 
+### bool shown = false {#var-shown}
+
+This instance only shows an effect that runs on another machine (CombatManager.show_effect): its VFX, sound, icon and time left. Its logic, its ticks and what its end does never run here
+
 ### bool restoring = false {#var-restoring}
 
 True while a loaded effect applies for the first time: the effect restores itself instead of running its application (see Effect.restore_after_load)
@@ -286,7 +293,15 @@ What the requirements of the effect may ask about what it belongs to: the rank o
 
 ### void start_effect() {#method-start-effect}
 
-Start the effect and begin its logic. Effects that start inside effects are counted: past GameplayConfig.max_effect_depth the effect is refused
+Start the effect and begin its logic. Effects that start inside effects are counted: past GameplayConfig.max_effect_depth the effect is refused (An effect on or from a unit that is only shown here is refused: the machine that has its rules starts it, and CombatManager.show_effect shows it)
+
+### bool start_shown( shown_run_id: int = 0, stacks: int = 1, time_left: float = -1.0, crit: bool = false ) {#method-start-shown}
+
+Shows the effect instead of starting it (CombatManager.show_effect). False when the effect is this machine's to run: then nothing is shown
+
+### void show_change( stacks: int, time_left: float = -1.0 ) {#method-show-change}
+
+An effect that is shown has other stacks or another time left (below 0: its whole duration again)
 
 ### LocalTime get_local_time() {#method-get-local-time}
 

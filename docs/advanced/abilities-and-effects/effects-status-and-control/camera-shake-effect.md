@@ -25,6 +25,8 @@ Where it shakes: with no **Radius** the camera shakes when the TARGET is the cha
 |---|---|
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
+| `void` | [show_look](#method-show-look)( `effect_instance: EffectInstance` ) |
+| `void` | [end_look](#method-end-look)( `effect_instance: EffectInstance` ) |
 | `bool` | [is_one_off_application](#method-is-one-off-application)() |
 | `String` | [get_effect_description](#method-get-effect-description)() |
 | `String` | [get_editor_description](#method-get-editor-description)() |
@@ -66,6 +68,14 @@ Shakes the camera
 ### void on_apply_finished( effect_instance: EffectInstance ) {#method-on-apply-finished}
 
 Handles the finishing of the effect, including cleanup and VFX/SFX (override in child classes if needed, call .super for cleanup) *(from [Effect](/advanced/abilities-and-effects/effects-base/effect))*
+
+### void show_look( effect_instance: EffectInstance ) {#method-show-look}
+
+The look alone is all this effect does (see Effect.show_look)
+
+### void end_look( effect_instance: EffectInstance ) {#method-end-look}
+
+Ends what show_look and the VFX of an effect that is only shown play (override it with show_look, and call super) *(from [Effect](/advanced/abilities-and-effects/effects-base/effect))*
 
 ### bool is_one_off_application() {#method-is-one-off-application}
 

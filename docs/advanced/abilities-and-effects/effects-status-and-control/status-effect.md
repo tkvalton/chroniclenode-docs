@@ -22,6 +22,8 @@ StatusEffect applies a status condition (stun, root, silence, disarm, cripple ..
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
 | `void` | [restore_after_load](#method-restore-after-load)( `effect_instance: EffectInstance` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
+| `void` | [show_look](#method-show-look)( `effect_instance: EffectInstance` ) |
+| `void` | [end_look](#method-end-look)( `effect_instance: EffectInstance` ) |
 | `bool` | [is_animation_active](#method-is-animation-active)( `effect_instance: EffectInstance` ) |
 | `String` | [get_animation_phase](#method-get-animation-phase)( `effect_instance: EffectInstance` ) |
 | `Dictionary` | [validate_animation_exists](#method-validate-animation-exists)( `entity_type: String` ) |
@@ -69,6 +71,14 @@ A loaded status comes back with what was left of it: no new application (the dim
 ### void on_apply_finished( effect_instance: EffectInstance ) {#method-on-apply-finished}
 
 Handles the finishing of the effect, removing the status effect
+
+### void show_look( effect_instance: EffectInstance ) {#method-show-look}
+
+The look alone: the animation of the status (see Effect.show_look). The status itself is known by the effect being on the target
+
+### void end_look( effect_instance: EffectInstance ) {#method-end-look}
+
+Ends what show_look and the VFX of an effect that is only shown play (override it with show_look, and call super) *(from [Effect](/advanced/abilities-and-effects/effects-base/effect))*
 
 ### bool is_animation_active( effect_instance: EffectInstance ) {#method-is-animation-active}
 

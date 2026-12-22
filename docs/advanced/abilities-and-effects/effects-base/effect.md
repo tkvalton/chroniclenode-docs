@@ -64,6 +64,8 @@ The Effect class also manages its lifecycle, including initialization, applicati
 | `bool` | [is_one_off_application](#method-is-one-off-application)() |
 | `void` | [on_stack_reapply](#method-on-stack-reapply)( `_effect_instance: EffectInstance, _old_stack_count: int, _new_stack_count: int` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
+| `void` | [show_look](#method-show-look)( `_effect_instance: EffectInstance` ) |
+| `void` | [end_look](#method-end-look)( `effect_instance: EffectInstance` ) |
 | `void` | [apply_effect_vfx](#method-apply-effect-vfx)( `instance: EffectInstance, crit: bool = false` ) |
 | `void` | [cleanup_effect_vfx](#method-cleanup-effect-vfx)( `instance: EffectInstance` ) |
 | `String` | [get_duration_description](#method-get-duration-description)() |
@@ -285,6 +287,14 @@ Virtual method for custom stack reapply logic Called when an existing effect gai
 ### void on_apply_finished( effect_instance: EffectInstance ) {#method-on-apply-finished}
 
 Handles the finishing of the effect, including cleanup and VFX/SFX (override in child classes if needed, call .super for cleanup)
+
+### void show_look( _effect_instance: EffectInstance ) {#method-show-look}
+
+What an effect that is only shown plays besides its VFX and its sound (the animation of a stun, a telegraph, a shake). Override it in an effect whose logic shows something itself; it must change nothing of the game
+
+### void end_look( effect_instance: EffectInstance ) {#method-end-look}
+
+Ends what show_look and the VFX of an effect that is only shown play (override it with show_look, and call super)
 
 ### void apply_effect_vfx( instance: EffectInstance, crit: bool = false ) {#method-apply-effect-vfx}
 
