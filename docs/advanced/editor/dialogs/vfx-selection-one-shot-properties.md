@@ -63,5 +63,5 @@ Property panel for OneShot VFX selections
 
 ### void on_vfx_name_picked( vfx_name: String ) {#method-on-vfx-name-picked}
 
-A shoot was picked in the window (2026-11-19, the user: shoots and muzzles default to Aim): a muzzle, a burst or an arc (vfx_&lt;theme&gt;_shoot_muzzle|burst|arc_...) faces the way the entity aims and is left where it started (a flash does not drag along with a moving hand); a launch (shoot_launch_...) goes on the Feet point and stays on the ground. They can still be changed after.
+A shoot was picked in the window (2026-11-19, the user: shoots and muzzles default to Aim): a muzzle, a burst or an arc (vfx_&lt;theme&gt;_shoot_muzzle|burst|arc_...) faces the way the entity aims and is left where it started (a flash does not drag along with a moving hand); a launch (shoot_launch_...) goes on the Base and stays on the ground. They can still be changed after.
 

@@ -169,7 +169,7 @@ The options of weapon slot: main hand, off hand.
 
 ### enum PointSlot {#enum-pointslot}
 
-THE POINTS of the model (2026-11-14, the user: a fixed list of points, each a Node3D (a Marker3D) under a BoneAttachment3D of its bone, set in Entity Assets &gt; Skeletons with a 3D tool). Where effects, shots and the eyes of the model are: a point follows its bone and sits where it was put on it (the palm, not the wrist bone; the middle of the head, not the neck). Overhead, Feet, Front and Behind are on the model itself (no bone). The weapon grips (MainHandGrip, OffHandGrip) are points too: the weapon meshes are under them.
+THE POINTS of the model (2026-11-14, the user: a fixed list of points, each a Node3D (a Marker3D) under a BoneAttachment3D of its bone, set in Entity Assets &gt; Skeletons with a 3D tool). Where effects, shots and the eyes of the model are: a point follows its bone and sits where it was put on it (the palm, not the wrist bone; the middle of the head, not the neck). Overhead, Front and Behind are on the model itself (no bone); Feet is the old point under the model, no longer used. The weapon grips (MainHandGrip, OffHandGrip) are points too: the weapon meshes are under them.
 
 - **HEAD** = `0`
 - **CHEST** = `1`
@@ -188,6 +188,8 @@ THE POINTS of the model (2026-11-14, the user: a fixed list of points, each a No
 - **KNEE_RIGHT** = `14`
 - **FRONT** = `15`
 - **BEHIND** = `16`
+- **LEFT_FOOT** = `17`
+- **RIGHT_FOOT** = `18`
 
 ## Constants
 

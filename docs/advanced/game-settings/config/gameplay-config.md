@@ -142,6 +142,8 @@ Configuration for gameplay rules and mechanics
 | `float` | [breath_duration](#prop-breath-duration) | `20.0` |
 | `float` | [breath_recovery_speed](#prop-breath-recovery-speed) | `4.0` |
 | `int` | [drowning_effect_id](#prop-drowning-effect-id) | `0` |
+| `MailAccess` | [mail_access](#prop-mail-access) | `MailAccess.AT_A_MAILBOX` |
+| `bool` | [mail_blocked_rewards](#prop-mail-blocked-rewards) | `false` |
 | `bool` | [item_weight_enabled](#prop-item-weight-enabled) | `false` |
 | `bool` | [dropped_items_enabled](#prop-dropped-items-enabled) | `true` |
 | `int` | [npc_loot_delivery](#prop-npc-loot-delivery) | `0` |
@@ -586,6 +588,13 @@ Who has to hold its breath where a movement volume asks for it (under water): no
 - **NOBODY** = `0`
 - **PLAYERS** = `1`
 - **EVERYONE** = `2`
+
+### enum MailAccess {#enum-mailaccess}
+
+Where a player can read letters: at a mailbox only (a Show UI Panel interaction that opens the panel `mailbox`), or anywhere (the panel key, the unread mark)
+
+- **AT_A_MAILBOX** = `0`
+- **ANYWHERE** = `1`
 
 ### enum PartyExperienceRule {#enum-partyexperiencerule}
 
@@ -1194,6 +1203,16 @@ How fast the breath comes back above the surface compared with how fast it runs 
 ### int drowning_effect_id = 0 {#prop-drowning-effect-id}
 
 The effect that is on an entity while it has no breath left (damage over time: it drowns). It is taken off when the breath comes back. 0 = nothing happens
+
+*Mail*
+
+### MailAccess mail_access = MailAccess.AT_A_MAILBOX {#prop-mail-access}
+
+Where a player can read their letters: only at a mailbox, or anywhere
+
+### bool mail_blocked_rewards = false {#prop-mail-blocked-rewards}
+
+A reward that does not fit in the bag comes by mail instead of waiting for room (quests, conversations, events, crafting, trainers). Off: it waits and is given when there is room
 
 *Older switches*
 

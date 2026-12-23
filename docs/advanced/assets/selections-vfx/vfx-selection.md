@@ -60,7 +60,9 @@ The options of vfx location: base, hands, left hand, right hand, head, chest, we
 - **FEET** = `7`
 - **OVERHEAD** = `8`
 - **FRONT** = `9`
-- **BEHIND** = `10      # Behind the model at its chest height (2026-11-19)`
+- **BEHIND** = `10`
+- **LEFT_FOOT** = `11`
+- **RIGHT_FOOT** = `12`
 
 ### enum VfxOrientation {#enum-vfxorientation}
 

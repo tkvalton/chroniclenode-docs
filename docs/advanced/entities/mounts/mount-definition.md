@@ -24,6 +24,7 @@ The steering is a DriveLogic and each seat is a Seat; both are classes that you 
 | `bool` | [hijackable](#prop-hijackable) | `false` |
 | `String` | [mount_idle_animation](#prop-mount-idle-animation) | `"idle"` |
 | `String` | [mount_move_animation](#prop-mount-move-animation) | `"run"` |
+| `MovementVFXSet` | [movement_vfx](#prop-movement-vfx) |  |
 
 ## Methods
 
@@ -85,6 +86,10 @@ Mount model with an AnimationPlayer: the animation played when the mount stands 
 ### String mount_move_animation = "run" {#prop-mount-move-animation}
 
 Mount model with an AnimationPlayer: the animation played when the mount moves
+
+### MovementVFXSet movement_vfx {#prop-movement-vfx}
+
+The VFX of how the mount moves (footprint effects, a trail, a jump and a landing): a rider plays these, not its own. Null = none
 
 ## Method descriptions
 

@@ -28,6 +28,8 @@ All three can be **land, flying or swimming**, and a **boat** floats on the wate
 | **Can be hijacked** | A vehicle that is **hostile** to a character can be boarded and taken over by it ([hijacking](#hijacking-a-vehicle)). Off: a hostile vehicle cannot be boarded. This is the value a vehicle starts with; an event or an effect changes it for one vehicle | off |
 | **Idle / Move animation** | If the model of the mount has an AnimationPlayer: the animations played when it stands still and when it moves | `idle`, `run` |
 
+**Movement VFX** holds a footprint effect, a trail and the effects of a jump and a landing of the mount. A rider shows these and not their own: see [How a character moves](/basic/assets/vfx#how-a-character-moves).
+
 ### Steering
 
 The **logic** that turns the keys into movement. The list is every class in `data_classes/mount/drive_logic/`:

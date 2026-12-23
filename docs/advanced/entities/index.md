@@ -116,6 +116,7 @@ An entity saves its stats and pools, effects, inventory, equipment, abilities wi
 | [CustomCharacterDefinition](/advanced/entities/definitions/custom-character-definition) | CustomCharacterDefinition - Extended character template with full customization support Stores facial feature configurations, shader color parameters, blend shape weights, and voice selection for creating unique, customizable player characters |
 | [EntityDefinition](/advanced/entities/definitions/entity-definition) | EntityDefinition contains all visual, audio, and display configuration for entities This serves as the base class for NPCDefinition and CharacterDefinition |
 | [InteractableDefinition](/advanced/entities/definitions/interactable-definition) | Core data definition for interactable objects. |
+| [MovementVFXSet](/advanced/entities/definitions/movement-vfx-set) | The VFX of how a character moves (D, E and F of docs/systems/vfx-hooks-plan.md): footprints, a trail, a jump and a landing. |
 | [NPCDefinition](/advanced/entities/definitions/npc-definition) | NPCDefinition extends EntityDefinition with combat stats, AI behavior, and loot systems Used for creating NPC entities with full combat and inventory capabilities |
 | [PlayerClassDefinition](/advanced/entities/definitions/player-class-definition) | PlayerClassDefinition defines the template and progression for player character classes This is a class archetype (like "Warrior", "Mage") not tied to specific entity models |
 | [TemplateBaseline](/advanced/entities/definitions/template-baseline) | What a template was the last time an entity that uses it looked at it: the base values of its stats and pools, its immunities and its abilities. |
@@ -167,6 +168,7 @@ An entity saves its stats and pools, effects, inventory, equipment, abilities wi
 | [MountCrew](/advanced/entities/runtime/mount-crew) | The AI crew of a vehicle: it keeps a ride (a MountSession with no rider) on every seat that has an AI that acts when the seat is empty, so a tank drives and shoots by itself without any NPC sitting in it. |
 | [MountSession](/advanced/entities/runtime/mount-session) | One rider on one seat. |
 | [MovementClaim](/advanced/entities/runtime/movement-claim) | What something asks of the movement of an entity: a movement volume that is around it (water, a weightless room), an effect that lets it fly. |
+| [MovementLooks](/advanced/entities/runtime/movement-looks) | Plays the movement VFX of one character (D, E and F of docs/systems/vfx-hooks-plan.md): footprints, the trail, the jump and the landing. |
 | [NPC](/advanced/entities/runtime/npc) | NPC represents a non-player character in the game. |
 | [NpcLevels](/advanced/entities/runtime/npc-levels) | The level of an NPC and the experience it gives, by the settings of the project (Gameplay Config: NPC Level Scaling and Kill Experience). |
 | [PartyBags](/advanced/entities/runtime/party-bags) | The bags of a party counted together, for what the party does as one (the objectives and the hand-in of a party's quest): how many of an item its members hold between them, and taking items from whoever holds them. |

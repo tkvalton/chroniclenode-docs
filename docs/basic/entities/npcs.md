@@ -54,6 +54,8 @@ An NPC can **follow a [template](/basic/entities/templates)**: the stats, pools,
 | **Motion audio** | The footstep set |
 | **Footprint** | The picture of one footprint of this kind of entity (a sole, a paw, a hoof): a white shape on a transparent background, toes up. The ground tints it and decides how long it stays. **Empty = it leaves no footprints** ([marks on the ground](/basic/world/ground-weather#footprints)) |
 
+**Movement VFX**, under the audio, holds a footprint effect, a trail and the effects of a jump and a landing: see [How a character moves](/basic/assets/vfx#how-a-character-moves). An NPC made from a [template](/basic/entities/templates) starts with a copy of the template's.
+
 ## Stats
 
 The **Stats** section is the same *stats data* a [player class](/basic/entities/player-classes#stats) has: the pools, the core stat overrides (an NPC's **weapon damage** and **weapon speed** are how hard and how fast its bite hits), the base value of each stat, permanent [immunities](/basic/abilities-and-effects/immunities) and level growth overrides.

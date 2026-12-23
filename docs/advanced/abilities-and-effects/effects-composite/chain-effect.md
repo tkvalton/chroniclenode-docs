@@ -19,7 +19,7 @@ ChainEffect applies child effects in a chain between multiple targets
 
 | | |
 |---|---|
-| `void` | [apply_effect_vfx](#method-apply-effect-vfx)( `instance: EffectInstance, crit: bool = false` ) |
+| `Array[VFXSelection]` | [selections_to_play](#method-selections-to-play)( `crit: bool = false` ) |
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
 | `String` | [get_effect_description](#method-get-effect-description)() |
@@ -60,9 +60,9 @@ Which targets the effect jumps to (enemies, allies ...).
 
 ## Method descriptions
 
-### void apply_effect_vfx( instance: EffectInstance, crit: bool = false ) {#method-apply-effect-vfx}
+### Array[VFXSelection] selections_to_play( crit: bool = false ) {#method-selections-to-play}
 
-Override VFX application to handle chain beams
+The beam of a chain runs from target to target and is made by the chain itself: everything else (the extra VFX, a crit VFX, a main VFX that is no beam) plays on the first target as for any effect. What the chain makes is kept apart from these (meta "chain_vfx"), so neither stops the other
 
 ### void specific_effect_logic( effect_instance: EffectInstance ) {#method-specific-effect-logic}
 

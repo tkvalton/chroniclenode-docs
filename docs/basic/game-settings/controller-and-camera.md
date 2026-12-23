@@ -15,7 +15,7 @@ They are kept apart on purpose, so you can combine them: a third-person camera w
 | **Point and Click (single)** | Click the ground to walk there, an enemy to attack it; one character |
 | **Point and Click (RTS)** | Click to command the party, with drag-box selection |
 
-With both point-and-click types an **attack click walks the character to the enemy**. The first click on an enemy selects it, a click on the selected enemy attacks (with **Auto attack on target** of the single type on, the first click attacks already). The character walks until its basic attack reaches the enemy (and sees it, when the attack needs that), follows it if it moves on the way, then stops and attacks. Another order, a cast that needs standing still or a stun ends the walk. Once it has arrived it does not run after an enemy that leaves: click again. With **WASD with Mouse** the character only turns to the enemy, the player walks it.
+With both point-and-click types an **attack click walks the character to the enemy**. The first click on an enemy selects it, a click on the selected enemy attacks (with **Auto attack on target** of the single type on, the first click attacks already). The character walks until its basic attack reaches the enemy (and sees it, when the attack needs that), follows it if it moves on the way, then stops and attacks. Another order, a cast that needs standing still or a stun ends the walk. Once it has arrived it does not run after an enemy that leaves: click again. With **WASD with Mouse** the character only turns to the enemy, the player walks it. A walk the player did not steer (to an NPC or object they clicked, a follow, a fear) goes on until a movement key is pressed.
 
 | Camera type | How it looks |
 |---|---|

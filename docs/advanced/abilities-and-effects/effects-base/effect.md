@@ -47,6 +47,8 @@ The Effect class also manages its lifecycle, including initialization, applicati
 | `int` | [uses_filter_id](#prop-uses-filter-id) | `0` |
 | `SFXSelection` | [sfx_on_applied](#prop-sfx-on-applied) | `null` |
 | `VFXSelection` | [vfx_on_applied](#prop-vfx-on-applied) | `null` |
+| `VFXSelectionOneShot` | [footprint_vfx](#prop-footprint-vfx) | `null` |
+| `VFXSelectionLoop` | [trail_vfx](#prop-trail-vfx) | `null` |
 | `Array[VFXSelection]` | [extra_vfx](#prop-extra-vfx) | `[]` |
 | `VFXSelection` | [vfx_on_crit](#prop-vfx-on-crit) | `null` |
 
@@ -70,6 +72,7 @@ The Effect class also manages its lifecycle, including initialization, applicati
 | `void` | [end_look](#method-end-look)( `effect_instance: EffectInstance` ) |
 | `void` | [apply_effect_vfx](#method-apply-effect-vfx)( `instance: EffectInstance, crit: bool = false` ) |
 | `void` | [cleanup_effect_vfx](#method-cleanup-effect-vfx)( `instance: EffectInstance` ) |
+| `Dictionary` | [vfx_plays](#method-vfx-plays)( `spawned: Array` ) *static* |
 | `String` | [get_duration_description](#method-get-duration-description)() |
 | `String` | [get_effect_description](#method-get-effect-description)() |
 | `Array[Effect]` | [get_child_effect_definitions](#method-get-child-effect-definitions)( `path: Array[int] = []` ) |
@@ -78,6 +81,7 @@ The Effect class also manages its lifecycle, including initialization, applicati
 | `String` | [get_tooltip_text](#method-get-tooltip-text)() |
 | `String` | [get_editor_description](#method-get-editor-description)() |
 | `bool` | [has_vfx](#method-has-vfx)() |
+| `Array[VFXSelection]` | [selections_to_play](#method-selections-to-play)( `crit: bool = false` ) |
 | `Array[VFXSelection]` | [applied_vfx_selections](#method-applied-vfx-selections)( `crit: bool = false` ) |
 | `Dictionary` | [check_requirements](#method-check-requirements)( `entity: Variant, context: Dictionary = {}` ) |
 | `Array[GroupDefinition]` | [get_group_definitions](#method-get-group-definitions)() |
@@ -240,6 +244,14 @@ SFX on effect application
 
 Can be any VFX type including beam, path, telegraph, etc.
 
+### VFXSelectionOneShot footprint_vfx = null {#prop-footprint-vfx}
+
+While the effect is on a character: its steps leave this, and this trails behind it (MovementLooks; of two effects that give one, the one applied last wins)
+
+### VFXSelectionLoop trail_vfx = null {#prop-trail-vfx}
+
+*No description yet.*
+
 ### Array[VFXSelection] extra_vfx = [] {#prop-extra-vfx}
 
 More VFX played with it (2026-11-14, the user: an enchant's particles AND a material on the weapon; barkskin's skin and its leaves). Each can be any kind; a material comes off when the effect ends.
@@ -314,6 +326,10 @@ Apply VFX Plays the VFX of the effect (`crit`: its hit was a critical strike: th
 
 Stop any VFX spawned by this effect (and take its materials off)
 
+### Dictionary vfx_plays( spawned: Array ) {#method-vfx-plays}
+
+Which play of each pooled VFX was kept (instance id -&gt; VFX.play_count)
+
 ### String get_duration_description() {#method-get-duration-description}
 
 Helper method to get duration description from TimeStrategy
@@ -345,6 +361,10 @@ A short text for the effect editor that says what the effect does.
 ### bool has_vfx() {#method-has-vfx}
 
 Check if effect has VFX configured
+
+### Array[VFXSelection] selections_to_play( crit: bool = false ) {#method-selections-to-play}
+
+The VFX that apply_effect_vfx plays on the target (a chain makes its beams itself)
 
 ### Array[VFXSelection] applied_vfx_selections( crit: bool = false ) {#method-applied-vfx-selections}
 

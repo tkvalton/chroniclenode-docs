@@ -17,6 +17,7 @@ PlayerClassDefinition defines the template and progression for player character 
 | `Array[int]` | [skill_trees](#prop-skill-trees) | `[]` |
 | `Array[ActionBarLayoutEntry]` | [action_bar_layout](#prop-action-bar-layout) | `[]` |
 | `StatsData` | [stats_data](#prop-stats-data) |  |
+| `MovementVFXSet` | [movement_vfx](#prop-movement-vfx) |  |
 | `int` | [basic_attack_data](#prop-basic-attack-data) |  |
 | `Array[int]` | [active_abilities_data](#prop-active-abilities-data) |  |
 | `Array[int]` | [passive_abilities_data](#prop-passive-abilities-data) |  |
@@ -94,6 +95,10 @@ The planned action bar of the class: the ability that belongs on each slot and w
 ### StatsData stats_data {#prop-stats-data}
 
 Stats configuration including health, resources, and combat stats
+
+### MovementVFXSet movement_vfx {#prop-movement-vfx}
+
+The VFX of how a character of this class moves, for a character that has none of its own (MovementVFXSet). Null = none
 
 *Ability Definitions*
 

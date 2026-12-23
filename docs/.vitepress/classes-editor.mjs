@@ -1595,6 +1595,11 @@ export const groups = [
         "file": "editor_components/controls/config_fields/mesh_rotation_field.gd"
       },
       {
+        "name": "MovementVFXFields",
+        "base": "FoldableContainer",
+        "file": "editor_components/controls/movement_vfx_fields.gd"
+      },
+      {
         "name": "NamePickerField",
         "base": "ConfigField",
         "file": "editor_components/controls/config_fields/name_picker_field.gd"

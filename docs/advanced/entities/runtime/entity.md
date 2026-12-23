@@ -83,6 +83,7 @@ Entity is the base class for all characters and creatures in the game world. It 
 | `float` | [breath](#var-breath) | `-1.0` |
 | `AimProvider` | [aim_provider](#var-aim-provider) | `null` |
 | `Array` | [loot_rolled](#var-loot-rolled) | `[]` |
+| `MovementLooks` | [movement_looks](#var-movement-looks) | `null` |
 | `Variant` | [save_position_override](#var-save-position-override) | `null` |
 
 ## Methods
@@ -910,6 +911,10 @@ Where this entity is aiming (see AimProvider). The controller of the player in c
 ### Array loot_rolled = [] {#var-loot-rolled}
 
 The numbers of the loot rules that have rolled (a rule on Initialize or First Access rolls once). Saved with the NPC
+
+### MovementLooks movement_looks = null {#var-movement-looks}
+
+The node that plays the movement VFX of this character (footprints, trail, jump), when it has any (MovementLooks.refresh)
 
 ### Variant save_position_override = null {#var-save-position-override}
 

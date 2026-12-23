@@ -226,7 +226,7 @@ A loop or oneshot selection has a **Location**: a point of the model (see [Skele
 
 Facing, Aim, Upright and Travel point the effect's front (its -Z, the way shots and projectiles are made) that way.
 
-A oneshot also has **Follow the point while it plays**: off, the effect is left where it started (a muzzle flash does not drag along with a moving hand). Picking a shoot in the window sets these for you: a muzzle, burst or arc gets **Aim** and Follow off; a launch goes on **Feet** and stays on the ground. Picking a tome, scroll, ancient scroll or front circle puts it on **Front**.
+A oneshot also has **Follow the point while it plays**: off, the effect is left where it started (a muzzle flash does not drag along with a moving hand). Picking a shoot in the window sets these for you: a muzzle, burst or arc gets **Aim** and Follow off; a launch goes on **Base** and stays on the ground. Picking a tome, scroll, ancient scroll or front circle puts it on **Front**.
 
 An effect scene can also say it itself, with metadata on its root node. It is read when you pick the effect, and you can change everything after. Selections you saved before stay as they are.
 
@@ -239,7 +239,30 @@ An effect scene can also say it itself, with metadata on its root node. It is re
 
 Effects that come in pairs fill each other in. When you pick a `_movement_warp_out_` or `_movement_leap_launch_` effect as the **VFX on leave** of a [movement effect](/basic/abilities-and-effects/effect-types#movement), an empty **VFX on arrival** gets the `_warp_in_` or `_leap_land_` with the same number, if there is one.
 
+**Hands** and **Feet** play the effect twice, one copy on each hand or foot. **Left foot** and **Right foot** play it on one. A model without foot points (a slime, a ghost) and an object get one copy on **Base**. Use Base for an effect round the whole body.
+
 In the VFX tab, **Attach** puts the effect on a point of the figure and **Turn** shows the orientation (the preview has nothing to aim at, so Aim faces the way the figure faces).
+
+### How a character moves
+
+The **Movement VFX** section holds the effects of how a character moves. It is in the editors of [NPCs](/basic/entities/npcs), [playable characters](/basic/entities/playable-character), [player classes](/basic/entities/player-classes) and [mounts](/basic/entities/mounts). Everything is empty at first, and an empty row plays nothing.
+
+| Field | What it does | Default |
+|---|---|---|
+| **Footprint** | A oneshot left on the ground under the foot that steps, turned the way it walks | none |
+| **Replace terrain marks** | On: the effect takes the place of the [footprint of the ground](/basic/world/ground-weather#footprints). Off: both show | off |
+| **Trail** | A loop on the character while it moves. For a trail behind it, use the orientation **Travel** | none |
+| **Trail plays when** | **Moving**: on the ground. **Sprinting**: on the ground, with a movement speed at least a fifth above the character's own. **Flying**. **Mounted**. One that holds is enough | Moving |
+| **Trail min speed** | No trail below this speed, in metres a second | `0` |
+| **Jump launch** | A oneshot where a jump leaves the ground | none |
+| **Landing** | A oneshot where a jump or a fall ends | none |
+| **Landing min fall speed** | The landing plays when the character comes down faster than this, in metres a second | `5` |
+
+- **Which set plays.** The character's own set, or the set of its class when it has none. A rider uses the set of the mount.
+- **From an effect.** An [effect](/basic/abilities-and-effects/effects#sfx-and-vfx) can give **Footprints** and a **Trail** while it lasts, such as burning steps from a haste. It wins over the set, and of two effects the one applied last wins. Such a trail plays for any movement.
+- **In the air** the trail pauses, so a short jump does not restart it. It ends shortly after the character stops.
+- The leap of a movement effect plays no launch or landing: it has [VFX of its own](/basic/abilities-and-effects/effect-types#movement).
+- Nothing plays more than 40 m from the camera.
 
 ### What goes where
 
@@ -340,7 +363,7 @@ The **Fade** row under the preview lets you look at a fade on its own, for an ef
 
 A material in the preview is the preview's own copy, so nothing you try there changes the material in the library.
 
-**Attach** in the figure row (with a skeleton chosen) puts the effect on a point of the figure, so you see it as it plays in game: Feet, Chest, Head, Overhead, a hand, a weapon. **Hands** puts it on **both** hands, one on each, as an effect whose attachment point is *Hands* plays (a cast in both hands); the two play, take the tint and fade together.
+**Attach** in the figure row (with a skeleton chosen) puts the effect on a point of the figure, so you see it as it plays in game: Feet (a copy on each foot), Left foot, Right foot, Chest, Head, Overhead, a hand, a weapon. **Hands** puts it on **both** hands, one on each, as an effect whose attachment point is *Hands* plays (a cast in both hands); the two play, take the tint and fade together.
 
 The fade works through the shaders of the toolkit (`fx_fade.gdshaderinc`, the instance uniforms `vfx_fade` and `vfx_fade_style`; every effect shader has it). A node drawn with another material (a `StandardMaterial3D`, a shader you wrote) fades by its *Transparency*, lights by their energy, decals by their modulate. To make your own shader fade as the toolkit's do, include `fx_fade.gdshaderinc` and, in `fragment()`, multiply `ALPHA` by `fx_fade(UV)`. For a solid shader, `discard` when `fx_fade_cut(UV, FRAGCOORD.xy) > 0.5`.
 

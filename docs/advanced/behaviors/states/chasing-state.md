@@ -28,6 +28,10 @@ ChasingState with LOS-aware navigation that repositions when stuck
 ## Constants
 
 - `int` **MAX_REPOSITIONING_ATTEMPTS** = `3` - How many times the entity moves to get a clear line to its target before it gives up.
+- `float` **TARGET_MOVED** = `0.5` - How far the target moves before the chase aims at it again.
+- `float` **RETRY_SECONDS** = `1.0` - How long a chase whose walk is over waits before it tries again, with nothing changed.
+- `float` **BODY_AHEAD** = `0.3` - Another character's body this close ahead: it waits rather than run against it.
+- `int` **MAX_WAITS** = `5` - After this many waits behind a body it tries all the same (it may get round).
 
 ## Variable descriptions
 

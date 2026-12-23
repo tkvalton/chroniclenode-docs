@@ -30,6 +30,11 @@ export const groups = [
         "file": "data_classes/entity/interactable_object_definition.gd"
       },
       {
+        "name": "MovementVFXSet",
+        "base": "Resource",
+        "file": "data_classes/entity/movement_vfx_set.gd"
+      },
+      {
         "name": "NPCDefinition",
         "base": "EntityDefinition",
         "file": "data_classes/entity/npc_definition.gd"
@@ -296,6 +301,11 @@ export const groups = [
         "name": "MovementClaim",
         "base": "RefCounted",
         "file": "runtime_classes/entity/movement_claim.gd"
+      },
+      {
+        "name": "MovementLooks",
+        "base": "Node",
+        "file": "runtime_classes/entity/components/movement_looks.gd"
       },
       {
         "name": "NPC",

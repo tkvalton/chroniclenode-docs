@@ -25,6 +25,7 @@ EntityRigComponent manages visual representation and effects for entities. Exten
 | `int` | [item_weapon_slot](#method-item-weapon-slot)( `item: Object` ) |
 | `bool` | [apply_vfx_material_effect](#method-apply-vfx-material-effect)( `selection: VFXSelectionMaterial, _timer: Timer = null` ) |
 | `bool` | [cleanup_vfx_material_effect](#method-cleanup-vfx-material-effect)( `selection: VFXSelectionMaterial` ) |
+| `bool` | [has_foot_points](#method-has-foot-points)() |
 | `Node3D` | [get_attachment_point_node](#method-get-attachment-point-node)( `location: VFXSelection.VfxLocation` ) |
 | `void` | [sync_true_pose](#method-sync-true-pose)() |
 | `void` | [hold_look](#method-hold-look)( `scale: float` ) |
@@ -84,6 +85,10 @@ Puts a material effect on the model (a layer keyed by the selection; VFXMaterial
 ### bool cleanup_vfx_material_effect( selection: VFXSelectionMaterial ) {#method-cleanup-vfx-material-effect}
 
 Takes a material effect off the model (only its layer).
+
+### bool has_foot_points() {#method-has-foot-points}
+
+Has the model a point on each foot (Feet then plays one copy on each)? *(from [RigComponent](/advanced/assets/rig/rig-component))*
 
 ### Node3D get_attachment_point_node( location: VFXSelection.VfxLocation ) {#method-get-attachment-point-node}
 

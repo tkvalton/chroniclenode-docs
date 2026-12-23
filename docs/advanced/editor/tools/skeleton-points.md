@@ -4,7 +4,7 @@
 
 **Inherits:** [ScenePoints](/advanced/editor/tools/scene-points) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 
-THE POINTS OF A SKELETON (2026-11-14; GeneralSkeleton.POINTS and GRIPS): each point is a Marker3D under the BoneAttachment3D of its bone (one per bone, shared by the points on it), Overhead, Feet, Front and Behind are on the skeleton itself. The weapon grips are points too, and the weapon mesh of the slot is under its grip. A skeleton made before the points gets them with ensure_all (Entity Assets &gt; Skeletons: Add missing points): the old BoneAttachment3D of a bone is reused, the weapon meshes go under new grips (where they were: nothing moves), and Head (on human_male, a mesh holder at the feet before) is put on the Head bone.
+THE POINTS OF A SKELETON (2026-11-14; GeneralSkeleton.POINTS and GRIPS): each point is a Marker3D under the BoneAttachment3D of its bone (one per bone, shared by the points on it), Overhead, Front and Behind are on the skeleton itself, the two foot points at the soles of the foot bones. The weapon grips are points too, and the weapon mesh of the slot is under its grip. A skeleton made before the points gets them with ensure_all (Entity Assets &gt; Skeletons: Add missing points): the old BoneAttachment3D of a bone is reused, the weapon meshes go under new grips (where they were: nothing moves), and Head (on human_male, a mesh holder at the feet before) is put on the Head bone.
 
 ## Methods
 
@@ -26,7 +26,7 @@ THE POINTS OF A SKELETON (2026-11-14; GeneralSkeleton.POINTS and GRIPS): each po
 - `String` **BONE_PREFIX** = `"Bone"` - The name of a BoneAttachment3D this makes for a bone ("Bone" + the bone)
 - `float` **OVERHEAD_SHARE** = `0.16` - How far above the head the Overhead point is made (of the height of the head), at least
 - `float` **OVERHEAD_MIN** = `0.2`
-- `float` **FEET_HEIGHT** = `0.1` - Feet: a little above the ground (as the effects were before the points)
+- `float` **FEET_HEIGHT** = `0.1` - The old Feet point: a little above the ground (no longer made: the two foot points)
 - `float` **FRONT_SHARE** = `0.38` - Front and Behind (2026-11-19): at the height of the chest, in front (+Z, the model's front) and behind by a share of that height (a small creature's point is close to it), kept between the limits; at FRONT_HEIGHT on a skeleton with no chest bone
 - `float` **BEHIND_SHARE** = `0.34`
 - `float` **REACH_MIN** = `0.2`

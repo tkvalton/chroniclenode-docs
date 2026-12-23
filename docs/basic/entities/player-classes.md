@@ -12,6 +12,8 @@ A **player class** is what a character can *do*: Warrior, Mage, Ranger. It holds
 | **Class color** | The color of the class in the interface |
 | **Template** section | The [template](/basic/entities/templates) this class follows, what it changed on top of it, how many characters use it, and **Save as template...** |
 
+**Movement VFX** holds a footprint effect, a trail and the effects of a jump and a landing, for characters of the class that have none of their own: see [How a character moves](/basic/assets/vfx#how-a-character-moves).
+
 ## Stats
 
 The **Stats** section is the *stats data* of the class. It sets what every character of this class starts with. Every character has an instance of **every** stat; this is where the class says which numbers are not zero.

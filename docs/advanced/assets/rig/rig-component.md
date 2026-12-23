@@ -19,7 +19,7 @@ Base runtime rig class shared by EntityRigComponent and InteractableRigComponent
 | `Decal` | [hitbox_outline](#var-hitbox-outline) |  |
 | `Decal` | [target_marker](#var-target-marker) |  |
 | `Decal` | [selection_marker](#var-selection-marker) |  |
-| `Array[Array]` | [remote_transforms](#var-remote-transforms) | `[[], [], [], [], [], [], [], [], [], []]` |
+| `Array[Array]` | [remote_transforms](#var-remote-transforms) | `[[], [], [], [], [], [], [], [], [], [], [], []]` |
 | `Array[RemoteTransform3D]` | [active_remotes](#var-active-remotes) | `[]` |
 
 ## Methods
@@ -36,7 +36,8 @@ Base runtime rig class shared by EntityRigComponent and InteractableRigComponent
 | `RemoteTransform3D` | [find_available_remote](#method-find-available-remote)( `slot_index: RemoteSlotIndex` ) |
 | `RemoteTransform3D` | [assign_remote_transform](#method-assign-remote-transform)( `effect_vfx: VFX, location: VFXSelection.VfxLocation` ) |
 | `RemoteTransform3D` | [assign_turn_remote](#method-assign-turn-remote)( `effect_vfx: VFX` ) |
-| `Array[RemoteTransform3D]` | [assign_remote_transforms_for_hands](#method-assign-remote-transforms-for-hands)( `right_hand_vfx: VFX, left_hand_vfx: VFX` ) |
+| `bool` | [has_foot_points](#method-has-foot-points)() |
+| `Array[RemoteTransform3D]` | [assign_remote_transforms_for_hands](#method-assign-remote-transforms-for-hands)( `right_hand_vfx: VFX, left_hand_vfx: VFX, right_location: VFXSelection.VfxLocation = VFXSelection.VfxLocation.RIGHT_HAND, left_location: VFXSelection.VfxLocation = VFXSelection.VfxLocation.LEFT_HAND` ) |
 | `void` | [release_remote](#method-release-remote)( `remote: RemoteTransform3D` ) |
 | `void` | [animate_transparency](#method-animate-transparency)( `target_alpha: float, duration: float = 3.5` ) |
 | `void` | [show_rig](#method-show-rig)( `duration: float = 3.5` ) |
@@ -67,6 +68,8 @@ The places on the model where a visual effect can attach (base, hands, head, che
 - **OVERHEAD** = `7`
 - **FRONT** = `8`
 - **BEHIND** = `9`
+- **LEFT_FOOT** = `10`
+- **RIGHT_FOOT** = `11`
 
 ### enum HighlightType {#enum-highlighttype}
 
@@ -111,7 +114,7 @@ The decal that marks the entity as the target.
 
 The decal that marks the entity as selected.
 
-### Array[Array] remote_transforms = [[], [], [], [], [], [], [], [], [], []] {#var-remote-transforms}
+### Array[Array] remote_transforms = [[], [], [], [], [], [], [], [], [], [], [], []] {#var-remote-transforms}
 
 The remote transforms of each slot, ready for a visual effect to use.
 
@@ -161,9 +164,13 @@ Gives a visual effect a remote transform at a place on the model. Hands are made
 
 A remote that turns an effect with the model and nothing else (rotation only, from the base of the rig): an effect that faces the way the model faces while another remote moves it with a point (VFXSelection.VfxOrientation.FACING)
 
-### Array[RemoteTransform3D] assign_remote_transforms_for_hands( right_hand_vfx: VFX, left_hand_vfx: VFX ) {#method-assign-remote-transforms-for-hands}
+### bool has_foot_points() {#method-has-foot-points}
 
-Gives the effects of the right and the left hand a remote transform each.
+Has the model a point on each foot (Feet then plays one copy on each)?
+
+### Array[RemoteTransform3D] assign_remote_transforms_for_hands( right_hand_vfx: VFX, left_hand_vfx: VFX, right_location: VFXSelection.VfxLocation = VFXSelection.VfxLocation.RIGHT_HAND, left_location: VFXSelection.VfxLocation = VFXSelection.VfxLocation.LEFT_HAND ) {#method-assign-remote-transforms-for-hands}
+
+Gives the effects of a pair (the right and the left hand, or foot) a remote transform each.
 
 ### void release_remote( remote: RemoteTransform3D ) {#method-release-remote}
 

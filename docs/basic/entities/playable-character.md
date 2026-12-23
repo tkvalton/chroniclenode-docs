@@ -37,6 +37,8 @@ Characters are used in three places:
 | **Motion audio** | The footstep set (humanoid, beast) |
 | **Footprint** | The picture of one footprint of this kind of entity (a sole, a paw, a hoof): a white shape on a transparent background, toes up. The ground tints it and decides how long it stays. **Empty = it leaves no footprints** ([marks on the ground](/basic/world/ground-weather#footprints)) |
 
+**Movement VFX**, under the audio, holds a footprint effect, a trail and the effects of a jump and a landing: see [How a character moves](/basic/assets/vfx#how-a-character-moves). A character without its own uses those of its class.
+
 ## Inventory
 
 **Starting inventory & currency** lists the [items](/basic/items/items) and [currency](/basic/items/currency) the character brings. Right-click to add or remove.

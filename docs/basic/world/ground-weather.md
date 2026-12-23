@@ -65,7 +65,7 @@ Only an entity that has a **Footprint** picture (in its [NPC](/basic/entities/np
 3. **A terrain texture with Leaves footprints on** ([Footprints](/basic/assets/terrain-textures#footprints)) leaves them in its own colour for its own time. Sand, mud and soft earth.
 4. **Soft ground in heavy rain** (a texture that darkens a lot when wet) leaves dark footprints that fill up fast.
 
-Nothing else leaves footprints: grass, rock and stone stay clean. The feet take turns (left, right), the toes point the way the entity faces, and the size comes from the size of the entity. Use a white shape: the ground tints it. Footprints are drawn only near the camera.
+Nothing else leaves footprints: grass, rock and stone stay clean. The feet take turns (left, right), the toes point the way the entity faces, and the size comes from the size of the entity. Use a white shape: the ground tints it. Footprints are drawn only near the camera. A visual effect for each step, beside the mark or in its place, is set in [Movement VFX](/basic/assets/vfx#how-a-character-moves).
 
 The switch, the limit and the distance are in the [Gameplay Config](/basic/game-settings/gameplay-config#ground-marks).
 

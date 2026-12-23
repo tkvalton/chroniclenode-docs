@@ -17,6 +17,7 @@ EntityDefinition contains all visual, audio, and display configuration for entit
 | `EntityCollisionShape` | [entity_collision_shape](#prop-entity-collision-shape) | `EntityCollisionShape.NORMAL` |
 | `NavigationDomain` | [navigation_domain](#prop-navigation-domain) | `NavigationDomain.AMPHIBIOUS` |
 | `Texture2D` | [footprint_texture](#prop-footprint-texture) |  |
+| `MovementVFXSet` | [movement_vfx](#prop-movement-vfx) |  |
 | `String` | [animation_type](#prop-animation-type) | `""` |
 | `Array[String]` | [animation_packages](#prop-animation-packages) | `["core", "ability_animations", "transitions"]` |
 | `String` | [selected_voice_type](#prop-selected-voice-type) | `""` |
@@ -104,6 +105,10 @@ Where this kind of entity can go: walk and swim (Amphibious), walk only (Land) o
 ### Texture2D footprint_texture {#prop-footprint-texture}
 
 The picture of one footprint of this kind of entity (a boot sole, a paw, a hoof): a white shape on a transparent background, the toes pointing up. The ground tints it and says how long it stays. Empty = this entity leaves no footprints
+
+### MovementVFXSet movement_vfx {#prop-movement-vfx}
+
+The VFX of how it moves (footprint effects, a trail, a jump and a landing). A rider uses the set of its mount. Null = none
 
 *Animation Configuration*
 
