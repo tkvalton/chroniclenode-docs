@@ -57,6 +57,13 @@ To check what the player holds at a moment (a conversation, an *If* action, a re
 
 **Add Reward** gives the player [rewards](/basic/shared-systems/rewards) when the quest completes: experience, items, gold, reputation, a skill point. Right-click a reward to edit, remove, move or clear. If a reward needs room the player does not have (an item and a full bag), the player is told and the quest **waits**; it completes by itself as soon as there is room (a hand-in quest, when it is handed in again).
 
+**Rewards are** says who gets them in a party:
+
+| Rewards are | Who gets them |
+|---|---|
+| **Shared** (default) | The character who completes the quest or hands it in |
+| **Unique** | That character, and every party member near them, companions too: each gets their own. "Near" is the **Party experience range** of the Gameplay Config (60 m by default). A member with a full bag gets the item when there is room. What the party has together, such as its standing with a faction, is given once |
+
 ### Requirements
 
 **Add Requirement** adds a [requirement](/basic/shared-systems/requirements) the player must meet to **accept** the quest: a level, a class, a quest done, an item. All of them must be met. A conversation that offers the quest shows it only to players who meet them.
@@ -78,7 +85,9 @@ A quest can **take** something when it completes: *Hand in 10 Boar Meat*, *pay 5
 The **Hand-in cost** section of the quest editor lists **Money** (currencies) and **Items taken**. Items can be any item, including [quest items that are kept aside](/basic/items/quest-items#quest-items-kept-aside).
 
 - The quest **waits** until the player can pay **all** of it: the player is told what is missing, nothing is taken, and the quest completes by itself when the player can pay (a hand-in quest, when it is handed in again).
-- The cost is taken from the bag of the player who completes it (the shared bag, when the party [shares it](/basic/entities/shared-inventory)), then the rewards are given.
+- In a quest of the party, the bags of its members **count together**: the items are taken from the bag of the character who hands the quest in first, then from the others. In a quest of one character only that character's bag counts. See [Quest items in a party](/basic/entities/shared-inventory#quest-items-in-a-party).
+- The money comes from the character who hands it in (from the shared purse, when the party [shares it](/basic/entities/shared-inventory)).
+- The rewards are given after the cost is paid.
 - Paying is separate from the **objective**: an objective *Have 10 herbs* only checks. Add the same herbs as a cost to have them taken.
 
 The same thing in the middle of the world (a toll, a bribe, an item handed to a guard) is the **Take Items** and **Take Currency** [event actions](/basic/events-and-quests/event-actions).

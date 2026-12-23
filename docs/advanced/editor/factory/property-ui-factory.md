@@ -32,7 +32,7 @@ Factory for creating UI controls with consistent styling and behavior Uses class
 | `Button` | [create_sfx_selection_button](#method-create-sfx-selection-button)( `initial_selection: SFXSelection, dialog_manager: DialogManager, callback: Callable = Callable(), button_text: String = "Select SFX"` ) *static* |
 | `Button` | [create_voice_line_button](#method-create-voice-line-button)( `initial_selection: SFXSelection, dialog_manager: DialogManager, callback: Callable = Callable(), button_text: String = "Select voice line"` ) *static* |
 | `HBoxContainer` | [create_voice_line_button_field](#method-create-voice-line-button-field)( `label_text: String, initial_selection: SFXSelection, dialog_manager: DialogManager, tooltip: String, callback: Callable, target_container: Control = null, button_text: String = "Select voice line"` ) *static* |
-| `Button` | [create_vfx_selection_button](#method-create-vfx-selection-button)( `initial_selection: VFXSelection, dialog_manager: DialogManager, callback: Callable = Callable(), button_text: String = "Select VFX"` ) *static* |
+| `Button` | [create_vfx_selection_button](#method-create-vfx-selection-button)( `initial_selection: VFXSelection, dialog_manager: DialogManager, callback: Callable = Callable(), button_text: String = "Select VFX", forced_type: String = "", forced_class: String = ""` ) *static* |
 | `Button` | [create_shape_selection_button](#method-create-shape-selection-button)( `initial_shape: Shape3D, dialog_manager: DialogManager, callback: Callable = Callable(), button_text: String = "Configure Shape", context: String = ""` ) *static* |
 | `Button` | [create_animation_selection_button](#method-create-animation-selection-button)( `initial_selection: AnimationSelection, dialog_manager: DialogManager, callback: Callable = Callable(), button_text: String = "Select Animation"` ) *static* |
 | `DatabaseArrayControl` | [create_option_button_array](#method-create-option-button-array)( `database: String, initial_ids: Array[int], callback: Callable = Callable(), options: Dictionary = {}` ) *static* |
@@ -52,7 +52,7 @@ Factory for creating UI controls with consistent styling and behavior Uses class
 | `HBoxContainer` | [create_option_button_array_field](#method-create-option-button-array-field)( `label_text: String, database: String, initial_ids: Array[int], tooltip: String, callback: Callable, target_container: Control = null, options: Dictionary = {}` ) *static* |
 | `HBoxContainer` | [create_resource_button_array_field](#method-create-resource-button-array-field)( `label_text: String, database: String, initial_ids: Array[int], dialog_manager: DialogManager, tooltip: String, callback: Callable, target_container: Control = null, options: Dictionary = {}` ) *static* |
 | `HBoxContainer` | [create_sfx_selection_button_field](#method-create-sfx-selection-button-field)( `label_text: String, initial_selection: SFXSelection, dialog_manager: DialogManager, tooltip: String, callback: Callable, target_container: Control = null, button_text: String = "Select SFX"` ) *static* |
-| `HBoxContainer` | [create_vfx_selection_button_field](#method-create-vfx-selection-button-field)( `label_text: String, initial_selection: VFXSelection, dialog_manager: DialogManager, tooltip: String, callback: Callable, target_container: Control = null, button_text: String = "Select VFX"` ) *static* |
+| `HBoxContainer` | [create_vfx_selection_button_field](#method-create-vfx-selection-button-field)( `label_text: String, initial_selection: VFXSelection, dialog_manager: DialogManager, tooltip: String, callback: Callable, target_container: Control = null, button_text: String = "Select VFX", forced_type: String = "", forced_class: String = ""` ) *static* |
 | `HBoxContainer` | [create_shape_selection_button_field](#method-create-shape-selection-button-field)( `label_text: String, initial_shape: Shape3D, dialog_manager: DialogManager, tooltip: String, callback: Callable, target_container: Control = null, button_text: String = "Configure Shape", context: String = ""` ) *static* |
 | `HBoxContainer` | [create_animation_selection_button_field](#method-create-animation-selection-button-field)( `label_text: String, initial_selection: AnimationSelection, dialog_manager: DialogManager, tooltip: String, callback: Callable, target_container: Control = null, button_text: String = "Select Animation"` ) *static* |
 | `HBoxContainer` | [create_unified_resource_button_field](#method-create-unified-resource-button-field)( `label_text: String, category: String, current_resource: Resource, dialog_manager: DialogManager, tooltip: String, callback: Callable, target_container: Control = null` ) *static* |
@@ -129,7 +129,7 @@ Creates a button that opens the SFX Selection Dialog locked to a voice line (a S
 
 *No description yet.*
 
-### Button create_vfx_selection_button( initial_selection: VFXSelection, dialog_manager: DialogManager, callback: Callable = Callable(), button_text: String = "Select VFX" ) {#method-create-vfx-selection-button}
+### Button create_vfx_selection_button( initial_selection: VFXSelection, dialog_manager: DialogManager, callback: Callable = Callable(), button_text: String = "Select VFX", forced_type: String = "", forced_class: String = "" ) {#method-create-vfx-selection-button}
 
 Creates a button that opens the VFX Selection Dialog
 
@@ -209,7 +209,7 @@ Creates a DynamicDictionaryEditor for managing dictionary arrays (items/currency
 
 *No description yet.*
 
-### HBoxContainer create_vfx_selection_button_field( label_text: String, initial_selection: VFXSelection, dialog_manager: DialogManager, tooltip: String, callback: Callable, target_container: Control = null, button_text: String = "Select VFX" ) {#method-create-vfx-selection-button-field}
+### HBoxContainer create_vfx_selection_button_field( label_text: String, initial_selection: VFXSelection, dialog_manager: DialogManager, tooltip: String, callback: Callable, target_container: Control = null, button_text: String = "Select VFX", forced_type: String = "", forced_class: String = "" ) {#method-create-vfx-selection-button-field}
 
 *No description yet.*
 

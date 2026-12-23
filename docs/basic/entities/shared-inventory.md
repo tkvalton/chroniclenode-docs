@@ -24,6 +24,16 @@ Everything that uses a character's bag or money uses the shared one when the par
 - **[Trainers](/basic/behaviors/trainers)** and **[crafting](/basic/items/craft-recipes)** take their costs and materials from the bag and the purse that the learner or crafter uses.
 - [Quest items](/basic/items/quest-items) in the shared bag count for the whole party.
 
+## Quest items in a party
+
+Also when every character has a bag of their own, the bags of the party count together for a **quest of the party**. If you hold six pelts and a companion holds four, an objective of ten pelts is done, and the hand-in takes them from both.
+
+- A member who is dead or far away counts too. A member in the reserve does not.
+- Worn items do not count.
+- An objective that names one member of the party, and a quest that belongs to one character, look only in that character's bag.
+- **Money** is not counted together: it comes from the character who hands the quest in.
+- Trainers and crafting still use only the bag of the character who learns or crafts.
+
 ## Good to know
 
 - **Choose it before the game starts.** A save made with another choice is not converted: money and items of the characters would be put together (or split) wrongly.

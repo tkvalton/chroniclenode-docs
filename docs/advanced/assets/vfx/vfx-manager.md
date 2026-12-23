@@ -63,12 +63,16 @@ TRACKING:
 | `Array[VFXMaterial]` | [get_material_effects_for_entity](#method-get-material-effects-for-entity)( `entity: Entity` ) |
 | `bool` | [entity_has_material_effect](#method-entity-has-material-effect)( `entity: Entity, target: VFXSelectionMaterial.MaterialTarget` ) |
 | `int` | [get_active_material_effect_count](#method-get-active-material-effect-count)() |
+| `void` | [face_travel](#method-face-travel)( `vfx: VFX, direction: Vector3, speed: float = 0.0, always: bool = false` ) |
 | `void` | [stop_vfx](#method-stop-vfx)( `vfx: VFX` ) |
 | `void` | [stop_vfx_array](#method-stop-vfx-array)( `vfx_array: Array` ) |
 | `void` | [cleanup_everything](#method-cleanup-everything)() |
 
 ## Constants
 
+- `float` **JUMP_SPEED** = `60.0` - Faster than this (metres a second) is no movement: the mover was put there (the frame is skipped)
+- `float` **HEADING_SPEED** = `0.5` - Below this level speed (metres a second) a Travel effect keeps its heading
+- `float` **SPEED_SMOOTHING** = `0.08` - Seconds over which the speed of the emission is smoothed (a move driven by a timer steps unevenly)
 - `int` **MAX_POOL_SIZE** = `500` - The most effects the pool keeps.
 
 ## Variable descriptions
@@ -138,6 +142,10 @@ Check if entity has material effect with specific target
 ### int get_active_material_effect_count() {#method-get-active-material-effect-count}
 
 Get material effect count for debugging
+
+### void face_travel( vfx: VFX, direction: Vector3, speed: float = 0.0, always: bool = false ) {#method-face-travel}
+
+Turns a Travel effect along `direction` (level; its size is kept) and, with `speed` above 0, sets the speed it emits for. A move effect says its own way: a teleport and a leap have no velocity to read. `always`: turned that way whatever its orientation
 
 ### void stop_vfx( vfx: VFX ) {#method-stop-vfx}
 

@@ -481,6 +481,11 @@ export const groups = [
         "file": "data_classes/effects/movement/effect_movement_directional.gd"
       },
       {
+        "name": "MoveVFX",
+        "base": "RefCounted",
+        "file": "data_classes/effects/movement/move_vfx.gd"
+      },
+      {
         "name": "OrbitEffect",
         "base": "MoveToPointEffect",
         "file": "data_classes/effects/movement/effect_orbit.gd"

@@ -13,6 +13,7 @@ Loot rules replace the old fixed **Inventory** and the single **Loot table** of 
 | **Table** | A **shared table** from Items > Loot Tables, or **its own table** edited right there on the rule: "this guard carries the key" needs no entry in the shared list |
 | **Item level** | Where the item level of generated items comes from, with an offset and a lowest and highest level ([below](#where-the-item-level-comes-from)) |
 | **The receiver changes it** | The one who gets the loot (the killer, the one who opens the chest; a pet's or a summoned object's kill counts as its owner's) changes the **amount** with its *loot quantity* and the **quality** with its *magic find* ([Loot Tables](/basic/items/loot-tables#stats-that-change-loot)). On by default |
+| **Whose gains** | Whose *loot quantity* and *magic find* count: the one who gets the loot, the party's average, or the highest in the party. **Project default** uses *Loot gains from* of the [Gameplay Config](/basic/game-settings/gameplay-config#item-generation), which starts on the one who gets the loot. Not shown for a rule that rolls before anyone gets the loot |
 
 ### When
 

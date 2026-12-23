@@ -17,6 +17,7 @@ Main quest resource that handles objectives, rewards, and quest state
 | `Array[QuestObjective]` | [objectives](#prop-objectives) | `[]` |
 | `int` | [last_objective_number](#prop-last-objective-number) | `0` |
 | `Array[Reward]` | [rewards](#prop-rewards) | `[]` |
+| `RewardSharing` | [reward_sharing](#prop-reward-sharing) | `RewardSharing.SHARED` |
 | `Array[Requirement]` | [requirements](#prop-requirements) | `[]` |
 | `bool` | [requires_hand_in](#prop-requires-hand-in) | `false` |
 | `String` | [turn_in_text](#prop-turn-in-text) | `""` |
@@ -81,10 +82,12 @@ Main quest resource that handles objectives, rewards, and quest state
 | `int` | [get_remaining_repeats](#method-get-remaining-repeats)() |
 | `bool` | [is_on_cooldown](#method-is-on-cooldown)() |
 | `float` | [get_remaining_cooldown_hours](#method-get-remaining-cooldown-hours)() |
+| `Array[Player]` | [get_reward_receivers](#method-get-reward-receivers)() |
 | `Player` | [get_acting_player](#method-get-acting-player)() |
 | `bool` | [has_hand_in_cost](#method-has-hand-in-cost)() |
 | `String` | [get_hand_in_cost_text](#method-get-hand-in-cost-text)() |
 | `String` | [get_hand_in_blocker](#method-get-hand-in-blocker)( `player: Player = null` ) |
+| `bool` | [is_party_quest](#method-is-party-quest)() |
 | `void` | [add_reward](#method-add-reward)( `reward: Reward` ) |
 | `bool` | [remove_reward](#method-remove-reward)( `reward: Reward` ) |
 | `void` | [clear_rewards](#method-clear-rewards)() |
@@ -169,6 +172,13 @@ The options of cooldown type: none, duration, clock.
 - **DURATION** = `1` - Cooldown based on game time duration
 - **CLOCK** = `2` - Cooldown resets at specific time of day
 
+### enum RewardSharing {#enum-rewardsharing}
+
+Who gets the rewards of a quest
+
+- **SHARED** = `0` - One reward for the party: the one who hands the quest in gets it
+- **UNIQUE** = `1` - Each member of the party nearby gets the whole reward: their own items, money and experience
+
 ## Property descriptions
 
 ### int level = 0 {#prop-level}
@@ -199,6 +209,10 @@ The highest objective number ever given in this quest: the next new objective ge
 
 Rewards granted to the player when quest is completed
 
+### RewardSharing reward_sharing = RewardSharing.SHARED {#prop-reward-sharing}
+
+Shared: the one who hands the quest in gets the rewards. Unique: each member of the party near them gets the whole of them (within Gameplay Config &gt; Party Management: Party experience range)
+
 ### Array[Requirement] requirements = [] {#prop-requirements}
 
 Requirements the player must meet to accept this quest
@@ -225,7 +239,7 @@ The voice line spoken when the quest is handed in (the NPC speaks it with the ha
 
 ### LessonCost hand_in_cost = null {#prop-hand-in-cost}
 
-What the player pays when the quest completes (when it is handed in, for a hand-in quest): items and currency taken from the bag of the player (the shared bag, when the party shares it). The quest does not complete until the player can pay all of it. Null = the quest costs nothing
+What the player pays when the quest completes (when it is handed in, for a hand-in quest): items, from the bags of the whole party (the player's own first), and currency from the bag of the player. The quest does not complete until the player can pay all of it. Null = the quest costs nothing
 
 ### bool is_repeatable = false {#prop-is-repeatable}
 
@@ -419,6 +433,10 @@ Check if quest is on cooldown
 
 Get remaining cooldown time in game hours (for duration cooldown)
 
+### Array[Player] get_reward_receivers() {#method-get-reward-receivers}
+
+Who gets the rewards when the quest completes now: the one it is for, and with Unique rewards the members of their party near them too
+
 ### Player get_acting_player() {#method-get-acting-player}
 
 The player the quest is for now: who took it or handed it in (acting_player), else the lead player of the party (in a single-player game the one in control). null without a party
@@ -434,6 +452,10 @@ What the hand-in costs, as text ("10 Boar Meat, 5 Gold"; empty when it costs not
 ### String get_hand_in_blocker( player: Player = null ) {#method-get-hand-in-blocker}
 
 Why the player cannot pay the hand-in cost ("" = they can, or there is none)
+
+### bool is_party_quest() {#method-is-party-quest}
+
+Does the quest belong to the party (every member shares it), not to one character?
 
 ### void add_reward( reward: Reward ) {#method-add-reward}
 

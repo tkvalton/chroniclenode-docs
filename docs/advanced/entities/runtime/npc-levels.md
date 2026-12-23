@@ -33,7 +33,7 @@ its entity types (kill_experience). See section 7 of the entity document in docs
 
 ### int reference_level( party_manager: PartyManager, config: GameplayConfig = null ) {#method-reference-level}
 
-The level the NPCs scale to: the party's average, the highest of the party, or the character in control. 0 when there is no party yet (nothing to scale to)
+The level the NPCs scale to: the party's average, the highest or the lowest of the party, or the character in control. 0 when there is no party yet (nothing to scale to)
 
 ### Array entity_types_of( entity: Entity ) {#method-entity-types-of}
 

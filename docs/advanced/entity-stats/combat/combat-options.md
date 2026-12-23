@@ -21,6 +21,7 @@ The project's combat result options (GameplayConfig, Combat category, "Damage Re
 | `bool` | [use_threat_system](#method-use-threat-system)() *static* |
 | `float` | [heal_threat_multiplier](#method-heal-threat-multiplier)() *static* |
 | `float` | [damage_threat_multiplier](#method-damage-threat-multiplier)() *static* |
+| `float` | [threat_switch_factor](#method-threat-switch-factor)() *static* |
 | `int` | [max_reflect_chain](#method-max-reflect-chain)() *static* |
 | `bool` | [zero_damage_counts_as_hit](#method-zero-damage-counts-as-hit)() *static* |
 | `GameplayConfig` | [hit_config](#method-hit-config)() *static* |
@@ -77,6 +78,10 @@ The share of healing done that becomes threat on the enemies fighting the healed
 ### float damage_threat_multiplier() {#method-damage-threat-multiplier}
 
 The multiplier on the threat a hit of damage makes
+
+### float threat_switch_factor() {#method-threat-switch-factor}
+
+How much of its target's threat someone else must pass before an enemy turns to them (1 = any more than it, 1.1 = over a tenth more)
 
 ### int max_reflect_chain() {#method-max-reflect-chain}
 

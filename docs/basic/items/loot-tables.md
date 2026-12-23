@@ -107,7 +107,7 @@ Two [gain channels](/basic/entity-stats/stats#the-effect-types) of the **receive
 | **Loot quantity** | Makes the stacks of loot bigger. Never smaller than the table rolled |
 | **Loot rarity** (magic find) | Raises the weight of the entries that are rarer than the average of the table, by that percent. For generated items it also moves the roll of the quality toward the higher tiers |
 
-A **Gain Modifier Effect** on a stat (or on gear) sets them. A loot rule has **The receiver changes it** (on by default). A rule that fills a chest at set up has no receiver, so they do not change its contents.
+A **Gain Modifier Effect** on a stat (or on gear) sets them. A loot rule has **The receiver changes it** (on by default), and **Whose gains** can make it follow the party's average or its highest instead of the receiver. A rule that fills a chest at set up has no receiver, so they do not change its contents.
 
 ## See also
 

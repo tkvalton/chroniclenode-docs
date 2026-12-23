@@ -33,6 +33,7 @@ Base class for all VFX nodes - handles pooling, lifecycle, and common functional
 | `bool` | [is_pooled](#var-is-pooled) | `false  # Is this instance from a pool?` |
 | `bool` | [is_active](#var-is-active) | `false` |
 | `bool` | [is_finished](#var-is-finished) | `false` |
+| `int` | [play_count](#var-play-count) | `0` |
 | `bool` | [original_top_level](#var-original-top-level) | `false` |
 | `VFXSelection` | [source_selection](#var-source-selection) |  |
 | `Callable` | [pool_return_callback](#var-pool-return-callback) |  |
@@ -58,6 +59,7 @@ Base class for all VFX nodes - handles pooling, lifecycle, and common functional
 | `AnimationPlayer` | [own_animation_player](#method-own-animation-player)() |
 | `void` | [attach_to_entity](#method-attach-to-entity)( `target: Variant, location: VFXSelection.VfxLocation, offset: Vector3 = Vector3.ZERO, orientation: VFXSelection.VfxOrientation = VFXSelection.VfxOrientation.POINT` ) |
 | `void` | [apply_orientation](#method-apply-orientation)( `orientation: VFXSelection.VfxOrientation, target: Variant` ) |
+| `Vector3` | [travel_direction](#method-travel-direction)( `target: Variant` ) *static* |
 | `Basis` | [orientation_basis](#method-orientation-basis)( `orientation: VFXSelection.VfxOrientation, point: Node3D, target: Variant` ) *static* |
 | `LocalTime` | [local_time](#method-local-time)() |
 | `float` | [get_time_factor](#method-get-time-factor)() |
@@ -184,6 +186,10 @@ Is the VFX currently playing?
 
 Has the VFX completed?
 
+### int play_count = 0 {#var-play-count}
+
+Counts its plays: who keeps a pooled effect can tell it has since been played again
+
 ### bool original_top_level = false {#var-original-top-level}
 
 Store original top_level state for restoration
@@ -265,6 +271,10 @@ Attach VFX to an entity using RemoteTransform. It follows the point's position; 
 ### void apply_orientation( orientation: VFXSelection.VfxOrientation, target: Variant ) {#method-apply-orientation}
 
 Turns an attached effect as `orientation` says (2026-11-19, the user: shoots on the hands turned with the hand bone): Point keeps the point's turn; Facing takes the model's turn from a second remote on the rig (rotation only); Aim and Upright are set once, now, and the point's remote no longer turns the effect
+
+### Vector3 travel_direction( target: Variant ) {#method-travel-direction}
+
+The way `target` moves, level: the movement that drives it, else its velocity, else towards its target (standing), else the way it faces
 
 ### Basis orientation_basis( orientation: VFXSelection.VfxOrientation, point: Node3D, target: Variant ) {#method-orientation-basis}
 

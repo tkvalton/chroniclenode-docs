@@ -70,6 +70,7 @@ Which way an effect placed on a point faces (2026-11-19, the user: shoots on the
 - **FACING** = `1` - The way the model faces (the turn of the entity, not of its animations)
 - **AIM** = `2` - The way the entity aims when the effect starts (its target, or the crosshair): shoots and muzzles
 - **UPRIGHT** = `3` - Level, turned the way the model faced when the effect started
+- **TRAVEL** = `4` - The way it moves: the front (-Z) along its horizontal velocity; below 0.5 m/s the last way is kept (wakes, trails)
 
 ### enum StartEnd {#enum-startend}
 

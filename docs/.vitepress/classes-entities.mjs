@@ -308,6 +308,11 @@ export const groups = [
         "file": "runtime_classes/entity/npc_levels.gd"
       },
       {
+        "name": "PartyBags",
+        "base": "RefCounted",
+        "file": "runtime_classes/player/party_bags.gd"
+      },
+      {
         "name": "PartyManager",
         "base": "Node3D",
         "file": "runtime_classes/player/party_manager.gd"

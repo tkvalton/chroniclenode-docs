@@ -143,7 +143,7 @@ Movement effects move an entity. The *Directional* types push it in a direction.
 | [**Constant Move**](/advanced/abilities-and-effects/effects-movement/constant-move-effect) (`ConstantMoveEffect`) | Moves at constant speed for a duration: sustained flight, a charge |
 | [**Accelerated Move**](/advanced/abilities-and-effects/effects-movement/accelerated-move-effect) (`AcceleratedMoveEffect`) | Moves with acceleration and a custom curve: a wind-up charge |
 | [**Push**](/advanced/abilities-and-effects/effects-movement/push-effect) (`PushEffect`) | A shove away from the caster: an explosion knockback |
-| [**Pull**](/advanced/abilities-and-effects/effects-movement/pull-effect) (`PullEffect`) | A pull towards the caster: a grappling hook |
+| [**Pull**](/advanced/abilities-and-effects/effects-movement/pull-effect) (`PullEffect`) | A pull towards the caster: a grappling hook. With **Stop at originator** it ends at the **Stop distance** |
 | [**Charge To Point**](/advanced/abilities-and-effects/effects-movement/charge-to-point-effect) (`ChargeToPointEffect`) | A straight ground charge to a position or entity, colliding along the way |
 | [**Jump To Point**](/advanced/abilities-and-effects/effects-movement/jump-to-point-effect) (`JumpToPointEffect`) | An arc jump to a point |
 | [**Teleport To Point**](/advanced/abilities-and-effects/effects-movement/teleport-to-point-effect) (`TeleportToPointEffect`) | An instant teleport |
@@ -152,6 +152,18 @@ Movement effects move an entity. The *Directional* types push it in a direction.
 | [**Gravity**](/advanced/abilities-and-effects/effects-movement/gravity-effect) (`GravityEffect`) | Changes the gravity on the target: low, high, anti or zero gravity |
 | [**Hijackable**](/advanced/abilities-and-effects/effects-movement/hijackable-effect) (`HijackableEffect`) | The target vehicle can be hijacked (or not) while the effect lasts. See [Mounts](/basic/entities/mounts#hijacking-a-vehicle) |
 | [**Mount**](/advanced/abilities-and-effects/effects-movement/mount-effect) (`MountEffect`) | Puts the target on a mount for as long as the effect lasts: the model of a creature under it, a speed, swimming, flying or a boat. See [Mounts](/basic/entities/mounts) |
+
+**The VFX of a move.** Every effect that moves an entity (all of the table but Gravity, Hijackable and Mount) has three VFX of its own:
+
+| Field | What it plays |
+|---|---|
+| **VFX on leave** | A one shot, left where the move starts |
+| **VFX while moving** | A loop on the one who moves, until the move is over. A move that is over at once (a teleport, a swap, an instant dash) does not play it |
+| **VFX on arrival** | A one shot, left where the move ends. A wall that stops the move early counts as its end |
+
+A Swap plays them for both entities. A move that is broken off has no arrival: it was dispelled, the entity died, or another movement took over. For a trail behind the one who moves, give the loop the orientation [Travel](/basic/assets/vfx#where-an-effect-goes-and-which-way-it-faces).
+
+**When a movement ends.** A new movement takes over from the one before. The child effects set to run at the end also run when a wall stops the move early.
 
 ## Pets and summons
 

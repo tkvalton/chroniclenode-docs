@@ -62,8 +62,10 @@ The Effect class also manages its lifecycle, including initialization, applicati
 | `bool` | [is_permanent](#method-is-permanent)() |
 | `void` | [restore_after_load](#method-restore-after-load)( `effect_instance: EffectInstance` ) |
 | `bool` | [is_one_off_application](#method-is-one-off-application)() |
+| `bool` | [ends_on_load](#method-ends-on-load)() |
 | `void` | [on_stack_reapply](#method-on-stack-reapply)( `_effect_instance: EffectInstance, _old_stack_count: int, _new_stack_count: int` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
+| `void` | [prepare_shown](#method-prepare-shown)( `_effect_instance: EffectInstance` ) |
 | `void` | [show_look](#method-show-look)( `_effect_instance: EffectInstance` ) |
 | `void` | [end_look](#method-end-look)( `effect_instance: EffectInstance` ) |
 | `void` | [apply_effect_vfx](#method-apply-effect-vfx)( `instance: EffectInstance, crit: bool = false` ) |
@@ -280,6 +282,10 @@ What a loaded effect does instead of `specific_effect_logic` when it starts agai
 
 True for effects whose application happens once and must not be repeated when a save is loaded
 
+### bool ends_on_load() {#method-ends-on-load}
+
+True for effects that are over when a save is loaded (a move that was under way is not taken up again): the loaded one ends at once, with no VFX or sound
+
 ### void on_stack_reapply( _effect_instance: EffectInstance, _old_stack_count: int, _new_stack_count: int ) {#method-on-stack-reapply}
 
 Virtual method for custom stack reapply logic Called when an existing effect gains additional stacks and reapply_on_stack is true (override in child classes if needed)
@@ -287,6 +293,10 @@ Virtual method for custom stack reapply logic Called when an existing effect gai
 ### void on_apply_finished( effect_instance: EffectInstance ) {#method-on-apply-finished}
 
 Handles the finishing of the effect, including cleanup and VFX/SFX (override in child classes if needed, call .super for cleanup)
+
+### void prepare_shown( _effect_instance: EffectInstance ) {#method-prepare-shown}
+
+Before an effect that is only shown starts: what `process_before_start` would set that its look needs (how long it lasts). Changes nothing of the game
 
 ### void show_look( _effect_instance: EffectInstance ) {#method-show-look}
 

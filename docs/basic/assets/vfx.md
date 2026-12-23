@@ -222,10 +222,22 @@ A loop or oneshot selection has a **Location**: a point of the model (see [Skele
 | **Facing** | The way the model faces, not its animations | An effect at a hand that should point ahead |
 | **Aim** | The way the entity aims when the effect starts (its target, or the crosshair) | Shoots and muzzles |
 | **Upright** | Level, the way the model faced when it started | Effects that must stay level |
+| **Travel** | The way the entity moves, turned all the time; when it stands still, the last way it went | Trails, wakes, dashes |
 
-Facing, Aim and Upright point the effect's front (its -Z, the way shots and projectiles are made) that way.
+Facing, Aim, Upright and Travel point the effect's front (its -Z, the way shots and projectiles are made) that way.
 
 A oneshot also has **Follow the point while it plays**: off, the effect is left where it started (a muzzle flash does not drag along with a moving hand). Picking a shoot in the window sets these for you: a muzzle, burst or arc gets **Aim** and Follow off; a launch goes on **Feet** and stays on the ground. Picking a tome, scroll, ancient scroll or front circle puts it on **Front**.
+
+An effect scene can also say it itself, with metadata on its root node. It is read when you pick the effect, and you can change everything after. Selections you saved before stay as they are.
+
+| Metadata | What it sets |
+|---|---|
+| `vfx_follow` (bool) | **Follow** of a oneshot |
+| `attach_point` (`base`, `feet` or `front`) | The **Location**. Only for effects with `_movement_` in their name |
+| `variance_turn` (degrees) | The **Orientation**: `180` gives Point, less gives Travel. Only for effects with `_movement_` in their name |
+| `vfx_design_speed` (metres a second) | The speed the effect was made for. On an entity that moves slower, the particle nodes with the metadata `vfx_speed_emit` give fewer particles, and none when it stands still |
+
+Effects that come in pairs fill each other in. When you pick a `_movement_warp_out_` or `_movement_leap_launch_` effect as the **VFX on leave** of a [movement effect](/basic/abilities-and-effects/effect-types#movement), an empty **VFX on arrival** gets the `_warp_in_` or `_leap_land_` with the same number, if there is one.
 
 In the VFX tab, **Attach** puts the effect on a point of the figure and **Turn** shows the orientation (the preview has nothing to aim at, so Aim faces the way the figure faces).
 

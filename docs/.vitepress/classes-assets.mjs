@@ -107,6 +107,11 @@ export const groups = [
     "slug": "selections-vfx",
     "classes": [
       {
+        "name": "VFXMoveDefaults",
+        "base": "RefCounted",
+        "file": "data_classes/selections/vfx/vfx_move_defaults.gd"
+      },
+      {
         "name": "VFXSelection",
         "base": "Resource",
         "file": "data_classes/selections/vfx/vfx_selection.gd"

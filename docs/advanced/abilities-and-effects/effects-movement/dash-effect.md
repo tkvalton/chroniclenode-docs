@@ -22,6 +22,8 @@ DashEffect: Distance-based movement (instant or smooth) Combines instant telepor
 | | |
 |---|---|
 | `void` | [process_before_start](#method-process-before-start)( `effect_instance: EffectInstance` ) |
+| `bool` | [is_instant_move](#method-is-instant-move)() |
+| `void` | [show_look](#method-show-look)( `effect_instance: EffectInstance` ) |
 | `void` | [apply_movement](#method-apply-movement)( `effect_instance: EffectInstance, entity: Entity, direction: Vector3` ) |
 | `void` | [handle_movement_collision](#method-handle-movement-collision)( `effect_instance: EffectInstance, collision: KinematicCollision3D` ) |
 | `void` | [on_movement_timer_finished](#method-on-movement-timer-finished)( `effect_instance: EffectInstance` ) |
@@ -65,6 +67,14 @@ How close to target distance before snapping to exact position (smooth mode only
 ### void process_before_start( effect_instance: EffectInstance ) {#method-process-before-start}
 
 Instant dash uses immediate (-1.0) so start_effect() applies once and finishes. Smooth dash uses parent's permanent (0.0) — movement timer controls lifecycle.
+
+### bool is_instant_move() {#method-is-instant-move}
+
+Is it over as soon as it is made (an instant dash)? *(from [MoveDirectionalEffect](/advanced/abilities-and-effects/effects-movement/move-directional-effect))*
+
+### void show_look( effect_instance: EffectInstance ) {#method-show-look}
+
+(shown only: an instant dash arrives where it would go, the character is not there yet)
 
 ### void apply_movement( effect_instance: EffectInstance, entity: Entity, direction: Vector3 ) {#method-apply-movement}
 

@@ -10,11 +10,21 @@ TeleportToPointEffect: Instant teleportation to target position Perfect for blin
 
 | | |
 |---|---|
+| `void` | [process_before_start](#method-process-before-start)( `effect_instance: EffectInstance` ) |
+| `void` | [prepare_shown](#method-prepare-shown)( `effect_instance: EffectInstance` ) |
 | `void` | [apply_movement_to_point](#method-apply-movement-to-point)( `effect_instance: EffectInstance, entity: Entity, target_position: Vector3` ) |
 | `String` | [get_effect_description](#method-get-effect-description)() |
 | `String` | [get_editor_description](#method-get-editor-description)() |
 
 ## Method descriptions
+
+### void process_before_start( effect_instance: EffectInstance ) {#method-process-before-start}
+
+A teleport is over at once
+
+### void prepare_shown( effect_instance: EffectInstance ) {#method-prepare-shown}
+
+(with move slots: lasting until it is told that it ended) *(from [MoveToPointEffect](/advanced/abilities-and-effects/effects-base/move-to-point-effect))*
 
 ### void apply_movement_to_point( effect_instance: EffectInstance, entity: Entity, target_position: Vector3 ) {#method-apply-movement-to-point}
 

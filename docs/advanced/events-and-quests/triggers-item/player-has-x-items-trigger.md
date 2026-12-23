@@ -14,10 +14,18 @@ Triggers when target player(s) have X amount of a specific item
 | `int` | [required_quantity](#prop-required-quantity) | `1` |
 | `Condition.CheckLogic` | [check_logic](#prop-check-logic) | `Condition.CheckLogic.GREATER_EQUAL` |
 
+## Variables
+
+| | | |
+|---|---|---|
+| `bool` | [counts_party](#var-counts-party) | `false` |
+
 ## Methods
 
 | | |
 |---|---|
+| `Array[Player]` | [get_target_players](#method-get-target-players)() |
+| `void` | [refresh_players](#method-refresh-players)() |
 | `int` | [get_tally_target](#method-get-tally-target)() |
 | `int` | [get_tally_progress](#method-get-tally-progress)() |
 | `void` | [reset](#method-reset)() |
@@ -44,7 +52,21 @@ The number to compare the count with.
 
 How the count is compared with the number (equal, at least, more than ...).
 
+## Variable descriptions
+
+### bool counts_party = false {#var-counts-party}
+
+The bags of the party count together (an objective of a party's quest: Quest.connect_objectives). Not for a trigger that names one slot of the party
+
 ## Method descriptions
+
+### Array[Player] get_target_players() {#method-get-target-players}
+
+Counting together it listens to every member of the party, else to the players its setting means
+
+### void refresh_players() {#method-refresh-players}
+
+A member who joins or leaves changes what the party holds together: counted again
 
 ### int get_tally_target() {#method-get-tally-target}
 

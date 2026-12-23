@@ -24,8 +24,8 @@ A cost is all or nothing: a character who cannot pay all of it pays nothing. A p
 |---|---|
 | `bool` | [is_free](#method-is-free)() |
 | `int` | [scaled](#method-scaled)( `amount: int, multiplier: float` ) *static* |
-| `String` | [get_blocker](#method-get-blocker)( `player: Player, multiplier: float = 1.0` ) |
-| `bool` | [pay](#method-pay)( `player: Player, multiplier: float = 1.0` ) |
+| `String` | [get_blocker](#method-get-blocker)( `player: Player, multiplier: float = 1.0, item_bags: Array[InventoryComponent] = []` ) |
+| `bool` | [pay](#method-pay)( `player: Player, multiplier: float = 1.0, item_bags: Array[InventoryComponent] = []` ) |
 | `void` | [refund](#method-refund)( `player: Player, multiplier: float = 1.0` ) |
 | `String` | [describe](#method-describe)( `multiplier: float = 1.0` ) |
 | `Array[Dictionary]` | [validate](#method-validate)() |
@@ -54,13 +54,13 @@ Does the lesson cost nothing?
 
 An amount after the price multiplier, rounded up (never below 1 for an amount above 0)
 
-### String get_blocker( player: Player, multiplier: float = 1.0 ) {#method-get-blocker}
+### String get_blocker( player: Player, multiplier: float = 1.0, item_bags: Array[InventoryComponent] = [] ) {#method-get-blocker}
 
-Why the character cannot pay ("" = they can)
+Why the character cannot pay ("" = they can). `item_bags`: the bags the items may come from together (the party's, for a quest of the party: PartyBags.of); none = the bag of the one who pays. Money and skill points are always theirs
 
-### bool pay( player: Player, multiplier: float = 1.0 ) {#method-pay}
+### bool pay( player: Player, multiplier: float = 1.0, item_bags: Array[InventoryComponent] = [] ) {#method-pay}
 
-Takes the whole cost from the character. False (and nothing is taken) when they cannot pay
+Takes the whole cost from the character (the items from `item_bags` together, the first bag first: see get_blocker). False (and nothing is taken) when they cannot pay
 
 ### void refund( player: Player, multiplier: float = 1.0 ) {#method-refund}
 

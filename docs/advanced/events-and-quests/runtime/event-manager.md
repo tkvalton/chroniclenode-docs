@@ -64,6 +64,7 @@ USAGE:
 | `Story` | [get_story](#method-get-story)( `owner_kind: Story.OwnerKind, owner_id: int` ) |
 | `Story` | [add_story](#method-add-story)( `owner_kind: Story.OwnerKind, owner_id: int` ) |
 | `bool` | [remove_story](#method-remove-story)( `removed: Story` ) |
+| `bool` | [is_party_quest](#method-is-party-quest)( `quest: Quest` ) |
 | `bool` | [activate_quest_line](#method-activate-quest-line)( `quest_line_id: int, by: Player = null` ) |
 | `bool` | [activate_quest](#method-activate-quest)( `quest_id: int, forced: bool = false, by: Player = null` ) |
 | `int` | [get_person_id](#method-get-person-id)( `player: Entity = null` ) |
@@ -269,6 +270,10 @@ Adds a story with its own copies of every quest and quest line, and the variable
 ### bool remove_story( removed: Story ) {#method-remove-story}
 
 Removes a story that is not the party's (its quests stop listening to the world). False for the party's story
+
+### bool is_party_quest( quest: Quest ) {#method-is-party-quest}
+
+Is this quest (the object) the party's, shared by its members, and not one character's?
 
 ### bool activate_quest_line( quest_line_id: int, by: Player = null ) {#method-activate-quest-line}
 

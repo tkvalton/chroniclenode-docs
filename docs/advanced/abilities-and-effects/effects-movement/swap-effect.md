@@ -22,6 +22,8 @@ Perfect for support life-saving swaps, trickster position exchanges, chaos mage 
 | | |
 |---|---|
 | `void` | [process_before_start](#method-process-before-start)( `effect_instance: EffectInstance` ) |
+| `void` | [prepare_shown](#method-prepare-shown)( `effect_instance: EffectInstance` ) |
+| `void` | [show_look](#method-show-look)( `effect_instance: EffectInstance` ) |
 | `void` | [apply_movement_to_point](#method-apply-movement-to-point)( `effect_instance: EffectInstance, entity: Entity, _target_position: Vector3` ) |
 | `String` | [get_effect_description](#method-get-effect-description)() |
 | `String` | [get_editor_description](#method-get-editor-description)() |
@@ -53,6 +55,14 @@ Whether to find valid ground positions at each swap destination
 ### void process_before_start( effect_instance: EffectInstance ) {#method-process-before-start}
 
 Swap is always instant
+
+### void prepare_shown( effect_instance: EffectInstance ) {#method-prepare-shown}
+
+(with move slots: lasting until it is told that it ended) *(from [MoveToPointEffect](/advanced/abilities-and-effects/effects-base/move-to-point-effect))*
+
+### void show_look( effect_instance: EffectInstance ) {#method-show-look}
+
+Shown only: both leave where they are and arrive at each other's place
 
 ### void apply_movement_to_point( effect_instance: EffectInstance, entity: Entity, _target_position: Vector3 ) {#method-apply-movement-to-point}
 

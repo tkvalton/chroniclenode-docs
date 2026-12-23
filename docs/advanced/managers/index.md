@@ -86,6 +86,7 @@ Not managers, but used the same way from anywhere: the [`Database`](/advanced/da
 | [InputEventText](/advanced/managers/utilities/input-event-text) | The text of an input event for the screen: "Q", "Ctrl 2", "LMB", "Mouse 4", "Joy A". |
 | [InstanceUtility](/advanced/managers/utilities/instance-utility) | Utility script to help item/ability creation anywhere. |
 | [InterfaceOverview](/advanced/managers/utilities/interface-overview) | What the in-game interface scene holds, read from the scene without running it: the HUD elements, the interaction panels and the UI panels, with the panel key number of each panel and the problems with them (two panels with one key, a panel with a key and no name, a node in a container that is not of the class the interface needs). |
+| [LootGains](/advanced/managers/utilities/loot-gains) | Whose loot gains count for the drops of a loot rule: the amount (loot quantity), the quality (magic find), and the item level when it comes from the receiver. |
 | [MountSaves](/advanced/managers/utilities/mount-saves) | Puts the rides back after a game is loaded. |
 | [PlayerUtility](/advanced/managers/utilities/player-utility) | Holds the player that is in control now (a static variable): `get_current_player` and `set_current_player`. |
 | [RangeQueryUtil](/advanced/managers/utilities/range-query-util) | RangeQueryUtil is a global system providing various helper functions for game logic, particularly focusing on spatial queries and entity relationships within the game world. |

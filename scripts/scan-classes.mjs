@@ -304,6 +304,7 @@ const SYSTEMS = {
           ['runtime_classes/entity/components/pet_manager_component.gd', false],
           ['runtime_classes/entity/components/dynamic_follower_system.gd', false],
           ['runtime_classes/player/party_manager.gd', false],
+          ['runtime_classes/player/party_bags.gd', false],
           ['runtime_classes/player/action_bar_slot_data.gd', false],
           ['runtime_classes/player/formation_system.gd', false],
         ],

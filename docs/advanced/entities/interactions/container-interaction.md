@@ -40,6 +40,8 @@ Container interaction - manages inventory storage in world objects Uses Interact
 | `void` | [setup_for_interactable_objects](#method-setup-for-interactable-objects)( `interactable: InteractableObject` ) |
 | `Array[LootRule]` | [get_legacy_loot_rules](#method-get-legacy-loot-rules)() |
 | `bool` | [can_interact](#method-can-interact)( `player: Player` ) |
+| `String` | [get_block_reason](#method-get-block-reason)( `user: Entity` ) |
+| `Dictionary` | [get_block_values](#method-get-block-values)( `user: Entity` ) |
 | `void` | [start_interaction](#method-start-interaction)( `player: Player` ) |
 | `void` | [end_interaction](#method-end-interaction)() |
 | `Entity` | [get_current_user](#method-get-current-user)() |
@@ -173,6 +175,14 @@ The loot rules the older settings of this container make: its fixed contents and
 ### bool can_interact( player: Player ) {#method-can-interact}
 
 Can the player use the container now (in range, the object is not broken, the requirements are met)?
+
+### String get_block_reason( user: Entity ) {#method-get-block-reason}
+
+Someone else has it open: the user is told who (a key and its values, PlayerScreens.tell)
+
+### Dictionary get_block_values( user: Entity ) {#method-get-block-values}
+
+The values of the &#123;holes&#125; of the block reason (the reason is a key, translated on the screen of the one told: PlayerScreens.tell) *(from [Interaction](/advanced/entities/interactions/interaction))*
 
 ### void start_interaction( player: Player ) {#method-start-interaction}
 

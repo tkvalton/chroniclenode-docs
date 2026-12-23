@@ -55,7 +55,7 @@ An NPC far below the party is not much of a fight, so it can give less experienc
 | **Free levels** | The levels under the party that cost nothing. `3`: an NPC up to 3 levels under still gives everything | `0` |
 | **Curve** | A [formula](/basic/shared-systems/formulas) that gets the number of levels the NPC is under the party (after the free ones) and returns the **percent of the experience that is lost**, from 0 (all kept) to 100 (nothing). A *Linear* formula of `10` loses ten percent for every level and gives nothing from 10 levels down. A *Hyperbolic* one loses a lot at first and then flattens | none (no falloff) |
 
-"Under the party" means under the **Scaling reference** (the party average, the highest member or the character in control), whether or not level scaling is on. An NPC at or above the reference never loses anything. The falloff multiplies with the other multipliers. The editor shows the share kept for 1, 3, 5, 8, 10 and 15 levels under.
+"Under the party" means under the **Scaling reference** (the party average, the highest or the lowest member, or the character in control), whether or not level scaling is on. An NPC at or above the reference never loses anything. The falloff multiplies with the other multipliers. The editor shows the share kept for 1, 3, 5, 8, 10 and 15 levels under.
 
 | You want | Settings |
 |---|---|
@@ -70,7 +70,7 @@ By default an NPC has the level you gave it: a level 4 wolf is a level 4 wolf, h
 | Field | What it does | Default |
 |---|---|---|
 | **NPC level scaling** | **Off**: NPCs keep their level. **Scale up**: NPCs weaker than the player are raised. **Scale down**: NPCs stronger than the player are lowered. **Both** | Off |
-| **Scaling reference** | Whose level NPCs follow: the **party average** (rounded), the **highest** level in the party, or the **character the player controls** | Party average |
+| **Scaling reference** | Whose level NPCs follow: the **party average** (rounded), the **highest** or the **lowest** level in the party, or the **character the player controls** | Party average |
 | **Scale up within levels** | A weak NPC is raised until it is this many levels **under** the reference. `0` raises it to the reference | `3` |
 | **Scale down within levels** | A strong NPC is lowered until it is this many levels **over** the reference. `0` lowers it to the reference | `3` |
 | **Rescale NPCs on respawn** | An NPC that respawns takes the level the party needs **now**, not the one it was made with | on |

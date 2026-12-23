@@ -12,6 +12,7 @@ Quest Editor using the new ResourceManager and EditorFileList system
 |---|---|---|
 | `EventTypeManager  # Reuse EventTypeManager for actions` | [type_manager](#var-type-manager) |  |
 | `PopupMenu` | [reward_context_menu](#var-reward-context-menu) |  |
+| `OptionButton` | [reward_sharing_option](#var-reward-sharing-option) | `null` |
 
 ## Methods
 
@@ -45,6 +46,10 @@ Quest Editor using the new ResourceManager and EditorFileList system
 ### PopupMenu reward_context_menu {#var-reward-context-menu}
 
 *No description yet.*
+
+### OptionButton reward_sharing_option = null {#var-reward-sharing-option}
+
+Who gets the rewards: the row above the list
 
 ## Method descriptions
 

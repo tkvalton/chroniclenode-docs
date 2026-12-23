@@ -271,6 +271,7 @@ How [generated items](/basic/items/item-generation) are made and what level thei
 | **Default NPC loot level** | Where the item level of NPC loot comes from when neither the loot table nor the [loot rule](/basic/items/loot-rules#where-the-item-level-comes-from) says: **Holder level** (the NPC's own), Receiver level, Party level or World level | Holder level |
 | **Default object loot level** | The same for chests, crates and other objects. An object has no level of its own, so *Holder level* falls back to the party's | Party level |
 | **Fallback item level** | The item level used when a source cannot give one (no party yet, a world with no level) | `1` |
+| **Loot gains from** | Whose *loot quantity* and *magic find* count when the [loot rule](/basic/items/loot-rules) does not say: the one who gets the loot, the party's average, or the highest in the party. An item level that comes from the receiver follows it too | The one who gets the loot |
 
 ### Inventory styles
 

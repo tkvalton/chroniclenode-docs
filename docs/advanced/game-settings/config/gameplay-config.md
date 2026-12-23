@@ -175,6 +175,7 @@ Configuration for gameplay rules and mechanics
 | `CalculationFormula` | [item_budget_formula](#prop-item-budget-formula) |  |
 | `LootLevelSource.Source` | [default_npc_loot_level](#prop-default-npc-loot-level) | `LootLevelSource.Source.HOLDER` |
 | `LootLevelSource.Source` | [default_object_loot_level](#prop-default-object-loot-level) | `LootLevelSource.Source.PARTY` |
+| `LootGains.From` | [loot_gains_from](#prop-loot-gains-from) | `LootGains.From.RECEIVER` |
 | `int` | [fallback_item_level](#prop-fallback-item-level) | `1` |
 | `bool` | [allow_manual_save](#prop-allow-manual-save) | `true` |
 | `bool` | [allow_save_during_combat](#prop-allow-save-during-combat) | `false` |
@@ -251,6 +252,7 @@ Configuration for gameplay rules and mechanics
 | `bool` | [use_threat_system](#prop-use-threat-system) | `true` |
 | `float` | [heal_threat_multiplier](#prop-heal-threat-multiplier) | `0.5` |
 | `float` | [damage_threat_multiplier](#prop-damage-threat-multiplier) | `1.0` |
+| `float` | [threat_switch_percent](#prop-threat-switch-percent) | `100.0` |
 | `DamageResult.DamageBasis` | [threat_basis](#prop-threat-basis) | `DamageResult.DamageBasis.AFTER_TAKEN` |
 | `DamageResult.DamageBasis` | [leech_basis](#prop-leech-basis) | `DamageResult.DamageBasis.HEALTH_ONLY` |
 | `DamageResult.DamageBasis` | [reflect_basis](#prop-reflect-basis) | `DamageResult.DamageBasis.HEALTH_ONLY` |
@@ -366,7 +368,8 @@ Whose level the NPCs scale to
 
 - **PARTY_AVERAGE** = `0` - The average level of the party (rounded)
 - **PARTY_HIGHEST** = `1` - The highest level in the party
-- **CURRENT_PLAYER** = `2` - The character the player controls
+- **CURRENT_PLAYER** = `2` - The character the player controls (single player: with several people playing it is the first one)
+- **PARTY_LOWEST** = `3` - The lowest level in the party
 
 ### enum DroppedItemsVisualSytle {#enum-droppeditemsvisualsytle}
 
@@ -1336,6 +1339,10 @@ Where the item level of generated loot comes from when neither the loot table no
 
 The same for chests, crates and other objects (an object has no level of its own, so Holder falls back to the party)
 
+### LootGains.From loot_gains_from = LootGains.From.RECEIVER {#prop-loot-gains-from}
+
+Whose loot gains count (loot quantity, magic find, and the item level when it comes from the receiver) when the loot rule does not say: the one who gets the loot (the killer, the one who opens it), the party's average or its highest
+
 ### int fallback_item_level = 1 {#prop-fallback-item-level}
 
 The item level used when a source cannot give one (no party yet, no world level)
@@ -1679,6 +1686,10 @@ Healing makes threat on the enemies fighting the healed entity: this share of th
 ### float damage_threat_multiplier = 1.0 {#prop-damage-threat-multiplier}
 
 Damage makes threat on the target: this multiplier on the number of the hit chosen below (1 = as much threat as damage, 0 = damage makes no threat). A damage effect has its own threat multiplier on top of this
+
+### float threat_switch_percent = 100.0 {#prop-threat-switch-percent}
+
+An enemy leaves its target for someone else when they have more than this percentage of its target's threat. 100: as soon as they have more. 110: only when they have over a tenth more, so it does not turn back and forth between two who are close. A taunt always works
 
 *Damage Results*
 

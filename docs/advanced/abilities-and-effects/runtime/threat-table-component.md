@@ -31,10 +31,11 @@ ThreatTableComponent manages the aggression (threat) system for NPC entities. It
 | `void` | [receive_threat_from_player](#method-receive-threat-from-player)( `player: Entity, threat_amount: int` ) |
 | `void` | [force_target](#method-force-target)( `source: Entity` ) |
 | `void` | [release_forced_target](#method-release-forced-target)( `source: Entity` ) |
+| `void` | [set_threat_to_top](#method-set-threat-to-top)( `source: Entity, extra: float` ) |
 | `float` | [get_threat](#method-get-threat)( `source: Entity` ) |
 | `void` | [set_threat](#method-set-threat)( `source: Entity, value: float` ) |
 | `float` | [get_highest_threat](#method-get-highest-threat)() |
-| `Entity` | [select_target_player](#method-select-target-player)() |
+| `Entity` | [select_target_player](#method-select-target-player)( `ignore_margin: bool = false` ) |
 | `void` | [decay_threat](#method-decay-threat)( `decay_factor: float = 0.95` ) |
 | `void` | [reset_target_threat](#method-reset-target-threat)( `player: Entity` ) |
 | `bool` | [all_threat_null](#method-all-threat-null)() |
@@ -77,6 +78,10 @@ Makes the NPC attack this source (a taunt).
 
 Lets the NPC choose its target again.
 
+### void set_threat_to_top( source: Entity, extra: float ) {#method-set-threat-to-top}
+
+Puts an entity at the top of the threat, `extra` above whoever has the most, and the NPC turns to it at once
+
 ### float get_threat( source: Entity ) {#method-get-threat}
 
 The threat an entity has on this NPC (0 = none)
@@ -89,9 +94,9 @@ Sets the threat of an entity outright (0 or less removes it)
 
 The highest threat any entity has on this NPC
 
-### Entity select_target_player() {#method-select-target-player}
+### Entity select_target_player( ignore_margin: bool = false ) {#method-select-target-player}
 
-Selects the player with the highest threat as the target
+Selects the player with the highest threat as the target. The target the NPC has now is kept until someone passes its threat by the margin of the settings (GameplayConfig.threat_switch_percent); `ignore_margin` asks for whoever has the most
 
 ### void decay_threat( decay_factor: float = 0.95 ) {#method-decay-threat}
 
@@ -107,7 +112,7 @@ Checks if all threat values are null (no targets)
 
 ### Entity get_highest_threat_target() {#method-get-highest-threat-target}
 
-Returns the player with the highest threat
+Returns the player with the highest threat (the target it has now, within the margin: select_target_player)
 
 ### void clear_threat() {#method-clear-threat}
 

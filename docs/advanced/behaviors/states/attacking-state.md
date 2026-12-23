@@ -39,7 +39,6 @@ Key features:
 
 ## Constants
 
-- `float` **WALK_PATH_DISTANCE** = `1.0` - While it walks into reach a waypoint counts as passed this near: the agent's own 2 m ends a path short of a melee reach
 - `float` **WALK_REAIM_INTERVAL** = `0.25` - How often a walk aims again (seconds), and how far the enemy moves before it does
 - `float` **WALK_REAIM_DISTANCE** = `0.5`
 

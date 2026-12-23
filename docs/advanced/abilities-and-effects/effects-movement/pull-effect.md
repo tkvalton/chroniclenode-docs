@@ -22,8 +22,12 @@ PullEffect: Physics impulse toward originator position Perfect for force pull ab
 | | |
 |---|---|
 | `void` | [apply_movement](#method-apply-movement)( `effect_instance: EffectInstance, entity: Entity, direction: Vector3` ) |
+| `Vector3` | [shown_direction](#method-shown-direction)( `effect_instance: EffectInstance, mover: Entity` ) |
 | `void` | [handle_movement_collision](#method-handle-movement-collision)( `effect_instance: EffectInstance, collision: KinematicCollision3D` ) |
 | `void` | [on_movement_timer_finished](#method-on-movement-timer-finished)( `effect_instance: EffectInstance` ) |
+| `bool` | [has_reached_originator](#method-has-reached-originator)( `effect_instance: EffectInstance` ) |
+| `float` | [distance_left](#method-distance-left)( `effect_instance: EffectInstance` ) |
+| `Vector3` | [limit_step](#method-limit-step)( `effect_instance: EffectInstance, velocity: Vector3, delta: float` ) |
 | `String` | [get_effect_description](#method-get-effect-description)() |
 | `String` | [get_editor_description](#method-get-editor-description)() |
 
@@ -61,6 +65,10 @@ Distance from originator where movement stops (if stop_at_originator is true)
 
 Moves the entity one step in the direction of the movement.
 
+### Vector3 shown_direction( effect_instance: EffectInstance, mover: Entity ) {#method-shown-direction}
+
+(shown only: towards the originator)
+
 ### void handle_movement_collision( effect_instance: EffectInstance, collision: KinematicCollision3D ) {#method-handle-movement-collision}
 
 Called when the moving entity hits something: it bounces or stops, by the settings of the effect.
@@ -68,6 +76,18 @@ Called when the moving entity hits something: it bounces or stops, by the settin
 ### void on_movement_timer_finished( effect_instance: EffectInstance ) {#method-on-movement-timer-finished}
 
 Called when the time of the movement is over.
+
+### bool has_reached_originator( effect_instance: EffectInstance ) {#method-has-reached-originator}
+
+Is the pulled one as near to the originator as the pull goes (Stop At Originator, Stop Distance)?
+
+### float distance_left( effect_instance: EffectInstance ) {#method-distance-left}
+
+How far the pulled one still is from the originator (INF with none). On the ground only the level distance counts
+
+### Vector3 limit_step( effect_instance: EffectInstance, velocity: Vector3, delta: float ) {#method-limit-step}
+
+The velocity of a step, slowed so that it does not carry past the Stop Distance
 
 ### String get_effect_description() {#method-get-effect-description}
 

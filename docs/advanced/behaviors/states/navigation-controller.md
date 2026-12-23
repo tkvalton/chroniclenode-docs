@@ -116,6 +116,15 @@ What the controller is doing: stopped, moving to a position, following a target 
 
 ## Constants
 
+- `float` **ARRIVE_DISTANCE** = `0.2` - A walk is over this near (metres across) the end of its path. The agent's own distances end a path up to 2 m early, and are counted in 3D from points that are not at the height of the feet (a mesh can lie a metre above them, so a short one is never reached): a walk keeps its own place on the path. A step never goes past a point, so this only has to cover the rounding of the mesh and the slide of the body
+- `float` **DEFAULT_STOP_DISTANCE** = `1.0` - How near a swimmer, a flyer or a driver gets to where it is sent when the move asks for no distance
+- `float` **BLOCKED_DISTANCE** = `2.0` - A walk that gets no nearer its end for this long, this near it, is over: something stands on the point (a body, an object the mesh does not know)
+- `float` **BLOCKED_SECONDS** = `0.5`
+- `float` **CORNER_LOOKAHEAD** = `2.0` - A walk turns for the next point of its path this far before a corner, when the straight way there stays on the mesh (else the body would catch the corner)
+- `float` **PASS_DISTANCE** = `0.3` - This near a point is at it, whatever the way on looks like
+- `float` **CLEAR_WAY_LENGTH** = `4.0` - How far along the straight way is looked at, in what steps, and how far off the mesh a step may be
+- `float` **CLEAR_WAY_STEP** = `0.25`
+- `float` **CLEAR_WAY_SLACK** = `0.15`
 - `float` **SWIM_WAYPOINT_DISTANCE** = `1.5` - How near (metres across) a swimmer has to be to a point of its path before it heads for the next one. The agent counts the distance in 3D, and a swimmer is up at the surface while the path runs over the bed, so it would never get near enough: the swimmer keeps its own count
 - `float` **STALL_WINDOW** = `1.0` - The seconds between two looks at whether a moving entity has got anywhere, and how much of the distance its speed should have given it counts as having got nowhere
 - `float` **STALL_FRACTION** = `0.2`

@@ -15,8 +15,8 @@ The order: the loot table's own source overrules the loot rule's source, which o
 | | |
 |---|---|
 | `int` | [from_choice](#method-from-choice)( `choice: int, fixed_level: int, offset: int, receiver: Entity, hub: Variant, config: GameplayConfig = null` ) *static* |
-| `int` | [resolve](#method-resolve)( `sources: Array, holder_kind: HolderKind, holder: Object, receiver: Entity, hub: Variant, config: GameplayConfig = null` ) *static* |
-| `int` | [resolve_nested](#method-resolve-nested)( `source: LootLevelSource, inherited_level: int, holder: Object, receiver: Entity, hub: Variant, config: GameplayConfig = null` ) *static* |
+| `int` | [resolve](#method-resolve)( `sources: Array, holder_kind: HolderKind, holder: Object, receiver: Entity, hub: Variant, config: GameplayConfig = null, receiver_level: int = 0` ) *static* |
+| `int` | [resolve_nested](#method-resolve-nested)( `source: LootLevelSource, inherited_level: int, holder: Object, receiver: Entity, hub: Variant, config: GameplayConfig = null, receiver_level: int = 0` ) *static* |
 
 ## Enumerations
 
@@ -43,11 +43,11 @@ How the item level of a reward, a shop item or an effect is asked for in the edi
 
 The item level for one of the short lists of the editors (a reward, a shop item): `choice` is a Choice, `fixed_level` the level of FIXED, `offset` is added
 
-### int resolve( sources: Array, holder_kind: HolderKind, holder: Object, receiver: Entity, hub: Variant, config: GameplayConfig = null ) {#method-resolve}
+### int resolve( sources: Array, holder_kind: HolderKind, holder: Object, receiver: Entity, hub: Variant, config: GameplayConfig = null, receiver_level: int = 0 ) {#method-resolve}
 
-The item level for a holder. `sources` are the LootLevelSources to ask, the one that overrules first (the table's, then the rule's); `holder` is the NPC (or object), `receiver` the entity that gets the loot, `hub` the system hub (for the party and the world; can be null: the fallback level is used)
+The item level for a holder. `sources` are the LootLevelSources to ask, the one that overrules first (the table's, then the rule's); `holder` is the NPC (or object), `receiver` the entity that gets the loot, `hub` the system hub (for the party and the world; can be null: the fallback level is used). `receiver_level` above 0 counts instead of the receiver's own (the gains of the party: LootGains)
 
-### int resolve_nested( source: LootLevelSource, inherited_level: int, holder: Object, receiver: Entity, hub: Variant, config: GameplayConfig = null ) {#method-resolve-nested}
+### int resolve_nested( source: LootLevelSource, inherited_level: int, holder: Object, receiver: Entity, hub: Variant, config: GameplayConfig = null, receiver_level: int = 0 ) {#method-resolve-nested}
 
 The item level of a table inside another table that has a source of its own: Inherit keeps the level of the outer table (shaped by the inner one)
 

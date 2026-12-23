@@ -20,6 +20,7 @@ PushEffect: Physics impulse away from originator position Perfect for explosion 
 | | |
 |---|---|
 | `void` | [apply_movement](#method-apply-movement)( `effect_instance: EffectInstance, entity: Entity, direction: Vector3` ) |
+| `Vector3` | [shown_direction](#method-shown-direction)( `effect_instance: EffectInstance, mover: Entity` ) |
 | `void` | [handle_movement_collision](#method-handle-movement-collision)( `effect_instance: EffectInstance, collision: KinematicCollision3D` ) |
 | `String` | [get_effect_description](#method-get-effect-description)() |
 | `String` | [get_editor_description](#method-get-editor-description)() |
@@ -49,6 +50,10 @@ How quickly displacement decays each frame (0.8 = fast decay, 0.95 = slow decay)
 ### void apply_movement( effect_instance: EffectInstance, entity: Entity, direction: Vector3 ) {#method-apply-movement}
 
 Moves the entity one step in the direction of the movement.
+
+### Vector3 shown_direction( effect_instance: EffectInstance, mover: Entity ) {#method-shown-direction}
+
+(shown only: away from the originator)
 
 ### void handle_movement_collision( effect_instance: EffectInstance, collision: KinematicCollision3D ) {#method-handle-movement-collision}
 

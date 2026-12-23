@@ -169,6 +169,7 @@ An entity saves its stats and pools, effects, inventory, equipment, abilities wi
 | [MovementClaim](/advanced/entities/runtime/movement-claim) | What something asks of the movement of an entity: a movement volume that is around it (water, a weightless room), an effect that lets it fly. |
 | [NPC](/advanced/entities/runtime/npc) | NPC represents a non-player character in the game. |
 | [NpcLevels](/advanced/entities/runtime/npc-levels) | The level of an NPC and the experience it gives, by the settings of the project (Gameplay Config: NPC Level Scaling and Kill Experience). |
+| [PartyBags](/advanced/entities/runtime/party-bags) | The bags of a party counted together, for what the party does as one (the objectives and the hand-in of a party's quest): how many of an item its members hold between them, and taking items from whoever holds them. |
 | [PartyManager](/advanced/entities/runtime/party-manager) | PartyManager manages the physical containers and setup for the player party system. |
 | [Pet](/advanced/entities/runtime/pet) | Pet represents a summoned creature or Player controlled by an AI. |
 | [PetManagerComponent](/advanced/entities/runtime/pet-manager-component) | PetManagerComponent manages the pets owned by an entity. |

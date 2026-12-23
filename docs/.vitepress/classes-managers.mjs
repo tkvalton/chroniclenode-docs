@@ -183,6 +183,11 @@ export const groups = [
         "file": "runtime_classes/utility/interface_overview.gd"
       },
       {
+        "name": "LootGains",
+        "base": "RefCounted",
+        "file": "runtime_classes/utility/loot_gains.gd"
+      },
+      {
         "name": "MountSaves",
         "base": "RefCounted",
         "file": "runtime_classes/utility/mount_saves.gd"

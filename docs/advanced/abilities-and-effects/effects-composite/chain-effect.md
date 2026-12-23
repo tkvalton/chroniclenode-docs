@@ -36,6 +36,10 @@ The options of chain target type: enamy, ally, all.
 - **ALLY** = `1`
 - **ALL** = `2`
 
+## Constants
+
+- `float` **BEAM_SECONDS** = `0.5` - How long the beams of a chain that is over at once are shown
+
 ## Property descriptions
 
 ### float chain_range = 5.0 {#prop-chain-range}
