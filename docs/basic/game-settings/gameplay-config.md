@@ -418,9 +418,16 @@ The **level of detail** system keeps a big world fast: NPCs far from the party t
 |---|---|---|
 | **NPC LOD enabled** | The system on or off. Off: every NPC thinks every frame | on |
 | **LOD distance high / medium / low / minimal** | The distance (metres) where each level starts: up to *high* is full detail; beyond *minimal* an NPC is paused (culled) | 30 / 100 / 250 / 400 |
+| **Far animations** | What the animations of NPCs beyond the *minimal* distance do. **Play**: they play on. **Stop unseen**: they stop while no camera sees the NPC. **Stop**: they stop in view too, and the NPC stands still in its pose | Play |
 | **LOD interval high / medium / low / minimal** | Seconds between updates of an NPC at each level | 0.1 / 0.5 / 1 / 2 |
 | **LOD optimization interval** | Seconds between runs of the checker | `1` |
 | **LOD controllers per batch** | How many NPCs are checked per run, so a world with hundreds of NPCs does not stall | `10` |
+
+::: warning
+**Stop unseen** also stops the sounds that the animations make, so do not use it with a *minimal* distance within earshot.
+:::
+
+An NPC that fights or is dead always plays its animations, and one that starts again is in the pose it would have had.
 
 A good setting is the one you cannot notice: raise the distances if NPCs seem to freeze when you look back at them, lower them if a big world stutters.
 
