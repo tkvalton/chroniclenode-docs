@@ -11,6 +11,7 @@ Helpers of the Effects editor: where the effect resources, their property scenes
 | | |
 |---|---|
 | `String` | [get_effect_display_name](#method-get-effect-display-name)( `effect_type: String` ) *static* |
+| `int` | [save_embedded_effect](#method-save-embedded-effect)( `ability: AbilityDefinition, embedded_id: int` ) *static* |
 | `Dictionary` | [get_effect_categories_from_map](#method-get-effect-categories-from-map)() *static* |
 | `bool` | [inherits_from](#method-inherits-from)( `effect_type: String, parent_class: String` ) *static* |
 | `bool` | [is_composite_type](#method-is-composite-type)( `effect_type: String` ) *static* |
@@ -47,6 +48,10 @@ Helpers of the Effects editor: where the effect resources, their property scenes
 ### String get_effect_display_name( effect_type: String ) {#method-get-effect-display-name}
 
 *No description yet.*
+
+### int save_embedded_effect( ability: AbilityDefinition, embedded_id: int ) {#method-save-embedded-effect}
+
+Saves an effect that lives in an ability (AbilityDefinition.embedded_effects) as an effect of the database. Returns its new id, 0 when it could not be saved
 
 ### Dictionary get_effect_categories_from_map() {#method-get-effect-categories-from-map}
 

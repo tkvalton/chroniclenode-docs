@@ -17,6 +17,8 @@ An active ability has a **targeting strategy**: the rule that decides who or wha
 | **Multi Point** | Several points, picked one after another | A wall of fire, a line attack |
 | **Aimed** | Whatever the user is aiming at, or the point the aim hits | A bow, a gun, a thrown weapon. See [Aiming](/basic/abilities-and-effects/aiming) |
 
+An effect of a ground-targeted ability stays on the character it hit, like any other; only areas and projectiles, which have a place of their own, stay in the world.
+
 Enemy and Ally use the factions you set up in the **Behaviors** category: a target is an enemy when its faction is hostile to the caster's.
 
 ## Settings shared by the strategies

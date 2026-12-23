@@ -2,7 +2,7 @@
 
 <!-- generated from the code comments by scripts/event-lists.mjs: change the comments in the code, not this page -->
 
-An **action** is the *do* of an [event](/basic/events-and-quests/events). An event runs its actions **in order, and each one finishes before the next one starts**: a Wait action really waits, and a Popup action can wait until the popup is closed. An action that cannot do what it was asked (a quest that cannot start, an object that does not exist) **fails**, and so does its event. There are 91 kinds, in 14 categories. Choose one with **Add Action** in the event editor.
+An **action** is the *do* of an [event](/basic/events-and-quests/events). An event runs its actions **in order, and each one finishes before the next one starts**: a Wait action really waits, and a Popup action can wait until the popup is closed. An action that cannot do what it was asked (a quest that cannot start, an object that does not exist) **fails**, and so does its event. There are 119 kinds, in 18 categories. Choose one with **Add Action** in the event editor.
 
 ## Audio
 
@@ -68,6 +68,7 @@ Change the weather and the time, sun, sky and environment configs, and spawn vis
 | [**Set Weather**](/advanced/events-and-quests/actions-environment/set-weather-action) (`SetWeatherAction`) | Change the current map's weather at runtime: for the whole world, or only for the zone the party is in (**Scope**). It stays until released |
 | [**Release Weather**](/advanced/events-and-quests/actions-environment/release-weather-action) (`ReleaseWeatherAction`) | Take away the weather that Set Weather set (for the world, for the current zone, or all), so the zones and the world decide again. See [Weather tables](/basic/world/weather-tables#events) |
 | [**Set Weather Intensity**](/advanced/events-and-quests/actions-environment/set-weather-intensity-action) (`SetWeatherIntensityAction`) | Make the weather that is on lighter or heavier over some seconds, without bringing another one |
+| [**Time Scale**](/advanced/events-and-quests/actions-environment/time-scale-action) (`TimeScaleAction`) | Slows or stops the time of the whole game from an event: a cutscene beat, a boss intro. See [Time](/basic/game-settings/gameplay-config#time) |
 | [**Spawn World Effect**](/advanced/events-and-quests/actions-environment/spawn-world-effect-action) (`SpawnWorldEffectAction`) | Spawn a world effect at a specific position World effects are environment-based and don't have a specific caster |
 
 ## General
@@ -136,6 +137,14 @@ Put items on the ground.
 ### Drop Item
 
 Fields: **Item** and **Quantity** (and **Item level** for a [generated item](/basic/items/item-generation)), or **Currency** and **Currency amount**; **Place** (*Position*, *At entity* with the unique id of the NPC, or *At player*); **Drop position**; **Launch**. Use it for a quest reward left on a table, a key that falls from the ceiling, coins that spill from a chest.
+
+## Mail
+
+Send a [letter](/basic/events-and-quests/mail).
+
+| Action | What it does |
+|---|---|
+| [**Send Letter**](/advanced/events-and-quests/actions-mail/send-letter-action) (`SendLetterAction`) | Sends a letter to a player's mailbox, at once or some game hours later (**Letter Id**, **After Hours**, **Once Only**). See [Sending a letter](/basic/events-and-quests/mail#sending-a-letter) |
 
 ## Map
 

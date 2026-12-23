@@ -100,6 +100,12 @@ State signals
 
 Emitted when the value of a pool changes: the pool, the current and the maximum value.
 
+### pool_added( pool_instance: PoolInstance, pool_type: String ) {#signal-pool-added}
+
+A pool the entity gained or lost after it was set up (a shield): the pool or its id, and its type ("health" or "resource")
+
+### pool_removed( pool_id: int, pool_type: String ) {#signal-pool-removed}
+
 ### equipment_changed( item: ItemInstance, slot_def: EquipmentSlotDefinition, equipped: bool ) {#signal-equipment-changed}
 
 Emitted when an item is equipped or taken off: the item, the slot and whether it was equipped.

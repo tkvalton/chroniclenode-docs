@@ -328,6 +328,11 @@ export const groups = [
         "file": "data_classes/conditions/entity/has_item_condition.gd"
       },
       {
+        "name": "HasLetterCondition",
+        "base": "EntityCondition",
+        "file": "data_classes/conditions/entity/has_letter_condition.gd"
+      },
+      {
         "name": "HasTargetCondition",
         "base": "EntityCondition",
         "file": "data_classes/conditions/entity/has_target_condition.gd"

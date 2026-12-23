@@ -55,7 +55,7 @@ When you change a template, every entity that follows it is brought up to date a
 | **Interactable** | Stats, pools, immunities and growth (an object has no abilities): *Wooden Crate*, *Iron Door*, *Training Dummy* |
 | **Player class** | Stats, pools, immunities, growth and abilities. A *Warrior Base* template for every warrior-like class. A class template hides level rewards, skill trees and equipment, which are of each class |
 
-The **Create** dialog of the NPC, interactable and player class editors asks for a template: the new one follows it and has its values. A character follows its **class** (the class is what a character takes its stats and abilities from), so a template reaches characters through their class. A class shows how many characters use it.
+The **Create** dialog of the NPC, interactable and player class editors asks for a template: the new one follows it and has its values. A new interactable starts as a copy of its template, so it also gets the model and the interaction the template has: the **Mailbox** template that comes with the toolkit makes a ready [mailbox](/basic/events-and-quests/mail#a-mailbox-in-the-world). A character follows its **class** (the class is what a character takes its stats and abilities from), so a template reaches characters through their class. A class shows how many characters use it.
 
 ## Placed NPCs and objects
 

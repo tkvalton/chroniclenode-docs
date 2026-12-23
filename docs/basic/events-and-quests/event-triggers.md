@@ -2,7 +2,7 @@
 
 <!-- generated from the code comments by scripts/event-lists.mjs: change the comments in the code, not this page -->
 
-A **trigger** is the *when* of an [event](/basic/events-and-quests/events) (and of the objectives of a [quest](/basic/events-and-quests/quests)). An event can have several triggers; any one of them can start it. There are 82 kinds, in 15 categories. Choose one with **Add Trigger** in the event editor; its own fields appear below. The class name is the name in the code, and the link goes to the page of the class.
+A **trigger** is the *when* of an [event](/basic/events-and-quests/events) (and of the objectives of a [quest](/basic/events-and-quests/quests)). An event can have several triggers; any one of them can start it. There are 89 kinds, in 18 categories. Choose one with **Add Trigger** in the event editor; its own fields appear below. The class name is the name in the code, and the link goes to the page of the class.
 
 ## Conversation
 
@@ -52,6 +52,7 @@ Something happens to or with an NPC or a character: it dies, takes damage, uses 
 | [**Entity Health Changed**](/advanced/events-and-quests/triggers-entity/entity-health-changed-trigger) (`EntityHealthChangedTrigger`) | Triggers when a specific entity's health changes to a specific value or meets certain conditions |
 | [**Entity Interact**](/advanced/events-and-quests/triggers-entity/entity-interact-trigger) (`EntityInteractTrigger`) | Triggers when the player interacts with a specific NPC |
 | [**Entity Interrupted**](/advanced/events-and-quests/triggers-entity/entity-interrupted-trigger) (`EntityInterruptedTrigger`) | Triggers when a specific entity is interrupted while casting |
+| [**Entity Local Time Changed**](/advanced/events-and-quests/triggers-entity/entity-local-time-trigger) (`EntityLocalTimeTrigger`) | The own time of one unique entity changes: it is slowed, sped up, stopped, or runs normally again (a Time Dilation, a time zone, your own code). **Change**: *Slowed* (default), *Sped Up*, *Stopped*, *Normal* or *Any*; it fires when the time goes into that state. **Channel**: *Any* (default), *Movement*, *Animation*, *Actions*, *Vfx* or *Timers*. **Count Hit Stops**: off by default, so the short freeze of a hit is left out. The global time scale is *Time Scale Changed* |
 | [**Entity Pet Gained**](/advanced/events-and-quests/triggers-entity/entity-pet-gained-trigger) (`EntityPetGainedTrigger`) | Triggers when a specific entity gains/summons a pet |
 | [**Entity Resource Changed**](/advanced/events-and-quests/triggers-entity/entity-resource-changed-trigger) (`EntityResourceChangedTrigger`) | Triggers when a specific entity's resource changes to a specific value or meets certain conditions |
 | [**Entity Special Defensive Effect**](/advanced/events-and-quests/triggers-entity/entity-special-defensive-effect-trigger) (`EntitySpecialDefensiveEffectTrigger`) | Triggers when a specific entity fires a defensive trigger (dodge, parry, block ...) while receiving a hit. |
@@ -108,6 +109,16 @@ The party gains, loses, equips or uses an [item](/basic/items/items).
 | [**Player Item Received**](/advanced/events-and-quests/triggers-item/player-item-received-trigger) (`PlayerItemReceivedTrigger`) | Triggers when target player(s) receives an item |
 | [**Player Item Used**](/advanced/events-and-quests/triggers-item/player-item-used-trigger) (`PlayerItemUsedTrigger`) | Triggers when target player(s) uses an item |
 
+## Mail
+
+A [letter](/basic/events-and-quests/mail) arrives, is read, or is emptied.
+
+| Trigger | What it does |
+|---|---|
+| [**Letter Arrived**](/advanced/events-and-quests/triggers-mail/letter-arrived-trigger) (`LetterArrivedTrigger`) | A letter arrives in a player's mailbox. **Letter Id**: which letter, `0` = any |
+| [**Letter Read**](/advanced/events-and-quests/triggers-mail/letter-read-trigger) (`LetterReadTrigger`) | A letter is read for the first time. **Letter Id**: which letter, `0` = any |
+| [**Letter Taken**](/advanced/events-and-quests/triggers-mail/letter-taken-trigger) (`LetterTakenTrigger`) | The last thing was taken out of a letter. **Letter Id**: which letter, `0` = any |
+
 ## Party
 
 The party changes: it grows, shrinks, or someone joins or leaves.
@@ -136,6 +147,7 @@ Something happens to a player character: it levels up, dies, gains experience, l
 | [**Player Healing Received**](/advanced/events-and-quests/triggers-player/player-healing-received-trigger) (`PlayerHealingReceivedTrigger`) | Triggers when target player(s) receive healing |
 | [**Player Health Changed**](/advanced/events-and-quests/triggers-player/player-health-changed-trigger) (`PlayerHealthChangedTrigger`) | Triggers when target player(s) health changes |
 | [**Player Level Up**](/advanced/events-and-quests/triggers-player/player-level-up-trigger) (`PlayerLevelUpTrigger`) | Triggers when a player reaches a specific level or levels up |
+| [**Player Local Time Changed**](/advanced/events-and-quests/triggers-player/player-local-time-trigger) (`PlayerLocalTimeTrigger`) | The same for the own time of a player's character, with the same **Change**, **Channel** and **Count Hit Stops** |
 | [**Player Resource Changed**](/advanced/events-and-quests/triggers-player/player-resource-changed-trigger) (`PlayerResourceChangedTrigger`) | Triggers when target player(s) resource changes |
 | [**Player Special Defensive Effect**](/advanced/events-and-quests/triggers-player/player-special-defensive-effect-trigger) (`PlayerSpecialDefensiveEffectTrigger`) | Triggers when target player(s) fire a defensive trigger (dodge, parry, block ...) while receiving a hit |
 | [**Player Special Healing Received**](/advanced/events-and-quests/triggers-player/player-special-healing-received-trigger) (`PlayerSpecialHealingReceivedTrigger`) | Triggers when target player(s) receive a heal on which a trigger fired (a critical heal ...) |

@@ -476,6 +476,16 @@ export const groups = [
         "file": "editor_components/editors/events/global_variables_editor.gd"
       },
       {
+        "name": "LettersEditor",
+        "base": "ResourceEditor",
+        "file": "editor_components/editors/events/letters_editor.gd"
+      },
+      {
+        "name": "LetterTreeBuilder",
+        "base": "TreeBuilder",
+        "file": "editor_components/editors/events/tree_builders/letter_tree_builder.gd"
+      },
+      {
         "name": "QuestEditor",
         "base": "ResourceEditor",
         "file": "editor_components/editors/events/quests_editor.gd"
@@ -1721,6 +1731,11 @@ export const groups = [
         "file": "editor_components/utility/docs_links.gd"
       },
       {
+        "name": "EditorNavigation",
+        "base": "RefCounted",
+        "file": "editor_components/utility/editor_navigation.gd"
+      },
+      {
         "name": "EditorThemeManager",
         "base": "RefCounted",
         "file": "editor_components/managers/ui_theme_manager.gd"
@@ -1834,6 +1849,11 @@ export const groups = [
         "name": "ToolbarIcons",
         "base": "RefCounted",
         "file": "editor_components/utility/toolbar_icons.gd"
+      },
+      {
+        "name": "TypeChange",
+        "base": "RefCounted",
+        "file": "editor_components/utility/type_change.gd"
       },
       {
         "name": "UsedAssets",

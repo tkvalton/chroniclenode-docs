@@ -14,7 +14,7 @@ The **Gameplay Config** holds the rules of your game that are not about one thin
 | | Leveling, Kill Experience, NPC Level Scaling | [Leveling and experience](/basic/game-settings/leveling-and-experience) |
 | **Combat** | Death & Revival, Threat, Damage Results, Pools, Hit-stop | [Combat](/basic/game-settings/gameplay-combat) |
 | | Hit Rules (what can miss, accuracy and evasion, melee and ranged) | [Hit Rules](/basic/game-settings/hit-rules) |
-| **General** | [Quests](/basic/events-and-quests/quests), Fog of War, Map Discovery, Map Quests and Routes, Fast Travel, Map Look, Footsteps, Voices, Sound variation, Developer, Breath | [below](#general) |
+| **General** | [Quests](/basic/events-and-quests/quests), Fog of War, Map Discovery, Map Quests and Routes, Fast Travel, Map Look, Mail, Footsteps, Voices, Sound variation, Developer, Breath | [below](#general) |
 | **Items & Inventory** | Item Generation, Inventory Styles, Items and inventory, Durability, Dropped Items | [below](#items-inventory) |
 | **Saving** | Player Saves, Autosaves, Save Files | [below](#saving) |
 | **Visuals** | Rig Markers, Outline Materials, Targeting Visuals, Tactical View Visuals, Target Textures | [below](#visuals) |
@@ -145,6 +145,15 @@ What the **player** chooses (the size of icons and text, high contrast, shapes, 
 ### Quests
 
 The quest settings are on the [Quests page](/basic/events-and-quests/quests#the-quest-settings): **max active quests** (`20`), **quest markers**, **default quest failure**, **quest game over delay**, **allow quest abandon**, **show quest levels**, the four **quest level gaps**, and **auto track quest objectives**.
+
+### Mail
+
+[Letters](/basic/events-and-quests/mail) the game sends to the player.
+
+| Field | What it does | Default |
+|---|---|---|
+| **Mail access** | Where players read their letters: **At a mailbox** only, or **Anywhere** (the panel key, the mini menu button, the unread mark) | At a mailbox |
+| **Mail blocked rewards** | A reward that does not fit in the bag comes in a letter, and a quest is completed at once. Off: the reward waits and is given when there is room, and a quest waits with it | off |
 
 ### Breath
 

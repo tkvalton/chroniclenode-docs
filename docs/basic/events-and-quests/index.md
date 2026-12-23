@@ -9,6 +9,7 @@ Build [your first quest](/basic/events-and-quests/first-quest) (kill three wolve
 - An **event** is "when this happens, if that is true, do these things". It is the general tool: open a door when the switch is flipped, spawn bandits when the party enters the forest road, set a flag when the king dies.
 - A **quest** is something the player takes on: objectives to complete, rewards, requirements, what happens if it is failed or given up.
 - A **conversation** (in [Behaviors](/basic/behaviors/conversations)) is how a quest is usually offered and handed in.
+- A **letter** ([Mail](/basic/events-and-quests/mail)) reaches the player at a mailbox, at once or later, and can carry rewards.
 
 | Page | What it covers |
 |---|---|
@@ -19,6 +20,7 @@ Build [your first quest](/basic/events-and-quests/first-quest) (kill three wolve
 | [Quests](/basic/events-and-quests/quests) | The Quests editor: objectives, rewards, requirements, repeating, failing, giving up |
 | [Quest Lines](/basic/events-and-quests/quest-lines) | Quests in steps that make a story |
 | [Global Variables](/basic/events-and-quests/global-variables) | Named values that events, conditions and quests share, and that are saved |
+| [Mail](/basic/events-and-quests/mail) | The Letters editor: letters the game sends to the player, mailboxes, what a letter carries |
 | [Popups](/basic/events-and-quests/popups) | Messages, tutorials and toasts built as scenes |
 
 The conditions are in [Conditions](/basic/shared-systems/conditions), the requirements and rewards that quests use in [Requirements](/basic/shared-systems/requirements) and [Rewards](/basic/shared-systems/rewards).

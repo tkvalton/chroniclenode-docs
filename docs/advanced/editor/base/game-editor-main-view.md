@@ -13,6 +13,7 @@ Main container for the unified game editor system
 | `BuildSizeEditor` | [build_size_editor](#var-build-size-editor) |  |
 | `RandomStylesEditor` | [random_styles_editor](#var-random-styles-editor) |  |
 | `TimeStylesEditor` | [time_styles_editor](#var-time-styles-editor) |  |
+| `LettersEditor` | [letters_editor](#var-letters-editor) |  |
 | `SkeletonsEditor` | [skeleton_database_editor](#var-skeleton-database-editor) |  |
 | `InteractableScenesEditor` | [interactable_scenes_editor](#var-interactable-scenes-editor) |  |
 | `ResourceManager  # For ResourceManager-based editors` | [resource_manager](#var-resource-manager) |  |
@@ -89,6 +90,10 @@ The Random Styles tab of Types &amp; Groups (its scene is added in code)
 ### TimeStylesEditor time_styles_editor {#var-time-styles-editor}
 
 The Time Styles tab of Types &amp; Groups: the presets of slow motion and stops (its scene is added in code)
+
+### LettersEditor letters_editor {#var-letters-editor}
+
+Events &amp; Quests &gt; Letters, made in code
 
 ### SkeletonsEditor skeleton_database_editor {#var-skeleton-database-editor}
 

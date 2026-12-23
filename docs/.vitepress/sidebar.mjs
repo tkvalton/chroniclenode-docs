@@ -145,6 +145,7 @@ const basicSystems = [
     ['Quests', 'quests', 'quests'],
     ['Quest Lines', 'quest-lines', 'questlines'],
     ['Global Variables', 'global-variables', 'global_variables'],
+    ['Mail', 'mail', 'letters'],
   ], {
     after: [page('Tutorial: your first quest', '/basic/events-and-quests/first-quest'), page('Local Events', '/basic/events-and-quests/local-events'), page('Popups', '/basic/events-and-quests/popups'), page('Event triggers', '/basic/events-and-quests/event-triggers'), page('Event actions', '/basic/events-and-quests/event-actions')],
   }),

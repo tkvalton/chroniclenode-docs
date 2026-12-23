@@ -828,6 +828,16 @@ Script: `ui_scenes/in_game/HUD/hud_ui_element.gd`
 
 Signals: `ability_tooltip_requested(ability: AbilityInstance)`, `skill_node_tooltip_requested(node: SkillNode)`, `item_tooltip_requested(item: ItemInstance, definition: ItemDefinition, context: String, additional_data: Dictionary)`, `effect_tooltip_requested(effect: EffectInstance)`, `description_tooltip_requested(object_name: String, description: String)`, `entity_tooltip_requested(target: Variant)`, `hide_tooltip(force_hide: bool)`, `message_requested(message: String)`, `warning_message_requested(message: String)`, `ui_sfx_request(sound: AudioManager.UISound, volume_modifier: float)`
 
+### MailMarkUI {#class-mail-mark-ui}
+
+`MailMarkUI` extends `HUDUIElement` ([class page](/advanced/user-interface/hud/mail-mark-ui))
+
+The mark of unread letters on the HUD: a mailbox with the number of them, hidden when there are none.
+
+Script: `ui_scenes/in_game/HUD/mail/mail_mark_ui.gd`
+
+Signals: `panel_toggle_requested(panel_name: String)`
+
 ### MiniMap {#class-mini-map}
 
 `MiniMap` extends `HUDUIElement` ([class page](/advanced/user-interface/hud/mini-map))
@@ -1243,6 +1253,16 @@ Template scene: `ui_scenes/in_game/panels/interaction_panels/converstaion_panel/
 | `roll_animation_update_interval` | `float` | How often to update the display during animation (in seconds) |
 
 Signals: `roll_completed(roll_result: Dictionary)`, `panel_closed`
+
+### MailboxPanelUI {#class-mailbox-panel-ui}
+
+`MailboxPanelUI` extends `PanelUI` ([class page](/advanced/user-interface/interaction-panels/mailbox-panel-ui))
+
+The mailbox: the letters of the player's person on the left (unread first), the open letter on the right with what it holds (Take, Take all) and Delete, which asks first when something is still in it.
+
+Script: `ui_scenes/in_game/panels/interaction_panels/mailbox_panel/mailbox_panel_ui.gd`
+
+It looks for no nodes by name.
 
 ### ReadablePanelUI {#class-readable-panel-ui}
 

@@ -272,7 +272,7 @@ Entity is the base class for all characters and creatures in the game world. It 
 | `bool` | [is_immune_to_status_effect](#method-is-immune-to-status-effect)( `status_effect_id: int` ) |
 | `bool` | [is_immune_to_damage_type](#method-is-immune-to-damage-type)( `damage_type: int` ) |
 | `bool` | [is_immune_to_school_type](#method-is-immune-to-school-type)( `school_id: int` ) |
-| `bool` | [activate_immunity](#method-activate-immunity)( `immunity_id: int, duration: float = -1.0` ) |
+| `bool` | [activate_immunity](#method-activate-immunity)( `immunity_id: int, duration: float = -1.0, permanent: bool = false` ) |
 | `bool` | [deactivate_immunity](#method-deactivate-immunity)( `immunity_id: int` ) |
 | `bool` | [is_incapacitated](#method-is-incapacitated)() |
 | `bool` | [is_silenced](#method-is-silenced)() |
@@ -1650,9 +1650,9 @@ Is the entity immune to this damage type?
 
 Is the entity immune to this school?
 
-### bool activate_immunity( immunity_id: int, duration: float = -1.0 ) {#method-activate-immunity}
+### bool activate_immunity( immunity_id: int, duration: float = -1.0, permanent: bool = false ) {#method-activate-immunity}
 
-Turns an immunity on, for a duration (a negative one lasts until it is turned off).
+Turns an immunity on, for a duration in seconds (0 or less: 10 seconds), or until it is turned off when it is `permanent`.
 
 ### bool deactivate_immunity( immunity_id: int ) {#method-deactivate-immunity}
 

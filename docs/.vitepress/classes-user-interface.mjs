@@ -137,6 +137,11 @@ export const groups = [
         "file": "ui_scenes/in_game/HUD/hud_ui_element.gd"
       },
       {
+        "name": "MailMarkUI",
+        "base": "HUDUIElement",
+        "file": "ui_scenes/in_game/HUD/mail/mail_mark_ui.gd"
+      },
+      {
         "name": "MiniMap",
         "base": "HUDUIElement",
         "file": "ui_scenes/in_game/HUD/mini_map/mini_map_ui.gd"
@@ -241,6 +246,11 @@ export const groups = [
         "name": "DiceRollPanel",
         "base": "MarginContainer",
         "file": "ui_scenes/in_game/panels/interaction_panels/converstaion_panel/dice_roll_panel_ui.gd"
+      },
+      {
+        "name": "MailboxPanelUI",
+        "base": "PanelUI",
+        "file": "ui_scenes/in_game/panels/interaction_panels/mailbox_panel/mailbox_panel_ui.gd"
       },
       {
         "name": "ReadablePanelUI",

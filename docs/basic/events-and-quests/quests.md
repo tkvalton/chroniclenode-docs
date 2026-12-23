@@ -55,7 +55,7 @@ To check what the player holds at a moment (a conversation, an *If* action, a re
 
 ### Rewards
 
-**Add Reward** gives the player [rewards](/basic/shared-systems/rewards) when the quest completes: experience, items, gold, reputation, a skill point. Right-click a reward to edit, remove, move or clear. If a reward needs room the player does not have (an item and a full bag), the player is told and the quest **waits**; it completes by itself as soon as there is room (a hand-in quest, when it is handed in again).
+**Add Reward** gives the player [rewards](/basic/shared-systems/rewards) when the quest completes: experience, items, gold, reputation, a skill point. Right-click a reward to edit, remove, move or clear. If a reward needs room the player does not have (an item and a full bag), the player is told and the quest **waits**; it completes by itself as soon as there is room (a hand-in quest, when it is handed in again). A project can send such a reward [by mail](/basic/events-and-quests/mail#rewards-that-do-not-fit-by-mail) instead. A [letter](/basic/events-and-quests/mail) can follow a quest too: a **Send Letter** action.
 
 **Rewards are** says who gets them in a party:
 

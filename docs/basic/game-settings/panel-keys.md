@@ -18,6 +18,8 @@ The template sets the number of its three numbered panels (the combat report has
 | 4 | *(nothing yet: a map panel of yours)* | **M** |
 | 5 to 20 | *free* | none |
 
+Where [mail](/basic/events-and-quests/mail#where-mail-is-read) can be read anywhere, the mailbox window takes number 5 when no other panel has it.
+
 A panel with a number is opened and closed by its key. Opening a panel closes the window that was open. Two panels with one number are reported when the interface starts (the first one opens).
 
 Other options on a panel: **Menu icon** and **Menu description** (what its mini menu button shows and says), and **Show in mini menu**.

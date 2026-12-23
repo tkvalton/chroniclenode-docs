@@ -112,6 +112,7 @@ The editor needs to know what an interface scene holds (to check the root class 
 | [DamaterBarUI](/advanced/user-interface/hud/damater-bar-ui) | This class represents a details bar in the UI, typically used to display entity-specific information such as damage or healing amounts. |
 | [ExperienceBar](/advanced/user-interface/hud/experience-bar) | The experience bar of the action bar: a progress bar and a label that follow the experience of its player (`entity_xp_changed`). |
 | [HUDUIElement](/advanced/user-interface/hud/hudui-element) | Parent class for all HUD UI elements contains useful exports for ui scaling options. |
+| [MailMarkUI](/advanced/user-interface/hud/mail-mark-ui) | The mark of unread letters on the HUD: a mailbox with the number of them, hidden when there are none. |
 | [MiniMap](/advanced/user-interface/hud/mini-map) | MinimapCamera is a specialized camera used for rendering a top-down view of the game world, typically displayed as a minimap in the user interface. |
 | [MiniMapMarkers](/advanced/user-interface/hud/mini-map-markers) | The icons of the mini map: the map marker list (MapMarkerRegistry) drawn as Controls over the picture of the mini map camera. |
 | [MiniMenuButton](/advanced/user-interface/hud/mini-menu-button) | Individual button in the MiniMenu for toggling a UI panel. |
@@ -150,6 +151,7 @@ The editor needs to know what an interface scene holds (to check the root class 
 | [CraftingPanelUI](/advanced/user-interface/interaction-panels/crafting-panel-ui) | Enhanced crafting panel that integrates with the existing UI system Handles multiple schools, recipe selection, material display, and crafting queue Uses Tween for smooth progress bar animation instead of polling Refactored to extend PanelUI instead of MarginContainer |
 | [CraftMaterialIconUI](/advanced/user-interface/interaction-panels/craft-material-icon-ui) | Enhanced material icon UI with visual feedback for material availability |
 | [DiceRollPanel](/advanced/user-interface/interaction-panels/dice-roll-panel) | UI panel for displaying dice rolls with animation and player interaction |
+| [MailboxPanelUI](/advanced/user-interface/interaction-panels/mailbox-panel-ui) | The mailbox: the letters of the player's person on the left (unread first), the open letter on the right with what it holds (Take, Take all) and Delete, which asks first when something is still in it. |
 | [ReadablePanelUI](/advanced/user-interface/interaction-panels/readable-panel-ui) | UI panel for displaying readable items (books, scrolls, notes, etc.) Features multi-page support with navigation and conditional title display Refactored to extend PanelUI instead of Control |
 | [ResponseButton](/advanced/user-interface/interaction-panels/response-button) | A response option button in the conversation UI |
 | [SocketPanelUI](/advanced/user-interface/interaction-panels/socket-panel-ui) | Socket Panel UI for managing sockets on equipment items Opens when shift+right-clicking equipment with sockets Refactored to remove ui_manager references |

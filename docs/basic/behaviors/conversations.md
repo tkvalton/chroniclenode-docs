@@ -56,6 +56,7 @@ Actions run when a response is chosen (and in order).
 | **End chat** | Close the conversation |
 | **Proceed to dice roll** | Make a skill check, then go to its pass or fail chat |
 | **Grant reward** | Give a [reward](/basic/shared-systems/rewards): an item, experience, currency, reputation |
+| **Send Letter** | Send a [letter](/basic/events-and-quests/mail) to the player who talks, at once or some game hours later |
 | **Set starting chat** | Where this conversation will start **next time**. A story that moves on: the first talk, the second talk |
 | **Set response state** | Turn another response on or off |
 | **Trigger new interaction** | End the conversation and start a different [interaction](/basic/entities/interaction-types): open the shop, give the quest |

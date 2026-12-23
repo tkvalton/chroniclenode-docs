@@ -197,6 +197,7 @@ The sun went down or came up (the sources with a night version have crossfaded)
 - **JOURNAL_UPDATE** = `30`
 - **ACHIEVEMENT** = `31`
 - **CANT_DO** = `32`
+- **MAIL** = `33` - a letter arrived
 
 ## Constants
 

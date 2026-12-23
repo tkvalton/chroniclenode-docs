@@ -30,6 +30,11 @@ export const groups = [
         "file": "data_classes/abilities/combo_active_ability_definition.gd"
       },
       {
+        "name": "ComboStep",
+        "base": "Resource",
+        "file": "data_classes/abilities/combo_step.gd"
+      },
+      {
         "name": "PassiveAbilityDefinition",
         "base": "AbilityDefinition",
         "file": "data_classes/abilities/passive_ability_definition.gd"

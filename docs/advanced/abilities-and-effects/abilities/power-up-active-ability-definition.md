@@ -29,7 +29,7 @@ Instant:  Resource-based charging (spend more resources = higher tier) Cast:    
 | `void` | [prepare_usage](#method-prepare-usage)( `ability_instance: AbilityInstance` ) |
 | `void` | [handle_completion](#method-handle-completion)( `ability_instance: AbilityInstance` ) |
 | `float` | [get_tier_threshold](#method-get-tier-threshold)( `tier_index: int` ) |
-| `Array` | [get_tier_effects_array](#method-get-tier-effects-array)( `tier_index: int` ) |
+| `Array[Effect]` | [get_tier_effects_array](#method-get-tier-effects-array)( `tier_index: int` ) |
 | `int` | [get_max_charge_tiers](#method-get-max-charge-tiers)() |
 | `bool` | [can_achieve_tier](#method-can-achieve-tier)( `tier_index: int, value: float` ) |
 | `float` | [get_next_tier_threshold](#method-get-next-tier-threshold)( `current_value: float` ) |
@@ -41,7 +41,7 @@ Instant:  Resource-based charging (spend more resources = higher tier) Cast:    
 
 ### Array[Array] tier_effects = [] {#prop-tier-effects}
 
-On-use effects for each charge tier. Index 0 = Tier 1, Index 1 = Tier 2, etc.
+The ids of the effects of each charge tier. Index 0 = Tier 1, Index 1 = Tier 2, etc. (Abilities saved with the effects themselves are read as ids: see _to_effect_ids)
 
 *Charge Timing*
 
@@ -89,7 +89,7 @@ Standard completion; the one-use cost and tier are forgotten afterwards
 
 The charge a tier needs.
 
-### Array get_tier_effects_array( tier_index: int ) {#method-get-tier-effects-array}
+### Array[Effect] get_tier_effects_array( tier_index: int ) {#method-get-tier-effects-array}
 
 The effects of a tier.
 

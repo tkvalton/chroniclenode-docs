@@ -55,6 +55,7 @@ Not managers, but used the same way from anywhere: the [`Database`](/advanced/da
 | [FactionManager](/advanced/managers/managers/faction-manager) | FactionManager - Global singleton that orchestrates faction relationships Delegates logic to FactionDefinition instances and handles synchronization between factions Each faction manages its own runtime reputation; manager ensures both sides stay in sync |
 | [LocalTime](/advanced/managers/managers/local-time) | LOCAL TIME of one thing in the world: how fast the own time of an entity (or a projectile, or an effect) runs, from 0 (stopped) through 1 (normal) to MAX_FACTOR (3 times as fast). |
 | [LocalTimeBlend](/advanced/managers/managers/local-time-blend) | How the sources of a LOCAL TIME make one factor (LocalTime, one channel at a time; also the time zones at a point): **the slowest of the slows times the fastest of the fasts**. |
+| [MailManager](/advanced/managers/managers/mail-manager) | The mail (docs/systems/mail.md): the letters of each person, what is on its way to them, and what they read and took. |
 | [PlayerRequests](/advanced/managers/managers/player-requests) | Where a player's input asks for a change in the game (multiplayer rule 4, G2). |
 | [PlayerScreens](/advanced/managers/managers/player-screens) | Where gameplay asks for a screen: "open this window for that player", "tell that player this". |
 | [SfxCache](/advanced/managers/managers/sfx-cache) | The loaded gameplay sounds (abilities, footsteps, voices), taken out of AudioManager. |

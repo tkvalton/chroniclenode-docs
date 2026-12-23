@@ -29,6 +29,7 @@ A new save is made the same way: the systems give their data as they always did 
 | `Dictionary` | [personal_of](#method-personal-of)( `data: Dictionary` ) *static* |
 | `Dictionary` | [world_container_of](#method-world-container-of)( `data: Dictionary` ) *static* |
 | `Dictionary` | [event_manager_of](#method-event-manager-of)( `data: Dictionary` ) *static* |
+| `Dictionary` | [mail_manager_of](#method-mail-manager-of)( `data: Dictionary` ) *static* |
 | `Dictionary` | [crafting_of](#method-crafting-of)( `data: Dictionary` ) *static* |
 | `Array` | [skill_holders_of](#method-skill-holders-of)( `data: Dictionary` ) *static* |
 | `Dictionary` | [random_styles_of](#method-random-styles-of)( `data: Dictionary` ) *static* |
@@ -88,6 +89,10 @@ The data of WorldContainer.from_save_data: the world's, with the personal data o
 ### Dictionary event_manager_of( data: Dictionary ) {#method-event-manager-of}
 
 The data of EventManager.from_save_data: the world's events and stories, with the lists of each person from the parts of their characters ("personal") and the person at the machine that saved ("local_person")
+
+### Dictionary mail_manager_of( data: Dictionary ) {#method-mail-manager-of}
+
+The data of MailManager.from_save_data: the mailbox of each person, by person id
 
 ### Dictionary crafting_of( data: Dictionary ) {#method-crafting-of}
 

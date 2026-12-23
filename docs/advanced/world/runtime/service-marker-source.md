@@ -21,6 +21,8 @@ The services of the world by the role of the NPC or object, with no icon chosen 
 - `Dictionary` **ROLE_ICONS** = `{` - The icon of each kind of interaction (by its class name)
 - `Array[Array]` **PANEL_ICONS** = `[` - The icon of a Show UI Panel interaction by the words of its panel name (a word of the name that starts with the key)
 - `StringName` **CRAFTING_FALLBACK** = `&"blacksmith"` - The icon of a crafting station whose craft school matches no profession icon
+- `Color` **UNREAD_TINT** = `Color(1.0, 0.85, 0.2)` - A mailbox with unread mail: its colour, and how much it is drawn before the other services
+- `int` **UNREAD_PRIORITY** = `5`
 
 ## Method descriptions
 

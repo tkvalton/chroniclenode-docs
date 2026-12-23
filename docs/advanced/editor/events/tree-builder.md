@@ -4,7 +4,7 @@
 
 **Inherits:** `MarginContainer`
 
-**Inherited by:** [EventTreeBuilder](/advanced/editor/events/event-tree-builder), [QuestLineTreeBuilder](/advanced/editor/events/quest-line-tree-builder), [QuestTreeBuilder](/advanced/editor/events/quest-tree-builder)
+**Inherited by:** [EventTreeBuilder](/advanced/editor/events/event-tree-builder), [LetterTreeBuilder](/advanced/editor/events/letter-tree-builder), [QuestLineTreeBuilder](/advanced/editor/events/quest-line-tree-builder), [QuestTreeBuilder](/advanced/editor/events/quest-tree-builder)
 
 Base class for all tree builders with shared functionality
 

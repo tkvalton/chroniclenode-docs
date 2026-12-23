@@ -75,7 +75,7 @@ This is how one authored item becomes a reward for every stage of the game: tick
 ## When there is no room
 
 A reward that gives items needs room in the bag. If the **Item** reward cannot fit all its items, **nothing is given**, the player is warned, and the reward **waits**: it is given as soon as there is room (whenever the inventory changes). A quest with such a reward is not completed until it can be given. This waiting reward is called a [pending reward](/basic/keywords#pending-reward), and it is saved with the game.
-The other reward types never wait.
+The other reward types never wait. With **Mail blocked rewards** on, a reward that does not fit [comes by mail](/basic/events-and-quests/mail#rewards-that-do-not-fit-by-mail) instead of waiting. A [letter](/basic/events-and-quests/mail) can also carry any reward.
 
 ::: tip Abilities and ranks are kept
 An [ability](/basic/abilities-and-effects/abilities) or an ability rank that a **quest**, a **quest line**, a **conversation** or an **event** gives is the player's for good: it is **saved with the player** and is still there after a load. One that a **skill tree** or a **class level** gives is worked out again from the tree or the level when the game loads, so it is never counted twice.

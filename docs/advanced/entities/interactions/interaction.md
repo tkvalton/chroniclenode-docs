@@ -29,6 +29,7 @@ Base class for all entity interactions Provides the foundation for different typ
 | `bool` | [needs_use_time](#method-needs-use-time)( `_entity: Entity` ) |
 | `void` | [start_interaction](#method-start-interaction)( `_player: Player` ) |
 | `void` | [end_interaction](#method-end-interaction)() |
+| `void` | [end_use](#method-end-use)() |
 
 ## Variable descriptions
 
@@ -81,4 +82,8 @@ Start the interaction with the given player
 ### void end_interaction() {#method-end-interaction}
 
 End the current interaction
+
+### void end_use() {#method-end-use}
+
+The one using it closed its window (PlayerRequests.end_use): nobody uses it any more
 

@@ -282,7 +282,7 @@ A companion in the reserve leaves the world: hidden, not processed, not detected
 
 ### Dictionary grant_reward( reward: Reward, for_good: bool = false ) {#method-grant-reward}
 
-Give a reward. One that cannot be given right now (no room for its items) waits instead of being lost: the player is warned and it is given when there is room. The answer has `pending` set then. `for_good`: the reward is the player's from now on (a quest, a conversation, an event, a trainer): an ability or a rank it gives is saved with the player. Left off, the caller keeps the reward itself and gives it again after a load (a skill tree, the levels of a class)
+Give a reward. One that cannot be given right now (no room for its items) waits instead of being lost: the player is warned and it is given when there is room. The answer has `pending` set then. With Gameplay Config &gt; General &gt; Mail &gt; rewards by mail on, it goes to the player's mailbox instead (`mailed` is set too). `for_good`: the reward is the player's from now on (a quest, a conversation, an event, a trainer): an ability or a rank it gives is saved with the player. Left off, the caller keeps the reward itself and gives it again after a load (a skill tree, the levels of a class)
 
 ### AbilityInstance get_basic_attack() {#method-get-basic-attack}
 

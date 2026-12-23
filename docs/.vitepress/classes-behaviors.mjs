@@ -390,6 +390,11 @@ export const groups = [
         "file": "data_classes/conversation/conversation_action/conversation_action_porceed_to_dice_roll.gd"
       },
       {
+        "name": "ConversationActionSendLetter",
+        "base": "ConversationAction",
+        "file": "data_classes/conversation/conversation_action/conversation_send_letter.gd"
+      },
+      {
         "name": "ConversationActionSetResponseState",
         "base": "ConversationAction",
         "file": "data_classes/conversation/conversation_action/conversation_set_response_state.gd"

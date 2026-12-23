@@ -23,6 +23,7 @@ Base class for all projectile effects Handles shared functionality like spawn po
 
 | | |
 |---|---|
+| `bool` | [lives_in_world](#method-lives-in-world)() |
 | `void` | [process_before_start](#method-process-before-start)( `effect_instance: EffectInstance` ) |
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
 | `BaseProjectileInstance` | [get_projectile_instance](#method-get-projectile-instance)( `effect_instance: EffectInstance` ) |
@@ -76,6 +77,10 @@ Offset from spawn point (not used when the projectile leaves the weapon from its
 Spawn location. Weapon: the projectile spawn point set on the weapon mesh (Entity Assets &gt; Equipment Meshes, the Spawn tool: a bow's string, a wand's tip), or the weapon with the offset when it has none
 
 ## Method descriptions
+
+### bool lives_in_world() {#method-lives-in-world}
+
+A projectile has a place of its own: the world keeps it (Effect.lives_in_world)
 
 ### void process_before_start( effect_instance: EffectInstance ) {#method-process-before-start}
 

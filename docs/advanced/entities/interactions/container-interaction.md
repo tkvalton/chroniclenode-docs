@@ -44,6 +44,7 @@ Container interaction - manages inventory storage in world objects Uses Interact
 | `Dictionary` | [get_block_values](#method-get-block-values)( `user: Entity` ) |
 | `void` | [start_interaction](#method-start-interaction)( `player: Player` ) |
 | `void` | [end_interaction](#method-end-interaction)() |
+| `void` | [end_use](#method-end-use)() |
 | `Entity` | [get_current_user](#method-get-current-user)() |
 | `String` | [get_interaction_prompt](#method-get-interaction-prompt)() |
 | `void` | [change_container_state](#method-change-container-state)( `new_state: ContainerState, interacting_entity: Entity = null` ) |
@@ -191,6 +192,10 @@ The player uses the container.
 ### void end_interaction() {#method-end-interaction}
 
 Does nothing: a container stays open after the interaction ends.
+
+### void end_use() {#method-end-use}
+
+The one who has it open closed its window: the container closes, as when they walk away
 
 ### Entity get_current_user() {#method-get-current-user}
 

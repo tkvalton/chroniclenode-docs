@@ -173,6 +173,8 @@ Many editors build their controls **in code** by reflecting over the resource's 
 | [EventEditor](/advanced/editor/events/event-editor) | Event Editor using the new ResourceManager and EditorFileList system |
 | [EventTreeBuilder](/advanced/editor/events/event-tree-builder) | Event tree builder with triggers, conditions, and actions |
 | [GlobalVariablesEditor](/advanced/editor/events/global-variables-editor) | The editor of the Global Variables tab (Events &amp; Quests &gt; Global Variables): the list of variables of the game with their types and starting values, with Add and Refresh buttons. |
+| [LettersEditor](/advanced/editor/events/letters-editor) | The Letters tab (Events &amp; Quests &gt; Letters): the letters the game can send (LetterDefinition, `src/data/letters/<id>.tres`): the subject, the text, who it is from, the paper, what the player can take out of it, how long it stays, and what happens when it is read or emptied. |
+| [LetterTreeBuilder](/advanced/editor/events/letter-tree-builder) | The tree of the actions of a letter: what happens when it is read, and when everything in it was taken. |
 | [QuestEditor](/advanced/editor/events/quest-editor) | Quest Editor using the new ResourceManager and EditorFileList system |
 | [QuestLineEditor](/advanced/editor/events/quest-line-editor) | QuestLine Editor using the new ResourceManager and EditorFileList system |
 | [QuestLineTreeBuilder](/advanced/editor/events/quest-line-tree-builder) | QuestLine tree builder with quest steps and on start/complete actions |
@@ -464,6 +466,7 @@ Many editors build their controls **in code** by reflecting over the resource's 
 | [ChanceField](/advanced/editor/tools/chance-field) | The one way the editors show a chance: a number from 0 to 1 (0.25 = 25 %) on the one chance step, 0.001 (0.1 %), so 0.5 % and 0.1 % can be typed. |
 | [DialogManager](/advanced/editor/tools/dialog-manager) | Centralized dialog management with guaranteed clean connections |
 | [DocsLinks](/advanced/editor/tools/docs-links) | Where the online documentation is, and which page belongs to which tab of the Database editor. |
+| [EditorNavigation](/advanced/editor/tools/editor-navigation) | Goes from one editor of the Database to another: opens the definition you clicked in its own editor. |
 | [EditorThemeManager](/advanced/editor/tools/editor-theme-manager) | Centralized theme and icon management for the Event System Provides consistent theming across all UI components and handles editor integration |
 | [EffectUtil](/advanced/editor/tools/effect-util) | Helpers of the Effects editor: where the effect resources, their property scenes and their scripts are, the name and category of every effect type (derived from the folders of the scripts), and the inheritance of the effect types (is this type a composite, what are its parents and children, the path of its script). |
 | [EnumOptions](/advanced/editor/tools/enum-options) | Fills the items of an OptionButton from an enum, so a pre-built option button in a scene shows the values of an enum without a list of names to keep up to date. |
@@ -487,6 +490,7 @@ Many editors build their controls **in code** by reflecting over the resource's 
 | [TextureStreamingScan](/advanced/editor/tools/texture-streaming-scan) | Godot 4.8 texture streaming for the textures of the in-game 3D objects: which textures the characters, equipment, world assets, terrain and VFX use, whether each is imported normally or as *Texture2D Streamed*, how big it is, and the switch between the two (it rewrites the `.import` file; the editor then reimports it). |
 | [TimeStyleDebugger](/advanced/editor/tools/time-style-debugger) | The editor's side of **Try it** in Types &amp; Groups &gt; Time Styles: sends a time style to the game that runs from the editor (F5, F6, Gameplay Config &gt; Test World) over the editor's debugger connection. |
 | [ToolbarIcons](/advanced/editor/tools/toolbar-icons) | Turns an SVG file into the picture of a toolbar button. |
+| [TypeChange](/advanced/editor/tools/type-change) | Changing the type of an ability, an effect or a strategy without losing what was filled in: every field that both types have (the same name and the same kind of value) is kept, and what cannot be kept is named in a window that asks first. |
 | [UsedAssets](/advanced/editor/tools/used-assets) | Which files does the project use? |
 | [WorldSceneValidator](/advanced/editor/tools/world-scene-validator) | Utility class for validating WorldScene context in editor Used by NPC, InteractableObject, and Trigger area to ensure they're in a valid map |
 <!-- /classes -->

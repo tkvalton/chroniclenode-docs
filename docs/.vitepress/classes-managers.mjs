@@ -86,6 +86,11 @@ export const groups = [
         "file": "runtime_classes/system_managers/local_time_blend.gd"
       },
       {
+        "name": "MailManager",
+        "base": "Node",
+        "file": "runtime_classes/system_managers/mail_manager.gd"
+      },
+      {
         "name": "PlayerRequests",
         "base": "RefCounted",
         "file": "runtime_classes/system_managers/player_requests.gd"

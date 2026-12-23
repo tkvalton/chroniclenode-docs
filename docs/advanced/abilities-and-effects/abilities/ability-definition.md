@@ -28,6 +28,8 @@ AbilityDefinition is pure configuration data for abilities. Contains no runtime 
 | | |
 |---|---|
 | `bool` | [has_ranks](#method-has-ranks)() |
+| `Effect` | [find_effect](#method-find-effect)( `effect_id: int` ) |
+| `void` | [release_embedded_effect](#method-release-embedded-effect)( `effect_id: int` ) |
 | `void` | [handle_completion](#method-handle-completion)( `ability_instance: AbilityInstance` ) |
 | `AbilityInstance.AbilityUseAttemptResult` | [validate_ability_usage](#method-validate-ability-usage)( `ability_instance: AbilityInstance, from_action: bool` ) |
 | `void` | [cleanup_ability_logic](#method-cleanup-ability-logic)( `ability_instance: AbilityInstance` ) |
@@ -64,6 +66,14 @@ All effects discovered recursively (including children) - populated by subclasse
 ### bool has_ranks() {#method-has-ranks}
 
 Does the ability have ranks?
+
+### Effect find_effect( effect_id: int ) {#method-find-effect}
+
+The effect of an id, from the database or (a negative id) from the ability itself. Null when there is none
+
+### void release_embedded_effect( effect_id: int ) {#method-release-embedded-effect}
+
+Forgets an effect that lives in the ability, once nothing refers to it any more. The ids of the others stay the same
 
 ### void handle_completion( ability_instance: AbilityInstance ) {#method-handle-completion}
 

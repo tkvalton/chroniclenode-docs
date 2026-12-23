@@ -278,11 +278,11 @@ Get world effects by type
 
 ### Array[EffectInstance] get_world_area_effects() {#method-get-world-area-effects}
 
-Get area effects in the world
+Get area effects in the world (every type that is an area, a project's own ones too)
 
 ### Array[EffectInstance] get_world_collision_effects() {#method-get-world-collision-effects}
 
-Get collision effects in the world
+Get collision effects in the world (areas and weapon collisions)
 
 ### Array[EffectInstance] get_world_projectile_effects() {#method-get-world-projectile-effects}
 

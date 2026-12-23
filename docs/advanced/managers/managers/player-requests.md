@@ -33,6 +33,7 @@ Two places to extend (multiplayer audit, section 7): `check` looks at every requ
 | `bool` | [set_target](#method-set-target)( `player: Entity, target: Variant` ) |
 | `String` | [use_item](#method-use-item)( `player: Entity, item: ItemInstance, target: Variant = null, has_target: bool = false, aim: Vector3 = Vector3.ZERO` ) |
 | `bool` | [owns_item](#method-owns-item)( `player: Entity, item: ItemInstance` ) *static* |
+| `void` | [end_use](#method-end-use)( `player: Entity, interaction: Interaction` ) |
 | `String` | [interact](#method-interact)( `player: Entity, thing: Variant` ) |
 | `bool` | [is_in_reach](#method-is-in-reach)( `player: Entity, thing: Variant` ) *static* |
 | `String` | [take_item](#method-take-item)( `player: Entity, pile: InventoryComponent, item: ItemInstance, quantity: int = -1, source: Variant = null` ) |
@@ -51,6 +52,9 @@ Two places to extend (multiplayer audit, section 7): `check` looks at every requ
 | `Dictionary` | [repair](#method-repair)( `player: Entity, vendor: VendorInventoryComponent, item: ItemInstance = null` ) |
 | `Dictionary` | [learn](#method-learn)( `player: Entity, trainer: TrainerInteraction, lesson: TrainerLesson` ) |
 | `bool` | [craft](#method-craft)( `player: Entity, station: CraftingInteraction, recipe: CraftingRecipeDefinition, quantity: int = 1` ) |
+| `String` | [read_letter](#method-read-letter)( `player: Entity, letter_id: int, mailbox: Interaction = null` ) |
+| `String` | [take_from_letter](#method-take-from-letter)( `player: Entity, letter_id: int, thing: int = -1, mailbox: Interaction = null` ) |
+| `String` | [delete_letter](#method-delete-letter)( `player: Entity, letter_id: int, mailbox: Interaction = null` ) |
 | `bool` | [unlock_node](#method-unlock-node)( `player: Entity, tree: SkillTreeInstance, node_id: int, choice: int = -1` ) |
 | `bool` | [refund_node](#method-refund-node)( `player: Entity, tree: SkillTreeInstance, node_id: int, full: bool = false` ) |
 | `String` | [answer](#method-answer)( `player: Entity, conversation: ConversationInstance, step: StringName, what: Variant = null, interaction: Interaction = null` ) |
@@ -91,6 +95,10 @@ A request ran (the system's own function may still have said no: its result is g
 - `StringName` **UNSOCKET** = `&"unsocket"` - &#123;"gear", "socket_index": int&#125;
 - `StringName` **ENCHANT** = `&"enchant"` - &#123;"scroll", "target": ItemInstance&#125;
 - `StringName` **RESPAWN** = `&"respawn"` - &#123;"member": the one who fell&#125;: takes the respawn the party offered them
+- `StringName` **END_USE** = `&"end_use"` - &#123;"interaction": Interaction&#125;: the window of a use was closed (a corpse, a chest, a shop, a trainer, a station)
+- `StringName` **READ_LETTER** = `&"read_letter"` - &#123;"letter": the number of a letter (MailLetter.id), "mailbox": the ShowUIPanelInteraction it is read at, or null&#125;
+- `StringName` **TAKE_FROM_LETTER** = `&"take_from_letter"` - &#123;"letter", "thing": the number of the thing in the letter, or -1 for everything, "mailbox"&#125;
+- `StringName` **DELETE_LETTER** = `&"delete_letter"` - &#123;"letter", "mailbox"&#125;: with what is still in it
 - `StringName` **ANSWER** = `&"answer"` - &#123;"conversation": ConversationInstance, "step": one of the steps below, "response", "quest", "interaction"&#125;
 - `StringName` **RESPONSE** = `&"response"` - The steps of a conversation a player can take (ANSWER)
 - `StringName` **HAND_IN** = `&"hand_in"` - start handing in a quest ("quest")
@@ -153,6 +161,10 @@ Uses an item of the player (in their bag, or worn by them). With `has_target` it
 ### bool owns_item( player: Entity, item: ItemInstance ) {#method-owns-item}
 
 Is the item the player's: in the bag they carry (a party's shared bag too) or worn by them
+
+### void end_use( player: Entity, interaction: Interaction ) {#method-end-use}
+
+The player closed the window of something they use: nobody uses it any more. Only its user ends it
 
 ### String interact( player: Entity, thing: Variant ) {#method-interact}
 
@@ -225,6 +237,18 @@ The player learns a lesson from a trainer they are learning from. The result is 
 ### bool craft( player: Entity, station: CraftingInteraction, recipe: CraftingRecipeDefinition, quantity: int = 1 ) {#method-craft}
 
 The player starts crafting a recipe at a station they are using. True when the crafting started (CraftingInteraction.start_craft)
+
+### String read_letter( player: Entity, letter_id: int, mailbox: Interaction = null ) {#method-read-letter}
+
+The player reads a letter of their mailbox. `mailbox`: what they opened the mail with (null = nothing: allowed when letters can be read anywhere). "" = done
+
+### String take_from_letter( player: Entity, letter_id: int, thing: int = -1, mailbox: Interaction = null ) {#method-take-from-letter}
+
+The player takes a thing out of a letter (`thing`: its number, -1 = everything there is room for). What does not fit stays in the letter. "" = all they asked for was taken, else why not
+
+### String delete_letter( player: Entity, letter_id: int, mailbox: Interaction = null ) {#method-delete-letter}
+
+The player deletes a letter of their mailbox, with what is still in it (the window asks first). "" = done
 
 ### bool unlock_node( player: Entity, tree: SkillTreeInstance, node_id: int, choice: int = -1 ) {#method-unlock-node}
 

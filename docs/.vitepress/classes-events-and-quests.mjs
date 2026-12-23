@@ -15,6 +15,11 @@ export const groups = [
         "file": "data_classes/variables/global_variable.gd"
       },
       {
+        "name": "LocalTimeTriggers",
+        "base": "RefCounted",
+        "file": "data_classes/events/local_time_triggers.gd"
+      },
+      {
         "name": "LocalVariables",
         "base": "Resource",
         "file": "data_classes/variables/local_variables.gd"
@@ -59,6 +64,11 @@ export const groups = [
         "name": "EventTrigger",
         "base": "Resource",
         "file": "data_classes/events/event_triggers/event_trigger.gd"
+      },
+      {
+        "name": "LetterTrigger",
+        "base": "EventTrigger",
+        "file": "data_classes/events/event_triggers/letter_trigger.gd"
       },
       {
         "name": "PlayerEventAction",
@@ -198,6 +208,11 @@ export const groups = [
         "name": "EntityInterruptedTrigger",
         "base": "EventTrigger",
         "file": "data_classes/events/event_triggers/entity/entity_interrupted_trigger.gd"
+      },
+      {
+        "name": "EntityLocalTimeTrigger",
+        "base": "EventTrigger",
+        "file": "data_classes/events/event_triggers/entity/entity_local_time_trigger.gd"
       },
       {
         "name": "EntityPetGainedTrigger",
@@ -361,6 +376,27 @@ export const groups = [
     ]
   },
   {
+    "text": "Triggers: mail",
+    "slug": "triggers-mail",
+    "classes": [
+      {
+        "name": "LetterArrivedTrigger",
+        "base": "LetterTrigger",
+        "file": "data_classes/events/event_triggers/mail/letter_arrived_trigger.gd"
+      },
+      {
+        "name": "LetterReadTrigger",
+        "base": "LetterTrigger",
+        "file": "data_classes/events/event_triggers/mail/letter_read_trigger.gd"
+      },
+      {
+        "name": "LetterTakenTrigger",
+        "base": "LetterTrigger",
+        "file": "data_classes/events/event_triggers/mail/letter_taken_trigger.gd"
+      }
+    ]
+  },
+  {
     "text": "Triggers: party",
     "slug": "triggers-party",
     "classes": [
@@ -444,6 +480,11 @@ export const groups = [
         "name": "PlayerLevelUpTrigger",
         "base": "EventTrigger",
         "file": "data_classes/events/event_triggers/player/player_level_up_trigger.gd"
+      },
+      {
+        "name": "PlayerLocalTimeTrigger",
+        "base": "PlayerEventTrigger",
+        "file": "data_classes/events/event_triggers/player/player_local_time_trigger.gd"
       },
       {
         "name": "PlayerResourceChangedTrigger",
@@ -1049,6 +1090,17 @@ export const groups = [
     ]
   },
   {
+    "text": "Actions: mail",
+    "slug": "actions-mail",
+    "classes": [
+      {
+        "name": "SendLetterAction",
+        "base": "PlayerEventAction",
+        "file": "data_classes/events/event_actions/mail/send_letter_action.gd"
+      }
+    ]
+  },
+  {
     "text": "Actions: map",
     "slug": "actions-map",
     "classes": [
@@ -1293,6 +1345,22 @@ export const groups = [
         "name": "PopupManager",
         "base": "Control",
         "file": "runtime_classes/system_managers/popup_manager.gd"
+      }
+    ]
+  },
+  {
+    "text": "Mail",
+    "slug": "mail",
+    "classes": [
+      {
+        "name": "LetterDefinition",
+        "base": "DatabaseResource",
+        "file": "data_classes/mail/letter_definition.gd"
+      },
+      {
+        "name": "MailLetter",
+        "base": "RefCounted",
+        "file": "runtime_classes/mail/mail_letter.gd"
       }
     ]
   },

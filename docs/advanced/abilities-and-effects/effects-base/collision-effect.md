@@ -32,6 +32,7 @@ CollisionEffect using pure raycast collision detection for reliability
 
 | | |
 |---|---|
+| `bool` | [lives_in_world](#method-lives-in-world)() |
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
 | `Array[Variant]` | [get_entities_in_area](#method-get-entities-in-area)( `effect_instance: EffectInstance` ) |
@@ -125,6 +126,10 @@ How InteractableObjects are treated relative to entities during filtering.
 How many seconds between checks of who is in the area.
 
 ## Method descriptions
+
+### bool lives_in_world() {#method-lives-in-world}
+
+An area has a place of its own: the world keeps it (Effect.lives_in_world)
 
 ### void specific_effect_logic( effect_instance: EffectInstance ) {#method-specific-effect-logic}
 

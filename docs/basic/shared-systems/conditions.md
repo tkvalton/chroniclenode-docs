@@ -123,6 +123,7 @@ Each class page in the Advanced section lists the fields of the condition.
 | An enemy that heals itself only when hurt | Entity: **Health Percent** (below `40`) |
 | A boss phase that starts when two of its three guards are dead | Encounter: **Group Members Alive** (less than `2`) |
 | An event that runs once a quest is done and it is night | General: **Quest Completed** and **Game Time** |
+| An NPC who reminds the player of an unread letter | Entity: **Has Letter** (state **Unread**), see [Mail](/basic/events-and-quests/mail#reacting-to-letters) |
 | A bonus that applies only against beasts | On the stat effect: Entity: **Entity Has Tag** (target **Opponent**, tag Beast) |
 | A buff that heals only while the target stands still | A ticking Condition conditional effect with the Entity condition **Movement State** (standing still) |
 

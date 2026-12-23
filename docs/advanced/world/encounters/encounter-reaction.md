@@ -34,10 +34,13 @@ EncounterReaction handles group-level responses to encounter events. Similar to 
 | | |
 |---|---|
 | `void` | [setup_encounter_reaction](#method-setup-encounter-reaction)( `system_hub: GameHost.SystemHub` ) |
+| `void` | [set_encounter_instance](#method-set-encounter-instance)( `session: CombatSession` ) |
 | `bool` | [can_trigger](#method-can-trigger)() |
 | `bool` | [trigger](#method-trigger)() |
 | `void` | [process](#method-process)( `delta: float` ) |
 | `void` | [reset](#method-reset)() |
+| `bool` | [is_group_member](#method-is-group-member)( `entity: Entity` ) |
+| `bool` | [is_group_enemy](#method-is-group-enemy)( `entity: Entity` ) |
 | `String` | [get_trigger_event_name](#method-get-trigger-event-name)() |
 | `void` | [cleanup](#method-cleanup)() |
 
@@ -123,6 +126,10 @@ How many seconds have passed, for a reaction that waits.
 
 Setup this reaction with encounter instance reference
 
+### void set_encounter_instance( session: CombatSession ) {#method-set-encounter-instance}
+
+The fight the group of the reaction is in now (its CombatSession tells the reaction of deaths and of what enemies do), or null after it
+
 ### bool can_trigger() {#method-can-trigger}
 
 Check if this reaction can trigger
@@ -138,6 +145,14 @@ Update cooldown timer and time-based triggers
 ### void reset() {#method-reset}
 
 Reset reaction state
+
+### bool is_group_member( entity: Entity ) {#method-is-group-member}
+
+Does this fighter belong to the group of the reaction (its members, and reinforcements that joined it)?
+
+### bool is_group_enemy( entity: Entity ) {#method-is-group-enemy}
+
+Does this fighter stand against the group: no member, and no friend of it that happens to fight along?
 
 ### String get_trigger_event_name() {#method-get-trigger-event-name}
 

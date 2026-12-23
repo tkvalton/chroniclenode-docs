@@ -60,6 +60,7 @@ The Effect class also manages its lifecycle, including initialization, applicati
 | `int` | [get_duration_clock](#method-get-duration-clock)() |
 | `bool` | [can_follow_local_time](#method-can-follow-local-time)() |
 | `bool` | [uses_local_time](#method-uses-local-time)() |
+| `bool` | [lives_in_world](#method-lives-in-world)() |
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `_effect_instance: EffectInstance` ) |
 | `bool` | [is_permanent](#method-is-permanent)() |
 | `void` | [restore_after_load](#method-restore-after-load)( `effect_instance: EffectInstance` ) |
@@ -277,6 +278,10 @@ Can the duration and ticks of this kind of effect follow the local time of the e
 ### bool uses_local_time() {#method-uses-local-time}
 
 Do the duration and ticks count in the local time of the entity the effect is on? (follows_local_time, when the kind of effect can)
+
+### bool lives_in_world() {#method-lives-in-world}
+
+Does the effect have a place of its own in the world, instead of a character or object that holds it? Areas and projectiles do: while it runs, the CombatManager keeps it (world_effects), and it is not on the effect list, the buff bar or the save of its target. Override it in an effect type of your own that has a place and is neither of the two. (An effect of any other type goes to the world only when nothing can hold it: its target is a point, or an object that keeps no effects)
 
 ### void specific_effect_logic( _effect_instance: EffectInstance ) {#method-specific-effect-logic}
 

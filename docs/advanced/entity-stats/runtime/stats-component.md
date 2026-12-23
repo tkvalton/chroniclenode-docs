@@ -45,12 +45,13 @@ Every Entity owns one (`entity.components.stats()`), built from a StatsData. It 
 | `void` | [refresh_conditional_effects](#method-refresh-conditional-effects)() |
 | `float` | [modify_gain](#method-modify-gain)( `channel: String, amount: float` ) |
 | `int` | [modify_gain_int](#method-modify-gain-int)( `channel: String, amount: int, probabilistic: bool = false` ) |
+| `bool` | [has_own_immunity](#method-has-own-immunity)( `immunity_id: int` ) |
 | `Dictionary` | [apply_status_effect](#method-apply-status-effect)( `status_effect_id: int, base_duration: float, source_entity: Variant = null, effect: EffectInstance = null` ) |
 | `bool` | [is_immune_to_status_effect](#method-is-immune-to-status-effect)( `status_effect_id: int` ) |
 | `bool` | [is_immune_to_damage_type](#method-is-immune-to-damage-type)( `damage_type: int` ) |
 | `bool` | [is_immune_to_school_type](#method-is-immune-to-school-type)( `school_id: int` ) |
-| `bool` | [can_apply_school_effect](#method-can-apply-school-effect)( `school_id: int, source_entity: Entity = null, effect: EffectInstance = null` ) |
-| `bool` | [activate_immunity](#method-activate-immunity)( `immunity_id: int, duration: float = -1.0` ) |
+| `bool` | [can_apply_school_effect](#method-can-apply-school-effect)( `school_id: int, source_entity: Variant = null, effect: EffectInstance = null` ) |
+| `bool` | [activate_immunity](#method-activate-immunity)( `immunity_id: int, duration: float = -1.0, permanent: bool = false` ) |
 | `bool` | [deactivate_immunity](#method-deactivate-immunity)( `immunity_id: int` ) |
 | `void` | [clear_all_immunities](#method-clear-all-immunities)() |
 | `bool` | [has_weapon_equipped](#method-has-weapon-equipped)() |
@@ -177,7 +178,7 @@ Immunity signals (forwarded from ImmunityComponent)
 
 Emitted when a temporary immunity ends.
 
-### school_effect_blocked_by_immunity( school_name: String, immunity_id: int, source_entity: Entity, effect: EffectInstance ) {#signal-school-effect-blocked-by-immunity}
+### school_effect_blocked_by_immunity( school_id: int, immunity_id: int, source_entity: Variant, effect: EffectInstance ) {#signal-school-effect-blocked-by-immunity}
 
 School effect blocking (forwarded from ImmunityComponent)
 
@@ -310,6 +311,10 @@ What this entity gains on `channel` when `amount` is given to it: the amount aft
 
 modify_gain for whole numbers (experience, gold, item counts): rounds to the nearest whole number, except that a fraction of an item is a chance of one more when `probabilistic` is set (1.2 items = 20 % chance of 2)
 
+### bool has_own_immunity( immunity_id: int ) {#method-has-own-immunity}
+
+Is this an immunity the entity has by itself, for good?
+
 ### Dictionary apply_status_effect( status_effect_id: int, base_duration: float, source_entity: Variant = null, effect: EffectInstance = null ) {#method-apply-status-effect}
 
 Asks the status component to apply a status effect definition for `base_duration` seconds. The duration first goes through the status duration gain channel (tenacity). Returns the dictionary of `process_status_effect_application` (`can_apply`, `effective_duration` ...), or `can_apply` false with an `error` when the component is missing
@@ -326,13 +331,13 @@ Is the entity immune to this damage type right now?
 
 Is the entity immune to this ability school right now?
 
-### bool can_apply_school_effect( school_id: int, source_entity: Entity = null, effect: EffectInstance = null ) {#method-can-apply-school-effect}
+### bool can_apply_school_effect( school_id: int, source_entity: Variant = null, effect: EffectInstance = null ) {#method-can-apply-school-effect}
 
-Can an effect of this school be applied to the entity? False (and `school_effect_blocked_by_immunity` is emitted) while a school immunity covers it
+Can an effect of this school be applied to the entity (its source is an entity, an object such as a trap, or null)? False (and `school_effect_blocked_by_immunity` is emitted) while a school immunity covers it
 
-### bool activate_immunity( immunity_id: int, duration: float = -1.0 ) {#method-activate-immunity}
+### bool activate_immunity( immunity_id: int, duration: float = -1.0, permanent: bool = false ) {#method-activate-immunity}
 
-Switches an immunity (ImmunityDefinition id) on for `duration` seconds (0 or less: 10 seconds). Returns false when it could not be activated
+Switches an immunity (ImmunityDefinition id) on for `duration` seconds (0 or less: 10 seconds), or until `deactivate_immunity` when it is `permanent` (an effect takes away what it gave). Returns false when it could not be activated
 
 ### bool deactivate_immunity( immunity_id: int ) {#method-deactivate-immunity}
 

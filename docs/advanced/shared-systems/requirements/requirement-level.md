@@ -89,7 +89,7 @@ A maximum level below the required level can never be met
 
 ### void connect_to_entity_signals( entity: Entity ) {#method-connect-to-entity-signals}
 
-Connect to entity level change signals
+Connect to entity level change signals (every change: a level that was set or loaded too, not only one that was earned)
 
 ### void disconnect_from_entity_signals( entity: Entity ) {#method-disconnect-from-entity-signals}
 

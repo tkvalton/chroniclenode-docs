@@ -73,7 +73,7 @@ Tracks which array on the parent resource this editor is currently bound to. Thi
 - **ABILITY_PASSIVE** = `2` - PassiveAbilityDefinition.passive_effects
 - **COMPOSITE** = `3` - CompositeEffect.child_effects
 - **TIER** = `4` - PowerUpActiveAbilityDefinition.tier_effects[n]
-- **COMBO_STEP** = `5` - ComboActiveAbilityDefinition.combo_effects[n]
+- **COMBO_STEP** = `5` - ComboActiveAbilityDefinition.combo_steps[n].effect_ids
 
 ## Constants
 

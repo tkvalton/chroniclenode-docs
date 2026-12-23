@@ -75,6 +75,7 @@ Rules for triggers: connect with a handler you keep (a bound `Callable` made onc
 |---|---|
 | [Event](/advanced/events-and-quests/events/event) | Self-managing event that handles its own trigger evaluation and condition checking |
 | [GlobalVariable](/advanced/events-and-quests/events/global-variable) | Individual global variable resource Stores a single named variable with type safety and metadata |
+| [LocalTimeTriggers](/advanced/events-and-quests/events/local-time-triggers) | What the triggers Entity Local Time Changed and Player Local Time Changed share: the choices, the state of a character's own time, and the watch of one of them. |
 | [LocalVariables](/advanced/events-and-quests/events/local-variables) | Resource for storing local variables dictionary for Events Provides methods for managing event-specific variables |
 | [Quest](/advanced/events-and-quests/events/quest) | Main quest resource that handles objectives, rewards, and quest state |
 | [QuestLine](/advanced/events-and-quests/events/quest-line) | A sequence of quests organized into steps that form a complete storyline or mission chain |
@@ -90,6 +91,7 @@ Rules for triggers: connect with a handler you keep (a bound `Callable` made onc
 |---|---|
 | [EventAction](/advanced/events-and-quests/bases/event-action) | Base class for all event actions. |
 | [EventTrigger](/advanced/events-and-quests/bases/event-trigger) | Base class for all "When" conditions that trigger events These represent the entry points for event triggering |
+| [LetterTrigger](/advanced/events-and-quests/bases/letter-trigger) | The base of the triggers about a letter (arrived, read, taken). |
 | [PlayerEventAction](/advanced/events-and-quests/bases/player-event-action) | Base class for actions that target player(s). |
 | [PlayerEventTrigger](/advanced/events-and-quests/bases/player-event-trigger) | Base class for triggers that monitor player(s). |
 <!-- /classes -->

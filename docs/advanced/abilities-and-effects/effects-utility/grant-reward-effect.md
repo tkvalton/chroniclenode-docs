@@ -34,8 +34,8 @@ NOTE: QuestReward is not allowed as it cannot be reversed
 
 The options of no room rule: wait, refuse.
 
-- **WAIT** = `0` - The reward waits and is given as soon as there is room (Player.grant_reward); a waiting reward is never reverted by this effect
-- **REFUSE** = `1` - Nothing is given and the effect fails with a warning to the player
+- **WAIT** = `0` - The reward waits and is given as soon as there is room (Player.grant_reward); or comes by mail, Gameplay Config &gt; General &gt; Mail); a waiting reward is never reverted by this effect
+- **REFUSE** = `1` - Nothing is given and the effect fails with a warning to the player (also when rewards that do not fit come by mail)
 
 ## Property descriptions
 
