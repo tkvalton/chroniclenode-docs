@@ -18,6 +18,7 @@ NPCDefinition extends EntityDefinition with combat stats, AI behavior, and loot 
 | `int` | [template_id](#prop-template-id) | `0` |
 | `TemplateBaseline` | [template_baseline](#prop-template-baseline) |  |
 | `Array[int]` | [template_fixed_stats](#prop-template-fixed-stats) | `[]` |
+| `QuestGiverVFXSet` | [quest_giver_vfx](#prop-quest-giver-vfx) |  |
 | `Array[LootRule]` | [loot_rules](#prop-loot-rules) | `[]` |
 | `LootTableLogic` | [loot_table_logic](#prop-loot-table-logic) | `LootTableLogic.NONE` |
 | `int` | [loot_table](#prop-loot-table) | `0` |
@@ -157,6 +158,12 @@ What the template was when this entity last looked at it (the difference to the 
 ### Array[int] template_fixed_stats = [] {#prop-template-fixed-stats}
 
 Stats whose base value does not follow the template (they have the value set here whatever the template does)
+
+*Quest giver VFX*
+
+### QuestGiverVFXSet quest_giver_vfx {#prop-quest-giver-vfx}
+
+Loops of its own over it for the state of its quests (the Gameplay Config's for a state left empty). Null = the config's
 
 *Loot Configuration*
 

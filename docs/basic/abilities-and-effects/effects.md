@@ -10,6 +10,10 @@ On the left is the list of effects, with a **Filter files** box and the **Add** 
 
 The fields at the top are the same for every effect. At the bottom, **Specific Properties** has a **Select Effect Type** button. Choose a type, such as *Damage*, *Heal*, *Stun* or *Projectile*, and the fields of that type appear below. The type decides what the effect actually does. Every type is described in [Effect types](/basic/abilities-and-effects/effect-types).
 
+When you change the type of an effect, the fields that both types have (same name, same kind of value) are kept. If the new type lacks a field that you have filled in, a **Change type** window names what will be lost and asks first. Cancel keeps the old type.
+
+Right-click an effect in the list to [delete, duplicate or copy its path](/basic/database#delete-duplicate-and-copy-the-path).
+
 ## Basic properties
 
 | Field | What it does |

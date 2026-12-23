@@ -42,7 +42,7 @@ The base of every window of the interface (the character sheet, the spellbook, t
 
 ## Signals
 
-### window_closed() {#signal-window-closed}
+### window_closed( panel: PanelUI ) {#signal-window-closed}
 
 Window management
 

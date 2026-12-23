@@ -205,6 +205,11 @@ export const groups = [
         "file": "runtime_classes/vfx/material_layers.gd"
       },
       {
+        "name": "QuestGiverLooks",
+        "base": "Node",
+        "file": "runtime_classes/vfx/quest_giver_looks.gd"
+      },
+      {
         "name": "VFX",
         "base": "Node3D",
         "file": "runtime_classes/vfx/vfx.gd"

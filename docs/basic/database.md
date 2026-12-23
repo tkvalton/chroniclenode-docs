@@ -40,7 +40,19 @@ This has three consequences you can rely on:
 
 - **Change it once, it changes everywhere.** Edit an effect and every ability that uses it uses the new version.
 - **Renaming is safe.** The display name is just a field. Everything that refers to the resource still finds it.
-- **Deleting is not undone by the editor.** If you delete a resource that others use, those others keep the number of a resource that no longer exists, and some editors warn about it (for example an effect that lists a missing [child effect](/basic/abilities-and-effects/child-effects-and-auras)). Look at what uses a resource before you delete it.
+- **Deleting is not undone by the editor.** *Delete* asks first and names what refers to the resource. If you delete one that others use, those others keep the number of a resource that no longer exists, and some editors warn about it (for example an effect that lists a missing [child effect](/basic/abilities-and-effects/child-effects-and-auras)). Look at what uses a resource before you delete it.
+
+## Delete, duplicate and copy the path
+
+Right-click a resource in the list of its editor:
+
+| Entry | What it does |
+|---|---|
+| **Delete** | Asks first and names what refers to the resource. It is greyed out for the resources that [every project has](#resources-that-are-already-there) |
+| **Duplicate** | Makes a copy with an ID of its own, named after the original with *copy* added, and opens it |
+| **Copy Path** | Copies the path of the file, to use in a script or to find the file |
+
+The *Delete* and *Duplicate* entries carry the name of the kind, such as *Delete Ability*.
 
 ## Do not rename the files
 

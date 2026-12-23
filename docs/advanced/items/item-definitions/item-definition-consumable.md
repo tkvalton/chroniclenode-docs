@@ -60,7 +60,7 @@ Check if the consumable can be used
 
 ### bool execute_use( user: Entity, item_instance: ItemInstance ) {#method-execute-use}
 
-Execute consumable usage - apply effects only, let instance handle consumption
+Execute consumable usage - apply effects only, let instance handle consumption. False when the effect was refused (a requirement that is not met, already at its maximum ...): nothing is spent then
 
 ### String get_use_action_name( _item_instance: ItemInstance ) {#method-get-use-action-name}
 

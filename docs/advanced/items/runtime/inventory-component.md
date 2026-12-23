@@ -76,6 +76,7 @@ UI behavior and context are handled by the UI layer, not here. For specialized t
 | `bool` | [has_item](#method-has-item)( `item_instance: ItemInstance, required_quantity: int = 1` ) |
 | `Array[ItemInstance]` | [get_items](#method-get-items)( `item_instance: ItemInstance` ) |
 | `bool` | [has_space_for_item](#method-has-space-for-item)( `item_instance: ItemInstance` ) |
+| `bool` | [has_room_for_worn](#method-has-room-for-worn)( `coming: Array[ItemInstance], leaving: ItemInstance = null` ) |
 | `int` | [get_item_count_definition](#method-get-item-count-definition)( `item_def: ItemDefinition` ) |
 | `bool` | [has_item_definition](#method-has-item-definition)( `item_def: ItemDefinition, required_quantity: int = 1` ) |
 | `Array[ItemInstance]` | [get_items_definition](#method-get-items-definition)( `item_def: ItemDefinition` ) |
@@ -347,6 +348,10 @@ Get all instances of the same type as the provided item instance
 ### bool has_space_for_item( item_instance: ItemInstance ) {#method-has-space-for-item}
 
 Check if inventory has space for a specific item instance
+
+### bool has_room_for_worn( coming: Array[ItemInstance], leaving: ItemInstance = null ) {#method-has-room-for-worn}
+
+Is there room for all of these pieces of worn gear together, once `leaving` (an item of this bag that is put on) has left? Bags among them take their slots along, so what those hold needs room too. Nothing is moved: the places are given out the way the items would really take them
 
 ### int get_item_count_definition( item_def: ItemDefinition ) {#method-get-item-count-definition}
 

@@ -28,6 +28,9 @@ Triggers when a specific entity casts their basic attack
 | `String` | [get_display_name](#method-get-display-name)() |
 | `String` | [get_function_description](#method-get-function-description)() |
 | `void` | [setup](#method-setup)() |
+| `void` | [reset](#method-reset)() |
+| `Variant` | [save_progress](#method-save-progress)() |
+| `void` | [load_progress](#method-load-progress)( `saved: Variant` ) |
 | `void` | [cleanup](#method-cleanup)() |
 | `void` | [find_target_entity](#method-find-target-entity)() |
 | `bool` | [is_triggered](#method-is-triggered)( `event_data: Dictionary` ) |
@@ -70,6 +73,18 @@ Return the function description with parameter placeholders
 ### void setup() {#method-setup}
 
 Set up any listeners or connections needed by this trigger
+
+### void reset() {#method-reset}
+
+The count starts again (the event that owns this trigger starts over)
+
+### Variant save_progress() {#method-save-progress}
+
+The count for a save
+
+### void load_progress( saved: Variant ) {#method-load-progress}
+
+The count from a save
 
 ### void cleanup() {#method-cleanup}
 

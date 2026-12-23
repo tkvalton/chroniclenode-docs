@@ -25,6 +25,9 @@ Triggers when target player(s) cast basic attack
 | `String` | [get_display_name](#method-get-display-name)() |
 | `String` | [get_function_description](#method-get-function-description)() |
 | `void` | [setup](#method-setup)() |
+| `void` | [reset](#method-reset)() |
+| `Variant` | [save_progress](#method-save-progress)() |
+| `void` | [load_progress](#method-load-progress)( `saved: Variant` ) |
 | `void` | [setup_player_connection](#method-setup-player-connection)( `player: Player` ) |
 | `void` | [cleanup_player_connection](#method-cleanup-player-connection)( `player: Player` ) |
 | `bool` | [is_triggered](#method-is-triggered)( `event_data: Dictionary` ) |
@@ -55,6 +58,18 @@ The sentence the editor shows for the trigger, with &#123;placeholders&#125; for
 ### void setup() {#method-setup}
 
 Starts listening: connects the signals the trigger waits for.
+
+### void reset() {#method-reset}
+
+The count starts again (the event that owns this trigger starts over)
+
+### Variant save_progress() {#method-save-progress}
+
+The count for a save
+
+### void load_progress( saved: Variant ) {#method-load-progress}
+
+The count from a save
 
 ### void setup_player_connection( player: Player ) {#method-setup-player-connection}
 

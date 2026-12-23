@@ -105,5 +105,5 @@ Shows the type and the settings of the logic the config holds.
 
 ### Dictionary read_doc_comments( script: GDScript ) {#method-read-doc-comments}
 
-The ## comments above the @export lines of a script and its base scripts: name -&gt; text (the tooltips).
+The ## comments of the @export lines of a script and its base scripts: name -&gt; text (the tooltips). The comment above a field counts, else the one after it on its line. A comment belongs to the line right under it: an empty line or a group between them ends it (the description of the class is not the tooltip of its first field).
 

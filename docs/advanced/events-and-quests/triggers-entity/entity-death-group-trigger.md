@@ -27,6 +27,8 @@ Triggers when a group of specific unique entities are all killed
 | `String` | [get_function_description](#method-get-function-description)() |
 | `void` | [setup](#method-setup)() |
 | `void` | [reset](#method-reset)() |
+| `Variant` | [save_progress](#method-save-progress)() |
+| `void` | [load_progress](#method-load-progress)( `saved: Variant` ) |
 | `void` | [set_progress](#method-set-progress)( `amount: int` ) |
 | `void` | [cleanup](#method-cleanup)() |
 | `void` | [find_target_entities](#method-find-target-entities)() |
@@ -68,9 +70,17 @@ Set up any listeners or connections needed by this trigger
 
 The count starts again (the objective or event that owns this trigger starts over)
 
+### Variant save_progress() {#method-save-progress}
+
+Who was defeated, for a save
+
+### void load_progress( saved: Variant ) {#method-load-progress}
+
+Who was defeated, from a save (the ones that are no longer in the group are left out)
+
 ### void set_progress( amount: int ) {#method-set-progress}
 
-The count from a save (how many were defeated: the ones in front of the list)
+The count from an older save, which did not say who (how many were defeated: the ones in front of the list)
 
 ### void cleanup() {#method-cleanup}
 

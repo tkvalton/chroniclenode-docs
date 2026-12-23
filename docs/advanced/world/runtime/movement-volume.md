@@ -62,6 +62,10 @@ a cloud. The Water and Lava presets come with a shader of the toolkit.
 | `Color` | [camera_tint](#prop-camera-tint) | `Color(0.1, 0.35, 0.45, 0.3)` |
 | `Color` | [camera_fog_color](#prop-camera-fog-color) | `Color(0.08, 0.28, 0.38)` |
 | `float` | [camera_fog_density](#prop-camera-fog-density) | `0.05` |
+| `VFXSelectionOneShot` | [enter_vfx](#prop-enter-vfx) |  |
+| `VFXSelectionOneShot` | [exit_vfx](#prop-exit-vfx) |  |
+| `VFXSelectionLoop` | [inside_vfx](#prop-inside-vfx) |  |
+| `VFXSelectionOneShot` | [footprint_vfx](#prop-footprint-vfx) |  |
 | `AudioProfile` | [audio_profile](#prop-audio-profile) | `null` |
 | `String` | [footstep_surface](#prop-footstep-surface) | `""` |
 | `String` | [footstep_swim](#prop-footstep-swim) | `""` |
@@ -74,6 +78,8 @@ a cloud. The Water and Lava presets come with a shader of the toolkit.
 | `Array[Dictionary]` | [water_shapes](#method-water-shapes)() |
 | `ReflectionProbe` | [get_reflection_probe](#method-get-reflection-probe)() |
 | `ArrayMesh` | [get_look_mesh](#method-get-look-mesh)() |
+| `bool` | [has_vfx](#method-has-vfx)() |
+| `bool` | [has_visible_surface](#method-has-visible-surface)() |
 | `Vector3` | [get_flow_velocity](#method-get-flow-velocity)() |
 | `Vector3` | [get_flow_at](#method-get-flow-at)( `_world_point: Vector3` ) |
 | `float` | [get_surface_y_at](#method-get-surface-y-at)( `_world_point: Vector3` ) |
@@ -289,6 +295,24 @@ The color of the fog inside
 
 How thick the fog is (0 = none)
 
+*Effects in the game*
+
+### VFXSelectionOneShot enter_vfx {#prop-enter-vfx}
+
+Played at the surface when someone comes in (a splash). Null = none, as all four
+
+### VFXSelectionOneShot exit_vfx {#prop-exit-vfx}
+
+Played when they are out again: left at the surface, or riding them (drips) when the effect file says it follows
+
+### VFXSelectionLoop inside_vfx {#prop-inside-vfx}
+
+A loop at the waterline round whoever is in it, while their head is out
+
+### VFXSelectionOneShot footprint_vfx {#prop-footprint-vfx}
+
+Left by each step inside, instead of the character's own footprints
+
 *Sound*
 
 ### AudioProfile audio_profile = null {#prop-audio-profile}
@@ -320,6 +344,14 @@ The probe of the volume (null when it has none)
 ### ArrayMesh get_look_mesh() {#method-get-look-mesh}
 
 The mesh of the look (null when there is none).
+
+### bool has_vfx() {#method-has-vfx}
+
+Has it any effect of its own for whoever is in it?
+
+### bool has_visible_surface() {#method-has-visible-surface}
+
+Has it a surface to see: a water's, or the top of its box that is drawn (lava)
 
 ### Vector3 get_flow_velocity() {#method-get-flow-velocity}
 

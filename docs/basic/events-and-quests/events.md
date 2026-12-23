@@ -31,7 +31,7 @@ A trigger is something the game can notice: an NPC dies, the party enters a trig
 
 - An event can have **several triggers**. Any one of them starts it.
 - Each trigger has its own fields (which NPC, which trigger area, how many).
-- Triggers are set up when the game starts and **set up again after every change of world**; a trigger does not forget what it counted.
+- Triggers are set up when the game starts and **set up again after every change of world**; a trigger does not forget what it counted. The counts are saved with the game.
 
 ## Conditions: if
 

@@ -63,6 +63,7 @@ Lightweight runtime instance of an effect that references an EffectDefinition fo
 | `void` | [show_change](#method-show-change)( `stacks: int, time_left: float = -1.0` ) |
 | `LocalTime` | [get_local_time](#method-get-local-time)() |
 | `void` | [update_duration](#method-update-duration)( `new_duration: float` ) |
+| `bool` | [use_stacks](#method-use-stacks)( `amount: int, reason: EndReason = EndReason.USED_UP` ) |
 | `void` | [remove_effect](#method-remove-effect)( `reason: EndReason = EndReason.REMOVED` ) |
 | `String` | [end_reason_text](#method-end-reason-text)( `reason: EndReason` ) *static* |
 | `float` | [get_time_remaining](#method-get-time-remaining)() |
@@ -315,6 +316,10 @@ The local time the duration and the ticks count in: the one of the entity the ef
 ### void update_duration( new_duration: float ) {#method-update-duration}
 
 Update the duration of an active effect (useful for diminishing returns, etc.)
+
+### bool use_stacks( amount: int, reason: EndReason = EndReason.USED_UP ) {#method-use-stacks}
+
+Uses up stacks: what the effect does gets weaker by their share, and its icon is told. It ends when none is left: true then
 
 ### void remove_effect( reason: EndReason = EndReason.REMOVED ) {#method-remove-effect}
 

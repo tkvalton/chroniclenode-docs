@@ -45,6 +45,11 @@ export const groups = [
         "file": "data_classes/entity/player_class_definition.gd"
       },
       {
+        "name": "QuestGiverVFXSet",
+        "base": "Resource",
+        "file": "data_classes/entity/quest_giver_vfx_set.gd"
+      },
+      {
         "name": "TemplateBaseline",
         "base": "Resource",
         "file": "data_classes/entity/template_baseline.gd"

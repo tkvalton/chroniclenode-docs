@@ -40,6 +40,8 @@ Equipping an item (by double-click or by a reward) looks for a slot that accepts
 2. If all fitting slots are taken, the item **displaces** the one in the first fitting slot, which goes back to the bag. If the bag has no room the swap is still allowed when the new item comes out of the bag and frees the slot it needs.
 3. A weapon whose [weapon type](/basic/equipment-definitions/equipment-type#weapon-types) blocks slots first empties them; a weapon that can sit in another slot is moved there instead of being sent to the bag.
 
+Gear is put on only when **everything it replaces has room**: what the slot held and what a two-hander leaves no hand for are checked together, before anything moves. If they do not all fit, nothing changes.
+
 Dragging an item onto a particular slot uses that slot if it accepts the type.
 
 ## Locked slots

@@ -30,6 +30,8 @@ All three can be **land, flying or swimming**, and a **boat** floats on the wate
 
 **Movement VFX** holds a footprint effect, a trail and the effects of a jump and a landing of the mount. A rider shows these and not their own: see [How a character moves](/basic/assets/vfx#how-a-character-moves).
 
+The same section of a mount has two more fields: **Get on** and **Get off**, a oneshot each, played once at the rider when a rider gets on or off. Both are empty at first. A ride that a load puts back plays nothing.
+
 ### Steering
 
 The **logic** that turns the keys into movement. The list is every class in `data_classes/mount/drive_logic/`:

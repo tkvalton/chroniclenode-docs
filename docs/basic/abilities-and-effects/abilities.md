@@ -8,6 +8,8 @@ An ability describes something an entity can do, and when and how it can do it. 
 
 On the left is the list of abilities, with a **Filter files** box and the **Add** button. Select an ability to edit it on the right. The fields that you see depend on the **Ability type**: a passive ability has fewer fields than an active one, and each of the other kinds adds its own.
 
+When you change the **Ability type** (or a strategy of the ability), what both types have is kept, and a **Change type** window asks first when filled-in fields would be lost. Right-click an ability in the list to [delete, duplicate or copy its path](/basic/database#delete-duplicate-and-copy-the-path).
+
 ## Basic properties
 
 <Shot name="abilities-basic-properties" caption="Basic properties: name, description and its preview, and icon." />
@@ -144,6 +146,8 @@ The first use of a combo ability does what the ability normally does. Each use w
 | **Combo loop** | After the last step, go back to the first | on |
 | **Combo cooldown mode** | When the cooldown starts: *on completion* (only after the last step), *on every use* (after each step) or *on timeout or completion* | on completion |
 
+The steps are a tree. **Add Combo Step** adds one and **Remove Last Step** takes the last one away. *Step 0 (Base)* is the ability itself. Every step has the rows **Effects**, **Cost**, **Icon** and **Name**, and a row that says *Uses base* takes the ability's own. Right-click to add, edit or remove effects, to **Edit Cost**, **Choose Icon** or **Edit Name**, or to **Reset to Base**. Double-click a cost or a name to edit it, and an effect to open it. A step with its own cost of `0` costs nothing.
+
 ### Power-up
 
 <Shot name="abilities-power-up" caption="The settings and tiers of a power-up ability." />
@@ -165,6 +169,8 @@ A power-up ability has **tiers**. The more it is charged, the higher the tier, a
 | **Progressive channel effects** | For a channel, apply each tier's effects as it is reached (on) or only at the end (off) | on |
 | **Channel final burst** | For a channel, apply a final burst for the tier reached when the channel completes | on |
 | **Toggle stacking tiers** | For a toggle, a new tier adds its effects on top of the earlier ones (on) or replaces them (off) | off |
+
+**Add Tier** adds a tier and **Remove Last Tier** takes the last one away. Right-click a tier to **Add Effect to Tier**, **Set Threshold** or **Delete Tier**, and an effect or a threshold in it to edit or remove it. Double-click an effect to open it.
 
 ## See also
 

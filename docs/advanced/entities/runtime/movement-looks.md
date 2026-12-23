@@ -4,7 +4,7 @@
 
 **Inherits:** [Node](https://docs.godotengine.org/en/stable/classes/class_node.html)
 
-Plays the movement VFX of one character (D, E and F of docs/systems/vfx-hooks-plan.md): footprints, the trail, the jump and the landing. It is a child of the entity, made only for one that has something to play (`refresh`): a character without a set and without such an effect has none, and its steps cost one null check. A look alone: it reads how the character moves and changes nothing, so it works for a character that is only shown too.
+Plays the movement VFX of one character (D, E, F and I of docs/systems/vfx-hooks-plan.md): footprints, the trail, the jump and the landing, and what the water (a movement volume) it is in gives. It is a child of the entity, made only for one that has something to play (`refresh`): a character without a set and without such an effect has none, and its steps cost one null check. A look alone: it reads how the character moves and changes nothing, so it works for a character that is only shown too.
 
 ## Variables
 
@@ -17,6 +17,9 @@ Plays the movement VFX of one character (D, E and F of docs/systems/vfx-hooks-pl
 | | |
 |---|---|
 | `void` | [refresh](#method-refresh)( `for_entity: Entity` ) *static* |
+| `void` | [choose](#method-choose)() |
+| `void` | [entered_volume](#method-entered-volume)( `for_entity: Entity, volume: MovementVolume` ) *static* |
+| `void` | [left_volume](#method-left-volume)( `for_entity: Entity, volume: MovementVolume, moved_out: bool` ) *static* |
 | `bool` | [wanted](#method-wanted)( `for_entity: Entity` ) *static* |
 | `MovementVFXSet` | [set_of](#method-set-of)( `for_entity: Entity` ) *static* |
 | `VFXSelection` | [effect_selection](#method-effect-selection)( `for_entity: Entity, property: StringName` ) *static* |
@@ -25,6 +28,10 @@ Plays the movement VFX of one character (D, E and F of docs/systems/vfx-hooks-pl
 | `bool` | [step](#method-step)( `left: bool` ) |
 | `Vector3` | [foot_place](#method-foot-place)( `left: bool` ) |
 | `void` | [end_trail](#method-end-trail)() |
+| `bool` | [has_water](#method-has-water)() |
+| `void` | [enter_volume](#method-enter-volume)( `volume: MovementVolume` ) |
+| `void` | [leave_volume](#method-leave-volume)( `volume: MovementVolume, moved_out: bool` ) |
+| `void` | [end_water](#method-end-water)() |
 
 ## Constants
 
@@ -38,6 +45,8 @@ Plays the movement VFX of one character (D, E and F of docs/systems/vfx-hooks-pl
 - `float` **SPRINT_FACTOR** = `1.2` - Sprinting: its Movement Speed is this much above its own
 - `float` **JUMP_UP_SPEED** = `1.0` - Upward speed at which leaving the ground is a jump
 - `float` **PLACED_SPEED** = `60.0` - Above this it was placed, not moved
+- `float` **EXIT_DELAY** = `0.15` - Out of a volume this long before the way out counts (one who steps in and out at the edge splashes once)
+- `float` **WATER_STOP_DELAY** = `0.3` - The loop at the waterline stops this long after the character is not at it any more
 
 ## Variable descriptions
 
@@ -50,6 +59,18 @@ Plays the movement VFX of one character (D, E and F of docs/systems/vfx-hooks-pl
 ### void refresh( for_entity: Entity ) {#method-refresh}
 
 Makes, keeps or removes the node of an entity, as it has something to play or not. Called when that may have changed: it comes into the world, an effect comes or goes, a ride begins or ends
+
+### void choose() {#method-choose}
+
+Works out what plays now (an effect came or went, a ride began or ended, the class changed: `refresh`)
+
+### void entered_volume( for_entity: Entity, volume: MovementVolume ) {#method-entered-volume}
+
+A volume with effects took a character in
+
+### void left_volume( for_entity: Entity, volume: MovementVolume, moved_out: bool ) {#method-left-volume}
+
+*No description yet.*
 
 ### bool wanted( for_entity: Entity ) {#method-wanted}
 
@@ -82,4 +103,20 @@ Where a print goes: on the ground under the foot point; a model without one, the
 ### void end_trail() {#method-end-trail}
 
 The trail ends through its end animation
+
+### bool has_water() {#method-has-water}
+
+Is it in a volume with effects, or only just out of one?
+
+### void enter_volume( volume: MovementVolume ) {#method-enter-volume}
+
+*No description yet.*
+
+### void leave_volume( volume: MovementVolume, moved_out: bool ) {#method-leave-volume}
+
+*No description yet.*
+
+### void end_water() {#method-end-water}
+
+The loop at the waterline ends through its end animation
 

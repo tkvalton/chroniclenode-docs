@@ -49,6 +49,7 @@ Self-managing event that handles its own trigger evaluation and condition checki
 | `EventAction` | [get_current_action](#method-get-current-action)() |
 | `Array[Condition]` | [get_failed_conditions](#method-get-failed-conditions)() |
 | `Dictionary` | [save](#method-save)() |
+| `bool` | [has_trigger_progress](#method-has-trigger-progress)() |
 | `void` | [load_data](#method-load-data)( `data: Dictionary` ) |
 | `void` | [set_local_variable](#method-set-local-variable)( `key: String, value: Variant` ) |
 | `Variant` | [get_local_variable](#method-get-local-variable)( `key: String, default_value: Variant = null` ) |
@@ -231,6 +232,10 @@ Get list of failed conditions for debugging
 ### Dictionary save() {#method-save}
 
 The state of the event for a save: its state, the action that runs and its variables.
+
+### bool has_trigger_progress() {#method-has-trigger-progress}
+
+Has one of the triggers counted something that a save keeps?
 
 ### void load_data( data: Dictionary ) {#method-load-data}
 

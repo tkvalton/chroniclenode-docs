@@ -188,7 +188,7 @@ The currency spent when the source is Currency
 
 ### Array[Effect] get_current_on_use_effects( ability_instance: AbilityInstance ) {#method-get-current-on-use-effects}
 
-Return the resolved on-use effects for this ability. Respects live_effects overrides on the instance if present.
+Return the resolved on-use effects for this ability. With the effects that were added to this ability or taken away from it.
 
 ### void handle_completion( ability_instance: AbilityInstance ) {#method-handle-completion}
 

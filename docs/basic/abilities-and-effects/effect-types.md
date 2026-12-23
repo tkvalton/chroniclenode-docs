@@ -179,14 +179,14 @@ A proc effect waits for something to happen to its holder, and then applies its 
 
 | Type | What it triggers on |
 |---|---|
-| [**Combat Proc**](/advanced/abilities-and-effects/effects-procs/combat-proc-effect) (`CombatProcEffect`) | The hits its holder deals or receives, filtered by the [trigger tags](/basic/entity-stats/trigger-tags) that fired: critical strike, dodge, block |
-| [**Ability Proc**](/advanced/abilities-and-effects/effects-procs/ability-proc-effect) (`AbilityProcEffect`) | The use of abilities |
-| [**Death Proc**](/advanced/abilities-and-effects/effects-procs/death-proc-effect) (`DeathProcEffect`) | Death events |
-| [**Combat State Proc**](/advanced/abilities-and-effects/effects-procs/combat-state-proc-effect) (`CombatStateProcEffect`) | The holder entering or leaving combat |
+| [**Combat Proc**](/advanced/abilities-and-effects/effects-procs/combat-proc-effect) (`CombatProcEffect`) | The hits its holder deals (*Offensive*) or receives (*Defensive*), filtered by the [trigger tags](/basic/entity-stats/trigger-tags) that fired: critical strike, dodge, block. An empty tag means any trigger. **On Any Hit** also takes a plain hit with no trigger. One hit rolls once |
+| [**Ability Proc**](/advanced/abilities-and-effects/effects-procs/ability-proc-effect) (`AbilityProcEffect`) | The use of abilities: **Ability cast** or **Auto attack**, for any ability, chosen ones, an ability school, or all but a list |
+| [**Death Proc**](/advanced/abilities-and-effects/effects-procs/death-proc-effect) (`DeathProcEffect`) | **On death** of the holder (it can bring the holder back, with **Resurrect on proc**) or **On kill** (it can apply its effects to the one killed) |
+| [**Combat State Proc**](/advanced/abilities-and-effects/effects-procs/combat-state-proc-effect) (`CombatStateProcEffect`) | The holder **entering** or **leaving** combat |
 | [**Status Proc**](/advanced/abilities-and-effects/effects-procs/status-proc-effect) (`StatusProcEffect`) | A status (stun, root, silence ...) landing on the holder or ending, for any status, some base types or chosen definitions. Can apply its effects to whoever inflicted the status |
-| [**Effect Event Proc**](/advanced/abilities-and-effects/effects-procs/effect-event-proc-effect) (`EffectEventProcEffect`) | Effects being gained, updated or lost |
-| [**Health Threshold Proc**](/advanced/abilities-and-effects/effects-procs/health-threshold-proc-effect) (`HealthThresholdProcEffect`) | Health crossing a percentage, the caster's own or their target's |
-| [**Resource Threshold Proc**](/advanced/abilities-and-effects/effects-procs/resource-threshold-proc-effect) (`ResourceThresholdProcEffect`) | A pool crossing a value. It fires on the crossing, not on every tick |
+| [**Effect Event Proc**](/advanced/abilities-and-effects/effects-procs/effect-event-proc-effect) (`EffectEventProcEffect`) | An effect on the holder being **gained**, **updated** (with a condition on the stacks) or **lost**, any effect or chosen ones |
+| [**Health Threshold Proc**](/advanced/abilities-and-effects/effects-procs/health-threshold-proc-effect) (`HealthThresholdProcEffect`) | Health **drops below** or **rises above** a percentage, the caster's own or their target's. A killing blow does not count as dropping below: a heal on it would save from every death, which is what a Death Proc is for |
+| [**Resource Threshold Proc**](/advanced/abilities-and-effects/effects-procs/resource-threshold-proc-effect) (`ResourceThresholdProcEffect`) | A pool crossing a value, compared the way you choose (at most, by default), the caster's own or their target's. It fires on the crossing, not on every tick |
 
 ## Item
 

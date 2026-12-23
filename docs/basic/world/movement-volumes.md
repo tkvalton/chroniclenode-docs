@@ -144,6 +144,24 @@ The river shader has these (the lake has the same, with a wave direction and a r
 
 The tooltip of the *Look material* of any of your own shaders works the same: write the `uniform`s, comment them, and the page has the inputs. Make a copy of the river shader and change it to start.
 
+## Effects of water and rivers
+
+A volume can have [visual effects](/basic/assets/vfx) for whoever is in it, such as a splash on the way into water. The four fields are under **Effects in the game** in the [Unique Object panel](/basic/world/unique-object-tool#volumes). All four are empty at first, and an empty one plays nothing.
+
+| Field | What it plays | Default |
+|---|---|---|
+| **Enter Vfx** | A oneshot at the surface when someone comes in: a splash. Only for one who got there by moving, not after a load, a teleport, a respawn or a spawn | none |
+| **Exit Vfx** | A oneshot when they are out again, a moment (0.15 s) after leaving. It is left at the surface, or stays on the character (drips) when the effect file says it follows | none |
+| **Inside Vfx** | A loop at the waterline round whoever is in it, turned the way they go. It plays while the feet are under the surface and the head is above it (the volume's **Head height**) | none |
+| **Footprint Vfx** | A oneshot left on the surface by each step inside, instead of the character's own [footprints](/basic/assets/vfx#how-a-character-moves) and the mark on the terrain | none |
+
+- They play for players, NPCs and pets that the volume works on (**Affects**). A rider on a creature has none of its own: the creature has them.
+- The surface is the top of a volume that has one or draws its top (lava). In any other volume the effects play at the character.
+- Where two volumes overlap (a river running into a lake) there is no splash on the way from one to the other, and the one entered last gives the loop.
+- A teleport, death, getting on a mount, or a volume that is removed or switched off ends the loop at once, with no splash.
+- A preset carries the four effects (each volume gets a copy), so a [river](#a-river-that-winds) has them too.
+- There are no water effects without a volume.
+
 ## Presets
 
 A preset fills in the settings for the usual cases. It is a **copy**: the numbers are the volume's own afterwards, and changing a preset later does not change the volumes made from it. A volume does not need a preset.

@@ -144,7 +144,7 @@ What the **player** chooses (the size of icons and text, high contrast, shapes, 
 
 ### Quests
 
-The quest settings are on the [Quests page](/basic/events-and-quests/quests#the-quest-settings): **max active quests** (`20`), **quest markers**, **default quest failure**, **quest game over delay**, **allow quest abandon**, **show quest levels**, the four **quest level gaps**, and **auto track quest objectives**.
+The quest settings are on the [Quests page](/basic/events-and-quests/quests#the-quest-settings): **max active quests** (`20`), **quest markers**, **quest giver VFX** ([loops over quest givers](/basic/events-and-quests/quests#loops-over-quest-givers), none by default), **default quest failure**, **quest game over delay**, **allow quest abandon**, **show quest levels**, the four **quest level gaps**, and **auto track quest objectives**.
 
 ### Mail
 

@@ -12,6 +12,7 @@ Configuration for gameplay rules and mechanics
 |---|---|---|
 | `int` | [max_active_quests](#prop-max-active-quests) | `20` |
 | `bool` | [quest_markers_enabled](#prop-quest-markers-enabled) | `true` |
+| `QuestGiverVFXSet` | [quest_giver_vfx](#prop-quest-giver-vfx) |  |
 | `QuestFailureRule` | [default_quest_failure](#prop-default-quest-failure) | `QuestFailureRule.RETRY` |
 | `float` | [quest_game_over_delay](#prop-quest-game-over-delay) | `3.0` |
 | `bool` | [allow_quest_abandon](#prop-allow-quest-abandon) | `true` |
@@ -659,6 +660,10 @@ Maximum active quests allowed
 ### bool quest_markers_enabled = true {#prop-quest-markers-enabled}
 
 Show quest markers on map/minimap
+
+### QuestGiverVFXSet quest_giver_vfx {#prop-quest-giver-vfx}
+
+Loops over every quest giver for the state of its quests (a quest is available, is running, is ready to hand in). An NPC can have its own. None = nothing is shown
 
 ### QuestFailureRule default_quest_failure = QuestFailureRule.RETRY {#prop-default-quest-failure}
 

@@ -30,6 +30,9 @@ Base class for all entity interactions Provides the foundation for different typ
 | `void` | [start_interaction](#method-start-interaction)( `_player: Player` ) |
 | `void` | [end_interaction](#method-end-interaction)() |
 | `void` | [end_use](#method-end-use)() |
+| `void` | [watch_use](#method-watch-use)( `user: Entity` ) |
+| `void` | [unwatch_use](#method-unwatch-use)() |
+| `void` | [accept_thing_state](#method-accept-thing-state)() |
 
 ## Variable descriptions
 
@@ -86,4 +89,16 @@ End the current interaction
 ### void end_use() {#method-end-use}
 
 The one using it closed its window (PlayerRequests.end_use): nobody uses it any more
+
+### void watch_use( user: Entity ) {#method-watch-use}
+
+A window is open for `user` on this thing: the use ends when the thing dies, is switched off, hidden or leaves the world, and when the user dies or leaves. A thing that was dead already can be used (a corpse or spirit that talks)
+
+### void unwatch_use() {#method-unwatch-use}
+
+Stops watching.
+
+### void accept_thing_state() {#method-accept-thing-state}
+
+The thing is as the use itself left it (a reply that kills or hides the one who talks): the use goes on
 

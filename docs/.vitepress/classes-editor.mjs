@@ -1640,6 +1640,11 @@ export const groups = [
         "file": "editor_components/factory/property_control_node_factory.gd"
       },
       {
+        "name": "QuestGiverVFXFields",
+        "base": "FoldableContainer",
+        "file": "editor_components/controls/quest_giver_vfx_fields.gd"
+      },
+      {
         "name": "RandomStyleField",
         "base": "ConfigField",
         "file": "editor_components/controls/config_fields/random_style_field.gd"
@@ -1721,6 +1726,11 @@ export const groups = [
         "file": "editor_components/utility/chance_field.gd"
       },
       {
+        "name": "DatabaseFileActions",
+        "base": "RefCounted",
+        "file": "editor_components/utility/database_file_actions.gd"
+      },
+      {
         "name": "DialogManager",
         "base": "Node",
         "file": "editor_components/managers/dialog_manager.gd"
@@ -1789,6 +1799,11 @@ export const groups = [
         "name": "ProjectSetupUtility",
         "base": "RefCounted",
         "file": "editor_components/utility/project_setup_utility.gd"
+      },
+      {
+        "name": "PropertyRowHelp",
+        "base": "RefCounted",
+        "file": "editor_components/utility/property_row_help.gd"
       },
       {
         "name": "PropertySelectorRegistry",

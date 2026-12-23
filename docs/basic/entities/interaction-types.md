@@ -122,7 +122,7 @@ A teleporter between two places in the same world, like a staircase or a tunnel.
 | **Use relationship filter**, **Trigger relationship** | Also ask the [faction](/basic/behaviors/factions): only whoever is hostile to the trap sets it off. A trap that was *summoned* always asks, and only hurts the enemies of its summoner | off |
 | **Fixed target position**, **Use fixed target** | Apply the effect at a fixed point instead of on the one who set it off | off |
 | **Detection shape**, **Detection offset**, **Trigger delay** | The shape that notices entities, where it sits, and a delay after noticing | |
-| **Repeat timer** (*enabled*, *interval*, *count*) | The trap goes off again on a timer, a number of times (`-1` = for ever) | off |
+| **Repeat timer** (*enabled*, *interval*, *count*) | Only with *Unlimited*: after it is set off, the trap fires again every *interval*, hitting a living one that stands in it (or its place, when nobody does), *count* times and then it is spent (`-1` = for ever) | off |
 | **Lifetime** (*enabled*, *duration*, *cancel persistent effects*) | The trap expires after a time and ends the lasting effects it applied | off |
 | **Trigger sound** | | |
 

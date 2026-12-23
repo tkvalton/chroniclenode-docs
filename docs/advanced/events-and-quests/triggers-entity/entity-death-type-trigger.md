@@ -28,6 +28,8 @@ Triggers when a certain amount of entities of a specific type are killed
 | `String` | [get_function_description](#method-get-function-description)() |
 | `void` | [setup](#method-setup)() |
 | `void` | [reset](#method-reset)() |
+| `Variant` | [save_progress](#method-save-progress)() |
+| `void` | [load_progress](#method-load-progress)( `saved: Variant` ) |
 | `void` | [set_progress](#method-set-progress)( `amount: int` ) |
 | `void` | [cleanup](#method-cleanup)() |
 | `void` | [connect_signals](#method-connect-signals)() |
@@ -75,9 +77,17 @@ Set up any listeners or connections needed by this trigger
 
 The count starts again (the objective or event that owns this trigger starts over)
 
-### void set_progress( amount: int ) {#method-set-progress}
+### Variant save_progress() {#method-save-progress}
+
+The count for a save
+
+### void load_progress( saved: Variant ) {#method-load-progress}
 
 The count from a save
+
+### void set_progress( amount: int ) {#method-set-progress}
+
+The count from a save (an objective keeps it)
 
 ### void cleanup() {#method-cleanup}
 

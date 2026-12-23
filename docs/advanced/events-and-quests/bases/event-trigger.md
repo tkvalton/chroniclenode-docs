@@ -25,6 +25,8 @@ Base class for all "When" conditions that trigger events These represent the ent
 | `void` | [cleanup](#method-cleanup)() |
 | `bool` | [concerns_target](#method-concerns-target)( `_target: Variant` ) |
 | `void` | [reset](#method-reset)() |
+| `Variant` | [save_progress](#method-save-progress)() |
+| `void` | [load_progress](#method-load-progress)( `_saved: Variant` ) |
 | `int` | [get_tally_target](#method-get-tally-target)() |
 | `int` | [get_tally_progress](#method-get-tally-progress)() |
 | `void` | [poll](#method-poll)() |
@@ -76,6 +78,14 @@ Is this trigger about this entity or object (the one to kill, to talk to, to ope
 ### void reset() {#method-reset}
 
 What a trigger that holds a count does when its owner starts it over (see QuestObjective.reset)
+
+### Variant save_progress() {#method-save-progress}
+
+What a trigger that counts puts in a save, so an event or objective counts on from there after a load (null: nothing to keep). Anything SaveValues can keep; it comes back with the type it had
+
+### void load_progress( _saved: Variant ) {#method-load-progress}
+
+Gives back what save_progress gave
 
 ### int get_tally_target() {#method-get-tally-target}
 

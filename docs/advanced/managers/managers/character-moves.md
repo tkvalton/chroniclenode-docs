@@ -22,6 +22,8 @@ Each move is told (`placed`, `forced_started`, `forced_ended`), so a network can
 |---|---|
 | `CharacterMoves` | [ask](#method-ask)() *static* |
 | `bool` | [place](#method-place)( `entity: Node3D, to: Vector3, kind: StringName, rotation: Variant = null` ) |
+| `void` | [mark_placed](#method-mark-placed)( `entity: Node3D` ) *static* |
+| `bool` | [was_just_placed](#method-was-just-placed)( `entity: Node3D` ) *static* |
 | `void` | [begin](#method-begin)( `entity: Node3D, kind: StringName, source: Variant = null` ) |
 | `void` | [step](#method-step)( `entity: Node3D, to: Vector3` ) |
 | `void` | [end](#method-end)( `entity: Node3D, source: Variant = null` ) |
@@ -76,6 +78,14 @@ The moves of the game that runs now, or moves with no game (a tool, a test with 
 ### bool place( entity: Node3D, to: Vector3, kind: StringName, rotation: Variant = null ) {#method-place}
 
 Puts a character at a point at once (and turns it, with `rotation`: a global rotation). False when `check` refuses it
+
+### void mark_placed( entity: Node3D ) {#method-mark-placed}
+
+Remembered on the character for a moment: it was put where it is (or came into the world), it did not walk there
+
+### bool was_just_placed( entity: Node3D ) {#method-was-just-placed}
+
+*No description yet.*
 
 ### void begin( entity: Node3D, kind: StringName, source: Variant = null ) {#method-begin}
 

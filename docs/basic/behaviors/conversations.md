@@ -78,6 +78,8 @@ A skill check inside a conversation.
 
 The **Start** box lists **start entries** in priority order. Each has a chat and requirements. The first entry whose requirements the player meets is where the conversation opens: a first-meeting chat, then a "welcome back" once a quest is done. With no entries, the conversation opens at its first chat. An action can set a starting chat for the next time, which wins over the entries.
 
+A conversation ends when its window is closed, and when the NPC dies, is removed, switched off or hidden, its world is left, or the one who talks dies. What a response of the conversation itself does to the NPC (killing or hiding it) does not cut it short: every action of the response runs. A corpse with a conversation can still be talked to.
+
 ## Quests in a conversation
 
 | Field | What it does |

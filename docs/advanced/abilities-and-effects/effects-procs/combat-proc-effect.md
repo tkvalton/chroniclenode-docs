@@ -12,6 +12,7 @@ Proc effect that responds to the resolved hits of its holder (offensive: hits de
 |---|---|---|
 | `TriggerType` | [trigger_on](#prop-trigger-on) | `TriggerType.OFFENSIVE_PROC` |
 | `String` | [required_trigger_tag](#prop-required-trigger-tag) | `""` |
+| `bool` | [on_any_hit](#prop-on-any-hit) | `false` |
 | `bool` | [apply_to_attack_target](#prop-apply-to-attack-target) | `false` |
 
 ## Methods
@@ -41,6 +42,10 @@ Which type of special effect triggers this proc
 ### String required_trigger_tag = "" {#prop-required-trigger-tag}
 
 Only proc when this specific trigger tag occurs (empty = any trigger)
+
+### bool on_any_hit = false {#prop-on-any-hit}
+
+Proc on every hit, also a plain one with no trigger (a hit dealt that landed, or any hit received). The required trigger tag is not asked
 
 *Target Override*
 

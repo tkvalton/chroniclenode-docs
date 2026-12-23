@@ -172,6 +172,22 @@ The editor shows the list when you hover over those fields, and warns about a ty
 
 In the [Gameplay Config](/basic/game-settings/gameplay-config): the **maximum active quests** (a quest offered over the limit is refused with a message; the steps of a quest line start anyway), **auto track quest objectives**, **quest markers** (the icons over quest givers and quest enemies), the default **failure** and **abandon** rules, the **quest game over delay** (seconds between a quest that ends the game failing and the game over), and the **quest level** settings. **Map Quests and Routes** has the objective markers on the maps, following an objective, waypoints, the route and the compass ([Quests and routes](/basic/world/world-map#quests-and-routes)).
 
+### Loops over quest givers
+
+A quest giver can have a looping [visual effect](/basic/assets/vfx) over it for the state of its quests. There are none until you pick them: **Gameplay Config > General > Quests > Quest giver VFX** sets them for every quest giver, and the **Quest giver VFX** section of the [NPC editor](/basic/entities/npcs) (templates too) gives an NPC its own.
+
+| Field | Plays over one that | Default |
+|---|---|---|
+| **Quest available** | Has a quest to offer that can be started | none |
+| **Quest running** | Offers or takes in a quest that is running, with nothing ready to hand in | none |
+| **Ready to hand in** | Takes in a quest that is ready | none |
+
+- A state that an NPC leaves empty uses the Gameplay Config's. An NPC cannot switch a loop of the config off.
+- NPCs and interactable objects count, with their offers, hand-ins and *Grant Quest* interactions. An object uses the config's loops.
+- Each player sees the state of their own character. A change of a quest shows at once, any other change (such as a level that meets a requirement) within half a second.
+- A loop picked for the first time is put **Overhead**.
+- **Quest markers** (the icons) being off does not switch these loops off. There is no distance limit.
+
 **Following an objective.** A click on an objective in the quest tracker or the quest log follows it on the map (a mark next to it; click again to stop): its marker is ringed, the route and the distance on the screen lead to it. A quest that is given is followed by itself (Auto super track), the next objective when one is done, then the hand-in.
 
 ## See also

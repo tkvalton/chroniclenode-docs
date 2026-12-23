@@ -21,8 +21,6 @@ Runtime instance of an ability that references an AbilityDefinition for configur
 | `Variant` | [current_target](#var-current-target) | `null` |
 | `Vector3` | [use_aim](#var-use-aim) | `Vector3.ZERO` |
 | `Dictionary` | [runtime_data](#var-runtime-data) | `{}` |
-| `Array[Effect]` | [live_effects](#var-live-effects) | `[]` |
-| `bool` | [has_live_effects](#var-has-live-effects) | `false` |
 | `int` | [current_combo_step](#var-current-combo-step) | `0` |
 | `Timer` | [combo_timeout_timer](#var-combo-timeout-timer) | `null` |
 | `Array[Timer]` | [charge_timers](#var-charge-timers) | `[]` |
@@ -84,18 +82,20 @@ Runtime instance of an ability that references an AbilityDefinition for configur
 | `void` | [apply_ability_effects](#method-apply-ability-effects)( `target: Variant` ) |
 | `CastRecord` | [new_cast_record](#method-new-cast-record)() |
 | `AbilityUseAttemptResult` | [can_use](#method-can-use)( `from_action: bool = false` ) |
+| `bool` | [is_toggled_on](#method-is-toggled-on)() |
 | `void` | [refund_cost](#method-refund-cost)() |
 | `bool` | [try_interrupt](#method-try-interrupt)() |
 | `Timer` | [track_cooldown_timer](#method-track-cooldown-timer)( `timer: Timer` ) |
 | `void` | [receive_shared_cooldown](#method-receive-shared-cooldown)( `duration: float` ) |
 | `void` | [set_state](#method-set-state)( `new_state: AbilityState` ) |
 | `Array` | [get_current_effects](#method-get-current-effects)() |
+| `Array[Effect]` | [with_changed_effects](#method-with-changed-effects)( `effects: Array` ) |
 | `bool` | [add_effect_by_id](#method-add-effect-by-id)( `effect_id: int` ) |
-| `Array[int]` | [remove_effect_by_id](#method-remove-effect-by-id)( `effect_id: int` ) |
-| `bool` | [restore_effect_by_id_at_positions](#method-restore-effect-by-id-at-positions)( `effect_id: int, positions: Array[int]` ) |
+| `bool` | [take_back_effect](#method-take-back-effect)( `effect_id: int` ) |
+| `bool` | [remove_effect_by_id](#method-remove-effect-by-id)( `effect_id: int` ) |
+| `bool` | [restore_effect_by_id](#method-restore-effect-by-id)( `effect_id: int` ) |
 | `void` | [reset_to_definition_effects](#method-reset-to-definition-effects)() |
 | `bool` | [has_effect_modifications](#method-has-effect-modifications)() |
-| `Dictionary` | [get_effects_memory_info](#method-get-effects-memory-info)() |
 | `AbilityDefinition` | [swap_definition](#method-swap-definition)( `new_definition: AbilityDefinition` ) |
 | `String` | [get_display_name](#method-get-display-name)() |
 | `String` | [get_description](#method-get-description)() |
@@ -225,6 +225,7 @@ The options of ability use attempt result: ok, entity dead, on global cooldown, 
 - **TOGGLE_TOO_SOON** = `16`
 - **NO_AMMO** = `17`
 - **REFUSED** = `18`
+- **TOGGLE_GROUP_BUSY** = `19`
 
 ### enum SourceType {#enum-sourcetype}
 
@@ -283,14 +284,6 @@ The way the person who aimed the use that runs now aimed it (flat, one metre lon
 ### Dictionary runtime_data =  {#var-runtime-data}
 
 Runtime data storage for ability-specific information
-
-### Array[Effect] live_effects = [] {#var-live-effects}
-
-Live effects array - only created when effects are modified
-
-### bool has_live_effects = false {#var-has-live-effects}
-
-Whether this instance has been modified and uses live_effects instead of definition.effects
 
 ### int current_combo_step = 0 {#var-current-combo-step}
 
@@ -518,6 +511,10 @@ A record for the effects of the use that runs now
 
 Check if ability can be used
 
+### bool is_toggled_on() {#method-is-toggled-on}
+
+Is it a toggle that is on now?
+
 ### void refund_cost() {#method-refund-cost}
 
 Give back what the last use cost (a cast that was cancelled, not one that an interrupt effect stopped)
@@ -542,17 +539,25 @@ Enhanced state setting with entity coordination
 
 Get effects to apply (DELEGATED TO DEFINITION)
 
+### Array[Effect] with_changed_effects( effects: Array ) {#method-with-changed-effects}
+
+The effects of a use with what was changed on this ability: `effects` (of the step of a combo or the tier of a power-up that is used now) without the ones that were taken away, and then the ones that were added
+
 ### bool add_effect_by_id( effect_id: int ) {#method-add-effect-by-id}
 
-Add effect to ability using DatabaseEffects (copy-on-write)
+Adds an effect to every use of this ability (each step, each tier). `take_back_effect` takes it off again
 
-### Array[int] remove_effect_by_id( effect_id: int ) {#method-remove-effect-by-id}
+### bool take_back_effect( effect_id: int ) {#method-take-back-effect}
 
-Remove effect from ability by ID (copy-on-write)
+Takes one added effect off again (the ability's own effect with that id stays). False when none was added
 
-### bool restore_effect_by_id_at_positions( effect_id: int, positions: Array[int] ) {#method-restore-effect-by-id-at-positions}
+### bool remove_effect_by_id( effect_id: int ) {#method-remove-effect-by-id}
 
-Restore effect at specific positions (copy-on-write)
+Takes an effect away from every use of this ability. Two who take the same one away both have to give it back (`restore_effect_by_id`)
+
+### bool restore_effect_by_id( effect_id: int ) {#method-restore-effect-by-id}
+
+Gives an effect back that was taken away, in its own place. False when it was not taken away
 
 ### void reset_to_definition_effects() {#method-reset-to-definition-effects}
 
@@ -561,10 +566,6 @@ Reset to definition effects (clear live modifications)
 ### bool has_effect_modifications() {#method-has-effect-modifications}
 
 Check if ability has been modified from its definition
-
-### Dictionary get_effects_memory_info() {#method-get-effects-memory-info}
-
-Get memory usage info for debugging
 
 ### AbilityDefinition swap_definition( new_definition: AbilityDefinition ) {#method-swap-definition}
 
@@ -660,7 +661,7 @@ Check if ability is ready to use (considers charges and requirements)
 
 ### void setup_requirement_monitoring() {#method-setup-requirement-monitoring}
 
-Set up reactive requirement monitoring for any ability with requirements
+Set up reactive requirement monitoring for any ability with requirements. An ability without a user of its own (an item's) watches nobody: can_use asks the requirements of whoever it is lent to
 
 ### void cleanup_requirement_monitoring() {#method-cleanup-requirement-monitoring}
 

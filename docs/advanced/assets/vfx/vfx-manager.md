@@ -63,6 +63,7 @@ TRACKING:
 | `Array[VFXMaterial]` | [get_material_effects_for_entity](#method-get-material-effects-for-entity)( `entity: Entity` ) |
 | `bool` | [entity_has_material_effect](#method-entity-has-material-effect)( `entity: Entity, target: VFXSelectionMaterial.MaterialTarget` ) |
 | `int` | [get_active_material_effect_count](#method-get-active-material-effect-count)() |
+| `void` | [follow_motion](#method-follow-motion)( `vfx: VFX, entity: Entity, always_travel: bool = false` ) |
 | `void` | [face_travel](#method-face-travel)( `vfx: VFX, direction: Vector3, speed: float = 0.0, always: bool = false` ) |
 | `void` | [stop_vfx](#method-stop-vfx)( `vfx: VFX` ) |
 | `void` | [stop_vfx_array](#method-stop-vfx-array)( `vfx_array: Array` ) |
@@ -142,6 +143,10 @@ Check if entity has material effect with specific target
 ### int get_active_material_effect_count() {#method-get-active-material-effect-count}
 
 Get material effect count for debugging
+
+### void follow_motion( vfx: VFX, entity: Entity, always_travel: bool = false ) {#method-follow-motion}
+
+The same for an effect that is moved with a character without riding it (the loop at a waterline, which is always turned the way it goes)
 
 ### void face_travel( vfx: VFX, direction: Vector3, speed: float = 0.0, always: bool = false ) {#method-face-travel}
 

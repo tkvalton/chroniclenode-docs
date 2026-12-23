@@ -29,6 +29,7 @@ Dynamic property panel for Effect editing Replaces manual property components wi
 ## Constants
 
 - `Dictionary` **MOVE_VFX_SLOTS** = `{` - The VFX slots of the movement effects: the kind of effect each takes, its selection class and its tooltip
+- `Dictionary` **OBJECT_CONTROLS** = `{` - The controls of the fields that take an object, by its class
 - `Dictionary` **ID_LIST_DATABASES** = `{` - The databases the id lists of the effects choose from (property name -&gt; database type)
 - `Dictionary` **NAME_LISTS** = `{` - The choices of the lists of fixed names (property name -&gt; the names)
 

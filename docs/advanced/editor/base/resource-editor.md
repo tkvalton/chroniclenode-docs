@@ -41,6 +41,7 @@ Base resource editor - handles common functionality for all resource types
 - `const` **ITEM_DELETE** = `105`
 - `const` **ITEM_DUPLICATE** = `106`
 - `const` **ITEM_COPY_PATH** = `200`
+- `int` **MAX_LISTED_USERS** = `10` - How many of the files that use a resource are named in the window that asks before deleting it
 
 ## Variable descriptions
 

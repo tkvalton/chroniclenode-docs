@@ -263,6 +263,7 @@ The **Movement VFX** section holds the effects of how a character moves. It is i
 - **In the air** the trail pauses, so a short jump does not restart it. It ends shortly after the character stops.
 - The leap of a movement effect plays no launch or landing: it has [VFX of its own](/basic/abilities-and-effects/effect-types#movement).
 - Nothing plays more than 40 m from the camera.
+- Other effects of movement are set elsewhere: water and rivers on their [movement volume](/basic/world/movement-volumes#effects-of-water-and-rivers), and [getting on and off](/basic/entities/mounts#the-mounts-editor) on the mount.
 
 ### What goes where
 

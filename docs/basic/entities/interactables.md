@@ -58,7 +58,7 @@ What happens when a user tries:
 4. With a **time to use**, the cast bar runs. Moving, taking damage (when the box is on), casting an ability or dying cancels it: nothing happens, and the bar flashes. Using the object again while somebody is using it does nothing.
 5. When the time is up the requirements and the interaction are checked **again** (the user may have changed), and the interaction happens.
 
-Closing the window of a corpse, chest, shop, trainer or crafting station ends its use, and closing a chest's window closes the chest.
+Closing the window of a corpse, chest, conversation, shop, trainer or crafting station ends its use, and closing a chest's window closes the chest. A conversation, shop, trainer or crafting window also ends when the NPC or object dies or goes (it is removed, switched off or hidden, or its world is left), and when the one who uses it dies.
 
 The cast bar is the one that shows ability casts, so an interface that has a cast bar shows this one too.
 

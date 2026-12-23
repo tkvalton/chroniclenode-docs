@@ -116,6 +116,10 @@ Emitted when the player accepts the offered quest.
 
 Emitted when the player declines the offered quest.
 
+### own_step_done() {#signal-own-step-done}
+
+Emitted when a step of the conversation itself is done (a reply with all its actions, a line shown, a quest accepted): what it did to the NPC is its own
+
 ## Variable descriptions
 
 ### Conversation conversation {#var-conversation}

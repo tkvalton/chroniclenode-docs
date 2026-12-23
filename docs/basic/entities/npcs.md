@@ -56,6 +56,8 @@ An NPC can **follow a [template](/basic/entities/templates)**: the stats, pools,
 
 **Movement VFX**, under the audio, holds a footprint effect, a trail and the effects of a jump and a landing: see [How a character moves](/basic/assets/vfx#how-a-character-moves). An NPC made from a [template](/basic/entities/templates) starts with a copy of the template's.
 
+**Quest giver VFX** holds loops over this NPC for the state of its quests, its own in place of the ones in the Gameplay Config: see [Loops over quest givers](/basic/events-and-quests/quests#loops-over-quest-givers).
+
 ## Stats
 
 The **Stats** section is the same *stats data* a [player class](/basic/entities/player-classes#stats) has: the pools, the core stat overrides (an NPC's **weapon damage** and **weapon speed** are how hard and how fast its bite hits), the base value of each stat, permanent [immunities](/basic/abilities-and-effects/immunities) and level growth overrides.

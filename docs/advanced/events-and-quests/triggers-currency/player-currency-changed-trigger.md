@@ -30,6 +30,8 @@ Triggers when the player gains or spends an amount of a currency. It counts what
 | `int` | [get_tally_target](#method-get-tally-target)() |
 | `int` | [get_tally_progress](#method-get-tally-progress)() |
 | `void` | [reset](#method-reset)() |
+| `Variant` | [save_progress](#method-save-progress)() |
+| `void` | [load_progress](#method-load-progress)( `saved: Variant` ) |
 | `void` | [set_progress](#method-set-progress)( `amount: int` ) |
 | `void` | [setup_player_connection](#method-setup-player-connection)( `player: Player` ) |
 | `void` | [cleanup_player_connection](#method-cleanup-player-connection)( `player: Player` ) |
@@ -93,9 +95,17 @@ How far the count of the quest objective is now.
 
 The count starts again (the objective or event that owns this trigger starts over)
 
-### void set_progress( amount: int ) {#method-set-progress}
+### Variant save_progress() {#method-save-progress}
+
+The count for a save (0 too, once it has started: what the player held at the start is not counted again)
+
+### void load_progress( saved: Variant ) {#method-load-progress}
 
 The count from a save
+
+### void set_progress( amount: int ) {#method-set-progress}
+
+The count from a save (an objective keeps it)
 
 ### void setup_player_connection( player: Player ) {#method-setup-player-connection}
 

@@ -130,7 +130,7 @@ Equip an item to the best available slot. `forced` skips the requirements of the
 
 ### bool equip_item_to_slot( item_instance: ItemInstance, slot_data: EquipmentSlotInstance, forced: bool = false ) {#method-equip-item-to-slot}
 
-Equip an item to a specific slot. Nothing changes unless the whole equip works: the slot must take the item, the player must meet its requirements (unless `forced`), and a worn item that is displaced must find room in the bag. An item that comes from the bag leaves it.
+Equip an item to a specific slot. Nothing changes unless the whole equip works: the slot must take the item, the player must meet its requirements (unless `forced`), and everything that has to come off for it (what the slot held, what a two-hander leaves no hand for) must find room in the bag together. An item that comes from the bag leaves it.
 
 ### ItemInstance unequip_slot( slot_data: EquipmentSlotInstance, forced: bool = false ) {#method-unequip-slot}
 

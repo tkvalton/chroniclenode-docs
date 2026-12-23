@@ -28,6 +28,8 @@ Triggers when the player gathers from a gathering node (a GatherInteraction): an
 | `int` | [get_tally_target](#method-get-tally-target)() |
 | `int` | [get_tally_progress](#method-get-tally-progress)() |
 | `void` | [reset](#method-reset)() |
+| `Variant` | [save_progress](#method-save-progress)() |
+| `void` | [load_progress](#method-load-progress)( `saved: Variant` ) |
 | `void` | [set_progress](#method-set-progress)( `amount: int` ) |
 | `void` | [setup_player_connection](#method-setup-player-connection)( `player: Player` ) |
 | `void` | [cleanup_player_connection](#method-cleanup-player-connection)( `player: Player` ) |
@@ -72,6 +74,14 @@ How far the count of the quest objective is now.
 ### void reset() {#method-reset}
 
 Sets the count back to zero.
+
+### Variant save_progress() {#method-save-progress}
+
+The count for a save
+
+### void load_progress( saved: Variant ) {#method-load-progress}
+
+The count from a save
 
 ### void set_progress( amount: int ) {#method-set-progress}
 
