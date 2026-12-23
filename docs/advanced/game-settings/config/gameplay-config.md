@@ -235,6 +235,7 @@ Configuration for gameplay rules and mechanics
 | `float` | [look_drag_threshold](#prop-look-drag-threshold) | `10.0` |
 | `bool` | [log_input_routing](#prop-log-input-routing) | `false` |
 | `ControllerLogic` | [player_controller_logic](#prop-player-controller-logic) | `null` |
+| `bool` | [turn_character_while_aiming](#prop-turn-character-while-aiming) | `false` |
 | `CameraLogic` | [camera_logic](#prop-camera-logic) | `null` |
 | `CombatStyle` | [combat_style](#prop-combat-style) | `CombatStyle.REAL_TIME` |
 | `bool` | [draw_weapons_in_combat](#prop-draw-weapons-in-combat) | `false` |
@@ -1606,6 +1607,10 @@ Print one line per mouse click saying whether it reached the world or was consum
 ### ControllerLogic player_controller_logic = null {#prop-player-controller-logic}
 
 How the player moves and acts: the type (WASD with mouse, point and click for one character or for a party) and its settings. The logic is kept in this config: change it here and the game uses it. Keys and mouse buttons are in the Input Map; the camera that goes with it is on the Camera tab
+
+### bool turn_character_while_aiming = false {#prop-turn-character-while-aiming}
+
+Off (the default): aiming an ability or an item never turns the character; the marker still turns to the pointer. On: the character turns to the pointer while it aims (not while it casts, is stunned or dead, rides, or a mouse look holds its facing). Either way an aimed area goes the way the marker shows: this setting only decides whether the character is seen to turn
 
 *Camera*
 

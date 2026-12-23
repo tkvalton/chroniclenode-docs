@@ -44,7 +44,7 @@ If the area effect follows the originators transform for its lifecycle
 
 ### bool follow_originator_direction = false {#prop-follow-originator-direction}
 
-If the area effect follow the origionator rotation for its lifecycle
+If the area effect follow the origionator rotation for its lifecycle. An area that does not follow the originator's place goes the way the person aimed, when a person aimed the ability or item
 
 ### Vector3 offset = Vector3(0, 0, 0) {#prop-offset}
 

@@ -68,6 +68,7 @@ Runtime Mode:
 | `Vector3` | [get_spawn_position](#method-get-spawn-position)() |
 | `void` | [reset_to_spawn](#method-reset-to-spawn)() |
 | `void` | [remember_effects_before_fight](#method-remember-effects-before-fight)() |
+| `bool` | [is_effect_of_its_fight](#method-is-effect-of-its-fight)( `instance: EffectInstance` ) |
 | `void` | [recover_after_fight](#method-recover-after-fight)() |
 | `void` | [process_interaction](#method-process-interaction)( `entity: Entity` ) |
 | `void` | [show_interact_prompt](#method-show-interact-prompt)() |
@@ -75,6 +76,7 @@ Runtime Mode:
 | `void` | [resurrect](#method-resurrect)() |
 | `Dictionary` | [get_animation_tags](#method-get-animation-tags)() |
 | `Dictionary` | [to_save_data](#method-to-save-data)() |
+| `void` | [set_active_state](#method-set-active-state)( `system_hub: GameHost.SystemHub, active: bool` ) |
 | `void` | [from_save_data](#method-from-save-data)( `save_data: Dictionary, system_hub: GameHost.SystemHub` ) |
 
 ## Signals
@@ -226,6 +228,10 @@ Reset NPC to spawn position
 
 Its fight starts: what it has now is its own (its passives, a blessing an event gave it); what comes during the fight goes if it leaves the fight alive
 
+### bool is_effect_of_its_fight( instance: EffectInstance ) {#method-is-effect-of-its-fight}
+
+Did the effect come to the NPC in a fight: the one that is going on, or the one a save was made in
+
 ### void recover_after_fight() {#method-recover-after-fight}
 
 It left its fight alive (a wipe, a leash, nobody left to fight): it goes back to how it was before the fight, so the next pull starts clean (a health phase of a boss does not fire at once). Its health and every pool that starts full are full and a pool that starts empty (rage) is empty; the effects of the fight are gone (what came during it, and what an enemy put on it before), what it always has comes back (passives, its types, its gear); its threat is cleared. A shield an effect gave is left to that effect. A mount or vehicle that is ridden keeps its wounds. The toolkit has no setting for this: an NPC that leaves its fight alive always recovers
@@ -253,6 +259,10 @@ Override to get animation tags from NPCDefinition instead of equipment NPCs don'
 ### Dictionary to_save_data() {#method-to-save-data}
 
 Standardized save method (calls parent's to_save_data)
+
+### void set_active_state( system_hub: GameHost.SystemHub, active: bool ) {#method-set-active-state}
+
+Switched off (an event, its encounter) an NPC leaves its fight before it goes, as any other way of leaving does
 
 ### void from_save_data( save_data: Dictionary, system_hub: GameHost.SystemHub ) {#method-from-save-data}
 

@@ -47,6 +47,8 @@ Example 3-phase boss:
 | `void` | [check_phase_transition](#method-check-phase-transition)( `delta: float` ) |
 | `BossPhase` | [get_current_phase](#method-get-current-phase)() |
 | `void` | [force_phase_transition](#method-force-phase-transition)( `phase_index: int` ) |
+| `Dictionary` | [to_save_data](#method-to-save-data)() |
+| `void` | [from_save_data](#method-from-save-data)( `save_data: Dictionary` ) |
 | `void` | [cleanup](#method-cleanup)() |
 
 ## Property descriptions
@@ -102,6 +104,14 @@ Get the current active phase
 ### void force_phase_transition( phase_index: int ) {#method-force-phase-transition}
 
 Force transition to a specific phase (for scripted events)
+
+### Dictionary to_save_data() {#method-to-save-data}
+
+Save the phase a fight has reached (nothing when no fight started the phases)
+
+### void from_save_data( save_data: Dictionary ) {#method-from-save-data}
+
+Put the boss back in the saved phase. No entry or exit action runs: what they did is in the save (the adds, the effects). The next fight goes on in this phase, and a fight that ends puts the boss back in its first phase as always
 
 ### void cleanup() {#method-cleanup}
 

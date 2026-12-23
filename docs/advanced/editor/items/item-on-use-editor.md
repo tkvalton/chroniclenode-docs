@@ -20,6 +20,7 @@ Item On-Use Editor - handles ItemDefinitionOnUse specific properties For items t
 | | |
 |---|---|
 | `void` | [setup_managers](#method-setup-managers)( `p_resource_manager: ResourceManager, p_dialog_manager: DialogManager` ) |
+| `CheckBox` | [show_global_cooldown_check](#method-show-global-cooldown-check)( `host: Node, box: CheckBox, item: ItemDefinition, changed: Callable` ) *static* |
 | `void` | [load_on_use_properties](#method-load-on-use-properties)( `on_use_item: ItemDefinitionOnUse` ) |
 | `void` | [copy_on_use_properties](#method-copy-on-use-properties)( `original: ItemDefinitionOnUse, duplicate: ItemDefinitionOnUse` ) |
 | `Array[Dictionary]` | [validate_on_use_properties](#method-validate-on-use-properties)() |
@@ -55,6 +56,10 @@ Item On-Use Editor - handles ItemDefinitionOnUse specific properties For items t
 ### void setup_managers( p_resource_manager: ResourceManager, p_dialog_manager: DialogManager ) {#method-setup-managers}
 
 *No description yet.*
+
+### CheckBox show_global_cooldown_check( host: Node, box: CheckBox, item: ItemDefinition, changed: Callable ) {#method-show-global-cooldown-check}
+
+The check box of an item's global cooldown (made in code, under the other fields of `host`), showing `item`; the item editors that can use an item share it. `changed` is called when the developer ticks it
 
 ### void load_on_use_properties( on_use_item: ItemDefinitionOnUse ) {#method-load-on-use-properties}
 

@@ -114,6 +114,8 @@ A **phase system** is a list of **phases**. A boss with three phases is the syst
 
 When the fight ends (a wipe, a leash, the boss's death) the boss goes back to its first phase, and the next fight runs that phase's on enter actions again.
 
+A game that is **saved in the middle of the fight** and loaded again starts out of combat, but the boss keeps its wounds and its phase: the next fight goes on from there and does not repeat the on enter actions of the phases it has already entered.
+
 ## Reactions
 
 A **reaction** runs actions when something happens, at any moment of the fight, without waiting for the attack logic.

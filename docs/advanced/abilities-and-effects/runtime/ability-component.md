@@ -51,8 +51,9 @@ AbilityComponent orchestrates ability instances for an entity. Manages collectio
 | `void` | [modify_ability_property](#method-modify-ability-property)( `ability_name: String, property_name: String, effect_value: float, calculation_type: int, source: Variant = "stat"` ) |
 | `void` | [clear_ability_property_modifiers](#method-clear-ability-property-modifiers)( `source: Variant` ) |
 | `AbilityInstance.AbilityUseAttemptResult` | [attempt_use_basic_attack](#method-attempt-use-basic-attack)() |
-| `AbilityInstance.AbilityUseAttemptResult` | [attempt_use_ability_instance](#method-attempt-use-ability-instance)( `ability_instance: AbilityInstance, target: Variant, from_action: bool` ) |
+| `AbilityInstance.AbilityUseAttemptResult` | [attempt_use_ability_instance](#method-attempt-use-ability-instance)( `ability_instance: AbilityInstance, target: Variant, from_action: bool, aim: Vector3 = Vector3.ZERO` ) |
 | `AbilityInstance.AbilityUseAttemptResult` | [attempt_use_ability_by_id](#method-attempt-use-ability-by-id)( `ability_id: int, target: Variant, from_action: bool` ) |
+| `void` | [start_global_cooldown](#method-start-global-cooldown)() |
 | `bool` | [is_on_global_cooldown](#method-is-on-global-cooldown)() |
 | `float` | [get_global_cooldown_remaining](#method-get-global-cooldown-remaining)() |
 | `Dictionary` | [to_save_data](#method-to-save-data)() |
@@ -246,13 +247,17 @@ Takes away everything one source (an effect instance, a stat effect) modified on
 
 Tries to use the basic attack. The result says whether it ran or why not.
 
-### AbilityInstance.AbilityUseAttemptResult attempt_use_ability_instance( ability_instance: AbilityInstance, target: Variant, from_action: bool ) {#method-attempt-use-ability-instance}
+### AbilityInstance.AbilityUseAttemptResult attempt_use_ability_instance( ability_instance: AbilityInstance, target: Variant, from_action: bool, aim: Vector3 = Vector3.ZERO ) {#method-attempt-use-ability-instance}
 
-Tries to use an ability on a target (an entity or a point). From action says whether a key press asked for it. The result says whether it ran or why not.
+Tries to use an ability on a target (an entity or a point). From action says whether a key press asked for it. The result says whether it ran or why not. (`aim`: the way a person aimed it, ZERO when nobody did)
 
 ### AbilityInstance.AbilityUseAttemptResult attempt_use_ability_by_id( ability_id: int, target: Variant, from_action: bool ) {#method-attempt-use-ability-by-id}
 
 Tries to use the ability with this id (the same as attempt_use_ability_instance).
+
+### void start_global_cooldown() {#method-start-global-cooldown}
+
+Starts the global cooldown of the user without a use of one of its abilities (an item that starts it)
 
 ### bool is_on_global_cooldown() {#method-is-on-global-cooldown}
 

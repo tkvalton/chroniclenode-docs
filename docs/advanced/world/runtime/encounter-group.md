@@ -69,10 +69,6 @@ Emitted when the group goes into combat.
 
 Emitted when the combat of the group ends, with the reason.
 
-### encounter_phase_changed( encounter: EncounterGroup, phase_index: int ) {#signal-encounter-phase-changed}
-
-Emitted when the group moves to another phase (a boss fight).
-
 ### group_behavior_changed( encounter: EncounterGroup, new_behavior: UniqueEncounterData.GroupBehavior ) {#signal-group-behavior-changed}
 
 Emitted when the group takes another behavior.

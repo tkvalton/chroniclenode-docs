@@ -6,6 +6,12 @@
 
 What the effects of one cast (one use of an ability, or one root effect) did so far: the damage dealt, the healing done and the damage the shields of the targets absorbed, in total and per effect. Every effect instance of a cast shares one record, so an effect can react to what an earlier effect of the same cast did ("heal for half the damage this ability dealt"): see AmountSource, the cast kinds. An effect only sees what the effects before it did, so the order of the effects decides.
 
+## Variables
+
+| | | |
+|---|---|---|
+| `Vector3` | [aimed_direction](#var-aimed-direction) | `Vector3.ZERO` |
+
 ## Methods
 
 | | |
@@ -27,6 +33,12 @@ What a number of a record measures
 - **DAMAGE** = `0` - Damage that reached the targets after their defences (the number the pools took)
 - **HEALING** = `1` - Healing that was applied
 - **ABSORBED** = `2` - Damage the shields and protective pools of the targets absorbed
+
+## Variable descriptions
+
+### Vector3 aimed_direction = Vector3.ZERO {#var-aimed-direction}
+
+The way the person who aimed this cast aimed it (flat, one metre long); ZERO when nobody aimed it. An area that follows the originator's direction, and a hitscan with no one target, go this way (what the marker showed is what happens)
 
 ## Method descriptions
 

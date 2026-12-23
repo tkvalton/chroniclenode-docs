@@ -77,6 +77,8 @@ A **hit-stop** is a very short freeze at the moment a hit lands. It makes a hit 
 | **On a heavy hit**, **from (% of health)** and its **style** | A hit that takes at least that share of the target's maximum health. None = the preset *Hit-stop heavy* | on, `25` |
 | **When the player is hurt badly** and its **style** | A hit that takes that same share of the player's own health. None = the preset *Hit-stop heavy* | on |
 
+A hit-stop of the **whole world** holds the party too. When a slow motion gives the party a *Player speed* of its own, that speed gives way while the hit-stop lasts and comes back smoothly after it. The *Player speed* of the hit-stop's own style does not count.
+
 #### Whose hits count
 
 | Whose hits | Kills and heavy hits | The player hurt badly | Trigger tags with a hit-stop |

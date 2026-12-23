@@ -31,6 +31,15 @@ The game uses a **copy** of what is in the config, so what happens during play (
 Older versions kept the controller and the camera as **presets** (files in `src/data/controller_logic/`) that the Gameplay Config pointed at. The first time you open the tabs, whatever the config pointed at is **copied into the config**. The preset files are no longer used: you can delete them. If your change of controller seemed to do nothing, that was why: the old editor changed a preset, while the one the game used was chosen in the Gameplay Config.
 :::
 
+## Turn the character while aiming
+
+The **Controller** tab has one option that counts for every controller type and for every ability and item: **Turn the character while aiming** (off by default). It is about abilities with a [targeting step](/basic/abilities-and-effects/targeting), where the player moves a marker and clicks.
+
+- **Off**: the character keeps facing the way it did. Only the marker turns to the pointer.
+- **On**: the character turns to the pointer while the player aims. It does not turn while it casts, is stunned, is dead or rides, or while a mouse look holds its facing.
+
+Either way an area that follows the direction of its caster (a cone) goes the way the marker shows.
+
 ## WASD with Mouse: the options
 
 | Option | What it does | Default |

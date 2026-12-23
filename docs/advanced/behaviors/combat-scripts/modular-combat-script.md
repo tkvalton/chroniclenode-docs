@@ -37,6 +37,7 @@ The combat script owns and manages all action states, making decisions about whe
 | `float` | [basic_attack_timer](#var-basic-attack-timer) | `0.0` |
 | `bool` | [executing_action](#var-executing-action) | `false` |
 | `Array` | [fight_adds](#var-fight-adds) | `[]` |
+| `bool` | [holds_loaded_fight](#var-holds-loaded-fight) | `false` |
 
 ## Methods
 
@@ -164,6 +165,10 @@ Whether we're currently executing an action
 ### Array fight_adds = [] {#var-fight-adds}
 
 The NPCs this entity called into its current fight (see add_fight_add)
+
+### bool holds_loaded_fight = false {#var-holds-loaded-fight}
+
+True from a load that gave back the state of a fight until the next fight starts or ends: a save keeps that state (the load ended the fight)
 
 ## Method descriptions
 

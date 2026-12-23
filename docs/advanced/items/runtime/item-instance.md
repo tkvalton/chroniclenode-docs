@@ -34,6 +34,8 @@ Runtime instance of an item that references an ItemDefinition for configuration 
 
 | | |
 |---|---|
+| `bool` | [is_held_by_global_cooldown](#method-is-held-by-global-cooldown)( `user: Entity` ) |
+| `bool` | [use_at](#method-use-at)( `user: Entity, target: Variant, aim: Vector3 = Vector3.ZERO` ) |
 | `SocketInstance` | [get_socket](#method-get-socket)( `index: int` ) |
 | `int` | [get_socket_count](#method-get-socket-count)() |
 | `int` | [get_occupied_socket_count](#method-get-occupied-socket-count)() |
@@ -233,6 +235,14 @@ The enchants of the item (see the enchant system below)
 The first enchant effect (null if none), kept for older code
 
 ## Method descriptions
+
+### bool is_held_by_global_cooldown( user: Entity ) {#method-is-held-by-global-cooldown}
+
+Is the item refused because the user's global cooldown runs? Only an item that starts it, and not a piece that is put on
+
+### bool use_at( user: Entity, target: Variant, aim: Vector3 = Vector3.ZERO ) {#method-use-at}
+
+The item's ability goes to `target` (the target a player clicked): an on-use item spends its charges, worn equipment lends its ability. True when it started
 
 ### SocketInstance get_socket( index: int ) {#method-get-socket}
 

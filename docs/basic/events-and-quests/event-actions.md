@@ -42,7 +42,7 @@ Spawn, move, activate, heal, kill, or change the behavior of NPCs.
 | [**Kill Entity**](/advanced/events-and-quests/actions-entity/kill-entity-action) (`KillEntityAction`) | Instantly kill a specific entity |
 | [**Remove All Effects From Entity**](/advanced/events-and-quests/actions-entity/remove-all-effects-from-entity-action) (`RemoveAllEffectsFromEntityAction`) | Remove all effects from a specific entity |
 | [**Remove Effect From Entity**](/advanced/events-and-quests/actions-entity/remove-effect-from-entity-action) (`RemoveEffectFromEntityAction`) | Remove an effect from a specific entity |
-| [**Set Entity Active State**](/advanced/events-and-quests/actions-entity/set-entity-active-state-action) (`SetEntityActiveStateAction`) | Activate or deactivate an entity |
+| [**Set Entity Active State**](/advanced/events-and-quests/actions-entity/set-entity-active-state-action) (`SetEntityActiveStateAction`) | Activate or deactivate an entity. An NPC that is deactivated in a fight leaves it, alive: nobody gets experience or loot for it, and the fight ends when it was the last enemy |
 | [**Set Entity Behavior Script**](/advanced/events-and-quests/actions-entity/set-entity-behavior-script-action) (`SetEntityBehaviorScriptAction`) | Change an entity's behavior script at runtime |
 | [**Set Entity Combat Script**](/advanced/events-and-quests/actions-entity/set-entity-combat-script-action) (`SetEntityCombatScriptAction`) | Change an entity's combat script at runtime |
 | [**Set Entity Faction**](/advanced/events-and-quests/actions-entity/set-entity-faction-action) (`SetEntityFactionAction`) | Change the faction of a specific placed NPC, so it can turn friendly or hostile in the middle of a story |

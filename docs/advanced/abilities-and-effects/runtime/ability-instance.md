@@ -19,6 +19,7 @@ Runtime instance of an ability that references an AbilityDefinition for configur
 | `UseStrategyInstance` | [use_strategy_instance](#var-use-strategy-instance) |  |
 | `AbilityState` | [current_state](#var-current-state) | `AbilityState.READY` |
 | `Variant` | [current_target](#var-current-target) | `null` |
+| `Vector3` | [use_aim](#var-use-aim) | `Vector3.ZERO` |
 | `Dictionary` | [runtime_data](#var-runtime-data) | `{}` |
 | `Array[Effect]` | [live_effects](#var-live-effects) | `[]` |
 | `bool` | [has_live_effects](#var-has-live-effects) | `false` |
@@ -77,10 +78,11 @@ Runtime instance of an ability that references an AbilityDefinition for configur
 | `bool` | [has_runtime_override](#method-has-runtime-override)( `property_name: String` ) |
 | `Dictionary` | [get_all_runtime_overrides](#method-get-all-runtime-overrides)() |
 | `void` | [clear_all_runtime_overrides](#method-clear-all-runtime-overrides)() |
-| `AbilityUseAttemptResult` | [use_ability](#method-use-ability)( `target: Variant = null, from_action: bool = false` ) |
-| `AbilityUseAttemptResult` | [use_ability_as](#method-use-ability-as)( `lent_user: Entity, target: Variant = null, from_action: bool = false` ) |
+| `AbilityUseAttemptResult` | [use_ability](#method-use-ability)( `target: Variant = null, from_action: bool = false, aim: Vector3 = Vector3.ZERO` ) |
+| `AbilityUseAttemptResult` | [use_ability_as](#method-use-ability-as)( `lent_user: Entity, target: Variant = null, from_action: bool = false, aim: Vector3 = Vector3.ZERO` ) |
 | `bool` | [is_use_running](#method-is-use-running)() |
 | `void` | [apply_ability_effects](#method-apply-ability-effects)( `target: Variant` ) |
+| `CastRecord` | [new_cast_record](#method-new-cast-record)() |
 | `AbilityUseAttemptResult` | [can_use](#method-can-use)( `from_action: bool = false` ) |
 | `void` | [refund_cost](#method-refund-cost)() |
 | `bool` | [try_interrupt](#method-try-interrupt)() |
@@ -273,6 +275,10 @@ Current execution state of the ability
 ### Variant current_target = null {#var-current-target}
 
 Current target for this ability execution
+
+### Vector3 use_aim = Vector3.ZERO {#var-use-aim}
+
+The way the person who aimed the use that runs now aimed it (flat, one metre long); ZERO when it was not aimed. Every cast record of the use gets it
 
 ### Dictionary runtime_data =  {#var-runtime-data}
 
@@ -488,11 +494,11 @@ Get all runtime overrides (for debugging/save states)
 
 Clear all runtime overrides
 
-### AbilityUseAttemptResult use_ability( target: Variant = null, from_action: bool = false ) {#method-use-ability}
+### AbilityUseAttemptResult use_ability( target: Variant = null, from_action: bool = false, aim: Vector3 = Vector3.ZERO ) {#method-use-ability}
 
 Execute the ability with optional target and action flag
 
-### AbilityUseAttemptResult use_ability_as( lent_user: Entity, target: Variant = null, from_action: bool = false ) {#method-use-ability-as}
+### AbilityUseAttemptResult use_ability_as( lent_user: Entity, target: Variant = null, from_action: bool = false, aim: Vector3 = Vector3.ZERO ) {#method-use-ability-as}
 
 Uses the ability for a user it is lent to (an item's ability: whoever uses the item, ItemInstance). The use keeps that user to its end (a cast, a channel, a delay before the effects), then the ability has its own user again (an item's has none). While a use of another user runs it is BUSY
 
@@ -503,6 +509,10 @@ Is a use of the ability running: a cast or a channel, a toggle that is on, or th
 ### void apply_ability_effects( target: Variant ) {#method-apply-ability-effects}
 
 Apply ability effects with smart registration logic
+
+### CastRecord new_cast_record() {#method-new-cast-record}
+
+A record for the effects of the use that runs now
 
 ### AbilityUseAttemptResult can_use( from_action: bool = false ) {#method-can-use}
 

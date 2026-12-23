@@ -32,6 +32,7 @@ Base class for all item definitions with integrated Requirement system
 | `VFXSelection` | [dropped_vfx](#prop-dropped-vfx) |  |
 | `SFXSelection` | [pickup_sound](#prop-pickup-sound) |  |
 | `Array[Requirement]` | [requirements](#prop-requirements) | `[]` |
+| `bool` | [starts_global_cooldown](#prop-starts-global-cooldown) | `false` |
 
 ## Methods
 
@@ -149,6 +150,10 @@ The sound that plays when the item is picked up from the ground
 ### Array[Requirement] requirements = [] {#prop-requirements}
 
 Array of requirements that must be met to use/equip this item
+
+### bool starts_global_cooldown = false {#prop-starts-global-cooldown}
+
+Using the item starts the global cooldown, and it cannot be used while the global cooldown runs. Off: items start none and are never held by it, whatever the item's ability says. Putting on a piece of equipment is not held by it
 
 ## Method descriptions
 

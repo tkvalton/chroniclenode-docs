@@ -50,6 +50,7 @@ Every item has these.
 | **Consume amount** | How many of the item one use takes from the [stack](/basic/keywords#stacks) | `1` |
 | **Consume effect per amount** | On: the effect is applied once for every piece used (use 3 at once, get it three times). Off: once, whatever the amount | off |
 | **Has cooldown**, **Cooldown duration** | After use, this item cannot be used again for this many seconds. Put potions in a [group](/basic/shared-systems/groups#shared-cooldown) that shares its cooldown to make all of them wait | off, `0` |
+| **Starts the global cooldown** | On: using the item starts the user's [global cooldown](/basic/keywords#global-cooldown), and the item cannot be used while the global cooldown runs. Off: the item does neither | off |
 
 The last piece used empties the slot. Drinking raises the item-used and item-consumed signals that quests, events and [procs](/basic/abilities-and-effects/effect-types) can listen to.
 
@@ -64,6 +65,7 @@ Equipment is worn in a slot of the [equipment slots](/basic/equipment-definition
 | **Effect stat bonus** | **Add Stat Bonus**: a stat and a number. While the item is worn the number is added to the stat, and taken away again when the item is taken off. Next to it the editor shows what the bonus costs in the [budget](/basic/items/item-generation#the-budget) of a generated item (the points × the cost of the stat) |
 | **Equipment effects** | [Effects](/basic/abilities-and-effects/effects) that are applied while the item is worn: a glow, an aura, a proc. Each has a **cost** field: what it costs from the budget of a generated item (`0` = free) |
 | **On-use ability** | An [ability](/basic/abilities-and-effects/abilities) the wearer can activate while it is worn (a trinket you click) |
+| **Starts the global cooldown** | For the on-use ability. On: using the item starts the user's [global cooldown](/basic/keywords#global-cooldown), and the item cannot be used while the global cooldown runs. Off: the item does neither, whatever its ability says. Putting the item on never waits for it. Off by default |
 | **Sockets** | **Add Socket**: a [socket](/basic/types-and-groups/socket) type. Each one takes a [socketable](#socketable) mod of that type. The mods work only while the item is worn |
 | **Full sockets effect** | An effect that is added when **every** socket of the item is filled |
 | **Set bonus** | The [set](/basic/equipment-definitions/set-bonus) the item belongs to |
@@ -167,6 +169,7 @@ The scroll also has **Override effect duration**, **Enchant category** and **Con
 | **Starting charges** | Charges a new copy has | `1` |
 | **Charges per use** | Charges one use takes | `1` |
 | **Consume on start** | On: the charges are taken when the use begins (only if it really begins). Off: once, when the ability completes; a cancelled or interrupted cast takes none | on |
+| **Starts the global cooldown** | On: using the item starts the user's [global cooldown](/basic/keywords#global-cooldown), and the item cannot be used while the global cooldown runs. Off: the item does neither, whatever its ability says | off |
 
 The item is spent when its last charge is used.
 

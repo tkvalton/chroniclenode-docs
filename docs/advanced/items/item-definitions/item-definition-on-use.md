@@ -22,7 +22,7 @@ Items that function like abilities when used - trigger ability execution with ch
 |---|---|
 | `bool` | [can_use](#method-can-use)( `user: Entity, item_instance: ItemInstance = null` ) |
 | `bool` | [execute_use](#method-execute-use)( `user: Entity, item_instance: ItemInstance` ) |
-| `bool` | [use_on](#method-use-on)( `user: Entity, item_instance: ItemInstance, target: Variant, from_action: bool = false` ) |
+| `bool` | [use_on](#method-use-on)( `user: Entity, item_instance: ItemInstance, target: Variant, from_action: bool = false, aim: Vector3 = Vector3.ZERO` ) |
 | `String` | [get_use_action_name](#method-get-use-action-name)( `item_instance: ItemInstance` ) |
 | `int` | [get_effective_charges_per_use](#method-get-effective-charges-per-use)( `item_instance: ItemInstance` ) |
 | `void` | [on_on_use_item_used](#method-on-on-use-item-used)( `item_instance: ItemInstance, user: Entity, charges_consumed: int` ) |
@@ -59,7 +59,7 @@ Check if the on-use item can be used
 
 Execute on-use item - trigger ability and let instance handle charge consumption
 
-### bool use_on( user: Entity, item_instance: ItemInstance, target: Variant, from_action: bool = false ) {#method-use-on}
+### bool use_on( user: Entity, item_instance: ItemInstance, target: Variant, from_action: bool = false, aim: Vector3 = Vector3.ZERO ) {#method-use-on}
 
 Uses the item's ability on `target` for `user` and spends its charges: at the start when the use started, or once at the end of the cast. The use of ItemInstance.use (the user's target) and of a target the player clicked (PlayerController._complete_targeting). True when the use started
 

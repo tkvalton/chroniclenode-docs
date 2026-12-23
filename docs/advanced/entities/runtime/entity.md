@@ -108,6 +108,7 @@ Entity is the base class for all characters and creatures in the game world. It 
 | `void` | [stop_turning](#method-stop-turning)() |
 | `void` | [apply_facing_yaw](#method-apply-facing-yaw)( `yaw: float` ) |
 | `void` | [apply_velocity_facing_yaw](#method-apply-velocity-facing-yaw)( `yaw: float` ) |
+| `bool` | [is_switched_off](#method-is-switched-off)() |
 | `void` | [set_active_state](#method-set-active-state)( `system_hub: GameHost.SystemHub, active: bool` ) |
 | `void` | [resume_behavior_system](#method-resume-behavior-system)() |
 | `void` | [pause_behavior_system](#method-pause-behavior-system)() |
@@ -991,6 +992,10 @@ Sets the facing directly and keeps the turn target in sync, without starting a t
 ### void apply_velocity_facing_yaw( yaw: float ) {#method-apply-velocity-facing-yaw}
 
 Sets the facing to follow the direction of travel (NavigationController velocity facing). The caller does the smoothing; this marks navigation as the turn source and leaves any turn target alone.
+
+### bool is_switched_off() {#method-is-switched-off}
+
+An NPC that is switched off (an event, its encounter): it takes no part in a fight
 
 ### void set_active_state( system_hub: GameHost.SystemHub, active: bool ) {#method-set-active-state}
 

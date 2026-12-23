@@ -32,6 +32,7 @@ Lightweight runtime instance of an effect that references an EffectDefinition fo
 | `EndReason` | [end_reason](#var-end-reason) | `EndReason.REMOVED` |
 | `bool` | [shown](#var-shown) | `false` |
 | `bool` | [restoring](#var-restoring) | `false` |
+| `bool` | [of_saved_fight](#var-of-saved-fight) | `false` |
 | `Variant` | [intended_target](#var-intended-target) | `null` |
 | `float` | [charge_fraction](#var-charge-fraction) | `1.0` |
 | `Array[Effect]` | [bonus_child_effects](#var-bonus-child-effects) | `[]` |
@@ -208,6 +209,10 @@ This instance only shows an effect that runs on another machine (CombatManager.s
 ### bool restoring = false {#var-restoring}
 
 True while a loaded effect applies for the first time: the effect restores itself instead of running its application (see Effect.restore_after_load)
+
+### bool of_saved_fight = false {#var-of-saved-fight}
+
+A load gave it back to an NPC that had gained it in a fight: it is not the NPC's own (NPC.is_effect_of_its_fight)
 
 ### Variant intended_target = null {#var-intended-target}
 

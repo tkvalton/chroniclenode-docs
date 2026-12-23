@@ -25,13 +25,13 @@ Two places to extend (multiplayer audit, section 7): `check` looks at every requ
 | | |
 |---|---|
 | `PlayerRequests` | [ask](#method-ask)() *static* |
-| `AbilityInstance.AbilityUseAttemptResult` | [use_ability](#method-use-ability)( `player: Entity, ability: AbilityInstance, target: Variant = null, from_action: bool = true` ) |
+| `AbilityInstance.AbilityUseAttemptResult` | [use_ability](#method-use-ability)( `player: Entity, ability: AbilityInstance, target: Variant = null, from_action: bool = true, aim: Vector3 = Vector3.ZERO` ) |
 | `AbilityInstance.AbilityUseAttemptResult` | [basic_attack](#method-basic-attack)( `player: Entity` ) |
 | `bool` | [complete_early](#method-complete-early)( `player: Entity, ability: AbilityInstance` ) |
 | `void` | [release](#method-release)( `player: Entity, ability: AbilityInstance` ) |
 | `void` | [cancel_cast](#method-cancel-cast)( `player: Entity` ) |
 | `bool` | [set_target](#method-set-target)( `player: Entity, target: Variant` ) |
-| `String` | [use_item](#method-use-item)( `player: Entity, item: ItemInstance, target: Variant = null, has_target: bool = false` ) |
+| `String` | [use_item](#method-use-item)( `player: Entity, item: ItemInstance, target: Variant = null, has_target: bool = false, aim: Vector3 = Vector3.ZERO` ) |
 | `bool` | [owns_item](#method-owns-item)( `player: Entity, item: ItemInstance` ) *static* |
 | `String` | [interact](#method-interact)( `player: Entity, thing: Variant` ) |
 | `bool` | [is_in_reach](#method-is-in-reach)( `player: Entity, thing: Variant` ) *static* |
@@ -73,7 +73,7 @@ A request ran (the system's own function may still have said no: its result is g
 - `StringName` **RELEASE** = `&"release"` - &#123;"ability"&#125;: the key of a held ability went up (a drawn shot is loosed)
 - `StringName` **CANCEL_CAST** = `&"cancel_cast"` - &#123;&#125;: the player stops their own cast (they moved, jumped, chose another target)
 - `StringName` **SET_TARGET** = `&"set_target"` - &#123;"target": an entity, an object or null&#125;
-- `StringName` **USE_ITEM** = `&"use_item"` - &#123;"item": ItemInstance, "target", "has_target": bool (false = the user's own target)&#125;
+- `StringName` **USE_ITEM** = `&"use_item"` - &#123;"item": ItemInstance, "target", "has_target": bool (false = the user's own target), "aim": as USE_ABILITY&#125;
 - `StringName` **INTERACT** = `&"interact"` - &#123;"thing": an NPC, an object, a dropped item&#125;
 - `StringName` **TAKE_ITEM** = `&"take_item"` - &#123;"pile": InventoryComponent, "item": ItemInstance, "quantity": int, "source": what the pile belongs to&#125;: from a corpse, a chest, a bag that is open
 - `StringName` **BUY** = `&"buy"` - &#123;"vendor": VendorInventoryComponent, "item_id": int, "quantity": int&#125;
@@ -122,7 +122,7 @@ A game that does not decide for itself (a guest's): func(player: Entity, kind: S
 
 The requests of the game that runs now, or, with no game (a tool, a test with no host), requests that run with no hub
 
-### AbilityInstance.AbilityUseAttemptResult use_ability( player: Entity, ability: AbilityInstance, target: Variant = null, from_action: bool = true ) {#method-use-ability}
+### AbilityInstance.AbilityUseAttemptResult use_ability( player: Entity, ability: AbilityInstance, target: Variant = null, from_action: bool = true, aim: Vector3 = Vector3.ZERO ) {#method-use-ability}
 
 Uses one of the player's own abilities on a target (an entity, a point, or null for the player's target). The result says whether it ran or why not, as AbilityComponent.attempt_use_ability_instance (which starts the global cooldown). An ability of an item goes through `use_item`
 
@@ -146,7 +146,7 @@ The player stops their own cast or channel (they moved, jumped, or turned to ano
 
 The player chooses a target (an entity, an object), or none (null). A target that does not exist for this player (a phase) is refused
 
-### String use_item( player: Entity, item: ItemInstance, target: Variant = null, has_target: bool = false ) {#method-use-item}
+### String use_item( player: Entity, item: ItemInstance, target: Variant = null, has_target: bool = false, aim: Vector3 = Vector3.ZERO ) {#method-use-item}
 
 Uses an item of the player (in their bag, or worn by them). With `has_target` its ability goes to `target` (a target the player clicked); without, to the player's own target. Equipment that is not worn is put on (and leaves the bag); worn equipment with an ability uses it. "" = it was used
 

@@ -23,7 +23,9 @@ Key features:
 | `Camera3D` | [camera](#var-camera) |  |
 | `bool` | [mouse_marker](#var-mouse-marker) |  |
 | `Entity` | [caster](#var-caster) |  |
+| `Entity` | [aimer](#var-aimer) |  |
 | `float` | [offset](#var-offset) | `0.0` |
+| `Vector3` | [shown_direction](#var-shown-direction) | `Vector3.ZERO` |
 | `Array[Entity]` | [players_within_group_selection](#var-players-within-group-selection) |  |
 | `Entity` | [current_hovered_entity](#var-current-hovered-entity) | `null` |
 | `Array[Entity]` | [entities_in_target_area](#var-entities-in-target-area) | `[]` |
@@ -45,7 +47,9 @@ Key features:
 |---|---|
 | `void` | [setup_mouse_area](#method-setup-mouse-area)( `area: Area3D` ) |
 | `void` | [connect_signals](#method-connect-signals)() |
-| `void` | [target_mode_trigger_on](#method-target-mode-trigger-on)() |
+| `void` | [turn_aimer](#method-turn-aimer)( `point: Vector3, speed: int` ) |
+| `Vector3` | [get_aimed_direction](#method-get-aimed-direction)( `user: Entity, point: Variant` ) |
+| `void` | [target_mode_trigger_on](#method-target-mode-trigger-on)( `aiming: Entity = null` ) |
 | `void` | [target_mode_trigger_off](#method-target-mode-trigger-off)() |
 | `void` | [new_marker](#method-new-marker)( `location: TargetStrategyDefinition.AbilityMarkerLocation, is_marker_friendly: bool, texture_path: String, x: float, z: float, m: float, user: Variant, new_offset: float` ) |
 | `void` | [marker_default](#method-marker-default)() |
@@ -78,9 +82,17 @@ Flag to determine if the marker follows the mouse
 
 The entity casting or associated with this marker
 
+### Entity aimer {#var-aimer}
+
+The character that aims now (it turns to the pointer when the Gameplay Config says so)
+
 ### float offset = 0.0 {#var-offset}
 
 Offset distance for positioning the marker
+
+### Vector3 shown_direction = Vector3.ZERO {#var-shown-direction}
+
+The way the marker on the user points, flat; ZERO until it has turned to the pointer in this targeting
 
 ### Array[Entity] players_within_group_selection {#var-players-within-group-selection}
 
@@ -148,7 +160,15 @@ Sets up the area that follows the mouse.
 
 Connects all area signals for target selection and group selection
 
-### void target_mode_trigger_on() {#method-target-mode-trigger-on}
+### void turn_aimer( point: Vector3, speed: int ) {#method-turn-aimer}
+
+Turns the character that aims to a point, when Gameplay Config's Turn the character while aiming is on. Through the normal facing (a mouse look that holds the facing, or its own time stopped, refuses it); not while it casts, is stunned or dead, or rides
+
+### Vector3 get_aimed_direction( user: Entity, point: Variant ) {#method-get-aimed-direction}
+
+The way a person aims as they confirm a targeting, flat: what a marker on the user shows, else from the user to the aimed point. ZERO when the point is on top of the user, so there is no way to tell
+
+### void target_mode_trigger_on( aiming: Entity = null ) {#method-target-mode-trigger-on}
 
 Handles enabling target mode (the player controller calls it when a targeting starts, B18) The area of the marker watches the characters an area effect can touch, so the ones under it are marked. B24: it took the ability's Target Collision Layer, a faction relationship, as a key into a table of old layer numbers (Hostile watched only layer 4, so no NPC was ever marked)
 

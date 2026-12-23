@@ -165,6 +165,7 @@ What the sounds of the world (the group EntitySFX: the 3D sounds of the pool, fo
 - `float` **MAX_REAL_DELTA** = `0.25` - The longest real frame counted while the real time is measured (seconds): a hitch or a load does not jump the real and play clocks
 - `float` **PULSE_DEFAULT_HOLD** = `0.1` - The hold of a pulse when neither its style nor its options give one (seconds)
 - `float` **PAUSE_SOUND_FADE** = `0.25` - The real seconds the pause takes to lift the muffle and the music volume of the styles, and to give them back when it ends
+- `float` **HIT_STOP_NO_PLAYER_SPEED** = `0.001` - Beside a hit-stop, a party speed factor this close to 1 is 1
 - `Dictionary` **KIND_SWITCHES** = `{` - The switch of each kind in Gameplay Config &gt; General &gt; Time (a config with no such field counts as on)
 - `String` **SAVED_KEY_PREFIX** = `"event:"` - The keys of the requests that are saved start with this (the requests of events: TimeScaleAction.KEY_PREFIX)
 - `Array[String]` **SAVED_FIELDS** = `["scale", "hold", "counts_in", "ease_in", "ease_out", "sounds", "holds_off_ga...` - The fields of a request that a save keeps (with its key and kind). Its age and release age are its time so far in its own clock: hold - age is the time it has left
