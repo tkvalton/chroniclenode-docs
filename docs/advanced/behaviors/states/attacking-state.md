@@ -29,11 +29,19 @@ Key features:
 |---|---|
 | `void` | [enter](#method-enter)() |
 | `void` | [exit](#method-exit)() |
-| `void` | [update](#method-update)( `_delta: float` ) |
+| `void` | [update](#method-update)( `delta: float` ) |
+| `void` | [walk_into_reach](#method-walk-into-reach)( `target: Entity, face_at_end: bool = true` ) |
+| `void` | [end_walk](#method-end-walk)() |
 | `void` | [check_and_update_facing](#method-check-and-update-facing)() |
 | `bool` | [should_update_facing](#method-should-update-facing)( `target_position: Vector3` ) |
 | `bool` | [is_in_attack_range](#method-is-in-attack-range)() |
 | `void` | [return_all_timer](#method-return-all-timer)() |
+
+## Constants
+
+- `float` **WALK_PATH_DISTANCE** = `1.0` - While it walks into reach a waypoint counts as passed this near: the agent's own 2 m ends a path short of a melee reach
+- `float` **WALK_REAIM_INTERVAL** = `0.25` - How often a walk aims again (seconds), and how far the enemy moves before it does
+- `float` **WALK_REAIM_DISTANCE** = `0.5`
 
 ## Variable descriptions
 
@@ -63,9 +71,17 @@ Called when entering the attacking state
 
 Called when exiting the attacking state
 
-### void update( _delta: float ) {#method-update}
+### void update( delta: float ) {#method-update}
 
 Called every frame to check state transitions
+
+### void walk_into_reach( target: Entity, face_at_end: bool = true ) {#method-walk-into-reach}
+
+An attack order on an enemy out of reach (or out of sight, when the attack needs it): the character walks until it can attack, and stops. Any other order ends the walk. It never walks again on its own (an enemy that runs off later is not followed)
+
+### void end_walk() {#method-end-walk}
+
+Ends the walk of an attack order. The character stops, unless another order has moved it since
 
 ### void check_and_update_facing() {#method-check-and-update-facing}
 

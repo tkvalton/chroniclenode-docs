@@ -41,6 +41,7 @@ The path-finding and movement of an NPC: a navigation agent that moves the entit
 | `float` | [current_speed](#var-current-speed) | `5.0` |
 | `Vector3` | [movement_target](#var-movement-target) | `Vector3.ZERO` |
 | `bool` | [is_moving](#var-is-moving) | `false` |
+| `int` | [order_count](#var-order-count) | `0` |
 | `Timer` | [stall_check_timer](#var-stall-check-timer) |  |
 | `Timer` | [follow_update_timer](#var-follow-update-timer) |  |
 | `Timer` | [path_update_timer](#var-path-update-timer) |  |
@@ -246,6 +247,10 @@ The position the entity is moving to now.
 ### bool is_moving = false {#var-is-moving}
 
 True while the entity is moving.
+
+### int order_count = 0 {#var-order-count}
+
+Goes up with each order to move (a move, a follow, the keys taking over): whatever sent the entity can tell that another order came since
 
 ### Timer stall_check_timer {#var-stall-check-timer}
 

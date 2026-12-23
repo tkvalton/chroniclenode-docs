@@ -11,6 +11,8 @@ What the effects of one cast (one use of an ability, or one root effect) did so 
 | | | |
 |---|---|---|
 | `Vector3` | [aimed_direction](#var-aimed-direction) | `Vector3.ZERO` |
+| `bool` | [on_user_marker](#var-on-user-marker) | `false` |
+| `float` | [marker_distance](#var-marker-distance) | `0.0` |
 
 ## Methods
 
@@ -39,6 +41,14 @@ What a number of a record measures
 ### Vector3 aimed_direction = Vector3.ZERO {#var-aimed-direction}
 
 The way the person who aimed this cast aimed it (flat, one metre long); ZERO when nobody aimed it. An area that follows the originator's direction, and a hitscan with no one target, go this way (what the marker showed is what happens)
+
+### bool on_user_marker = false {#var-on-user-marker}
+
+The marker of the aim sat on the user, this far along the aim: the areas of the use land there, not round the clicked point
+
+### float marker_distance = 0.0 {#var-marker-distance}
+
+*No description yet.*
 
 ## Method descriptions
 

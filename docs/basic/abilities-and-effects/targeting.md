@@ -32,7 +32,7 @@ Every strategy has these. A strategy ignores the ones that make no sense for it 
 | **Has Auto Target** | The game can pick a target for the ability when none is selected, such as the nearest enemy | on |
 | **Requires Targeting Input** | The player must choose the target by hand, and the automatic pick is turned off | off |
 | **Can Target Dead** | Dead entities are valid targets. Turn it on for a resurrection | off |
-| **Max Range** | The farthest distance from the caster a target can be. `0` means unlimited: any click counts, and the automatic pick takes the caster's own target at any distance but never searches the whole world for the nearest one (with nothing targeted, the player clicks). Range bonuses and penalties (an *Ability Range* effect) count for the click, the automatic pick, the ring and the walk to an enemy. The smallest range is 1 m | `3` |
+| **Max Range** | The farthest distance from the caster a target can be. `0` means unlimited: any click counts, and the automatic pick takes the caster's own target at any distance but never searches the whole world for the nearest one (with nothing targeted, the player clicks). Range bonuses and penalties (an *Ability Range* effect) count for the click, the automatic pick, the ring and the walk to an enemy. Penalties take a range no lower than 1 m; a range you set below 1 m yourself is kept as you wrote it | `3` |
 | **Requires Line Of Sight** | The caster must be able to see the target | on |
 | **Target Collision Layer** | Which faction relationship counts as a valid target: **Hostile**, **Neutral** or **Friendly** | Hostile |
 | **Target Collision Radius** | A radius around the target point used to find entities. `0` means a single point | `0` |
@@ -51,6 +51,8 @@ A marker is a picture shown on the ground or on the target while the player is c
 | **Marker Offset** | An extra offset applied to the marker | `0` |
 
 While an ability with a marker is aimed, a marker at the **Mouse** follows the ground under the pointer and marks the characters under it, and a ring round the user shows the ability's **Max Range** (drawn with the *Max distance circle marker* of the [Gameplay Config](/basic/game-settings/gameplay-config); no ring when that is empty or the range is `0`). Both go away however the aim ends: the ability used, the same key again, Escape, a right click, another key. They are only a look: the ability works the same without them.
+
+With the marker on the **User**, an area effect of the ability lands **where the marker sits**: on the user, or **Marker Offset** metres away in the direction of the pointer. An area made where a projectile or a shot hits stays where it hit.
 
 ## Settings of one strategy
 
@@ -72,6 +74,8 @@ While an ability with a marker is aimed, a marker at the **Mouse** follows the g
 |---|---|---|
 | **Points Expected** | How many points the player picks before the ability goes off | `2` |
 | **Fixed Points** | If set, the ability uses these points, measured from the caster, instead of asking the player | none |
+
+An area effect of the ability is made **once at each point**: three points give three areas.
 
 Every use asks for all its points again. Escape, a right click or another ability's key cancels the pick, and nothing of it is kept for the next use.
 

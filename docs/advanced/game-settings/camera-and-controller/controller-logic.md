@@ -75,7 +75,8 @@ Child classes:
 | `bool` | [can_interact_with_npc](#method-can-interact-with-npc)( `npc: NPC` ) *static* |
 | `float` | [get_npc_interaction_distance](#method-get-npc-interaction-distance)( `npc: NPC, player: Player` ) *static* |
 | `void` | [move_player_with_cast_check](#method-move-player-with-cast-check)( `player: Player, target_position: Vector3, face_target: bool = false, stop_distance: float = 0.0` ) *static* |
-| `void` | [move_to_and_attack](#method-move-to-and-attack)( `player: Player, target: Entity` ) *static* |
+| `void` | [move_to_and_attack](#method-move-to-and-attack)( `player: Player, target: Entity, walk: bool = true` ) *static* |
+| `void` | [walk_into_reach](#method-walk-into-reach)( `player: Player, target: Entity, face_at_end: bool = true` ) *static* |
 | `void` | [set_target_with_cast_stop](#method-set-target-with-cast-stop)( `player: Player, target: Entity` ) *static* |
 
 ## Enumerations
@@ -274,9 +275,13 @@ Get the interaction distance for an NPC (falls back to player's range)
 
 Helper to interrupt cast if needed and move player
 
-### void move_to_and_attack( player: Player, target: Entity ) {#method-move-to-and-attack}
+### void move_to_and_attack( player: Player, target: Entity, walk: bool = true ) {#method-move-to-and-attack}
 
-Helper to move player to target and initiate attack
+Helper to move player to target and initiate attack. `walk`: a character a person controls walks until the attack reaches (else it only turns to the enemy)
+
+### void walk_into_reach( player: Player, target: Entity, face_at_end: bool = true ) {#method-walk-into-reach}
+
+The walk of an attack order, once the attack has started (see AttackingState.walk_into_reach). The other characters of a party chase by themselves
 
 ### void set_target_with_cast_stop( player: Player, target: Entity ) {#method-set-target-with-cast-stop}
 

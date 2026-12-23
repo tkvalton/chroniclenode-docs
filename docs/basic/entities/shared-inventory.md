@@ -30,6 +30,7 @@ Everything that uses a character's bag or money uses the shared one when the par
 - A character that **joins** the party with money of their own puts it into the shared purse.
 - The shared bag and purse are emptied by a **new game** and saved with the characters (every character's save holds the same bag; loading puts it back once).
 - With a shared bag, only the **character the player controls** reports "an item came in" to events and triggers, so a trigger does not fire once per member.
+- The [chat](/basic/game-settings/chat) lines about a shared bag or purse (*You receive*, *You spend*) are for the whole party, not for one character.
 - Starting items of every character are put into the shared bag when the character joins.
 
 ## See also

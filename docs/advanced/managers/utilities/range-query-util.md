@@ -67,7 +67,7 @@ Gets all allies within a given range of the caller, sorted by distance.
 
 ### Entity get_nearest_ally( caller: Entity, max_range: float ) {#method-get-nearest-ally}
 
-Gets the nearest ally within a given range of the caller, if it exists, null otherwise
+Gets the nearest other ally within a given range of the caller, if it exists, null otherwise
 
 ### Array[Entity] get_nearest_enemies( caller: Entity, max_range: float ) {#method-get-nearest-enemies}
 
