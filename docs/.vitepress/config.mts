@@ -2,6 +2,7 @@ import { defineConfig } from 'vitepress'
 import { PRODUCT_NAME, DOCS_BASE, DOCS_HOSTNAME } from './site'
 import { sidebar } from './sidebar.mjs'
 import { lazySidebar } from './lazy-sidebar'
+import { renderForSearch } from './search-render'
 
 export default defineConfig({
   title: PRODUCT_NAME,
@@ -16,7 +17,14 @@ export default defineConfig({
   appearance: false,
   themeConfig: {
     siteTitle: `${PRODUCT_NAME} documentation`,
-    search: { provider: 'local' },
+    search: {
+      provider: 'local',
+      options: {
+        _render: renderForSearch,
+        // a guide a little before the many short entries of the class pages that have the same words
+        miniSearch: { searchOptions: { boostDocument: (id: string) => (/^\/(general|basic)\//.test(id) ? 1.3 : 1) } },
+      },
+    },
     outline: { level: [2, 3], label: 'On this page' },
     docFooter: { prev: 'Previous', next: 'Next' },
     nav: [
