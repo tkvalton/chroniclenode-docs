@@ -60,7 +60,7 @@ An NPC can **follow a [template](/basic/entities/templates)**: the stats, pools,
 
 ## Stats
 
-The **Stats** section is the same *stats data* a [player class](/basic/entities/player-classes#stats) has: the pools, the core stat overrides (an NPC's **weapon damage** and **weapon speed** are how hard and how fast its bite hits), the base value of each stat, permanent [immunities](/basic/abilities-and-effects/immunities) and level growth overrides.
+The **Stats** section is the same *stats data* a [player class](/basic/entities/player-classes#stats) has: the pools, the core stat overrides (an NPC's **weapon damage** and **weapon speed** are how hard and how fast its bite hits, while it wears no weapon that deals damage), the base value of each stat, permanent [immunities](/basic/abilities-and-effects/immunities) and level growth overrides.
 
 The Stats page has, from the top: a line saying what the NPC **follows** (a template) and a **Preview at level** tick box; the **Resources** (a card for each pool, with its maximum); the **Stats** table; and three folds, **Combat basics** (the core stats: weapon damage, speeds, carry capacity, sight), **Immunities** and **Level growth (advanced)**.
 

@@ -67,7 +67,7 @@ A pack can **inherit** from another. A `humanoid_female` that has no jump animat
 | **Settings > Validate All Animations** | Checks every pack and tells how many have problems |
 | **Settings > Build Animation Library** | Builds the Godot `AnimationLibrary` of one pack, to look at or to use in your own animation tree |
 | **Parent Pack** | The pack this one inherits from, or none |
-| **The map** | One drop-down for each animation: pick the file that plays. The groups are Movement (idles, walk, crouch walk, run, sprint, strafe, turn, crouch turn, jump, fall, landing, swim, fly: each fly animation that is empty plays the swimming one, see [Flying](/basic/world/flying#animations-of-flying)), Combat System (dodge and hit, and the old combat idle, block, sheathe and unsheathe lists while a map still has something in them), Death and Interact Object |
+| **The map** | One drop-down for each animation: pick the file that plays. The groups are Movement (idles, walk, crouch walk, run, sprint, strafe, turn, crouch turn, jump, fall, landing, swim, fly: each fly animation that is empty plays the swimming one, see [Flying](/basic/world/flying#animations-of-flying)), Combat System (dodge and hit, and the old combat idle, block, sheathe and unsheathe lists while a map still has something in them), Death and Interact Object. A set can have several death animations: a character dies with one of them, the same one on every machine and after a load |
 
 An animation left empty falls back to the parent's. Opening the tab also makes the folders of the weapon profiles in every pack that lacks them.
 

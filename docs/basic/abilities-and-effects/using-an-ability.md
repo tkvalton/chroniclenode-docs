@@ -38,6 +38,8 @@ An ability can stop before it completes in two different ways:
 - **Cancelled** by its user, or because the target was lost: the **cost is given back** and no cooldown starts, if the strategy has a start-up to lose (a cast or a channel).
 - **Interrupted** by an effect such as a stun or an interrupt: the **cost is kept** and the cooldown starts.
 
+When a cast or a channel is broken off (a stun, movement, death, a cancel, an interrupt, a lost line of sight), its warning on the ground goes with it. The warning of a delayed effect stays.
+
 ## Instant
 
 The ability completes the moment it is used. It has no settings of its own beyond the shared presentation.

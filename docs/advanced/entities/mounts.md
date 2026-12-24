@@ -14,7 +14,7 @@ A mount is a `MountDefinition` of the Database. A rider sits on one **seat** of 
 | [`SeatAI`](/advanced/entities/mounts/seat-ai) | What acts for a seat that the player does not: `think(delta)` returns the move input of the seat. [`DriverSeatAI`](/advanced/entities/mounts/driver-seat-ai) and [`TurretSeatAI`](/advanced/entities/mounts/turret-seat-ai) come with the toolkit |
 | [`MountCrew`](/advanced/entities/runtime/mount-crew) | Keeps a ride with no rider on every seat of an NPC vehicle that has an AI that acts when empty |
 | [`SeatAbilitySlot`](/advanced/entities/mounts/seat-ability-slot) | One slot of the action bar that a seat takes over: a number, an ability and whether to grant it |
-| [`DriveLogic`](/advanced/entities/mounts/drive-logic) | How the player steers a mount. [`WalkDriveLogic`](/advanced/entities/mounts/walk-drive-logic) and [`VehicleDriveLogic`](/advanced/entities/mounts/vehicle-drive-logic) come with the toolkit |
+| [`DriveLogic`](/advanced/entities/mounts/drive-logic) | How the player steers a mount. [`WalkDriveLogic`](/advanced/entities/mounts/walk-drive-logic) and [`VehicleDriveLogic`](/advanced/entities/mounts/vehicle-drive-logic) come with the toolkit, as do `HorseDriveLogic` and `WheeledDriveLogic` (both on `GroundDriveLogic`) |
 | [`MountSession`](/advanced/entities/runtime/mount-session) | One rider on one seat. `MountSession.begin(rider, definition, mount, drive_logic, seat_index)` (or `Entity.start_mount`), freed by `dismount()` |
 | [`MountClasses`](/advanced/entities/mounts/mount-classes) | Finds the seat and the steering classes in their folders, for the editor |
 | [`MountEffect`](/advanced/abilities-and-effects/effects-movement/mount-effect) | A mount that is only a model: starts the ride on the target (seat 0) and ends it with the effect |
@@ -51,7 +51,7 @@ The rider of **seat 0** commands the vehicle: `_take_faction` sets `mount.factio
 
 `Entity._save_living_entity_data` adds `mount` (from `MountSession.to_save_data()`: the definition id, the seat index, the id and kind of the mount, and `seat.save_state()`) for a rider carried by a mount that has an id of the world, and `vehicle` (`hijackable`, the id of `faction_before_mount`) for a vehicle. `from_save_data` keeps the ride in `pending_mount_state` and restores the vehicle values at once. [`SaveLoadUtil.restore_all_state_from_save`](/advanced/managers/save-and-load/save-load-util) ends with phase 6, [`MountSaves.restore_all(system_hub)`](/advanced/managers/utilities/mount-saves): when the players and every NPC are loaded it finds each mount (`get_player_by_unique_id` or `object_registry.get_entity`) and calls `MountSession.begin_restored`: no `can_enter`, no faction change, `restoring` true, and `seat.load_state(state)` before `on_enter`.
 
-A seat that keeps a state overrides `save_state()` and `load_state(state)` (call super and merge): the base keeps the abilities it granted, `TurretSeat` the aim. Drive logic state (the speed of a vehicle) and crews are not saved: a vehicle starts from rest and its crew is made again.
+A seat that keeps a state overrides `save_state()` and `load_state(state)` (call super and merge): the base keeps the abilities it granted, `TurretSeat` the aim. What `DriveLogic.save_state` returns is kept with the ride as `drive_state` and read back by `load_state` (the Horse and Four wheels logics keep their speed). Crews are not saved: they are made again.
 
 ## Seats
 

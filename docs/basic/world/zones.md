@@ -106,6 +106,10 @@ A zone can have a **weather** of its own, so the mountains are snowing while the
 
 The weather changes when the party walks into the zone, as a fade over the fade seconds of the weather. The rain that falls is the weather of the zone the party is in, and the ground, the sky, the fog, the wind and the sound follow it. An **event** that sets the weather wins over the zones: see [Weather tables](/basic/world/weather-tables#events) for the Set Weather scopes (the whole world, or the current zone) and Release Weather. Use the condition **Party is in zone** to make an event act in a zone.
 
+## Flying in a zone
+
+A zone has its own **Flying up to**: *Same as the zone above, or the world* (default), *No ceiling*, *Metres above the ground* or *A height of the world*. To forbid flying in a place, put a movement volume with the [No-fly zone preset](/basic/world/movement-volumes#where-nobody-may-fly) there.
+
 ## What the party sees and what the game can ask
 
 The game looks at where the party is a few times a second. The **screen** (the banner, the zone's look, its music and weather on the screen, the map) follows the character you control. The **rules** follow every person of the party: in a game with several players, the party is in a zone while at least one of them is, and an event knows who walked in or out. In a single-player game both are the character you control. When the zone changes:

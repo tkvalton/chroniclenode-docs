@@ -121,6 +121,10 @@ An ability lists the effects it applies, in two places:
 
 Each is a tree you build in the editor: pick an effect for each slot and the tree shows effects that contain other effects. Effects themselves are made in the **Effects** tab.
 
+Beside the buttons that add an effect (here, in combo steps, power-up tiers, composite effects, items, set bonuses, armor classes and affix grants) is **New Effect...**: choose a type, and the effect is made, named, added to what is open and opened in the effect editor.
+
+In the effect trees each effect says what it is in a line (*120 Fire*, *5 m, enemies*), and effects inside other effects can be selected and opened. See also [shared effects and warnings](/basic/abilities-and-effects/effects#shared-effects).
+
 ## Settings that belong to one kind of ability
 
 ### Charge stack
@@ -170,7 +174,7 @@ A power-up ability has **tiers**. The more it is charged, the higher the tier, a
 | **Channel final burst** | For a channel, apply a final burst for the tier reached when the channel completes | on |
 | **Toggle stacking tiers** | For a toggle, a new tier adds its effects on top of the earlier ones (on) or replaces them (off) | off |
 
-**Add Tier** adds a tier and **Remove Last Tier** takes the last one away. Right-click a tier to **Add Effect to Tier**, **Set Threshold** or **Delete Tier**, and an effect or a threshold in it to edit or remove it. Double-click an effect to open it.
+**Base Effects** are the ability's own on-use effects: a tier with no effects of its own uses them, and so does a release below the first tier. **Add Tier** adds a tier and **Remove Last Tier** takes the last one away. Right-click a tier to **Add Effect to Tier**, **Set Threshold** or **Delete Tier**, and an effect or a threshold in it to edit or remove it. Double-click an effect to open it.
 
 ## See also
 

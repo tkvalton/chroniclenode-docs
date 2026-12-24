@@ -6,7 +6,7 @@ You never open the database itself. The editors read and write it for you.
 ## A resource is a file
 
 Each thing you create is one file in the `src/data` folder of your project. An effect is a file in `src/data/effects/`, an NPC a file in `src/data/npc/`, a quest a file in `src/data/quests/`, and so on. The file is a normal Godot resource (`.tres`), so it works with version control, the file system dock and every Godot tool.
-A change in an editor is saved to its file straight away.
+A change in an editor is saved to its file straight away. In the ability and effect editors, **Ctrl+Z** undoes a change and you can redo it (Godot's own undo). It does not take away a new effect file that the change made.
 
 | You make | It is saved in |
 |---|---|
@@ -40,7 +40,7 @@ This has three consequences you can rely on:
 
 - **Change it once, it changes everywhere.** Edit an effect and every ability that uses it uses the new version.
 - **Renaming is safe.** The display name is just a field. Everything that refers to the resource still finds it.
-- **Deleting is not undone by the editor.** *Delete* asks first and names what refers to the resource. If you delete one that others use, those others keep the number of a resource that no longer exists, and some editors warn about it (for example an effect that lists a missing [child effect](/basic/abilities-and-effects/child-effects-and-auras)). Look at what uses a resource before you delete it.
+- **Deleting is not undone by the editor.** *Delete* asks first and names what refers to the resource. What you delete by hand in the editors goes to the recycle bin of your computer (and nothing is deleted if the bin refuses it). If you delete one that others use, those others keep the number of a resource that no longer exists, and some editors warn about it (for example an effect that lists a missing [child effect](/basic/abilities-and-effects/child-effects-and-auras)). Look at what uses a resource before you delete it.
 
 ## Delete, duplicate and copy the path
 

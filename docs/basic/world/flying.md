@@ -23,6 +23,8 @@ It is in the **Status and control** group of the effect editor. It needs a **dur
 | **Follows camera pitch** | Forward goes up when the camera looks up. Off: only jump and crouch go up and down | on |
 | **Hover when idle** | Hangs where it is when no key is pressed. Off: it sinks slowly | on |
 | **Priority** | Which flight wins when two are on: a flight effect is `5`, a mount `10`, a volume `0`. A flying mount wins while it is ridden and the flight is back when the rider gets off | `5` |
+| **Uses Flight Energy** | The flight uses up [flight energy](#flight-energy), when the game has it | on |
+| **Hover Height** | For creatures and companions: [hover](#creatures-that-hover) this high above the ground. `0` = off | `0` |
 | **Use flying animations** | Plays the fly animations of the entity (below) | on |
 | **Animation override** | The name of **one** animation that plays the whole time the effect lasts, whichever way the entity moves: a floating pose. Empty = none | empty |
 
@@ -31,6 +33,31 @@ Two flights on one entity (two potions) end independently; the one with the high
 ## The Land effect
 
 The **Land** effect (same group) ends the Flight effects on its target. Leave **Flight effect id** at `0` to end every flight, or give the id of one Flight effect to end only that one. It does nothing to flight that is not a Flight effect (a mount or a volume decides for itself). Use it in an ability that lets a flyer land, in a spell that grounds one, or as the end of a flying quest.
+
+## Flight energy
+
+Flying can cost energy. It is off until you choose who uses it in [Gameplay Config > Flying](/basic/game-settings/gameplay-config#flying). The player is warned at a fifth of it, and a flyer whose energy runs out comes down gently. It comes back on the ground. A Flight effect (**Uses Flight Energy**) and a [mount](/basic/entities/mounts) (**Flying uses its energy**) can be free of it. The HUD shows the energy as a bar above the breath bar (`FlightEnergyBarUI`). For a potion of your own, call `Entity.flight.restore_energy(seconds)`.
+
+## The fly key
+
+With **Fly key** on *None* (default) one flies as long as the flight lasts. With *Toggle* the input action `fly` (F) takes off and lands, and flying down to the ground lands too. With *Hold* one flies while the key is held. A flight then waits on the ground until the key is pressed, and a flying mount walks. Only characters that a person steers use the key, creatures never wait. The key is hidden in the player's key settings until you tick it in the Game Settings. A project made before this has no `fly` action: the project setup adds it.
+
+## Where one can fly
+
+A flight that is stopped is not taken away: the entity comes down gently, walks when it touches the ground (or swims in water), and flies again when nothing stops it any more. This counts for Flight effects and flying mounts, not for a weightless room.
+
+- **A ceiling.** A [world](/basic/world/worlds#flying) has **Flying up to**: no ceiling, metres above the ground, or a height of the world. A [zone](/basic/world/zones#flying-in-a-zone) can have its own. It is no wall: the way up slows down over the last 6 m, and whoever is above it sinks to it.
+- **No flying.** A [movement volume](/basic/world/movement-volumes#where-nobody-may-fly) can forbid it.
+
+## Falling
+
+A deep fall can hurt. It is off until you choose who it hurts in [Gameplay Config > Falling](/basic/game-settings/gameplay-config#falling).
+
+## Creatures that hover
+
+**Hover Height** on a Flight effect (`0` = off) keeps a creature or a companion that high above the ground. It flies that high above whoever it follows, up into the air with them, and stays over the ground of a place it is sent to. In a fight it comes down to its enemy. With a wall in the way it goes round by the path of the ground. A mount that nobody rides does the same. A flight that a player steers does not use it.
+
+Saves keep the flight energy, whether one was flying by the key and the height of a fall, and a flight effect that was saved in the air flies on after loading.
 
 ## Animations of flying
 
@@ -63,7 +90,7 @@ Save it in `addons/chroniclenode/data_classes/effects/status_and_control/flight_
 
 ## Not built yet
 
-See [Flying: what is planned](/planned/flying): a ceiling, no-fly places, a flight resource, NPCs that avoid trees and cliffs in the air, perching.
+See [Flying: what is planned](/planned/flying).
 
 ## See also
 

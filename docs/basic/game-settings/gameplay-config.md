@@ -168,6 +168,29 @@ How long an entity can stay under water. A [movement volume](/basic/world/moveme
 
 The player sees the breath in the **breath bar** of the [HUD](/basic/user-interface/hud), which shows while the breath is not full.
 
+### Flying
+
+All off by default. See [Flying](/basic/world/flying).
+
+| Field | What it does | Default |
+|---|---|---|
+| **Fly key** | **None**: a player flies as long as the flight lasts. **Toggle**: the input action `fly` takes off and lands. **Hold**: it flies while the key is held | None |
+| **Flight energy users** | Who uses up energy by flying: **Nobody**, the players and what they ride, or **Everyone** | Nobody |
+| **Flight energy duration** | Seconds one can fly with full energy | `60` |
+| **Flight energy recovery speed** | How fast it comes back on the ground compared with how fast it runs out | `3` |
+| **Flight energy restart** | The share that has to be back before one can fly again after it ran out | `0.25` |
+
+### Falling
+
+| Field | What it does | Default |
+|---|---|---|
+| **Fall damage users** | Who is hurt by a deep fall: **Nobody**, only the players, or **Everyone** | Nobody |
+| **Fall damage safe height** | A fall up to this many metres does nothing | `6` |
+| **Fall damage per meter** | The share of the full health each metre above that takes (`0.05` = 5 %) | `0.05` |
+| **Fall damage after flight** | A fall after a flight that ended in the air hurts too | off |
+
+The height is counted from the highest point. Water, a teleport, a ladder, a dash or a ride end a fall without harm. Fall damage cannot be dodged and is called *Fall* in the combat log.
+
 ### Footsteps
 
 How the footstep, jump and landing sounds of entities are timed. The sounds themselves come from the [audio library](/basic/audio/sound-library#sounds-of-an-entity) (`motion/<type>/footsteps/<surface>/<movement>/`).

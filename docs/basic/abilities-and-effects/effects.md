@@ -14,6 +14,20 @@ When you change the type of an effect, the fields that both types have (same nam
 
 Right-click an effect in the list to [delete, duplicate or copy its path](/basic/database#delete-duplicate-and-copy-the-path).
 
+The lists of definitions are sorted by name.
+
+### Choosing a type
+
+The type window shows each type under a readable name with a line about what it does. The search looks in all categories and also finds a type by words such as *knockback*, *dispel* or *aoe*. Your own effect classes are in it too.
+
+### Shared effects
+
+An effect can be used by many abilities, items and other effects, and a change to it changes all of them. The top of the effect editor says who uses it (*Used by 3: ...*), and in the trees of abilities and tiers a shared effect is marked *used by 3*, with the names in the tooltip. To change it in one place only, right-click it there and choose **Make a Copy for This Ability** (or **for This Effect**). Its child effects stay shared.
+
+### Warnings
+
+An effect, an ability or an item that has a problem shows its warnings at the top of its form and a ⚠ in the list: for example a missing effect (also shown in red in the trees), or an item whose equip effect happens again at every equip.
+
 ## Basic properties
 
 | Field | What it does |
@@ -24,6 +38,7 @@ Right-click an effect in the list to [delete, duplicate or copy its path](/basic
 | **Icon** | The icon shown for this effect, for example on the buffs bar. The **X** button removes it |
 | **Effect school** | The kind of effect for dispels, purges and [immunities](/basic/abilities-and-effects/immunities): magic, poison, curse and so on. You define schools under *Types & Groups > [School Types](/basic/types-and-groups/school-types)*. An effect with no school cannot be removed by a dispel |
 | **Applies to** | Whether the effect lands on the **Target** or on the **Self** (the caster). A self-effect on an ability aimed at an ally is how a "Misdirection" effect puts something on the caster while the ally is the target |
+| **Dispellable on gear** | A [dispel](/basic/abilities-and-effects/effect-types) and the *Remove All Effects* actions leave what worn gear, a set bonus, a gem or an enchant keeps on its wearer. Tick this to let them take this effect off (it stays off until the piece is put on again) |
 
 ## How long it lasts
 

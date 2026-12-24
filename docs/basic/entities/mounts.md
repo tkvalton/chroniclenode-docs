@@ -26,6 +26,7 @@ All three can be **land, flying or swimming**, and a **boat** floats on the wate
 | **Vertical speed** | How fast the mount goes up and down when it swims or flies | `4` |
 | **A rider gets off when hurt** | Damage throws the rider | off |
 | **Can be hijacked** | A vehicle that is **hostile** to a character can be boarded and taken over by it ([hijacking](#hijacking-a-vehicle)). Off: a hostile vehicle cannot be boarded. This is the value a vehicle starts with; an event or an effect changes it for one vehicle | off |
+| **Flying uses its energy** | A flying mount uses up [flight energy](/basic/world/flying#flight-energy), when the game has it | on |
 | **Idle / Move animation** | If the model of the mount has an AnimationPlayer: the animations played when it stands still and when it moves | `idle`, `run` |
 
 **Movement VFX** holds a footprint effect, a trail and the effects of a jump and a landing of the mount. A rider shows these and not their own: see [How a character moves](/basic/assets/vfx#how-a-character-moves).
@@ -39,9 +40,53 @@ The **logic** that turns the keys into movement. The list is every class in `dat
 | Logic | What it does |
 |---|---|
 | **Walk** (default) | The keys move the mount relative to the camera (W goes away from the camera) and it turns to face where it goes. A horse, a wolf, a griffin |
+| **Horse** | A ridden creature: it builds up speed from a walk to a gallop, runs in arcs, turns on the spot, climbs steps, jumps, and its body leans and follows the slope. A horse, a bear, a big wolf ([below](#horse)) |
+| **Four wheels** | A car or a cart with an engine: steered with its front wheels, with brakes, reverse, a handbrake and grip that lets go a little ([below](#four-wheels)) |
 | **Vehicle** | **W** speeds up (acceleration), with no key it slows down, **S** brakes then reverses, **A** and **D** turn, faster the faster the vehicle goes (it cannot spin on the spot). A cart, a tank, a boat. Its numbers: acceleration, braking, turn rate and reverse speed |
 
 Pick one and its numbers appear below. A logic you write yourself appears in the list with its numbers ([extending](#adding-your-own-seats-and-steering)).
+
+**Which one.** *Walk* is light: it is at full speed at once. *Horse* has weight and a turning circle. *Vehicle* is a simple engine with no wheels to draw, so it suits a tank or a boat. *Four wheels* drives like a car on the ground. None of them applies to the Mount effect, whose rider moves by itself. The top speed is always the **Movement Speed** of the mount times its **Speed multiplier**. The numbers of the logic have tooltips; try them by riding, and change them a little at a time.
+
+#### Horse
+
+With **Steering** on *As On Foot* (default) the keys follow the player's controller: as reins (W and S faster and slower, A and D turn) or pointing where to go, seen from the camera. *Camera* and *Reins* fix one of the two. Crouch or the walk switch keeps a walk, the jump key jumps.
+
+| Group | Fields (default) |
+|---|---|
+| Speed | **Walk Speed** `1.8`, **Acceleration** `5`, **Gallop Acceleration** `0.4`, **Coasting** `6`, **Braking** `11`, **Back Speed** `1.2` |
+| Turning | **Standing Turn Rate** `130`, **Gallop Turn Rate** `60`, **Turn Response** `320`, **Turn Slowdown** `0.2` |
+| Ground and jumping | **Step Height** `0.5`, **Uphill Slowdown** `0.5`, **Downhill Slowdown** `0.2`, **Jump Height** `1.3` |
+| Body | **Body Length** `2.2`, **Lean Degrees** `10`, **Slope Tilt** `0.8` |
+| Camera | **Camera Behind** on, **Camera Distance** `1.5`, **Gallop Camera Distance** `1.5` |
+
+Heavy or nimble is mostly **Turn Response** and **Acceleration**; wider turns at a gallop come from a lower **Gallop Turn Rate**.
+
+#### Four wheels
+
+**W** speeds up, **S** brakes and, after standing for a moment, reverses, **A** and **D** turn the front wheels, the jump key is the handbrake. It turns only as far as its wheels roll, less far when fast, and slides a little when a turn is too fast.
+
+| Group | Fields (default) |
+|---|---|
+| Engine and brakes | **Acceleration** `7`, **Coasting** `2`, **Braking** `14`, **Reverse Speed** `5`, **Reverse Pause** `0.35` |
+| Steering | **Steering Angle** `34`, **Fast Steering Angle** `8`, **Steering Speed** `110` |
+| Grip | **Grip** `13`, **Slide** `1.25`, **Handbrake Braking** `6`, **Handbrake Grip** `0.35` |
+| Ground | **Step Height** `0.3`, **Max Climb Degrees** `34`, **Slope Pull** `0.6` |
+| Body | **Body Length** `3.2`, **Body Width** `1.7`, **Wheelbase** `2`, **Stops For People** on, **Body Roll Degrees** `5`, **Body Pitch Degrees** `3` |
+| Camera | **Camera Behind** on, **Camera Distance** `2.5`, **Fast Camera Distance** `2` |
+
+Set **Body Length**, **Body Width** and **Wheelbase** to the size of the model: they are what is kept out of walls and what decides the turning circle. A lower **Grip** makes a turn need more slowing down.
+
+#### The model of a vehicle
+
+The model faces **+Z**. Two nodes of the toolkit can go in it:
+
+- **VehicleWheels** draws the wheels and springs. It needs **Body**, one node that carries everything, and under it a node in the middle of each wheel, given as **Wheels** in the order front left, front right, back left, back right. What rolls is the first child of each wheel node. Set **Wheel Radius** (from the middle of a wheel to the ground), and **Travel**, **Stiffness** and **Damping** for the springs. The wheels roll, the front ones steer, each follows the ground and the body leans and dips, also when parked. Without this node the whole model is tilted. It is a look only.
+- **VehicleBody** makes the bodywork solid: give it one `CollisionShape3D` with a box as long and as wide as the bodywork, its bottom above the highest kerb the vehicle climbs. People and creatures do not walk through it, also while it is parked. **Stops For People** of the logic is what makes the vehicle stop for them; there is no damage and no push.
+
+Put the seat markers under the body node, so riders lean with it.
+
+A creature or cart can also report to your own sound and effects: the logic (`mount_session.drive_logic`) has the signals `bumped(speed)` and `landed(speed)` (Four wheels), and getters such as `get_speed()`.
 
 ### Seats
 
@@ -61,6 +106,7 @@ Every seat has these fields:
 | **Marker name** | The node of the model of the mount where the rider sits (a `Marker3D`, found by its name). Empty: the **first** seat uses the mount seat of the skeleton, the others use the Seat offset | empty |
 | **Seat offset** | Where the rider sits compared with the mount when the model has no marker for the seat | `0, 1, 0` |
 | **Pose name** | The pose of the rider: the name of a status animation folder; its `_loop` animation plays while the rider sits | empty |
+| **Puts weapons away** | While the rider sits in the seat's pose its weapons are not seen. They come back for an attack or a cast, and when it gets up. It stays equipped. Only with a pose | on |
 | **Controls movement** | The rider of this seat steers the mount. Only one seat should | the class |
 | **Clears other slots** | All the slots the seat does not list are emptied while the rider sits (the seat has the whole bar) | off |
 | **AI** | What acts for the seat when the rider is not the player, or when nobody sits: [see below](#ai-for-a-seat) | none |
@@ -128,6 +174,19 @@ The seats and the steering are **classes**, and the editor lists the scripts it 
 
 Save a new script in the folder and it is in the lists of the Mounts editor, with its exported variables shown as fields (a switch for a bool, a number box for a number, a list for an enum ...). A **TurretSeat** that aims a gun, a **HoverDrive** that floats: you write what they do, the editor does the rest. See [Advanced](/advanced/entities/mounts#your-own-seats-and-steering) for the code.
 
+### A steering logic of your own
+
+Extend `DriveLogic` (or `GroundDriveLogic`, which already has the hold on the ground, climbing a step, the time in the air and the tilting of the model) and save it in `data_classes/mount/drive_logic/`.
+
+| Override | For |
+|---|---|
+| `drive(input, delta)` | Every physics frame. `input` is the move keys (x right, y forward). Move the body with `session.set_move` |
+| `begin(session)`, `end()` | Setting up and cleaning up |
+| `save_state()`, `load_state(state)` | What a save keeps, so that the mount is still in motion after loading |
+| `get_drive_type_name()`, `get_drive_type_description()`, `get_field_descriptions()` | The name, the sentence and the tooltips in the editor |
+
+Do not read keys, the camera or the current player in the logic: the input is handed to it, so AI drivers and saves work too.
+
 ## Getting on and off: the interact key
 
 There is no key of its own. The **interact key** (E by default, the one you rebind in the settings with the movement keys) **gets on** (using the NPC) and **gets off**: pressed on a mount or a vehicle it takes the rider down and does nothing else, so talking to someone from the saddle is something you get off for. The action bar slots stay for abilities; the movement and interact keys are separate actions of the Input Map.
@@ -156,7 +215,7 @@ So an enemy tank is closed to the player until something opens it; then the play
 
 ## Saving and loading
 
-Rides are saved with the characters. **When a game is loaded, everybody sits where they were**: the players, the companions and the NPCs that were riding something are put back on the same seat of the same mount, **as they were**: nothing is announced, no checks are made, the vehicle keeps its faction and no animation plays but the pose the rider was holding. A seat keeps what it needs (a turret points where it did; an ability a seat gave its rider is given again). What the vehicle was doing (its speed) starts again from rest.
+Rides are saved with the characters. **When a game is loaded, everybody sits where they were**: the players, the companions and the NPCs that were riding something are put back on the same seat of the same mount, **as they were**: nothing is announced, no checks are made, the vehicle keeps its faction and no animation plays but the pose the rider was holding. A seat keeps what it needs (a turret points where it did; an ability a seat gave its rider is given again). With the **Horse** and **Four wheels** logics a mount in motion is in motion after loading. With the others its speed starts again from rest.
 
 The mount has to be found again by its id, so a mount must be a **placed NPC** (or a character of the party). A mount that was spawned during play has no id of the world: its rider is left standing at the place it was saved, which is the seat. The Mount effect is saved like every effect and applies itself again on a load.
 

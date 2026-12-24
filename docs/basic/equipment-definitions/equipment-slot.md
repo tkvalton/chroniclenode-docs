@@ -42,6 +42,8 @@ Equipping an item (by double-click or by a reward) looks for a slot that accepts
 
 Gear is put on only when **everything it replaces has room**: what the slot held and what a two-hander leaves no hand for are checked together, before anything moves. If they do not all fit, nothing changes.
 
+An item that comes off, breaks, is switched off or is swapped out stops what its own ability was doing: a cast, a channel or a toggle ends. An ability that is forgotten ends its toggle or cast in the same way.
+
 Dragging an item onto a particular slot uses that slot if it accepts the type.
 
 ## Locked slots

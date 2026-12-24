@@ -40,7 +40,7 @@ Spawn, move, activate, heal, kill, or change the behavior of NPCs.
 |---|---|
 | [**Grant Effect To Entity**](/advanced/events-and-quests/actions-entity/grant-effect-to-entity-action) (`GrantEffectToEntityAction`) | Grant an effect to a specific entity |
 | [**Kill Entity**](/advanced/events-and-quests/actions-entity/kill-entity-action) (`KillEntityAction`) | Instantly kill a specific entity |
-| [**Remove All Effects From Entity**](/advanced/events-and-quests/actions-entity/remove-all-effects-from-entity-action) (`RemoveAllEffectsFromEntityAction`) | Remove all effects from a specific entity |
+| [**Remove All Effects From Entity**](/advanced/events-and-quests/actions-entity/remove-all-effects-from-entity-action) (`RemoveAllEffectsFromEntityAction`) | Remove all effects from a specific entity. What worn gear keeps stays, unless the effect has **Dispellable on gear** |
 | [**Remove Effect From Entity**](/advanced/events-and-quests/actions-entity/remove-effect-from-entity-action) (`RemoveEffectFromEntityAction`) | Remove an effect from a specific entity |
 | [**Set Entity Active State**](/advanced/events-and-quests/actions-entity/set-entity-active-state-action) (`SetEntityActiveStateAction`) | Activate or deactivate an entity. An NPC that is deactivated in a fight leaves it, alive: nobody gets experience or loot for it, and the fight ends when it was the last enemy |
 | [**Set Entity Behavior Script**](/advanced/events-and-quests/actions-entity/set-entity-behavior-script-action) (`SetEntityBehaviorScriptAction`) | Change an entity's behavior script at runtime |
@@ -176,7 +176,7 @@ Grant or remove effects, move or kill the player characters, change their combat
 | [**Change Inventory Size**](/advanced/events-and-quests/actions-player/change-inventory-size-action) (`ChangeInventorySizeAction`) | Action that makes the bag of player(s) bigger (or smaller) for good: more slots, more carry capacity. |
 | [**Grant Effect To Player**](/advanced/events-and-quests/actions-player/grant-effect-to-player-action) (`GrantEffectToPlayerAction`) | Grant an effect to player(s) |
 | [**Kill Player**](/advanced/events-and-quests/actions-player/kill-player-action) (`KillPlayerAction`) | Kill player(s) (trigger death state) |
-| [**Remove All Effects From Player**](/advanced/events-and-quests/actions-player/remove-all-effects-from-player-action) (`RemoveAllEffectsFromPlayerAction`) | Remove all effects from player(s) |
+| [**Remove All Effects From Player**](/advanced/events-and-quests/actions-player/remove-all-effects-from-player-action) (`RemoveAllEffectsFromPlayerAction`) | Remove all effects from player(s). What worn gear keeps stays, unless the effect has **Dispellable on gear** |
 | [**Remove Effect From Player**](/advanced/events-and-quests/actions-player/remove-effect-from-player-action) (`RemoveEffectFromPlayerAction`) | Remove a specific effect from player(s) |
 | [**Repair Equipment**](/advanced/events-and-quests/actions-player/repair-equipment-action) (`RepairEquipmentAction`) | Repairs the worn equipment of player(s) by a share of its maximum durability (100 % = fully). Needs [durability](/basic/items/durability) on |
 | [**Set Action Bar Slot**](/advanced/events-and-quests/actions-player/set-action-bar-slot-action) (`SetActionBarSlotAction`) | Action that puts an ability on a slot of the action bar of player(s), empties a slot, or locks and unlocks it. |

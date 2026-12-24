@@ -110,6 +110,12 @@ At the bottom of the equipment section. These settings make an equipment item **
 
 An [ability](/basic/abilities-and-effects/abilities)'s [damage effect](/basic/abilities-and-effects/effect-types) can use the weapon: its **Weapon damage percentage** takes a share of the weapon's damage into the hit.
 
+**What an attack uses**
+
+- **Bare hands.** The character's own weapon damage, spread and weapon speed (its [stats](/basic/entity-stats/stats)) count only while it wears no weapon that deals damage.
+- **Two weapons** hit and swing as the **average** of the two: damage, spread and speed. A 2.4 s and a 1.8 s weapon swing every 2.1 s.
+- **Ranged weapons** (a bow) are a kind of their own and do not mix with the weapons in hand. A ranged attack uses the ranged weapon, any other attack the weapons in hand. A ranged weapon counts for those only when it is all that is worn.
+
 ## Ammo
 
 Ammo is equipment worn in the ammo slot. Which ammo a bow can shoot is decided by [groups](/basic/shared-systems/groups): the weapon class names an **ammo group** and the arrows are in that group.

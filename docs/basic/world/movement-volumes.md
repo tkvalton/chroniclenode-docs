@@ -7,7 +7,7 @@ It works for the **player, the companions and NPCs**. It is **optional**: a game
 ## Placing one
 
 1. Open the world scene, click the **Volumes** button and choose **Movement volume**, then click where it goes. A volume appears in the *Volumes* node, selected, with a box shape of 10 × 4 × 10.
-2. **Choose a preset.** The [Unique Object panel](/basic/world/unique-object-tool) opens with the volume. Its **Preset** menu has **Water**, **Weightless**, **Lava** and **River**, and your own (see below). You can leave it on *No preset* and set every field by hand.
+2. **Choose a preset.** The [Unique Object panel](/basic/world/unique-object-tool) opens with the volume. Its **Preset** menu has **Water**, **Weightless**, **Lava**, **River** and **No-fly zone**, and your own (see below). You can leave it on *No preset* and set every field by hand.
 3. **Size the shape.** Click the volume in the viewport (it is the volume that is selected, not the shape inside it) and drag the **handles** on it: a box has three, a sphere one (its radius), a cylinder and a capsule two (radius and height). They resize from the centre, and one drag is one step of Undo. To reshape it (a sphere instead of a box) select the `CollisionShape3D` in the scene tree. The **top of the shape is the surface** of the water.
 4. **Move the volume** to the place. All the settings of a volume are in the Unique Object panel (the Inspector keeps only what Godot itself gives a node: the transform, the collision).
 5. Water, lava and river come with a **look** (see below). For any other volume, give it a look in the **Look** page, or draw your own mesh on the top of the shape.
@@ -162,6 +162,18 @@ A volume can have [visual effects](/basic/assets/vfx) for whoever is in it, such
 - A preset carries the four effects (each volume gets a copy), so a [river](#a-river-that-winds) has them too.
 - There are no water effects without a volume.
 
+## Where nobody may fly
+
+The **No Fly** setting (page **Flying**) says whether someone who flies by an effect or on a mount may fly inside:
+
+| No Fly | What happens |
+|---|---|
+| **Allowed** (default) | Nothing changes |
+| **Descend** | One can come in, is told *You cannot fly here* and is brought down gently |
+| **Held Back** | A flyer is stopped at the edge and can fly along it. On foot one can come in, and cannot take off in there |
+
+Outside the volume the flight goes on. The setting does not concern a volume that makes whoever is in it fly (a weightless room). The **No-fly zone** preset sets *Descend*.
+
 ## Presets
 
 A preset fills in the settings for the usual cases. It is a **copy**: the numbers are the volume's own afterwards, and changing a preset later does not change the volumes made from it. A volume does not need a preset.
@@ -175,6 +187,7 @@ The **Preset** menu is the first thing in the strip at the top of the Unique Obj
 | **Weightless** | Fly, no gravity, no surface, no breath, no camera look: a space station, a sky |
 | **Lava** | Only slows whoever is in it. Give it an **effect** (below) to burn them |
 | **River** | Water that [flows](#flow): 2.5 m/s towards the front of the volume, a shallower wading depth |
+| **No-fly zone** | [Nobody may fly](#where-nobody-may-fly) inside: a flyer is brought down |
 | *Yours* | The ones you save (below) |
 
 Choosing a preset is one undo step, and with several volumes selected it is given to all of them. After you change a number, the menu says **(modified)** beside the preset name.

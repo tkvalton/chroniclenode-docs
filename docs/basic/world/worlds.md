@@ -71,6 +71,10 @@ Every world has a weather: a new world, or one that had none, gets **Clear**, th
 
 A list of the [weathers](/basic/world/weather) of the project (made in World > Weather). The weather starts when the party enters the world; its particles follow the camera. **Clear** is the weather with nothing in it. A [Set Weather event](/basic/events-and-quests/events) changes it later; the world's setting is not changed by that, so the next visit starts with the default again. A world that had a weather effect chosen the old way gets a weather made from it the first time you open it here.
 
+### Flying
+
+**Flying up to** is how high anyone can fly in this world, by a [Flight effect](/basic/world/flying) or on a mount: **No ceiling** (default), **Metres above the ground** (higher over a mountain) or **A height of the world**, with a number of metres. It is no wall: the way up slows down below it, and whoever is above it sinks to it. A [zone](/basic/world/zones#flying-in-a-zone) can have its own.
+
 ### Persistence
 
 What does the world remember when the party leaves and comes back? NPCs that died, chests that were opened, doors that were unlocked.
