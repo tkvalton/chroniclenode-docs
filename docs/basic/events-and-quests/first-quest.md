@@ -19,7 +19,7 @@ In this tutorial you build **Wolves at the Farm**: a farmer asks the player to k
 ### The objective
 
 4. Right-click **Objectives** in the tree and choose **Add Objective**.
-5. For the **trigger** choose **Unit Death**. Set **Who** to **This Type**, **Entity Id** to your **Wolf** and **Amount Required** to `3`. This is "kill three wolves": the objective shows **0 / 3** and counts up. See [Objectives](/basic/events-and-quests/quests#objectives).
+5. For the **trigger** choose **Unit Death**. In its sentence, click the underlined words: change who to **This Type**, choose your **Wolf**, and make the number of times `3`. This is "kill three wolves": the objective shows **0 / 3** and counts up. See [Objectives](/basic/events-and-quests/quests#objectives).
 6. Leave **Progress display** on **X / Y**.
 
 ### The reward

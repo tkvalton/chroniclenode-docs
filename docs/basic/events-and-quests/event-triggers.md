@@ -162,32 +162,32 @@ A time of day arrives, a timer runs out, the game starts, or the time of the who
 
 ## Unit
 
-Something happens to a **unit**: a player's character, an NPC or a pet. Each of these triggers has the setting **Who**, and one more setting that goes with it:
+Something happens to a **unit**: a player's character, an NPC or a pet. The sentence of each of these triggers in the editor begins with **who** it is about. Its settings are the underlined words of the sentence: click one to change it.
 
-| **Who** | Whom the trigger means | The setting beside it |
+| Who | Whom the trigger means | Chosen next to it |
 |---|---|---|
-| **Player** (default) | A player of the party | **Player Target**: the current player, all players, or a slot |
-| **This One** | One NPC placed in a world | **Entity Unique Id**: that NPC |
-| **This Type** | Every NPC of one definition, also one that spawns later | **Entity Id**: the definition |
+| **Player** (default) | A player of the party | The current player, all players, or a slot |
+| **This One** | One NPC placed in a world | That NPC |
+| **This Type** | Every NPC of one definition, also one that spawns later | The definition |
 | **Anyone** | Every unit: NPCs, pets and the players of the party | none |
 
-The sentence of the trigger in the editor follows your choice. In the settings named in the table below, `0` means *any* where it says so.
+The sentence follows your choice. In the table below, `0` means *any* where it says so.
 
-**Any wolf dies:** add **Unit Death**, set **Who** to **This Type** and **Entity Id** to your wolf. Leave **Amount Required** at `1`.
+**Any wolf dies:** add **Unit Death**, change who to **This Type** and choose your wolf. Leave the number of times at `1`.
 
-**This guard is hit:** add **Unit Damage Taken**, set **Who** to **This One** and **Entity Unique Id** to the guard you placed. As it stands (at least `0` damage) any hit counts.
+**This guard is hit:** add **Unit Damage Taken**, change who to **This One** and choose the guard you placed. As it stands (at least `0` damage) any hit counts.
 
 | Trigger | When the unit ... |
 |---|---|
-| [**Unit Ability Cast**](/advanced/events-and-quests/triggers-unit/unit-ability-cast-trigger) (`UnitAbilityCastTrigger`) | Casts an ability. **Ability Id**: only this ability (`0` = any) |
-| [**Unit Basic Attack Cast**](/advanced/events-and-quests/triggers-unit/unit-basic-attack-cast-trigger) (`UnitBasicAttackCastTrigger`) | Has made a number of basic attacks, counted together (**Required Basic Attack Count**) |
+| [**Unit Ability Cast**](/advanced/events-and-quests/triggers-unit/unit-ability-cast-trigger) (`UnitAbilityCastTrigger`) | Casts an ability: any (`0`), or one you choose |
+| [**Unit Basic Attack Cast**](/advanced/events-and-quests/triggers-unit/unit-basic-attack-cast-trigger) (`UnitBasicAttackCastTrigger`) | Has made a number of basic attacks, counted together |
 | [**Unit Casting**](/advanced/events-and-quests/triggers-unit/unit-casting-trigger) (`UnitCastingTrigger`) | Starts to cast an ability (`0` = any) |
 | [**Unit Combat State Changed**](/advanced/events-and-quests/triggers-unit/unit-combat-state-trigger) (`UnitCombatStateTrigger`) | Enters or leaves combat |
 | [**Unit Damage Dealt**](/advanced/events-and-quests/triggers-unit/unit-damage-dealt-trigger) (`UnitDamageDealtTrigger`) | Deals damage. A dodged or immune hit does not count |
 | [**Unit Damage Incoming**](/advanced/events-and-quests/triggers-unit/unit-damage-incoming-trigger) (`UnitDamageIncomingTrigger`) | Is about to take damage, before armor, blocks and shields. An amount, and a damage type (`0` = any) |
 | [**Unit Damage Mitigated**](/advanced/events-and-quests/triggers-unit/unit-damage-mitigated-trigger) (`UnitDamageMitigatedTrigger`) | Its defences (armor, block, dodge) take something off a hit. A least amount, and a stat (`0` = any) |
 | [**Unit Damage Taken**](/advanced/events-and-quests/triggers-unit/unit-damage-taken-trigger) (`UnitDamageTakenTrigger`) | Takes damage: the amount of one hit, compared with a number |
-| [**Unit Death**](/advanced/events-and-quests/triggers-unit/unit-death-trigger) (`UnitDeathTrigger`) | Dies. **Amount Required** counts several deaths ("kill 5 wolves") |
+| [**Unit Death**](/advanced/events-and-quests/triggers-unit/unit-death-trigger) (`UnitDeathTrigger`) | Dies. It can count several deaths ("kill 5 wolves") |
 | [**Unit Effect Change**](/advanced/events-and-quests/triggers-unit/unit-effect-trigger) (`UnitEffectTrigger`) | Gains or loses an effect (`0` = any) |
 | [**Unit Heal Cast**](/advanced/events-and-quests/triggers-unit/unit-heal-cast-trigger) (`UnitHealCastTrigger`) | Casts a heal |
 | [**Unit Healing Received**](/advanced/events-and-quests/triggers-unit/unit-healing-received-trigger) (`UnitHealingReceivedTrigger`) | Receives healing. A least amount, and a pool (`0` = any) |
@@ -200,7 +200,7 @@ The sentence of the trigger in the editor follows your choice. In the settings n
 | [**Unit Special Healing Received**](/advanced/events-and-quests/triggers-unit/unit-special-healing-received-trigger) (`UnitSpecialHealingReceivedTrigger`) | Receives a heal on which a trigger of a stat fired (a critical heal). A stat, a trigger tag, a least amount |
 | [**Unit Special Offensive Effect**](/advanced/events-and-quests/triggers-unit/unit-special-offensive-effect-trigger) (`UnitSpecialOffensiveEffectTrigger`) | An offensive trigger of a stat fires for it (a critical hit). A stat, a trigger tag, a least damage |
 | [**Unit Stat Changed**](/advanced/events-and-quests/triggers-unit/unit-stat-changed-trigger) (`UnitStatChangedTrigger`) | A stat of it (`0` = any) changes to a value, or above or below it |
-| [**Unit Target Changed**](/advanced/events-and-quests/triggers-unit/unit-target-changed-trigger) (`UnitTargetChangedTrigger`) | Takes another target. **Target Entity Id**: only this NPC as the new target (`0` = any, and no target) |
+| [**Unit Target Changed**](/advanced/events-and-quests/triggers-unit/unit-target-changed-trigger) (`UnitTargetChangedTrigger`) | Takes another target: any or none (`0`), or only one NPC you choose |
 
 ::: info Events made with the old triggers
 The *Entity ...* and *Player ...* triggers that did the same are no longer in the list. An event, quest or local event that has one goes on working, and takes the new class when you open and save it.
