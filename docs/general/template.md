@@ -24,18 +24,30 @@ Press **Play** (**F5**). The project's main scene is the ChronicleNode game root
 
 ### The demo world
 
-<Shot name="general-demo-world" caption="The demo world: target dummies, vendors, NPCs and quests." />
+<Shot name="general-demo-world" caption="The demo world: a target dummy and an enemy by the river." />
 
-The demo world is a full world built to show and test as many features of the toolkit as possible. In it you find:
+The demo world (**Test World**) is small. In it you find:
 
-- **Target dummies** to try abilities and see damage, healing and effects on;
-- **Interactables**: objects you can open, use and trigger;
-- **Vendors** to buy from and sell to;
-- **NPCs to talk to**, with conversations that offer and complete [quests](/basic/events-and-quests/quests);
-- **NPCs to fight**, including enemies that attack back;
-- **Quests** to accept, play through and hand in.
+- a **target dummy** to try abilities on;
+- an **enemy** that fights back;
+- a **house**, a **lake** and a **river** to swim in;
+- a piece of armour lying on the ground to pick up.
 
-Take your time in it. Everything you meet there is built in the editor, so each thing is also an example of how to make it yourself.
+It has no vendors, no NPCs to talk to and no quest to accept. The Database holds more than the world shows (other interactables, such as a door and a ladder, and one test quest that no NPC offers). You add the rest yourself, and each of these pages walks you through it:
+
+- [Your first item](/basic/items/first-item): an item, a potion and loot;
+- [Your first NPC](/basic/entities/first-npc): a person in the world with a shop and a conversation;
+- [Your first quest](/basic/events-and-quests/first-quest): a quest an NPC gives and takes back;
+- the [ability tutorials](/basic/abilities-and-effects/tutorials/): abilities and effects to try on the dummy.
+
+### Two more worlds
+
+| World | What is in it |
+|---|---|
+| **Terrain Demo** | Another landscape, with three target dummies, an enemy, a house and a piece of armour on the ground |
+| **Mount Test Ground** | A test course with slopes, steps, jumps, tight turns and rough ground, and a horse and a cart to ride and drive |
+
+To play one, open **Database > World > Worlds**, select it and click **Play Test World** (see [Worlds](/basic/world/worlds)).
 
 ### Default controls
 
@@ -56,7 +68,7 @@ Mouse sensitivity and inversion are in the in-game options, under *Gameplay*. Bo
 
 Look at the row of tabs at the top of Godot, next to **2D**, **3D**, **Script** and **Asset Store**. The **Database** tab is where you author the game. Click it.
 
-Everything you just played is in there: the character classes, their abilities, the items, the quests and conversations, the world, and the settings that decide how the game plays. The [editor tour](/general/editor-tour) explains how it is organised.
+Everything you just played is in there: the character classes, their abilities, the items, the quest, the worlds, and the settings that decide how the game plays. The [editor tour](/general/editor-tour) explains how it is organised.
 
 ::: tip Try a small change
 Open **Abilities & Effects**, pick an ability, change a number such as its damage or [cooldown](/basic/keywords#cooldown), and play again. Changes in the editor are saved to the project's data files straight away.

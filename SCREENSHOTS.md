@@ -59,4 +59,4 @@ Save each picture as a **PNG** in `docs/public/screenshots/`, named exactly as i
 | `general-editor-layout.png` | `/general/editor-tour` | The list on the left and the fields of the selected item on the right. |
 | `general-project-import.png` | `/general/template` | Importing the template project in the Godot Project Manager. |
 | `general-main-menu.png` | `/general/template` | The main menu of the demo. |
-| `general-demo-world.png` | `/general/template` | The demo world: target dummies, vendors, NPCs and quests. |
+| `general-demo-world.png` | `/general/template` | The demo world: a target dummy and an enemy by the river. |

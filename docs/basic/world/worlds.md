@@ -2,7 +2,7 @@
 
 **World > Worlds** lists every world of the game and edits the record of the selected one. The scene itself (the terrain, the models, the objects) is edited in the 3D viewport; this editor is for everything *about* the world.
 
-The demo has three: *Test Dungeon*, *Test World* and *Tutorial*.
+The demo has three: *Test World*, *Terrain Demo* and *Mount Test Ground*.
 
 ## The list
 

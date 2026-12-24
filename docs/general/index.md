@@ -16,10 +16,10 @@ Everything you author is saved as ordinary Godot resource files in your project,
 
 | | Template project | Add the addon to your project |
 |---|---|---|
-| **What it is** | A ready-made Godot project with the addon enabled and a demo world to play in: target dummies, vendors, NPCs to talk to and fight, interactables and quests | Just the addon folder, which you copy into a project of your own |
+| **What it is** | A ready-made Godot project with the addon enabled and a small demo world to play in: a target dummy, an enemy, a house and a river | Just the addon folder, which you copy into a project of your own |
 | **Setup** | None. Open it and press play | Copy a folder and enable a plugin |
 | **You get** | A working game to play, explore and edit | An empty toolkit: you build every part yourself |
-| **Best for** | Learning, and building on the demo | Starting a game from scratch, or adding the toolkit to an existing project |
+| **Best for** | Learning, with the tutorials, and building on the demo | Starting a game from scratch, or adding the toolkit to an existing project |
 | **Guide** | [Using the template project](/general/template) | [Adding the addon to your project](/general/adding-the-addon) |
 
 Not sure? Start with the template. Play the demo for a few minutes, open the editor tab, and look at how the pieces you just played are built.
