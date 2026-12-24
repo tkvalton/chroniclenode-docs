@@ -29,6 +29,8 @@ MoveToPointEffect - Base class for point-based movement effects Handles target p
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
 | `void` | [apply_movement_to_point](#method-apply-movement-to-point)( `_effect_instance: EffectInstance, _entity: Entity, _target_position: Vector3` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
+| `Variant` | [get_event_place](#method-get-event-place)( `effect_instance: EffectInstance` ) |
+| `Dictionary` | [get_event_details](#method-get-event-details)( `effect_instance: EffectInstance` ) |
 | `void` | [prepare_shown](#method-prepare-shown)( `effect_instance: EffectInstance` ) |
 | `void` | [show_look](#method-show-look)( `effect_instance: EffectInstance` ) |
 | `void` | [end_look](#method-end-look)( `effect_instance: EffectInstance` ) |
@@ -94,6 +96,14 @@ Virtual method for child classes to implement their movement logic
 ### void on_apply_finished( effect_instance: EffectInstance ) {#method-on-apply-finished}
 
 Called when the effect ends: takes back what it did.
+
+### Variant get_event_place( effect_instance: EffectInstance ) {#method-get-event-place}
+
+Where its mover is: at the point when it arrived, on the way when it was cut short
+
+### Dictionary get_event_details( effect_instance: EffectInstance ) {#method-get-event-details}
+
+`to`: the point it goes to
 
 ### void prepare_shown( effect_instance: EffectInstance ) {#method-prepare-shown}
 

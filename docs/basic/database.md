@@ -6,7 +6,7 @@ You never open the database itself. The editors read and write it for you.
 ## A resource is a file
 
 Each thing you create is one file in the `src/data` folder of your project. An effect is a file in `src/data/effects/`, an NPC a file in `src/data/npc/`, a quest a file in `src/data/quests/`, and so on. The file is a normal Godot resource (`.tres`), so it works with version control, the file system dock and every Godot tool.
-A change in an editor is saved to its file straight away. In the ability and effect editors, **Ctrl+Z** undoes a change and you can redo it (Godot's own undo). It does not take away a new effect file that the change made.
+A change in an editor is saved to its file straight away. In the editors, **Ctrl+Z** undoes a change and you can redo it (Godot's own undo); the **Settings**, **Gameplay**, **Terrain** and **Character Creation** tabs of Game Settings have no undo. A change that somebody else wrote to the file since is not undone over. Undoing a change of a [template](/basic/entities/templates) takes its users back with it. It does not take away a new file (an effect, say) that the change made.
 
 | You make | It is saved in |
 |---|---|

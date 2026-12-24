@@ -30,6 +30,7 @@ Runtime instance of an ability that references an AbilityDefinition for configur
 | `Variant` | [delayed_application_target](#var-delayed-application-target) | `null` |
 | `bool` | [effects_pending](#var-effects-pending) | `false` |
 | `AbilityRun` | [step_run](#var-step-run) | `null` |
+| `AbilityRun` | [effect_watch](#var-effect-watch) | `null` |
 | `GameHost.SystemHub` | [game_hub](#var-game-hub) |  |
 | `Dictionary` | [last_cost_paid](#var-last-cost-paid) | `{}` |
 | `float` | [use_charge_fraction](#var-use-charge-fraction) | `1.0` |
@@ -327,6 +328,10 @@ True from the end of the use strategy until the delayed effects have been applie
 ### AbilityRun step_run = null {#var-step-run}
 
 The run of the ability's steps while it runs (AbilityRun): the ability is busy until it ends. Not saved
+
+### AbilityRun effect_watch = null {#var-effect-watch}
+
+The run that is told of the effects that start now, when its steps ask what they did
 
 ### GameHost.SystemHub game_hub {#var-game-hub}
 

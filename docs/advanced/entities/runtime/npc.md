@@ -52,7 +52,6 @@ Runtime Mode:
 | `void` | [initialize_entity](#method-initialize-entity)( `system_hub: GameHost.SystemHub` ) |
 | `void` | [setup_mount_crew](#method-setup-mount-crew)() |
 | `void` | [set_event_interaction](#method-set-event-interaction)( `given: Interaction` ) |
-| `void` | [entity_death](#method-entity-death)( `announce: bool = true` ) |
 | `void` | [show_death](#method-show-death)() |
 | `void` | [show_life](#method-show-life)() |
 | `void` | [show_corpse_gone](#method-show-corpse-gone)() |
@@ -162,10 +161,6 @@ Puts an AI crew on this NPC when its Mount interaction has seats with an AI that
 ### void set_event_interaction( given: Interaction ) {#method-set-event-interaction}
 
 Gives the NPC the interaction of an event in place of the one it has (its own copy, which knows its NPC). A save keeps it
-
-### void entity_death( announce: bool = true ) {#method-entity-death}
-
-Kills the NPC: the death, the loot, the experience, and the timers of the respawn and the despawn.
 
 ### void show_death() {#method-show-death}
 

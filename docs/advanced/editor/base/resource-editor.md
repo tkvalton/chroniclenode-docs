@@ -87,7 +87,7 @@ A form inside another editor: no list of files of its own, what it shows is chos
 
 ### ResourceHistory history = null {#var-history}
 
-Godot's undo for what this editor changes: null for an editor that has none. One that has sets it up with _enable_undo
+Godot's undo for what this editor changes: every save of the open resource is a step. An editor that writes the open resource itself (not through _on_resource_modified) calls history.changed after it
 
 ### WarningsStrip warnings_strip = null {#var-warnings-strip}
 

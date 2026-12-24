@@ -129,6 +129,32 @@ export const groups = [
     ]
   },
   {
+    "text": "Ability steps",
+    "slug": "steps",
+    "classes": [
+      {
+        "name": "AbilityStep",
+        "base": "Resource",
+        "file": "data_classes/abilities/steps/ability_step.gd"
+      },
+      {
+        "name": "ApplyAbilityStep",
+        "base": "AbilityStep",
+        "file": "data_classes/abilities/steps/apply_ability_step.gd"
+      },
+      {
+        "name": "ShowAbilityStep",
+        "base": "AbilityStep",
+        "file": "data_classes/abilities/steps/show_ability_step.gd"
+      },
+      {
+        "name": "WaitAbilityStep",
+        "base": "AbilityStep",
+        "file": "data_classes/abilities/steps/wait_ability_step.gd"
+      }
+    ]
+  },
+  {
     "text": "Effects: base classes",
     "slug": "effects-base",
     "classes": [

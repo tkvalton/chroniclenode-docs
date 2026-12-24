@@ -26,6 +26,8 @@
 | `void` | [stacks_changed](#method-stacks-changed)( `effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int` ) |
 | `void` | [on_stack_reapply](#method-on-stack-reapply)( `effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
+| `Dictionary` | [get_spent](#method-get-spent)( `effect_instance: EffectInstance` ) |
+| `void` | [set_spent](#method-set-spent)( `effect_instance: EffectInstance, spent: Dictionary` ) |
 | `String` | [get_effect_description](#method-get-effect-description)() |
 | `String` | [get_editor_description](#method-get-editor-description)() |
 
@@ -99,6 +101,14 @@ Stacks that leave take their share of the pool along (Add To Value)
 ### void on_apply_finished( effect_instance: EffectInstance ) {#method-on-apply-finished}
 
 Called when the effect ends: takes back what it did.
+
+### Dictionary get_spent( effect_instance: EffectInstance ) {#method-get-spent}
+
+How much of the shield is gone, for worn gear (GearGifts). Of a pool that was there before only its own part counts
+
+### void set_spent( effect_instance: EffectInstance, spent: Dictionary ) {#method-set-spent}
+
+The effect, just started, goes on with this used of it (`get_spent`) *(from [Effect](/advanced/abilities-and-effects/effects-base/effect))*
 
 ### String get_effect_description() {#method-get-effect-description}
 

@@ -93,6 +93,10 @@ The options of failure handling: skip to next, retry task, restart schedule, abo
 - **RESTART_SCHEDULE** = `2` - Restart from beginning of schedule
 - **ABORT_SCHEDULE** = `3` - Stop schedule execution
 
+## Constants
+
+- `float` **FAILED_ROUND_SECONDS** = `1.0`
+
 ## Property descriptions
 
 ### String schedule_name = "Default Schedule" {#prop-schedule-name}

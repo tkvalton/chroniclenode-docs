@@ -66,6 +66,7 @@ Complete combat orchestration system that handles damage calculations, effect po
 | `int` | [clear_world_effects_by_originator](#method-clear-world-effects-by-originator)( `originator: Entity` ) |
 | `void` | [clear_world_effects](#method-clear-world-effects)() |
 | `DamageResult` | [apply_damage](#method-apply-damage)( `attacker: Variant, target: Variant, raw_damage: float, damage_type: int, effect_instance: EffectInstance, can_be_avoided: bool = true, chain_depth: int = 0, named: String = ""` ) |
+| `bool` | [is_being_hit](#method-is-being-hit)( `target: Variant` ) |
 | `void` | [announce_miss](#method-announce-miss)( `attacker: Entity, target: Entity, effect_instance: EffectInstance` ) |
 | `DamageResult` | [run_damage_done](#method-run-damage-done)( `attacker: Variant, raw_damage: float, damage_type: int, effect_instance: EffectInstance = null` ) |
 | `bool` | [shows_only](#method-shows-only)() |
@@ -73,6 +74,7 @@ Complete combat orchestration system that handles damage calculations, effect po
 | `void` | [show_healing](#method-show-healing)( `result: HealingResult` ) |
 | `EffectInstance` | [show_effect](#method-show-effect)( `effect: Effect, originator: Variant, target: Variant, run_id: int = 0, stacks: int = 1, time_left: float = -1.0, crit: bool = false` ) |
 | `bool` | [hide_effect](#method-hide-effect)( `run_id: int, on: Variant = null, reason: EffectInstance.EndReason = EffectInstance.EndReason.REMOVED` ) |
+| `EffectInstance` | [confirm_effect](#method-confirm-effect)( `guess_id: int, run_id: int, on: Variant = null` ) |
 | `HealingResult` | [apply_healing](#method-apply-healing)( `healer_entity: Variant, target_entity: Variant, raw_healing: float, effect_instance: EffectInstance, chain_depth: int = 0, only_pool_id: int = 0` ) |
 | `HealingResult` | [run_healing_done](#method-run-healing-done)( `healer: Variant, raw_healing: float, effect_instance: EffectInstance = null` ) |
 | `int` | [cleanup_invalid_encounters](#method-cleanup-invalid-encounters)() |
@@ -107,6 +109,23 @@ Emitted when a hit has been fully resolved, with the typed result (also emitted 
 ### healing_pipeline_completed( result: HealingResult ) {#signal-healing-pipeline-completed}
 
 Emitted when a heal has been fully resolved, with the typed result (also emitted on both entities)
+
+### effect_event( kind: EffectEvent, instance: EffectInstance, data: Dictionary ) {#signal-effect-event}
+
+The one outlet for what effects do: every effect tells it, instant or lasting, on a unit or in the world. `kind` is an EffectEvent, `data` a copy that may be kept (the instance is used again after its end). Always in `data`: `run` (its id), `root` (the id of the effect that began it all, the same for a projectile and the burn it leaves), `parent`, `owner` (its ability or item), `originator`, `target`, `aimed_at`, `stacks`, `time_left` (INF: until it is taken off), `place` (where it is now, null when it is nowhere), `loading` (put back by a load). `aimed`: the way the person aimed. With ENDED: `reason` (EffectInstance.EndReason), `finished` (it came to its end; false: it was cut short), `place` (where it ended), `hits` (the units it hit, each once) and `hit_places`. The kinds of effect add their own, see Effect.get_event_details. To know what is on a unit now, use WorldEvents.effect_gained and effect_lost: this one may tell a start before the effect is on the unit's list. Told only where the rules of the effect are: an effect that is only shown here (show_effect) tells nothing. A listener that starts or ends effects does it deferred
+
+## Enumerations
+
+### enum EffectEvent {#enum-effectevent}
+
+What effect_event tells about an effect
+
+- **STARTED** = `0` - it runs (an instant one too)
+- **CHANGED** = `1` - other stacks, or its time began again; with `joined` and `joined_root` when another application went into it
+- **TICKED** = `2` - a tick is next
+- **HIT** = `3` - a composite effect (a projectile, an area, a chain, a jump ...) reached `hit`, a unit or a place: its children are applied there next
+- **ENDED** = `4` - it is over; every STARTED has one
+- **REFUSED** = `5` - it did not start: `why` (a miss, an immunity, a requirement ...)
 
 ## Constants
 
@@ -320,6 +339,10 @@ Remove all world effects (useful for scene transitions)
 
 Resolves one hit from start to finish and returns the DamageResult every consumer reads. Phase 1: the attacker's calculation (crits, attack power ...) fills `done`. Phase 2: the target completes the result (redirection, immunity, dodge / block / armor, shields, health, death). A script error inside the target's processing returns null from `take_damage`; it is turned into a FAILED result here, so a crash can never be mistaken for a hit. `chain_depth` is 0 for a normal hit and result.next_chain_depth() for damage caused by reacting to a hit (damage reflection, reactive damage). `named`: what the hit is called when no effect did it (a fall).
 
+### bool is_being_hit( target: Variant ) {#method-is-being-hit}
+
+Is a hit on this unit or object being resolved right now? What dies of it waits until the hit is told, so everyone hears the hit first and the death after it (Entity.entity_death, InteractableObject)
+
 ### void announce_miss( attacker: Entity, target: Entity, effect_instance: EffectInstance ) {#method-announce-miss}
 
 Tells everyone that an attack missed (the outcome of a failed hit roll)
@@ -347,6 +370,10 @@ Shows an effect another machine started: its VFX, its sound, its icon and its ti
 ### bool hide_effect( run_id: int, on: Variant = null, reason: EffectInstance.EndReason = EffectInstance.EndReason.REMOVED ) {#method-hide-effect}
 
 Ends an effect that show_effect shows, by its run id: its look goes, and it does nothing else. `on` is the unit it is on (null: an effect of the world)
+
+### EffectInstance confirm_effect( guess_id: int, run_id: int, on: Variant = null ) {#method-confirm-effect}
+
+The machine with the rules says which id an effect has that was shown here on a guess (an id below 0: show_effect without one). It goes on under that id. When that one is shown already, the guess goes. Returns the effect that is shown now, null when the guess is gone
 
 ### HealingResult apply_healing( healer_entity: Variant, target_entity: Variant, raw_healing: float, effect_instance: EffectInstance, chain_depth: int = 0, only_pool_id: int = 0 ) {#method-apply-healing}
 

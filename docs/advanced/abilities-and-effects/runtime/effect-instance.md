@@ -12,6 +12,7 @@ Lightweight runtime instance of an effect that references an EffectDefinition fo
 |---|---|---|
 | `Effect` | [definition](#var-definition) |  |
 | `int` | [run_id](#var-run-id) | `0` |
+| `int` | [root_run_id](#var-root-run-id) | `0` |
 | `bool` | [hit_was_crit](#var-hit-was-crit) | `false` |
 | `Variant` | [originator](#var-originator) |  |
 | `Variant` | [target](#var-target) |  |
@@ -42,6 +43,11 @@ Lightweight runtime instance of an effect that references an EffectDefinition fo
 | `float` | [hit_multiplier](#var-hit-multiplier) | `1.0` |
 | `int` | [hit_outcome](#var-hit-outcome) | `0` |
 | `Dictionary` | [stack_sources](#var-stack-sources) | `{}` |
+| `Dictionary` | [givers](#var-givers) | `{}` |
+| `int` | [loose_stacks](#var-loose-stacks) | `0` |
+| `Dictionary` | [giver](#var-giver) | `{}` |
+| `EffectInstance` | [joined](#var-joined) | `null` |
+| `Dictionary` | [spent_before_joining](#var-spent-before-joining) | `{}` |
 | `float` | [duration](#var-duration) | `0.0` |
 | `float` | [base_duration](#var-base-duration) | `0.0` |
 | `float` | [time_remaining](#var-time-remaining) | `0.0` |
@@ -66,6 +72,17 @@ Lightweight runtime instance of an effect that references an EffectDefinition fo
 | `void` | [update_duration](#method-update-duration)( `new_duration: float` ) |
 | `bool` | [use_stacks](#method-use-stacks)( `amount: int, reason: EndReason = EndReason.USED_UP` ) |
 | `void` | [remove_effect](#method-remove-effect)( `reason: EndReason = EndReason.REMOVED` ) |
+| `void` | [add_giver](#method-add-giver)( `entry: Dictionary` ) |
+| `bool` | [is_given_by](#method-is-given-by)( `owner: Object` ) |
+| `void` | [leave_giver](#method-leave-giver)( `id: String` ) |
+| `float` | [share_of_giver](#method-share-of-giver)( `owner: Object` ) |
+| `int` | [stacks_spent_of](#method-stacks-spent-of)( `id: String` ) |
+| `void` | [tell](#method-tell)( `kind: CombatManager.EffectEvent, more: Dictionary = {}` ) |
+| `void` | [tell_started](#method-tell-started)() |
+| `void` | [note_hit](#method-note-hit)( `what: Variant` ) |
+| `Array[Node3D]` | [get_hits](#method-get-hits)() |
+| `Array[Vector3]` | [get_hit_places](#method-get-hit-places)() |
+| `Dictionary` | [get_event_data](#method-get-event-data)() |
 | `String` | [end_reason_text](#method-end-reason-text)( `reason: EndReason` ) *static* |
 | `float` | [get_time_remaining](#method-get-time-remaining)() |
 | `bool` | [is_active](#method-is-active)() |
@@ -118,9 +135,16 @@ The options of source type: intrinsic, external, stateful, persistent.
 - **EXTERNAL** = `1`
 - **STATEFUL** = `2`
 
+### enum _Told {#enum--told}
+
+- **NOTHING** = `0`
+- **STARTED** = `1`
+- **OVER** = `2`
+
 ## Constants
 
 - `float` **MIN_DURATION** = `0.1`
+- `int` **MAX_HITS** = `128` - The most units, and the most places, an effect remembers that it hit (the last ones: an aura may run for hours)
 
 ## Variable descriptions
 
@@ -131,6 +155,10 @@ Reference to the immutable effect definition (shared across all instances)
 ### int run_id = 0 {#var-run-id}
 
 The id of this run of the effect: every start gets a new one, while the instance object itself is pooled and used again. It tells apart three copies of the same buff from three casters (EffectsComponent.find_effect_by_run_id): a request to remove one names it, and in a game several players share it is the same on every machine. 0 while the instance waits in the pool
+
+### int root_run_id = 0 {#var-root-run-id}
+
+The run id of the effect that began it all: its own for an effect nobody applied as a child, the one of the outermost parent for a child. It is known also when the parents have ended, so whoever started an effect can follow everything that came of it (CombatManager.effect_event)
 
 ### bool hit_was_crit = false {#var-hit-was-crit}
 
@@ -252,6 +280,26 @@ The outcome of the hit roll this effect took part in (HitRules.Outcome.HIT when 
 
 Who contributed the stacks of a shared effect (originator -&gt; stacks), so losing one source only takes away its own stacks
 
+### Dictionary givers =  {#var-givers}
+
+The worn gear that gives this effect (GearGifts): id -&gt; &#123;"gifts": GearGifts, "key": String, "owner": item, set or armor class, "stacks": int&#125;. Two rings with the same stacking effect are two givers of one instance
+
+### int loose_stacks = 0 {#var-loose-stacks}
+
+The stacks that do not come from worn gear
+
+### Dictionary giver =  {#var-giver}
+
+Set by GearGifts before the start: which gift this is (an entry of `givers`)
+
+### EffectInstance joined = null {#var-joined}
+
+The running effect this one stacked with instead of starting itself, and what was used of it then (only told to GearGifts)
+
+### Dictionary spent_before_joining =  {#var-spent-before-joining}
+
+*No description yet.*
+
 ### float duration = 0.0 {#var-duration}
 
 Effect duration (0 = permanent, -1 = immediate)
@@ -329,6 +377,50 @@ Uses up stacks: what the effect does gets weaker by their share, and its icon is
 ### void remove_effect( reason: EndReason = EndReason.REMOVED ) {#method-remove-effect}
 
 Remove/cancel the effect
+
+### void add_giver( entry: Dictionary ) {#method-add-giver}
+
+Worn gear gives this effect (GearGifts)
+
+### bool is_given_by( owner: Object ) {#method-is-given-by}
+
+Does this item, set bonus or armor class give the effect?
+
+### void leave_giver( id: String ) {#method-leave-giver}
+
+One giver goes with its stacks. The effect goes on with those of the others, and ends when nobody gives it any more
+
+### float share_of_giver( owner: Object ) {#method-share-of-giver}
+
+The share of the effect that is only there because of this owner (0 to 1)
+
+### int stacks_spent_of( id: String ) {#method-stacks-spent-of}
+
+The stacks of this giver that were used up (a proc that costs stacks). Stacks that wear off with the time are not used
+
+### void tell( kind: CombatManager.EffectEvent, more: Dictionary = &#123;&#125; ) {#method-tell}
+
+Tells the outlet something about this effect. `more` goes on top of what is always told (get_event_data). Nothing is told of an effect that is only shown here
+
+### void tell_started() {#method-tell-started}
+
+Tells that the effect started, once: when it runs, or just before the first thing that comes of it (a hit, a child). An effect that found it cannot stay is refused
+
+### void note_hit( what: Variant ) {#method-note-hit}
+
+The effect reached `what` (a unit, or a place): its children are applied there next. Called by CompositeEffect.apply_child_effects_to_target
+
+### Array[Node3D] get_hits() {#method-get-hits}
+
+The units the effect hit so far that are still there, each once. An effect without children hits what it is on
+
+### Array[Vector3] get_hit_places() {#method-get-hit-places}
+
+The places it hit so far (an effect that reaches points: random places of an area, where a projectile struck the world)
+
+### Dictionary get_event_data() {#method-get-event-data}
+
+What is told with every event (see CombatManager.effect_event)
 
 ### String end_reason_text( reason: EndReason ) {#method-end-reason-text}
 

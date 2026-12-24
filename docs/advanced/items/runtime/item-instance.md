@@ -17,6 +17,7 @@ Runtime instance of an item that references an ItemDefinition for configuration 
 | `int` | [stack_size](#var-stack-size) |  |
 | `Dictionary` | [runtime_data](#var-runtime-data) | `{}` |
 | `Array[EffectInstance]` | [active_equipment_effects](#var-active-equipment-effects) | `[]` |
+| `GearGifts` | [gifts](#var-gifts) | `GearGifts.new()` |
 | `bool` | [is_equipped](#var-is-equipped) | `false` |
 | `Entity` | [equipped_to](#var-equipped-to) | `null` |
 | `bool` | [switched_off](#var-switched-off) | `false` |
@@ -90,6 +91,7 @@ Runtime instance of an item that references an ItemDefinition for configuration 
 | `void` | [remove_enchant](#method-remove-enchant)( `effect: Effect = null, cleanup_reason: String = ""` ) |
 | `void` | [remove_current_enchant](#method-remove-current-enchant)( `cleanup_reason: String = ""` ) |
 | `bool` | [runs_for_item](#method-runs-for-item)( `instance: EffectInstance, effect: Effect = null` ) |
+| `bool` | [gives_nothing](#method-gives-nothing)() |
 | `bool` | [has_enchant](#method-has-enchant)() |
 | `Effect` | [get_current_enchant](#method-get-current-enchant)() |
 | `Array[Effect]` | [get_enchant_effects](#method-get-enchant-effects)() |
@@ -185,6 +187,10 @@ Runtime data storage for item-specific information
 ### Array[EffectInstance] active_equipment_effects = [] {#var-active-equipment-effects}
 
 Active effect instances from this equipment (only for ItemDefinitionEquipment)
+
+### GearGifts gifts = GearGifts.new() {#var-gifts}
+
+Starts and takes back the effects the item gives its wearer (its own, its enchants, full sockets; for a gem its effect), and keeps what was used of them while it is off
 
 ### bool is_equipped = false {#var-is-equipped}
 
@@ -458,7 +464,11 @@ Remove every enchant (the single enchant of the old rules)
 
 ### bool runs_for_item( instance: EffectInstance, effect: Effect = null ) {#method-runs-for-item}
 
-Is this effect instance still running for this item? (An instance that was taken off, by a death for one, goes back to the pool and may run for something else)
+Is this effect instance still running for this item, alone or with other givers? (An instance that was taken off, by a death for one, goes back to the pool and may run for something else)
+
+### bool gives_nothing() {#method-gives-nothing}
+
+Does the worn item give nothing now: it is broken, or switched off (`switched_off`)?
 
 ### bool has_enchant() {#method-has-enchant}
 

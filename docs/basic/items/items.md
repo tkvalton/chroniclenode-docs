@@ -74,6 +74,15 @@ The visual side of equipment is the **Equipment mesh** section: the body part an
 
 When a player equips an item it leaves the bag. If a worn item is in the way it is displaced into the bag, and with a full bag the swap still works. An item that does not meet its requirements is refused with a message. A two-handed weapon empties the slots its weapon type blocks.
 
+### What worn gear gives
+
+- **Two items with the same stacking effect** each keep their own part: taking one off takes only its own stacks.
+- **Taking an item off and putting it on again refills nothing.** The item keeps what was used: the cooldown of a proc (time goes on while it is off), what is gone of a shield or a heal absorb, the totals of reflections and redirections, charges, uses and used stacks. A gem takes this along to another item. What is used up stays used up. A save keeps all of it; another copy of the item has its own.
+- **A death makes it fresh:** when the wearer comes back, the gear gives full shields, no cooldowns and what was used up. An effect that ran out by itself also starts fresh.
+- A [broken](/basic/items/durability#a-broken-piece) piece gives nothing.
+
+What the effects started by a gear effect have used (a shield inside a composite) is not kept, nor the state of a chance style.
+
 ### Durability
 
 Used when the project uses [durability](/basic/items/durability).

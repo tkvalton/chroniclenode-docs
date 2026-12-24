@@ -33,6 +33,7 @@ CollisionEffect using pure raycast collision detection for reliability
 | | |
 |---|---|
 | `bool` | [lives_in_world](#method-lives-in-world)() |
+| `Variant` | [get_event_place](#method-get-event-place)( `effect_instance: EffectInstance` ) |
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
 | `void` | [tick](#method-tick)( `effect_instance: EffectInstance` ) |
 | `void` | [stacks_changed](#method-stacks-changed)( `effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int` ) |
@@ -132,6 +133,10 @@ How many seconds between checks of who is in the area.
 ### bool lives_in_world() {#method-lives-in-world}
 
 An area has a place of its own: the world keeps it (Effect.lives_in_world)
+
+### Variant get_event_place( effect_instance: EffectInstance ) {#method-get-event-place}
+
+The middle of the area
 
 ### void specific_effect_logic( effect_instance: EffectInstance ) {#method-specific-effect-logic}
 

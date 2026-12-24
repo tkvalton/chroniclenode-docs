@@ -320,6 +320,7 @@ Entity is the base class for all characters and creatures in the game world. It 
 | `int` | [run_loot_rules](#method-run-loot-rules)( `trigger: LootRule.Trigger, receiver: Entity = null` ) |
 | `bool` | [has_pending_loot](#method-has-pending-loot)() |
 | `void` | [entity_death](#method-entity-death)( `announce: bool = true` ) |
+| `void` | [finish_waiting_death](#method-finish-waiting-death)() |
 | `void` | [show_death](#method-show-death)() |
 | `void` | [show_life](#method-show-life)() |
 | `void` | [resurrect](#method-resurrect)() |
@@ -1861,7 +1862,11 @@ Is there a loot rule of this NPC that rolls the first time its inventory is open
 
 ### void entity_death( announce: bool = true ) {#method-entity-death}
 
-`announce` false puts a saved corpse back (loading): the entity becomes a corpse but nobody is told it died An entity that is only shown here does not die by itself: see show_death
+The order: dying (a death proc may still save it); its fight, its cast and its effects end; when it dies of a hit, that hit is told to the end; then its loot is ready and died is sent. is_dead is true from the start of this, so what a listener of the hit does (a mark on the corpse, a hit-stop) stays `announce` false puts a saved corpse back (loading): the entity becomes a corpse but nobody is told it died An entity that is only shown here does not die by itself: see show_death
+
+### void finish_waiting_death() {#method-finish-waiting-death}
+
+The hit it dies of is told: now its death is (CombatManager.apply_damage)
 
 ### void show_death() {#method-show-death}
 

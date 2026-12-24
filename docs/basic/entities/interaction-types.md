@@ -89,7 +89,7 @@ A destroyed container that still holds something stays **lootable**, like a corp
 
 A switch raises signals your [events](/basic/events-and-quests/events) can react to: a lever that opens a gate.
 
-A **Light** is a switch that lights something: **Light type** (Omni or Spot), color, energy, shadows, the range and attenuation of each type, the spot angle, and an optional VFX while it is on. A coloured light is saved with its color.
+A **Light** is a switch that lights something: **Light type** (Omni or Spot), color, energy, shadows, the range and attenuation of each type, the spot angle, and an optional VFX while it is on, played like any effect: with its tint, scale, place and start animation. Turning the light off ends it with its end animation, and a light that goes away takes it along. A coloured light is saved with its color.
 
 ### Ladder
 
@@ -131,7 +131,7 @@ A teleporter between two places in the same world, like a staircase or a tunnel.
 | Field | What it does |
 |---|---|
 | **Readable title** | The heading of the panel |
-| **Pages** | The text of each page. BBCode works |
+| **Pages** | The text of each page. BBCode works. Add, move, remove and preview them in the interaction window, as for a [readable item](/basic/items/items#readable) |
 | **Background texture** | An image behind the text |
 
 A sign, a book on a lectern, a note on a corpse. Using it opens the reading panel. (An *item* can be a readable too: see [Items](/basic/items/items#readable).)

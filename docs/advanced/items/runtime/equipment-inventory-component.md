@@ -13,6 +13,7 @@ Equipment signals for Entity to connect to Emitted when stat bonuses are applied
 | `Array[EquipmentSlotInstance]` | [slots](#var-slots) | `[]` |
 | `Entity` | [entity_owner](#var-entity-owner) | `null` |
 | `Dictionary` | [active_set_bonus_effects](#var-active-set-bonus-effects) | `{} # Key: SetBonusDefinition, Value: Array[EffectInstance]` |
+| `GearGifts` | [gifts](#var-gifts) | `GearGifts.new()` |
 | `CombatManager` | [combat_manager](#var-combat-manager) |  |
 | `GearRequirements` | [gear_requirements](#var-gear-requirements) | `null` |
 | `Dictionary` | [active_armor_class_effects](#var-active-armor-class-effects) | `{}` |
@@ -94,6 +95,10 @@ Reference to the entity that owns this equipment inventory
 ### Dictionary active_set_bonus_effects =  # Key: SetBonusDefinition, Value: Array[EffectInstance] {#var-active-set-bonus-effects}
 
 Track active set bonus effects for proper removal
+
+### GearGifts gifts = GearGifts.new() {#var-gifts}
+
+Starts and takes back the effects of the set and armor class bonuses, and keeps what was used of them while they are not earned (an item keeps its own: ItemInstance.gifts)
 
 ### CombatManager combat_manager {#var-combat-manager}
 

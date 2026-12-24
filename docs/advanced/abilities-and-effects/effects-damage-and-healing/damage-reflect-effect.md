@@ -23,6 +23,8 @@ DamageReflectEffect reflects a portion of damage taken back to the attacker.
 | | |
 |---|---|
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
+| `Dictionary` | [get_spent](#method-get-spent)( `effect_instance: EffectInstance` ) |
+| `void` | [set_spent](#method-set-spent)( `effect_instance: EffectInstance, spent: Dictionary` ) |
 | `bool` | [holds_state](#method-holds-state)() |
 | `void` | [on_stack_reapply](#method-on-stack-reapply)( `effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
@@ -68,6 +70,14 @@ How many reactions deep a hit may be and still be reflected. 1: a normal hit is 
 ### void specific_effect_logic( effect_instance: EffectInstance ) {#method-specific-effect-logic}
 
 Applies the specific logic for this effect, setting up damage reflection
+
+### Dictionary get_spent( effect_instance: EffectInstance ) {#method-get-spent}
+
+What of it is used, for worn gear that comes off and goes on again (GearGifts)
+
+### void set_spent( effect_instance: EffectInstance, spent: Dictionary ) {#method-set-spent}
+
+The effect, just started, goes on with this used of it (`get_spent`) *(from [Effect](/advanced/abilities-and-effects/effects-base/effect))*
 
 ### bool holds_state() {#method-holds-state}
 

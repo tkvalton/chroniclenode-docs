@@ -11,15 +11,16 @@ The whole ability is one page. On the left is the list of abilities, with a **Fi
 | Row of the outline | What the right side shows |
 |---|---|
 | The ability (its name) | [Basic properties](#basic-properties) and the [**Ability type**](#ability-type) |
-| **How it is used** (active abilities) | School, cooldown, [pool actions](#pool-actions), use strategy, groups and the [settings of its kind](#settings-that-belong-to-one-kind-of-ability) |
-| **Who it hits** (active abilities) | The [targeting strategy](#targeting-and-use-style) |
-| **Requirements** | The [requirements](#requirements), and for an active ability [ammo and reagents](#ammo-and-reagents) and the [hit roll](#hit-roll) |
+| **How it is used** (active abilities) | School, cooldown, [pool actions](#pool-actions), [ammo and reagents](#ammo-and-reagents), use strategy, groups and the [settings of its kind](#settings-that-belong-to-one-kind-of-ability) |
+| **Who it hits** (active abilities) | The [targeting strategy](#targeting-and-use-style) and the [hit roll](#hit-roll) |
+| **Requirements** | The [requirements](#requirements) |
 | **Ranks** | [Ranks](#ranks) |
 | **Effects on use**, **Passive effects** | The [effects](#effects). A combo or power-up ability has its [uses or tiers](#combo) here |
+| **Then, step by step** | The [steps](#then-step-by-step) that follow the effects on use |
 
 The second column says what each row holds (*up to rank 3*, *2 requirements*, *1 effect*), so you can read an ability without opening anything. Warnings of the ability stay above the form.
 
-The buttons above the outline work on the selected row, and a right-click opens the same actions: **Add Effect**, **New Effect...**, **Add Use** or **Add Tier** (combo and power-up abilities), **Duplicate**, **Remove**, **Up** and **Down**.
+The buttons above the outline work on the selected row, and a right-click opens the same actions: **Add Effect**, **New Effect...**, **Add Use** or **Add Tier** (combo and power-up abilities), **Add Step**, **Duplicate**, **Remove**, **Up** and **Down**.
 
 When you change the **Ability type** (or a strategy of the ability), what both types have is kept, and a **Change type** window asks first when filled-in fields would be lost. Right-click an ability in the list to [delete, duplicate or copy its path](/basic/database#delete-duplicate-and-copy-the-path).
 
@@ -37,6 +38,8 @@ When you change the **Ability type** (or a strategy of the ability), what both t
 | **Stance (switched on and off)** | A toggle that raises a stat of yours while it is on. Stances made from this switch each other off |
 | **Stacking debuff with a burst** | Each use adds a stack of a wound that bleeds; the fifth stack is consumed in a burst of damage |
 | **Summon** | A cast that calls a companion to fight beside you for 30 seconds |
+| **Leap, then slam** | Step by step: you leap to a place, and when you land everything hostile within 4 metres is damaged |
+| **Bolt, then burst** | Step by step: a bolt flies at the enemy; a second after it lands, the place bursts and damages everything hostile there |
 
 You can [add recipes of your own](/advanced/abilities-and-effects/#recipes-for-new-abilities) to the list.
 
@@ -156,6 +159,41 @@ Each row says what its effect is in a line (*120 Fire*, *5 m, enemies*), with a 
 - A [shared effect](/basic/abilities-and-effects/effects#shared-effects) says how many things use it. A change changes it for all of them; **Make a Copy for This Ability** gives this place an effect of its own.
 - **Open in Effect Editor** opens the effect alone.
 - **Remove** takes the effect off this list. The effect itself stays in the Effects list.
+
+## Then, step by step
+
+An active ability can have **steps** that run one after another: *leap, wait until you land, slam where you landed*. The effects on use happen at once; the steps follow. A [combo](#combo) is several presses of the button, steps are what one press does. Toggles, passive, combo and power-up abilities have no steps.
+
+**Add Step** adds one (**Apply**, **Wait** or **Show**). Each step is a row of the outline, read as a sentence, with its form on the right; **Duplicate**, **Remove**, **Up** and **Down** work on it.
+
+| Step | What it does | Fields |
+|---|---|---|
+| **Apply** | Applies effects, added under the step as under **Effects on use** | **Apply to** |
+| **Wait** | Holds the list | **Until**, **Seconds** or **Longest**, **Caster** |
+| **Show** | An animation of the caster, a sound, a visual, a warning on the ground. It does not hold the list | **Where**, **Animation**, **Sound**, **Visual**, **Warning**, **Seconds** (how long the visual and warning stay; `0`: as long as they last by themselves) |
+
+**Apply to** and **Where** choose: the ability's target, myself, what a step hit, the place where a step ended, the place where the target is now, the place where I am, or where the target was at the use. For the two that ask a step, **Of** names it: an earlier step with effects, or the use itself.
+
+- **What a step hit:** one effect for each unit (40 at the most). Nobody hit: the step is skipped, so this is also "only if it hit".
+- **The place where a step ended** is always a place, also after a miss (where the projectile stopped) or a jump cut short.
+
+| Wait field | What it does | Default |
+|---|---|---|
+| **Until** | **Seconds**, or **Step Before Done**: until all that came of the step before is over (its projectile hit or ran out, its jump or charge arrived, its timed effects ended) | Seconds |
+| **Seconds** | How long, in the caster's own time | `1` |
+| **Longest** | With **Step Before Done**: the list goes on after this long whatever happens. An effect that never ends by itself holds it this long | `10` |
+| **Caster** | **Free**: does what it likes. **Stands**: held still, uses nothing else. **Moving Ends**: uses nothing else, and moving stops the list | Free |
+
+Every step also has **Only if** (conditions, **Asked about** the ability's target or the caster) and **Otherwise**: *Skip this step*, *Stop here* or *Go on from a later step*. Jumps go forward only. Moving or removing steps keeps the references right; one that points to a removed step counts as skip, and the ability shows a warning.
+
+**When the list runs:**
+
+- It begins with the effects on use for an instant ability, when the cast succeeds for a cast, and after the channel has run to its end for a channel. An interrupted or cancelled cast or channel starts none.
+- The ability is busy until the list ends. Cost and cooldown are as for any ability, and nothing is refunded.
+- The list stops when the caster dies, changes world or loses the ability; while the caster stands (**Stands**, **Moving Ends**), also on a stun, a silence or an interrupt. What has begun stays: a projectile flies on, a jump lands.
+- A save does not keep a running list. At most 32 steps run.
+
+NPCs use abilities with steps like any other.
 
 ## Settings that belong to one kind of ability
 

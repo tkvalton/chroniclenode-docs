@@ -21,6 +21,8 @@ An instant shot: a line from the muzzle of the originator towards the target (an
 | | |
 |---|---|
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
+| `Variant` | [get_event_place](#method-get-event-place)( `effect_instance: EffectInstance` ) |
+| `Dictionary` | [get_event_details](#method-get-event-details)( `effect_instance: EffectInstance` ) |
 | `String` | [get_effect_description](#method-get-effect-description)() |
 | `String` | [get_editor_description](#method-get-editor-description)() |
 | `bool` | [is_one_off_application](#method-is-one-off-application)() |
@@ -65,6 +67,14 @@ Where the line starts on the originator
 ### void specific_effect_logic( effect_instance: EffectInstance ) {#method-specific-effect-logic}
 
 What the effect does to its target when it is applied.
+
+### Variant get_event_place( effect_instance: EffectInstance ) {#method-get-event-place}
+
+Where the line ended: at the last thing it met, or at the end of its range (its user before it is shot)
+
+### Dictionary get_event_details( effect_instance: EffectInstance ) {#method-get-event-details}
+
+`from`: the muzzle
 
 ### String get_effect_description() {#method-get-effect-description}
 

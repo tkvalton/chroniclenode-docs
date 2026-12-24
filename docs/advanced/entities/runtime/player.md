@@ -116,7 +116,6 @@ Key features:
 | `void` | [interact](#method-interact)() |
 | `DroppedItem` | [drop_from_bag](#method-drop-from-bag)( `item: ItemInstance, quantity: int = -1` ) |
 | `DroppedItem` | [drop_item_instance](#method-drop-item-instance)( `piece: ItemInstance` ) |
-| `void` | [entity_death](#method-entity-death)( `announce: bool = true` ) |
 | `Dictionary` | [to_save_data](#method-to-save-data)() |
 | `void` | [from_save_data](#method-from-save-data)( `save_data: Dictionary, system_hub: GameHost.SystemHub` ) |
 
@@ -500,10 +499,6 @@ Drops an item of the bag (or part of its stack) on the ground in front of the ch
 ### DroppedItem drop_item_instance( piece: ItemInstance ) {#method-drop-item-instance}
 
 Drops an item that is already out of the bag (dragged out of it, or taken off) on the ground in front of the character
-
-### void entity_death( announce: bool = true ) {#method-entity-death}
-
-A player that dies loses items when the Gameplay Config says so
 
 ### Dictionary to_save_data() {#method-to-save-data}
 

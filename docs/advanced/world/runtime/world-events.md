@@ -57,11 +57,11 @@ A heal was resolved (see HealingResult)
 
 ### effect_gained( unit: Variant, effect: EffectInstance ) {#signal-effect-gained}
 
-A unit or an object with effects gained an effect. Only a new effect: not for another stack or a refreshed duration, and not for one that a load puts back
+A unit or an object with effects gained an effect. Only a new effect: not for another stack or a refreshed duration, and not for one that a load puts back. The effect is on the unit's list now. For what an effect does (its hits, places and ticks, instant effects, effects of the world) use CombatManager.effect_event
 
 ### effect_lost( unit: Variant, effect: EffectInstance ) {#signal-effect-lost}
 
-An effect on a unit or an object ended or was removed. Not when the unit itself leaves the world
+An effect on a unit or an object ended or was removed. Not when the unit itself leaves the world. (what it did, and why and where it ended: CombatManager.effect_event)
 
 ### combat_changed( unit: Entity, in_combat: bool ) {#signal-combat-changed}
 

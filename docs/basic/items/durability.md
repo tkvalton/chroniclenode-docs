@@ -43,7 +43,7 @@ A piece that reaches 0 durability is **broken**, the wearer is told, and what *B
 | **Unequip** | It is taken off into the bag (still broken; with no room in the bag it stays on, giving nothing) |
 | **Destroy** | It is gone |
 
-A broken piece still counts for [set bonuses and armor class bonuses](/basic/equipment-definitions/set-bonus): they count what is worn, not what works.
+A broken piece gives nothing at all: its enchants, its basic attack and its use included, and it does not count for [set bonuses and armor class bonuses](/basic/equipment-definitions/set-bonus). A repair gives everything back.
 
 ## Repairing
 

@@ -36,6 +36,8 @@ Key features:
 ## Constants
 
 - `float` **COMPANION_TELEPORT_DISTANCE** = `40.0` - A companion this far from its leader (a loading, a teleport, a fall) is put next to it
+- `float` **RUN_FROM** = `4.0` - A companion starts to run this far behind its distance, and walks again when it is this near it
+- `float` **RUN_UNTIL** = `1.0`
 
 ## Variable descriptions
 

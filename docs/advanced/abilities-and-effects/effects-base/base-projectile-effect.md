@@ -26,6 +26,8 @@ Base class for all projectile effects Handles shared functionality like spawn po
 | `bool` | [lives_in_world](#method-lives-in-world)() |
 | `void` | [process_before_start](#method-process-before-start)( `effect_instance: EffectInstance` ) |
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
+| `Variant` | [get_event_place](#method-get-event-place)( `effect_instance: EffectInstance` ) |
+| `Dictionary` | [get_event_details](#method-get-event-details)( `effect_instance: EffectInstance` ) |
 | `BaseProjectileInstance` | [get_projectile_instance](#method-get-projectile-instance)( `effect_instance: EffectInstance` ) |
 | `bool` | [is_projectile_in_flight](#method-is-projectile-in-flight)( `effect_instance: EffectInstance` ) |
 | `Array[Entity]` | [get_affected_entities](#method-get-affected-entities)( `effect_instance: EffectInstance` ) |
@@ -89,6 +91,14 @@ Override duration setup to act as persistent effects
 ### void specific_effect_logic( effect_instance: EffectInstance ) {#method-specific-effect-logic}
 
 Apply the projectile effect logic
+
+### Variant get_event_place( effect_instance: EffectInstance ) {#method-get-event-place}
+
+Where the projectile is, or ended: at what stopped it, or where its time ran out
+
+### Dictionary get_event_details( effect_instance: EffectInstance ) {#method-get-event-details}
+
+`from`: where it was launched. While it flies: `speed`, and `curve` for a curved one, the turn of its curve round its line (radians), which may have been rolled
 
 ### BaseProjectileInstance get_projectile_instance( effect_instance: EffectInstance ) {#method-get-projectile-instance}
 

@@ -10,9 +10,11 @@ Item Readable Editor - handles ItemDefinitionReadable specific properties For it
 
 | | | |
 |---|---|---|
+| `PagesEditor` | [pages_editor](#var-pages-editor) |  |
+| `Array[Dictionary]` | [page_controls](#var-page-controls) |  |
+| `Button` | [add_page_button](#var-add-page-button) |  |
 | `ItemDefinitionReadable` | [current_item](#var-current-item) |  |
 | `bool` | [is_loading](#var-is-loading) | `false` |
-| `Array[Dictionary]` | [page_controls](#var-page-controls) | `[]` |
 
 ## Methods
 
@@ -32,15 +34,23 @@ Item Readable Editor - handles ItemDefinitionReadable specific properties For it
 
 ## Variable descriptions
 
+### PagesEditor pages_editor {#var-pages-editor}
+
+The pages, the editor a readable interaction has too
+
+### Array[Dictionary] page_controls {#var-page-controls}
+
+*No description yet.*
+
+### Button add_page_button {#var-add-page-button}
+
+*No description yet.*
+
 ### ItemDefinitionReadable current_item {#var-current-item}
 
 *No description yet.*
 
 ### bool is_loading = false {#var-is-loading}
-
-*No description yet.*
-
-### Array[Dictionary] page_controls = [] {#var-page-controls}
 
 *No description yet.*
 

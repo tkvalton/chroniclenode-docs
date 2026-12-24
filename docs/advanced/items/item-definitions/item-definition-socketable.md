@@ -21,7 +21,7 @@ Socketable items that can be inserted into socket slots on equipment to provide 
 | `bool` | [execute_use](#method-execute-use)( `user: Entity, item_instance: ItemInstance` ) |
 | `String` | [get_use_action_name](#method-get-use-action-name)( `_item_instance: ItemInstance` ) |
 | `bool` | [is_allowed_in_socket](#method-is-allowed-in-socket)( `socket_defintion: SocketDefinition` ) |
-| `EffectInstance` | [apply_socket_effect](#method-apply-socket-effect)( `item_instance: ItemInstance, socket_owner: Entity` ) |
+| `EffectInstance` | [apply_socket_effect](#method-apply-socket-effect)( `item_instance: ItemInstance, socket_owner: Entity, gem: ItemInstance` ) |
 
 ## Property descriptions
 
@@ -51,7 +51,7 @@ Get display name for socketable action (though they can't be used)
 
 Check if this socketable can be inserted into a specific socket type
 
-### EffectInstance apply_socket_effect( item_instance: ItemInstance, socket_owner: Entity ) {#method-apply-socket-effect}
+### EffectInstance apply_socket_effect( item_instance: ItemInstance, socket_owner: Entity, gem: ItemInstance ) {#method-apply-socket-effect}
 
 Apply socket effect and return the effect instance for tracking
 

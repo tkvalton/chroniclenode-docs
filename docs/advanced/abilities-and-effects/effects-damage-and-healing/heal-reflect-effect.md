@@ -21,6 +21,8 @@ HealReflectEffect passes a share of the healing its bearer receives on to someon
 | | |
 |---|---|
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
+| `Dictionary` | [get_spent](#method-get-spent)( `effect_instance: EffectInstance` ) |
+| `void` | [set_spent](#method-set-spent)( `effect_instance: EffectInstance, spent: Dictionary` ) |
 | `bool` | [holds_state](#method-holds-state)() |
 | `void` | [on_stack_reapply](#method-on-stack-reapply)( `effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
@@ -65,6 +67,14 @@ How many reactions deep a heal may be and still be reflected. 1: a normal heal i
 ### void specific_effect_logic( effect_instance: EffectInstance ) {#method-specific-effect-logic}
 
 What the effect does to its target when it is applied.
+
+### Dictionary get_spent( effect_instance: EffectInstance ) {#method-get-spent}
+
+What of it is used, for worn gear that comes off and goes on again (GearGifts)
+
+### void set_spent( effect_instance: EffectInstance, spent: Dictionary ) {#method-set-spent}
+
+The effect, just started, goes on with this used of it (`get_spent`) *(from [Effect](/advanced/abilities-and-effects/effects-base/effect))*
 
 ### bool holds_state() {#method-holds-state}
 

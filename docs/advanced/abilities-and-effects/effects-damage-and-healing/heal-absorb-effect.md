@@ -23,6 +23,8 @@ It is the opposite of a shield (a shield soaks damage). Use it for a curse that 
 | `void` | [restore_after_load](#method-restore-after-load)( `effect_instance: EffectInstance` ) |
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
 | `void` | [on_stack_reapply](#method-on-stack-reapply)( `effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int` ) |
+| `Dictionary` | [get_spent](#method-get-spent)( `effect_instance: EffectInstance` ) |
+| `void` | [set_spent](#method-set-spent)( `effect_instance: EffectInstance, spent: Dictionary` ) |
 | `bool` | [holds_state](#method-holds-state)() |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
 | `String` | [get_effect_description](#method-get-effect-description)() |
@@ -49,6 +51,14 @@ What the effect does to its target when it is applied.
 ### void on_stack_reapply( effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int ) {#method-on-stack-reapply}
 
 Another application fills it up again (one absorb, as large as its stacks make it)
+
+### Dictionary get_spent( effect_instance: EffectInstance ) {#method-get-spent}
+
+What of it is used, for worn gear that comes off and goes on again (GearGifts)
+
+### void set_spent( effect_instance: EffectInstance, spent: Dictionary ) {#method-set-spent}
+
+The effect, just started, goes on with this used of it (`get_spent`) *(from [Effect](/advanced/abilities-and-effects/effects-base/effect))*
 
 ### bool holds_state() {#method-holds-state}
 

@@ -56,6 +56,7 @@ Unified interactable object class - uses InteractableDefinition + Interactions A
 | `void` | [initialize_interactable](#method-initialize-interactable)( `system_hub: GameHost.SystemHub` ) |
 | `void` | [show_interact_prompt](#method-show-interact-prompt)() |
 | `void` | [hide_interact_prompt](#method-hide-interact-prompt)() |
+| `void` | [finish_waiting_death](#method-finish-waiting-death)() |
 | `bool` | [is_shown_only](#method-is-shown-only)() |
 | `void` | [handle_destruction](#method-handle-destruction)() |
 | `bool` | [is_destroyed](#method-is-destroyed)() |
@@ -337,6 +338,10 @@ Shows the prompt above the object (only to a player who can use it).
 ### void hide_interact_prompt() {#method-hide-interact-prompt}
 
 Hides the prompt above the object.
+
+### void finish_waiting_death() {#method-finish-waiting-death}
+
+That hit is told: now it is destroyed (CombatManager.apply_damage)
 
 ### bool is_shown_only() {#method-is-shown-only}
 

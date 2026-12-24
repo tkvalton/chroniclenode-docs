@@ -18,8 +18,9 @@ Undo for a resource editor, through Godot's own undo. The editors write straight
 | | |
 |---|---|
 | `void` | [track](#method-track)( `resource: Resource` ) |
+| `void` | [before_save](#method-before-save)( `resource: Resource` ) |
 | `void` | [changed](#method-changed)( `resource: Resource` ) |
-| `void` | [apply](#method-apply)( `resource: Resource, state: Resource` ) |
+| `void` | [apply](#method-apply)( `resource: Resource, state: Resource, generation: int` ) |
 
 ## Variable descriptions
 
@@ -37,11 +38,15 @@ Shows a resource again after a step was taken back or done anew: (resource) -&gt
 
 The resource that is open now, as it is
 
+### void before_save( resource: Resource ) {#method-before-save}
+
+Called before a save. A file that somebody else wrote since it was read holds newer work: the save that follows makes no step, and the steps before it are not taken back any more
+
 ### void changed( resource: Resource ) {#method-changed}
 
 Called after a save: what changed since the last time is one step
 
-### void apply( resource: Resource, state: Resource ) {#method-apply}
+### void apply( resource: Resource, state: Resource, generation: int ) {#method-apply}
 
-Puts the resource back as `state` has it, saves it and shows it. Nothing happens when its file is gone, or holds another object by now (a change of type)
+Puts the resource back as `state` has it, saves it and shows it. Nothing happens when its file is gone, holds another object by now (a change of type), or was written by somebody else since (newer work stays)
 

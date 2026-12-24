@@ -30,7 +30,6 @@ Pet represents a summoned creature or Player controlled by an AI. It extends the
 | `void` | [initialize_entity](#method-initialize-entity)( `system_hub: GameHost.SystemHub` ) |
 | `void` | [summon_timer_timeout](#method-summon-timer-timeout)() |
 | `void` | [summon_finished](#method-summon-finished)() |
-| `void` | [entity_death](#method-entity-death)( `announce: bool = true` ) |
 
 ## Variable descriptions
 
@@ -63,8 +62,4 @@ Called when the summon timer completes
 ### void summon_finished() {#method-summon-finished}
 
 Handles pet despawn/removal when effect ends or summoner dies
-
-### void entity_death( announce: bool = true ) {#method-entity-death}
-
-Override of the base entity_death method to handle pet-specific death
 

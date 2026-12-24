@@ -1625,6 +1625,11 @@ export const groups = [
         "file": "editor_components/controls/id_multi_select.gd"
       },
       {
+        "name": "InteractionFields",
+        "base": "RefCounted",
+        "file": "editor_components/controls/interaction_fields.gd"
+      },
+      {
         "name": "MapIconPicker",
         "base": "HBoxContainer",
         "file": "editor_components/controls/map_icon_picker.gd"
@@ -1653,6 +1658,11 @@ export const groups = [
         "name": "OptionField",
         "base": "ConfigField",
         "file": "editor_components/controls/config_fields/option_field.gd"
+      },
+      {
+        "name": "PagesEditor",
+        "base": "VBoxContainer",
+        "file": "editor_components/controls/pages_editor.gd"
       },
       {
         "name": "PathListField",
@@ -1754,6 +1764,11 @@ export const groups = [
         "name": "BeamRecipe",
         "base": "AbilityRecipe",
         "file": "editor_components/utility/recipes/beam_recipe.gd"
+      },
+      {
+        "name": "BoltBurstRecipe",
+        "base": "AbilityRecipe",
+        "file": "editor_components/utility/recipes/bolt_burst_recipe.gd"
       },
       {
         "name": "BuildSizeReport",
@@ -1864,6 +1879,11 @@ export const groups = [
         "name": "InteractableSceneCreator",
         "base": "RefCounted",
         "file": "editor_components/utility/interactable_scene_creator.gd"
+      },
+      {
+        "name": "LeapSlamRecipe",
+        "base": "AbilityRecipe",
+        "file": "editor_components/utility/recipes/leap_slam_recipe.gd"
       },
       {
         "name": "ParamFields",

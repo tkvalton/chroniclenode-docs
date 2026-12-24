@@ -439,12 +439,14 @@ Many editors build their controls **in code** by reflecting over the resource's 
 | [ExperiencePerLevelEditor](/advanced/editor/factory/experience-per-level-editor) | Editor for experience_per_level Dictionary in GameplayConfig Displays a list of levels with their XP requirements and allows editing |
 | [FilePathField](/advanced/editor/factory/file-path-field) | The path of one audio track (a String property): chosen with the browse button in the track dialog of the audio library (the same as the albums and the events use), or typed (a file outside the library). |
 | [IdMultiSelect](/advanced/editor/factory/id-multi-select) | A list of ids picked from a database type: the picked entries as small tags with an x, and an Add button that opens a searchable list of everything that exists. |
+| [InteractionFields](/advanced/editor/factory/interaction-fields) | What the two windows that show an interaction share (InteractionEditor, InteractionSelectionDialog). |
 | [MapIconPicker](/advanced/editor/factory/map-icon-picker) | A **Map icon** drop-down: the icons of the map icon catalog (UI settings &gt; Map icons), by group, each with its picture in its colour. |
 | [MeshRotationField](/advanced/editor/factory/mesh-rotation-field) | A field for a mesh and the way it is turned: a title, a button with the name of the mesh (it opens the mesh catalog), a button that empties it, and three numbers (the turn in degrees on x, y and z). |
 | [MovementVFXFields](/advanced/editor/factory/movement-vfx-fields) | The Movement VFX set (MovementVFXSet) of what an editor shows: an NPC or a template, a character, a player class, a mount. |
 | [NamePickerField](/advanced/editor/factory/name-picker-field) | A String property chosen from a list of names that the owner gives with set_choices (the parts of a Dynamic Music, its states). |
 | [NumberField](/advanced/editor/factory/number-field) | A number (a float or an int property) in a SpinBox. |
 | [OptionField](/advanced/editor/factory/option-field) | An enum (or int) property in a drop-down. |
+| [PagesEditor](/advanced/editor/factory/pages-editor) | The pages of a readable thing (a book, a sign): a text box for each with Remove and arrows to move it, Add Page, and a preview with the BBCode applied. |
 | [PathListField](/advanced/editor/factory/path-list-field) | A list of tracks (an Array[String] property): the music or the ambient sound of a zone or a weather. |
 | [PropertyFactory](/advanced/editor/factory/property-factory) | Makes the rows of the inspector editors of the toolkit: a label with a check box, a text field, a number, a drop-down, a database drop-down, a slider or a color picker, each as an `EditorProperty` that calls a function when its value changes. |
 | [PropertyUIFactory](/advanced/editor/factory/property-ui-factory) | Factory for creating UI controls with consistent styling and behavior Uses class-based controls for complex components |
@@ -471,6 +473,7 @@ Many editors build their controls **in code** by reflecting over the resource's 
 | [AbilityRecipe](/advanced/editor/tools/ability-recipe) | One start of New Ability: it makes an ability with the way it is used and its effects filled in, ready to run. |
 | [AnimationPropertyMapper](/advanced/editor/tools/animation-property-mapper) | Maps AnimationCoreMap properties to their filesystem folders Used by editors to populate dropdowns and validate animations |
 | [BeamRecipe](/advanced/editor/tools/beam-recipe) |  |
+| [BoltBurstRecipe](/advanced/editor/tools/bolt-burst-recipe) |  |
 | [BuildSizeReport](/advanced/editor/tools/build-size-report) | What the project weighs and where it could weigh less: size by kind of file and by folder, the largest files, files that are there twice, textures that are bigger than they need to be, sounds that could be smaller (stereo where the sound is positional, uncompressed where it is short, WAV where it is long), and the files nothing uses (see UsedAssets). |
 | [ChanceField](/advanced/editor/tools/chance-field) | The one way the editors show a chance: a number from 0 to 1 (0.25 = 25 %) on the one chance step, 0.001 (0.1 %), so 0.5 % and 0.1 % can be typed. |
 | [ChargeRecipe](/advanced/editor/tools/charge-recipe) |  |
@@ -493,6 +496,7 @@ Many editors build their controls **in code** by reflecting over the resource's 
 | [ImportProfilePlan](/advanced/editor/tools/import-profile-plan) | What an Import profile (ImportProfile) would change, and the change itself. |
 | [InteractablePoints](/advanced/editor/tools/interactable-points) | THE POINTS OF AN INTERACTABLE SCENE (2026-11-14): its markers, on the scene itself (InteractableScene): Chest (body_mark: effects on the object), Overhead (top_mark: effects above it) and Nameplate (nameplate_marker: the name over an object that has stats). |
 | [InteractableSceneCreator](/advanced/editor/tools/interactable-scene-creator) | Creates new InteractableScene templates with all essential nodes pre-configured |
+| [LeapSlamRecipe](/advanced/editor/tools/leap-slam-recipe) |  |
 | [ParamFields](/advanced/editor/tools/param-fields) | The settings fields of the windows that make and edit a condition or an action from its script (ConditionalEditDialog, EncounterConditionEditDialog, EncounterActionEditDialog): one implementation, so the same kind of setting gets the same field in each window. |
 | [PopupLibrary](/advanced/editor/tools/popup-library) | The popups of the game as the editor needs them: the list, making a new one from the template and taking one out of the list. |
 | [ProjectileRecipe](/advanced/editor/tools/projectile-recipe) |  |

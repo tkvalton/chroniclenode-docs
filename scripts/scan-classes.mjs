@@ -17,6 +17,7 @@ const SYSTEMS = {
       { text: 'Abilities', slug: 'abilities', dirs: [['data_classes/abilities', false]] },
       { text: 'Target strategies', slug: 'target-strategies', dirs: [['data_classes/abilities/target_strategy', true]] },
       { text: 'Use strategies', slug: 'use-strategies', dirs: [['data_classes/abilities/use_strategy', true]] },
+      { text: 'Ability steps', slug: 'steps', dirs: [['data_classes/abilities/steps', true]] },
       { text: 'Effects: base classes', slug: 'effects-base', dirs: [['data_classes/effects', false]] },
       { text: 'Effects: ability', slug: 'effects-ability', dirs: [['data_classes/effects/ability', true]] },
       { text: 'Effects: area', slug: 'effects-area', dirs: [['data_classes/effects/area_effects', true]] },

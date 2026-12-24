@@ -62,6 +62,9 @@ The Effect class also manages its lifecycle, including initialization, applicati
 | `bool` | [can_follow_local_time](#method-can-follow-local-time)() |
 | `bool` | [uses_local_time](#method-uses-local-time)() |
 | `bool` | [lives_in_world](#method-lives-in-world)() |
+| `Variant` | [get_event_place](#method-get-event-place)( `effect_instance: EffectInstance` ) |
+| `Dictionary` | [get_event_details](#method-get-event-details)( `_effect_instance: EffectInstance` ) |
+| `Variant` | [place_of](#method-place-of)( `what: Variant` ) *static* |
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `_effect_instance: EffectInstance` ) |
 | `void` | [apply](#method-apply)( `effect_instance: EffectInstance` ) |
 | `void` | [tick](#method-tick)( `effect_instance: EffectInstance` ) |
@@ -72,6 +75,8 @@ The Effect class also manages its lifecycle, including initialization, applicati
 | `bool` | [is_permanent](#method-is-permanent)() |
 | `void` | [restore_after_load](#method-restore-after-load)( `effect_instance: EffectInstance` ) |
 | `Dictionary` | [get_save_state](#method-get-save-state)( `_effect_instance: EffectInstance` ) |
+| `Dictionary` | [get_spent](#method-get-spent)( `_effect_instance: EffectInstance` ) |
+| `void` | [set_spent](#method-set-spent)( `_effect_instance: EffectInstance, _spent: Dictionary` ) |
 | `Dictionary` | [leave_world](#method-leave-world)( `_effect_instance: EffectInstance` ) |
 | `void` | [enter_world](#method-enter-world)( `_effect_instance: EffectInstance, _kept: Dictionary` ) |
 | `bool` | [is_one_off_application](#method-is-one-off-application)() |
@@ -297,6 +302,18 @@ Do the duration and ticks count in the local time of the entity the effect is on
 
 Does the effect have a place of its own in the world, instead of a character or object that holds it? Areas and projectiles do: while it runs, the CombatManager keeps it (world_effects), and it is not on the effect list, the buff bar or the save of its target. Override it in an effect type of your own that has a place and is neither of the two. (An effect of any other type goes to the world only when nothing can hold it: its target is a point, or an object that keeps no effects)
 
+### Variant get_event_place( effect_instance: EffectInstance ) {#method-get-event-place}
+
+Where the effect is, or ended, for CombatManager.effect_event: the unit or the point it is on. A kind of effect that is somewhere else (a projectile, an area, a jump) says so. Null when it is nowhere
+
+### Dictionary get_event_details( _effect_instance: EffectInstance ) {#method-get-event-details}
+
+What this kind of effect adds to the data of CombatManager.effect_event: what was rolled or worked out, so that nobody has to work it out again
+
+### Variant place_of( what: Variant ) {#method-place-of}
+
+The place of a point, or of a node that is in the world. Null for anything else
+
 ### void specific_effect_logic( _effect_instance: EffectInstance ) {#method-specific-effect-logic}
 
 Applies the specific logic for this effect (should be overridden in child classes)
@@ -336,6 +353,14 @@ What a loaded effect does instead of `specific_effect_logic` when it starts agai
 ### Dictionary get_save_state( _effect_instance: EffectInstance ) {#method-get-save-state}
 
 What a save keeps of what the effect made and nobody else saves (a summoned pet): numbers, text, lists and dictionaries with text as keys, &#123;&#125; for nothing. `restore_after_load` finds it in `effect_instance.saved_state`
+
+### Dictionary get_spent( _effect_instance: EffectInstance ) {#method-get-spent}
+
+What of the running effect is used, for worn gear that comes off and goes on again (GearGifts), &#123;&#125; for nothing: "cooldown" (the seconds a proc still has to wait) and "amount" (how much is gone of what it had to give: a shield, a total, charges). Its stacks and its `max_uses` are counted for every effect and do not belong here
+
+### void set_spent( _effect_instance: EffectInstance, _spent: Dictionary ) {#method-set-spent}
+
+The effect, just started, goes on with this used of it (`get_spent`)
 
 ### Dictionary leave_world( _effect_instance: EffectInstance ) {#method-leave-world}
 

@@ -84,6 +84,7 @@ Not managers, but used the same way from anywhere: the [`Database`](/advanced/da
 | [AssetThumbnails](/advanced/managers/utilities/asset-thumbnails) | The pictures of the files of an Assets library (meshes, scenes), kept as PNG files in a folder of their own (named by a hash of the path of the file) and in memory. |
 | [Autosaver](/advanced/managers/utilities/autosaver) | When the game saves by itself (decision D6 of the save audit). |
 | [Durability](/advanced/managers/utilities/durability) | The durability of worn equipment: how it is given, how it wears, how it breaks and how it is repaired. |
+| [GearGifts](/advanced/managers/utilities/gear-gifts) | The effects a piece of gear gives its wearer: the one way they are started, remembered and taken back. |
 | [InputEventText](/advanced/managers/utilities/input-event-text) | The text of an input event for the screen: "Q", "Ctrl 2", "LMB", "Mouse 4", "Joy A". |
 | [InstanceUtility](/advanced/managers/utilities/instance-utility) | Utility script to help item/ability creation anywhere. |
 | [InterfaceOverview](/advanced/managers/utilities/interface-overview) | What the in-game interface scene holds, read from the scene without running it: the HUD elements, the interaction panels and the UI panels, with the panel key number of each panel and the problems with them (two panels with one key, a panel with a key and no name, a node in a container that is not of the class the interface needs). |

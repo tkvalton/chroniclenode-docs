@@ -21,6 +21,8 @@ ChainEffect applies child effects in a chain between multiple targets
 |---|---|
 | `Array[VFXSelection]` | [selections_to_play](#method-selections-to-play)( `crit: bool = false` ) |
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
+| `Variant` | [get_event_place](#method-get-event-place)( `effect_instance: EffectInstance` ) |
+| `Dictionary` | [get_event_details](#method-get-event-details)( `effect_instance: EffectInstance` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
 | `String` | [get_effect_description](#method-get-effect-description)() |
 | `String` | [get_editor_description](#method-get-editor-description)() |
@@ -67,6 +69,14 @@ The beam of a chain runs from target to target and is made by the chain itself: 
 ### void specific_effect_logic( effect_instance: EffectInstance ) {#method-specific-effect-logic}
 
 Override to implement chaining logic
+
+### Variant get_event_place( effect_instance: EffectInstance ) {#method-get-event-place}
+
+Where the chain is: at the last one it reached
+
+### Dictionary get_event_details( effect_instance: EffectInstance ) {#method-get-event-details}
+
+`chain`: whom it reached, in order (the same one more than once when repeats are allowed)
 
 ### void on_apply_finished( effect_instance: EffectInstance ) {#method-on-apply-finished}
 

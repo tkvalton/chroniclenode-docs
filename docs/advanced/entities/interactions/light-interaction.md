@@ -31,7 +31,6 @@ Light interaction - extends SwitchInteraction to control lighting Creates Light3
 | | | |
 |---|---|---|
 | `Light3D` | [light_node](#var-light-node) |  |
-| `Node3D` | [vfx_instance](#var-vfx-instance) |  |
 
 ## Methods
 
@@ -140,10 +139,6 @@ Optional VFX selection to play when light is on (sparks, particles, etc.)
 ### Light3D light_node {#var-light-node}
 
 The light that was made for the object.
-
-### Node3D vfx_instance {#var-vfx-instance}
-
-The visual effect that shows with the light.
 
 ## Method descriptions
 

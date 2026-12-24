@@ -173,6 +173,11 @@ export const groups = [
         "file": "runtime_classes/utility/durability.gd"
       },
       {
+        "name": "GearGifts",
+        "base": "RefCounted",
+        "file": "runtime_classes/utility/gear_gifts.gd"
+      },
+      {
         "name": "InputEventText",
         "base": "RefCounted",
         "file": "runtime_classes/utility/input_event_text.gd"

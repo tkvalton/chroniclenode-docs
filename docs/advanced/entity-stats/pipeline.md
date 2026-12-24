@@ -39,7 +39,7 @@ CombatManager.apply_damage(attacker, target, raw, damage_type, effect_instance, 
                 avoid trigger fired?            AVOIDED
        g  project options: minimum damage, round damage, "zero is not a hit"  (NEGATED)
        h  pools take damage through the damage layers
-       i  emit damage_taken, then the death check
+       i  emit damage_taken, then the death check (a death is told after step 5)
   5  announce the result: damage_pipeline_completed, hit_dealt, hit_received
 ```
 

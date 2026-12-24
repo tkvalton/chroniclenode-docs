@@ -54,7 +54,15 @@ If a definition has no combat script, `_create_default_combat_script()` makes a 
 
 ## Death
 
-`dying` is emitted first (procs run, a resurrection can step in), then `died`. What happens next depends on the kind:
+`dying` is emitted first, with `is_dead` already true (procs run, a resurrection can step in and the unit is saved), and `died` comes last. A killing hit is told to the end before it:
+
+1. `damage_incoming`, `health_changed` (0), `dying`
+2. out of combat, and `effect_lost` for each effect
+3. `damage_taken`, `damage_pipeline_completed`, the attacker's `hit_dealt`, then `hit_received`
+4. the kill for the killer, the loot, and for an NPC its loot interaction and the time of its corpse
+5. `died` and `world_events.unit_died`: an NPC's loot can be opened by now
+
+An object is `damaged`, the hit is told, then it is `destroyed`; `is_destroyed()` is true from the start. All of it happens inside `CombatManager.apply_damage`. A death that is not a hit (an event, `/kill`, a spent pool) is told at once. What happens next depends on the kind:
 
 | Kind | Then |
 |---|---|

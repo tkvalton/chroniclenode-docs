@@ -44,6 +44,9 @@ ActiveAbilityDefinition with integrated Requirement system Active abilities are 
 | `Array[AbilityStep]` | [get_steps](#method-get-steps)() |
 | `void` | [add_step](#method-add-step)( `step: AbilityStep, at: int = -1` ) |
 | `int` | [find_step](#method-find-step)( `step_id: int, among: Array[AbilityStep] = steps` ) |
+| `int` | [waited_step](#method-waited-step)( `place: int` ) |
+| `bool` | [is_earlier_step](#method-is-earlier-step)( `step_id: int, place: int` ) |
+| `Array[int]` | [needed_steps](#method-needed-steps)() |
 | `void` | [handle_completion](#method-handle-completion)( `ability_instance: AbilityInstance` ) |
 | `AbilityInstance.AbilityUseAttemptResult` | [validate_ability_usage](#method-validate-ability-usage)( `ability_instance: AbilityInstance, from_action: bool` ) |
 | `float` | [get_effective_cooldown_duration](#method-get-effective-cooldown-duration)( `ability_instance: AbilityInstance` ) |
@@ -209,6 +212,18 @@ Adds a step at the end (or at a place), with an id of its own
 ### int find_step( step_id: int, among: Array[AbilityStep] = steps ) {#method-find-step}
 
 The place of the step with this id, -1 when there is none
+
+### int waited_step( place: int ) {#method-waited-step}
+
+What "the step before" is for the step at a place: the id of the last step before it that holds effects, 0 (the effects on use) when there is none
+
+### bool is_earlier_step( step_id: int, place: int ) {#method-is-earlier-step}
+
+May the step at `place` ask about the step with this id (0: the use)? It must be there and be earlier
+
+### Array[int] needed_steps() {#method-needed-steps}
+
+The steps (their ids; 0: the use) whose end, place or hits a step of the list asks for
 
 ### void handle_completion( ability_instance: AbilityInstance ) {#method-handle-completion}
 

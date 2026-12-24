@@ -81,6 +81,7 @@ Costs, cooldowns, gains, cast time and range can be changed by stats: the five `
 | **Fields with a picker** | Name an integer `ability_id`, `effect_id`, `item_id`, `stat_id`, `proficiency_id` ... : [`PropertySelectorRegistry`](/advanced/editor/tools/property-selector-registry) maps the name to a database, and the editor shows a picker. Lists of ids named `ability_ids`, `effect_ids` and so on get the checklist |
 | **A new use strategy or target strategy** | Extend `UseStrategyDefinition` / `TargetStrategyDefinition`; the instance class holds the runtime state |
 | **A new start in New Ability** | A class that `extends AbilityRecipe`, see [Recipes for new abilities](#recipes-for-new-abilities) |
+| **A new kind of step** | A class that `extends AbilityStep`, see [Steps of your own](#steps-of-your-own) |
 | **A new ability kind** | Extend `ActiveAbilityDefinition` (see the charge, combo and power-up kinds) and add a matching `AbilityInstance` branch if it needs state |
 | **Something to happen when an effect runs, without an effect type** | A [proc](/basic/abilities-and-effects/effect-types) effect on the entity, or connect to the signals of the entity (`effect_gained`, `ability_cast`, ...), or to those of the [whole world](/advanced/world/#world-events) |
 
@@ -108,9 +109,46 @@ func holds_state() -> bool:
 
 - **One share per stack:** call `count_shares(instance, old, new)` in `on_stack_reapply`. It returns how many shares came or went; `get_shares(instance)` says how many there are, also after a load.
 
+**Something that gets used up** on gear (a cooldown, a shield): override `get_spent` to give `{"cooldown": seconds}` and/or `{"amount": what is gone}`, and `set_spent`, so that taking the item off and on refills nothing. Stacks and **Max Uses** are counted for every type.
+
 **Changing one value of the target** (a faction, a gravity, a switch): don't remember the old value and put it back, two effects would overwrite each other. Use [`SourcedValue`](/advanced/managers/utilities/sourced-value): `SourcedValue.give(...)` when the effect starts and `SourcedValue.take_back(...)` when it ends, with the effect instance as the source. For the maximum or regeneration of a pool use `add_change` and `take_changes` of [`PoolInstance`](/advanced/entity-stats/runtime/pool-instance), and for an immunity `hold_immunity` and `release_immunity` of [`StatsComponent`](/advanced/entity-stats/runtime/stats-component).
 
 **When the party changes world,** an effect that runs on keeps nothing of the old one. Return what is needed from `leave_world(instance)` and make it again in `enter_world(instance, kept)`, as a summoned pet does.
+
+## Steps of your own
+
+The kinds in **Add Step** are the [`AbilityStep`](/advanced/abilities-and-effects/steps/ability-step) classes of the toolkit and those in `res://src/ability_steps/` of your project. Mark yours `@tool` and give it a `class_name` that ends in `AbilityStep`; the rest of the name is what the menu shows.
+
+```gdscript
+@tool
+class_name LogAbilityStep extends AbilityStep
+
+@export var text: String = "Step reached"
+
+func perform(run: AbilityRun) -> void:
+	print(run.user.display_name, ": ", text)
+
+func get_summary(_ability: AbilityDefinition) -> String:
+	return text
+```
+
+`perform` gets the [`AbilityRun`](/advanced/abilities-and-effects/runtime/ability-run): `run.wait(seconds)` holds the list, `run.apply(effect_ids, self)` applies effects. The exported fields are drawn in the form of the step. Override `get_warnings` to say what is wrong with it.
+
+## What effects do
+
+`CombatManager.effect_event(kind, instance, data)` tells what **every** effect does, instant or lasting, on a unit or in the world: `STARTED`, `CHANGED`, `TICKED`, `HIT`, `ENDED` and `REFUSED` (with `data.why`). Use it to follow what comes of one effect; to know what is on a unit now, use the [world events](/advanced/world/#world-events).
+
+- `data.root` is the run id of the effect that began it all: a projectile, its hit and the burn it leaves share it. Started minus ended, counted for one root, reaches 0 when the last of them is over.
+- With `ENDED`: `reason`, `finished` (false: cut short), `place`, `hits` and `hit_places`.
+- Connect before the effect starts: nothing is put together while nobody listens. `data` is a copy you may keep; the instance is used again after its end, so don't keep it.
+- A listener that starts or ends effects does it deferred. An effect that is only shown tells nothing.
+
+```gdscript
+InstanceUtility.system_hub.combat_manager.effect_event.connect(
+	func(kind: CombatManager.EffectEvent, instance: EffectInstance, data: Dictionary) -> void:
+		if kind == CombatManager.EffectEvent.ENDED and not data.finished:
+			print(instance.definition.display_name, " was cut short"))
+```
 
 ## Recipes for new abilities
 

@@ -25,6 +25,8 @@ Base class for all proc effects with shared RNG and consumption logic. The proc 
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
 | `void` | [tick](#method-tick)( `_effect_instance: EffectInstance` ) |
 | `float` | [get_current_chance](#method-get-current-chance)( `effect_instance: EffectInstance` ) |
+| `Dictionary` | [get_spent](#method-get-spent)( `effect_instance: EffectInstance` ) |
+| `void` | [set_spent](#method-set-spent)( `effect_instance: EffectInstance, spent: Dictionary` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
 | `String` | [get_rng_mode_description](#method-get-rng-mode-description)() |
 | `String` | [get_editor_description](#method-get-editor-description)() |
@@ -72,6 +74,14 @@ A tick changes nothing: the proc listens already, and keeps the memory of its ch
 ### float get_current_chance( effect_instance: EffectInstance ) {#method-get-current-chance}
 
 The chance of the next roll of an effect instance, 0 to 1 (accounts for the style's state)
+
+### Dictionary get_spent( effect_instance: EffectInstance ) {#method-get-spent}
+
+Worn gear that comes off keeps the cooldown of its proc (GearGifts)
+
+### void set_spent( effect_instance: EffectInstance, spent: Dictionary ) {#method-set-spent}
+
+The effect, just started, goes on with this used of it (`get_spent`) *(from [Effect](/advanced/abilities-and-effects/effects-base/effect))*
 
 ### void on_apply_finished( effect_instance: EffectInstance ) {#method-on-apply-finished}
 

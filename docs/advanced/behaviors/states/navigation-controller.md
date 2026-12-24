@@ -66,6 +66,7 @@ The path-finding and movement of an NPC: a navigation agent that moves the entit
 | `bool` | [command_backpedal_to](#method-command-backpedal-to)( `target_pos: Vector3, walk: bool = false, min_distance: float = -1.0` ) |
 | `bool` | [command_strafe_to](#method-command-strafe-to)( `target_pos: Vector3, strafe_direction: int, walk: bool = false, min_distance: float = -1.0` ) |
 | `bool` | [command_follow](#method-command-follow)( `target: Node3D, min_distance: float = 2.0, should_walk: bool = false` ) |
+| `void` | [set_follow_walking](#method-set-follow-walking)( `walk: bool` ) |
 | `void` | [command_stop](#method-command-stop)() |
 | `void` | [command_look_at](#method-command-look-at)( `look_at_direction: Vector3, speed: int = Entity.FaceTargetSpeed.INSTANT` ) |
 | `void` | [set_approach_distance](#method-set-approach-distance)( `distance: float` ) |
@@ -131,6 +132,13 @@ What the controller is doing: stopped, moving to a position, following a target 
 - `float` **STALL_FRACTION** = `0.2`
 - `int` **STALL_TRIES** = `3` - How many times of getting nowhere in the last STALL_MEMORY seconds are given a try at getting free (a new path, then the other way of swimming) before the move is given up (path_failed). Counted over a while and not in a row: the help makes the entity move, so a goal it can never reach would look free after every help
 - `float` **STALL_MEMORY** = `15.0`
+- `float` **STALL_NEW_GOAL** = `3.0`
+- `float` **ROUND_ROOM** = `0.25` - A walker held up by another character's body goes round it: this much room between the two, looked for this near, and the side it tried last (1 right, -1 left)
+- `float` **ROUND_LOOK** = `0.35`
+- `float` **ROUND_LIFT** = `0.2`
+- `float` **DETOUR_RATIO** = `1.5`
+- `float` **DETOUR_LOOK** = `40.0`
+- `float` **DETOUR_STEP_HEIGHT** = `0.4`
 
 ## Variable descriptions
 
@@ -339,6 +347,10 @@ Sends the entity to a position sideways (a negative direction is left).
 ### bool command_follow( target: Node3D, min_distance: float = 2.0, should_walk: bool = false ) {#method-command-follow}
 
 Makes the entity follow a node at a distance.
+
+### void set_follow_walking( walk: bool ) {#method-set-follow-walking}
+
+A follower walks or runs from now on, with no new order
 
 ### void command_stop() {#method-command-stop}
 

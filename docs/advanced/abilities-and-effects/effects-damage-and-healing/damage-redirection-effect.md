@@ -23,6 +23,8 @@ DamageRedirectionEffect redirects damage from the target to the originator. This
 | | |
 |---|---|
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
+| `Dictionary` | [get_spent](#method-get-spent)( `effect_instance: EffectInstance` ) |
+| `void` | [set_spent](#method-set-spent)( `effect_instance: EffectInstance, spent: Dictionary` ) |
 | `bool` | [holds_state](#method-holds-state)() |
 | `void` | [on_stack_reapply](#method-on-stack-reapply)( `effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int` ) |
 | `Dictionary` | [process_damage_redirection](#method-process-damage-redirection)( `damage_amount: float, damage_type: int, damage_source: Variant, original_effect: EffectInstance, effect_instance: EffectInstance` ) |
@@ -73,6 +75,14 @@ Whether redirected damage can be avoided by guardian
 ### void specific_effect_logic( effect_instance: EffectInstance ) {#method-specific-effect-logic}
 
 Applies the specific logic for this effect, setting up damage redirection
+
+### Dictionary get_spent( effect_instance: EffectInstance ) {#method-get-spent}
+
+What of it is used, for worn gear that comes off and goes on again (GearGifts)
+
+### void set_spent( effect_instance: EffectInstance, spent: Dictionary ) {#method-set-spent}
+
+The effect, just started, goes on with this used of it (`get_spent`) *(from [Effect](/advanced/abilities-and-effects/effects-base/effect))*
 
 ### bool holds_state() {#method-holds-state}
 

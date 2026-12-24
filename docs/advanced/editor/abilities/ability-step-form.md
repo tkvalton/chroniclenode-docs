@@ -14,6 +14,8 @@ The settings of the step of the list that is selected on the page of an ability 
 | `OptionButton` | [condition_on_option](#var-condition-on-option) |  |
 | `OptionButton` | [otherwise_option](#var-otherwise-option) |  |
 | `OptionButton` | [go_to_option](#var-go-to-option) |  |
+| `OptionButton` | [aim_option](#var-aim-option) |  |
+| `OptionButton` | [from_step_option](#var-from-step-option) |  |
 
 ## Methods
 
@@ -29,7 +31,8 @@ A setting was changed: the editor saves the ability
 
 ## Constants
 
-- `Array[String]` **OWN_FIELDS** = `["conditions", "condition_on", "otherwise", "go_to_step", "effect_ids"]` - (the fields of every step, drawn here and not by the form of the kind)
+- `Array[String]` **OWN_FIELDS** = `["conditions", "condition_on", "otherwise", "go_to_step", "effect_ids", "to",...` - (the fields of every step, drawn here and not by the form of the kind)
+- `Array[String]` **AIMS** = `["The ability's target", "Myself", "What a step hit", "The place where a step...` - The choices of `to`, in the order of AbilityStep.Aim
 
 ## Variable descriptions
 
@@ -46,6 +49,14 @@ A setting was changed: the editor saves the ability
 *No description yet.*
 
 ### OptionButton go_to_option {#var-go-to-option}
+
+*No description yet.*
+
+### OptionButton aim_option {#var-aim-option}
+
+*No description yet.*
+
+### OptionButton from_step_option {#var-from-step-option}
 
 *No description yet.*
 
