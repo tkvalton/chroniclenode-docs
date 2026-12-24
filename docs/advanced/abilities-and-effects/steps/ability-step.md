@@ -4,7 +4,7 @@
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-**Inherited by:** [ApplyAbilityStep](/advanced/abilities-and-effects/steps/apply-ability-step), [ShowAbilityStep](/advanced/abilities-and-effects/steps/show-ability-step), [WaitAbilityStep](/advanced/abilities-and-effects/steps/wait-ability-step)
+**Inherited by:** [ApplyAbilityStep](/advanced/abilities-and-effects/steps/apply-ability-step), [RepeatAbilityStep](/advanced/abilities-and-effects/steps/repeat-ability-step), [ShowAbilityStep](/advanced/abilities-and-effects/steps/show-ability-step), [WaitAbilityStep](/advanced/abilities-and-effects/steps/wait-ability-step), [WaitForAbilityStep](/advanced/abilities-and-effects/steps/wait-for-ability-step)
 
 One step of an active ability (ActiveAbilityDefinition.steps, docs/systems/ability-steps.md). The steps run in order after the effects on use. A kind of step extends this class and overrides perform(); a project's own go in res://src/ability_steps/ (marked @tool).
 
@@ -26,6 +26,8 @@ One step of an active ability (ActiveAbilityDefinition.steps, docs/systems/abili
 | `String` | [get_kind_name](#method-get-kind-name)() |
 | `Array` | [get_effect_ids](#method-get-effect-ids)() |
 | `bool` | [holds_effects](#method-holds-effects)() |
+| `Array[AbilityStep]` | [get_child_steps](#method-get-child-steps)() |
+| `bool` | [gives_place](#method-gives-place)() |
 | `bool` | [uses_aim](#method-uses-aim)() |
 | `bool` | [asks_a_step](#method-asks-a-step)() |
 | `String` | [aim_text](#method-aim-text)( `ability: AbilityDefinition` ) |
@@ -46,11 +48,12 @@ Who the conditions are asked about
 
 ### enum Otherwise {#enum-otherwise}
 
-What happens when a condition is not met
+What happens when a condition is not met (LEAVE is for a step inside a Repeat: the list goes on after the Repeat)
 
 - **SKIP** = `0`
 - **STOP** = `1`
 - **GO_ON** = `2`
+- **LEAVE** = `3`
 
 ### enum Aim {#enum-aim}
 
@@ -108,6 +111,14 @@ The ids of the effects the step holds, the array itself (empty and unused for a 
 ### bool holds_effects() {#method-holds-effects}
 
 Does the kind hold effects?
+
+### Array[AbilityStep] get_child_steps() {#method-get-child-steps}
+
+The steps inside this one (a Repeat), the array itself
+
+### bool gives_place() {#method-gives-place}
+
+May a later step ask where this one ended?
 
 ### bool uses_aim() {#method-uses-aim}
 

@@ -2,7 +2,7 @@
 
 <Shot name="behavior-scripts-editor" caption="The Behavior Scripts editor (Behaviors > Behavior Scripts)." />
 
-A **behavior script** says what an NPC does when it is **not in a fight**: the guard that patrols, the baker who opens the shop at 7 and walks home at 20, the rabbit that wanders, the thief who steals from a chest and runs up a ladder. A fight is handled by the [combat script](/basic/behaviors/combat-scripts); when the fight is over the entity goes back to its behavior.
+A **behavior script** says what an NPC does when it is **not in a fight**: the guard that patrols, the baker who opens the shop at 7 and walks home at 20, the rabbit that wanders, the thief who steals from a chest and runs up a ladder. A fight is handled by the [combat script](/basic/behaviors/combat-scripts); when the fight is over the entity goes back to its behavior. The task that was running waits meanwhile, no other one starts, and afterwards it goes on with the rest of its time (a patrol towards the point it was going to). The same holds for a ridden mount, an NPC that is switched off and **Pause Behavior**; an NPC far from the player keeps walking.
 
 You give a script to an NPC, a placed NPC or a [class](/basic/entities/player-classes#ai-scripts). Several NPCs that share one script each follow it on their own.
 
@@ -76,7 +76,7 @@ The kinds of task:
 | **Wander** | Move at random within a radius of a point, pausing between moves |
 | **Patrol** | Walk a list of waypoints: loop, ping-pong, random or once; wait at each |
 | **Follow Entity** | Follow an entity by its unique id, keeping a distance (or its formation spot) |
-| **Perform Animation** | Play a social animation (sit, drink, wave) as often as **Loop Count** says, or for the **Task duration**. The task is done when the clip has played; a missing clip fails it after a second. A fight takes the NPC out of the pose, and it takes it again afterwards. See [Animation files and phases](/basic/entity-assets/animations#animation-files-and-phases) |
+| **Perform Animation** | Play a social animation (sit, drink, wave) as often as **Loop Count** says, or for the **Task duration**. The task is done when the clip has played; a missing clip fails it after a second. With **Animation Position** the NPC walks there first, and the **Task duration** counts from its arrival. A fight takes the NPC out of the pose, and it takes it again afterwards. See [Animation files and phases](/basic/entity-assets/animations#animation-files-and-phases) |
 | **Say or Emote** | Say a line or do an emote (a guard yawns, a merchant calls out). See [Chat > Lines](/basic/game-settings/chat#lines) |
 | **Use Ability** | Use an ability on the current target |
 | **Use Ability at Point** | Use a ground-targeted ability at a position |

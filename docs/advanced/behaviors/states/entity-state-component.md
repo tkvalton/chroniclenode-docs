@@ -226,7 +226,7 @@ Called every physics frame to update all systems
 
 ### void pause_behavior() {#method-pause-behavior}
 
-Pause behavior system
+Pause behavior system: the task that runs waits too, and goes on with resume_behavior
 
 ### void resume_behavior() {#method-resume-behavior}
 

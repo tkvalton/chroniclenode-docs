@@ -44,6 +44,7 @@ Key features:
 |---|---|
 | `void` | [nameplate_setup](#method-nameplate-setup)( `owner: Variant, p_party_manager: PartyManager` ) |
 | `void` | [set_nameplate_border_colour](#method-set-nameplate-border-colour)( `state: int` ) |
+| `void` | [show_as_known](#method-show-as-known)() |
 
 ## Signals
 
@@ -120,4 +121,8 @@ Set up the nameplate with an owner (Entity or InteractableObject) and initialize
 ### void set_nameplate_border_colour( state: int ) {#method-set-nameplate-border-colour}
 
 Set nameplate border highlighting
+
+### void show_as_known() {#method-show-as-known}
+
+Shows or hides the nameplate by the last answer (each frame, when the camera and the distance let it show)
 

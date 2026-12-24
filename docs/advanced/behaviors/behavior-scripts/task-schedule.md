@@ -29,6 +29,7 @@ Enhanced TaskSchedule with comprehensive signal-based task management. Clean sig
 | `float` | [last_activation_time](#var-last-activation-time) | `-INF` |
 | `int` | [execution_count](#var-execution-count) | `0` |
 | `BehaviorTask` | [current_executing_task](#var-current-executing-task) | `null` |
+| `bool` | [held](#var-held) | `false` |
 | `ChronoManager` | [chrono_manager](#var-chrono-manager) |  |
 
 ## Methods
@@ -36,6 +37,9 @@ Enhanced TaskSchedule with comprehensive signal-based task management. Clean sig
 | | |
 |---|---|
 | `void` | [setup_schedule](#method-setup-schedule)( `system_hub: GameHost.SystemHub, entity_ref: Entity` ) |
+| `bool` | [is_task_open](#method-is-task-open)() |
+| `void` | [hold](#method-hold)() |
+| `void` | [go_on](#method-go-on)() |
 | `void` | [on_activated](#method-on-activated)() |
 | `void` | [on_deactivated](#method-on-deactivated)() |
 | `void` | [start_schedule](#method-start-schedule)() |
@@ -153,6 +157,10 @@ Number of times this schedule has been executed
 
 Currently executing task
 
+### bool held = false {#var-held}
+
+True while the behaviour of the entity waits (a fight): the task is held, and one that should start waits for the end
+
 ### ChronoManager chrono_manager {#var-chrono-manager}
 
 ChronoManager ref
@@ -162,6 +170,18 @@ ChronoManager ref
 ### void setup_schedule( system_hub: GameHost.SystemHub, entity_ref: Entity ) {#method-setup-schedule}
 
 Setup the schedule with entity reference
+
+### bool is_task_open() {#method-is-task-open}
+
+The task runs or is held
+
+### void hold() {#method-hold}
+
+The schedule waits: its task is held and no other one starts until go_on
+
+### void go_on() {#method-go-on}
+
+The schedule goes on where it was
 
 ### void on_activated() {#method-on-activated}
 

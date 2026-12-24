@@ -27,6 +27,7 @@ StrafeAction circles around the target while maintaining facing direction. Usefu
 
 | | |
 |---|---|
+| `bool` | [moves_entity](#method-moves-entity)() |
 | `bool` | [is_strafe_complete](#method-is-strafe-complete)( `entity: Entity` ) |
 | `void` | [reset](#method-reset)() |
 
@@ -63,6 +64,10 @@ Internal tracking
 True while the entity circles its target.
 
 ## Method descriptions
+
+### bool moves_entity() {#method-moves-entity}
+
+Does this action walk the entity somewhere? (Override it in the actions that do) *(from [CombatAction](/advanced/behaviors/combat-actions/combat-action))*
 
 ### bool is_strafe_complete( entity: Entity ) {#method-is-strafe-complete}
 

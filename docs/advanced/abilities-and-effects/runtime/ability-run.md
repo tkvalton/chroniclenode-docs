@@ -32,12 +32,14 @@ One run of the steps of an ability (ActiveAbilityDefinition.steps): where the li
 | `void` | [watch](#method-watch)( `instance: EffectInstance` ) |
 | `void` | [wait_until_done](#method-wait-until-done)( `step: WaitAbilityStep, longest: float, caster_rule: int` ) |
 | `void` | [wait](#method-wait)( `seconds: float, caster_rule: int = 0` ) |
+| `void` | [wait_for](#method-wait-for)( `step: WaitForAbilityStep` ) |
 | `bool` | [holds_still](#method-holds-still)() |
 | `void` | [stop](#method-stop)( `cut: bool = true` ) |
 
 ## Constants
 
-- `int` **MAX_STEPS** = `32` - The most steps of one run
+- `int` **MAX_STEPS** = `32` - The most steps a list holds (those inside a Repeat too)
+- `int` **MAX_RUN_STEPS** = `200` - The most steps one run does, its repeats counted
 - `int` **MAX_DEPTH** = `4` - Runs started by runs (a step whose effect uses another ability) go this deep
 - `float` **MOVED** = `0.2` - A caster that moved further than this has moved (a Wait that moving ends)
 - `int` **MAX_TARGETS** = `40` - A step that applies to what was hit applies to this many units at most
@@ -74,7 +76,7 @@ The record of the use: what its effects did (shared with the effects on use)
 
 ### int index = 0 {#var-index}
 
-*No description yet.*
+The place of the step that is being done (ActiveAbilityDefinition.flat_steps)
 
 ## Method descriptions
 
@@ -113,6 +115,10 @@ Holds the list until the step before is done, `longest` seconds at the most
 ### void wait( seconds: float, caster_rule: int = 0 ) {#method-wait}
 
 Holds the list for `seconds` of the caster's own time; `caster_rule` is a WaitAbilityStep.Caster
+
+### void wait_for( step: WaitForAbilityStep ) {#method-wait-for}
+
+Holds the list until what the step awaits happens, `longest` seconds at the most. What cannot happen any more is "not in time" at once
 
 ### bool holds_still() {#method-holds-still}
 

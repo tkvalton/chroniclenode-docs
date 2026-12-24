@@ -15,7 +15,7 @@ EnvironmentalEffects serves as a universal originator for world effects spawned 
 | `GameHost.SystemHub` | [system_hub](#var-system-hub) |  |
 | `StatsComponent` | [stats_component](#var-stats-component) |  |
 | `EffectsComponent` | [effects_component](#var-effects-component) |  |
-| `ComponentsManager` | [components](#var-components) |  |
+| `UnitComponents` | [components](#var-components) |  |
 | `AudioComponent` | [audio_component](#var-audio-component) |  |
 | `Variant` | [summoner](#var-summoner) | `null` |
 
@@ -67,7 +67,7 @@ Stats system for any stat-based calculations
 
 Effects system for managing effects applied to the environment
 
-### ComponentsManager components {#var-components}
+### UnitComponents components {#var-components}
 
 Components manager for effect system compatibility
 

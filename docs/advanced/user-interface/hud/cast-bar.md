@@ -28,7 +28,7 @@ Modular cast bar component that can be used by ActionBarUI, Nameplate, or any UI
 | `String` | [settings_visibility_key](#var-settings-visibility-key) | `""` |
 | `Entity` | [monitored_entity](#var-monitored-entity) | `null` |
 | `AbilityInstance` | [current_ability](#var-current-ability) | `null` |
-| `Timer` | [cast_timer](#var-cast-timer) | `null` |
+| `CastState` | [cast_state](#var-cast-state) | `null` |
 | `Timer` | [update_timer](#var-update-timer) | `null` |
 | `bool` | [is_casting](#var-is-casting) | `false` |
 
@@ -105,9 +105,9 @@ Entity being monitored for casting
 
 Current casting ability reference
 
-### Timer cast_timer = null {#var-cast-timer}
+### CastState cast_state = null {#var-cast-state}
 
-Direct reference to the cast timer
+What the bar shows: the state of the unit (Entity.cast_state), or one of its own for an activity (using an object)
 
 ### Timer update_timer = null {#var-update-timer}
 
@@ -121,7 +121,7 @@ Whether currently showing a cast
 
 ### void initialize_ui( setting_key: String = "" ) {#method-initialize-ui}
 
-Configure cast bar
+Configure cast bar (what it shows and whether it has the interrupt colors is set on the bar in its scene)
 
 ### void connect_to_entity( entity: Entity ) {#method-connect-to-entity}
 

@@ -1,6 +1,6 @@
 # Interaction types
 
-The **interaction** of an [interactable](/basic/entities/interactables) is the thing that happens when it is used. Pick one in the editor: every kind below has its own fields.
+The **interaction** of an [interactable](/basic/entities/interactables) is the thing that happens when it is used. Pick one in the editor: every kind below has its own fields. The interaction window shows every setting; one of a kind the window has no field for says *edit in the inspector*.
 
 Each type has a section of its own in the editor. There are three families:
 

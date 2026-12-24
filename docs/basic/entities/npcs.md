@@ -131,6 +131,20 @@ A [placed NPC](/basic/world/uniques) can override the worth, and has a multiplie
 
 The **Default level** is the level the NPC has when it is made. If the project uses [NPC level scaling](/basic/game-settings/leveling-and-experience#npc-level-scaling) the level is then moved towards the level of the party, and the stats grow with the level it ends up with. A placed NPC can override the level. The scaled level is not fixed for ever: with the [rescale options](/basic/game-settings/leveling-and-experience#npc-level-scaling) on, an NPC takes a new level when it respawns and when the party levels up. An NPC with the entity type *Boss* or *Elite* can follow its own [scaling rule](/basic/abilities-and-effects/scaling-and-trigger-rules).
 
+## Movement
+
+| Field | What it does | Default |
+|---|---|---|
+| **Never Moves** | A turret, a totem, a plant that bites: it turns, casts and fights from where it stands | off |
+| **Can Be Pushed** | With **Never Moves**: pushes, pulls, swaps, water and wind move it all the same | off |
+
+With **Never Moves**:
+
+- Its own leap, teleport or dash still moves it, and so does an event that places it.
+- It starts a fight only when an enemy is within its reach (the longest of its basic attack and its abilities against enemies) and in sight. A target out of reach is changed for one in reach; with nobody in reach for 5 seconds it leaves the fight and heals, unless a friend of its fight fights on. It needs no leash.
+- Combat actions that walk are passed over. In its schedules, patrol, wander and follow stand still, **Perform Animation** plays where it stands and a move to a point fails, so the schedule goes on.
+- A new NPC made from a [template](/basic/entities/templates) takes the setting with it; an NPC that already follows one keeps its own.
+
 ## How an NPC behaves in a fight
 
 1. It is **hostile** to the factions its own faction says, so it pulls (starts a fight) when one of them comes into its sight range. A **neutral** creature never pulls; it fights only once it was attacked, and is neutral again when the fight ends.

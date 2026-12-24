@@ -4,17 +4,22 @@
 
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 
-What the two windows that show an interaction share (InteractionEditor, InteractionSelectionDialog). A "window" here has category_option, type_option, available_categories and interaction_categories.
+What the two windows that show an interaction share (InteractionEditor, InteractionSelectionDialog): the fields, the lists and what another type keeps. A "window" here has category_option, type_option, available_categories and interaction_categories.
 
 ## Methods
 
 | | |
 |---|---|
+| `void` | [build](#method-build)( `into: Container, interaction: Interaction, dialog_manager: DialogManager, parent: Resource, changed: Callable` ) *static* |
 | `bool` | [show_type](#method-show-type)( `window: Variant, interaction: Interaction` ) *static* |
 | `bool` | [is_setting](#method-is-setting)( `property: Dictionary` ) *static* |
 | `void` | [carry_over](#method-carry-over)( `from: Interaction, to: Interaction` ) *static* |
 
 ## Method descriptions
+
+### void build( into: Container, interaction: Interaction, dialog_manager: DialogManager, parent: Resource, changed: Callable ) {#method-build}
+
+Adds the fields of the settings of `interaction` to `into`. `changed` is called with (name, value) for every change. `parent` is the resource the interaction belongs to, or null (an interactable offers its animations by name)
 
 ### bool show_type( window: Variant, interaction: Interaction ) {#method-show-type}
 

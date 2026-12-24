@@ -208,6 +208,11 @@ export const groups = [
         "file": "runtime_classes/utility/player_utility.gd"
       },
       {
+        "name": "ProjectFiles",
+        "base": "RefCounted",
+        "file": "runtime_classes/utility/project_files.gd"
+      },
+      {
         "name": "RangeQueryUtil",
         "base": "RefCounted",
         "file": "runtime_classes/utility/range_quary_util.gd"

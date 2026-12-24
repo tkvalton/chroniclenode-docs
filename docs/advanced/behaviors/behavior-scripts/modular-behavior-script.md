@@ -42,6 +42,7 @@ ModularBehaviorScript coordinates behavior schedules and reactions for entities.
 | `void` | [reset_current_schedule](#method-reset-current-schedule)() |
 | `BehaviorTask` | [get_current_task](#method-get-current-task)() |
 | `void` | [pause_behavior](#method-pause-behavior)() |
+| `void` | [pause_schedule_choice](#method-pause-schedule-choice)() |
 | `void` | [resume_behavior](#method-resume-behavior)() |
 | `bool` | [is_behavior_active](#method-is-behavior-active)() |
 | `void` | [process_behavior](#method-process-behavior)( `delta: float` ) |
@@ -179,7 +180,11 @@ Get the current task being executed
 
 ### void pause_behavior() {#method-pause-behavior}
 
-Pause behavior processing
+Pause behavior processing. The task that runs is held and no other one starts, until resume_behavior: it goes on where it was
+
+### void pause_schedule_choice() {#method-pause-schedule-choice}
+
+Stops only the choice between the schedules (the detail level of an entity far away): the one that runs goes on. Until resume_behavior
 
 ### void resume_behavior() {#method-resume-behavior}
 

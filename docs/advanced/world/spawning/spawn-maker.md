@@ -13,6 +13,8 @@ Makes what a line of a spawn table says: an NPC or a group of them, an interacta
 | `Dictionary` | [plan_of](#method-plan-of)( `entry: SpawnEntry, rng: RandomNumberGenerator` ) *static* |
 | `Array[Node]` | [make](#method-make)( `plan: Dictionary, place: Vector3, system_hub: GameHost.SystemHub, rng: RandomNumberGenerator, rotation: Vector3 = Vector3.ZERO, from_spawner: bool = false` ) *static* |
 | `Vector3` | [ring_spot](#method-ring-spot)( `place: Vector3, index: int, count: int` ) *static* |
+| `Vector3` | [group_spot](#method-group-spot)( `system_hub: GameHost.SystemHub, place: Vector3, index: int, count: int` ) *static* |
+| `Variant` | [standing_spot](#method-standing-spot)( `system_hub: GameHost.SystemHub, place: Vector3, wanted: Vector3, same_side: bool = false` ) *static* |
 | `Dictionary` | [drops_of](#method-drops-of)( `kind: int, target_id: int, amount: int, system_hub: GameHost.SystemHub, rng: RandomNumberGenerator` ) *static* |
 | `int` | [item_level](#method-item-level)( `system_hub: GameHost.SystemHub` ) *static* |
 | `EncounterGroup` | [make_group](#method-make-group)( `plan: Dictionary, members: Array[Node], system_hub: GameHost.SystemHub, key: int` ) *static* |
@@ -20,6 +22,7 @@ Makes what a line of a spawn table says: an NPC or a group of them, an interacta
 ## Constants
 
 - `float` **GROUP_RADIUS** = `1.5` - How far (metres) from the place the members of a group stand.
+- `float` **SPOT_RADIUS** = `0.3` - How much room a thing that is spawned needs (metres, measured a metre above the ground)
 
 ## Method descriptions
 
@@ -34,6 +37,14 @@ Makes what a plan says at a place and gives the nodes. `rotation` turns an inter
 ### Vector3 ring_spot( place: Vector3, index: int, count: int ) {#method-ring-spot}
 
 Where the member i of a group of count stands: the place itself for one, a ring round it for more.
+
+### Vector3 group_spot( system_hub: GameHost.SystemHub, place: Vector3, index: int, count: int ) {#method-group-spot}
+
+Where that member really stands: the ring, on the ground there. One that would be in a wall, or on the other side of it, stands at the place itself
+
+### Variant standing_spot( system_hub: GameHost.SystemHub, place: Vector3, wanted: Vector3, same_side: bool = false ) {#method-standing-spot}
+
+A spot beside a place, put on the ground there (a place on a slope: the spot is higher or lower), or null when it is in a wall, a rock or a crate, or there is no ground. `same_side`: nor with a wall between the two. Round a place in the air everything stays at its height
 
 ### Dictionary drops_of( kind: int, target_id: int, amount: int, system_hub: GameHost.SystemHub, rng: RandomNumberGenerator ) {#method-drops-of}
 

@@ -14,6 +14,12 @@ MoveToPointAction commands the entity to move to a specific world position. Usef
 | `bool` | [should_walk](#prop-should-walk) | `false` |
 | `float` | [min_distance](#prop-min-distance) | `0.5` |
 
+## Methods
+
+| | |
+|---|---|
+| `bool` | [moves_entity](#method-moves-entity)() |
+
 ## Property descriptions
 
 ### Vector3 target_position = Vector3.ZERO {#prop-target-position}
@@ -27,4 +33,10 @@ Whether to walk (true) or run (false)
 ### float min_distance = 0.5 {#prop-min-distance}
 
 How close to get to the target position
+
+## Method descriptions
+
+### bool moves_entity() {#method-moves-entity}
+
+Does this action walk the entity somewhere? (Override it in the actions that do) *(from [CombatAction](/advanced/behaviors/combat-actions/combat-action))*
 

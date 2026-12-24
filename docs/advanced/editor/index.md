@@ -439,11 +439,12 @@ Many editors build their controls **in code** by reflecting over the resource's 
 | [ExperiencePerLevelEditor](/advanced/editor/factory/experience-per-level-editor) | Editor for experience_per_level Dictionary in GameplayConfig Displays a list of levels with their XP requirements and allows editing |
 | [FilePathField](/advanced/editor/factory/file-path-field) | The path of one audio track (a String property): chosen with the browse button in the track dialog of the audio library (the same as the albums and the events use), or typed (a file outside the library). |
 | [IdMultiSelect](/advanced/editor/factory/id-multi-select) | A list of ids picked from a database type: the picked entries as small tags with an x, and an Add button that opens a searchable list of everything that exists. |
-| [InteractionFields](/advanced/editor/factory/interaction-fields) | What the two windows that show an interaction share (InteractionEditor, InteractionSelectionDialog). |
+| [InteractionFields](/advanced/editor/factory/interaction-fields) | What the two windows that show an interaction share (InteractionEditor, InteractionSelectionDialog): the fields, the lists and what another type keeps. |
 | [MapIconPicker](/advanced/editor/factory/map-icon-picker) | A **Map icon** drop-down: the icons of the map icon catalog (UI settings &gt; Map icons), by group, each with its picture in its colour. |
 | [MeshRotationField](/advanced/editor/factory/mesh-rotation-field) | A field for a mesh and the way it is turned: a title, a button with the name of the mesh (it opens the mesh catalog), a button that empties it, and three numbers (the turn in degrees on x, y and z). |
 | [MovementVFXFields](/advanced/editor/factory/movement-vfx-fields) | The Movement VFX set (MovementVFXSet) of what an editor shows: an NPC or a template, a character, a player class, a mount. |
 | [NamePickerField](/advanced/editor/factory/name-picker-field) | A String property chosen from a list of names that the owner gives with set_choices (the parts of a Dynamic Music, its states). |
+| [NeverMovesFields](/advanced/editor/factory/never-moves-fields) | The rows "Never Moves" and "Can Be Pushed" of the NPC editor, with a line that says what a ticked box means for this NPC (NeverMoves). |
 | [NumberField](/advanced/editor/factory/number-field) | A number (a float or an int property) in a SpinBox. |
 | [OptionField](/advanced/editor/factory/option-field) | An enum (or int) property in a drop-down. |
 | [PagesEditor](/advanced/editor/factory/pages-editor) | The pages of a readable thing (a book, a sign): a text box for each with Remove and arrows to move it, Add Page, and a preview with the BBCode applied. |
@@ -474,6 +475,7 @@ Many editors build their controls **in code** by reflecting over the resource's 
 | [AnimationPropertyMapper](/advanced/editor/tools/animation-property-mapper) | Maps AnimationCoreMap properties to their filesystem folders Used by editors to populate dropdowns and validate animations |
 | [BeamRecipe](/advanced/editor/tools/beam-recipe) |  |
 | [BoltBurstRecipe](/advanced/editor/tools/bolt-burst-recipe) |  |
+| [BossStrikesRecipe](/advanced/editor/tools/boss-strikes-recipe) |  |
 | [BuildSizeReport](/advanced/editor/tools/build-size-report) | What the project weighs and where it could weigh less: size by kind of file and by folder, the largest files, files that are there twice, textures that are bigger than they need to be, sounds that could be smaller (stereo where the sound is positional, uncompressed where it is short, WAV where it is long), and the files nothing uses (see UsedAssets). |
 | [ChanceField](/advanced/editor/tools/chance-field) | The one way the editors show a chance: a number from 0 to 1 (0.25 = 25 %) on the one chance step, 0.001 (0.1 %), so 0.5 % and 0.1 % can be typed. |
 | [ChargeRecipe](/advanced/editor/tools/charge-recipe) |  |

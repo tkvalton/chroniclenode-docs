@@ -69,6 +69,8 @@ CORRECTED: Restored proper movement functionality and signal handling
 | `void` | [task_complete](#method-task-complete)() |
 | `void` | [task_fail](#method-task-fail)( `reason: String` ) |
 | `void` | [task_interrupt](#method-task-interrupt)( `reason: String` ) |
+| `void` | [task_hold](#method-task-hold)() |
+| `void` | [task_go_on](#method-task-go-on)() |
 | `void` | [notify_task_complete](#method-notify-task-complete)() |
 | `void` | [update_progress](#method-update-progress)( `progress: float` ) |
 | `float` | [calculate_task_progress](#method-calculate-task-progress)() |
@@ -77,11 +79,14 @@ CORRECTED: Restored proper movement functionality and signal handling
 | `void` | [stop_movement](#method-stop-movement)() |
 | `void` | [handle_path_failure](#method-handle-path-failure)() |
 | `bool` | [is_active](#method-is-active)() |
+| `bool` | [is_held](#method-is-held)() |
 | `bool` | [is_finished](#method-is-finished)() |
 | `bool` | [can_execute](#method-can-execute)() |
 | `void` | [execute_task_start](#method-execute-task-start)() |
 | `void` | [execute_task_complete](#method-execute-task-complete)() |
 | `void` | [execute_task_interrupt](#method-execute-task-interrupt)() |
+| `void` | [execute_task_hold](#method-execute-task-hold)() |
+| `void` | [execute_task_go_on](#method-execute-task-go-on)() |
 | `void` | [execute_task_fail](#method-execute-task-fail)() |
 | `void` | [cleanup_timers](#method-cleanup-timers)() |
 
@@ -108,6 +113,7 @@ Task execution states
 - **COMPLETED** = `4` - Task finished successfully
 - **INTERRUPTED** = `5` - Task was stopped before completion
 - **FAILED** = `6` - Task failed due to error
+- **HELD** = `7` - Task waits (a fight, a rider on the mount): it goes on afterwards
 
 ### enum CompletionCriteria {#enum-completioncriteria}
 
@@ -324,6 +330,14 @@ Called when the task fails
 
 Called when the task is interrupted
 
+### void task_hold() {#method-task-hold}
+
+The task waits: it lets go of its timers and of the movement, and nothing of it runs until task_go_on (a fight, a ridden mount, an NPC that is switched off)
+
+### void task_go_on() {#method-task-go-on}
+
+A held task goes on. Its Task Duration goes on where it was; what the task does starts over, unless the task knows better (execute_task_go_on)
+
 ### void notify_task_complete() {#method-notify-task-complete}
 
 Call this from your task implementation when work is done This replaces the complex _complete_task() method
@@ -356,6 +370,10 @@ Handle path failure with recovery strategies
 
 Check if the task is currently active
 
+### bool is_held() {#method-is-held}
+
+Is the task held (see task_hold)?
+
 ### bool is_finished() {#method-is-finished}
 
 Check if the task has completed (successfully or failed)
@@ -375,6 +393,14 @@ Override this in subclasses for task completion logic
 ### void execute_task_interrupt() {#method-execute-task-interrupt}
 
 Override this in subclasses for task interruption logic
+
+### void execute_task_hold() {#method-execute-task-hold}
+
+Override this in subclasses for a task that lets go of something else when it waits than when it is broken off
+
+### void execute_task_go_on() {#method-execute-task-go-on}
+
+Override this in subclasses for a task that goes on where it was: without it, what the task does starts over
 
 ### void execute_task_fail() {#method-execute-task-fail}
 

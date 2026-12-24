@@ -1650,6 +1650,11 @@ export const groups = [
         "file": "editor_components/controls/config_fields/name_picker_field.gd"
       },
       {
+        "name": "NeverMovesFields",
+        "base": "VBoxContainer",
+        "file": "editor_components/controls/never_moves_fields.gd"
+      },
+      {
         "name": "NumberField",
         "base": "ConfigField",
         "file": "editor_components/controls/config_fields/number_field.gd"
@@ -1769,6 +1774,11 @@ export const groups = [
         "name": "BoltBurstRecipe",
         "base": "AbilityRecipe",
         "file": "editor_components/utility/recipes/bolt_burst_recipe.gd"
+      },
+      {
+        "name": "BossStrikesRecipe",
+        "base": "AbilityRecipe",
+        "file": "editor_components/utility/recipes/boss_strikes_recipe.gd"
       },
       {
         "name": "BuildSizeReport",

@@ -28,6 +28,7 @@ Pet represents a summoned creature or Player controlled by an AI. It extends the
 | | |
 |---|---|
 | `void` | [initialize_entity](#method-initialize-entity)( `system_hub: GameHost.SystemHub` ) |
+| `bool` | [is_immobile](#method-is-immobile)() |
 | `void` | [summon_timer_timeout](#method-summon-timer-timeout)() |
 | `void` | [summon_finished](#method-summon-finished)() |
 
@@ -54,6 +55,10 @@ Timer for the initial summon animation/effect
 ### void initialize_entity( system_hub: GameHost.SystemHub ) {#method-initialize-entity}
 
 Called when the node enters the scene tree
+
+### bool is_immobile() {#method-is-immobile}
+
+(a summoned totem or turret stays where it was put)
 
 ### void summon_timer_timeout() {#method-summon-timer-timeout}
 

@@ -40,6 +40,9 @@ When you change the **Ability type** (or a strategy of the ability), what both t
 | **Summon** | A cast that calls a companion to fight beside you for 30 seconds |
 | **Leap, then slam** | Step by step: you leap to a place, and when you land everything hostile within 4 metres is damaged |
 | **Bolt, then burst** | Step by step: a bolt flies at the enemy; a second after it lands, the place bursts and damages everything hostile there |
+| **Warning, then strike, five times** | Step by step, for a boss: a warning lies where the enemy stands, a second later that place is struck. Five times; the caster stands meanwhile, and a stun ends it |
+
+<Shot name="abilities-start-from" caption="Create New Ability with the Start from list." />
 
 You can [add recipes of your own](/advanced/abilities-and-effects/#recipes-for-new-abilities) to the list.
 
@@ -164,18 +167,32 @@ Each row says what its effect is in a line (*120 Fire*, *5 m, enemies*), with a 
 
 An active ability can have **steps** that run one after another: *leap, wait until you land, slam where you landed*. The effects on use happen at once; the steps follow. A [combo](#combo) is several presses of the button, steps are what one press does. Toggles, passive, combo and power-up abilities have no steps.
 
-**Add Step** adds one (**Apply**, **Wait** or **Show**). Each step is a row of the outline, read as a sentence, with its form on the right; **Duplicate**, **Remove**, **Up** and **Down** work on it.
+<Shot name="abilities-steps" caption="The steps of an ability as rows in the outline." />
+
+**Add Step** adds one (**Apply**, **Wait**, **Wait For**, **Show** or **Repeat**). Each step is a row of the outline, read as a sentence, with its form on the right; **Duplicate**, **Remove**, **Up** and **Down** work on it.
 
 | Step | What it does | Fields |
 |---|---|---|
 | **Apply** | Applies effects, added under the step as under **Effects on use** | **Apply to** |
 | **Wait** | Holds the list | **Until**, **Seconds** or **Longest**, **Caster** |
+| **Wait For** | Holds the list until something happens | **Event**, **Longest**, **Caster** |
+| **Repeat** | Runs the steps inside it several times | **Count** (`1` to `20`, `3` at first) |
 | **Show** | An animation of the caster, a sound, a visual, a warning on the ground. It does not hold the list | **Where**, **Animation**, **Sound**, **Visual**, **Warning**, **Seconds** (how long the visual and warning stay; `0`: as long as they last by themselves) |
 
 **Apply to** and **Where** choose: the ability's target, myself, what a step hit, the place where a step ended, the place where the target is now, the place where I am, or where the target was at the use. For the two that ask a step, **Of** names it: an earlier step with effects, or the use itself.
 
 - **What a step hit:** one effect for each unit (40 at the most). Nobody hit: the step is skipped, so this is also "only if it hit".
 - **The place where a step ended** is always a place, also after a miss (where the projectile stopped) or a jump cut short.
+
+| Wait For field | What it does | Default |
+|---|---|---|
+| **Event** | **I Hit** (the caster does damage), **I Am Hit** (the caster takes damage) or **Target Dies** (the ability's target) | I Hit |
+| **Longest** | How long it waits at the most. When it does not happen in time, or cannot (the target is gone), the step does what **Otherwise** says | `10` |
+| **Caster** | As for **Wait** | Free |
+
+**Repeat.** Select the Repeat, or a step inside it, and **Add Step** adds into it; the steps inside are numbered 3.1, 3.2. A Repeat cannot be inside a Repeat. Its **Only if** is asked once, before the first pass. Each pass starts fresh: what the steps inside hit and where they ended is that of the present pass, and a step after the Repeat sees the last one. Inside a Repeat, **Otherwise** also offers **Leave the Repeat** (the list goes on after it); *Stop here* ends the whole list, and a jump stays inside the pass.
+
+**A Show step has a place:** where it was shown. A later step can strike there (**Apply to**: the place where a step ended). One that showed nothing has no place, so nothing strikes without its warning.
 
 | Wait field | What it does | Default |
 |---|---|---|
@@ -190,8 +207,10 @@ Every step also has **Only if** (conditions, **Asked about** the ability's targe
 
 - It begins with the effects on use for an instant ability, when the cast succeeds for a cast, and after the channel has run to its end for a channel. An interrupted or cancelled cast or channel starts none.
 - The ability is busy until the list ends. Cost and cooldown are as for any ability, and nothing is refunded.
+- A wait with the caster standing (**Stands**, **Moving Ends**) shows on the [cast bar](/basic/user-interface/action-bar#cast-bar); one without a set time shows a full bar with no countdown.
 - The list stops when the caster dies, changes world or loses the ability; while the caster stands (**Stands**, **Moving Ends**), also on a stun, a silence or an interrupt. What has begun stays: a projectile flies on, a jump lands.
-- A save does not keep a running list. At most 32 steps run.
+- A save does not keep a running list.
+- At most 32 steps can be written (those inside a Repeat included), and one use does at most 200 steps, every pass counted.
 
 NPCs use abilities with steps like any other.
 
@@ -209,7 +228,7 @@ NPCs use abilities with steps like any other.
 
 ### Combo
 
-<Shot name="abilities-combo" caption="The uses of a combo ability." />
+<Shot name="abilities-combo" caption="The uses of a combo ability as rows in the outline." />
 
 The first use of a combo ability does what the ability normally does. Each use within the time limit moves it to the next use, and each use can change the effects, the cost, the name and the icon.
 
@@ -231,7 +250,7 @@ A use with no effects of its own applies the effects of the ability.
 
 ### Power-up
 
-<Shot name="abilities-power-up" caption="The tiers of a power-up ability." />
+<Shot name="abilities-power-up" caption="The tiers of a power-up ability as rows in the outline." />
 
 A power-up ability has **tiers**. The more it is charged, the higher the tier, and each tier has its own effects. What "charged" means depends on the ability's use style:
 

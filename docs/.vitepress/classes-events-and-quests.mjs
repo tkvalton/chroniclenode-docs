@@ -1046,6 +1046,11 @@ export const groups = [
         "file": "data_classes/events/event_actions/interactable_objects/spawn_interactable_action.gd"
       },
       {
+        "name": "SwapObjectForNPCAction",
+        "base": "EventAction",
+        "file": "data_classes/events/event_actions/interactable_objects/swap_object_for_npc_action.gd"
+      },
+      {
         "name": "ToggleSwitchAction",
         "base": "EventAction",
         "file": "data_classes/events/event_actions/interactable_objects/toggle_switch_action.gd"

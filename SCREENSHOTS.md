@@ -24,10 +24,12 @@ Save each picture as a **PNG** in `docs/public/screenshots/`, named exactly as i
 | `abilities-pool-actions.png` | `/basic/abilities-and-effects/abilities` | Pool actions: what the ability costs and what it gives back. |
 | `abilities-ammo.png` | `/basic/abilities-and-effects/abilities` | Ammo and reagents. |
 | `abilities-requirements.png` | `/basic/abilities-and-effects/abilities` | The requirements list, with Add Requirement. |
-| `abilities-effects-trees.png` | `/basic/abilities-and-effects/abilities` | The on-use and passive effect trees of an ability. |
+| `abilities-effects-trees.png` | `/basic/abilities-and-effects/abilities` | The effects of an ability in the outline. |
 | `abilities-charge-stack.png` | `/basic/abilities-and-effects/abilities` | The settings of a charge stack ability. |
-| `abilities-combo.png` | `/basic/abilities-and-effects/abilities` | The settings and steps of a combo ability. |
-| `abilities-power-up.png` | `/basic/abilities-and-effects/abilities` | The settings and tiers of a power-up ability. |
+| `abilities-combo.png` | `/basic/abilities-and-effects/abilities` | The uses of a combo ability as rows in the outline. |
+| `abilities-power-up.png` | `/basic/abilities-and-effects/abilities` | The tiers of a power-up ability as rows in the outline. |
+| `abilities-steps.png` | `/basic/abilities-and-effects/abilities` | The steps of an ability as rows in the outline. |
+| `abilities-start-from.png` | `/basic/abilities-and-effects/abilities` | Create New Ability with the Start from list. |
 | `aiming-aimed-settings.png` | `/basic/abilities-and-effects/aiming` | The settings of the Aimed strategy. |
 | `status-effect-definition.png` | `/basic/abilities-and-effects/crowd-control` | A status effect definition (Entity Stats > Status Effects). |
 | `effects-type-dialog.png` | `/basic/abilities-and-effects/effect-types` | The effect type dialog, with its categories and search box. |

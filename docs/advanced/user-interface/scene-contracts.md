@@ -13,7 +13,7 @@ How to read it:
 
 ## The templates the toolkit provides
 
-90 scenes in `res://addons/chroniclenode/`, each with the class on its root node. Copy one next to your own scenes, change it and set it in [UI Settings](/basic/game-settings/ui-settings), or start from your own scene with the same root class.
+91 scenes in `res://addons/chroniclenode/`, each with the class on its root node. Copy one next to your own scenes, change it and set it in [UI Settings](/basic/game-settings/ui-settings), or start from your own scene with the same root class.
 
 | Area | Scene | Root class | What it is |
 |---|---|---|---|
@@ -26,6 +26,7 @@ How to read it:
 | HUD | `in_game/HUD/components/auras/aura_template.tscn` | [`Aura`](#class-aura) | Aura represents and manages a single status effect (buff or debuff) in the game's user interface |
 | HUD | `in_game/HUD/components/cast_bar/castbar_nameplate.tscn` | [`CastBar`](#class-cast-bar) | Modular cast bar component that can be used by ActionBarUI, Nameplate, or any UI Automatically connects to entity casting signals and manages its own display st |
 | HUD | `in_game/HUD/components/cast_bar/castbar_player.tscn` | [`CastBar`](#class-cast-bar) | Modular cast bar component that can be used by ActionBarUI, Nameplate, or any UI Automatically connects to entity casting signals and manages its own display st |
+| HUD | `in_game/HUD/components/cast_bar/castbar_unit_frame.tscn` | [`CastBar`](#class-cast-bar) | Modular cast bar component that can be used by ActionBarUI, Nameplate, or any UI Automatically connects to entity casting signals and manages its own display st |
 | HUD | `in_game/HUD/components/nameplates/nameplate_pool_bar.tscn` | [`PoolBarUI`](#class-pool-bar-ui) | UI component for displaying a single pool (health or resource) |
 | HUD | `in_game/HUD/components/nameplates/nameplate_template.tscn` | [`Nameplate`](#class-nameplate) | This class manages the display of entity nameplates in the game, showing health, cast bars, and status effects (buffs/debuffs) |
 | HUD | `in_game/HUD/damage_meter_ui/damage_bar_template.tscn` | [`DamaterBarUI`](#class-damater-bar-ui) | This class represents a details bar in the UI, typically used to display entity-specific information such as damage or healing amounts |
@@ -678,7 +679,7 @@ Modular cast bar component that can be used by ActionBarUI, Nameplate, or any UI
 
 Script: `ui_scenes/in_game/HUD/components/cast_bar/cast_bar.gd`
 
-Template scenes: `ui_scenes/in_game/HUD/components/cast_bar/castbar_nameplate.tscn`, `ui_scenes/in_game/HUD/components/cast_bar/castbar_player.tscn`
+Template scenes: `ui_scenes/in_game/HUD/components/cast_bar/castbar_nameplate.tscn`, `ui_scenes/in_game/HUD/components/cast_bar/castbar_player.tscn`, `ui_scenes/in_game/HUD/components/cast_bar/castbar_unit_frame.tscn`
 
 | Export | Type | What it is |
 |---|---|---|

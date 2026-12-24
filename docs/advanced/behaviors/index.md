@@ -211,6 +211,7 @@ Texts, voice lines and display names are arrays with one entry per language.
 | [MovementStateComponent](/advanced/behaviors/states/movement-state-component) | MovementStateComponent handles the movement state system for entities. |
 | [MovingState](/advanced/behaviors/states/moving-state) | Simplified MovingState - passes movement data to animation player using blending system |
 | [NavigationController](/advanced/behaviors/states/navigation-controller) | The path-finding and movement of an NPC: a navigation agent that moves the entity to a position, follows a target, or takes direct movement input. |
+| [NeverMoves](/advanced/behaviors/states/never-moves) | A character that never leaves its place (NPCDefinition.never_moves): a turret, a totem, a plant that bites. |
 | [PlayerCommandState](/advanced/behaviors/states/player-command-state) | PlayerCommandState represents when an entity is executing a player command. |
 | [TargetSearchState](/advanced/behaviors/states/target-search-state) | TargetSearchState manages the search for valid targets when entity has none. |
 <!-- /classes -->

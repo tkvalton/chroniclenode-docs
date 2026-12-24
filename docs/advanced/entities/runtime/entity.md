@@ -26,6 +26,7 @@ Entity is the base class for all characters and creatures in the game world. It 
 | `int` | [spawn_level_override](#var-spawn-level-override) | `0` |
 | `int` | [current_level](#var-current-level) | `0` |
 | `AbilityInstance` | [casting_ability](#var-casting-ability) | `null` |
+| `CastState` | [cast_state](#var-cast-state) |  |
 | `FactionDefinition` | [faction](#var-faction) |  |
 | `Entity` | [last_damage_source](#var-last-damage-source) | `null` |
 | `Dictionary` | [meta_data](#var-meta-data) | `{}` |
@@ -252,7 +253,11 @@ Entity is the base class for all characters and creatures in the game world. It 
 | `float` | [get_locomotion_speed_ratio](#method-get-locomotion-speed-ratio)() |
 | `bool` | [locomotion_follows_speed](#method-locomotion-follows-speed)() *static* |
 | `void` | [cast_interrupted](#method-cast-interrupted)() |
-| `void` | [stop_cast](#method-stop-cast)() |
+| `void` | [stop_cast](#method-stop-cast)( `why: CastState.End = CastState.End.CANCELLED` ) |
+| `void` | [note_cast_end](#method-note-cast-end)( `ability: AbilityInstance, why: CastState.End` ) |
+| `void` | [hold_cast](#method-hold-cast)( `ability: AbilityInstance` ) |
+| `void` | [begin_standing](#method-begin-standing)( `state: CastState` ) |
+| `void` | [end_standing](#method-end-standing)( `why: CastState.End` ) |
 | `void` | [set_target](#method-set-target)( `new_target: Variant` ) |
 | `void` | [enter_combat](#method-enter-combat)( `target_entity: Entity = null` ) |
 | `void` | [exit_combat](#method-exit-combat)() |
@@ -538,7 +543,11 @@ Emitted when the entity starts casting an ability that takes time.
 
 ### cast_ended() {#signal-cast-ended}
 
-Emitted when the entity stops casting, finished or not.
+Emitted when the entity stops casting, finished or not: once for each cast.
+
+### cast_state_changed( state: CastState ) {#signal-cast-state-changed}
+
+What the entity casts, channels or stands for (cast_state) began, is held at full draw, or ended (CastState.phase, CastState.end)
 
 ### interrupted() {#signal-interrupted}
 
@@ -705,6 +714,10 @@ The level of the entity. Changing it recomputes the growth of its stats and pool
 ### AbilityInstance casting_ability = null {#var-casting-ability}
 
 The ability the entity is casting now (null when it is not casting).
+
+### CastState cast_state {#var-cast-state}
+
+What the entity casts now, since when, how long and at whom: a cast, a channel, or a step of an ability that has it stand and wait. Null: nothing. `cast_state_changed` tells when it changes
 
 ### FactionDefinition faction {#var-faction}
 
@@ -1592,9 +1605,25 @@ Do the walk and run animations follow the movement speed? (Gameplay Config &gt; 
 
 Interrupts the cast of the entity.
 
-### void stop_cast() {#method-stop-cast}
+### void stop_cast( why: CastState.End = CastState.End.CANCELLED ) {#method-stop-cast}
 
-Stops the cast of the entity.
+Stops the cast of the entity. `why` is what its state says of the end (CastState.End)
+
+### void note_cast_end( ability: AbilityInstance, why: CastState.End ) {#method-note-cast-end}
+
+The cast of this ability is about to end like this (the use strategies say it; the first word counts). Ending it is `casting_ability = null`
+
+### void hold_cast( ability: AbilityInstance ) {#method-hold-cast}
+
+The drawn shot is at full draw and waits for the key
+
+### void begin_standing( state: CastState ) {#method-begin-standing}
+
+A step of an ability has the entity stand and wait (AbilityRun)
+
+### void end_standing( why: CastState.End ) {#method-end-standing}
+
+*No description yet.*
 
 ### void set_target( new_target: Variant ) {#method-set-target}
 

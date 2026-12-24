@@ -4,7 +4,7 @@
 
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 
-**Inherited by:** [BeamRecipe](/advanced/editor/tools/beam-recipe), [BoltBurstRecipe](/advanced/editor/tools/bolt-burst-recipe), [ChargeRecipe](/advanced/editor/tools/charge-recipe), [ComboRecipe](/advanced/editor/tools/combo-recipe), [GroundAreaRecipe](/advanced/editor/tools/ground-area-recipe), [LeapSlamRecipe](/advanced/editor/tools/leap-slam-recipe), [ProjectileRecipe](/advanced/editor/tools/projectile-recipe), [StackingBurstRecipe](/advanced/editor/tools/stacking-burst-recipe), [StanceRecipe](/advanced/editor/tools/stance-recipe), [SummonRecipe](/advanced/editor/tools/summon-recipe)
+**Inherited by:** [BeamRecipe](/advanced/editor/tools/beam-recipe), [BoltBurstRecipe](/advanced/editor/tools/bolt-burst-recipe), [BossStrikesRecipe](/advanced/editor/tools/boss-strikes-recipe), [ChargeRecipe](/advanced/editor/tools/charge-recipe), [ComboRecipe](/advanced/editor/tools/combo-recipe), [GroundAreaRecipe](/advanced/editor/tools/ground-area-recipe), [LeapSlamRecipe](/advanced/editor/tools/leap-slam-recipe), [ProjectileRecipe](/advanced/editor/tools/projectile-recipe), [StackingBurstRecipe](/advanced/editor/tools/stacking-burst-recipe), [StanceRecipe](/advanced/editor/tools/stance-recipe), [SummonRecipe](/advanced/editor/tools/summon-recipe)
 
 One start of New Ability: it makes an ability with the way it is used and its effects filled in, ready to run. To add your own, make a class that extends this one (anywhere in the project, with a class_name), give it get_title() and fill(). It is then in the list.
 

@@ -22,7 +22,7 @@ The tab sits in the bottom panel beside Behaviour and Unique Object and shows th
 
 | Button | What it does |
 |---|---|
-| **New local event** | An empty rule, or a **recipe**: *A plate opens a door*, *A lever opens a door*, *A trap starts an ambush*, *An alarm wakes the guards*, *A chest springs a surprise*. The pieces are in place; you point them at things |
+| **New local event** | An empty rule, or a **recipe**: *A plate opens a door*, *A lever opens a door*, *A trap starts an ambush*, *An alarm wakes the guards*, *A chest springs a surprise*, *A chest is a mimic*. The pieces are in place; you point them at things |
 | **Duplicate**, **Delete**, **Promote to event** | Copy the rule, take it out of the world, make a global event of it |
 | **Once**, **On**, **On map** (right of the name) | Run only once; switch the rule off; show the rule on the world map while it runs ([Events on the map](/basic/world/world-map#events-on-the-map): its name, ring and icon are in the **Map** group of the Inspector) |
 | **Add When**, **Add If**, **Add Then** | A menu of the common things (below), then **More...** for the full list |
@@ -67,7 +67,7 @@ Adding a row that is about a thing starts **Pick target** by itself: click the *
 
 **If**: a switch is on / off, a door is open / closed, the player is / is not in an area, a spawner has nothing alive, random chance, a place is discovered on the map ([discovery](/basic/world/world-map#discovery)), a travel route is known ([fast travel](/basic/world/world-map#fast-travel)).
 
-**Then**: open / close a door, lock / unlock an object, turn a switch on / off / flip it, destroy / damage a destructible, arm / disarm a trap, turn a spawner on / off / reset it, spawn from a spawn table at a place, kill an NPC, wake / put an NPC to sleep, show a popup, shake the camera, add a place to the map, put a waypoint on the map (click the ground for the place; [quests and routes](/basic/world/world-map#quests-and-routes)), fast travel to a travel point ([fast travel](/basic/world/world-map#fast-travel)), wait a few seconds, move the player to a place, **run a global event**, **run / switch on / switch off / reset a local event**.
+**Then**: open / close a door, lock / unlock an object, turn a switch on / off / flip it, destroy / damage a destructible, swap an object for an NPC (a [mimic](/basic/events-and-quests/event-actions#swap-object-for-npc)) or put a swapped object back, arm / disarm a trap, turn a spawner on / off / reset it, spawn from a spawn table at a place, kill an NPC, wake / put an NPC to sleep, show a popup, shake the camera, add a place to the map, put a waypoint on the map (click the ground for the place; [quests and routes](/basic/world/world-map#quests-and-routes)), fast travel to a travel point ([fast travel](/basic/world/world-map#fast-travel)), wait a few seconds, move the player to a place, **run a global event**, **run / switch on / switch off / reset a local event**.
 
 **More...** in each menu opens the full list of triggers, conditions or actions of the Events editor, so nothing is out of reach.
 

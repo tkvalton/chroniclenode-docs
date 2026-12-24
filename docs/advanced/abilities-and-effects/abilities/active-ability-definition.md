@@ -42,8 +42,11 @@ ActiveAbilityDefinition with integrated Requirement system Active abilities are 
 | `Array[Effect]` | [get_current_on_use_effects](#method-get-current-on-use-effects)( `ability_instance: AbilityInstance` ) |
 | `bool` | [can_have_steps](#method-can-have-steps)() |
 | `Array[AbilityStep]` | [get_steps](#method-get-steps)() |
-| `void` | [add_step](#method-add-step)( `step: AbilityStep, at: int = -1` ) |
-| `int` | [find_step](#method-find-step)( `step_id: int, among: Array[AbilityStep] = steps` ) |
+| `Array[AbilityStep]` | [flat_steps](#method-flat-steps)( `list: Array[AbilityStep] = steps` ) |
+| `RepeatAbilityStep` | [repeat_of](#method-repeat-of)( `step: AbilityStep` ) |
+| `String` | [number_of](#method-number-of)( `place: int` ) |
+| `void` | [add_step](#method-add-step)( `step: AbilityStep, at: int = -1, into: RepeatAbilityStep = null` ) |
+| `int` | [find_step](#method-find-step)( `step_id: int, among: Array[AbilityStep] = []` ) |
 | `int` | [waited_step](#method-waited-step)( `place: int` ) |
 | `bool` | [is_earlier_step](#method-is-earlier-step)( `step_id: int, place: int` ) |
 | `Array[int]` | [needed_steps](#method-needed-steps)() |
@@ -205,13 +208,25 @@ Can the ability have steps? Not a toggle; a combo and a power-up say no themselv
 
 The steps that run: none for an ability that cannot have them
 
-### void add_step( step: AbilityStep, at: int = -1 ) {#method-add-step}
+### Array[AbilityStep] flat_steps( list: Array[AbilityStep] = steps ) {#method-flat-steps}
 
-Adds a step at the end (or at a place), with an id of its own
+Every step, each Repeat followed by the steps inside it. A place in this list is what the editor and the references mean by "the place of a step"
 
-### int find_step( step_id: int, among: Array[AbilityStep] = steps ) {#method-find-step}
+### RepeatAbilityStep repeat_of( step: AbilityStep ) {#method-repeat-of}
 
-The place of the step with this id, -1 when there is none
+The Repeat a step is inside, null for one of the list itself
+
+### String number_of( place: int ) {#method-number-of}
+
+The number of the step at a place as the editor shows it: "3", or "3.2" inside a Repeat
+
+### void add_step( step: AbilityStep, at: int = -1, into: RepeatAbilityStep = null ) {#method-add-step}
+
+Adds a step at the end (or at a place) of the list, or of a Repeat, with an id of its own. A copy of a Repeat gets ids for the steps inside it too, and what they ask of one another goes to the copies
+
+### int find_step( step_id: int, among: Array[AbilityStep] = [] ) {#method-find-step}
+
+The place of the step with this id (in `among`, or in flat_steps), -1 when there is none
 
 ### int waited_step( place: int ) {#method-waited-step}
 
@@ -223,7 +238,7 @@ May the step at `place` ask about the step with this id (0: the use)? It must be
 
 ### Array[int] needed_steps() {#method-needed-steps}
 
-The steps (their ids; 0: the use) whose end, place or hits a step of the list asks for
+The steps (their ids; 0: the use) whose end, place or hits a step of the list asks for, of those that apply effects
 
 ### void handle_completion( ability_instance: AbilityInstance ) {#method-handle-completion}
 

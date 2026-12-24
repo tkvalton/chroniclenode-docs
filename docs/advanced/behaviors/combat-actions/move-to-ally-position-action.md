@@ -15,6 +15,12 @@ Moves to a specific ally's position based on criteria
 | `float` | [offset_distance](#prop-offset-distance) | `2.0` |
 | `bool` | [should_walk](#prop-should-walk) | `false` |
 
+## Methods
+
+| | |
+|---|---|
+| `bool` | [moves_entity](#method-moves-entity)() |
+
 ## Enumerations
 
 ### enum AllyCriteria {#enum-allycriteria}
@@ -43,4 +49,10 @@ How far from the ally to stop.
 ### bool should_walk = false {#prop-should-walk}
 
 True when the entity walks and does not run.
+
+## Method descriptions
+
+### bool moves_entity() {#method-moves-entity}
+
+Does this action walk the entity somewhere? (Override it in the actions that do) *(from [CombatAction](/advanced/behaviors/combat-actions/combat-action))*
 

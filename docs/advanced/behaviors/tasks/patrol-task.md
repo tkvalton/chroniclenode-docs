@@ -42,6 +42,7 @@ FIXES APPLIED:
 | `void` | [execute_task_start](#method-execute-task-start)() |
 | `void` | [execute_task_complete](#method-execute-task-complete)() |
 | `void` | [execute_task_interrupt](#method-execute-task-interrupt)() |
+| `void` | [execute_task_go_on](#method-execute-task-go-on)() |
 | `void` | [execute_task_fail](#method-execute-task-fail)() |
 | `void` | [handle_path_failure](#method-handle-path-failure)() |
 | `Vector3` | [get_current_waypoint](#method-get-current-waypoint)() |
@@ -113,6 +114,10 @@ Called when the task finishes well.
 ### void execute_task_interrupt() {#method-execute-task-interrupt}
 
 Called when something interrupts the task.
+
+### void execute_task_go_on() {#method-execute-task-go-on}
+
+After a fight the patrol goes on to the point it was going to.
 
 ### void execute_task_fail() {#method-execute-task-fail}
 

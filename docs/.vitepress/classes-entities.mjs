@@ -289,7 +289,7 @@ export const groups = [
       },
       {
         "name": "EntityComponentRegistry",
-        "base": "RefCounted",
+        "base": "UnitComponents",
         "file": "runtime_classes/entity/components/entity_component_registry.gd"
       },
       {
@@ -348,6 +348,11 @@ export const groups = [
         "file": "runtime_classes/entity/npc_levels.gd"
       },
       {
+        "name": "ObjectComponents",
+        "base": "UnitComponents",
+        "file": "runtime_classes/entity/components/object_components.gd"
+      },
+      {
         "name": "PartyBags",
         "base": "RefCounted",
         "file": "runtime_classes/player/party_bags.gd"
@@ -371,6 +376,16 @@ export const groups = [
         "name": "Player",
         "base": "Entity",
         "file": "runtime_classes/entity/player.gd"
+      },
+      {
+        "name": "UnitComponents",
+        "base": "RefCounted",
+        "file": "runtime_classes/entity/components/unit_components.gd"
+      },
+      {
+        "name": "Units",
+        "base": "RefCounted",
+        "file": "runtime_classes/entity/units.gd"
       },
       {
         "name": "VehicleBody",

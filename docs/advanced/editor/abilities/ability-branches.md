@@ -20,10 +20,12 @@ The uses of a combo, the tiers of a power-up and the steps of the list of an act
 | `void` | [remove](#method-remove)( `ability: AbilityDefinition, index: int` ) *static* |
 | `void` | [move](#method-move)( `ability: AbilityDefinition, index: int, by: int` ) *static* |
 | `Array` | [lists](#method-lists)( `ability: AbilityDefinition` ) *static* |
-| `int` | [add_flow_step](#method-add-flow-step)( `ability: ActiveAbilityDefinition, kind: Script` ) *static* |
+| `int` | [add_flow_step](#method-add-flow-step)( `ability: ActiveAbilityDefinition, kind: Script, place: int = -1` ) *static* |
+| `RepeatAbilityStep` | [repeat_at](#method-repeat-at)( `ability: ActiveAbilityDefinition, place: int` ) *static* |
 | `int` | [copy_flow_step](#method-copy-flow-step)( `ability: ActiveAbilityDefinition, index: int` ) *static* |
 | `void` | [remove_flow_step](#method-remove-flow-step)( `ability: ActiveAbilityDefinition, index: int` ) *static* |
-| `void` | [move_flow_step](#method-move-flow-step)( `ability: ActiveAbilityDefinition, index: int, by: int` ) *static* |
+| `bool` | [can_move_flow_step](#method-can-move-flow-step)( `ability: ActiveAbilityDefinition, index: int, by: int` ) *static* |
+| `int` | [move_flow_step](#method-move-flow-step)( `ability: ActiveAbilityDefinition, index: int, by: int` ) *static* |
 | `void` | [release](#method-release)( `ability: AbilityDefinition, id: int` ) *static* |
 | `int` | [to_effects_list](#method-to-effects-list)( `ability: AbilityDefinition, old_id: int` ) *static* |
 
@@ -69,9 +71,13 @@ Changes places with a neighbour. A tier takes its effects along: the thresholds 
 
 Every list of effect ids of the ability
 
-### int add_flow_step( ability: ActiveAbilityDefinition, kind: Script ) {#method-add-flow-step}
+### int add_flow_step( ability: ActiveAbilityDefinition, kind: Script, place: int = -1 ) {#method-add-flow-step}
 
-A new step of the list, of a kind, at the end. Returns its place
+A new step of a kind at the end of the list, or at the end of the Repeat that is at `place` or holds it. Returns its place
+
+### RepeatAbilityStep repeat_at( ability: ActiveAbilityDefinition, place: int ) {#method-repeat-at}
+
+The Repeat at a place, or that the step there is inside; null otherwise
 
 ### int copy_flow_step( ability: ActiveAbilityDefinition, index: int ) {#method-copy-flow-step}
 
@@ -81,9 +87,13 @@ A copy of a step after it, with an id of its own and the same effects. Returns t
 
 *No description yet.*
 
-### void move_flow_step( ability: ActiveAbilityDefinition, index: int, by: int ) {#method-move-flow-step}
+### bool can_move_flow_step( ability: ActiveAbilityDefinition, index: int, by: int ) {#method-can-move-flow-step}
 
-*No description yet.*
+Is there a neighbour to change places with (in the same list: a step does not leave or enter a Repeat)?
+
+### int move_flow_step( ability: ActiveAbilityDefinition, index: int, by: int ) {#method-move-flow-step}
+
+Returns the new place of the step
 
 ### void release( ability: AbilityDefinition, id: int ) {#method-release}
 

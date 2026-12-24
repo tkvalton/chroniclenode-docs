@@ -143,6 +143,11 @@ export const groups = [
         "file": "data_classes/abilities/steps/apply_ability_step.gd"
       },
       {
+        "name": "RepeatAbilityStep",
+        "base": "AbilityStep",
+        "file": "data_classes/abilities/steps/repeat_ability_step.gd"
+      },
+      {
         "name": "ShowAbilityStep",
         "base": "AbilityStep",
         "file": "data_classes/abilities/steps/show_ability_step.gd"
@@ -151,6 +156,11 @@ export const groups = [
         "name": "WaitAbilityStep",
         "base": "AbilityStep",
         "file": "data_classes/abilities/steps/wait_ability_step.gd"
+      },
+      {
+        "name": "WaitForAbilityStep",
+        "base": "AbilityStep",
+        "file": "data_classes/abilities/steps/wait_for_ability_step.gd"
       }
     ]
   },
@@ -998,6 +1008,11 @@ export const groups = [
         "name": "CastRecord",
         "base": "RefCounted",
         "file": "runtime_classes/entity/abilities/effects/cast_record.gd"
+      },
+      {
+        "name": "CastState",
+        "base": "RefCounted",
+        "file": "runtime_classes/entity/abilities/cast_state.gd"
       },
       {
         "name": "EffectGroupRules",

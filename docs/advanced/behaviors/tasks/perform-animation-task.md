@@ -4,7 +4,7 @@
 
 **Inherits:** [BehaviorTask](/advanced/behaviors/tasks/behavior-task) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-The NPC plays a social animation (an emote, an action, a random one) and the task is over when it has played. A clip that loops, or an action with a loop, goes on for the *Task Duration* (its start and end included), else for *Loop Count* rounds, else for one round. A fight ends the pose; it is played again after the fight. An animation the NPC does not have fails the task after a moment.
+The NPC plays a social animation (an emote, an action, a random one) and the task is over when it has played. A clip that loops, or an action with a loop, goes on for the *Task Duration* (its start and end included), else for *Loop Count* rounds, else for one round. A fight ends the pose; it is played again after the fight. An animation the NPC does not have fails the task after a moment. With an *Animation Position* the NPC walks there first; the *Task Duration* counts from its arrival. A place it cannot reach fails the task.
 
 ## Properties
 
@@ -30,11 +30,14 @@ The NPC plays a social animation (an emote, an action, a random one) and the tas
 |---|---|
 | `void` | [execute_task_start](#method-execute-task-start)() |
 | `void` | [execute_task_complete](#method-execute-task-complete)() |
+| `void` | [execute_task_hold](#method-execute-task-hold)() |
 | `void` | [execute_task_interrupt](#method-execute-task-interrupt)() |
 | `void` | [execute_task_fail](#method-execute-task-fail)() |
 
 ## Constants
 
+- `float` **AT_PLACE** = `0.35` - This near to the place (across the ground) it need not walk
+- `float` **WALK_PROGRESS** = `1.0` - A walk that is broken off is tried again when it came this much nearer
 - `float` **MISSING_SECONDS** = `1.0` - How long the task of a missing animation lasts: a schedule that has nothing else does not start it again every frame
 
 ## Property descriptions
@@ -57,7 +60,7 @@ Direction to face before starting animation (Vector3.ZERO = no change)
 
 ### Vector3 animation_position = Vector3.ZERO {#prop-animation-position}
 
-Position to move to before starting (Vector3.ZERO = current position)
+Position to move to before starting (Vector3.ZERO = where it stands)
 
 ## Variable descriptions
 
@@ -86,6 +89,10 @@ Starts the task.
 ### void execute_task_complete() {#method-execute-task-complete}
 
 Called when the task finishes well.
+
+### void execute_task_hold() {#method-execute-task-hold}
+
+A fight breaks the way there off: the time of the way does not count
 
 ### void execute_task_interrupt() {#method-execute-task-interrupt}
 

@@ -37,6 +37,7 @@ The manager uses a deferred removal system to prevent modifying collections duri
 | | |
 |---|---|
 | `void` | [connect_signals](#method-connect-signals)( `system_hub: GameHost.SystemHub` ) |
+| `void` | [look_again](#method-look-again)() |
 | `void` | [enable_processing](#method-enable-processing)() |
 | `void` | [disable_processing](#method-disable-processing)() |
 | `void` | [add_nameplate](#method-add-nameplate)( `owner: Variant` ) |
@@ -90,6 +91,10 @@ The manager of the party.
 ### void connect_signals( system_hub: GameHost.SystemHub ) {#method-connect-signals}
 
 Connect to the PartyManager's signal for entity being freed
+
+### void look_again() {#method-look-again}
+
+Every nameplate works out in the next frame whether it shows. Call it after changing something it depends on in a way that has no signal
 
 ### void enable_processing() {#method-enable-processing}
 

@@ -134,6 +134,29 @@ func get_summary(_ability: AbilityDefinition) -> String:
 
 `perform` gets the [`AbilityRun`](/advanced/abilities-and-effects/runtime/ability-run): `run.wait(seconds)` holds the list, `run.apply(effect_ids, self)` applies effects. The exported fields are drawn in the form of the step. Override `get_warnings` to say what is wrong with it.
 
+## What a unit casts
+
+`Entity.cast_state` is a [`CastState`](/advanced/abilities-and-effects/runtime/cast-state), or null when the unit casts nothing. `Entity.cast_state_changed(state)` tells when it begins, when a drawn shot is held at full draw, and when it ends.
+
+| Asked | Read |
+|---|---|
+| What, at whom, how aimed | `ability`, `target` (null when it is gone), `aim` |
+| A cast, a channel, or a step that has the caster stand | `kind`: `CAST`, `CHANNEL`, `STEP` |
+| Running, held, over | `phase`: `RUNNING`, `HELD`, `ENDED` |
+| Since when, how long, how far | `started_at`, `length`, `get_progress()`, `get_time_left()` |
+| Interrupting | `is_interruptible()`, `get_interrupt_shield()` |
+| Why it ended | `end`: `DONE`, `EARLY`, `CANCELLED`, `REPLACED`, `INTERRUPTED`, `CONTROLLED`, `LOST_SIGHT`, `DIED` |
+
+- Read the state, not the timers of the ability: a slowed local time stretches those.
+- A step is no cast: for `STEP`, `casting_ability` is null and `cast_started` is not sent. With `open_ended` there is no countdown.
+- A use strategy of your own ends a cast with `user.note_cast_end(ability, why)` before `user.casting_ability = null`; without it the end is `CANCELLED`.
+
+```gdscript
+entity.cast_state_changed.connect(func(state: CastState) -> void:
+	if state.is_over() and state.end == CastState.End.INTERRUPTED:
+		print("interrupted after ", state.get_progress()))
+```
+
 ## What effects do
 
 `CombatManager.effect_event(kind, instance, data)` tells what **every** effect does, instant or lasting, on a unit or in the world: `STARTED`, `CHANGED`, `TICKED`, `HIT`, `ENDED` and `REFUSED` (with `data.why`). Use it to follow what comes of one effect; to know what is on a unit now, use the [world events](/advanced/world/#world-events).

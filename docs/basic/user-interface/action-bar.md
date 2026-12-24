@@ -41,6 +41,23 @@ A part you do not want can be left out of the scene or turned off with the optio
 
 Several of these also follow the **player's settings** (Game Settings > UI > Action Bar): cooldown text, global cooldown text, health and resource text, and the cast bar can be turned off by the player.
 
+## Cast bar
+
+The **cast bar** over the action bar shows what the player casts or channels, and using an object with a time to use. The action bar stays in place when the bar comes. A channel that ticks has marks for its ticks. A drawn shot held at full draw, and a step of an ability that waits for something, show a full bar without a number.
+
+The bar flashes **red** and goes when a cast is cut off: stopped by the caster, interrupted, stopped by a stun or silence, or the target out of sight. It just goes when the cast finished, was replaced by another ability, or the caster died.
+
+The player turns it off with *Game Settings > UI > Action Bar*; its colour is one of the [Accessibility](/basic/game-settings/settings#ui) colours.
+
+**Of others:**
+
+| Bar | What it shows |
+|---|---|
+| A frame of the target, such as the [boss frame](/basic/types-and-groups/entity-tags#a-unit-frame-for-a-tag) | The ability's name and the seconds left, also for a cast that already runs when you target it |
+| A [nameplate](/basic/user-interface/nameplates) | A thin bar, without text |
+
+On these, the colour says whether the cast can be interrupted: the **interruptible** or **uninterruptible** cast bar colour of the Accessibility settings. A cast with an interrupt shield is yellow (1), orange (2) or red (3 or more).
+
 ## Rows
 
 Slots are drawn in **rows of 10**, as many rows as the slot count needs. The bar starts with the rows that hold something (so a character with slots 1 to 3 planned shows one row) and the **AddRow** and **RemoveRow** controls change how many rows are visible. The number of rows is not a limit on slots: a hidden row still fires.

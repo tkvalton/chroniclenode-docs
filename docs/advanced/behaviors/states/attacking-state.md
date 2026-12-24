@@ -30,6 +30,7 @@ Key features:
 | `void` | [enter](#method-enter)() |
 | `void` | [exit](#method-exit)() |
 | `void` | [update](#method-update)( `delta: float` ) |
+| `void` | [forget_reach](#method-forget-reach)() |
 | `void` | [walk_into_reach](#method-walk-into-reach)( `target: Entity, face_at_end: bool = true` ) |
 | `void` | [end_walk](#method-end-walk)() |
 | `void` | [check_and_update_facing](#method-check-and-update-facing)() |
@@ -73,6 +74,10 @@ Called when exiting the attacking state
 ### void update( delta: float ) {#method-update}
 
 Called every frame to check state transitions
+
+### void forget_reach() {#method-forget-reach}
+
+The next fight counts anew
 
 ### void walk_into_reach( target: Entity, face_at_end: bool = true ) {#method-walk-into-reach}
 

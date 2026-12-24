@@ -296,6 +296,9 @@ const SYSTEMS = {
         slug: 'runtime',
         dirs: [
           ['runtime_classes/entity/entity.gd', false],
+          ['runtime_classes/entity/units.gd', false],
+          ['runtime_classes/entity/components/unit_components.gd', false],
+          ['runtime_classes/entity/components/object_components.gd', false],
           ['runtime_classes/entity/player.gd', false],
           ['runtime_classes/entity/npc.gd', false],
           ['runtime_classes/entity/npc_levels.gd', false],

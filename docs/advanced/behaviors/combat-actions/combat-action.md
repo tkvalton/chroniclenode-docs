@@ -30,6 +30,7 @@ CombatAction is the base class for all combat actions. Actions represent things 
 |---|---|
 | `void` | [set_system_refs](#method-set-system-refs)( `p_system_hub: GameHost.SystemHub` ) |
 | `bool` | [can_execute](#method-can-execute)( `entity: Entity` ) |
+| `bool` | [moves_entity](#method-moves-entity)() |
 | `void` | [process](#method-process)( `_delta: float` ) |
 | `bool` | [execute](#method-execute)( `entity: Entity` ) |
 | `void` | [cleanup](#method-cleanup)() |
@@ -71,6 +72,10 @@ Gives the action and its conditions the hub of the game systems.
 ### bool can_execute( entity: Entity ) {#method-can-execute}
 
 Check if this action can be executed
+
+### bool moves_entity() {#method-moves-entity}
+
+Does this action walk the entity somewhere? (Override it in the actions that do)
 
 ### void process( _delta: float ) {#method-process}
 

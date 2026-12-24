@@ -14,6 +14,12 @@ Maintains a specific distance from target by moving closer or farther as needed.
 | `float` | [tolerance](#prop-tolerance) | `1.5` |
 | `bool` | [should_walk](#prop-should-walk) | `false` |
 
+## Methods
+
+| | |
+|---|---|
+| `bool` | [moves_entity](#method-moves-entity)() |
+
 ## Property descriptions
 
 ### float desired_distance = 8.0 {#prop-desired-distance}
@@ -27,4 +33,10 @@ How far off that distance the entity may be before it moves.
 ### bool should_walk = false {#prop-should-walk}
 
 True when the entity walks and does not run.
+
+## Method descriptions
+
+### bool moves_entity() {#method-moves-entity}
+
+Does this action walk the entity somewhere? (Override it in the actions that do) *(from [CombatAction](/advanced/behaviors/combat-actions/combat-action))*
 

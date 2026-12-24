@@ -43,7 +43,10 @@ Unified interactable object class - uses InteractableDefinition + Interactions A
 | `bool` | [has_event_interaction](#var-has-event-interaction) | `false` |
 | `ChronoManager` | [chrono_manager](#var-chrono-manager) |  |
 | `Array` | [loot_rolled](#var-loot-rolled) | `[]` |
-| `ComponentsManager` | [components](#var-components) |  |
+| `bool` | [is_away](#var-is-away) | `false` |
+| `int` | [stand_in_id](#var-stand-in-id) | `0` |
+| `bool` | [stand_in_gets_loot](#var-stand-in-gets-loot) | `false` |
+| `ObjectComponents` | [components](#var-components) |  |
 | `int` | [spawn_id](#var-spawn-id) | `0` |
 
 ## Methods
@@ -65,6 +68,7 @@ Unified interactable object class - uses InteractableDefinition + Interactions A
 | `int` | [run_loot_rules](#method-run-loot-rules)( `trigger: LootRule.Trigger, receiver: Entity = null` ) |
 | `bool` | [has_pending_loot](#method-has-pending-loot)() |
 | `bool` | [has_lootable_remains](#method-has-lootable-remains)() |
+| `void` | [set_away](#method-set-away)( `away: bool` ) |
 | `void` | [process_interaction](#method-process-interaction)( `entity: Entity` ) |
 | `String` | [get_requirements_blocker](#method-get-requirements-blocker)( `entity: Entity` ) |
 | `bool` | [is_in_use](#method-is-in-use)() |
@@ -305,7 +309,19 @@ SystemRefs
 
 The numbers of the loot rules that have rolled (a rule on Initialize or First Access rolls once). Saved with the object
 
-### ComponentsManager components {#var-components}
+### bool is_away = false {#var-is-away}
+
+An NPC stands in its place (ObjectStandIn: a chest that was a mimic): it is hidden, nothing touches it and nobody can use it, but it keeps its state (set_away)
+
+### int stand_in_id = 0 {#var-stand-in-id}
+
+The spawn id of the NPC that stands in its place, 0 when that one was killed
+
+### bool stand_in_gets_loot = false {#var-stand-in-gets-loot}
+
+Does what it holds go onto the body of that NPC?
+
+### ObjectComponents components {#var-components}
 
 The components of the object (stats, effects, inventory, rig ...), made when it is initialized.
 
@@ -374,6 +390,10 @@ Is there a rule that rolls the first time the object is opened and has not rolle
 ### bool has_lootable_remains() {#method-has-lootable-remains}
 
 Does a destroyed object still hold something to take (loot in its inventory, or a rule that rolls when it is opened)?
+
+### void set_away( away: bool ) {#method-set-away}
+
+Takes the object out of the world without removing it, or puts it back: hidden, with its collision, its prompt, its map marker and its sounds. Whoever uses it is done with it. What it holds and the state it is in stay, also in a save
 
 ### void process_interaction( entity: Entity ) {#method-process-interaction}
 
@@ -505,7 +525,7 @@ Completes the HealingResult for a heal on this object (see StatsComponent.take_h
 
 ### bool can_apply_school_effect( school_id: int, source_entity: Variant = null, effect: EffectInstance = null ) {#method-can-apply-school-effect}
 
-Can an effect of this school land on the object?
+Can an effect of this school land on the object? (One without stats has no immunity)
 
 ### float get_current_health() {#method-get-current-health}
 

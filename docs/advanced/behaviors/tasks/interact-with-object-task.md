@@ -37,6 +37,7 @@ Make entity interact with a specific interactable object by unique ID Enhanced w
 | `void` | [execute_task_start](#method-execute-task-start)() |
 | `void` | [execute_task_complete](#method-execute-task-complete)() |
 | `void` | [execute_task_interrupt](#method-execute-task-interrupt)() |
+| `void` | [execute_task_go_on](#method-execute-task-go-on)() |
 | `void` | [execute_task_fail](#method-execute-task-fail)() |
 | `InteractableObject` | [get_target_interactable](#method-get-target-interactable)() |
 | `float` | [get_distance_to_target](#method-get-distance-to-target)() |
@@ -123,6 +124,10 @@ Called when the task finishes well.
 ### void execute_task_interrupt() {#method-execute-task-interrupt}
 
 Called when something interrupts the task.
+
+### void execute_task_go_on() {#method-execute-task-go-on}
+
+The object was used before the fight: it is not used again (a door would close)
 
 ### void execute_task_fail() {#method-execute-task-fail}
 

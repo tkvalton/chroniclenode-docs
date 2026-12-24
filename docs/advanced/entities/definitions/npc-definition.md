@@ -19,6 +19,8 @@ NPCDefinition extends EntityDefinition with combat stats, AI behavior, and loot 
 | `TemplateBaseline` | [template_baseline](#prop-template-baseline) |  |
 | `Array[int]` | [template_fixed_stats](#prop-template-fixed-stats) | `[]` |
 | `QuestGiverVFXSet` | [quest_giver_vfx](#prop-quest-giver-vfx) |  |
+| `bool` | [never_moves](#prop-never-moves) | `false` |
+| `bool` | [can_be_pushed](#prop-can-be-pushed) | `false` |
 | `Array[LootRule]` | [loot_rules](#prop-loot-rules) | `[]` |
 | `LootTableLogic` | [loot_table_logic](#prop-loot-table-logic) | `LootTableLogic.NONE` |
 | `int` | [loot_table](#prop-loot-table) | `0` |
@@ -164,6 +166,16 @@ Stats whose base value does not follow the template (they have the value set her
 ### QuestGiverVFXSet quest_giver_vfx {#prop-quest-giver-vfx}
 
 Loops of its own over it for the state of its quests (the Gameplay Config's for a state left empty). Null = the config's
+
+*Movement*
+
+### bool never_moves = false {#prop-never-moves}
+
+It never leaves its place: a turret, a totem, a plant that bites. It turns, casts and fights from where it stands, but it does not walk, chase, wander, follow, flee or step aside, and it leaves a fight when nobody has been in its reach for a while (see NeverMoves). Its own abilities that move it (a leap, a teleport) still do
+
+### bool can_be_pushed = false {#prop-can-be-pushed}
+
+With Never Moves: pushes, pulls, swaps, water and wind move it all the same, as they move a rooted character. Off = it is fixed to the ground
 
 *Loot Configuration*
 

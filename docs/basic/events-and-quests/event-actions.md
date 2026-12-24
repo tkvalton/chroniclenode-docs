@@ -113,7 +113,25 @@ Open, close, lock, unlock, switch, repair, break or spawn doors, chests, switche
 | [**Set Switch State**](/advanced/events-and-quests/actions-interactable-objects/set-switch-state-action) (`SetSwitchStateAction`) | Set a switch or light to a specific state (ON/OFF/BROKEN) |
 | [**Set Trap State**](/advanced/events-and-quests/actions-interactable-objects/set-trap-state-action) (`SetTrapStateAction`) | Set a trap to ARMED state (ready to trigger) |
 | [**Spawn Interactable**](/advanced/events-and-quests/actions-interactable-objects/spawn-interactable-action) (`SpawnInteractableAction`) | Spawn a new dynamic interactable at a specific position |
+| [**Swap Object For NPC**](/advanced/events-and-quests/actions-interactable-objects/swap-object-for-npc-action) (`SwapObjectForNPCAction`) | Put an NPC in the place of a placed object (a chest that is a mimic), or the object back ([below](#swap-object-for-npc)) |
 | [**Toggle Switch**](/advanced/events-and-quests/actions-interactable-objects/toggle-switch-action) (`ToggleSwitchAction`) | Toggle a switch between ON and OFF states |
+
+### Swap Object For NPC
+
+| Field | What it does |
+|---|---|
+| **Swap** | **Object For NPC**: the object goes, the NPC comes. **Back**: the NPC goes, the object comes back as it was |
+| **Interactable Unique Id** | The placed object. The objects of a spawner cannot be named |
+| **Entity Id** | The NPC that takes its place |
+| **Loot** | **Goes To NPC**: what the object holds is on the body when the NPC dies. **Stays In Object**: it is there again when the object comes back |
+| **Attacks Opener** | The NPC goes for the one who has the object open, else whoever set the event off, when it can attack them |
+
+- The NPC stands in the place and with the facing of the object; that is also its home. The object is not removed: it is hidden with its collision, prompt, map marker and sounds, cannot be used or harmed, and keeps its state.
+- The swap happens after what set the event off has finished.
+- A save, or leaving the world, keeps the object away. When the world did not keep the living NPC, the object is back in its place.
+- **Back** takes a living NPC away without loot or experience; the body of a killed one stays. After the NPC is killed the object stays away until an action puts it back.
+
+The [Local Events](/basic/events-and-quests/local-events) tab has the recipe *A chest is a mimic*.
 
 ## Interactions
 

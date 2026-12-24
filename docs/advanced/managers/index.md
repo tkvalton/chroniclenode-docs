@@ -91,6 +91,7 @@ Not managers, but used the same way from anywhere: the [`Database`](/advanced/da
 | [LootGains](/advanced/managers/utilities/loot-gains) | Whose loot gains count for the drops of a loot rule: the amount (loot quantity), the quality (magic find), and the item level when it comes from the receiver. |
 | [MountSaves](/advanced/managers/utilities/mount-saves) | Puts the rides back after a game is loaded. |
 | [PlayerUtility](/advanced/managers/utilities/player-utility) | Holds the player that is in control now (a static variable): `get_current_player` and `set_current_player`. |
+| [ProjectFiles](/advanced/managers/utilities/project-files) | The files under res://, in the project and in an exported game alike. |
 | [RangeQueryUtil](/advanced/managers/utilities/range-query-util) | RangeQueryUtil is a global system providing various helper functions for game logic, particularly focusing on spatial queries and entity relationships within the game world. |
 | [SaveSections](/advanced/managers/utilities/save-sections) | Saving your own systems (save plan D19): register a section with a save and a load function, and it goes into every save and comes back with every load, in the part of the save it belongs to. |
 | [SaveValues](/advanced/managers/utilities/save-values) | Keeps values what they are through a save file. |

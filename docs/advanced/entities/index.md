@@ -37,6 +37,21 @@ Reached through `entity.components`: `stats()`, `effects()`, `abilities()`, `equ
 
 The **mediator** forwards the signals of the components as the public signals of `Entity`: `damage_taken`, `hit_dealt`, `hit_received`, `ability_cast`, `effect_gained`, `healing_received`, `leveled_up`, `equipment_changed`, `item_used` and more (all on the [Entity](/advanced/entities/runtime/entity) class page). Listen to the entity, not to its components. `equipment_changed` comes last, after set bonuses and the weapon attack have followed. To hear of every unit and object at once, use the [world events](/advanced/world/#world-events).
 
+## Characters and objects
+
+Both hold their parts the same way. [`UnitComponents`](/advanced/entities/runtime/unit-components) gives `stats()`, `effects()`, `inventory()`, `audio()`, `rig()`, `has_stats()` and the questions about stats, pools and effects; a part a unit does not have is null. [`EntityComponentRegistry`](/advanced/entities/runtime/entity-component-registry) extends it for characters, and [`ObjectComponents`](/advanced/entities/runtime/object-components) for objects (it replaces `InteractableObject.ComponentsManager`).
+
+[`Units`](/advanced/entities/runtime/units) answers questions about either:
+
+| Call | True for |
+|---|---|
+| `Units.is_unit(x)` | A character or an object that still exists. Never null, a point or a freed thing |
+| `Units.is_down(x)` | A dead character, a destroyed object |
+| `Units.is_targetable(x)` | Every character; an object that can be targeted directly and has stats |
+| `Units.is_gone(x)` | Something that was freed. `is` raises an error on it, so ask this first |
+
+On an object with stats, heal, heal over time, immunity and clear work, and its school immunities refuse effects. A destroyed object refuses effects from others, as a corpse does. Control, movement, stat buffs, absorbs and procs stay for characters.
+
 ## The state component
 
 [`EntityStateComponent`](/advanced/behaviors/states/entity-state-component) owns what an NPC (or a controlled-by-AI member) does:
@@ -182,11 +197,14 @@ An entity saves its stats and pools, effects, inventory, equipment, abilities wi
 | [MovementLooks](/advanced/entities/runtime/movement-looks) | Plays the movement VFX of one character (D, E, F and I of docs/systems/vfx-hooks-plan.md): footprints, the trail, the jump and the landing, and what the water (a movement volume) it is in gives. |
 | [NPC](/advanced/entities/runtime/npc) | NPC represents a non-player character in the game. |
 | [NpcLevels](/advanced/entities/runtime/npc-levels) | The level of an NPC and the experience it gives, by the settings of the project (Gameplay Config: NPC Level Scaling and Kill Experience). |
+| [ObjectComponents](/advanced/entities/runtime/object-components) | The parts of an object (InteractableObject): always a rig and sounds, stats and effects when it can be a target, and a bag |
 | [PartyBags](/advanced/entities/runtime/party-bags) | The bags of a party counted together, for what the party does as one (the objectives and the hand-in of a party's quest): how many of an item its members hold between them, and taking items from whoever holds them. |
 | [PartyManager](/advanced/entities/runtime/party-manager) | PartyManager manages the physical containers and setup for the player party system. |
 | [Pet](/advanced/entities/runtime/pet) | Pet represents a summoned creature or Player controlled by an AI. |
 | [PetManagerComponent](/advanced/entities/runtime/pet-manager-component) | PetManagerComponent manages the pets owned by an entity. |
 | [Player](/advanced/entities/runtime/player) | Player represents a player-controlled character in the game. |
+| [UnitComponents](/advanced/entities/runtime/unit-components) | The parts of a character or an object: stats, effects, inventory, sounds, rig ... |
+| [Units](/advanced/entities/runtime/units) | The questions about a thing of the world that can be a character (Entity: a player, an NPC, a pet) or an object (InteractableObject: a crate, a door, a ward). |
 | [VehicleBody](/advanced/entities/runtime/vehicle-body) | Put this in the model of a vehicle to make its bodywork solid: people and creatures do not walk through it, also while it is parked. |
 | [VehicleWheels](/advanced/entities/runtime/vehicle-wheels) | Put this in the model of a vehicle to draw its wheels and its springs: the wheels roll as fast as the ground goes by, the front ones steer, each one follows the ground, and the body tilts with them, leans out of turns and dips when it brakes. |
 <!-- /classes -->

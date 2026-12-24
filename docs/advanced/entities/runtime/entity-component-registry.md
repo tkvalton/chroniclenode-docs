@@ -2,7 +2,7 @@
 
 # EntityComponentRegistry
 
-**Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
+**Inherits:** [UnitComponents](/advanced/entities/runtime/unit-components) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 
 Unified component manager for Entity - combines registry and factory Provides type-safe access to all entity components with lazy initialization Eliminates timing issues by ensuring components exist when accessed
 
@@ -12,14 +12,9 @@ Unified component manager for Entity - combines registry and factory Provides ty
 |---|---|
 | `void` | [setup](#method-setup)( `system_hub: GameHost.SystemHub, owner_entity: Entity` ) |
 | `Variant` | [get_component](#method-get-component)( `type: ComponentType` ) |
-| `bool` | [has_component](#method-has-component)( `type: ComponentType` ) |
 | `void` | [create_mediator](#method-create-mediator)( `system_hub: GameHost.SystemHub, owner_entity: Entity` ) |
-| `StatsComponent` | [stats](#method-stats)() |
-| `EffectsComponent` | [effects](#method-effects)() |
 | `AbilityComponent` | [abilities](#method-abilities)() |
 | `EquipmentInventoryComponent` | [equipment](#method-equipment)() |
-| `InventoryComponent` | [inventory](#method-inventory)() |
-| `AudioComponent` | [audio](#method-audio)() |
 | `EntityRigComponent` | [rig](#method-rig)() |
 | `EntityAnimationPlayer` | [animation](#method-animation)() |
 | `EntityStateComponent` | [states](#method-states)() |
@@ -29,24 +24,6 @@ Unified component manager for Entity - combines registry and factory Provides ty
 | `void` | [set_nameplate](#method-set-nameplate)( `value: Nameplate` ) |
 | `Marker3D` | [nameplate_marker](#method-nameplate-marker)() |
 | `void` | [cleanup](#method-cleanup)() |
-
-## Enumerations
-
-### enum ComponentType {#enum-componenttype}
-
-The options of component type: stats, effects, abilities, equipment, inventory, audio, rig, animation, states, pets ....
-
-- **STATS** = `0`
-- **EFFECTS** = `1`
-- **ABILITIES** = `2`
-- **EQUIPMENT** = `3`
-- **INVENTORY** = `4`
-- **AUDIO** = `5`
-- **RIG** = `6`
-- **ANIMATION** = `7`
-- **STATES** = `8`
-- **PETS** = `9`
-- **MEDIATOR** = `10`
 
 ## Method descriptions
 
@@ -58,21 +35,9 @@ Initialize manager with entity reference
 
 Get a component by type with safety check
 
-### bool has_component( type: ComponentType ) {#method-has-component}
-
-Check if component exists
-
 ### void create_mediator( system_hub: GameHost.SystemHub, owner_entity: Entity ) {#method-create-mediator}
 
 Makes the mediator that connects the components of the entity.
-
-### StatsComponent stats() {#method-stats}
-
-Get stats component (convenience)
-
-### EffectsComponent effects() {#method-effects}
-
-Get effects component (convenience)
 
 ### AbilityComponent abilities() {#method-abilities}
 
@@ -81,14 +46,6 @@ Get abilities component (convenience)
 ### EquipmentInventoryComponent equipment() {#method-equipment}
 
 Get equipment component (convenience)
-
-### InventoryComponent inventory() {#method-inventory}
-
-Get inventory component (convenience)
-
-### AudioComponent audio() {#method-audio}
-
-Get audio component (convenience)
 
 ### EntityRigComponent rig() {#method-rig}
 

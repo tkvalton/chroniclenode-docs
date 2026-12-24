@@ -35,6 +35,7 @@ Runtime Mode:
 | `Marker3D` | [spawn_point](#var-spawn-point) |  |
 | `Interaction` | [interaction](#var-interaction) | `null` |
 | `Label3D` | [interact_prompt_label](#var-interact-prompt-label) |  |
+| `InteractableObject` | [stands_in_for](#var-stands-in-for) | `null` |
 | `bool` | [has_event_interaction](#var-has-event-interaction) | `false` |
 | `Timer` | [spawn_delay_timer](#var-spawn-delay-timer) | `null` |
 | `Timer` | [respawn_timer](#var-respawn-timer) | `null` |
@@ -66,6 +67,7 @@ Runtime Mode:
 | `ThreatTableComponent` | [get_threat_table](#method-get-threat-table)() |
 | `Vector3` | [get_spawn_position](#method-get-spawn-position)() |
 | `void` | [reset_to_spawn](#method-reset-to-spawn)() |
+| `bool` | [is_immobile](#method-is-immobile)() |
 | `void` | [remember_effects_before_fight](#method-remember-effects-before-fight)() |
 | `bool` | [is_effect_of_its_fight](#method-is-effect-of-its-fight)( `instance: EffectInstance` ) |
 | `void` | [recover_after_fight](#method-recover-after-fight)() |
@@ -74,6 +76,10 @@ Runtime Mode:
 | `void` | [hide_interact_prompt](#method-hide-interact-prompt)() |
 | `Dictionary` | [get_animation_tags](#method-get-animation-tags)() |
 | `Dictionary` | [to_save_data](#method-to-save-data)() |
+| `int` | [run_loot_rules](#method-run-loot-rules)( `trigger: LootRule.Trigger, receiver: Entity = null` ) |
+| `void` | [face_home](#method-face-home)( `yaw: float` ) |
+| `void` | [start_fight_with](#method-start-fight-with)( `who: Entity` ) |
+| `void` | [leave_world](#method-leave-world)() |
 | `void` | [set_active_state](#method-set-active-state)( `system_hub: GameHost.SystemHub, active: bool` ) |
 | `void` | [from_save_data](#method-from-save-data)( `save_data: Dictionary, system_hub: GameHost.SystemHub` ) |
 
@@ -111,6 +117,10 @@ Entity Interactions - NPCs can have multiple interaction types (conversation, ve
 ### Label3D interact_prompt_label {#var-interact-prompt-label}
 
 The label above the NPC that tells the player what the key does.
+
+### InteractableObject stands_in_for = null {#var-stands-in-for}
+
+The object it stands in the place of (ObjectStandIn: a mimic and its chest), or null
 
 ### bool has_event_interaction = false {#var-has-event-interaction}
 
@@ -218,6 +228,10 @@ Get the spawn position for this NPC
 
 Reset NPC to spawn position
 
+### bool is_immobile() {#method-is-immobile}
+
+(one that never moves cannot, whatever a cast or an effect that ends gives back)
+
 ### void remember_effects_before_fight() {#method-remember-effects-before-fight}
 
 Its fight starts: what it has now is its own (its passives, a blessing an event gave it); what comes during the fight goes if it leaves the fight alive
@@ -249,6 +263,22 @@ Override to get animation tags from NPCDefinition instead of equipment NPCs don'
 ### Dictionary to_save_data() {#method-to-save-data}
 
 Standardized save method (calls parent's to_save_data)
+
+### int run_loot_rules( trigger: LootRule.Trigger, receiver: Entity = null ) {#method-run-loot-rules}
+
+Its loot when it dies: what the object it stands in for holds comes with it
+
+### void face_home( yaw: float ) {#method-face-home}
+
+Turns it, now and whenever it is back at its home
+
+### void start_fight_with( who: Entity ) {#method-start-fight-with}
+
+Goes for someone, as when they came too near
+
+### void leave_world() {#method-leave-world}
+
+Is gone at once, alive: out of its fight, no loot and no experience
 
 ### void set_active_state( system_hub: GameHost.SystemHub, active: bool ) {#method-set-active-state}
 

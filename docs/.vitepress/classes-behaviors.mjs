@@ -536,6 +536,11 @@ export const groups = [
         "file": "runtime_classes/entity/components/states/navigation_controller.gd"
       },
       {
+        "name": "NeverMoves",
+        "base": "RefCounted",
+        "file": "runtime_classes/entity/components/states/never_moves.gd"
+      },
+      {
         "name": "PlayerCommandState",
         "base": "ActionState",
         "file": "runtime_classes/entity/components/states/action_states/state_player_command.gd"

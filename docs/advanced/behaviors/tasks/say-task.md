@@ -19,6 +19,7 @@ The NPC says a line or does an emote: the guard yawns while he idles, the mercha
 | | |
 |---|---|
 | `void` | [execute_task_start](#method-execute-task-start)() |
+| `void` | [execute_task_go_on](#method-execute-task-go-on)() |
 
 ## Property descriptions
 
@@ -43,4 +44,8 @@ Seconds the task lasts after the line (the animation plays out). 0 = the task is
 ### void execute_task_start() {#method-execute-task-start}
 
 Starts the task.
+
+### void execute_task_go_on() {#method-execute-task-go-on}
+
+The line was said before the fight: it is not said again
 

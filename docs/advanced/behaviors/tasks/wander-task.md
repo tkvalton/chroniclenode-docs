@@ -58,7 +58,7 @@ Center point for wandering (Vector3.ZERO = use entity's start position)
 
 ### float min_wander_distance = 2.0 {#prop-min-wander-distance}
 
-Minimum distance to move on each wander step
+Minimum distance to move on each wander step, and of its points from the center (an area smaller than this: half its radius)
 
 ### float max_wander_distance = 5.0 {#prop-max-wander-distance}
 

@@ -21,6 +21,7 @@ Shows something on the target or at a place: an animation of the caster, a sound
 | | |
 |---|---|
 | `bool` | [uses_aim](#method-uses-aim)() |
+| `bool` | [gives_place](#method-gives-place)() |
 | `void` | [perform](#method-perform)( `run: AbilityRun` ) |
 | `Dictionary` | [get_field_descriptions](#method-get-field-descriptions)() |
 | `String` | [get_summary](#method-get-summary)( `ability: AbilityDefinition` ) |
@@ -53,6 +54,10 @@ How long the visual and the warning stay; 0: as long as they last by themselves
 ### bool uses_aim() {#method-uses-aim}
 
 Does the kind use `to` (something is applied or shown somewhere)? *(from [AbilityStep](/advanced/abilities-and-effects/steps/ability-step))*
+
+### bool gives_place() {#method-gives-place}
+
+May a later step ask where this one ended? *(from [AbilityStep](/advanced/abilities-and-effects/steps/ability-step))*
 
 ### void perform( run: AbilityRun ) {#method-perform}
 
