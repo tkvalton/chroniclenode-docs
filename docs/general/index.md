@@ -28,3 +28,4 @@ Not sure? Start with the template. Play the demo for a few minutes, open the edi
 
 - [The editor at a glance](/general/editor-tour) shows what is in the Database tab and how the editors work.
 - The [Basic guide](/basic/) has one chapter for each part of the editor.
+- [Exporting your game](/general/exporting) turns your project into a program for players.

@@ -462,6 +462,7 @@ export const sidebar = [
       page('Using the template project', '/general/template'),
       page('Adding the addon to your project', '/general/adding-the-addon'),
       page('The editor at a glance', '/general/editor-tour'),
+      page('Exporting your game', '/general/exporting'),
       page('Troubleshooting', '/general/troubleshooting'),
     ],
   },

@@ -86,3 +86,4 @@ You can keep the demo content, delete the parts you do not want, or empty the pr
 
 - [The editor at a glance](/general/editor-tour)
 - The [Basic guide](/basic/)
+- [Exporting your game](/general/exporting)

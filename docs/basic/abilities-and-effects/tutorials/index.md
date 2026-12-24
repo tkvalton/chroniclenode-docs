@@ -16,3 +16,5 @@ They are written from the fields of the editors and the demo content. They are b
 :::
 
 More tutorials will follow in this order: hitting an area, a projectile, damage over time, scaling and critical hits, buffs and potions that share a cooldown, a bow with ammo and aiming, and the other kinds of ability.
+
+When your game is ready for others to play, see [Exporting your game](/general/exporting).
