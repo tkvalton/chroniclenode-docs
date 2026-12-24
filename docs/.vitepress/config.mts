@@ -1,6 +1,7 @@
 import { defineConfig } from 'vitepress'
 import { PRODUCT_NAME, DOCS_BASE, DOCS_HOSTNAME } from './site'
 import { sidebar } from './sidebar.mjs'
+import { lazySidebar } from './lazy-sidebar'
 
 export default defineConfig({
   title: PRODUCT_NAME,
@@ -8,6 +9,9 @@ export default defineConfig({
   base: DOCS_BASE,
   cleanUrls: true,
   lastUpdated: false,
+  // The page map and the menu data go into one file the browser keeps, not into every page
+  metaChunk: true,
+  vite: { plugins: [lazySidebar()] },
   sitemap: { hostname: DOCS_HOSTNAME },
   appearance: false,
   themeConfig: {

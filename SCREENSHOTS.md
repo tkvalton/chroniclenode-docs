@@ -14,7 +14,9 @@ Save each picture as a **PNG** in `docs/public/screenshots/`, named exactly as i
 - Leave out anything personal: file paths with your user name, the Godot project list.
 - A tooltip or highlight is only needed if the caption says so.
 
-## The list (42 screenshots)
+## The list (79 screenshots)
+
+An empty **Done** cell: not taken yet.
 
 | File | Page | What to show | Done |
 |---|---|---|---|
@@ -44,7 +46,7 @@ Save each picture as a **PNG** in `docs/public/screenshots/`, named exactly as i
 | `tutorial3-cast-settings.png` | `/basic/abilities-and-effects/tutorials/cast-time-and-interrupts` | The Cast strategy settings for Frost Bolt. | yes |
 | `tutorial2-gain-rage.png` | `/basic/abilities-and-effects/tutorials/cost-and-cooldown` | Spark gives 10 rage when it completes. | yes |
 | `tutorial2-overload.png` | `/basic/abilities-and-effects/tutorials/cost-and-cooldown` | Spark Overload: costs 30 rage, hits for 40. | yes |
-| `tutorial1-effect-type-dialog.png` | `/basic/abilities-and-effects/tutorials/first-damage-attack` | Creating the effect: name, category and type. | yes |
+| `tutorial1-effect-type-dialog.png` | `/basic/abilities-and-effects/tutorials/first-damage-attack` | Creating the effect: name, category and type. | retake: the name must be typed as "Spark Hit" |
 | `tutorial1-damage-effect.png` | `/basic/abilities-and-effects/tutorials/first-damage-attack` | The finished Spark Hit effect. | yes |
 | `tutorial1-ability.png` | `/basic/abilities-and-effects/tutorials/first-damage-attack` | The finished Spark ability. | yes |
 | `tutorial1-class-abilities.png` | `/basic/abilities-and-effects/tutorials/first-damage-attack` | Spark in the class's active abilities. | yes |
@@ -60,3 +62,40 @@ Save each picture as a **PNG** in `docs/public/screenshots/`, named exactly as i
 | `general-project-import.png` | `/general/template` | Importing the template project: pick its project.godot in the Godot Project Manager. | yes |
 | `general-main-menu.png` | `/general/template` | The main menu of the demo. | yes |
 | `general-demo-world.png` | `/general/template` | The demo world: a target dummy and an enemy by the river. | yes |
+| `effect-amount.png` | `/basic/abilities-and-effects/effect-amount` | The Amount section of a Damage effect. Add one part, so that a part shows. |  |
+| `immunities-editor.png` | `/basic/abilities-and-effects/immunities` | The Immunities editor (Abilities & Effects > Immunities), one entry selected. |  |
+| `skill-trees-editor.png` | `/basic/abilities-and-effects/skill-trees` | The Skill Trees editor (Abilities & Effects > Skill Trees), one entry selected. |  |
+| `behavior-scripts-editor.png` | `/basic/behaviors/behavior-scripts` | The Behavior Scripts editor (Behaviors > Behavior Scripts), one entry selected. |  |
+| `combat-scripts-editor.png` | `/basic/behaviors/combat-scripts` | The Combat Scripts editor (Behaviors > Combat Scripts), one entry selected. |  |
+| `conversations-editor.png` | `/basic/behaviors/conversations` | The Conversations editor (Behaviors > Conversations), one entry selected. |  |
+| `factions-editor.png` | `/basic/behaviors/factions` | The Factions editor (Behaviors > Factions), one entry selected. |  |
+| `trainers-editor.png` | `/basic/behaviors/trainers` | The Trainers editor (Behaviors > Trainers), one entry selected. |  |
+| `interactables-editor.png` | `/basic/entities/interactables` | The Interactables editor (Entities > Interactables), one entry selected. |  |
+| `npcs-editor.png` | `/basic/entities/npcs` | The NPCs editor (Entities > NPCs), one entry selected. |  |
+| `playable-character-editor.png` | `/basic/entities/playable-character` | The Playable Character editor (Entities > Playable Character), one entry selected. |  |
+| `player-classes-editor.png` | `/basic/entities/player-classes` | The Player Classes editor (Entities > Player Classes), one entry selected. |  |
+| `calculations-editor.png` | `/basic/entity-stats/calculations` | The Calculations editor (Entity Stats > Calculations), one entry selected. |  |
+| `pool-editor.png` | `/basic/entity-stats/pool` | The Pool editor (Entity Stats > Pool), one entry selected. |  |
+| `proficiencies-editor.png` | `/basic/entity-stats/proficiencies` | The Proficiencies editor (Entity Stats > Proficiencies), one entry selected. |  |
+| `stat-groups-editor.png` | `/basic/entity-stats/stat-groups` | The Stat Groups editor (Entity Stats > Stat Groups), one entry selected. |  |
+| `stats-editor.png` | `/basic/entity-stats/stats` | The Stats editor (Entity Stats > Stats), one entry selected. |  |
+| `trigger-tags-editor.png` | `/basic/entity-stats/trigger-tags` | The Trigger Tags editor (Entity Stats > Trigger Tags), one entry selected. |  |
+| `armor-class-editor.png` | `/basic/equipment-definitions/armor-class` | The Armor Class editor (Equipment Definitions > Armor Class), one entry selected. |  |
+| `equipment-slot-editor.png` | `/basic/equipment-definitions/equipment-slot` | The Equipment Slot editor (Equipment Definitions > Equipment Slot), one entry selected. |  |
+| `equipment-type-editor.png` | `/basic/equipment-definitions/equipment-type` | The Equipment Type editor (Equipment Definitions > Equipment Type), one entry selected. |  |
+| `quality-editor.png` | `/basic/equipment-definitions/quality` | The Quality editor (Equipment Definitions > Quality), one entry selected. |  |
+| `set-bonus-editor.png` | `/basic/equipment-definitions/set-bonus` | The Set Bonus editor (Equipment Definitions > Set Bonus), one entry selected. |  |
+| `weapon-class-editor.png` | `/basic/equipment-definitions/weapon-class` | The Weapon Class editor (Equipment Definitions > Weapon Class), one entry selected. |  |
+| `gameplay-config-editor.png` | `/basic/game-settings/gameplay-config` | The Gameplay Config editor (Game Settings > Gameplay Config), one entry selected. |  |
+| `affixes-editor.png` | `/basic/items/affixes` | The Affixes editor (Items > Affixes), one entry selected. |  |
+| `craft-recipes-editor.png` | `/basic/items/craft-recipes` | The Craft Recipes editor (Items > Craft Recipes), one entry selected. |  |
+| `craft-schools-editor.png` | `/basic/items/craft-schools` | The Craft Schools editor (Items > Craft Schools), one entry selected. |  |
+| `currency-editor.png` | `/basic/items/currency` | The Currency editor (Items > Currency), one entry selected. |  |
+| `items-editor.png` | `/basic/items/items` | The Items editor (Items > Items), one entry selected. |  |
+| `loot-tables-editor.png` | `/basic/items/loot-tables` | The Loot Tables editor (Items > Loot Tables), one entry selected. |  |
+| `vendors-editor.png` | `/basic/items/vendors` | The Vendors editor (Items > Vendors), one entry selected. |  |
+| `damage-types-editor.png` | `/basic/types-and-groups/damage-types` | The Damage Types editor (Types & Groups > Damage Types), one entry selected. |  |
+| `ui-tags-editor.png` | `/basic/types-and-groups/entity-tags` | The Entity Tags editor (Types & Groups > Entity Tags), one entry selected. |  |
+| `entity-tags-editor.png` | `/basic/types-and-groups/entity-types` | The Entity Types editor (Types & Groups > Entity Types), one entry selected. |  |
+| `school-types-editor.png` | `/basic/types-and-groups/school-types` | The School Types editor (Types & Groups > School Types), one entry selected. |  |
+| `socket-editor.png` | `/basic/types-and-groups/socket` | The Socket editor (Types & Groups > Socket), one entry selected. |  |
