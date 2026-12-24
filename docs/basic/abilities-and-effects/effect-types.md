@@ -1,6 +1,6 @@
 # Effect types
 
-<Shot name="effects-type-dialog" caption="The effect type dialog, with its categories and search box." />
+<Shot name="effects-type-dialog" caption="The effect type dialog, with its categories." />
 
 Every effect has a **type**: the thing it actually does. You choose it with the **Select Effect Type** button in the [Effects](/basic/abilities-and-effects/effects) editor. The dialog groups the types into categories and has a search box. When you pick a type, the editor shows that type's own fields below **Specific Properties**.
 

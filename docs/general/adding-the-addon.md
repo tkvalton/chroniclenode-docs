@@ -52,7 +52,7 @@ It does not create any content: there are no classes, abilities, items, quests o
 
 ## 3. Open the editor
 
-<Shot name="general-database-tab" caption="The Database tab, next to 2D, 3D, Script and Asset Store." />
+<Shot name="general-database-tab" caption="The Database tab, next to 2D, 3D, Script, Game and Asset Store." />
 
 Click the **Database** tab. The editor opens on the **World** category, with nothing in it yet. Use the drop-down at the top left to move between the categories. The [editor tour](/general/editor-tour) explains them.
 

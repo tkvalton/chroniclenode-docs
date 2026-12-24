@@ -4,7 +4,7 @@ The template project is a complete Godot project with ChronicleNode already inst
 
 ## Open it
 
-<Shot name="general-project-import" caption="Importing the template project in the Godot Project Manager." />
+<Shot name="general-project-import" caption="Importing the template project: pick its project.godot in the Godot Project Manager." />
 
 1. Download the template project and unpack it somewhere on your computer.
 2. Start **Godot 4.8**. In the Project Manager choose **Import**, browse to the unpacked folder, and select its `project.godot` file.
