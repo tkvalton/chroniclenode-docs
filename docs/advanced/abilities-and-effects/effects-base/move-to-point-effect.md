@@ -25,6 +25,7 @@ MoveToPointEffect - Base class for point-based movement effects Handles target p
 | | |
 |---|---|
 | `void` | [process_before_start](#method-process-before-start)( `effect_instance: EffectInstance` ) |
+| `bool` | [slides_body](#method-slides-body)() |
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
 | `void` | [apply_movement_to_point](#method-apply-movement-to-point)( `_effect_instance: EffectInstance, _entity: Entity, _target_position: Vector3` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
@@ -77,6 +78,10 @@ A one shot left where the move ends (an early stop counts). Not played after a d
 ### void process_before_start( effect_instance: EffectInstance ) {#method-process-before-start}
 
 Override duration setup — point movement effects own their lifecycle via movement completion. Set duration to permanent (0.0) so start_effect() won't create competing duration timers. Child classes that need immediate mode override this themselves.
+
+### bool slides_body() {#method-slides-body}
+
+Does this move slide the body itself, one step each physics frame (a charge)? Then nothing else may slide it. False: it puts the body at its place every step (a leap, an orbit)
 
 ### void specific_effect_logic( effect_instance: EffectInstance ) {#method-specific-effect-logic}
 

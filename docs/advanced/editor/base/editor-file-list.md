@@ -16,6 +16,7 @@ Universal file list that works with any resource type via ResourceManager Suppor
 | `Dictionary` | [open_files](#var-open-files) | `{}  # {path: {resource: Resource, display_name: String}}` |
 | `String` | [current_file_path](#var-current-file-path) | `""` |
 | `Texture2D` | [file_icon](#var-file-icon) |  |
+| `Callable` | [warning_of](#var-warning-of) | `Callable()` |
 
 ## Methods
 
@@ -32,6 +33,8 @@ Universal file list that works with any resource type via ResourceManager Suppor
 | `void` | [remove_file](#method-remove-file)( `file_path: String` ) |
 | `void` | [update_file_display_name](#method-update-file-display-name)( `file_path: String, resource: Resource` ) |
 | `void` | [select_file](#method-select-file)( `file_path: String` ) |
+| `void` | [refresh_mark](#method-refresh-mark)( `file_path: String, resource: Resource` ) |
+| `void` | [forget_marks](#method-forget-marks)() |
 | `Array[String]` | [get_open_files](#method-get-open-files)() |
 | `bool` | [has_file](#method-has-file)( `file_path: String` ) |
 | `String` | [get_selected_file](#method-get-selected-file)() |
@@ -82,6 +85,10 @@ Universal file list that works with any resource type via ResourceManager Suppor
 
 *No description yet.*
 
+### Callable warning_of = Callable() {#var-warning-of}
+
+What is wrong in an entry: (resource) -&gt; [&#123;"message"&#125;]. An entry with something is marked, and its tooltip says what
+
 ## Method descriptions
 
 ### void setup_managers( p_resource_manager: ResourceManager ) {#method-setup-managers}
@@ -127,6 +134,14 @@ Update display name for a file (when resource properties change)
 ### void select_file( file_path: String ) {#method-select-file}
 
 Select a specific file
+
+### void refresh_mark( file_path: String, resource: Resource ) {#method-refresh-mark}
+
+Asks one entry again, and redraws when what it says changed
+
+### void forget_marks() {#method-forget-marks}
+
+Asks every entry again
 
 ### Array[String] get_open_files() {#method-get-open-files}
 

@@ -18,6 +18,7 @@ All the resources extend DatabaseResource. The database also makes the few resou
 |---|---|---|
 | `Variant` | [REGISTRY](#var-registry) | `{ ... }` |
 | `bool` | [defer_scan](#var-defer-scan) | `false` |
+| `Callable` | [move_to_bin](#var-move-to-bin) | `_move_to_system_bin` |
 
 ## Methods
 
@@ -39,7 +40,9 @@ All the resources extend DatabaseResource. The database also makes the few resou
 | `DatabaseResource` | [create_resource](#method-create-resource)( `type: String, res_name: String, type_override: GDScript = null` ) *static* |
 | `bool` | [save_resource](#method-save-resource)( `type: String, res: DatabaseResource` ) *static* |
 | `DatabaseResource` | [get_resource](#method-get-resource)( `type: String, id: int` ) *static* |
-| `bool` | [delete_resource](#method-delete-resource)( `type: String, id: int` ) *static* |
+| `bool` | [send_to_bin](#method-send-to-bin)( `path: String` ) *static* |
+| `String` | [bin_refused_text](#method-bin-refused-text)( `what: String` ) *static* |
+| `bool` | [delete_resource](#method-delete-resource)( `type: String, id: int, to_bin: bool = false` ) *static* |
 | `Dictionary` | [get_content_fingerprints](#method-get-content-fingerprints)() *static* |
 | `String` | [get_content_fingerprint](#method-get-content-fingerprint)( `prints: Dictionary = {}` ) *static* |
 | `Array[String]` | [compare_fingerprints](#method-compare-fingerprints)( `mine: Dictionary, theirs: Dictionary` ) *static* |
@@ -85,6 +88,7 @@ All the resources extend DatabaseResource. The database also makes the few resou
 - `int` **ID_DEFAULT_WEATHER_CONFIG** = `1000001` - The id of the built-in clear weather (no particles, dry ground).
 - `int` **ID_DEFAULT_POPUP** = `1000001` - The popup that comes with the toolkit (title, text, icon, button)
 - `String` **DEFAULT_POPUP_SCENE** = `"res://addons/chroniclenode/ui_scenes/in_game/popups/default_popup_ui.tscn"` - The scene a popup uses when it has none of its own.
+- `String` **BIN_NOTE** = `"Its file goes to the recycle bin."` - What the question before a delete says about the file
 
 ## Variable descriptions
 
@@ -95,6 +99,10 @@ Every type of resource: the key is the type name used everywhere (`"effect"`, `"
 ### bool defer_scan = false {#var-defer-scan}
 
 While this is set the editor's file scan after a save or a delete waits (a batch of saves sets it, then calls flush_scan once)
+
+### Callable move_to_bin = _move_to_system_bin {#var-move-to-bin}
+
+Puts a file or a folder (its whole path) in the recycle bin of the system. A run without a screen (a test, a build server) has nobody who takes it out again and often no bin: there it is removed. A test puts its own in here
 
 ## Method descriptions
 
@@ -162,9 +170,17 @@ Writes a resource to `<folder of the type>/<id>.tres`, sets its resource_path an
 
 The resource of a type with this id, or null. The usual way to follow a reference: `Database.get_resource("effect", child_effect_id)`.
 
-### bool delete_resource( type: String, id: int ) {#method-delete-resource}
+### bool send_to_bin( path: String ) {#method-send-to-bin}
 
-Deletes the file of a resource and takes it out of the cache. Other resources that still refer to the id are not changed: they find nothing the next time they look it up.
+A file (or a folder) that somebody deletes by hand in an editor goes to the recycle bin. False when the bin did not take it: it is still there, and the editor says so (`bin_refused_text`)
+
+### String bin_refused_text( what: String ) {#method-bin-refused-text}
+
+What an editor says when the bin did not take the file of `what` ("letter", "zone" ...)
+
+### bool delete_resource( type: String, id: int, to_bin: bool = false ) {#method-delete-resource}
+
+Deletes the file of a resource and takes it out of the cache. Other resources that still refer to the id are not changed: they find nothing the next time they look it up. `to_bin`: the file goes to the recycle bin of the system (what somebody deletes by hand in an editor list); when the bin does not take it, nothing is deleted
 
 ### Dictionary get_content_fingerprints() {#method-get-content-fingerprints}
 

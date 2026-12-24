@@ -36,7 +36,7 @@ The **Land** effect (same group) ends the Flight effects on its target. Leave **
 
 ## Flight energy
 
-Flying can cost energy. It is off until you choose who uses it in [Gameplay Config > Flying](/basic/game-settings/gameplay-config#flying). The player is warned at a fifth of it, and a flyer whose energy runs out comes down gently. It comes back on the ground. A Flight effect (**Uses Flight Energy**) and a [mount](/basic/entities/mounts) (**Flying uses its energy**) can be free of it. The HUD shows the energy as a bar above the breath bar (`FlightEnergyBarUI`). For a potion of your own, call `Entity.flight.restore_energy(seconds)`.
+Flying can cost energy. It is off until you choose who uses it in [Gameplay Config > Flying](/basic/game-settings/gameplay-config#flying). The player is warned at a fifth of it, and a flyer whose energy runs out comes down gently. It comes back on the ground. A Flight effect (**Uses Flight Energy**) and a [mount](/basic/entities/mounts) (**Flying uses its energy**) can be free of it. The HUD shows the energy as a bar above the breath bar ([`FlightEnergyBarUI`](/advanced/user-interface/hud/flight-energy-bar-ui)). For a potion of your own, call `Entity.flight.restore_energy(seconds)`.
 
 ## The fly key
 

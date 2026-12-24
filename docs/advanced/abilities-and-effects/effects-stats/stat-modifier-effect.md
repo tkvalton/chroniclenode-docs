@@ -24,6 +24,7 @@ StatModifierEffect modifies stats using the new stats system Can optionally tap 
 | `Array[int]` | [resolve_stat_ids](#method-resolve-stat-ids)( `target_entity: Variant` ) |
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
 | `void` | [restore_after_load](#method-restore-after-load)( `effect_instance: EffectInstance` ) |
+| `bool` | [holds_state](#method-holds-state)() |
 | `void` | [on_stack_reapply](#method-on-stack-reapply)( `effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int` ) |
 | `Dictionary` | [get_stat_contributions](#method-get-stat-contributions)( `effect_instance: EffectInstance` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
@@ -98,6 +99,10 @@ What the effect does to its target when it is applied.
 ### void restore_after_load( effect_instance: EffectInstance ) {#method-restore-after-load}
 
 After a load the stats get the stacks they carried when the game was saved. Without Reapply On Stack that is not every stack of the effect: the ones added later changed nothing (applied_stacks, see _apply_stat_modification)
+
+### bool holds_state() {#method-holds-state}
+
+It holds something for as long as it lasts: a tick or a new stack does not put it on again
 
 ### void on_stack_reapply( effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int ) {#method-on-stack-reapply}
 

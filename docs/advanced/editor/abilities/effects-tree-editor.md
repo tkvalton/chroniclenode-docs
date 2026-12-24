@@ -29,6 +29,7 @@ Reusable tree-based editor for managing collections of effects. Supports ability
 | `ArrayMode` | [current_array_mode](#var-current-array-mode) | `ArrayMode.NONE` |
 | `ResourceManager` | [resource_manager](#var-resource-manager) |  |
 | `DialogManager` | [dialog_manager](#var-dialog-manager) |  |
+| `Button` | [new_effect_button](#var-new-effect-button) | `null` |
 
 ## Methods
 
@@ -62,6 +63,10 @@ Reusable tree-based editor for managing collections of effects. Supports ability
 
 ### effect_move_requested( from_index: int, to_index: int ) {#signal-effect-move-requested}
 
+### effect_replaced() {#signal-effect-replaced}
+
+An effect of the list was swapped for a copy: the owner saves
+
 ## Enumerations
 
 ### enum ArrayMode {#enum-arraymode}
@@ -83,6 +88,8 @@ Tracks which array on the parent resource this editor is currently bound to. Thi
 - `const` **MENU_EDIT_EFFECT** = `102`
 - `const` **MENU_MOVE_UP** = `104`
 - `const` **MENU_MOVE_DOWN** = `105`
+- `const` **MENU_NEW_EFFECT** = `106`
+- `const` **MENU_COPY_EFFECT** = `107`
 
 ## Property descriptions
 
@@ -143,6 +150,10 @@ Tracks which array on the parent resource this editor is currently bound to. Thi
 ### DialogManager dialog_manager {#var-dialog-manager}
 
 *No description yet.*
+
+### Button new_effect_button = null {#var-new-effect-button}
+
+"New Effect..." beside Add Effect (made in code)
 
 ## Method descriptions
 

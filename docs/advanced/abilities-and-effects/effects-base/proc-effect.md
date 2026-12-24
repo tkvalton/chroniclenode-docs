@@ -23,6 +23,7 @@ Base class for all proc effects with shared RNG and consumption logic. The proc 
 | | |
 |---|---|
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
+| `void` | [tick](#method-tick)( `_effect_instance: EffectInstance` ) |
 | `float` | [get_current_chance](#method-get-current-chance)( `effect_instance: EffectInstance` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
 | `String` | [get_rng_mode_description](#method-get-rng-mode-description)() |
@@ -63,6 +64,10 @@ Number of stacks consumed per proc, 0 means consume all stacks
 ### void specific_effect_logic( effect_instance: EffectInstance ) {#method-specific-effect-logic}
 
 Child classes override this to set up their specific signal connections
+
+### void tick( _effect_instance: EffectInstance ) {#method-tick}
+
+A tick changes nothing: the proc listens already, and keeps the memory of its chance
 
 ### float get_current_chance( effect_instance: EffectInstance ) {#method-get-current-chance}
 

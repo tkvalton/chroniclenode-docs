@@ -15,7 +15,7 @@ The game autosaves:
 - every few minutes when the player turned it on (Settings: Auto Save and Auto Save Frequency); any autosave starts the count again
 - when the window is closed during a game (Autosave On Close)
 
-An autosave that comes in a fight waits until the fight ends (except leaving and closing: the game ends then). None is made while a game loads, the map changes or the whole party is dead (SystemHub.always_save_block_reason). Made by the GameHost: system_hub.autosaver
+An autosave that comes in a fight waits until the fight ends (except leaving and closing: the game ends then). It is made in the next frame of play, never by the end of the fight itself: a game that is taken apart (the program ends) ends its fights too, and would be saved without what is gone already. None is made while a game loads, the map changes or the whole party is dead (SystemHub.always_save_block_reason). Made by the GameHost: system_hub.autosaver
 
 It also takes the keys of quick save and quick load (Gameplay Config &gt; Saving &gt; Quick Save: SystemHub.quick_save and quick_load). Their input actions are quick_save and quick_load; a project that has none gets them with F5 and F9
 
@@ -58,7 +58,7 @@ An autosave was written (the name of the save)
 
 ### bool pending = false {#var-pending}
 
-An autosave came in a fight: it is made when the fight ends
+An autosave came in a fight: it is made in the first frame of play after the fight (tick). One that still waits when the game is left is dropped
 
 ### float seconds_since_save = 0.0 {#var-seconds-since-save}
 
@@ -72,7 +72,7 @@ The seconds this game was played, over all its sessions: kept in the save ("play
 
 ### void tick( seconds: float ) {#method-tick}
 
-The timer of Settings &gt; Auto Save goes on by `seconds` of play, and autosaves when it is up. Only during a game
+A frame of play: the autosave that waited for the end of a fight is made when the fight is over, and the timer of Settings &gt; Auto Save goes on by `seconds` and autosaves when it is up. Only during a game
 
 ### bool autosave( now: bool = false ) {#method-autosave}
 

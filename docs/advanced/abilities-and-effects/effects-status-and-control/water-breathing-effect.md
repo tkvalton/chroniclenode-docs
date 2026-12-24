@@ -15,6 +15,7 @@ It lasts: give it a duration, or make it a persistent effect (a buff, a trait of
 | | |
 |---|---|
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
+| `void` | [restore_after_load](#method-restore-after-load)( `effect_instance: EffectInstance` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
 | `String` | [get_effect_description](#method-get-effect-description)() |
 | `String` | [get_editor_description](#method-get-editor-description)() |
@@ -25,6 +26,10 @@ It lasts: give it a duration, or make it a persistent effect (a buff, a trait of
 ### void specific_effect_logic( effect_instance: EffectInstance ) {#method-specific-effect-logic}
 
 Holds the breath exemption of the target (once per hold, so two of these on one target end independently)
+
+### void restore_after_load( effect_instance: EffectInstance ) {#method-restore-after-load}
+
+A loaded effect says it holds the breath, but that hold went with the last game: it takes it again
 
 ### void on_apply_finished( effect_instance: EffectInstance ) {#method-on-apply-finished}
 

@@ -29,7 +29,7 @@ An item can be made with a roll: its quality, its affixes (and so its stats and 
 | [`ItemDefinitionOnUse`](/advanced/items/item-definitions/item-definition-on-use) | `ability_id` and the charges |
 | [`ItemDefinitionMaterial`](/advanced/items/item-definitions/item-definition-material), [`ItemDefinitionReadable`](/advanced/items/item-definitions/item-definition-readable), [`ItemDefinitionQuest`](/advanced/items/item-definitions/item-definition-quest), [`ItemDefinitionSocketable`](/advanced/items/item-definitions/item-definition-socketable), [`ItemDefinitionEnchantScroll`](/advanced/items/item-definitions/item-definition-enchant-scroll) | Their own small sets of fields |
 
-**Using an item** is `ItemInstance.use(user)`: the definition validates (`can_use`) and executes (`execute_use`), then the instance consumes (stack, charges, cooldown). The entity announces it with `entity_item_used` and `entity_item_consumed`; a used-up item raises `item_removed` from its slot and `entity_item_depleted`.
+**Using an item** is `ItemInstance.use(user)`: the definition validates (`can_use`) and executes (`execute_use`), then the instance consumes (stack, charges, cooldown). The entity announces it with `item_used` and `item_consumed`; a used-up item raises `item_removed` from its slot and `item_depleted`.
 
 ## Containers
 

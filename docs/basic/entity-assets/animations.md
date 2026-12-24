@@ -54,9 +54,28 @@ The way the folders are arranged in a category is one of four patterns: **flat**
 A pack from before weapon profiles has the old folders `ability_animations/weapon`, `aim` and `reload`, the combat idle, block, sheathe and unsheathe in `core/combat_system`, and lists of them in the animation map. They keep working. [Weapon Profiles](/basic/entity-assets/weapon-profiles#moving-from-the-old-tags) has three buttons that move them into the profile folders.
 :::
 
+## Animation files and phases
+
+An animation file is a `.res`, `.tres` or `.anim`. Of two files with one name, the `.res` is taken.
+
+**Actions and status effects** can have three phases: a start, a loop and an end. Give the action a folder of its own, or lay the files loose in `social/actions` or `status_effects` with names that end in `_start`, `_loop` and `_end` (`sit_start`, `sit_loop`, `sit_end`). Any other loose file is an action or effect of one clip, and a loose file in `social/random` is a group of its own.
+
+An action with phases plays the start, then the loop until it is stopped or its time is over, then the end:
+
+| While it loops | What happens |
+|---|---|
+| The character walks off | The pose fades out. A single clip that loops (a lantern held up) goes on over the walking legs |
+| It is hit | The hit plays, then the loop goes on |
+| It casts, attacks, uses something or dies | The action is over and does not come back |
+| It is stopped during its start | It fades out: the end belongs to the finished pose |
+
+A status effect plays the same three phases; the end plays when the effect ends, also when it is removed early. An emote lets go of the body when it ends. A clip that loops goes on until it is stopped or something else plays.
+
+**How long a loop lasts:** an NPC's task by its **Task duration**, else its **Loop Count**, else one round; a line of an NPC as long as its bubble; a shop, trainer, crafting station, Speak interaction or talk until it is closed; using an object for the use time; a player's emote until they do something else.
+
 ## Parents
 
-A pack can **inherit** from another. A `humanoid_female` that has no jump animation uses the one from `humanoid`. Choose the **Parent Pack** on the pack; every animation it does not have of its own is taken from the parent, and the parent's parent after that. This lets one base set serve many body types, and each one overrides only what is different. The weapon section works the same way: a pack with no `attack` clips in `one_hand` plays the parent's.
+A pack can **inherit** from another. A `humanoid_female` that has no jump animation uses the one from `humanoid`. Choose the **Parent Pack** on the pack; every animation it does not have of its own is taken from the parent, and the parent's parent after that; a clip of the child wins over one of the same name in a parent. This lets one base set serve many body types, and each one overrides only what is different. The weapon section works the same way: a pack with no `attack` clips in `one_hand` plays the parent's.
 
 ## The editor
 

@@ -68,6 +68,8 @@ AbilityComponent orchestrates ability instances for an entity. Manages collectio
 | `bool` | [is_school_locked](#method-is-school-locked)( `school_id: int` ) |
 | `void` | [start_group_cooldowns](#method-start-group-cooldowns)( `group_ids: Array[int], own_duration: float, source: Variant = null` ) |
 | `float` | [get_group_cooldown_remaining](#method-get-group-cooldown-remaining)( `group_ids: Array[int]` ) |
+| `bool` | [cover_basic_attack](#method-cover-basic-attack)( `ability_instance: AbilityInstance` ) |
+| `void` | [uncover_basic_attack](#method-uncover-basic-attack)( `ability_instance: AbilityInstance` ) |
 | `void` | [set_weapon_basic_attack](#method-set-weapon-basic-attack)( `ability_id: int` ) |
 | `void` | [clear_weapon_basic_attack](#method-clear-weapon-basic-attack)() |
 
@@ -314,6 +316,14 @@ Using a member of a group that shares its cooldown (a potion, a trinket, an abil
 ### float get_group_cooldown_remaining( group_ids: Array[int] ) {#method-get-group-cooldown-remaining}
 
 The longest time left on a shared cooldown among these groups (0 = none running)
+
+### bool cover_basic_attack( ability_instance: AbilityInstance ) {#method-cover-basic-attack}
+
+Puts the basic attack of an effect over the others
+
+### void uncover_basic_attack( ability_instance: AbilityInstance ) {#method-uncover-basic-attack}
+
+Takes the basic attack of an effect away: the one under it is back
 
 ### void set_weapon_basic_attack( ability_id: int ) {#method-set-weapon-basic-attack}
 

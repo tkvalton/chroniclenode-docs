@@ -80,7 +80,7 @@ ObjectRegistry - manages all NPCs, Interactables, Trigger areas, and special Enc
 | `void` | [force_lod_update](#method-force-lod-update)( `entity: Entity` ) |
 | `void` | [set_entity_lod_level](#method-set-entity-lod-level)( `entity: Entity, level: GameplayConfig.LODLevel` ) |
 | `NPC` | [spawn_npc](#method-spawn-npc)( `entity_id: int, position: Vector3, level: int = 0` ) |
-| `Pet` | [spawn_pet](#method-spawn-pet)( `entity_id: int, summoner: Entity, position: Vector3` ) |
+| `Pet` | [spawn_pet](#method-spawn-pet)( `entity_id: int, summoner: Entity, position: Vector3, saved_spawn_id: int = 0` ) |
 | `InteractableObject` | [spawn_interactable](#method-spawn-interactable)( `interactable_id: int, position: Vector3, summoner: Entity = null` ) |
 | `Entity` | [spawn_dynamic_entity](#method-spawn-dynamic-entity)( `definition: EntityDefinition, position: Vector3, summoner: Entity = null, saved_spawn_id: int = 0` ) |
 | `InteractableObject` | [spawn_dynamic_interactable](#method-spawn-dynamic-interactable)( `definition: InteractableDefinition, position: Vector3, summoner: Entity = null, saved_spawn_id: int = 0` ) |
@@ -382,9 +382,9 @@ Set LOD level directly for an entity (bypasses distance calculation)
 
 Spawn NPC at specified position (with UniqueEntityData)
 
-### Pet spawn_pet( entity_id: int, summoner: Entity, position: Vector3 ) {#method-spawn-pet}
+### Pet spawn_pet( entity_id: int, summoner: Entity, position: Vector3, saved_spawn_id: int = 0 ) {#method-spawn-pet}
 
-Spawn Pet (temporary, no UniqueEntityData)
+Spawn Pet (temporary, no UniqueEntityData). `saved_spawn_id`: the spawn id it had, for a pet a save brings back
 
 ### InteractableObject spawn_interactable( interactable_id: int, position: Vector3, summoner: Entity = null ) {#method-spawn-interactable}
 
@@ -420,7 +420,7 @@ Every dropped item that lies in the world now
 
 ### Dictionary to_save_data() {#method-to-save-data}
 
-Save instance runtime state Save NPCS, INTERACTABLES &amp; ENCOUNTERS IMPORTANT: Dynamic entities of class Pet are NOT saved (they respawn from effects)
+Save instance runtime state Save NPCS, INTERACTABLES &amp; ENCOUNTERS IMPORTANT: Dynamic entities of class Pet are NOT saved here (the effect that summoned them saves them: SummonPetEffect.get_save_state)
 
 ### void from_save_data( save_data: Dictionary, system_hub: GameHost.SystemHub ) {#method-from-save-data}
 

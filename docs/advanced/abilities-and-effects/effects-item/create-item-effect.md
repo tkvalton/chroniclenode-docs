@@ -21,7 +21,7 @@ Creates items and adds them to target entity's inventory or drops them in the wo
 |---|---|
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
 | `void` | [create_item](#method-create-item)( `effect_instance: EffectInstance` ) |
-| `void` | [on_stack_reapply](#method-on-stack-reapply)( `effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int` ) |
+| `void` | [stacks_changed](#method-stacks-changed)( `effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int` ) |
 | `String` | [get_editor_description](#method-get-editor-description)() |
 | `String` | [get_effect_description](#method-get-effect-description)() |
 | `bool` | [is_item_valid](#method-is-item-valid)() |
@@ -60,9 +60,9 @@ What the effect does to its target when it is applied.
 
 Makes the item and puts it in the bag of the target, or drops it in the world.
 
-### void on_stack_reapply( effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int ) {#method-on-stack-reapply}
+### void stacks_changed( effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int ) {#method-stacks-changed}
 
-Handle effect-specific stacking logic
+The items once for each new stack (and once for an application at full stacks)
 
 ### String get_editor_description() {#method-get-editor-description}
 

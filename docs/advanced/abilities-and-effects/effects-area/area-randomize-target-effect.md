@@ -32,6 +32,8 @@ AreaRandomizeTargetEffect with pure raycast collision detection Supports entity 
 |---|---|
 | `void` | [process_before_start](#method-process-before-start)( `effect_instance: EffectInstance` ) |
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
+| `void` | [tick](#method-tick)( `effect_instance: EffectInstance` ) |
+| `void` | [stacks_changed](#method-stacks-changed)( `effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
 | `String` | [get_effect_description](#method-get-effect-description)() |
 | `String` | [get_editor_description](#method-get-editor-description)() |
@@ -132,6 +134,14 @@ Override to calculate required duration before EffectInstance creates timers
 ### void specific_effect_logic( effect_instance: EffectInstance ) {#method-specific-effect-logic}
 
 What the effect does to its target when it is applied.
+
+### void tick( effect_instance: EffectInstance ) {#method-tick}
+
+A tick picks targets again; an area that picks them over time goes on with its picks
+
+### void stacks_changed( effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int ) {#method-stacks-changed}
+
+Another application picks again (over time: it starts over, the round before ends)
 
 ### void on_apply_finished( effect_instance: EffectInstance ) {#method-on-apply-finished}
 

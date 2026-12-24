@@ -6,9 +6,39 @@ An ability describes something an entity can do, and when and how it can do it. 
 
 <Shot name="abilities-editor" caption="The Abilities editor with an ability selected." />
 
-On the left is the list of abilities, with a **Filter files** box and the **Add** button. Select an ability to edit it on the right. The fields that you see depend on the **Ability type**: a passive ability has fewer fields than an active one, and each of the other kinds adds its own.
+The whole ability is one page. On the left is the list of abilities, with a **Filter files** box and the **Add** button. A selected ability shows as an **outline** in the middle, and on the right the form of whatever is selected in the outline.
+
+| Row of the outline | What the right side shows |
+|---|---|
+| The ability (its name) | [Basic properties](#basic-properties) and the [**Ability type**](#ability-type) |
+| **How it is used** (active abilities) | School, cooldown, [pool actions](#pool-actions), use strategy, groups and the [settings of its kind](#settings-that-belong-to-one-kind-of-ability) |
+| **Who it hits** (active abilities) | The [targeting strategy](#targeting-and-use-style) |
+| **Requirements** | The [requirements](#requirements), and for an active ability [ammo and reagents](#ammo-and-reagents) and the [hit roll](#hit-roll) |
+| **Ranks** | [Ranks](#ranks) |
+| **Effects on use**, **Passive effects** | The [effects](#effects). A combo or power-up ability has its [uses or tiers](#combo) here |
+
+The second column says what each row holds (*up to rank 3*, *2 requirements*, *1 effect*), so you can read an ability without opening anything. Warnings of the ability stay above the form.
+
+The buttons above the outline work on the selected row, and a right-click opens the same actions: **Add Effect**, **New Effect...**, **Add Use** or **Add Tier** (combo and power-up abilities), **Duplicate**, **Remove**, **Up** and **Down**.
 
 When you change the **Ability type** (or a strategy of the ability), what both types have is kept, and a **Change type** window asks first when filled-in fields would be lost. Right-click an ability in the list to [delete, duplicate or copy its path](/basic/database#delete-duplicate-and-copy-the-path).
+
+## New abilities and recipes
+
+**Add** opens **Create New Ability**: the **Ability Name**, **Start from** and the **Ability Type**. **Start from** is *Empty ability* or a **recipe**: an ability with its use style, target, numbers and effects already filled in, ready to run. A recipe sets the ability type itself. The effects it makes are ordinary effects, named after the ability, that you can change like any other.
+
+| Recipe | What you get |
+|---|---|
+| **Projectile** | A cast, then a bolt that flies at the enemy and damages what it hits |
+| **Beam (channelled)** | A channel of 3 seconds that damages the enemy in the line of the beam twice a second |
+| **Ground area with a delay** | You choose a place; after a moment everything hostile within 4 metres of it is damaged |
+| **Charge with a hit** | You rush to the enemy and damage it when you arrive |
+| **Three-step combo** | Three hits one after another, each stronger than the one before |
+| **Stance (switched on and off)** | A toggle that raises a stat of yours while it is on. Stances made from this switch each other off |
+| **Stacking debuff with a burst** | Each use adds a stack of a wound that bleeds; the fifth stack is consumed in a burst of damage |
+| **Summon** | A cast that calls a companion to fight beside you for 30 seconds |
+
+You can [add recipes of your own](/advanced/abilities-and-effects/#recipes-for-new-abilities) to the list.
 
 ## Basic properties
 
@@ -112,18 +142,20 @@ An active ability has a **targeting strategy** (who or what it can be aimed at) 
 
 ## Effects
 
-<Shot name="abilities-effects-trees" caption="The on-use and passive effect trees of an ability." />
+<Shot name="abilities-effects-trees" caption="The effects of an ability in the outline." />
 
 An ability lists the effects it applies, in two places:
 
-- **On-use effects** are applied when the ability is used (after the **On-use application delay**). They are the ability's actual result.
+- **Effects on use** are applied when the ability is used (after the **On-use application delay**). They are the ability's actual result.
 - **Passive effects** are applied while the ability is active: for a passive ability while its requirements hold, and for an active ability from the start, until the requirements stop holding (unless **Strip passive on inactive** is off).
 
-Each is a tree you build in the editor: pick an effect for each slot and the tree shows effects that contain other effects. Effects themselves are made in the **Effects** tab.
+Select one of the two rows, then **Add Effect** takes an effect there already is, and **New Effect...** makes one: choose a type, and the effect is made, named, put in the list and selected. Effects that contain other effects show them as rows underneath, and you add to them from their right-click menu (**Add Child Effect**, **Add Else Effect**). Effects also have their own list in the **Effects** tab.
 
-Beside the buttons that add an effect (here, in combo steps, power-up tiers, composite effects, items, set bonuses, armor classes and affix grants) is **New Effect...**: choose a type, and the effect is made, named, added to what is open and opened in the effect editor.
+Each row says what its effect is in a line (*120 Fire*, *5 m, enemies*), with a ⚠ when the effect has [warnings](/basic/abilities-and-effects/effects#warnings). Select one and its fields are on the right, to change without leaving the ability:
 
-In the effect trees each effect says what it is in a line (*120 Fire*, *5 m, enemies*), and effects inside other effects can be selected and opened. See also [shared effects and warnings](/basic/abilities-and-effects/effects#shared-effects).
+- A [shared effect](/basic/abilities-and-effects/effects#shared-effects) says how many things use it. A change changes it for all of them; **Make a Copy for This Ability** gives this place an effect of its own.
+- **Open in Effect Editor** opens the effect alone.
+- **Remove** takes the effect off this list. The effect itself stays in the Effects list.
 
 ## Settings that belong to one kind of ability
 
@@ -139,22 +171,29 @@ In the effect trees each effect says what it is in a line (*120 Fire*, *5 m, ene
 
 ### Combo
 
-<Shot name="abilities-combo" caption="The settings and steps of a combo ability." />
+<Shot name="abilities-combo" caption="The uses of a combo ability." />
 
-The first use of a combo ability does what the ability normally does. Each use within the time limit moves it to the next step, and a step can change the effects, the cost, the name and the icon.
+The first use of a combo ability does what the ability normally does. Each use within the time limit moves it to the next use, and each use can change the effects, the cost, the name and the icon.
 
-| Field | What it does | Default |
+| Field (under **How it is used**) | What it does | Default |
 |---|---|---|
-| **Combo steps** | The extra steps, from the second use onwards. For each one you set its effects, its cost, its icon and its name. A step you leave empty uses the ability's own | none |
-| **Combo timeout** | Seconds the player has to use the next step before the combo starts over | `6` |
-| **Combo loop** | After the last step, go back to the first | on |
-| **Combo cooldown mode** | When the cooldown starts: *on completion* (only after the last step), *on every use* (after each step) or *on timeout or completion* | on completion |
+| **Combo timeout** | Seconds the player has to use the ability again before the combo starts over | `6` |
+| **Combo loop** | After the last use, go back to the first | on |
+| **Combo cooldown mode** | When the cooldown starts: *on completion* (only after the last use), *on every use* or *on timeout or completion* | on completion |
 
-The steps are a tree. **Add Combo Step** adds one and **Remove Last Step** takes the last one away. *Step 0 (Base)* is the ability itself. Every step has the rows **Effects**, **Cost**, **Icon** and **Name**, and a row that says *Uses base* takes the ability's own. Right-click to add, edit or remove effects, to **Edit Cost**, **Choose Icon** or **Edit Name**, or to **Reset to Base**. Double-click a cost or a name to edit it, and an effect to open it. A step with its own cost of `0` costs nothing.
+The outline has a row for each use: **1st use**, **2nd use**, **3rd use** and so on, with its effects under it. The first use is the ability itself. **Add Use** adds one; **Duplicate**, **Remove**, **Up** and **Down** work on the selected use. Select a later use for its form:
+
+| Field | What it does |
+|---|---|
+| **Name while this is the next use** | Empty: the name of the ability |
+| **This use has a cost of its own** | Off: the cost of the ability. On, with `0`: this use costs nothing |
+| **Icon while this is the next use** | **Choose Icon...**, or **Use the Ability's Icon** |
+
+A use with no effects of its own applies the effects of the ability.
 
 ### Power-up
 
-<Shot name="abilities-power-up" caption="The settings and tiers of a power-up ability." />
+<Shot name="abilities-power-up" caption="The tiers of a power-up ability." />
 
 A power-up ability has **tiers**. The more it is charged, the higher the tier, and each tier has its own effects. What "charged" means depends on the ability's use style:
 
@@ -165,16 +204,14 @@ A power-up ability has **tiers**. The more it is charged, the higher the tier, a
 | **Channel** | Channelling for longer |
 | **Toggle** | Staying switched on for longer |
 
-| Field | What it does | Default |
+| Field (under **How it is used**) | What it does | Default |
 |---|---|---|
-| **Tier effects** | The on-use effects of each tier | none |
-| **Tier thresholds** | What it takes to reach each tier: resource spent, time channelled, cast time or time toggled on, depending on the use style | none |
 | **Max charge resource** | For an instant power-up, the most resource that can be spent charging it | `100` |
 | **Progressive channel effects** | For a channel, apply each tier's effects as it is reached (on) or only at the end (off) | on |
 | **Channel final burst** | For a channel, apply a final burst for the tier reached when the channel completes | on |
 | **Toggle stacking tiers** | For a toggle, a new tier adds its effects on top of the earlier ones (on) or replaces them (off) | off |
 
-**Base Effects** are the ability's own on-use effects: a tier with no effects of its own uses them, and so does a release below the first tier. **Add Tier** adds a tier and **Remove Last Tier** takes the last one away. Right-click a tier to **Add Effect to Tier**, **Set Threshold** or **Delete Tier**, and an effect or a threshold in it to edit or remove it. Double-click an effect to open it.
+The outline has **Base Effects** and a row for each tier (**Tier 0**, **Tier 1** and so on), with its effects under it. **Base Effects** are the ability's own on-use effects: a tier with no effects of its own uses them, and so does a release below the first tier. **Add Tier** adds one. Select a tier to set its **Threshold**: what it takes to reach it, in resource spent, time channelled, cast time or time toggled on, depending on the use style. A tier with no threshold is not reached.
 
 ## See also
 

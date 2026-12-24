@@ -20,6 +20,8 @@ StatusEffect applies a status condition (stun, root, silence, disarm, cripple ..
 | | |
 |---|---|
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
+| `bool` | [holds_state](#method-holds-state)() |
+| `void` | [on_stack_reapply](#method-on-stack-reapply)( `effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int` ) |
 | `void` | [restore_after_load](#method-restore-after-load)( `effect_instance: EffectInstance` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
 | `void` | [show_look](#method-show-look)( `effect_instance: EffectInstance` ) |
@@ -63,6 +65,14 @@ Whether to play status effect animations
 ### void specific_effect_logic( effect_instance: EffectInstance ) {#method-specific-effect-logic}
 
 Applies the status: immunity and diminishing returns decide whether it lands and for how long
+
+### bool holds_state() {#method-holds-state}
+
+It holds something for as long as it lasts: a tick or a new stack does not put it on again
+
+### void on_stack_reapply( effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int ) {#method-on-stack-reapply}
+
+Another application counts for the diminishing returns, makes the duration what they leave of it, and stops a cast again. The slowing, the listener and the animation are on already
 
 ### void restore_after_load( effect_instance: EffectInstance ) {#method-restore-after-load}
 

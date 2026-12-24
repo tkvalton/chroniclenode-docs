@@ -29,9 +29,9 @@ The tracker is made in `Player.initialize_entity` and listens to the signals of 
 
 | Signal of the player | What it does |
 |---|---|
-| `entity_hit_dealt(result)` | Trains weapon classes and types. Only a hit that landed (`is_hit()`) and was a weapon attack (`_hit_uses_weapon`: a damage effect that uses the weapon damage type or has a weapon damage part; a hit with no effect behind it is not) while the player holds a weapon of the class or type |
-| `entity_hit_received(result)` | Trains armor classes. Only a hit that landed and did damage, while the player wears equipment of the class (a weapon does not count) |
-| `entity_ability_cast(ability, target)` | Trains schools, by `ability.get_ability_school()` |
+| `hit_dealt(result)` | Trains weapon classes and types. Only a hit that landed (`is_hit()`) and was a weapon attack (`_hit_uses_weapon`: a damage effect that uses the weapon damage type or has a weapon damage part; a hit with no effect behind it is not) while the player holds a weapon of the class or type |
+| `hit_received(result)` | Trains armor classes. Only a hit that landed and did damage, while the player wears equipment of the class (a weapon does not count) |
+| `ability_cast(ability, target)` | Trains schools, by `ability.get_ability_school()` |
 | `equipment_changed` | Puts the points of every proficiency on its hidden stat again |
 
 Each use calls `_gain_from_use`, which honors `minimum_seconds_between_gains` (the time of the last gain is kept per proficiency, in milliseconds of the engine clock) and then `add_experience`.

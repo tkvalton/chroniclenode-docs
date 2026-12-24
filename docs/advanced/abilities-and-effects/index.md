@@ -77,13 +77,62 @@ Costs, cooldowns, gains, cast time and range can be changed by stats: the five `
 
 | You want | Do |
 |---|---|
-| **A new effect type** | A script that `extends Effect` (or `CombatResultEffect`, `ScalingEffect`, `CollisionEffect` for the matching families). Override `specific_effect_logic(instance)`, and `on_apply_finished` / `_on_apply_cancelled` if it must undo something. Give it a `class_name`: the editor finds every class that extends `Effect`, wherever its script is, and its `@export` variables become its fields. If it has a place of its own in the world, as areas and projectiles do, override `lives_in_world()` to return `true`: the combat manager then keeps it, and it is not on the effect list, the buff bar or the save of its target |
+| **A new effect type** | A script that `extends Effect` (or `CombatResultEffect`, `ScalingEffect`, `CollisionEffect` for the matching families). Override `specific_effect_logic(instance)`, and `on_apply_finished` / `_on_apply_cancelled` if it must undo something. See [Start, tick and new stack](#start-tick-and-new-stack). Give it a `class_name`: the editor finds every class that extends `Effect`, wherever its script is, and its `@export` variables become its fields. If it has a place of its own in the world, as areas and projectiles do, override `lives_in_world()` to return `true`: the combat manager then keeps it, and it is not on the effect list, the buff bar or the save of its target |
 | **Fields with a picker** | Name an integer `ability_id`, `effect_id`, `item_id`, `stat_id`, `proficiency_id` ... : [`PropertySelectorRegistry`](/advanced/editor/tools/property-selector-registry) maps the name to a database, and the editor shows a picker. Lists of ids named `ability_ids`, `effect_ids` and so on get the checklist |
 | **A new use strategy or target strategy** | Extend `UseStrategyDefinition` / `TargetStrategyDefinition`; the instance class holds the runtime state |
+| **A new start in New Ability** | A class that `extends AbilityRecipe`, see [Recipes for new abilities](#recipes-for-new-abilities) |
 | **A new ability kind** | Extend `ActiveAbilityDefinition` (see the charge, combo and power-up kinds) and add a matching `AbilityInstance` branch if it needs state |
-| **Something to happen when an effect runs, without an effect type** | A [proc](/basic/abilities-and-effects/effect-types) effect on the entity, or connect to the signals of the entity (`effect_gained`, `entity_ability_cast`, ...) |
+| **Something to happen when an effect runs, without an effect type** | A [proc](/basic/abilities-and-effects/effect-types) effect on the entity, or connect to the signals of the entity (`effect_gained`, `ability_cast`, ...), or to those of the [whole world](/advanced/world/#world-events) |
 
 Keep a new effect **free of state in its own fields**: it is a definition shared by every use. State belongs in `effect_instance.custom_effect_data` (which is saved, without objects) or in a field you declare on the instance.
+
+## Start, tick and new stack
+
+[`EffectInstance`](/advanced/abilities-and-effects/runtime/effect-instance) calls three methods of an [`Effect`](/advanced/abilities-and-effects/effects-base/effect):
+
+| Method | When | Default |
+|---|---|---|
+| `apply(instance)` | The effect starts, and after a load (through `restore_after_load`) | `specific_effect_logic` |
+| `tick(instance)` | Each tick | `specific_effect_logic` again, but nothing when `holds_state()` is true |
+| `stacks_changed(instance, old, new)` | A new stack, or another application at full stacks (the same number twice), both only with **Reapply on stack**; or stacks that left | `on_stack_reapply`, then `specific_effect_logic` again unless stacks left or `holds_state()` is true |
+
+What this means for a type of your own:
+
+- **It does something each time** (damage, a reward): write `specific_effect_logic`, nothing else.
+- **It holds something until its end** (a bonus, a lock, a signal it listens to): also return true from `holds_state`. Without it every tick and new stack puts it on once more, and the end takes only one away. Check the types you already have.
+
+```gdscript
+func holds_state() -> bool:
+	return true
+```
+
+- **One share per stack:** call `count_shares(instance, old, new)` in `on_stack_reapply`. It returns how many shares came or went; `get_shares(instance)` says how many there are, also after a load.
+
+**Changing one value of the target** (a faction, a gravity, a switch): don't remember the old value and put it back, two effects would overwrite each other. Use [`SourcedValue`](/advanced/managers/utilities/sourced-value): `SourcedValue.give(...)` when the effect starts and `SourcedValue.take_back(...)` when it ends, with the effect instance as the source. For the maximum or regeneration of a pool use `add_change` and `take_changes` of [`PoolInstance`](/advanced/entity-stats/runtime/pool-instance), and for an immunity `hold_immunity` and `release_immunity` of [`StatsComponent`](/advanced/entity-stats/runtime/stats-component).
+
+**When the party changes world,** an effect that runs on keeps nothing of the old one. Return what is needed from `leave_world(instance)` and make it again in `enter_world(instance, kept)`, as a summoned pet does.
+
+## Recipes for new abilities
+
+The [**Start from** list of New Ability](/basic/abilities-and-effects/abilities#new-abilities-and-recipes) holds every class of your project that extends [`AbilityRecipe`](/advanced/editor/tools/ability-recipe) and has a title. Give the class a `class_name`; it can lie anywhere in the project.
+
+```gdscript
+@tool
+class_name SmiteRecipe extends AbilityRecipe
+
+func get_title() -> String:
+	return "Smite"
+
+func get_description() -> String:
+	return "An instant hit on an enemy in melee range."
+
+func fill(ability: ActiveAbilityDefinition) -> void:
+	ability.use_strategy_definition = instant()
+	ability.targeting_strategy_definition = enemy(3.0)
+	ability.on_use_effects.append(damage(ability, "hit", 25.0).id)
+```
+
+`fill` receives the new, empty ability. The helpers `effect`, `damage`, `enemy` and `instant` make and save what it needs. Override `get_ability_script()` for another kind of ability than an active one, and `get_order()` to place the recipe in the list.
 
 ## The amount of an effect
 

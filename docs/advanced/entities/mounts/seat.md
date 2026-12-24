@@ -20,6 +20,7 @@ Override `on_enter`, `on_exit` and `process` for what your seat does. The seat b
 | `String` | [marker_name](#prop-marker-name) | `""` |
 | `Vector3` | [seat_offset](#prop-seat-offset) | `Vector3(0.0, 1.0, 0.0)` |
 | `String` | [pose_name](#prop-pose-name) | `""` |
+| `bool` | [puts_weapons_away](#prop-puts-weapons-away) | `true` |
 | `bool` | [controls_movement](#prop-controls-movement) | `false` |
 | `SeatAI` | [ai](#prop-ai) | `null` |
 | `bool` | [ai_runs_when_empty](#prop-ai-runs-when-empty) | `false` |
@@ -64,6 +65,10 @@ Where the rider sits compared with the mount when the model has no marker for th
 ### String pose_name = "" {#prop-pose-name}
 
 The pose of the rider: the name of a status animation folder (its _loop animation plays while the rider sits). Empty = none
+
+### bool puts_weapons_away = true {#prop-puts-weapons-away}
+
+The weapons in the hands of the rider are not seen while it sits in its pose. They come back for an attack or a cast, and when it gets up. Only with a pose
 
 ### bool controls_movement = false {#prop-controls-movement}
 

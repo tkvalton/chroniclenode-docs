@@ -32,6 +32,7 @@ Lightweight runtime instance of an effect that references an EffectDefinition fo
 | `EndReason` | [end_reason](#var-end-reason) | `EndReason.REMOVED` |
 | `bool` | [shown](#var-shown) | `false` |
 | `bool` | [restoring](#var-restoring) | `false` |
+| `Dictionary` | [saved_state](#var-saved-state) | `{}` |
 | `bool` | [of_saved_fight](#var-of-saved-fight) | `false` |
 | `Variant` | [intended_target](#var-intended-target) | `null` |
 | `float` | [charge_fraction](#var-charge-fraction) | `1.0` |
@@ -210,6 +211,10 @@ This instance only shows an effect that runs on another machine (CombatManager.s
 ### bool restoring = false {#var-restoring}
 
 True while a loaded effect applies for the first time: the effect restores itself instead of running its application (see Effect.restore_after_load)
+
+### Dictionary saved_state =  {#var-saved-state}
+
+What the effect saved of what it had made (Effect.get_save_state), there for Effect.restore_after_load; empty at any other time
 
 ### bool of_saved_fight = false {#var-of-saved-fight}
 

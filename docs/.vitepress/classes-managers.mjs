@@ -223,6 +223,11 @@ export const groups = [
         "file": "runtime_classes/utility/scene_state_reader.gd"
       },
       {
+        "name": "SourcedValue",
+        "base": "RefCounted",
+        "file": "runtime_classes/utility/sourced_value.gd"
+      },
+      {
         "name": "SpeechAudio",
         "base": "RefCounted",
         "file": "runtime_classes/utility/speech_audio.gd"

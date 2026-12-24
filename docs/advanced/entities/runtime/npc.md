@@ -73,7 +73,6 @@ Runtime Mode:
 | `void` | [process_interaction](#method-process-interaction)( `entity: Entity` ) |
 | `void` | [show_interact_prompt](#method-show-interact-prompt)() |
 | `void` | [hide_interact_prompt](#method-hide-interact-prompt)() |
-| `void` | [resurrect](#method-resurrect)() |
 | `Dictionary` | [get_animation_tags](#method-get-animation-tags)() |
 | `Dictionary` | [to_save_data](#method-to-save-data)() |
 | `void` | [set_active_state](#method-set-active-state)( `system_hub: GameHost.SystemHub, active: bool` ) |
@@ -247,10 +246,6 @@ Shows the prompt above the NPC.
 ### void hide_interact_prompt() {#method-hide-interact-prompt}
 
 Hides the prompt above the NPC.
-
-### void resurrect() {#method-resurrect}
-
-Override to handle NPC-specific death behavior Override to handle NPC-specific resurrection
 
 ### Dictionary get_animation_tags() {#method-get-animation-tags}
 

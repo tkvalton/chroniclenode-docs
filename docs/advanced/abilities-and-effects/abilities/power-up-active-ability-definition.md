@@ -25,6 +25,7 @@ Instant:  Resource-based charging (spend more resources = higher tier) Cast:    
 
 | | |
 |---|---|
+| `bool` | [can_have_steps](#method-can-have-steps)() |
 | `Array` | [get_current_on_use_effects](#method-get-current-on-use-effects)( `ability_instance: AbilityInstance` ) |
 | `void` | [prepare_usage](#method-prepare-usage)( `ability_instance: AbilityInstance` ) |
 | `void` | [handle_completion](#method-handle-completion)( `ability_instance: AbilityInstance` ) |
@@ -72,6 +73,10 @@ Whether to apply a final burst based on achieved tier when channel completes
 Whether tier effects stack (add new effects) or replace (change effects)
 
 ## Method descriptions
+
+### bool can_have_steps() {#method-can-have-steps}
+
+(no steps: docs/systems/ability-steps.md, choice 5)
 
 ### Array get_current_on_use_effects( ability_instance: AbilityInstance ) {#method-get-current-on-use-effects}
 

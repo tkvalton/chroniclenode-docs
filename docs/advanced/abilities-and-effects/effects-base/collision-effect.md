@@ -34,6 +34,8 @@ CollisionEffect using pure raycast collision detection for reliability
 |---|---|
 | `bool` | [lives_in_world](#method-lives-in-world)() |
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
+| `void` | [tick](#method-tick)( `effect_instance: EffectInstance` ) |
+| `void` | [stacks_changed](#method-stacks-changed)( `effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
 | `Array[Variant]` | [get_entities_in_area](#method-get-entities-in-area)( `effect_instance: EffectInstance` ) |
 | `bool` | [is_entity_in_area](#method-is-entity-in-area)( `effect_instance: EffectInstance, entity: Variant` ) |
@@ -134,6 +136,14 @@ An area has a place of its own: the world keeps it (Effect.lives_in_world)
 ### void specific_effect_logic( effect_instance: EffectInstance ) {#method-specific-effect-logic}
 
 What the effect does to its target when it is applied.
+
+### void tick( effect_instance: EffectInstance ) {#method-tick}
+
+A tick reaches who is in the area now, once. The area stays the one it is: it goes on looking with the same timer, and who was inside is remembered
+
+### void stacks_changed( effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int ) {#method-stacks-changed}
+
+Another application on a running area reaches who is in it, like a tick
 
 ### void on_apply_finished( effect_instance: EffectInstance ) {#method-on-apply-finished}
 

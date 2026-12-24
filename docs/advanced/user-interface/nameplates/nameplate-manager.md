@@ -40,6 +40,7 @@ The manager uses a deferred removal system to prevent modifying collections duri
 | `void` | [enable_processing](#method-enable-processing)() |
 | `void` | [disable_processing](#method-disable-processing)() |
 | `void` | [add_nameplate](#method-add-nameplate)( `owner: Variant` ) |
+| `void` | [request_nameplate](#method-request-nameplate)( `owner: Variant` ) |
 | `void` | [remove_nameplate](#method-remove-nameplate)( `owner: Variant` ) |
 | `void` | [clear_all_nameplates](#method-clear-all-nameplates)() |
 | `void` | [show_floating_text](#method-show-floating-text)( `owner: Variant, text: String, color: Color` ) |
@@ -101,6 +102,10 @@ Disable nameplate processing - call this during loading
 ### void add_nameplate( owner: Variant ) {#method-add-nameplate}
 
 Creates and adds a nameplate for the given owner (Entity or InteractableObject)
+
+### void request_nameplate( owner: Variant ) {#method-request-nameplate}
+
+Makes the nameplate of somebody who arrives while the game runs: in one of the next frames, one a frame. At once while the nameplates are not updated (a loading screen)
 
 ### void remove_nameplate( owner: Variant ) {#method-remove-nameplate}
 

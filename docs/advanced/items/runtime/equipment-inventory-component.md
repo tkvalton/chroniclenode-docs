@@ -44,6 +44,7 @@ Equipment signals for Entity to connect to Emitted when stat bonuses are applied
 | `void` | [set_item_switched_off](#method-set-item-switched-off)( `item_instance: ItemInstance, off: bool` ) |
 | `Dictionary` | [get_own_stat_contributions](#method-get-own-stat-contributions)( `item_instance: ItemInstance` ) |
 | `void` | [restore_gear_effects](#method-restore-gear-effects)() |
+| `void` | [give_back_group_effects](#method-give-back-group-effects)( `group_ids: Array, left_item: Variant, left_effect: Effect` ) |
 | `EquipmentSlotInstance` | [find_best_compatible_slot](#method-find-best-compatible-slot)( `item: ItemInstance` ) |
 | `EquipmentSlotInstance` | [find_compatible_unlocked_slot](#method-find-compatible-unlocked-slot)( `item: ItemInstance` ) |
 | `EquipmentSlotInstance` | [find_slot_with_item_instance](#method-find-slot-with-item-instance)( `item_instance: ItemInstance` ) |
@@ -199,6 +200,10 @@ What a worn item adds to the stats of its wearer now, by itself: &#123;stat_id: 
 ### void restore_gear_effects() {#method-restore-gear-effects}
 
 Gives back what the worn gear gives and no longer runs on the wearer: a death took the effects off (EffectsComponent.remove_effects_on_death), and Entity.restore_lasting_effects calls this when the wearer comes back (and after a load). The effects of the items, their gems and enchants, the set and armor class bonuses. What still runs stays: nothing is given twice. A piece that is switched off or broken gives nothing; flat stat bonuses are not effects and stay through a death; an effect that acts once (immediate) did what it does when the piece went on and is not done again
+
+### void give_back_group_effects( group_ids: Array, left_item: Variant, left_effect: Effect ) {#method-give-back-group-effects}
+
+A place in exclusive groups came free (`group_ids`): worn gear whose lasting effect was pushed out of one of them, or refused, gives it again when nothing has to go for it. `left_item` and `left_effect` are what just ended: that one does not come back by itself
 
 ### EquipmentSlotInstance find_best_compatible_slot( item: ItemInstance ) {#method-find-best-compatible-slot}
 

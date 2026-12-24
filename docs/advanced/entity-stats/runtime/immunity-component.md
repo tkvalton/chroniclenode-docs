@@ -11,6 +11,7 @@ Manages ImmunityDefinition-based immunities (damage types, status effects, schoo
 | | | |
 |---|---|---|
 | `Dictionary` | [active_immunities](#var-active-immunities) | `{} # Key: immunity_id, Value: ImmunityInstance` |
+| `Dictionary` | [own_immunities](#var-own-immunities) | `{}` |
 
 ## Methods
 
@@ -18,6 +19,8 @@ Manages ImmunityDefinition-based immunities (damage types, status effects, schoo
 |---|---|
 | `bool` | [activate_immunity](#method-activate-immunity)( `chrono_manager: ChronoManager, immunity_id: int, duration: float = -1.0, permanent: bool = false` ) |
 | `bool` | [deactivate_immunity](#method-deactivate-immunity)( `immunity_id: int` ) |
+| `bool` | [hold_immunity](#method-hold-immunity)( `chrono_manager: ChronoManager, immunity_id: int, source: Object, gives: bool = true` ) |
+| `void` | [release_immunity](#method-release-immunity)( `immunity_id: int, source: Object` ) |
 | `Dictionary` | [is_immune_to_damage_type](#method-is-immune-to-damage-type)( `damage_type: int` ) |
 | `Dictionary` | [is_immune_to_school_type](#method-is-immune-to-school-type)( `school_id: int` ) |
 | `Dictionary` | [is_immune_to_status_effect](#method-is-immune-to-status-effect)( `status_effect_id: int` ) |
@@ -60,15 +63,27 @@ Emitted when an immunity stops a status effect: the status, the immunity, the so
 
 Active immunity instances - now self-managing via ImmunityInstance timers
 
+### Dictionary own_immunities =  {#var-own-immunities}
+
+The immunities the entity has by itself or for a time (activate_immunity), without what sources hold: a source can give the same one, or keep it off. Key: immunity_id, Value: ImmunityInstance
+
 ## Method descriptions
 
 ### bool activate_immunity( chrono_manager: ChronoManager, immunity_id: int, duration: float = -1.0, permanent: bool = false ) {#method-activate-immunity}
 
-Switches an immunity (ImmunityDefinition id) on for `duration` seconds (10 when it is 0 or less; `permanent` has no timer and never ends). An immunity that is already on is replaced. Emits `immunity_activated`. False when the definition does not exist
+Switches an immunity (ImmunityDefinition id) on for `duration` seconds (10 when it is 0 or less; `permanent` has no timer and never ends). An immunity that is already on is replaced. Emits `immunity_activated`. False when the definition does not exist. While a source takes the immunity away (`hold_immunity`) it runs and counts only when that is over
 
 ### bool deactivate_immunity( immunity_id: int ) {#method-deactivate-immunity}
 
-Switches an immunity off, ahead of its time or when it ran out. Emits `immunity_deactivated`. False when it was not active
+Switches an immunity off, ahead of its time or when it ran out, whoever gave it. Emits `immunity_deactivated`. False when it was not active
+
+### bool hold_immunity( chrono_manager: ChronoManager, immunity_id: int, source: Object, gives: bool = true ) {#method-hold-immunity}
+
+`source` (an effect instance) gives the immunity, or takes it away (`gives` false), until `release_immunity`. The last source that came counts; with none left, what the entity has by itself. False when the definition does not exist
+
+### void release_immunity( immunity_id: int, source: Object ) {#method-release-immunity}
+
+`source` lets go of the immunity
 
 ### Dictionary is_immune_to_damage_type( damage_type: int ) {#method-is-immune-to-damage-type}
 

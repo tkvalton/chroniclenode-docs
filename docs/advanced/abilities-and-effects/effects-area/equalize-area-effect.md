@@ -23,6 +23,7 @@ Base class for effects that distribute/equalize values among targets in an area
 | | |
 |---|---|
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
+| `void` | [tick](#method-tick)( `effect_instance: EffectInstance` ) |
 | `Array[Variant]` | [get_equalization_targets](#method-get-equalization-targets)( `effect_instance: EffectInstance` ) |
 | `bool` | [should_apply_equalization](#method-should-apply-equalization)( `targets: Array[Variant]` ) |
 | `void` | [apply_equalization_to_targets](#method-apply-equalization-to-targets)( `effect_instance: EffectInstance, targets: Array[Variant]` ) |
@@ -79,6 +80,10 @@ Whether to equalize when entities leave the area
 
 Override to implement equalization instead of applying child effects
 
+### void tick( effect_instance: EffectInstance ) {#method-tick}
+
+A tick reaches who is in the area and equalizes them again
+
 ### Array[Variant] get_equalization_targets( effect_instance: EffectInstance ) {#method-get-equalization-targets}
 
 Get targets for equalization (including originator if specified)
@@ -93,7 +98,7 @@ Virtual method for child classes to implement their specific equalization logic
 
 ### void apply_healing_to_entity( entity: Variant, healing_amount: float, effect_instance: EffectInstance ) {#method-apply-healing-to-entity}
 
-Apply healing to an entity (used by child classes). Bypasses the healer's calculation phase: the amount is exact
+Apply healing to an entity (used by child classes). Bypasses the healer's calculation phase: the amount is exact. It does nothing to the dead
 
 ### void apply_damage_to_entity( entity: Variant, damage_amount: float, damage_type: int, effect_instance: EffectInstance ) {#method-apply-damage-to-entity}
 

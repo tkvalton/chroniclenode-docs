@@ -20,6 +20,7 @@ ComboActiveAbilityDefinition supports multi-step combo sequences. Step 0 uses th
 | | |
 |---|---|
 | `void` | [handle_completion](#method-handle-completion)( `ability_instance: AbilityInstance` ) |
+| `bool` | [can_have_steps](#method-can-have-steps)() |
 | `Array` | [get_current_on_use_effects](#method-get-current-on-use-effects)( `ability_instance: AbilityInstance` ) |
 | `void` | [cleanup_ability_logic](#method-cleanup-ability-logic)( `ability_instance: AbilityInstance` ) |
 | `ComboStep` | [get_combo_step](#method-get-combo-step)( `combo_index: int` ) |
@@ -27,6 +28,7 @@ ComboActiveAbilityDefinition supports multi-step combo sequences. Step 0 uses th
 | `float` | [get_combo_cost](#method-get-combo-cost)( `combo_index: int` ) |
 | `CompressedTexture2D` | [get_combo_icon](#method-get-combo-icon)( `combo_index: int` ) |
 | `String` | [get_combo_name](#method-get-combo-name)( `combo_index: int` ) |
+| `String` | [get_step_key](#method-get-step-key)( `index: int` ) |
 | `Array[String]` | [get_step_names](#method-get-step-names)() |
 | `int` | [get_max_combo_steps](#method-get-max-combo-steps)() |
 | `String` | [get_combo_name_for_step](#method-get-combo-name-for-step)( `step: int` ) |
@@ -73,6 +75,10 @@ Whether the combo loops back to step 0 after the final step.
 
 Called when a step is done: gains the resource and moves to the next step.
 
+### bool can_have_steps() {#method-can-have-steps}
+
+(no steps: docs/systems/ability-steps.md, choice 5)
+
 ### Array get_current_on_use_effects( ability_instance: AbilityInstance ) {#method-get-current-on-use-effects}
 
 Return on-use effects for the current combo step.
@@ -101,9 +107,13 @@ The icon of a step.
 
 The name of a step, in the language of the game.
 
+### String get_step_key( index: int ) {#method-get-step-key}
+
+The last part of the translation key of a step's name (the index counts from the second use)
+
 ### Array[String] get_step_names() {#method-get-step-names}
 
-The names of the steps after the first as they are written (empty = the name of the ability). Their translations are `ability/<id>/combo_names/<n>`.
+The names of the steps after the first as they are written (empty = the name of the ability). Their translations are `ability/<id>/combo_names/<get_step_key>`.
 
 ### int get_max_combo_steps() {#method-get-max-combo-steps}
 

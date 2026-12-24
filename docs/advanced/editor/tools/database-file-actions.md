@@ -10,6 +10,7 @@ Delete and Duplicate of the lists of the Database: which type a resource is, wha
 
 | | |
 |---|---|
+| `void` | [tell_bin_refused](#method-tell-bin-refused)( `parent: Node, what: String` ) *static* |
 | `String` | [type_of](#method-type-of)( `resource: Resource` ) *static* |
 | `bool` | [is_in_every_project](#method-is-in-every-project)( `resource: Resource` ) *static* |
 | `DatabaseResource` | [make_copy](#method-make-copy)( `resource: DatabaseResource` ) *static* |
@@ -21,6 +22,10 @@ Delete and Duplicate of the lists of the Database: which type a resource is, wha
 - `String` **DATA_PATH** = `"res://src/data/"`
 
 ## Method descriptions
+
+### void tell_bin_refused( parent: Node, what: String ) {#method-tell-bin-refused}
+
+Says in a window that the recycle bin did not take the file of `what` (for the editors that have no line for messages)
 
 ### String type_of( resource: Resource ) {#method-type-of}
 

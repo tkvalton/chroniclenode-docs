@@ -21,6 +21,7 @@ For a mount that is a creature or a vehicle of the world, use the Mount interact
 | | |
 |---|---|
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
+| `bool` | [holds_state](#method-holds-state)() |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
 | `String` | [get_effect_description](#method-get-effect-description)() |
 | `String` | [get_editor_description](#method-get-editor-description)() |
@@ -36,6 +37,10 @@ The mount (Entities &gt; Mounts): its model creature, how it moves, its speed an
 ### void specific_effect_logic( effect_instance: EffectInstance ) {#method-specific-effect-logic}
 
 Puts the target on the mount
+
+### bool holds_state() {#method-holds-state}
+
+It holds something for as long as it lasts: a tick or a new stack does not put it on again
 
 ### void on_apply_finished( effect_instance: EffectInstance ) {#method-on-apply-finished}
 

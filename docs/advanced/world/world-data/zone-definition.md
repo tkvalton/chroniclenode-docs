@@ -34,6 +34,8 @@ Where a zone is, is not stored here: it is painted on the terrain (the zone laye
 | `int` | [weather_config_id](#prop-weather-config-id) | `0` |
 | `int` | [weather_table_id](#prop-weather-table-id) | `0` |
 | `MapRule` | [map_rule](#prop-map-rule) | `MapRule.AUTO` |
+| `FlightCeilingRule` | [flight_ceiling](#prop-flight-ceiling) | `FlightCeilingRule.INHERIT` |
+| `float` | [flight_ceiling_height](#prop-flight-ceiling-height) | `100.0` |
 | `bool` | [show_banner](#prop-show-banner) | `true` |
 | `bool` | [discoverable](#prop-discoverable) | `true` |
 | `int` | [discovery_xp](#prop-discovery-xp) | `-1` |
@@ -70,6 +72,15 @@ Does this zone have a map of its own in the world map window? **Auto**: a zone w
 - **AUTO** = `0`
 - **OWN_MAP** = `1`
 - **ON_PARENT_MAP** = `2`
+
+### enum FlightCeilingRule {#enum-flightceilingrule}
+
+How high anyone can fly in this zone: as the zone it is a part of or the world says, no ceiling, so many metres above the ground, or at a height of the world
+
+- **INHERIT** = `0`
+- **NONE** = `1`
+- **ABOVE_GROUND** = `2`
+- **WORLD_HEIGHT** = `3`
 
 ## Property descriptions
 
@@ -152,6 +163,14 @@ The table of weathers of this zone when the rule is Table: the id of a Weather t
 ### MapRule map_rule = MapRule.AUTO {#prop-map-rule}
 
 Does this zone have a map of its own in the world map window (see MapRule above)
+
+### FlightCeilingRule flight_ceiling = FlightCeilingRule.INHERIT {#prop-flight-ceiling}
+
+How high anyone can fly in this zone (see FlightCeilingRule above and the Flying section of the world)
+
+### float flight_ceiling_height = 100.0 {#prop-flight-ceiling-height}
+
+The ceiling of this zone: metres above the ground, or the height in the world (y)
 
 ### bool show_banner = true {#prop-show-banner}
 

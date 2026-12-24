@@ -42,7 +42,7 @@ Start one with `Entity.start_mount(definition)` (a model) or `Entity.start_mount
 | `MountSession` | [begin](#method-begin)( `p_rider: Entity, p_definition: MountDefinition, p_mount: Entity = null, p_drive_logic: DriveLogic = null, p_seat_index: int = -1, p_force: bool = false, p_seat_state: Dictionary = {}, p_restoring: bool = false` ) *static* |
 | `bool` | [is_blocked_by_hostility](#method-is-blocked-by-hostility)( `vehicle: Entity, rider: Entity` ) *static* |
 | `Dictionary` | [to_save_data](#method-to-save-data)() |
-| `MountSession` | [begin_restored](#method-begin-restored)( `p_rider: Entity, p_definition: MountDefinition, p_mount: Entity, p_seat_index: int, p_seat_state: Dictionary` ) *static* |
+| `MountSession` | [begin_restored](#method-begin-restored)( `p_rider: Entity, p_definition: MountDefinition, p_mount: Entity, p_seat_index: int, p_seat_state: Dictionary, p_drive_state: Dictionary = {}` ) *static* |
 | `MountSession` | [begin_crew](#method-begin-crew)( `p_mount: Entity, p_definition: MountDefinition, p_seat_index: int` ) *static* |
 | `bool` | [dismount](#method-dismount)( `_reason: String = ""` ) |
 | `Transform3D` | [get_seat_transform](#method-get-seat-transform)() |
@@ -52,7 +52,13 @@ Start one with `Entity.start_mount(definition)` (a model) or `Entity.start_mount
 | `NavigationController` | [get_brain_navigation](#method-get-brain-navigation)() |
 | `Variant` | [get_ai_target](#method-get-ai-target)() |
 | `Entity` | [get_caster](#method-get-caster)() |
-| `void` | [steer](#method-steer)( `keys: Vector2, vertical: float = 0.0, view_yaw: float = NAN, view_look: Vector3 = Vector3.ZERO` ) |
+| `void` | [steer](#method-steer)( `keys: Vector2, vertical: float = 0.0, view_yaw: float = NAN, view_look: Vector3 = Vector3.ZERO, by_facing: bool = false` ) |
+| `bool` | [steer_look](#method-steer-look)( `yaw_delta: float` ) |
+| `bool` | [steers_by_facing](#method-steers-by-facing)() |
+| `bool` | [wants_up](#method-wants-up)() |
+| `bool` | [wants_slow](#method-wants-slow)() |
+| `DriveLogic` | [get_camera_logic](#method-get-camera-logic)() |
+| `Vector3` | [get_camera_point](#method-get-camera-point)( `logic: DriveLogic` ) |
 | `void` | [release_steering](#method-release-steering)() |
 | `void` | [set_move](#method-set-move)( `input: Vector2, speed: float, forward: Vector3` ) |
 | `float` | [get_top_speed](#method-get-top-speed)() |
@@ -129,7 +135,7 @@ Is this vehicle hostile to the rider and not hijackable? Then the rider cannot b
 
 What a save needs to put this ride back after everything is loaded: which mount and seat (a mount without an id of the world, a spawned NPC, cannot be found again)
 
-### MountSession begin_restored( p_rider: Entity, p_definition: MountDefinition, p_mount: Entity, p_seat_index: int, p_seat_state: Dictionary ) {#method-begin-restored}
+### MountSession begin_restored( p_rider: Entity, p_definition: MountDefinition, p_mount: Entity, p_seat_index: int, p_seat_state: Dictionary, p_drive_state: Dictionary = &#123;&#125; ) {#method-begin-restored}
 
 Puts a rider on a mount as a loaded game had it: no checks, no changes of faction, nothing announced
 
@@ -169,9 +175,33 @@ What an AI of the seat shoots at: the target of the rider, or the one of the mou
 
 Who casts the abilities of the seat for an AI: the rider, or the mount when nobody sits
 
-### void steer( keys: Vector2, vertical: float = 0.0, view_yaw: float = NAN, view_look: Vector3 = Vector3.ZERO ) {#method-steer}
+### void steer( keys: Vector2, vertical: float = 0.0, view_yaw: float = NAN, view_look: Vector3 = Vector3.ZERO, by_facing: bool = false ) {#method-steer}
 
-The steering of the player in control, for this frame: the keys (x right, y forward, each -1 to 1), up (1) or down (-1) for a mount that swims or flies, and the view the keys are relative to: its yaw in radians (NAN = none: the rider's facing) and the direction it looks (zero = none: flat)
+The steering of the player in control, for this frame: the keys (x right, y forward, each -1 to 1), up (1) or down (-1) for a mount that swims or flies, and the view the keys are relative to: its yaw in radians (NAN = none: the rider's facing) and the direction it looks (zero = none: flat) (`by_facing`: on foot these keys go the way the character faces, not the way the camera looks; a drive logic may steer by that)
+
+### bool steer_look( yaw_delta: float ) {#method-steer-look}
+
+The mouse turns the character that rides (radians, positive to the left). True when the drive logic steers by it
+
+### bool steers_by_facing() {#method-steers-by-facing}
+
+Do the keys go the way the character faces, not the way the camera looks (see steer)?
+
+### bool wants_up() {#method-wants-up}
+
+Is the player holding the jump key? For a drive logic that jumps (a mount that swims or flies goes up by itself)
+
+### bool wants_slow() {#method-wants-slow}
+
+Does the player ask for a walk: crouch held, or the walk switch of the character on?
+
+### DriveLogic get_camera_logic() {#method-get-camera-logic}
+
+The drive logic that keeps the camera of this ride steady: the one of whoever steers the mount (a passenger sees the same). Null = the camera follows the rider, as on foot
+
+### Vector3 get_camera_point( logic: DriveLogic ) {#method-get-camera-point}
+
+The point the camera follows while it is kept steady: over the mount, as high as the seat
 
 ### void release_steering() {#method-release-steering}
 

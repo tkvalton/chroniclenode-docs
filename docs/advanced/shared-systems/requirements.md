@@ -37,8 +37,8 @@ A type that wants this implements the two `connect_...` functions and emits the 
 
 | Type | Signal it watches |
 |---|---|
-| Level | `entity_leveled_up` |
-| Stat | `entity_stat_changed` (only for its own stat) |
+| Level | `level_changed` |
+| Stat | `stat_changed` (only for its own stat) |
 | Equipment Slot | `equipment_changed` (only for its own slot) |
 | Player Class | the class change signal of the player (Player entities only) |
 

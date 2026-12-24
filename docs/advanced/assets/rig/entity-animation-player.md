@@ -35,14 +35,16 @@ EntityAnimationPlayer A specialized AnimationPlayer for game entities with robus
 | `void` | [stop_ability_animation](#method-stop-ability-animation)() |
 | `void` | [cancel_casting_animation](#method-cancel-casting-animation)() |
 | `void` | [stop_upper_body_animation](#method-stop-upper-body-animation)() |
-| `void` | [play_social_animation](#method-play-social-animation)( `social_selection: AnimationSelectionSocial, context: String = ""` ) |
+| `int` | [play_social_animation](#method-play-social-animation)( `social_selection: AnimationSelectionSocial, context: String = "", seconds: float = 0.0, rounds: int = 0` ) |
+| `void` | [stop_social_animation](#method-stop-social-animation)( `social_id: int = 0, with_end: bool = true` ) |
+| `bool` | [is_social_looping](#method-is-social-looping)() |
 | `void` | [play_jump_animation](#method-play-jump-animation)() |
 | `void` | [play_falling_animation](#method-play-falling-animation)() |
 | `void` | [play_land_animation](#method-play-land-animation)( `impact_level: int` ) |
 | `void` | [play_combat_animation](#method-play-combat-animation)( `animation_type: String, weapon_type: String = ""` ) |
 | `bool` | [play_trigger_animation](#method-play-trigger-animation)( `slots: PackedStringArray, weapon_tag: String = ""` ) |
 | `bool` | [play_status_effect_start_animation](#method-play-status-effect-start-animation)( `status_name: String, speed: float = 1.0` ) |
-| `bool` | [play_status_effect_loop_animation](#method-play-status-effect-loop-animation)( `status_name: String, speed: float = 1.0` ) |
+| `bool` | [play_status_effect_loop_animation](#method-play-status-effect-loop-animation)( `status_name: String, speed: float = 1.0, whole_body: bool = false` ) |
 | `bool` | [play_status_effect_end_animation](#method-play-status-effect-end-animation)( `status_name: String, speed: float = 1.0` ) |
 | `void` | [stop_status_effect_animation](#method-stop-status-effect-animation)() |
 | `bool` | [has_status_effect_animation](#method-has-status-effect-animation)( `status_name: String, phase: String` ) |
@@ -54,7 +56,7 @@ EntityAnimationPlayer A specialized AnimationPlayer for game entities with robus
 | `void` | [play_equipment_animation](#method-play-equipment-animation)( `action: String, weapon_type: String` ) |
 | `void` | [play_sheathe_animation](#method-play-sheathe-animation)( `weapon_type: String` ) |
 | `void` | [play_unsheathe_animation](#method-play-unsheathe-animation)( `weapon_type: String` ) |
-| `void` | [play_death_animation](#method-play-death-animation)() |
+| `void` | [play_death_animation](#method-play-death-animation)( `lies_already: bool = false` ) |
 | `void` | [reset_from_death](#method-reset-from-death)() |
 | `void` | [set_stance_tag](#method-set-stance-tag)( `stance_tag: String` ) |
 | `void` | [enter_combat_mode](#method-enter-combat-mode)() |
@@ -62,6 +64,8 @@ EntityAnimationPlayer A specialized AnimationPlayer for game entities with robus
 | `void` | [play_interaction_animation](#method-play-interaction-animation)( `interaction_type: String` ) |
 | `void` | [bind_time_owner](#method-bind-time-owner)( `entity: Entity` ) |
 | `void` | [refresh_time_factor](#method-refresh-time-factor)() |
+| `bool` | [is_resting](#method-is-resting)() |
+| `void` | [refresh_rest](#method-refresh-rest)() |
 | `float` | [get_time_factor](#method-get-time-factor)() |
 | `float` | [get_ability_time_ratio](#method-get-ability-time-ratio)() |
 | `float` | [get_locomotion_scale](#method-get-locomotion-scale)() |
@@ -73,6 +77,10 @@ EntityAnimationPlayer A specialized AnimationPlayer for game entities with robus
 ### animation_motion_sound_trigger( message: String ) {#signal-animation-motion-sound-trigger}
 
 Signal emitted when an animation should trigger a sound effect
+
+### social_animation_ended( social_id: int ) {#signal-social-animation-ended}
+
+A social animation (play_social_animation gave its number) is over: it played out, was stopped, or something else took the body. Sent at the end of the frame
 
 ## Enumerations
 
@@ -202,6 +210,15 @@ Every animation slot the player knows (idle, walk, run, turn, jump, fall, swim, 
 - **FLY_UP** = `119`
 - **FLY_DOWN** = `120`
 
+### enum SocialPhase {#enum-socialphase}
+
+Where a social animation is now
+
+- **NONE** = `0`
+- **START** = `1`
+- **LOOP** = `2`
+- **END** = `3`
+
 ## Constants
 
 - `String` **DEFAULT_TREE_PATH** = `"res://addons/chroniclenode/runtime_classes/entity/components/rig/animation_m...` - Constants
@@ -227,6 +244,7 @@ Every animation slot the player knows (idle, walk, run, turn, jump, fall, swim, 
 - `String` **CROUCHING_LOCOMOTION** = `"CrouchingLocomotion"` - The name of the crouching locomotion blend space in the animation tree.
 - `String` **DEATH_ANIMATION** = `"DeathAnimation"` - The name of the death animation node in the animation tree.
 - `String` **DEATH_BLEND** = `"DeathBlend"` - The name of the death blend parameter in the animation tree.
+- `String` **DEATH_SEEK** = `"DeathSeek"` - The name of the node that starts the death animation from its beginning (a second death would find it at its end).
 - `String` **JUMP** = `"Jump"` - Movement State Machine States
 - `String` **FALL_START** = `"FallStart"` - The name of the fall start node in the animation tree.
 - `String` **FALL_LOOP** = `"FallLoop"` - The name of the fall loop node in the animation tree.
@@ -235,6 +253,9 @@ Every animation slot the player knows (idle, walk, run, turn, jump, fall, swim, 
 - `String` **LAND_HARD** = `"LandHard"` - The name of the hard landing node in the animation tree.
 - `float` **VERTICAL_BLEND** = `2.0` - How far up and down the swimming blend space reaches: the swim up and swim down animations sit at (0, VERTICAL_BLEND) and (0, -VERTICAL_BLEND), beyond the ring of the swim animations, so swimming or flying up and sideways blends the two and the usual positions (inside the ring) are not changed.
 - `String` **DEFAULT_UNARMED_STANCE** = `"combat_idle"` - Default stance animation when unarmed
+- `float` **REST_CATCH_UP_MAX** = `8.0` - The most of a rest that is caught up, in seconds (longer than a death animation or a fall)
+- `int` **REST_CATCH_UP_STEPS** = `4` - In how many steps: a blend or a transition that waits for another needs more than one
+- `float` **SEEN_REACH** = `5.0` - How far round the feet a camera sees the entity, in metres (its weapon and the largest models included)
 - `float` **LOCOMOTION_LOCAL_MAX** = `4.0` - The most the walk and run are sped up against the rest of the tree when only the animations are slowed and the movement is not
 - `Array[float]` **TURN_POSITIONS** = `[-1.0, -0.5, 0.0, 0.5, 1.0]` - Turn blend space layout, by blend POSITION (not point index - the order of points inside the tree resource is not guaranteed, and it did not match the order assumed here before):   -1.0 = turn 180 left, -0.5 = turn 90 left, 0.0 = idle (center), 0.5 = turn 90 right, 1.0 = turn 180 right
 
@@ -322,9 +343,17 @@ Cuts the casting animation short (the cast was interrupted).
 
 Stops what the upper body plays.
 
-### void play_social_animation( social_selection: AnimationSelectionSocial, context: String = "" ) {#method-play-social-animation}
+### int play_social_animation( social_selection: AnimationSelectionSocial, context: String = "", seconds: float = 0.0, rounds: int = 0 ) {#method-play-social-animation}
 
-Play a social animation using AnimationSelectionSocial
+Plays a social animation: one clip, or an action with phases: its start, its loop and, when it ends, its end. A loop (also a single clip that loops) goes on until stop_social_animation, until something else takes the body or, for an action with phases, until the character walks; or for `seconds` (the whole of it, start and end included), or for `rounds` of the loop. Gives the number of this play, which social_animation_ended names when it is over; 0 when there is nothing to play
+
+### void stop_social_animation( social_id: int = 0, with_end: bool = true ) {#method-stop-social-animation}
+
+Ends the social animation that plays now (only the one with this number, when it is given): an action with phases plays its end, unless `with_end` is off or the character walks; anything else fades out. What else plays (an attack, a status) is left alone
+
+### bool is_social_looping() {#method-is-social-looping}
+
+Does the social animation that plays now hold a loop (or will it, after its start)?
 
 ### void play_jump_animation() {#method-play-jump-animation}
 
@@ -350,9 +379,9 @@ Plays the animation of a trigger (a dodge, a parry ...): the clip of its slot in
 
 Play status effect start animation using AnimationTree
 
-### bool play_status_effect_loop_animation( status_name: String, speed: float = 1.0 ) {#method-play-status-effect-loop-animation}
+### bool play_status_effect_loop_animation( status_name: String, speed: float = 1.0, whole_body: bool = false ) {#method-play-status-effect-loop-animation}
 
-Play status effect loop animation (continuous until effect ends)
+Play status effect loop animation (continuous until effect ends). `whole_body`: over the legs too while the character moves (a rider sits)
 
 ### bool play_status_effect_end_animation( status_name: String, speed: float = 1.0 ) {#method-play-status-effect-end-animation}
 
@@ -398,9 +427,9 @@ Plays putting the weapon away.
 
 Plays drawing the weapon.
 
-### void play_death_animation() {#method-play-death-animation}
+### void play_death_animation( lies_already: bool = false ) {#method-play-death-animation}
 
-Plays the death animation and blocks the others.
+Plays the death animation and blocks the others. `lies_already`: the body lies there at once (the corpse of a load)
 
 ### void reset_from_death() {#method-reset-from-death}
 
@@ -429,6 +458,14 @@ Runs the animations in an entity's own time (LocalTime): the entity calls it onc
 ### void refresh_time_factor() {#method-refresh-time-factor}
 
 Takes the factors of the owner's time again: the whole tree at the animation factor (advanced by hand while it is not 1: slower, faster, or frozen in its pose at 0), the walk and run (MovingStateTimeScale) at the movement factor against it and at the movement speed, and an ability's own animation at the pace of its cast: without the player speed (get_ability_time_ratio)
+
+### bool is_resting() {#method-is-resting}
+
+Do the animations rest now?
+
+### void refresh_rest() {#method-refresh-rest}
+
+Lets the animations rest while nobody can see them, or wakes them: the owner is switched off and hidden, or at the farthest detail (GameplayConfig.lod_far_animations)
 
 ### float get_time_factor() {#method-get-time-factor}
 

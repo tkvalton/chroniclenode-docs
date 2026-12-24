@@ -40,6 +40,10 @@ ActiveAbilityDefinition with integrated Requirement system Active abilities are 
 | | |
 |---|---|
 | `Array[Effect]` | [get_current_on_use_effects](#method-get-current-on-use-effects)( `ability_instance: AbilityInstance` ) |
+| `bool` | [can_have_steps](#method-can-have-steps)() |
+| `Array[AbilityStep]` | [get_steps](#method-get-steps)() |
+| `void` | [add_step](#method-add-step)( `step: AbilityStep, at: int = -1` ) |
+| `int` | [find_step](#method-find-step)( `step_id: int, among: Array[AbilityStep] = steps` ) |
 | `void` | [handle_completion](#method-handle-completion)( `ability_instance: AbilityInstance` ) |
 | `AbilityInstance.AbilityUseAttemptResult` | [validate_ability_usage](#method-validate-ability-usage)( `ability_instance: AbilityInstance, from_action: bool` ) |
 | `float` | [get_effective_cooldown_duration](#method-get-effective-cooldown-duration)( `ability_instance: AbilityInstance` ) |
@@ -189,6 +193,22 @@ The currency spent when the source is Currency
 ### Array[Effect] get_current_on_use_effects( ability_instance: AbilityInstance ) {#method-get-current-on-use-effects}
 
 Return the resolved on-use effects for this ability. With the effects that were added to this ability or taken away from it.
+
+### bool can_have_steps() {#method-can-have-steps}
+
+Can the ability have steps? Not a toggle; a combo and a power-up say no themselves
+
+### Array[AbilityStep] get_steps() {#method-get-steps}
+
+The steps that run: none for an ability that cannot have them
+
+### void add_step( step: AbilityStep, at: int = -1 ) {#method-add-step}
+
+Adds a step at the end (or at a place), with an id of its own
+
+### int find_step( step_id: int, among: Array[AbilityStep] = steps ) {#method-find-step}
+
+The place of the step with this id, -1 when there is none
 
 ### void handle_completion( ability_instance: AbilityInstance ) {#method-handle-completion}
 

@@ -100,5 +100,5 @@ Saves it as one of yours (a preset of the toolkit is not saved). The file is nam
 
 ### Error delete() {#method-delete}
 
-Deletes the file of one of yours.
+Puts the file of one of yours in the recycle bin (FAILED when the bin does not take it).
 

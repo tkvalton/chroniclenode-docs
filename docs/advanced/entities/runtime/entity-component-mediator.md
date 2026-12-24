@@ -64,10 +64,6 @@ Emitted before damage lands: the amount, the damage type, the source and the eff
 
 Emitted when a pool is healed: the pool, the amount, the source and the effect.
 
-### entity_died( entity: Entity ) {#signal-entity-died}
-
-Emitted when the entity dies.
-
 ### damage_absorbed_by_pool( pool_id: int, amount: float, damage_type: int, source: Variant, effect: EffectInstance ) {#signal-damage-absorbed-by-pool}
 
 Mitigation signals
@@ -75,10 +71,6 @@ Mitigation signals
 ### ability_used( ability_instance: AbilityInstance, target: Variant ) {#signal-ability-used}
 
 Ability signals
-
-### ability_cooldown_started( ability_name: String, duration: float ) {#signal-ability-cooldown-started}
-
-Emitted when the cooldown of an ability starts: the ability and how long it lasts.
 
 ### effect_gained( effect_instance: EffectInstance ) {#signal-effect-gained}
 

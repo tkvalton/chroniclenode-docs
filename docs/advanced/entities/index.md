@@ -29,13 +29,13 @@ An NPC with a **spawn delay** is hidden and out of the physics world until the d
 
 - **Level.** `Entity.initialize_entity` takes the level of the definition (or the `level_override` of the placed NPC) and passes it to `NpcLevels.scaled_level(npc, base_level, party_manager)`. That calls [`GameplayConfig.get_scaled_npc_level(base_level, reference_level, rank_types)`](/advanced/game-settings/config/gameplay-config): with `npc_level_scaling` off, or no party (reference 0), the level is unchanged; an [`EntityTagDefinition`](/advanced/entity-stats/definitions/entity-tag-definition) with `FIXED_OFFSET` gives `reference + level_offset` (the first one in the NPC's type list), `NEVER_SCALES` keeps the level, otherwise the level is raised to `reference - scale_up_within_levels` if lower (scale up) or lowered to `reference + scale_down_within_levels` if higher (scale down). The result is clamped to `1..max_level` and set once; [`StatsComponent.set_level`](/advanced/entity-stats/runtime/stats-component) then applies the growth. A saved NPC loads its saved `current_level`. `NpcLevels.reference_level` is the average (rounded), the highest or the current player's level, by `scaling_reference`.
 - **Experience.** `NPC.get_experience_worth()` is `NpcLevels.kill_experience(npc)`: `GameplayConfig.get_kill_experience(level, fixed_worth)` (the worth of the NPC itself in `FIXED` mode, or when above 0 in the other modes; else the `kill_experience_table` row with the largest level not above the NPC's, or the `kill_experience_formula` evaluated at the level) times `NPCDefinition.experience_multiplier`, `UniqueEntityData.experience_multiplier` and the `experience_multiplier` of each entity type, rounded. [`CombatManager`](/advanced/entity-stats/combat/combat-manager) emits `experience_grant_requested` with it when the last enemy of a fight that included a player dies; `PartyManager.grant_party_experience` gives it to the party and the reserve share to the reserve. `NPC.get_fixed_experience_worth()` is the raw worth (the override of the placed NPC, else the definition). With `kill_experience_falloff` on, the amount is also multiplied by `GameplayConfig.get_kill_experience_falloff_factor(reference_level - npc.current_level)`: `1 - clamp(formula(levels_below - kill_experience_falloff_grace), 0, 100) / 100`, or 1 at or under the grace.
-- **Rescaling.** `NpcLevels.rescale(npc, party_manager)` recomputes `scaled_level(npc, base_level_of(npc), party)` for a living NPC: an NPC in a fight sets `rescale_pending` and `Entity.exit_combat` applies it; the health share of the master pool is kept; `NPC.level_rescaled(old, new)` is emitted. Triggers: `NPC._respawn_entity` (`rescale_npcs_on_respawn`) and `ObjectRegistry._on_party_changed`, connected (on the first registered entity) to `PartyManager.party_levels_changed` (a member emitted `entity_leveled_up`), `player_added`, `player_removed` and `new_current_player` (`rescale_npcs_on_party_change`). The registry rescales every NPC only when `NpcLevels.reference_level` differs from the one it last scaled to.
+- **Rescaling.** `NpcLevels.rescale(npc, party_manager)` recomputes `scaled_level(npc, base_level_of(npc), party)` for a living NPC: an NPC in a fight sets `rescale_pending` and `Entity.exit_combat` applies it; the health share of the master pool is kept; `NPC.level_rescaled(old, new)` is emitted. Triggers: `NPC._respawn_entity` (`rescale_npcs_on_respawn`) and `ObjectRegistry._on_party_changed`, connected (on the first registered entity) to `PartyManager.party_levels_changed` (a member emitted `level_changed`), `player_added`, `player_removed` and `new_current_player` (`rescale_npcs_on_party_change`). The registry rescales every NPC only when `NpcLevels.reference_level` differs from the one it last scaled to.
 
 ## Components
 
 Reached through `entity.components`: `stats()`, `effects()`, `abilities()`, `equipment()`, `inventory()`, `audio()`, `rig()`, `animation()`, `states()`, `pets()`, `mediator()`.
 
-The **mediator** forwards the signals of the components as the public signals of `Entity`: `entity_taken_damage`, `entity_hit_dealt`, `entity_hit_received`, `entity_ability_cast`, `effect_gained`, `entity_healing_applied`, `entity_leveled_up`, `equipment_changed`, `entity_item_used` and more. Listen to the entity, not to its components.
+The **mediator** forwards the signals of the components as the public signals of `Entity`: `damage_taken`, `hit_dealt`, `hit_received`, `ability_cast`, `effect_gained`, `healing_received`, `leveled_up`, `equipment_changed`, `item_used` and more (all on the [Entity](/advanced/entities/runtime/entity) class page). Listen to the entity, not to its components. `equipment_changed` comes last, after set bonuses and the weapon attack have followed. To hear of every unit and object at once, use the [world events](/advanced/world/#world-events).
 
 ## The state component
 
@@ -54,7 +54,7 @@ If a definition has no combat script, `_create_default_combat_script()` makes a 
 
 ## Death
 
-`entity_dying` is emitted first (procs run, a resurrection can step in), then `entity_died`. What happens next depends on the kind:
+`dying` is emitted first (procs run, a resurrection can step in), then `died`. What happens next depends on the kind:
 
 | Kind | Then |
 |---|---|
@@ -164,6 +164,8 @@ An entity saves its stats and pools, effects, inventory, equipment, abilities wi
 | [EntityComponentMediator](/advanced/entities/runtime/entity-component-mediator) | Internal signal bus for Entity component coordination |
 | [EntityComponentRegistry](/advanced/entities/runtime/entity-component-registry) | Unified component manager for Entity - combines registry and factory Provides type-safe access to all entity components with lazy initialization Eliminates timing issues by ensuring components exist when accessed |
 | [EntityTemplates](/advanced/entities/runtime/entity-templates) | Entities that follow a template. |
+| [FallDamage](/advanced/entities/runtime/fall-damage) | How deep one entity falls, and what that costs it (Gameplay Config &gt; Falling; off by default). |
+| [FlightControl](/advanced/entities/runtime/flight-control) | What limits the flight of one entity: a ceiling, a place where nobody may fly, the energy it has for flying, the fly key of its player. |
 | [FormationSystem](/advanced/entities/runtime/formation-system) | Places the party members around a target position in a formation (tight, spread, V, line or wedge): `calculate_formation_positions` answers with a position for every unit, with a base spacing and some randomness. |
 | [InteractableObject](/advanced/entities/runtime/interactable-object) | Unified interactable object class - uses InteractableDefinition + Interactions All specialized logic is now in Interaction subclasses |
 | [MountCrew](/advanced/entities/runtime/mount-crew) | The AI crew of a vehicle: it keeps a ride (a MountSession with no rider) on every seat that has an AI that acts when the seat is empty, so a tank drives and shoots by itself without any NPC sitting in it. |
@@ -177,4 +179,6 @@ An entity saves its stats and pools, effects, inventory, equipment, abilities wi
 | [Pet](/advanced/entities/runtime/pet) | Pet represents a summoned creature or Player controlled by an AI. |
 | [PetManagerComponent](/advanced/entities/runtime/pet-manager-component) | PetManagerComponent manages the pets owned by an entity. |
 | [Player](/advanced/entities/runtime/player) | Player represents a player-controlled character in the game. |
+| [VehicleBody](/advanced/entities/runtime/vehicle-body) | Put this in the model of a vehicle to make its bodywork solid: people and creatures do not walk through it, also while it is parked. |
+| [VehicleWheels](/advanced/entities/runtime/vehicle-wheels) | Put this in the model of a vehicle to draw its wheels and its springs: the wheels roll as fast as the ground goes by, the front ones steer, each one follows the ground, and the body tilts with them, leans out of turns and dips when it brakes. |
 <!-- /classes -->

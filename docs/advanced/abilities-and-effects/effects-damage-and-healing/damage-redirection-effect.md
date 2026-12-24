@@ -23,6 +23,8 @@ DamageRedirectionEffect redirects damage from the target to the originator. This
 | | |
 |---|---|
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
+| `bool` | [holds_state](#method-holds-state)() |
+| `void` | [on_stack_reapply](#method-on-stack-reapply)( `effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int` ) |
 | `Dictionary` | [process_damage_redirection](#method-process-damage-redirection)( `damage_amount: float, damage_type: int, damage_source: Variant, original_effect: EffectInstance, effect_instance: EffectInstance` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
 | `int` | [get_damage_redirected](#method-get-damage-redirected)( `effect_instance: EffectInstance` ) |
@@ -71,6 +73,14 @@ Whether redirected damage can be avoided by guardian
 ### void specific_effect_logic( effect_instance: EffectInstance ) {#method-specific-effect-logic}
 
 Applies the specific logic for this effect, setting up damage redirection
+
+### bool holds_state() {#method-holds-state}
+
+It holds something for as long as it lasts: a tick or a new stack does not put it on again
+
+### void on_stack_reapply( effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int ) {#method-on-stack-reapply}
+
+Another application starts counting its total again
 
 ### Dictionary process_damage_redirection( damage_amount: float, damage_type: int, damage_source: Variant, original_effect: EffectInstance, effect_instance: EffectInstance ) {#method-process-damage-redirection}
 

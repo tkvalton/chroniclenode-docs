@@ -15,6 +15,7 @@ The editor of the Worlds tab (World &gt; Worlds): lists the world scenes with a 
 | `AcceptDialog` | [custom_map_check_dialog](#var-custom-map-check-dialog) |  |
 | `CustomMapCheck` | [custom_map_check](#var-custom-map-check) |  |
 | `WorldGroundSection` | [ground_section](#var-ground-section) |  |
+| `WorldFlyingSection` | [flying_section](#var-flying-section) |  |
 | `WorldMapMarkersSection` | [map_markers_section](#var-map-markers-section) |  |
 | `WorldMapDiscoverySection` | [map_discovery_section](#var-map-discovery-section) |  |
 | `WorldTravelSection` | [map_travel_section](#var-map-travel-section) |  |
@@ -58,6 +59,10 @@ The button of the Map Preview section that opens the check of your own maps over
 *No description yet.*
 
 ### WorldGroundSection ground_section {#var-ground-section}
+
+*No description yet.*
+
+### WorldFlyingSection flying_section {#var-flying-section}
 
 *No description yet.*
 

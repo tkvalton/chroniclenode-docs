@@ -21,7 +21,9 @@ A mount that flies and a flight effect can be on at once: the mount decides whil
 | `float` | [vertical_speed](#prop-vertical-speed) | `5.0` |
 | `bool` | [follows_camera_pitch](#prop-follows-camera-pitch) | `true` |
 | `bool` | [hover_when_idle](#prop-hover-when-idle) | `true` |
+| `float` | [hover_height](#prop-hover-height) | `0.0` |
 | `int` | [priority](#prop-priority) | `5` |
+| `bool` | [uses_flight_energy](#prop-uses-flight-energy) | `true` |
 | `bool` | [use_flying_animations](#prop-use-flying-animations) | `true` |
 | `String` | [animation_override](#prop-animation-override) | `""` |
 
@@ -59,9 +61,17 @@ Does it go up when the camera looks up and it moves forward (and down when the c
 
 What it does when it gives no up or down input: on = it hangs where it is, off = it sinks slowly
 
+### float hover_height = 0.0 {#prop-hover-height}
+
+For a creature or a companion: it stays this high above the ground, and flies this high above whoever it follows, up into the air too. In a fight it comes down to its enemy. 0 = off: it goes where its orders say, down to the ground. A flight that a player steers does not use it
+
 ### int priority = 5 {#prop-priority}
 
 Which flight wins over another that is on at the same time (a flight effect is 5, a mount 10, a volume 0)
+
+### bool uses_flight_energy = true {#prop-uses-flight-energy}
+
+Does this flight use up the energy of who flies? Only when the Gameplay Config has flight energy (Flying &gt; Flight energy users)
 
 *Animation*
 

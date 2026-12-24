@@ -60,16 +60,6 @@ Container interaction - manages inventory storage in world objects Uses Interact
 | `void` | [load_state](#method-load-state)( `state: Dictionary` ) |
 | `void` | [cleanup](#method-cleanup)() |
 
-## Signals
-
-### container_opened( entity: Entity ) {#signal-container-opened}
-
-Emitted when an entity opens the container.
-
-### container_closed( entity: Entity ) {#signal-container-closed}
-
-Emitted when the container is closed.
-
 ## Enumerations
 
 ### enum ContainerState {#enum-containerstate}

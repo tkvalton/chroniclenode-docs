@@ -58,6 +58,7 @@ The path-finding and movement of an NPC: a navigation agent that moves the entit
 | `bool` | [is_using_direct_input](#method-is-using-direct-input)() |
 | `Vector3` | [get_direct_input_velocity](#method-get-direct-input-velocity)() |
 | `void` | [process_physics](#method-process-physics)( `delta: float` ) |
+| `void` | [slide_for_effect](#method-slide-for-effect)() |
 | `Vector3` | [get_steer_heading](#method-get-steer-heading)() |
 | `bool` | [should_ignore_desired_distance_for_los](#method-should-ignore-desired-distance-for-los)() |
 | `bool` | [command_move_to](#method-command-move-to)( `target_pos: Vector3, walk: bool = false, min_distance: float = -1.0` ) |
@@ -306,6 +307,10 @@ The velocity the direct input asks for.
 ### void process_physics( delta: float ) {#method-process-physics}
 
 Moves the entity one physics step (the path, the follow or the direct input). Nothing while time is stopped (a delta of 0: move_and_slide divides by it, Godot #108879)
+
+### void slide_for_effect() {#method-slide-for-effect}
+
+One step of an effect that pushes the body: carried by the water or the wind it is in, as a walk is
 
 ### Vector3 get_steer_heading() {#method-get-steer-heading}
 

@@ -13,7 +13,7 @@ How to read it:
 
 ## The templates the toolkit provides
 
-89 scenes in `res://addons/chroniclenode/`, each with the class on its root node. Copy one next to your own scenes, change it and set it in [UI Settings](/basic/game-settings/ui-settings), or start from your own scene with the same root class.
+90 scenes in `res://addons/chroniclenode/`, each with the class on its root node. Copy one next to your own scenes, change it and set it in [UI Settings](/basic/game-settings/ui-settings), or start from your own scene with the same root class.
 
 | Area | Scene | Root class | What it is |
 |---|---|---|---|
@@ -30,6 +30,7 @@ How to read it:
 | HUD | `in_game/HUD/components/nameplates/nameplate_template.tscn` | [`Nameplate`](#class-nameplate) | This class manages the display of entity nameplates in the game, showing health, cast bars, and status effects (buffs/debuffs) |
 | HUD | `in_game/HUD/damage_meter_ui/damage_bar_template.tscn` | [`DamaterBarUI`](#class-damater-bar-ui) | This class represents a details bar in the UI, typically used to display entity-specific information such as damage or healing amounts |
 | HUD | `in_game/HUD/damage_meter_ui/damage_meter_ui_template.tscn` | [`DamageMeterUI`](#class-damage-meter-ui) | This class manages the display of detailed combat statistics, including damage and healing done by each entity |
+| HUD | `in_game/HUD/flight_energy_bar/flight_energy_bar_ui_template.tscn` | [`FlightEnergyBarUI`](#class-flight-energy-bar-ui) | The energy the player has for flying (Gameplay Config > Flying): its own, or the one of the mount it flies on |
 | HUD | `in_game/HUD/menu_bar/mini_menu_button_template.tscn` | [`MiniMenuButton`](#class-mini-menu-button) | Individual button in the MiniMenu for toggling a UI panel |
 | HUD | `in_game/HUD/menu_bar/mini_menu_ui.tscn` | [`MiniMenuUI`](#class-mini-menu-ui) | MiniMenuUI is a row of quick-access buttons that open the panels of the interface |
 | HUD | `in_game/HUD/mini_map/mini_map_ui_template.tscn` | [`MiniMap`](#class-mini-map) | MinimapCamera is a specialized camera used for rendering a top-down view of the game world, typically displayed as a minimap in the user interface |
@@ -794,7 +795,7 @@ Template scene: `ui_scenes/in_game/HUD/damage_meter_ui/damage_bar_template.tscn`
 
 `ExperienceBar` extends `MarginContainer` ([class page](/advanced/user-interface/hud/experience-bar))
 
-The experience bar of the action bar: a progress bar and a label that follow the experience of its player (`entity_xp_changed`).
+The experience bar of the action bar: a progress bar and a label that follow the experience of its player (`experience_changed`).
 
 Script: `ui_scenes/in_game/HUD/action_bar/buttons/experiance_bar.gd`
 
@@ -802,6 +803,25 @@ Script: `ui_scenes/in_game/HUD/action_bar/buttons/experiance_bar.gd`
 |---|---|---|---|
 | `progress_bar` | `ProgressBar` | `%ProgressBar` | The progress bar (a ProgressBar) of the scene, found by its unique name %ProgressBar. |
 | `label` | `Label` | `$Label` | The label (a Label) of the scene, found by its path $Label. |
+
+### FlightEnergyBarUI {#class-flight-energy-bar-ui}
+
+`FlightEnergyBarUI` extends `HUDUIElement` ([class page](/advanced/user-interface/hud/flight-energy-bar-ui))
+
+The energy the player has for flying (Gameplay Config > Flying): its own, or the one of the mount it flies on.
+
+Script: `ui_scenes/in_game/HUD/flight_energy_bar/flight_energy_bar_ui.gd`
+
+Template scene: `ui_scenes/in_game/HUD/flight_energy_bar/flight_energy_bar_ui_template.tscn`
+
+| Node the script looks for | Type | Found as | What it is |
+|---|---|---|---|
+| `bar` | `ProgressBar` | `$Bar` |  |
+
+| Export | Type | What it is |
+|---|---|---|
+| `hide_when_full` | `bool` | Show the bar only while the energy is not full |
+| `empty_color` | `Color` | The color of the bar while the energy has to come back before one can fly again |
 
 ### FloatingText {#class-floating-text}
 
@@ -938,6 +958,7 @@ Template scene: `ui_scenes/in_game/HUD/components/nameplates/nameplate_template.
 | Export | Type | What it is |
 |---|---|---|
 | `nameplate_pool_bar_scene` | `PackedScene` | Scene preload for nameplate pool bars |
+| `aura_scene` | `PackedScene` | The scene of a buff or debuff icon. A nameplate scene with no icons of its own (%Buff1, %Debuff1 ...) gets one of these when it needs it; one that places its own uses only those |
 
 Signals: `effect_tooltip_requested(effect: EffectInstance)`, `hide_tooltip(force_hide: bool)`
 

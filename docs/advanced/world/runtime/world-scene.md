@@ -59,10 +59,6 @@ WorldScene manages all objects within a specific map/scene Handles object discov
 
 Emitted when object discovery is complete
 
-### object_interacted( interactable: InteractableObject ) {#signal-object-interacted}
-
-Emitted when an object is interacted with
-
 ### world_objects_ready() {#signal-world-objects-ready}
 
 Emitted when all world objects have been collected and are ready for registration

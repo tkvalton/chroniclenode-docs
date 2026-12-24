@@ -37,6 +37,7 @@ Entity is the base class for all characters and creatures in the game world. It 
 | `EffectInstance` | [active_movement_effect](#var-active-movement-effect) | `null` |
 | `bool` | [immobile](#var-immobile) | `false` |
 | `bool` | [cast_immobile](#var-cast-immobile) | `false` |
+| `AbilityRun` | [standing_run](#var-standing-run) | `null` |
 | `bool` | [is_falling](#var-is-falling) | `false` |
 | `bool` | [is_crouched](#var-is-crouched) | `false` |
 | `bool` | [is_swimming](#var-is-swimming) |  |
@@ -70,6 +71,8 @@ Entity is the base class for all characters and creatures in the game world. It 
 | `Array[int]` | [runtime_entity_tags](#var-runtime-entity-tags) | `[]` |
 | `Array[int]` | [suppressed_entity_tags](#var-suppressed-entity-tags) | `[]` |
 | `Array[MovementClaim]` | [movement_claims](#var-movement-claims) | `[]` |
+| `FlightControl` | [flight](#var-flight) | `null` |
+| `FallDamage` | [fall](#var-fall) | `null` |
 | `MovementClaim.Mode` | [movement_mode](#var-movement-mode) |  |
 | `MountSession` | [mount_session](#var-mount-session) | `null` |
 | `Array[MountSession]` | [ridden_sessions](#var-ridden-sessions) | `[]` |
@@ -83,6 +86,7 @@ Entity is the base class for all characters and creatures in the game world. It 
 | `float` | [breath](#var-breath) | `-1.0` |
 | `AimProvider` | [aim_provider](#var-aim-provider) | `null` |
 | `Array` | [loot_rolled](#var-loot-rolled) | `[]` |
+| `bool` | [is_corpse_put_back](#var-is-corpse-put-back) | `false` |
 | `MovementLooks` | [movement_looks](#var-movement-looks) | `null` |
 | `Variant` | [save_position_override](#var-save-position-override) | `null` |
 
@@ -202,6 +206,7 @@ Entity is the base class for all characters and creatures in the game world. It 
 | `void` | [add_movement_claim](#method-add-movement-claim)( `claim: MovementClaim` ) |
 | `bool` | [remove_movement_claim](#method-remove-movement-claim)( `source: Object` ) |
 | `MovementClaim` | [get_movement_claim_of](#method-get-movement-claim-of)( `source: Object` ) |
+| `void` | [announce_movement_mode](#method-announce-movement-mode)() |
 | `Vector3` | [get_flow_velocity](#method-get-flow-velocity)() |
 | `float` | [get_movement_speed_multiplier](#method-get-movement-speed-multiplier)() |
 | `void` | [suspend_movement_claims](#method-suspend-movement-claims)( `seconds: float` ) |
@@ -334,61 +339,81 @@ Entity is the base class for all characters and creatures in the game world. It 
 
 ## Signals
 
-### entity_damage_incoming( damage_amount: float, damage_type: int, damage_source: Variant, effect: EffectInstance ) {#signal-entity-damage-incoming}
+### damage_incoming( amount: float, damage_type: int, source: Variant, effect: EffectInstance ) {#signal-damage-incoming}
 
 Damage signals - forwarded from StatsComponent
 
-### entity_taken_damage( damage_amount: int, damage_source: Variant, effect: EffectInstance, damage_type: int ) {#signal-entity-taken-damage}
+### damage_taken( amount: float, damage_type: int, source: Variant, effect: EffectInstance ) {#signal-damage-taken}
 
-Emitted when the entity takes damage: the amount, who or what dealt it, the effect and the damage type.
+Emitted when the entity loses health to damage: how much, the damage type, who or what dealt it and the effect.
 
-### entity_health_changed( new_health: int ) {#signal-entity-health-changed}
+### health_changed( new_health: float ) {#signal-health-changed}
 
 Emitted when the health of the entity changes, with the new health.
 
-### entity_damage_absorbed_by_pool( pool_id: int, amount: float, damage_type: int, damage_source: Variant, effect: EffectInstance ) {#signal-entity-damage-absorbed-by-pool}
+### damage_absorbed( pool_id: int, amount: float, damage_type: int, source: Variant, effect: EffectInstance ) {#signal-damage-absorbed}
 
 Emitted when a pool other than health (a shield) absorbs damage: the pool, the amount, the damage type, the source and the effect.
 
-### entity_healing_applied( pool_id: int, amount: float, healing_source: Variant, effect: EffectInstance ) {#signal-entity-healing-applied}
+### healing_received( pool_id: int, amount: float, healing_source: Variant, effect: EffectInstance ) {#signal-healing-received}
 
 Healing signals - forwarded from StatsComponent
 
-### entity_hit_dealt( result: DamageResult ) {#signal-entity-hit-dealt}
+### hit_dealt( result: DamageResult ) {#signal-hit-dealt}
 
 Resolved hits and heals: ONE signal each carrying the typed result (see DamageResult / HealingResult). The result holds the outcome (hit, avoided, immune ...), every amount, and the trigger records (dodge, block, crit). Combat feedback, proc effects and event triggers all read these.
 
-### entity_hit_received( result: DamageResult ) {#signal-entity-hit-received}
+### hit_received( result: DamageResult ) {#signal-hit-received}
 
 Emitted with the full result of a hit the entity received (see DamageResult).
 
-### entity_heal_dealt( result: HealingResult ) {#signal-entity-heal-dealt}
+### heal_dealt( result: HealingResult ) {#signal-heal-dealt}
 
 Emitted with the result of a heal the entity gave to someone.
 
-### entity_heal_received( result: HealingResult ) {#signal-entity-heal-received}
+### heal_received( result: HealingResult ) {#signal-heal-received}
 
 Emitted with the result of a heal the entity received.
 
-### entity_landed( fall_height: float ) {#signal-entity-landed}
+### landed( fall_height: float ) {#signal-landed}
 
-Death signal - forwarded from StatsComponent via mediator Emitted when the entity has just died, before its effects are removed: death procs (and a resurrection) run on it. entity_died follows The entity came down from a fall: how far it fell (metres)
+Death signal - forwarded from StatsComponent via mediator Emitted when the entity has just died, before its effects are removed: death procs (and a resurrection) run on it. died follows The entity came down from a fall: how far it fell (metres)
 
-### entity_dying( entity: Entity ) {#signal-entity-dying}
+### dying( entity: Entity ) {#signal-dying}
 
 The entity is dying (its health reached 0)
 
-### entity_died( entity: Entity ) {#signal-entity-died}
+### died( entity: Entity ) {#signal-died}
 
 Emitted when the entity dies.
 
-### entity_corpse_restored( entity: Entity ) {#signal-entity-corpse-restored}
+### revived( entity: Entity ) {#signal-revived}
 
-A saved corpse was put back on load: its death is not announced again (entity_died would count a kill, ask the party for a respawn ...), only what shows a corpse listens
+The entity came back to life, by a resurrection or a respawn (resurrected is only for the effect). Its health may be set right after
 
-### entity_combat_shown( entity: Entity, in_combat: bool ) {#signal-entity-combat-shown}
+### faction_changed( entity: Entity ) {#signal-faction-changed}
 
-Emitted when an entity that is only shown here (is_shown_only) enters or leaves combat: for what shows it. The rules listen to entity_combat_state_changed, which such an entity never emits
+The faction of the entity changed (a charm, an event, a vehicle that is taken over)
+
+### hostility_changed( entity: Entity, other: Entity, hostile: bool ) {#signal-hostility-changed}
+
+This entity and `other` became enemies for now, or stopped being it (make_hostile_to). Emitted on both
+
+### stealth_changed( entity: Entity, stealthed: bool ) {#signal-stealth-changed}
+
+The entity went into stealth or came out of it
+
+### mount_changed( entity: Entity, mounted: bool ) {#signal-mount-changed}
+
+The entity got on a mount or a vehicle, or got off. Told when that is done (at the end of the frame)
+
+### corpse_restored( entity: Entity ) {#signal-corpse-restored}
+
+A saved corpse was put back on load: its death is not announced again (died would count a kill, ask the party for a respawn ...), only what shows a corpse listens
+
+### combat_shown( entity: Entity, in_combat: bool ) {#signal-combat-shown}
+
+Emitted when an entity that is only shown here (is_shown_only) enters or leaves combat: for what shows it. The rules listen to combat_state_changed, which such an entity never emits
 
 ### damage_reflected( attacker: Variant, amount: float, effect: EffectInstance ) {#signal-damage-reflected}
 
@@ -398,9 +423,9 @@ The damage reflection of this entity hit an attacker (the attacker, the damage, 
 
 Emitted when the entity takes damage that was reflected back by a target.
 
-### entity_resource_changed( new_resource: int ) {#signal-entity-resource-changed}
+### resource_changed( pool_id: int, new_value: float ) {#signal-resource-changed}
 
-Resource signals - forwarded from StatsComponent
+Emitted when a resource (mana, rage) of the entity changes: which pool, and what it holds now.
 
 ### pool_added( pool_instance: PoolInstance, pool_type: String ) {#signal-pool-added}
 
@@ -410,11 +435,11 @@ Emitted when a pool is added to the entity (a health or a resource pool).
 
 Emitted when a pool is removed from the entity.
 
-### entity_stat_changed( stat_id: int, old_value: float, new_value: float ) {#signal-entity-stat-changed}
+### stat_changed( stat_id: int, old_value: float, new_value: float ) {#signal-stat-changed}
 
 Stat signals - forwarded from StatsComponent
 
-### target_update( new_target: Variant ) {#signal-target-update}
+### target_changed( new_target: Variant ) {#signal-target-changed}
 
 Targeting signal - Entity-level emission
 
@@ -438,10 +463,6 @@ Immunity signals - forwarded from ImmunityComponent via StatsComponent
 
 Emitted when a temporary immunity of the entity ends: the immunity, its type and what it protected against.
 
-### ability_cooldown_started( ability_name: String, duration: float ) {#signal-ability-cooldown-started}
-
-Ability cooldown signals - forwarded from AbilityComponent
-
 ### global_cooldown_started() {#signal-global-cooldown-started}
 
 Emitted when the global cooldown of the entity starts.
@@ -462,27 +483,27 @@ Emitted when a pet of the entity is lost (dies or is dismissed).
 
 Equipment signal - forwarded from EquipmentComponent
 
-### entity_item_received( item_instance: ItemInstance, slot_index: int ) {#signal-entity-item-received}
+### item_received( item_instance: ItemInstance, slot_index: int ) {#signal-item-received}
 
 Inventory change signals - forwarded from InventoryComponent
 
-### entity_item_removed( item_instance: ItemInstance, quantity: int ) {#signal-entity-item-removed}
+### item_removed( item_instance: ItemInstance, quantity: int ) {#signal-item-removed}
 
 Emitted when items leave the bag of the entity: the item and how many.
 
-### entity_dealt_damage( effect: EffectInstance, target: Variant ) {#signal-entity-dealt-damage}
+### attack_made( effect: EffectInstance, target: Variant ) {#signal-attack-made}
 
-Entity action signals - Entity-level emissions (not from components)
+The entity attacked a target with a damage effect. Also when the hit was dodged or the target is immune (it breaks stealth): what was dealt is in hit_dealt
 
-### entity_heal_cast( effect: EffectInstance, target: Variant ) {#signal-entity-heal-cast}
+### heal_cast( effect: EffectInstance, target: Variant ) {#signal-heal-cast}
 
 Emitted when the entity casts a heal on a target.
 
-### entity_cast_resurrection( target: Variant, healing_applied: float, effect: EffectInstance ) {#signal-entity-cast-resurrection}
+### resurrection_cast( target: Variant, healing_applied: float, effect: EffectInstance ) {#signal-resurrection-cast}
 
 Emitted on the caster of a resurrection (the revived entity, the health it came back with)
 
-### entity_resurrected( resurrector: Variant, healing_applied: float, effect: EffectInstance ) {#signal-entity-resurrected}
+### resurrected( resurrector: Variant, healing_applied: float, effect: EffectInstance ) {#signal-resurrected}
 
 Emitted on the entity that was brought back to life (who revived it, the health it came back with)
 
@@ -502,79 +523,79 @@ Emitted when damage meant for another entity is redirected to this one (a guardi
 
 Emitted when damage that would hit this entity is redirected to its guardian.
 
-### entity_ability_cast( ability: AbilityInstance, target: Variant ) {#signal-entity-ability-cast}
+### ability_cast( ability: AbilityInstance, target: Variant ) {#signal-ability-cast}
 
 Emitted when the entity casts an ability on a target.
 
-### entity_basic_attack_cast() {#signal-entity-basic-attack-cast}
+### basic_attack_cast() {#signal-basic-attack-cast}
 
 Emitted when the entity uses its basic attack.
 
-### entity_casting( ability: AbilityInstance ) {#signal-entity-casting}
+### cast_started( ability: AbilityInstance ) {#signal-cast-started}
 
 Emitted when the entity starts casting an ability that takes time.
 
-### entity_stop_casting() {#signal-entity-stop-casting}
+### cast_ended() {#signal-cast-ended}
 
 Emitted when the entity stops casting, finished or not.
 
-### entity_interrupted() {#signal-entity-interrupted}
+### interrupted() {#signal-interrupted}
 
 Emitted when the cast of the entity is interrupted.
 
-### entity_activity_started( label: String, timer: Timer ) {#signal-entity-activity-started}
+### activity_started( label: String, timer: Timer ) {#signal-activity-started}
 
 The entity is busy with something that takes time and shows a progress bar (using an object): the timer runs it. The cast bars show it
 
-### entity_activity_ended( completed: bool ) {#signal-entity-activity-ended}
+### activity_ended( completed: bool ) {#signal-activity-ended}
 
 The activity ended: it was finished (true) or cancelled (false)
 
-### entity_gathered( node: InteractableObject ) {#signal-entity-gathered}
+### gathered_from( node: InteractableObject ) {#signal-gathered-from}
 
 The entity gathered from a gathering node
 
-### entity_leveled_up( entity: Entity ) {#signal-entity-leveled-up}
+### leveled_up( entity: Entity ) {#signal-leveled-up}
 
 Level progression signals - Player-specific
 
-### entity_level_changed( entity: Entity, old_level: int, new_level: int ) {#signal-entity-level-changed}
+### level_changed( entity: Entity, old_level: int, new_level: int ) {#signal-level-changed}
 
-Emitted on every change of the level, up or down, also by a load or a level set outright (entity_leveled_up is only for a level gained)
+Emitted on every change of the level, up or down, also by a load or a level set outright (leveled_up is only for a level gained)
 
 ### pointer_over_changed( target: Variant, over: bool ) {#signal-pointer-over-changed}
 
 Emitted when the pointer starts or stops being over this (its body or its nameplate): what the entity tooltip follows
 
-### entity_xp_changed( player: Player, experience: int, experience_requirement: int ) {#signal-entity-xp-changed}
+### experience_changed( player: Player, experience: int, experience_requirement: int ) {#signal-experience-changed}
 
 Emitted when the experience of a player changes: the player, the experience and what the next level needs.
 
-### entity_interacted() {#signal-entity-interacted}
+### interacted() {#signal-interacted}
 
 Interaction signal - Entity-level emission
 
-### entity_was_interacted_with( by: Entity ) {#signal-entity-was-interacted-with}
+### was_interacted_with( by: Entity ) {#signal-was-interacted-with}
 
-Somebody interacted with this entity (an NPC that is talked to): the entity that did it. (entity_interacted is the one of the entity that interacts)
+Somebody interacted with this entity (an NPC that is talked to): the entity that did it. (interacted is the one of the entity that interacts)
 
-### entity_combat_state_changed( entity: Entity, in_combat: bool ) {#signal-entity-combat-state-changed}
+### combat_state_changed( entity: Entity, in_combat: bool ) {#signal-combat-state-changed}
 
 Combat state signal - Entity-level emission (routed TO mediator for component coordination)
 
-### entity_selection_state_changed( is_current: bool, is_selected: bool ) {#signal-entity-selection-state-changed}
+### selection_changed( is_current: bool, is_selected: bool ) {#signal-selection-changed}
 
 Selection state signal - Entity-level emission for UI/camera systems
 
-### entity_item_used( item_instance: ItemInstance ) {#signal-entity-item-used}
+### item_used( item_instance: ItemInstance ) {#signal-item-used}
 
 Item usage signals - emitted directly from ItemInstance
 
-### entity_item_consumed( item_instance: ItemInstance, amount: int ) {#signal-entity-item-consumed}
+### item_consumed( item_instance: ItemInstance, amount: int ) {#signal-item-consumed}
 
 Emitted when the entity uses up items (a potion): the item and how many.
 
-### entity_item_depleted( item_instance: ItemInstance ) {#signal-entity-item-depleted}
+### item_depleted( item_instance: ItemInstance ) {#signal-item-depleted}
 
 Emitted when the last item of a stack is used up.
 
@@ -728,6 +749,10 @@ True when something holds the entity still (it cannot move or turn on its own).
 
 True while the entity is casting an ability that does not let it move.
 
+### AbilityRun standing_run = null {#var-standing-run}
+
+A step of an ability that has the entity stand and wait (AbilityRun); null when none
+
 ### bool is_falling = false {#var-is-falling}
 
 True while the entity is in the air.
@@ -860,6 +885,14 @@ Tags removed while the game runs even though the definition has them
 
 What is asking something of the movement of the entity (see MovementClaim)
 
+### FlightControl flight = null {#var-flight}
+
+What limits its flight (a ceiling, a place where nobody may fly). Null until it flies for the first time
+
+### FallDamage fall = null {#var-fall}
+
+Counts how deep it falls, when falling hurts (Gameplay Config &gt; Falling). Null until then
+
 ### MovementClaim.Mode movement_mode {#var-movement-mode}
 
 How the entity moves now: on the ground, swimming or flying
@@ -911,6 +944,10 @@ Where this entity is aiming (see AimProvider). The controller of the player in c
 ### Array loot_rolled = [] {#var-loot-rolled}
 
 The numbers of the loot rules that have rolled (a rule on Initialize or First Access rolls once). Saved with the NPC
+
+### bool is_corpse_put_back = false {#var-is-corpse-put-back}
+
+True while a load puts the entity back as a corpse: it lies at once and makes no sound
 
 ### MovementLooks movement_looks = null {#var-movement-looks}
 
@@ -1369,6 +1406,10 @@ Takes the claim of a source away. True when it had one
 ### MovementClaim get_movement_claim_of( source: Object ) {#method-get-movement-claim-of}
 
 The claim a source has on this entity, or null
+
+### void announce_movement_mode() {#method-announce-movement-mode}
+
+The way it moves may have changed though no claim did (a flight that is stopped, see FlightControl)
 
 ### Vector3 get_flow_velocity() {#method-get-flow-velocity}
 

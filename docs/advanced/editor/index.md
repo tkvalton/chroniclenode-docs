@@ -55,7 +55,12 @@ Many editors build their controls **in code** by reflecting over the resource's 
 <!-- classes:editor/abilities -->
 | Class | What it is |
 |---|---|
+| [AbilityBranches](/advanced/editor/abilities/ability-branches) | The uses of a combo, the tiers of a power-up and the steps of the list of an active ability, as the outline changes them: each is a place with effects of its own. |
+| [AbilityBranchForm](/advanced/editor/abilities/ability-branch-form) | The settings of the use of a combo (ComboStep) or the tier of a power-up that is selected on the page of an ability |
 | [AbilityEditor](/advanced/editor/abilities/ability-editor) | Ability Editor for managing ability resources - refactored to use ResourceEditor base |
+| [AbilityEffectForm](/advanced/editor/abilities/ability-effect-form) | The form of the effect that is selected on the page of an ability: the effect editor itself, without its list, under a line that says whether the effect is shared. |
+| [AbilityOutline](/advanced/editor/abilities/ability-outline) | The outline of one ability: how it is used, who it hits, its effects with their children, the uses of a combo and the tiers of a power-up as branches with effects of their own, and the steps of the list ("Then, step by step"). |
+| [AbilityStepForm](/advanced/editor/abilities/ability-step-form) | The settings of the step of the list that is selected on the page of an ability (ActiveAbilityDefinition.steps): the fields of its kind, Only if and Otherwise. |
 | [ComboStepsEditor](/advanced/editor/abilities/combo-steps-editor) | The editor of the steps of a Combo ability: a tree of steps, each with its own settings, changed with Add Step, Remove Step and a context menu. |
 | [CompositeEffectProperties](/advanced/editor/abilities/composite-effect-properties) | Property panel for CompositeEffect - handles child effects management |
 | [ConnectionCreationDialog](/advanced/editor/abilities/connection-creation-dialog) | Dialog for creating new skill node connections with advanced options and pre-selection support |
@@ -292,6 +297,7 @@ Many editors build their controls **in code** by reflecting over the resource's 
 | [WeatherTableEditor](/advanced/editor/world/weather-table-editor) | The Weather Tables tab (World Configs &gt; Weather Tables): the list of the tables on the left, the settings on the right in a container for each group (Details, Weathers) and the warnings. |
 | [WeatherTableEntryForm](/advanced/editor/world/weather-table-entry-form) | The form of one line of a weather table (a WeatherTableEntry): the weather, its weight and the two times it lasts. |
 | [WorldDatabaseEditor](/advanced/editor/world/world-database-editor) | The editor of the Worlds tab (World &gt; Worlds): lists the world scenes with a search bar and a category filter, and edits the properties of the selected world (loading screen, persistence, level, audio, time, sun, sky and weather). |
+| [WorldFlyingSection](/advanced/editor/world/world-flying-section) | The **Flying** section of the Worlds editor: how high anyone can fly in this world. |
 | [WorldGroundSection](/advanced/editor/world/world-ground-section) | The **Ground weather** section of the Worlds editor: how fast the ground of this world gets wet and dries, how fast the snow builds and melts, and the tint of the ground (a season). |
 | [WorldMapDiscoverySection](/advanced/editor/world/world-map-discovery-section) | **Discovery** in the Map Preview section of the Worlds editor (M3): does this world follow the project's map discovery (Gameplay Config &gt; Map Discovery) or say its own, and the same for the map fog. |
 | [WorldMapLabelsSection](/advanced/editor/world/world-map-labels-section) | **Map labels** in the Map Preview section of the Worlds editor (World map M6): the texts written on the map of this world (MapLabel: the name of a sea, a mountain range, a warning on a hand-drawn map). |
@@ -462,38 +468,54 @@ Many editors build their controls **in code** by reflecting over the resource's 
 <!-- classes:editor/tools -->
 | Class | What it is |
 |---|---|
+| [AbilityRecipe](/advanced/editor/tools/ability-recipe) | One start of New Ability: it makes an ability with the way it is used and its effects filled in, ready to run. |
 | [AnimationPropertyMapper](/advanced/editor/tools/animation-property-mapper) | Maps AnimationCoreMap properties to their filesystem folders Used by editors to populate dropdowns and validate animations |
+| [BeamRecipe](/advanced/editor/tools/beam-recipe) |  |
 | [BuildSizeReport](/advanced/editor/tools/build-size-report) | What the project weighs and where it could weigh less: size by kind of file and by folder, the largest files, files that are there twice, textures that are bigger than they need to be, sounds that could be smaller (stereo where the sound is positional, uncompressed where it is short, WAV where it is long), and the files nothing uses (see UsedAssets). |
 | [ChanceField](/advanced/editor/tools/chance-field) | The one way the editors show a chance: a number from 0 to 1 (0.25 = 25 %) on the one chance step, 0.001 (0.1 %), so 0.5 % and 0.1 % can be typed. |
+| [ChargeRecipe](/advanced/editor/tools/charge-recipe) |  |
+| [ComboRecipe](/advanced/editor/tools/combo-recipe) |  |
 | [DatabaseFileActions](/advanced/editor/tools/database-file-actions) | Delete and Duplicate of the lists of the Database: which type a resource is, what uses it, and the copy. |
 | [DialogManager](/advanced/editor/tools/dialog-manager) | Centralized dialog management with guaranteed clean connections |
 | [DocsLinks](/advanced/editor/tools/docs-links) | Where the online documentation is, and which page belongs to which tab of the Database editor. |
 | [EditorNavigation](/advanced/editor/tools/editor-navigation) | Goes from one editor of the Database to another: opens the definition you clicked in its own editor. |
 | [EditorThemeManager](/advanced/editor/tools/editor-theme-manager) | Centralized theme and icon management for the Event System Provides consistent theming across all UI components and handles editor integration |
+| [EffectAdding](/advanced/editor/tools/effect-adding) | "New Effect..." beside the buttons that add an effect (abilities, composite effects, items): the type window, then the effect is made, named, attached to what is open and opened in the effect editor. |
+| [EffectSummary](/advanced/editor/tools/effect-summary) | One line that tells an effect from the others of its type: "120 Fire", "5 m, enemies", "+10 Strength" |
+| [EffectTypeInfo](/advanced/editor/tools/effect-type-info) | What the editors say about an effect type: its name to read, what it does, and the words it is found by |
+| [EffectUsers](/advanced/editor/tools/effect-users) | Who uses an effect. |
 | [EffectUtil](/advanced/editor/tools/effect-util) | Helpers of the Effects editor: where the effect resources, their property scenes and their scripts are, the name and category of every effect type (derived from the folders of the scripts), and the inheritance of the effect types (is this type a composite, what are its parents and children, the path of its script). |
+| [EffectWarnings](/advanced/editor/tools/effect-warnings) | What is wrong, or likely not meant, in an effect, an ability or an item. |
 | [EnumOptions](/advanced/editor/tools/enum-options) | Fills the items of an OptionButton from an enum, so a pre-built option button in a scene shows the values of an enum without a list of names to keep up to date. |
 | [EventTypeManager](/advanced/editor/tools/event-type-manager) | Manages all event type scanning, creation, and parameter handling Updated to work with new Condition system using @export hints Uses PropertySelectorRegistry for unified property → database mappings |
+| [GroundAreaRecipe](/advanced/editor/tools/ground-area-recipe) |  |
 | [ImportProfileContextMenu](/advanced/editor/tools/import-profile-context-menu) | The Optimise entry of the FileSystem dock's right-click menu on a folder: it opens Assets &gt; Build Size &gt; Import profiles on that folder, where the developer chooses a profile and previews what it would change and save there (no profile is chosen for you, and nothing changes until it is applied on the page). |
 | [ImportProfilePlan](/advanced/editor/tools/import-profile-plan) | What an Import profile (ImportProfile) would change, and the change itself. |
 | [InteractablePoints](/advanced/editor/tools/interactable-points) | THE POINTS OF AN INTERACTABLE SCENE (2026-11-14): its markers, on the scene itself (InteractableScene): Chest (body_mark: effects on the object), Overhead (top_mark: effects above it) and Nameplate (nameplate_marker: the name over an object that has stats). |
 | [InteractableSceneCreator](/advanced/editor/tools/interactable-scene-creator) | Creates new InteractableScene templates with all essential nodes pre-configured |
 | [ParamFields](/advanced/editor/tools/param-fields) | The settings fields of the windows that make and edit a condition or an action from its script (ConditionalEditDialog, EncounterConditionEditDialog, EncounterActionEditDialog): one implementation, so the same kind of setting gets the same field in each window. |
 | [PopupLibrary](/advanced/editor/tools/popup-library) | The popups of the game as the editor needs them: the list, making a new one from the template and taking one out of the list. |
+| [ProjectileRecipe](/advanced/editor/tools/projectile-recipe) |  |
 | [ProjectSetupUtility](/advanced/editor/tools/project-setup-utility) | Utility for setting up project-wide settings like global shader parameters, audio buses, and input actions |
 | [PropertyRowHelp](/advanced/editor/tools/property-row-help) | What the panels that make their fields from a script share: the comment of a field as its tooltip, a row for a field that has no control, and what class a field takes. |
 | [PropertySelectorRegistry](/advanced/editor/tools/property-selector-registry) | Utility class for mapping property names to database/selector types Single source of truth for property name → database mappings Used by editors, dialogs, and dynamic UI generation systems |
 | [RangeHint](/advanced/editor/tools/range-hint) | The range hint of an exported number (`@export_range(least, most, step, "or_greater", "or_less")`): every generic field that edits a number (the condition and action windows, the event parameter windows, the unified resource window) reads its least, most and step here, so a 0-1 chance is not edited on 0.1 steps from -999999 to 999999. |
+| [ResourceHistory](/advanced/editor/tools/resource-history) | Undo for a resource editor, through Godot's own undo. |
 | [ResourceManager](/advanced/editor/tools/resource-manager) | THE resource manager - handles ALL resource types and operations Live editing - no save logic needed |
 | [ResourcePropertyForm](/advanced/editor/tools/resource-property-form) | Builds the fields of a resource from its exported variables, so a class that someone adds (a TurretSeat, a HoverDrive) is editable without an editor of its own: a switch for a bool, a number box for an int or a float (with the range of the export), a line for a String, a list for an enum, a color button, three boxes for a Vector3. |
 | [RPGShapeUtility](/advanced/editor/tools/rpg-shape-utility) | Unified utility class for creating RPG area effect shapes Supports both directional (origin-based, facing -Z) and centered (point-based) shapes Includes custom mesh shapes and Godot built-in shape wrappers |
 | [ScenePoints](/advanced/editor/tools/scene-points) | THE POINTS OF A SCENE, for the Points tool (2026-11-14): what points a kind of scene has, how to find, make and move them, and how the scene is saved with them. |
 | [SkeletonPoints](/advanced/editor/tools/skeleton-points) | THE POINTS OF A SKELETON (2026-11-14; GeneralSkeleton.POINTS and GRIPS): each point is a Marker3D under the BoneAttachment3D of its bone (one per bone, shared by the points on it), Overhead, Front and Behind are on the skeleton itself, the two foot points at the soles of the foot bones. |
 | [SkeletonSceneConverter](/advanced/editor/tools/skeleton-scene-converter) | Converts existing Skeleton3D scenes into GeneralSkeleton, ModularSkeleton, or CustomSkeleton Adds essential attachment points and weapon meshes based on skeleton type |
+| [StackingBurstRecipe](/advanced/editor/tools/stacking-burst-recipe) |  |
+| [StanceRecipe](/advanced/editor/tools/stance-recipe) |  |
+| [SummonRecipe](/advanced/editor/tools/summon-recipe) |  |
 | [TerrainSourceImports](/advanced/editor/tools/terrain-source-imports) | The imports of the terrain's source textures, fitted to what the terrain uses. |
 | [TextureStreamingScan](/advanced/editor/tools/texture-streaming-scan) | Godot 4.8 texture streaming for the textures of the in-game 3D objects: which textures the characters, equipment, world assets, terrain and VFX use, whether each is imported normally or as *Texture2D Streamed*, how big it is, and the switch between the two (it rewrites the `.import` file; the editor then reimports it). |
 | [TimeStyleDebugger](/advanced/editor/tools/time-style-debugger) | The editor's side of **Try it** in Types &amp; Groups &gt; Time Styles: sends a time style to the game that runs from the editor (F5, F6, Gameplay Config &gt; Test World) over the editor's debugger connection. |
 | [ToolbarIcons](/advanced/editor/tools/toolbar-icons) | Turns an SVG file into the picture of a toolbar button. |
 | [TypeChange](/advanced/editor/tools/type-change) | Changing the type of an ability, an effect or a strategy without losing what was filled in: every field that both types have (the same name and the same kind of value) is kept, and what cannot be kept is named in a window that asks first. |
 | [UsedAssets](/advanced/editor/tools/used-assets) | Which files does the project use? |
+| [WarningsStrip](/advanced/editor/tools/warnings-strip) | The warnings of what is open, a line each, at the top of its form. |
 | [WorldSceneValidator](/advanced/editor/tools/world-scene-validator) | Utility class for validating WorldScene context in editor Used by NPC, InteractableObject, and Trigger area to ensure they're in a valid map |
 <!-- /classes -->

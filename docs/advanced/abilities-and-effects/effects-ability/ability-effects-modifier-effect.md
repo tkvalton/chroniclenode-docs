@@ -23,6 +23,7 @@ AbilityEffectsModifierEffect adds or removes effects from a target ability's pas
 | `void` | [modify_ability_effects](#method-modify-ability-effects)( `effect_instance: EffectInstance, mod_ability: AbilityInstance` ) |
 | `void` | [store_original_effects_state](#method-store-original-effects-state)( `effect_instance: EffectInstance, mod_ability: AbilityInstance` ) |
 | `void` | [apply_effects_modifications](#method-apply-effects-modifications)( `effect_instance: EffectInstance, mod_ability: AbilityInstance` ) |
+| `bool` | [holds_state](#method-holds-state)() |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
 | `void` | [restore_ability_effects](#method-restore-ability-effects)( `effect_instance: EffectInstance` ) |
 | `String` | [get_effect_description](#method-get-effect-description)() |
@@ -83,6 +84,10 @@ Remembers the effects of the ability before the change, to give them back.
 ### void apply_effects_modifications( effect_instance: EffectInstance, mod_ability: AbilityInstance ) {#method-apply-effects-modifications}
 
 Adds or removes the effect on the ability.
+
+### bool holds_state() {#method-holds-state}
+
+It holds something for as long as it lasts: a tick or a new stack does not put it on again
 
 ### void on_apply_finished( effect_instance: EffectInstance ) {#method-on-apply-finished}
 

@@ -105,7 +105,7 @@ Texts, voice lines and display names are arrays with one entry per language.
 | [MoveToPointTask](/advanced/behaviors/tasks/move-to-point-task) | Complete MoveToPointTask with all Phase 1-3 enhancements. |
 | [OpenContainerTask](/advanced/behaviors/tasks/open-container-task) | Open a specific container and optionally take/deposit items Enhanced with proper signal-based movement handling |
 | [PatrolTask](/advanced/behaviors/tasks/patrol-task) | Modern PatrolTask for entities that follow patrol routes. |
-| [PerformAnimationTask](/advanced/behaviors/tasks/perform-animation-task) | Simple PerformAnimationTask using AnimationSelection resources |
+| [PerformAnimationTask](/advanced/behaviors/tasks/perform-animation-task) | The NPC plays a social animation (an emote, an action, a random one) and the task is over when it has played. |
 | [SayTask](/advanced/behaviors/tasks/say-task) | The NPC says a line or does an emote: the guard yawns while he idles, the merchant calls out his wares. |
 | [SetMetadataTask](/advanced/behaviors/tasks/set-metadata-task) | Set, modify, or manipulate entity metadata with flexible operations |
 | [UseAbilityAtPointTask](/advanced/behaviors/tasks/use-ability-at-point-task) | UseAbilityAtPointTask uses a specific ability at a target point. |

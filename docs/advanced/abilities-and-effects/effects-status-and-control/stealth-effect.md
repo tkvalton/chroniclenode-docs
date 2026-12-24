@@ -20,6 +20,9 @@ StealthEffect grants stealth/invisibility to target
 | | |
 |---|---|
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
+| `bool` | [holds_state](#method-holds-state)() |
+| `void` | [tick](#method-tick)( `effect_instance: EffectInstance` ) |
+| `void` | [on_stack_reapply](#method-on-stack-reapply)( `effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
 | `void` | [show_look](#method-show-look)( `effect_instance: EffectInstance` ) |
 | `void` | [end_look](#method-end-look)( `effect_instance: EffectInstance` ) |
@@ -51,6 +54,18 @@ Delay before stealth actually breaks (seconds)
 ### void specific_effect_logic( effect_instance: EffectInstance ) {#method-specific-effect-logic}
 
 Applies the specific logic for this effect, granting stealth
+
+### bool holds_state() {#method-holds-state}
+
+It holds something for as long as it lasts: a tick or a new stack does not put it on again
+
+### void tick( effect_instance: EffectInstance ) {#method-tick}
+
+A tick or another application hides the target again when a Reveal has shown it and is over
+
+### void on_stack_reapply( effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int ) {#method-on-stack-reapply}
+
+Virtual method for custom stack reapply logic, called by `stacks_changed`: when an existing effect gains stacks (reapply_on_stack is on) and when stacks leave (override in child classes if needed) *(from [Effect](/advanced/abilities-and-effects/effects-base/effect))*
 
 ### void on_apply_finished( effect_instance: EffectInstance ) {#method-on-apply-finished}
 

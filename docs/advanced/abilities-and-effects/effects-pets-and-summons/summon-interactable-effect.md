@@ -29,6 +29,10 @@ Summons an interactable object for the user
 | `String` | [get_detailed_description](#method-get-detailed-description)() |
 | `bool` | [is_one_off_application](#method-is-one-off-application)() |
 
+## Constants
+
+- `String` **SPAWN_IDS** = `"summoned_spawn_ids"` - The key of the custom data that holds the spawn ids of what it summoned: a save keeps these, not the objects
+
 ## Property descriptions
 
 *Interactable*

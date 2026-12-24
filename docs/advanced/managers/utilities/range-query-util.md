@@ -41,6 +41,10 @@ This utility class serves as a central repository for commonly used functions th
 | `Array[Entity]` | [get_encounter_allies_in_range](#method-get-encounter-allies-in-range)( `caller: Entity, target_point: Variant, desired_range: float` ) *static* |
 | `Array[Entity]` | [get_encounter_enemies_in_range](#method-get-encounter-enemies-in-range)( `caller: Entity, target_point: Variant, desired_range: float` ) *static* |
 
+## Constants
+
+- `int` **MAX_RESULTS** = `1024` - The most things one question to the physics world gives (Godot stops at 32 by itself: a big area would miss the rest)
+
 ## Variable descriptions
 
 ### CombatManager combat_manager {#var-combat-manager}

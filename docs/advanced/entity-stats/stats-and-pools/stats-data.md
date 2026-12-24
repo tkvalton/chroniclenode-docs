@@ -171,15 +171,15 @@ Sight/detection range override (0 = use default)
 
 ### float weapon_damage_base = 0.0 {#prop-weapon-damage-base}
 
-Base weapon damage for this entity (0 = no intrinsic weapon damage)
+Bare-handed weapon damage: what the entity hits with while it wears no damaging weapon (0 = none of its own)
 
 ### float weapon_damage_variance = 0.0 {#prop-weapon-damage-variance}
 
-Damage variance (±amount around base damage)
+Damage variance (±amount around the bare-handed damage)
 
 ### float weapon_speed_base = 0.0 {#prop-weapon-speed-base}
 
-Base weapon swing speed in seconds (0 = use default)
+Bare-handed swing time in seconds, while no damaging weapon is worn (0 = use default)
 
 ## Method descriptions
 

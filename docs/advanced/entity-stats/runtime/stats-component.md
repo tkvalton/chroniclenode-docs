@@ -52,12 +52,14 @@ Every Entity owns one (`entity.components.stats()`), built from a StatsData. It 
 | `bool` | [is_immune_to_school_type](#method-is-immune-to-school-type)( `school_id: int` ) |
 | `bool` | [can_apply_school_effect](#method-can-apply-school-effect)( `school_id: int, source_entity: Variant = null, effect: EffectInstance = null` ) |
 | `bool` | [activate_immunity](#method-activate-immunity)( `immunity_id: int, duration: float = -1.0, permanent: bool = false` ) |
+| `bool` | [hold_immunity](#method-hold-immunity)( `immunity_id: int, source: Object, gives: bool = true` ) |
+| `void` | [release_immunity](#method-release-immunity)( `immunity_id: int, source: Object` ) |
 | `bool` | [deactivate_immunity](#method-deactivate-immunity)( `immunity_id: int` ) |
 | `void` | [clear_all_immunities](#method-clear-all-immunities)() |
 | `bool` | [has_weapon_equipped](#method-has-weapon-equipped)() |
 | `float` | [get_weapon_damage](#method-get-weapon-damage)() |
 | `float` | [roll_weapon_damage](#method-roll-weapon-damage)() |
-| `float` | [get_swing_timer](#method-get-swing-timer)() |
+| `float` | [get_swing_timer](#method-get-swing-timer)( `ability: Variant = null` ) |
 | `float` | [get_attacks_per_second](#method-get-attacks-per-second)() |
 | `float` | [get_damage_per_second](#method-get-damage-per-second)() |
 | `Dictionary` | [get_attack_speed_info](#method-get-attack-speed-info)() |
@@ -67,6 +69,8 @@ Every Entity owns one (`entity.components.stats()`), built from a StatsData. It 
 | `float` | [get_stat_without](#method-get-stat-without)( `stat_id: int, parts: Dictionary` ) |
 | `bool` | [set_stat_base](#method-set-stat-base)( `stat_id: int, value: float` ) |
 | `bool` | [add_stat_bonus](#method-add-stat-bonus)( `stat_id: int, amount: float` ) |
+| `void` | [count_weapon](#method-count-weapon)( `item: ItemInstance, bonuses: Dictionary, giving: bool` ) |
+| `float` | [get_weapon_value](#method-get-weapon-value)( `stat_id: int, ability: Variant = null` ) |
 | `bool` | [modify_stat_multiplier](#method-modify-stat-multiplier)( `stat_id: int, amount: float` ) |
 | `bool` | [set_stat_multiplier](#method-set-stat-multiplier)( `stat_id: int, multiplier: float` ) |
 | `bool` | [has_stat](#method-has-stat)( `stat_id: int` ) |
@@ -339,9 +343,17 @@ Can an effect of this school be applied to the entity (its source is an entity, 
 
 Switches an immunity (ImmunityDefinition id) on for `duration` seconds (0 or less: 10 seconds), or until `deactivate_immunity` when it is `permanent` (an effect takes away what it gave). Returns false when it could not be activated
 
+### bool hold_immunity( immunity_id: int, source: Object, gives: bool = true ) {#method-hold-immunity}
+
+`source` (an effect instance) gives this immunity, or takes it away (`gives` false), until `release_immunity`. Several sources work side by side: the last one that came counts
+
+### void release_immunity( immunity_id: int, source: Object ) {#method-release-immunity}
+
+`source` lets go of the immunity: what the others give, or what the entity has by itself, counts again
+
 ### bool deactivate_immunity( immunity_id: int ) {#method-deactivate-immunity}
 
-Switches an immunity off before its time
+Switches an immunity off before its time, whoever gave it
 
 ### void clear_all_immunities() {#method-clear-all-immunities}
 
@@ -359,7 +371,7 @@ The weapon damage core stat
 
 A weapon hit: the weapon damage, plus or minus a random amount up to the weapon damage variance core stat
 
-### float get_swing_timer() {#method-get-swing-timer}
+### float get_swing_timer( ability: Variant = null ) {#method-get-swing-timer}
 
 Seconds between weapon attacks: the weapon speed divided by the attack speed (3.0 and 1.0 when those are 0)
 
@@ -377,11 +389,11 @@ A dictionary with the weapon speed, the attack speed, the swing timer, the attac
 
 ### void react_to_hit_dealt( result: DamageResult ) {#method-react-to-hit-dealt}
 
-A hit this entity dealt was resolved (entity_hit_dealt): damage-dealt and kill restoration
+A hit this entity dealt was resolved (hit_dealt): damage-dealt and kill restoration
 
 ### void react_to_hit_received( result: DamageResult ) {#method-react-to-hit-received}
 
-A hit on this entity was resolved (entity_hit_received): damage-taken restoration and reflection
+A hit on this entity was resolved (hit_received): damage-taken restoration and reflection
 
 ### float get_stat( stat_id: int ) {#method-get-stat}
 
@@ -398,6 +410,14 @@ Sets the base of a stat; bonuses (gear, effects) and the multiplier stay
 ### bool add_stat_bonus( stat_id: int, amount: float ) {#method-add-stat-bonus}
 
 Adds `amount` to the bonus of a stat (negative to take it away). Equipment and effects work through it. False when the entity does not have the stat
+
+### void count_weapon( item: ItemInstance, bonuses: Dictionary, giving: bool ) {#method-count-weapon}
+
+A weapon that deals damage starts or stops giving its stats (`bonuses`, already added to or taken from the stats). While one is worn the entity's own weapon damage, spread and swing time (the bare hands) do not count. Weapons of one kind fight together: with two or more in hand the damage, spread and swing time are the average of theirs. A ranged weapon (a bow) is a kind of its own, see get_weapon_value
+
+### float get_weapon_value( stat_id: int, ability: Variant = null ) {#method-get-weapon-value}
+
+A weapon stat as an attack of `ability` has it (an AbilityInstance, anything else = no ability): a ranged attack uses the ranged weapon when one is worn, every other attack the weapons in hand
 
 ### bool modify_stat_multiplier( stat_id: int, amount: float ) {#method-modify-stat-multiplier}
 

@@ -26,6 +26,7 @@ Key features:
 | `Dictionary` | [status_effect_flags](#var-status-effect-flags) | `{} # Key: status effect id, Value: bool` |
 | `Array[EffectInstance]` | [applied_effects](#var-applied-effects) | `[]` |
 | `Dictionary` | [active_status_types](#var-active-status-types) | `{} # Key: base_status_type, Value: int` |
+| `bool` | [is_loading](#var-is-loading) | `false` |
 
 ## Methods
 
@@ -46,6 +47,9 @@ Key features:
 | `Array[String]` | [get_all_active_status_effects](#method-get-all-active-status-effects)() |
 | `Array[EffectInstance]` | [get_active_effects_by_type](#method-get-active-effects-by-type)( `effect_type: String` ) |
 | `void` | [remove_all_effects](#method-remove-all-effects)() |
+| `bool` | [is_kept_by_gear](#method-is-kept-by-gear)( `instance: EffectInstance` ) *static* |
+| `bool` | [is_removable_by_dispel](#method-is-removable-by-dispel)( `instance: EffectInstance` ) *static* |
+| `void` | [remove_all_dispellable_effects](#method-remove-all-dispellable-effects)() |
 | `Dictionary` | [to_save_data](#method-to-save-data)() |
 | `void` | [from_save_data](#method-from-save-data)( `save_data: Dictionary, system_hub: GameHost.SystemHub` ) |
 | `int` | [get_active_effect_count](#method-get-active-effect-count)() |
@@ -90,6 +94,10 @@ Every active effect this entity is the originator of (on itself or on others), k
 ### Dictionary active_status_types =  # Key: base_status_type, Value: int {#var-active-status-types}
 
 How many active status effects of each type (the definition's base_status_type: "Incapacitate", "Root", "Silence" ...) the entity has, so two stuns that overlap end independently and the entity is stunned until the last one is gone
+
+### bool is_loading = false {#var-is-loading}
+
+True while a load puts the saved effects back: none of them is new (WorldEvents)
 
 ## Method descriptions
 
@@ -152,6 +160,18 @@ Get all active effects of a specific effect type
 ### void remove_all_effects() {#method-remove-all-effects}
 
 Remove all effects from the entity
+
+### bool is_kept_by_gear( instance: EffectInstance ) {#method-is-kept-by-gear}
+
+Is it a standing effect of something its holder wears: an item's own, a gem, an enchant, a set or armor class bonus. (A timed buff that gear sets off, a proc for instance, is an ordinary buff)
+
+### bool is_removable_by_dispel( instance: EffectInstance ) {#method-is-removable-by-dispel}
+
+May a dispel, or a script that removes effects, take it off: all but what gear keeps on its wearer, unless the effect says it may (it would be gone until the item is put on again)
+
+### void remove_all_dispellable_effects() {#method-remove-all-dispellable-effects}
+
+The Remove All Effects actions: every effect goes but those gear keeps
 
 ### Dictionary to_save_data() {#method-to-save-data}
 

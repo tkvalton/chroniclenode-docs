@@ -163,13 +163,21 @@ Movement effects move an entity. The *Directional* types push it in a direction.
 
 A Swap plays them for both entities. A move that is broken off has no arrival: it was dispelled, the entity died, or another movement took over. For a trail behind the one who moves, give the loop the orientation [Travel](/basic/assets/vfx#where-an-effect-goes-and-which-way-it-faces).
 
+**Speed and distance.** A moved entity goes as fast and as far as the effect says, at any frame rate. A dash ends at its distance.
+
+**What stops a charge.** A charge heads for its point all the way, along the ground while it stands on it, and ends exactly there (or short of it by the stop distance). Water and wind do not carry it off. It ends earlier when:
+
+- it hits a wall or an entity, with **Stop on collision** on and **Bounce factor** `0`. With a bounce factor above `0` it bounces off instead;
+- something holds it up or it bounced away, once its time (distance divided by **Charge speed**) is over. Over uneven ground, where the way is longer than the line, it may take longer;
+- another movement takes over, or the effect is removed (a dispel, death).
+
 **When a movement ends.** A new movement takes over from the one before. The child effects set to run at the end also run when a wall stops the move early.
 
 ## Pets and summons
 
 | Type | What it does |
 |---|---|
-| [**Summon Pet**](/advanced/abilities-and-effects/effects-pets-and-summons/summon-pet-effect) (`SummonPetEffect`) | Summons a pet or companion for the user. A loaded game brings the pet back with its health and the time it has left |
+| [**Summon Pet**](/advanced/abilities-and-effects/effects-pets-and-summons/summon-pet-effect) (`SummonPetEffect`) | Summons a pet or companion for the user. A loaded game brings the pet back with its health and the time it has left, and so does a change of world: the pets of the party come along |
 | [**Pet Command Ability**](/advanced/abilities-and-effects/effects-pets-and-summons/pet-command-ability-effect) (`PetCommandAbilityEffect`) | Commands a pet to use a chosen ability |
 | [**Summon Interactable**](/advanced/abilities-and-effects/effects-pets-and-summons/summon-interactable-effect) (`SummonInteractableEffect`) | Summons an object, such as a turret or a totem, for the user |
 

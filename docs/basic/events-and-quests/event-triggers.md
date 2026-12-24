@@ -39,7 +39,7 @@ Something happens to or with an NPC or a character: it dies, takes damage, uses 
 | [**Entity Basic Attack Cast**](/advanced/events-and-quests/triggers-entity/entity-basic-attack-cast-trigger) (`EntityBasicAttackCastTrigger`) | Triggers when a specific entity casts their basic attack |
 | [**Entity Casting**](/advanced/events-and-quests/triggers-entity/entity-casting-trigger) (`EntityCastingTrigger`) | Triggers when a specific entity starts casting an ability |
 | [**Entity Combat State Change**](/advanced/events-and-quests/triggers-entity/entity-combat-state-change-trigger) (`EntityCombatStateChangeTrigger`) | Triggers when a specific entity enters or exits combat |
-| [**Entity Damage Dealt**](/advanced/events-and-quests/triggers-entity/entity-damage-dealt-trigger) (`EntityDamageDealtTrigger`) | Triggers when a specific entity deals damage |
+| [**Entity Damage Dealt**](/advanced/events-and-quests/triggers-entity/entity-damage-dealt-trigger) (`EntityDamageDealtTrigger`) | Triggers when a specific entity deals damage. A dodged or immune hit is not damage dealt |
 | [**Entity Damage Incoming**](/advanced/events-and-quests/triggers-entity/entity-damage-incoming-trigger) (`EntityDamageIncomingTrigger`) | Triggers when a specific entity is about to take damage (before mitigation) |
 | [**Entity Damage Mitigated**](/advanced/events-and-quests/triggers-entity/entity-damage-mitigated-trigger) (`EntityDamageMitigatedTrigger`) | Triggers when a specific entity's defences (armor, block, dodge ...) reduce a hit it receives. |
 | [**Entity Damage Taken**](/advanced/events-and-quests/triggers-entity/entity-damage-taken-trigger) (`EntityDamageTakenTrigger`) | Triggers when a specific entity takes a specific amount of damage |
@@ -138,7 +138,7 @@ Something happens to a player character: it levels up, dies, gains experience, l
 | [**Player Basic Attack Cast**](/advanced/events-and-quests/triggers-player/player-basic-attack-cast-trigger) (`PlayerBasicAttackCastTrigger`) | Triggers when target player(s) cast basic attack |
 | [**Player Became Current**](/advanced/events-and-quests/triggers-player/player-became-current-trigger) (`PlayerBecameCurrentTrigger`) | Triggers when a player becomes the current/active player (character switching) |
 | [**Player Combat State Changed**](/advanced/events-and-quests/triggers-player/player-combat-state-changed-trigger) (`PlayerCombatStateChangedTrigger`) | Triggers when target player(s) enter or exit combat |
-| [**Player Damage Dealt**](/advanced/events-and-quests/triggers-player/player-damage-dealt-trigger) (`PlayerDamageDealtTrigger`) | Triggers when target player(s) deal damage |
+| [**Player Damage Dealt**](/advanced/events-and-quests/triggers-player/player-damage-dealt-trigger) (`PlayerDamageDealtTrigger`) | Triggers when target player(s) deal damage. A dodged or immune hit does not count |
 | [**Player Damage Taken**](/advanced/events-and-quests/triggers-player/player-damage-taken-trigger) (`PlayerDamageTakenTrigger`) | Triggers when target player(s) take damage |
 | [**Player Death**](/advanced/events-and-quests/triggers-player/player-death-trigger) (`PlayerDeathTrigger`) | Triggers when target player(s) die |
 | [**Player Effect**](/advanced/events-and-quests/triggers-player/player-effect-trigger) (`PlayerEffectTrigger`) | Triggers when target player(s) gain or lose a specific effect |

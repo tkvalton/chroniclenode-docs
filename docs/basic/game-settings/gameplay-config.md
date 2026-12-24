@@ -370,7 +370,7 @@ What the player may save, when the game saves by itself, and how the files are w
 | Field | What it does | Default |
 |---|---|---|
 | **Allow manual save** | The player can save from the menu. Off: only the autosaves keep the game | on |
-| **Allow save during combat** | The player can save during a fight, also when the menu stops time. Off: Save is grey in a fight, and an autosave waits until the fight ends | off |
+| **Allow save during combat** | The player can save during a fight, also when the menu stops time. Off: Save is grey in a fight, and an autosave waits until the fight ends; it is made just after | off |
 | **Max save slots** | How many saves of their own the player can keep for each character (`0` = no limit). Saving over one is always allowed; autosaves and the quick save do not count | `10` |
 | **Quick save enabled** | Quick save and quick load with a key (the input actions `quick_save` and `quick_load`, F5 and F9 when your project has none). One quick save per character, saved over each time | off |
 

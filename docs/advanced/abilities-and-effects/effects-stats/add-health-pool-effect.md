@@ -22,6 +22,8 @@
 | | |
 |---|---|
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
+| `void` | [tick](#method-tick)( `effect_instance: EffectInstance` ) |
+| `void` | [stacks_changed](#method-stacks-changed)( `effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int` ) |
 | `void` | [on_stack_reapply](#method-on-stack-reapply)( `effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
 | `String` | [get_effect_description](#method-get-effect-description)() |
@@ -82,9 +84,17 @@ What happens when the effect is applied again (refresh, add the values ...).
 
 What the effect does to its target when it is applied.
 
+### void tick( effect_instance: EffectInstance ) {#method-tick}
+
+A tick or another application on the running effect does what Stack Behavior says to the pool that is there; when it is used up and gone, a new one comes. Everything it put up goes at its end
+
+### void stacks_changed( effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int ) {#method-stacks-changed}
+
+The stacks changed from `old_stack_count` to `new_stack_count`: a new stack or, with the same number twice, another application at full stacks (both only with Reapply On Stack), or stacks that left (fewer than before). The default calls `on_stack_reapply` and then, unless stacks left or the effect holds something, does again what the start did *(from [Effect](/advanced/abilities-and-effects/effects-base/effect))*
+
 ### void on_stack_reapply( effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int ) {#method-on-stack-reapply}
 
-Called when the effect is applied again on a target that has it (a new stack or a refresh).
+Stacks that leave take their share of the pool along (Add To Value)
 
 ### void on_apply_finished( effect_instance: EffectInstance ) {#method-on-apply-finished}
 

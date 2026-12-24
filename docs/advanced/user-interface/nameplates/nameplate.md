@@ -21,6 +21,7 @@ Key features:
 | | | |
 |---|---|---|
 | `PackedScene` | [nameplate_pool_bar_scene](#prop-nameplate-pool-bar-scene) |  |
+| `PackedScene` | [aura_scene](#prop-aura-scene) |  |
 
 ## Variables
 
@@ -54,11 +55,19 @@ Tooltip signals - emit upward to NameplateManager
 
 Asks the interface to hide the tooltip (force hides it at once).
 
+## Constants
+
+- `int` **MAX_AURAS** = `12` - The most buffs, and the most debuffs, a nameplate with no icons of its own shows
+
 ## Property descriptions
 
 ### PackedScene nameplate_pool_bar_scene {#prop-nameplate-pool-bar-scene}
 
 Scene preload for nameplate pool bars
+
+### PackedScene aura_scene {#prop-aura-scene}
+
+The scene of a buff or debuff icon. A nameplate scene with no icons of its own (%Buff1, %Debuff1 ...) gets one of these when it needs it; one that places its own uses only those
 
 ## Variable descriptions
 

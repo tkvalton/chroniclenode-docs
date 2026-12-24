@@ -40,7 +40,7 @@ CombatManager.apply_damage(attacker, target, raw, damage_type, effect_instance, 
        g  project options: minimum damage, round damage, "zero is not a hit"  (NEGATED)
        h  pools take damage through the damage layers
        i  emit damage_taken, then the death check
-  5  announce the result: damage_pipeline_completed, entity_hit_dealt, entity_hit_received
+  5  announce the result: damage_pipeline_completed, hit_dealt, hit_received
 ```
 
 `run_damage_done(attacker, raw, type, effect)` runs only step 3 and returns the result. Effects that put a number somewhere other than on a target use it: the pool and stat modifier effects.
@@ -125,7 +125,7 @@ CombatManager.apply_healing(healer, target, raw, effect_instance, chain_depth, o
        heal absorbs soak up healing (HealAbsorbEffect)        -> result.absorbed
        pools that receive healing are filled                  -> result.applied
        death check: a heal can revive                         -> result.target_revived
-  4  announce: healing_pipeline_completed, entity_heal_dealt, entity_heal_received
+  4  announce: healing_pipeline_completed, heal_dealt, heal_received
 ```
 
 `only_pool_id` limits the heal to one pool (restore mana only).

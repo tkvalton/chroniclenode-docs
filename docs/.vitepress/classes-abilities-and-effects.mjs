@@ -229,6 +229,11 @@ export const groups = [
         "file": "data_classes/effects/ability/effect_ability_resource.gd"
       },
       {
+        "name": "AbilityWaiter",
+        "base": "RefCounted",
+        "file": "data_classes/effects/ability/ability_waiter.gd"
+      },
+      {
         "name": "ActionBarSlotEffect",
         "base": "Effect",
         "file": "data_classes/effects/ability/effect_action_bar_slot.gd"
@@ -947,6 +952,11 @@ export const groups = [
         "name": "AbilityInstance",
         "base": "RefCounted",
         "file": "runtime_classes/entity/abilities/ability_instance.gd"
+      },
+      {
+        "name": "AbilityRun",
+        "base": "RefCounted",
+        "file": "runtime_classes/entity/abilities/ability_run.gd"
       },
       {
         "name": "AmmoCost",

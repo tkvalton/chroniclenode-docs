@@ -82,7 +82,7 @@ The signals worth knowing, all on `StatsComponent`:
 | `school_effect_blocked_by_immunity` | A school immunity refused an effect (the `ImmunityComponent` also has `damage_blocked_by_immunity` and `status_effect_blocked_by_immunity`) |
 | `master_pool_depleted` | The master pool is empty: the entity dies |
 
-`CombatManager` announces every resolved hit and heal with `damage_pipeline_completed` and `healing_pipeline_completed`, and the entities with `entity_hit_dealt`, `entity_hit_received`, `entity_heal_dealt`, `entity_heal_received`.
+`CombatManager` announces every resolved hit and heal with `damage_pipeline_completed` and `healing_pipeline_completed`, and the entities with `hit_dealt`, `hit_received`, `heal_dealt`, `heal_received`.
 
 ## Tests
 

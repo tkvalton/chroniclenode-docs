@@ -14,7 +14,7 @@ A space that changes how whoever is in it moves: water to swim in, a room with n
 - **Effects.** Effects (damage over time for lava, a slow, a buff) that are on whoever is inside, and come off when it leaves.
 - **The camera.** When the camera itself is inside, the screen is tinted and fogged (an underwater look), and the sound changes with an AudioProfile (muffled under water).
 
-The presets fill the fields for the usual cases: Water, Weightless, Lava and River (the Unique Object panel has a menu of them, and *Save as preset* for your own).
+The presets fill the fields for the usual cases: Water, Weightless, Lava, River and No-fly zone (the Unique Object panel has a menu of them, and *Save as preset* for your own).
 
 - **Flow.** A volume can carry whoever is in it, like a river or a wind: a direction (the way the volume points: turn it) and a speed. It is added to how they move: a strong current sweeps them away, a weak one can be swum against.
 - **The look.** A volume draws nothing by itself. Give it a **look** and it draws the top, the bottom or all six faces of its box shape with a material of yours (a shader, or a texture): the water, the lava,
@@ -42,6 +42,7 @@ a cloud. The Water and Lava presets come with a shader of the toolkit.
 | `float` | [head_height](#prop-head-height) | `1.6` |
 | `Array[int]` | [effects_inside](#prop-effects-inside) | `[]` |
 | `NavigationRule` | [navigation](#prop-navigation) | `NavigationRule.WALK_THROUGH` |
+| `NoFly` | [no_fly](#prop-no-fly) | `NoFly.ALLOWED` |
 | `float` | [flow_strength](#prop-flow-strength) | `0.0` |
 | `Vector3` | [flow_direction](#prop-flow-direction) | `Vector3(0.0, 0.0, -1.0)` |
 | `bool` | [flow_pushes_walkers](#prop-flow-pushes-walkers) | `false` |
@@ -96,6 +97,15 @@ The usual volumes. Picking one fills the fields below (what you set afterwards i
 - **WATER** = `1`
 - **WEIGHTLESS** = `2`
 - **LAVA** = `3`
+- **NO_FLY** = `4`
+
+### enum NoFly {#enum-nofly}
+
+May who flies by an effect or on a mount fly in here: **Allowed**, **Descend** (it can come in, is told, and is brought down gently) or **Held Back** (it is stopped at the edge; on foot it can come in, and it cannot take off in here). The flight itself is not taken away: outside it goes on
+
+- **ALLOWED** = `0`
+- **DESCEND** = `1`
+- **HELD_BACK** = `2`
 
 ### enum Affects {#enum-affects}
 
@@ -206,6 +216,12 @@ Effects that are on every entity inside while it is inside (a damage over time f
 ### NavigationRule navigation = NavigationRule.WALK_THROUGH {#prop-navigation}
 
 What the navigation of NPCs does with this volume (see the bake of the terrain): Walk Through, Avoid When Deep (water: land creatures go round where it is deeper than the wade depth, water creatures swim in it) or Never (lava: no NPC walks in it). The Water preset is Avoid When Deep and the Lava preset Never. The terrain navigation has to be baked again to show it
+
+*Flying*
+
+### NoFly no_fly = NoFly.ALLOWED {#prop-no-fly}
+
+May who flies by an effect or on a mount fly in here: Allowed, Descend (it can come in, is told, and is brought down gently) or Held Back (it is stopped at the edge; on foot it can come in, and it cannot take off in here). Outside the flight goes on. It is not about a volume that makes who is in it fly (a weightless room)
 
 *Flow*
 

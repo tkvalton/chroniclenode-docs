@@ -44,7 +44,9 @@ translates), and code that saves at run time wraps the save in `Localization.sav
 | `String` | [get_voice_language](#method-get-voice-language)() *static* |
 | `String` | [choose_initial_language](#method-choose-initial-language)( `saved: String` ) *static* |
 | `String` | [text_of](#method-text-of)( `resource: Object, field: String, stored: String` ) *static* |
-| `Array[String]` | [list_of](#method-list-of)( `resource: Object, field: String, stored: Array[String]` ) *static* |
+| `Array[String]` | [list_of](#method-list-of)( `resource: Object, field: String, stored: Array[String], keys: Array[String] = []` ) *static* |
+| `String` | [item_key](#method-item-key)( `keys: Array[String], index: int` ) *static* |
+| `Array[String]` | [moved_keys](#method-moved-keys)( `old_items: Array[String], old_keys: Array[String], new_items: Array[String], removed: Dictionary` ) *static* |
 | `String` | [text_for_key](#method-text-for-key)( `key: String, stored: String` ) *static* |
 | `String` | [key](#method-key)( `english: String` ) *static* |
 | `String` | [t](#method-t)( `english: String` ) *static* |
@@ -143,9 +145,17 @@ The language to start in: the saved choice if the game has it, else the language
 
 The text of a property of a resource in the active language: the translation if there is one, else `stored` (the source text). This is what the getters of `display_name` and `description` call. A resource that was not loaded from the database, or a part of one that was not given its key, shows its stored text.
 
-### Array[String] list_of( resource: Object, field: String, stored: Array[String] ) {#method-list-of}
+### Array[String] list_of( resource: Object, field: String, stored: Array[String], keys: Array[String] = [] ) {#method-list-of}
 
 A list of texts in the active language (readable pages, combo step names): each item is looked up by `<key of the field>/<index>`; an item with no translation shows its stored text. Returns a new array each time.
+
+### String item_key( keys: Array[String], index: int ) {#method-item-key}
+
+The last part of the key of an item of a list: its own key when the list has them, else its place
+
+### Array[String] moved_keys( old_items: Array[String], old_keys: Array[String], new_items: Array[String], removed: Dictionary ) {#method-moved-keys}
+
+The keys of a list whose items changed places, were added or were taken out, so that each translation stays with its text (readable pages). A text keeps the key it had, in an edit in place the item keeps its key, a new one gets a key no item had. `removed` (text -&gt; key, not saved) remembers what was taken out, for an undo. Empty = every item is found by its place
 
 ### String text_for_key( key: String, stored: String ) {#method-text-for-key}
 

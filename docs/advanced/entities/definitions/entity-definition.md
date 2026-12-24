@@ -80,7 +80,7 @@ Where the navigation of an entity goes (NavigationController): **Amphibious** wa
 
 ## Constants
 
-- `Dictionary` **COLLISION_SIZES** = `{` - The capsule of every collision shape: x = radius, y = height, z = how high the capsule's centre is above the entity's feet. The one table the collision, the navigation bake and the navigation agents read.
+- `Dictionary` **COLLISION_SIZES** = `{` - The capsule of every collision shape: x = radius, y = height, z = how high the capsule's centre is above the entity's feet (half its height: it stands on them). The one table the collision, the navigation bake and the navigation agents read.
 
 ## Property descriptions
 

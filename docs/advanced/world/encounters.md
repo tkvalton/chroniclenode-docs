@@ -20,7 +20,7 @@ The registry saves each placed encounter (`EncounterGroup.to_save_data`: `unique
 
 ### Respawn
 
-`UniqueEncounterData.respawns` and `respawn_delay` (seconds). The encounter becomes `DEFEATED` in two places: `_end_group_combat` (see above) and `_on_member_died`, which listens to `entity_died` of every original member and defeats the group when the last one dies outside a fight. Both call `_start_respawn_timer()`, which takes a timer from the [`ChronoManager`](/advanced/managers/managers/chrono-manager) pool when `respawns` is on. When it runs out, `respawn_group()` calls [`NPC.respawn_now()`](/advanced/entities/runtime/npc) on every member that is dead, is not already respawning on its own timer and is not `is_unique_encounter`, sets the state to `OUT_OF_COMBAT`, resets the reactions and `UniqueEncounterData.reset_state()`, and emits `encounter_respawned`. `_exit_tree` returns the timer.
+`UniqueEncounterData.respawns` and `respawn_delay` (seconds). The encounter becomes `DEFEATED` in two places: `_end_group_combat` (see above) and `_on_member_died`, which listens to `died` of every original member and defeats the group when the last one dies outside a fight. Both call `_start_respawn_timer()`, which takes a timer from the [`ChronoManager`](/advanced/managers/managers/chrono-manager) pool when `respawns` is on. When it runs out, `respawn_group()` calls [`NPC.respawn_now()`](/advanced/entities/runtime/npc) on every member that is dead, is not already respawning on its own timer and is not `is_unique_encounter`, sets the state to `OUT_OF_COMBAT`, resets the reactions and `UniqueEncounterData.reset_state()`, and emits `encounter_respawned`. `_exit_tree` returns the timer.
 
 ## Formation, spacing, attackers
 
@@ -32,7 +32,7 @@ The registry saves each placed encounter (`EncounterGroup.to_save_data`: `unique
 
 An [`EncounterReaction`](/advanced/world/encounters/encounter-reaction) has a `trigger_event`, `one_time`, `cooldown`, `conditions` and `actions`.
 
-- **Wiring.** `_connect_reaction_signals` connects, for each original member, only the signals that the reactions in use need: `entity_taken_damage`, `entity_dealt_damage`, the effects component's `effect_gained` / `effect_lost`, the ability component's casts. Deaths reach the reaction through `_on_participant_left` (a participant of the combat session left and is dead), which uses `_is_original_group_member` to tell allies from enemies. `TIME_PASSED` and `GROUP_HEALTH_BELOW_PERCENT` are checked every frame in the reaction's `process(delta)`, which the encounter calls from its own `_process` while `IN_COMBAT`.
+- **Wiring.** `_connect_reaction_signals` connects, for each original member, only the signals that the reactions in use need: `damage_taken`, `hit_dealt`, the effects component's `effect_gained` / `effect_lost`, `ability_cast`. Deaths reach the reaction through `_on_participant_left` (a participant of the combat session left and is dead), which uses `_is_original_group_member` to tell allies from enemies. `TIME_PASSED` and `GROUP_HEALTH_BELOW_PERCENT` are checked every frame in the reaction's `process(delta)`, which the encounter calls from its own `_process` while `IN_COMBAT`.
 - **Firing.** `trigger()` runs if `can_trigger()` (not used up by `one_time`, off cooldown, all conditions true), executes every action (each checks its own conditions and cooldown) and starts the cooldown if one succeeded.
 - **State.** `has_triggered`, `cooldown_remaining`, `time_passed_timer` live on the copied reaction and are cleared by `reset()`.
 

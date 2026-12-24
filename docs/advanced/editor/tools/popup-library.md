@@ -14,7 +14,7 @@ The popups of the game as the editor needs them: the list, making a new one from
 | `String` | [problem_of](#method-problem-of)( `popup: PopupData` ) *static* |
 | `String` | [scene_path_for](#method-scene-path-for)( `popup_name: String` ) *static* |
 | `PopupData` | [create](#method-create)( `popup_name: String, error: Array[String] = []` ) *static* |
-| `void` | [remove](#method-remove)( `popup: PopupData` ) *static* |
+| `bool` | [remove](#method-remove)( `popup: PopupData` ) *static* |
 | `void` | [open_scene](#method-open-scene)( `popup: PopupData` ) *static* |
 | `String` | [describe](#method-describe)( `popup: PopupData` ) *static* |
 
@@ -40,9 +40,9 @@ The path the scene of a popup of this name would have (the next free one)
 
 Makes a popup: a copy of the message popup of the toolkit with the name, saved in the folder of the popups, and its data in the database. The scene is the developer's from then on. Returns the popup, or null with the reason in `error`
 
-### void remove( popup: PopupData ) {#method-remove}
+### bool remove( popup: PopupData ) {#method-remove}
 
-Takes a popup out of the list (its data). The scene stays: it is the developer's, and saving it puts the popup back
+Takes a popup out of the list (its data). The scene stays: it is the developer's, and saving it puts the popup back. False when the recycle bin did not take the file of its data: it stays in the list
 
 ### void open_scene( popup: PopupData ) {#method-open-scene}
 

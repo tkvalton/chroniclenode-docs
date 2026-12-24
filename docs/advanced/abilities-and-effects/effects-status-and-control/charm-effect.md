@@ -10,12 +10,21 @@ Temporarily changes the target's faction to match the originator's faction Store
 
 | | |
 |---|---|
+| `void` | [restore_after_load](#method-restore-after-load)( `effect_instance: EffectInstance` ) |
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
 | `String` | [get_effect_description](#method-get-effect-description)() |
 | `String` | [get_editor_description](#method-get-editor-description)() |
 
+## Constants
+
+- `String` **ORIGINAL_ID** = `"original_faction_id"`
+
 ## Method descriptions
+
+### void restore_after_load( effect_instance: EffectInstance ) {#method-restore-after-load}
+
+After a load the entity has the faction of the charmer: its own one is found again by its id, for the end of the charm
 
 ### void specific_effect_logic( effect_instance: EffectInstance ) {#method-specific-effect-logic}
 

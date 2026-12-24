@@ -17,6 +17,7 @@ BasicAttackSwapEffect replaces the target entity's basic attack with a new one
 | | |
 |---|---|
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
+| `bool` | [holds_state](#method-holds-state)() |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
 | `String` | [get_effect_description](#method-get-effect-description)() |
 | `bool` | [can_swap_basic_attack](#method-can-swap-basic-attack)( `target_entity: Entity` ) |
@@ -35,6 +36,10 @@ ID of the basic attack to replace with (uses DatabaseAbilities)
 ### void specific_effect_logic( effect_instance: EffectInstance ) {#method-specific-effect-logic}
 
 Applies the specific logic for this effect, swapping basic attacks
+
+### bool holds_state() {#method-holds-state}
+
+It holds something for as long as it lasts: a tick or a new stack does not put it on again
 
 ### void on_apply_finished( effect_instance: EffectInstance ) {#method-on-apply-finished}
 

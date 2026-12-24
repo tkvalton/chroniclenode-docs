@@ -23,6 +23,8 @@ Four actions. Three are permanent and happen once: add levels (a negative number
 | | |
 |---|---|
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
+| `bool` | [holds_state](#method-holds-state)() |
+| `void` | [on_stack_reapply](#method-on-stack-reapply)( `effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
 | `bool` | [is_one_off_application](#method-is-one-off-application)() |
 | `String` | [get_effect_description](#method-get-effect-description)() |
@@ -61,6 +63,14 @@ Levels or experience (see Action). Levels may be negative
 ### void specific_effect_logic( effect_instance: EffectInstance ) {#method-specific-effect-logic}
 
 What the effect does to its target when it is applied.
+
+### bool holds_state() {#method-holds-state}
+
+A boost lasts: a tick does not give it again. Levels and experience are given each time
+
+### void on_stack_reapply( effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int ) {#method-on-stack-reapply}
+
+The boost: one share per stack
 
 ### void on_apply_finished( effect_instance: EffectInstance ) {#method-on-apply-finished}
 

@@ -143,6 +143,15 @@ Configuration for gameplay rules and mechanics
 | `float` | [breath_duration](#prop-breath-duration) | `20.0` |
 | `float` | [breath_recovery_speed](#prop-breath-recovery-speed) | `4.0` |
 | `int` | [drowning_effect_id](#prop-drowning-effect-id) | `0` |
+| `FlyKey` | [fly_key](#prop-fly-key) | `FlyKey.NONE` |
+| `BreathUsers` | [flight_energy_users](#prop-flight-energy-users) | `BreathUsers.NOBODY` |
+| `float` | [flight_energy_duration](#prop-flight-energy-duration) | `60.0` |
+| `float` | [flight_energy_recovery_speed](#prop-flight-energy-recovery-speed) | `3.0` |
+| `float` | [flight_energy_restart](#prop-flight-energy-restart) | `0.25` |
+| `BreathUsers` | [fall_damage_users](#prop-fall-damage-users) | `BreathUsers.NOBODY` |
+| `float` | [fall_damage_safe_height](#prop-fall-damage-safe-height) | `6.0` |
+| `float` | [fall_damage_per_meter](#prop-fall-damage-per-meter) | `0.05` |
+| `bool` | [fall_damage_after_flight](#prop-fall-damage-after-flight) | `false` |
 | `MailAccess` | [mail_access](#prop-mail-access) | `MailAccess.AT_A_MAILBOX` |
 | `bool` | [mail_blocked_rewards](#prop-mail-blocked-rewards) | `false` |
 | `bool` | [item_weight_enabled](#prop-item-weight-enabled) | `false` |
@@ -310,6 +319,7 @@ Configuration for gameplay rules and mechanics
 | `float` | [lod_distance_medium](#prop-lod-distance-medium) | `100.0` |
 | `float` | [lod_distance_low](#prop-lod-distance-low) | `250.0` |
 | `float` | [lod_distance_minimal](#prop-lod-distance-minimal) | `400.0` |
+| `FarAnimations` | [lod_far_animations](#prop-lod-far-animations) | `FarAnimations.PLAY` |
 | `bool` | [lod_lock_outside_terrain](#prop-lod-lock-outside-terrain) | `true` |
 | `float` | [lod_interval_high](#prop-lod-interval-high) | `0.1` |
 | `float` | [lod_interval_medium](#prop-lod-interval-medium) | `0.5` |
@@ -526,6 +536,14 @@ LOD levels for NPC behavior optimization (distance-based)
 - **MINIMAL_DETAIL** = `3` - Very basic updates, very far
 - **CULLED** = `4` - Paused behavior, extremely far
 
+### enum FarAnimations {#enum-faranimations}
+
+What the animations of NPCs at the farthest detail (beyond the MINIMAL distance) do
+
+- **PLAY** = `0` - They play on
+- **STOP_UNSEEN** = `1` - They stop while no camera sees the NPC
+- **STOP** = `2` - They stop, also in view: the NPC stands still in its pose
+
 ### enum FogState {#enum-fogstate}
 
 Fog visibility states (fog-based)
@@ -589,6 +607,14 @@ Who has to hold its breath where a movement volume asks for it (under water): no
 - **NOBODY** = `0`
 - **PLAYERS** = `1`
 - **EVERYONE** = `2`
+
+### enum FlyKey {#enum-flykey}
+
+How a player starts and ends a flight (a Flight effect, a flying mount): it flies as long as the flight lasts, a key (the input action `fly`) switches between flying and walking, or it flies while the key is held
+
+- **NONE** = `0`
+- **TOGGLE** = `1`
+- **HOLD** = `2`
 
 ### enum MailAccess {#enum-mailaccess}
 
@@ -1208,6 +1234,46 @@ How fast the breath comes back above the surface compared with how fast it runs 
 ### int drowning_effect_id = 0 {#prop-drowning-effect-id}
 
 The effect that is on an entity while it has no breath left (damage over time: it drowns). It is taken off when the breath comes back. 0 = nothing happens
+
+*Flying*
+
+### FlyKey fly_key = FlyKey.NONE {#prop-fly-key}
+
+None: a player flies as long as a Flight effect is on it or it rides a flying mount. Toggle: the key `fly` takes off and lands. Hold: it flies while the key is held
+
+### BreathUsers flight_energy_users = BreathUsers.NOBODY {#prop-flight-energy-users}
+
+Who uses up energy by flying: nobody (flying is free), only the players and what they ride, or everyone
+
+### float flight_energy_duration = 60.0 {#prop-flight-energy-duration}
+
+How many seconds one can fly with full energy
+
+### float flight_energy_recovery_speed = 3.0 {#prop-flight-energy-recovery-speed}
+
+How fast the energy comes back on the ground compared with how fast it runs out (3 = three times as fast)
+
+### float flight_energy_restart = 0.25 {#prop-flight-energy-restart}
+
+What share of the energy has to be back before one can fly again after it ran out
+
+*Falling*
+
+### BreathUsers fall_damage_users = BreathUsers.NOBODY {#prop-fall-damage-users}
+
+Who is hurt by a deep fall: nobody, only the players, or everyone
+
+### float fall_damage_safe_height = 6.0 {#prop-fall-damage-safe-height}
+
+A fall up to this many metres does nothing
+
+### float fall_damage_per_meter = 0.05 {#prop-fall-damage-per-meter}
+
+The share of the full health each metre above that takes (0.05 = 5 %; 20 metres more are deadly)
+
+### bool fall_damage_after_flight = false {#prop-fall-damage-after-flight}
+
+Falling hurts after a flight that ended in the air too (the effect ran out, the rider got off). Off: such a fall does nothing
 
 *Mail*
 
@@ -1948,6 +2014,12 @@ Distance for LOW detail (basic updates)
 ### float lod_distance_minimal = 400.0 {#prop-lod-distance-minimal}
 
 Distance for MINIMAL detail (rare updates)
+
+*LOD Animations*
+
+### FarAnimations lod_far_animations = FarAnimations.PLAY {#prop-lod-far-animations}
+
+What the animations of NPCs beyond the MINIMAL distance do (each costs a little every frame, also behind the camera). Stop unseen: they stop while no camera sees the NPC; the sounds of its animations stop with them, so do not use it with a MINIMAL distance within earshot. Stop: they stop in view as well, and the NPC stands still in its pose. An NPC that fights or is dead always plays them, and one that comes back is in the pose it would have had
 
 *Terrain Range*
 

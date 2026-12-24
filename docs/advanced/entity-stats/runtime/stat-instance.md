@@ -15,6 +15,9 @@ StatInstance with effect application logic removed for cached query system
 | `float` | [bonus](#var-bonus) | `0.0` |
 | `float` | [growth](#var-growth) | `0.0` |
 | `float` | [multiplier](#var-multiplier) | `1.0` |
+| `float` | [share](#var-share) | `1.0` |
+| `bool` | [base_counts](#var-base-counts) | `true` |
+| `float` | [left_out](#var-left-out) | `0.0` |
 | `bool` | [is_active](#var-is-active) | `true` |
 | `bool` | [in_combat](#var-in-combat) | `false` |
 
@@ -32,6 +35,7 @@ StatInstance with effect application logic removed for cached query system
 | `void` | [modify_multiplier](#method-modify-multiplier)( `amount: float` ) |
 | `void` | [set_multiplier](#method-set-multiplier)( `new_multiplier: float` ) |
 | `float` | [get_total](#method-get-total)() |
+| `float` | [get_total_for](#method-get-total-for)( `other_share: float, other_left_out: float` ) |
 | `float` | [get_total_without](#method-get-total-without)( `bonus_part: float, multiplier_part: float` ) |
 | `Array[StatEffect]` | [get_effects_by_type](#method-get-effects-by-type)( `effect_type: StatEffect.EffectType` ) |
 | `Array[StatEffect]` | [get_all_effects](#method-get-all-effects)() |
@@ -68,6 +72,18 @@ Level growth (derived from the entity level by StatsComponent.set_level, never s
 ### float multiplier = 1.0 {#var-multiplier}
 
 The multiplier applied to the base and the bonus (1 = none).
+
+### float share = 1.0 {#var-share}
+
+The part of the value that counts (1 = all of it): with several weapons worn each weapon stat is shared between them (StatsComponent.count_weapon)
+
+### bool base_counts = true {#var-base-counts}
+
+False for a weapon stat while a damaging weapon is worn: the base and the growth are the bare hands' and do not count then
+
+### float left_out = 0.0 {#var-left-out}
+
+The part of the bonus that does not count: what the weapons of the other kind give (a bow next to a sword)
 
 ### bool is_active = true {#var-is-active}
 
@@ -118,6 +134,10 @@ Sets the multiplier outright
 ### float get_total() {#method-get-total}
 
 The value of the stat: `(base + growth + bonus) x multiplier`, kept between the minimum and the maximum of the definition and rounded as it says. 0 while the stat is inactive
+
+### float get_total_for( other_share: float, other_left_out: float ) {#method-get-total-for}
+
+The value with another share and other weapons left out (StatsComponent.get_weapon_value)
 
 ### float get_total_without( bonus_part: float, multiplier_part: float ) {#method-get-total-without}
 

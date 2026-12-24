@@ -81,8 +81,8 @@ Set **Body Length**, **Body Width** and **Wheelbase** to the size of the model: 
 
 The model faces **+Z**. Two nodes of the toolkit can go in it:
 
-- **VehicleWheels** draws the wheels and springs. It needs **Body**, one node that carries everything, and under it a node in the middle of each wheel, given as **Wheels** in the order front left, front right, back left, back right. What rolls is the first child of each wheel node. Set **Wheel Radius** (from the middle of a wheel to the ground), and **Travel**, **Stiffness** and **Damping** for the springs. The wheels roll, the front ones steer, each follows the ground and the body leans and dips, also when parked. Without this node the whole model is tilted. It is a look only.
-- **VehicleBody** makes the bodywork solid: give it one `CollisionShape3D` with a box as long and as wide as the bodywork, its bottom above the highest kerb the vehicle climbs. People and creatures do not walk through it, also while it is parked. **Stops For People** of the logic is what makes the vehicle stop for them; there is no damage and no push.
+- [**VehicleWheels**](/advanced/entities/runtime/vehicle-wheels) draws the wheels and springs. It needs **Body**, one node that carries everything, and under it a node in the middle of each wheel, given as **Wheels** in the order front left, front right, back left, back right. What rolls is the first child of each wheel node. Set **Wheel Radius** (from the middle of a wheel to the ground), and **Travel**, **Stiffness** and **Damping** for the springs. The wheels roll, the front ones steer, each follows the ground and the body leans and dips, also when parked. Without this node the whole model is tilted. It is a look only.
+- [**VehicleBody**](/advanced/entities/runtime/vehicle-body) makes the bodywork solid: give it one `CollisionShape3D` with a box as long and as wide as the bodywork, its bottom above the highest kerb the vehicle climbs. People and creatures do not walk through it, also while it is parked. **Stops For People** of the logic is what makes the vehicle stop for them; there is no damage and no push.
 
 Put the seat markers under the body node, so riders lean with it.
 
@@ -160,7 +160,7 @@ Add the **Mount** interaction (Entity interactions) to an [NPC](/basic/entities/
 - The NPC is a normal NPC (or a summoned pet): it keeps its **health, stats and faction**. Its behavior and combat AI **wait** while it is ridden.
 - The rider of a steering seat **steers the NPC** with the keys. The camera, the targeting and the abilities stay with the rider.
 - The rider is **carried**: it does not collide or move by itself.
-- Other characters sit on the **other seats** (a companion on a cart). The rider gets off with the **interact key**, or when the mount or the rider **dies**, or when the rider is hurt (if the mount says so), and lands beside the mount. When the driver gets off the vehicle stops and the passengers stay.
+- Other characters sit on the **other seats** (a companion on a cart). The rider gets off with the **interact key**, or when the mount or the rider **dies**, or when the rider is hurt (if the mount says so), and lands beside the mount. A rider whose mount leaves the world stands on their own feet. When the driver gets off the vehicle stops and the passengers stay.
 - The speed of the NPC is its **movement speed** stat times the *Speed multiplier* of the mount.
 
 Make a **boat** with *Movement: Boat* and the Vehicle steering; give the world a [movement volume](/basic/world/movement-volumes) for the water. A **tank** that fights is a normal NPC with its own abilities; the player who drives it uses the seat's slots.
@@ -176,7 +176,7 @@ Save a new script in the folder and it is in the lists of the Mounts editor, wit
 
 ### A steering logic of your own
 
-Extend `DriveLogic` (or `GroundDriveLogic`, which already has the hold on the ground, climbing a step, the time in the air and the tilting of the model) and save it in `data_classes/mount/drive_logic/`.
+Extend [`DriveLogic`](/advanced/entities/mounts/drive-logic) (or [`GroundDriveLogic`](/advanced/entities/mounts/ground-drive-logic), which already has the hold on the ground, climbing a step, the time in the air and the tilting of the model) and save it in `data_classes/mount/drive_logic/`.
 
 | Override | For |
 |---|---|

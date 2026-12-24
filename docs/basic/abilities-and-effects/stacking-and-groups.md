@@ -23,6 +23,20 @@ With the two rules that stack, the effect holds up to **Max stacks**, and each a
 | **Refresh / reapply as set above** (default) | The application is accepted. The duration restarts if **Refresh on stack** is on, and the logic runs again if **Reapply on stack** is on. The stack count stays at the maximum |
 | **Refuse** | Nothing happens: no refresh, no reapply. The application is reported as refused, so an ability or a script can tell. Use it for a debuff that must run out before it can be put on again |
 
+### What is done again
+
+An effect either **does** something (damage, a heal) or **holds** something until it ends (a bonus, a lock). Its ticks and a new application with **Reapply on stack** treat the two differently:
+
+| Effect | At a tick | At another application (**Reapply on stack**) |
+|---|---|---|
+| Damage, heal, giving or draining a resource, projectile, composite, chain, summon, taunt, clear, threat, proficiency levels or experience | Done again | Done again |
+| Stat modifier, maximum or regeneration of a pool, ability rank, cooldown length, cast time, range, cost, proficiency boost | Nothing more | One share more per stack, up to **Max stacks** |
+| Heal absorb, damage and heal reflect, damage redirection, ability reflect, threat redirect | Nothing: what is used up stays used up | Full again |
+| An added health or resource pool | What **Stack Behavior** says to the pool that is there; a new one when it is used up | The same |
+| School lock, absorb with a pool, switching a stat on or off, ability morph, a given or taken ability, an effect added to an ability, basic attack swap, mount | Nothing more | Nothing more |
+| Status (stun, slow and so on) | Nothing more | Counts for diminishing returns and stops a cast; slows no further |
+| Stealth, reveal | Hides or shows again | The same |
+
 ### When the duration runs out
 
 **When it runs out** is for effects that hold more than one stack:
@@ -48,6 +62,19 @@ With **Per originator**, each caster's copy is separate, so it ends with its own
 | Each caster's poison to build up as stacks on its own, without mixing with another caster's | **Per originator** |
 | One "Sunder Armor" on the target that everyone's attacks add to | **Global** |
 | A buff that only refreshes when applied again | **Global** with **Max stacks** `1` and **Refresh on stack** on |
+
+## Several effects on one thing
+
+Two effects can change the same thing on one target, and each one takes only its own part back when it ends:
+
+| What they change | Which counts |
+|---|---|
+| Maximum and regeneration of a pool | All of them, in the order they came. One that **sets** a value counts from there on |
+| Immunity | The last one |
+| Faction (charm), gravity, hijackable, a stat switched on or off, an ability morphed | The last one; when none is left, the target's own value |
+| Stealth, an unlocked ability, casting while moving, a cast that cannot be interrupted | On until the last one ends |
+
+A change of a pool's maximum, including one that sets it to a value or a percentage, goes back when a lasting effect ends. An immediate effect that sets the maximum changes it for good.
 
 ## Groups
 

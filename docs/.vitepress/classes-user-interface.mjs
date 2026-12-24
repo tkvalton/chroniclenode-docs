@@ -132,6 +132,11 @@ export const groups = [
         "file": "ui_scenes/in_game/HUD/action_bar/buttons/experiance_bar.gd"
       },
       {
+        "name": "FlightEnergyBarUI",
+        "base": "HUDUIElement",
+        "file": "ui_scenes/in_game/HUD/flight_energy_bar/flight_energy_bar_ui.gd"
+      },
+      {
         "name": "HUDUIElement",
         "base": "Control",
         "file": "ui_scenes/in_game/HUD/hud_ui_element.gd"

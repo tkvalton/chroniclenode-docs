@@ -43,6 +43,8 @@ The zone's look is the VFX you give it (VFX on applied): the zone does not chang
 | | |
 |---|---|
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
+| `void` | [tick](#method-tick)( `_effect_instance: EffectInstance` ) |
+| `void` | [restore_after_load](#method-restore-after-load)( `effect_instance: EffectInstance` ) |
 | `bool` | [contains_point](#method-contains-point)( `effect_instance: EffectInstance, point: Vector3` ) |
 | `bool` | [accepts_projectile_of](#method-accepts-projectile-of)( `effect_instance: EffectInstance, shooter: Variant` ) |
 | `int` | [get_channels](#method-get-channels)() |
@@ -113,6 +115,14 @@ Changes the visual effects that play in it on no entity (an explosion, a ground 
 ### void specific_effect_logic( effect_instance: EffectInstance ) {#method-specific-effect-logic}
 
 Starts the zone (a tick of a periodic effect does not start it again)
+
+### void tick( _effect_instance: EffectInstance ) {#method-tick}
+
+A tick or another application changes nothing: the zone is there
+
+### void restore_after_load( effect_instance: EffectInstance ) {#method-restore-after-load}
+
+A load makes the zone again: what is saved of it is only that it was there
 
 ### bool contains_point( effect_instance: EffectInstance, point: Vector3 ) {#method-contains-point}
 

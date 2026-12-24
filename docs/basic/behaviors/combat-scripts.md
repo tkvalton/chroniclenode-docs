@@ -123,7 +123,7 @@ A **reaction** runs actions when something happens, at any moment of the fight, 
 | Field | What it does | Default |
 |---|---|---|
 | **Reaction name** | For you | |
-| **Trigger event** | **Damage taken**, **Damage dealt**, **Health below percent**, **Ally died**, **Enemy died**, **Target changed**, **Effect gained**, **Effect lost**, **Ability used** (by the target) | Damage taken |
+| **Trigger event** | **Damage taken**, **Damage dealt** (not a dodged or immune hit), **Health below percent**, **Ally died**, **Enemy died**, **Target changed**, **Effect gained**, **Effect lost**, **Ability used** (by the target) | Damage taken |
 | **Health threshold percent** | For *Health below percent* | `30` |
 | **Conditions** | Extra [conditions](/basic/shared-systems/conditions) | none |
 | **Reaction actions** | The actions to run | |

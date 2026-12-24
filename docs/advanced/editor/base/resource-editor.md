@@ -16,15 +16,19 @@ Base resource editor - handles common functionality for all resource types
 | `DialogManager` | [dialog_manager](#var-dialog-manager) |  |
 | `Resource` | [current_resource](#var-current-resource) |  |
 | `bool` | [is_loading](#var-is-loading) | `false` |
+| `bool` | [form_only](#var-form-only) | `false` |
 | `String` | [resource_type](#var-resource-type) | `""` |
 | `String` | [create_dialog_title](#var-create-dialog-title) | `"Create Resource"` |
 | `String` | [delete_confirmation_type](#var-delete-confirmation-type) | `"resource"` |
+| `ResourceHistory` | [history](#var-history) | `null` |
+| `WarningsStrip` | [warnings_strip](#var-warnings-strip) | `null` |
 
 ## Methods
 
 | | |
 |---|---|
 | `void` | [setup_managers](#method-setup-managers)( `p_resource_manager: ResourceManager, p_dialog_manager: DialogManager` ) |
+| `void` | [reload_if_changed](#method-reload-if-changed)() |
 | `void` | [mark_resource_modified](#method-mark-resource-modified)() |
 | `Resource` | [get_current_resource](#method-get-current-resource)() |
 | `void` | [refresh_files_list](#method-refresh-files-list)() |
@@ -35,6 +39,10 @@ Base resource editor - handles common functionality for all resource types
 ### show_info_dialog( title: String, message: String ) {#signal-show-info-dialog}
 
 ### show_error_dialog( message: String ) {#signal-show-error-dialog}
+
+### resource_saved( resource: Resource ) {#signal-resource-saved}
+
+The open resource was saved after a change (what else shows it can look again)
 
 ## Constants
 
@@ -61,6 +69,10 @@ Base resource editor - handles common functionality for all resource types
 
 *No description yet.*
 
+### bool form_only = false {#var-form-only}
+
+A form inside another editor: no list of files of its own, what it shows is chosen from outside (set before setup_managers)
+
 ### String resource_type = "" {#var-resource-type}
 
 *No description yet.*
@@ -73,9 +85,21 @@ Base resource editor - handles common functionality for all resource types
 
 *No description yet.*
 
+### ResourceHistory history = null {#var-history}
+
+Godot's undo for what this editor changes: null for an editor that has none. One that has sets it up with _enable_undo
+
+### WarningsStrip warnings_strip = null {#var-warnings-strip}
+
+The strip at the top of the form, made when there is first something to say
+
 ## Method descriptions
 
 ### void setup_managers( p_resource_manager: ResourceManager, p_dialog_manager: DialogManager ) {#method-setup-managers}
+
+*No description yet.*
+
+### void reload_if_changed() {#method-reload-if-changed}
 
 *No description yet.*
 

@@ -70,7 +70,7 @@ Unified interactable object class - uses InteractableDefinition + Interactions A
 | `void` | [cancel_use](#method-cancel-use)() |
 | `bool` | [is_locked](#method-is-locked)() |
 | `Interaction` | [get_interaction_by_type](#method-get-interaction-by-type)( `type_name: String` ) |
-| `bool` | [unlock_from_external](#method-unlock-from-external)() |
+| `bool` | [unlock_from_external](#method-unlock-from-external)( `by: Entity = null` ) |
 | `bool` | [play_animation](#method-play-animation)( `anim_name: String` ) |
 | `bool` | [has_animation](#method-has-animation)( `anim_name: String` ) |
 | `Array[String]` | [get_available_animations](#method-get-available-animations)() |
@@ -130,29 +130,43 @@ Unified interactable object class - uses InteractableDefinition + Interactions A
 
 ## Signals
 
-### object_interacted( object_id: int, entity: Entity ) {#signal-object-interacted}
+### used( object: InteractableObject, by: Entity ) {#signal-used}
 
-Signals
+Signals Somebody used the object. (All of these name the object first, then what, then who did it; null when nobody did: an event, a timer, the world)
+
+### opened( object: InteractableObject, by: Entity ) {#signal-opened}
+
+The door or the container was opened, or closed
+
+### closed( object: InteractableObject, by: Entity ) {#signal-closed}
+
+### switched( object: InteractableObject, state: int, by: Entity ) {#signal-switched}
+
+The switch or the light changed its state (SwitchInteraction.SwitchState)
+
+### trap_triggered( object: InteractableObject, target: Variant ) {#signal-trap-triggered}
+
+The trap fired at a target
 
 ### pointer_over_changed( target: Variant, over: bool ) {#signal-pointer-over-changed}
 
 Emitted when the pointer starts or stops being over this (its body or its nameplate): what the entity tooltip follows
 
-### object_locked( object_id: int ) {#signal-object-locked}
+### locked( object: InteractableObject, by: Entity ) {#signal-locked}
 
 Emitted when the object is locked.
 
-### object_unlocked( object_id: int ) {#signal-object-unlocked}
+### unlocked( object: InteractableObject, by: Entity ) {#signal-unlocked}
 
 Emitted when the object is unlocked.
 
-### object_damaged( damage_amount: int, damage_source: Variant ) {#signal-object-damaged}
+### damaged( object: InteractableObject, amount: float, source: Variant ) {#signal-damaged}
 
 Emitted when the object is damaged (an object with stats can be hit).
 
-### object_destroyed() {#signal-object-destroyed}
+### destroyed( object: InteractableObject, by: Variant ) {#signal-destroyed}
 
-Emitted when the object is destroyed.
+Emitted when the object is destroyed. `by` is the unit or the object whose hit did it, or null
 
 ### map_marker_changed( object: InteractableObject ) {#signal-map-marker-changed}
 
@@ -170,7 +184,7 @@ The use that took time ended: it was finished (true) or cancelled (false)
 
 Somebody tried to use the object and was refused (requirements, no room), with what they were told
 
-### object_health_changed( new_health: int ) {#signal-object-health-changed}
+### health_changed( new_health: float ) {#signal-health-changed}
 
 Emitted when the health of the object changes, with the new health.
 
@@ -380,7 +394,7 @@ Is the object locked?
 
 The interaction of this object when it is of the type asked for (the name of its class), else null
 
-### bool unlock_from_external() {#method-unlock-from-external}
+### bool unlock_from_external( by: Entity = null ) {#method-unlock-from-external}
 
 Unlocks the object without its key (a script, a switch). False when it was not locked.
 

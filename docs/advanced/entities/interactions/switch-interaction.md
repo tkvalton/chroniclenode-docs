@@ -55,20 +55,6 @@ Switch interaction - handles ON/OFF toggle with lock mechanics and audio feedbac
 | `void` | [load_state](#method-load-state)( `state: Dictionary` ) |
 | `void` | [cleanup](#method-cleanup)() |
 
-## Signals
-
-### switch_turned_on( entity: Entity ) {#signal-switch-turned-on}
-
-Emitted when the switch is turned on.
-
-### switch_turned_off( entity: Entity ) {#signal-switch-turned-off}
-
-Emitted when the switch is turned off.
-
-### switch_state_changed( new_state: SwitchState, entity: Entity ) {#signal-switch-state-changed}
-
-Emitted when the state of the switch changes: the new state and who changed it.
-
 ## Enumerations
 
 ### enum SwitchState {#enum-switchstate}

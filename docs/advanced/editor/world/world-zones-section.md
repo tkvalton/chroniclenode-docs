@@ -25,6 +25,8 @@ The **Zones** section of the Worlds editor: the named places of ONE world (Elder
 | `SpinBox` | [discovery_xp_spin](#var-discovery-xp-spin) |  |
 | `OptionButton` | [map_faction_option](#var-map-faction-option) |  |
 | `SpinBox` | [level_min_spin](#var-level-min-spin) |  |
+| `OptionButton` | [flight_ceiling_option](#var-flight-ceiling-option) |  |
+| `SpinBox` | [flight_ceiling_spin](#var-flight-ceiling-spin) |  |
 | `SpinBox` | [level_max_spin](#var-level-max-spin) |  |
 | `OptionButton` | [map_rule_option](#var-map-rule-option) |  |
 | `LineEdit` | [subtitle_edit](#var-subtitle-edit) |  |
@@ -124,6 +126,14 @@ Map discovery (M3): can the zone be discovered, and the experience for entering 
 The world map overlays (M6): the faction that holds the zone, its levels
 
 ### SpinBox level_min_spin {#var-level-min-spin}
+
+*No description yet.*
+
+### OptionButton flight_ceiling_option {#var-flight-ceiling-option}
+
+*No description yet.*
+
+### SpinBox flight_ceiling_spin {#var-flight-ceiling-spin}
 
 *No description yet.*
 

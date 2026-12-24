@@ -22,6 +22,8 @@ Changes threat: adds, reduces or clears the threat an entity has on hostile NPCs
 | | |
 |---|---|
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
+| `bool` | [holds_state](#method-holds-state)() |
+| `void` | [on_stack_reapply](#method-on-stack-reapply)( `effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int` ) |
 | `String` | [get_effect_description](#method-get-effect-description)() |
 | `String` | [get_editor_description](#method-get-editor-description)() |
 | `bool` | [is_one_off_application](#method-is-one-off-application)() |
@@ -85,6 +87,14 @@ REDIRECT: the share of the threat that goes to the other party, in percent (100 
 ### void specific_effect_logic( effect_instance: EffectInstance ) {#method-specific-effect-logic}
 
 What the effect does to its target when it is applied.
+
+### bool holds_state() {#method-holds-state}
+
+A redirection lasts (another application fills its uses up again, a tick does not). The other modes change the threat each time
+
+### void on_stack_reapply( effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int ) {#method-on-stack-reapply}
+
+Virtual method for custom stack reapply logic, called by `stacks_changed`: when an existing effect gains stacks (reapply_on_stack is on) and when stacks leave (override in child classes if needed) *(from [Effect](/advanced/abilities-and-effects/effects-base/effect))*
 
 ### String get_effect_description() {#method-get-effect-description}
 

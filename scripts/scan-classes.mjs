@@ -176,6 +176,7 @@ const SYSTEMS = {
         dirs: [
           ['runtime_classes/world/world_container.gd', false],
           ['runtime_classes/world/world_scene.gd', false],
+          ['runtime_classes/world/world_events.gd', false],
           ['runtime_classes/world/object_registery.gd', false],
           ['runtime_classes/world/trigger_area.gd', false],
           ['runtime_classes/world/spawner.gd', false],
@@ -310,6 +311,10 @@ const SYSTEMS = {
           ['runtime_classes/player/party_manager.gd', false],
           ['runtime_classes/player/party_bags.gd', false],
           ['runtime_classes/entity/components/movement_looks.gd', false],
+          ['runtime_classes/entity/flight_control.gd', false],
+          ['runtime_classes/entity/fall_damage.gd', false],
+          ['runtime_classes/entity/vehicle_wheels.gd', false],
+          ['runtime_classes/entity/vehicle_body.gd', false],
           ['runtime_classes/player/action_bar_slot_data.gd', false],
           ['runtime_classes/player/formation_system.gd', false],
         ],

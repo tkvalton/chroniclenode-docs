@@ -94,6 +94,7 @@ Not managers, but used the same way from anywhere: the [`Database`](/advanced/da
 | [SaveSections](/advanced/managers/utilities/save-sections) | Saving your own systems (save plan D19): register a section with a save and a load function, and it goes into every save and comes back with every load, in the part of the save it belongs to. |
 | [SaveValues](/advanced/managers/utilities/save-values) | Keeps values what they are through a save file. |
 | [SceneStateReader](/advanced/managers/utilities/scene-state-reader) | Reads the nodes of a PackedScene from its saved state, without making the nodes. |
+| [SourcedValue](/advanced/managers/utilities/sourced-value) | One value of something (its faction, its gravity, a switch) that several sources change at the same time. |
 | [SpeechAudio](/advanced/managers/utilities/speech-audio) | The one way to speak a sound: a voice line of a conversation, a Speak interaction, a quest, a Say line, the Play Voice Line event action. |
 | [SpeechDelivery](/advanced/managers/utilities/speech-delivery) | Delivers a line (SpeechLine) or an emote of the library (EmoteDefinition): the speaker plays the animation and the sound, and the players who are in the audience read the line in the chat. |
 | [SpeechLanguage](/advanced/managers/utilities/speech-language) | The languages of the game world (Common, Orcish, Elvish): a language is a **proficiency** with levels, so the understanding of it grows. |

@@ -11,6 +11,7 @@ Mounts Editor: the mounts and vehicles of the game (Entities &gt; Mounts). A mou
 | | | |
 |---|---|---|
 | `MountDefinition` | [current_mount](#var-current-mount) |  |
+| `CheckBox` | [energy_check_box](#var-energy-check-box) |  |
 
 ## Methods
 
@@ -21,6 +22,10 @@ Mounts Editor: the mounts and vehicles of the game (Entities &gt; Mounts). A mou
 ## Variable descriptions
 
 ### MountDefinition current_mount {#var-current-mount}
+
+*No description yet.*
+
+### CheckBox energy_check_box {#var-energy-check-box}
 
 *No description yet.*
 

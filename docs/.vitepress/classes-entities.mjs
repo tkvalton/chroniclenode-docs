@@ -197,6 +197,16 @@ export const groups = [
         "file": "data_classes/mount/seat_ai/driver_seat_ai.gd"
       },
       {
+        "name": "GroundDriveLogic",
+        "base": "DriveLogic",
+        "file": "data_classes/mount/ground_drive_logic.gd"
+      },
+      {
+        "name": "HorseDriveLogic",
+        "base": "GroundDriveLogic",
+        "file": "data_classes/mount/drive_logic/horse_drive_logic.gd"
+      },
+      {
         "name": "MountClasses",
         "base": "RefCounted",
         "file": "data_classes/mount/mount_classes.gd"
@@ -245,6 +255,11 @@ export const groups = [
         "name": "WalkDriveLogic",
         "base": "DriveLogic",
         "file": "data_classes/mount/drive_logic/walk_drive_logic.gd"
+      },
+      {
+        "name": "WheeledDriveLogic",
+        "base": "GroundDriveLogic",
+        "file": "data_classes/mount/drive_logic/wheeled_drive_logic.gd"
       }
     ]
   },
@@ -281,6 +296,16 @@ export const groups = [
         "name": "EntityTemplates",
         "base": "RefCounted",
         "file": "runtime_classes/entity/entity_templates.gd"
+      },
+      {
+        "name": "FallDamage",
+        "base": "RefCounted",
+        "file": "runtime_classes/entity/fall_damage.gd"
+      },
+      {
+        "name": "FlightControl",
+        "base": "RefCounted",
+        "file": "runtime_classes/entity/flight_control.gd"
       },
       {
         "name": "FormationSystem",
@@ -346,6 +371,16 @@ export const groups = [
         "name": "Player",
         "base": "Entity",
         "file": "runtime_classes/entity/player.gd"
+      },
+      {
+        "name": "VehicleBody",
+        "base": "AnimatableBody3D",
+        "file": "runtime_classes/entity/vehicle_body.gd"
+      },
+      {
+        "name": "VehicleWheels",
+        "base": "Node",
+        "file": "runtime_classes/entity/vehicle_wheels.gd"
       }
     ]
   }

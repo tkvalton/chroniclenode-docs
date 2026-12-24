@@ -4,7 +4,7 @@
 
 **Inherits:** [BehaviorTask](/advanced/behaviors/tasks/behavior-task) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-Simple PerformAnimationTask using AnimationSelection resources
+The NPC plays a social animation (an emote, an action, a random one) and the task is over when it has played. A clip that loops, or an action with a loop, goes on for the *Task Duration* (its start and end included), else for *Loop Count* rounds, else for one round. A fight ends the pose; it is played again after the fight. An animation the NPC does not have fails the task after a moment.
 
 ## Properties
 
@@ -33,6 +33,10 @@ Simple PerformAnimationTask using AnimationSelection resources
 | `void` | [execute_task_interrupt](#method-execute-task-interrupt)() |
 | `void` | [execute_task_fail](#method-execute-task-fail)() |
 
+## Constants
+
+- `float` **MISSING_SECONDS** = `1.0` - How long the task of a missing animation lasts: a schedule that has nothing else does not start it again every frame
+
 ## Property descriptions
 
 *Animation*
@@ -43,7 +47,7 @@ The animation selection to play
 
 ### int loop_count = 0 {#prop-loop-count}
 
-Whether to loop the animation (0 = play once, &gt;0 = loop count)
+How many times it plays (0 = once). With a *Task Duration*, a clip that loops goes on for that time instead
 
 *Positioning*
 

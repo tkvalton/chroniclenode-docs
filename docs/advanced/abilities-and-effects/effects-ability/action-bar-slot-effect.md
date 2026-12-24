@@ -23,6 +23,10 @@ While it lasts, puts an ability on a slot of the action bar of the target, or em
 | `String` | [get_effect_description](#method-get-effect-description)() |
 | `String` | [get_editor_description](#method-get-editor-description)() |
 
+## Constants
+
+- `StringName` **GRANTERS** = `&"action_bar_granters"` - On an ability that an effect of this kind gave: how many of them hold it
+
 ## Property descriptions
 
 *Action Bar Slot*

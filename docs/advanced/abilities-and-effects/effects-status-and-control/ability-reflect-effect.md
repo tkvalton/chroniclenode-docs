@@ -25,6 +25,8 @@ It is an interception, not a reaction: when an ability is about to apply its eff
 | | |
 |---|---|
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
+| `bool` | [holds_state](#method-holds-state)() |
+| `void` | [on_stack_reapply](#method-on-stack-reapply)( `effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int` ) |
 | `bool` | [try_reflect](#method-try-reflect)( `effect_instance: EffectInstance, ability: AbilityInstance` ) |
 | `bool` | [roll_reflect](#method-roll-reflect)( `effect_instance: EffectInstance` ) |
 | `String` | [get_effect_description](#method-get-effect-description)() |
@@ -59,6 +61,14 @@ Reflect only abilities cast by hostile entities (a friendly heal is not sent bac
 ### void specific_effect_logic( effect_instance: EffectInstance ) {#method-specific-effect-logic}
 
 What the effect does to its target when it is applied.
+
+### bool holds_state() {#method-holds-state}
+
+It holds something for as long as it lasts: a tick or a new stack does not put it on again
+
+### void on_stack_reapply( effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int ) {#method-on-stack-reapply}
+
+Another application gives it all its charges again
 
 ### bool try_reflect( effect_instance: EffectInstance, ability: AbilityInstance ) {#method-try-reflect}
 

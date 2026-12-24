@@ -31,6 +31,10 @@ Add one with `Entity.add_movement_claim` and take it away with `Entity.remove_mo
 | `FlightLogic` | [logic](#var-logic) | `null` |
 | `bool` | [use_air_animations](#var-use-air-animations) | `true` |
 | `String` | [animation_override](#var-animation-override) | `""` |
+| `int` | [no_fly](#var-no-fly) | `0` |
+| `float` | [hover_height](#var-hover-height) | `0.0` |
+| `bool` | [uses_energy](#var-uses-energy) | `true` |
+| `float` | [ground_speed_multiplier](#var-ground-speed-multiplier) | `1.0` |
 | `int` | [priority](#var-priority) | `0` |
 
 ## Enumerations
@@ -120,6 +124,22 @@ Play the flying animations while this claim decides (they fall back to the swimm
 ### String animation_override = "" {#var-animation-override}
 
 The name of one animation that plays instead of all the swimming or flying ones while this claim decides (a floating pose). Empty = none
+
+### int no_fly = 0 {#var-no-fly}
+
+Whether an entity with this claim may fly (a movement volume where nobody may): a MovementVolume.NoFly
+
+### float hover_height = 0.0 {#var-hover-height}
+
+A creature that flies by this claim stays this high above the ground, and above who it follows, when nobody steers it. 0 = where its orders take it
+
+### bool uses_energy = true {#var-uses-energy}
+
+Does a flight by this claim use up energy (Gameplay Config &gt; Flying)?
+
+### float ground_speed_multiplier = 1.0 {#var-ground-speed-multiplier}
+
+What the claim does to the speed of an entity that flies by it while it is on the ground because its flight is stopped (see FlightControl)
 
 ### int priority = 0 {#var-priority}
 

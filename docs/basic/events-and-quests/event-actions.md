@@ -99,7 +99,7 @@ Open, close, lock, unlock, switch, repair, break or spawn doors, chests, switche
 | [**Clear Container**](/advanced/events-and-quests/actions-interactable-objects/clear-container-action) (`ClearContainerAction`) | Empty all items and currency from a container |
 | [**Control Door**](/advanced/events-and-quests/actions-interactable-objects/control-door-action) (`ControlDoorAction`) | Open or close a door |
 | [**Damage Interactable**](/advanced/events-and-quests/actions-interactable-objects/damage-interactable-action) (`DamageInteractableAction`) | Deal damage to a destructible object |
-| [**Destroy Interactable**](/advanced/events-and-quests/actions-interactable-objects/destroy-interactable-action) (`DestroyInteractableAction`) | Instantly destroy a destructible object |
+| [**Destroy Interactable**](/advanced/events-and-quests/actions-interactable-objects/destroy-interactable-action) (`DestroyInteractableAction`) | Instantly destroy an object, also one without health |
 | [**Repair Interactable**](/advanced/events-and-quests/actions-interactable-objects/repair-interactable-action) (`RepairInteractableAction`) | Repair/heal a destructible object |
 | [**Force Teleport Entity**](/advanced/events-and-quests/actions-interactable-objects/force-teleport-entity-action) (`ForceTeleportEntityAction`) | Force an entity to teleport through a rabbit hole programmatically |
 | [**Grant Effect To Interactable**](/advanced/events-and-quests/actions-interactable-objects/grant-effect-to-interactable-action) (`GrantEffectToInteractableAction`) | Grant an effect to a specific interactable object |

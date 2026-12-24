@@ -40,6 +40,7 @@ The Effect class also manages its lifecycle, including initialization, applicati
 | `OnExpire` | [stack_on_expire](#prop-stack-on-expire) | `OnExpire.LOSE_ALL_STACKS` |
 | `bool` | [applies_aura](#prop-applies-aura) | `false` |
 | `AuraType` | [aura_classification](#prop-aura-classification) |  |
+| `bool` | [dispellable_from_gear](#prop-dispellable-from-gear) | `false` |
 | `Array[int]` | [groups](#prop-groups) | `[]` |
 | `Array[Requirement]` | [requirements](#prop-requirements) | `[]` |
 | `int` | [max_uses](#prop-max-uses) | `0` |
@@ -62,8 +63,17 @@ The Effect class also manages its lifecycle, including initialization, applicati
 | `bool` | [uses_local_time](#method-uses-local-time)() |
 | `bool` | [lives_in_world](#method-lives-in-world)() |
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `_effect_instance: EffectInstance` ) |
+| `void` | [apply](#method-apply)( `effect_instance: EffectInstance` ) |
+| `void` | [tick](#method-tick)( `effect_instance: EffectInstance` ) |
+| `void` | [stacks_changed](#method-stacks-changed)( `effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int` ) |
+| `bool` | [holds_state](#method-holds-state)() |
+| `int` | [get_shares](#method-get-shares)( `effect_instance: EffectInstance` ) |
+| `int` | [count_shares](#method-count-shares)( `effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int` ) |
 | `bool` | [is_permanent](#method-is-permanent)() |
 | `void` | [restore_after_load](#method-restore-after-load)( `effect_instance: EffectInstance` ) |
+| `Dictionary` | [get_save_state](#method-get-save-state)( `_effect_instance: EffectInstance` ) |
+| `Dictionary` | [leave_world](#method-leave-world)( `_effect_instance: EffectInstance` ) |
+| `void` | [enter_world](#method-enter-world)( `_effect_instance: EffectInstance, _kept: Dictionary` ) |
 | `bool` | [is_one_off_application](#method-is-one-off-application)() |
 | `bool` | [ends_on_load](#method-ends-on-load)() |
 | `void` | [on_stack_reapply](#method-on-stack-reapply)( `_effect_instance: EffectInstance, _old_stack_count: int, _new_stack_count: int` ) |
@@ -185,7 +195,7 @@ Effect duration resets on new stack gain
 
 ### bool reapply_on_stack = false {#prop-reapply-on-stack}
 
-Re-execute effect logic when stacks are added. Use for instant damage/healing/projectiles. Stat modifiers need custom on_stack_reapply() logic.
+A new stack, or another application at full stacks, does something. An effect that does something each time (damage, a heal, a projectile) does it again. One that holds something (a stat, a lock, a ward) gives one share per stack where that makes sense, or fills up again; it is never put on twice. See `stacks_changed`
 
 ### int stack_amount = 1 {#prop-stack-amount}
 
@@ -212,6 +222,10 @@ Show this effect on the interface as a buff or debuff (buff and debuff bars, nam
 ### AuraType aura_classification {#prop-aura-classification}
 
 Whether it is shown as a buff or a debuff
+
+### bool dispellable_from_gear = false {#prop-dispellable-from-gear}
+
+A dispel (Clear effect) and the Remove All Effects actions leave what worn gear, a set bonus, a gem or an enchant keeps on its wearer. Tick this to let them take this effect off also then: it stays off until the item is put on again
 
 *Groups &amp; Requirements*
 
@@ -287,6 +301,30 @@ Does the effect have a place of its own in the world, instead of a character or 
 
 Applies the specific logic for this effect (should be overridden in child classes)
 
+### void apply( effect_instance: EffectInstance ) {#method-apply}
+
+The effect starts
+
+### void tick( effect_instance: EffectInstance ) {#method-tick}
+
+One tick of a ticking effect. The default does again what the start did, but nothing for an effect that holds something
+
+### void stacks_changed( effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int ) {#method-stacks-changed}
+
+The stacks changed from `old_stack_count` to `new_stack_count`: a new stack or, with the same number twice, another application at full stacks (both only with Reapply On Stack), or stacks that left (fewer than before). The default calls `on_stack_reapply` and then, unless stacks left or the effect holds something, does again what the start did
+
+### bool holds_state() {#method-holds-state}
+
+Does the effect hold something from its start to its end (a bonus, a lock, a ward), instead of doing something each time? Then a tick or a new stack does not start it again
+
+### int get_shares( effect_instance: EffectInstance ) {#method-get-shares}
+
+How many shares of itself an effect that gives one per stack carries now (kept in `applied_stacks`, so a load gives them back). It starts with one
+
+### int count_shares( effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int ) {#method-count-shares}
+
+Counts the shares after the stacks changed (only an effect that reapplies on stack gives more than one). Returns how many came or went
+
 ### bool is_permanent() {#method-is-permanent}
 
 Does it last until something takes it off (no end of its own)? Then a passive, a type or gear that gives it has to give it again after a load or a death
@@ -294,6 +332,18 @@ Does it last until something takes it off (no end of its own)? Then a passive, a
 ### void restore_after_load( effect_instance: EffectInstance ) {#method-restore-after-load}
 
 What a loaded effect does instead of `specific_effect_logic` when it starts again after a load. The default applies the effect again in full (right for everything that is a lasting state: a stat modifier, a status, a ward, a lock). Effects that did something once when they were first applied (a hit, a heal, a launch, a summon) return true from `is_one_off_application` and do nothing: only what lasts (their ticks, their duration) comes back. An effect that ticks never gains or loses a tick by a load: its ticks go on where they were, and when it applies itself here, that is its next tick (EffectInstance.from_save_data)
+
+### Dictionary get_save_state( _effect_instance: EffectInstance ) {#method-get-save-state}
+
+What a save keeps of what the effect made and nobody else saves (a summoned pet): numbers, text, lists and dictionaries with text as keys, &#123;&#125; for nothing. `restore_after_load` finds it in `effect_instance.saved_state`
+
+### Dictionary leave_world( _effect_instance: EffectInstance ) {#method-leave-world}
+
+The party leaves the world and this effect of one of them runs on: what it made in that world goes with it. Return what `enter_world` needs to make it again in the next one (&#123;&#125; for nothing)
+
+### void enter_world( _effect_instance: EffectInstance, _kept: Dictionary ) {#method-enter-world}
+
+The party is in the next world: make again what `leave_world` kept
 
 ### bool is_one_off_application() {#method-is-one-off-application}
 
@@ -305,7 +355,7 @@ True for effects that are over when a save is loaded (a move that was under way 
 
 ### void on_stack_reapply( _effect_instance: EffectInstance, _old_stack_count: int, _new_stack_count: int ) {#method-on-stack-reapply}
 
-Virtual method for custom stack reapply logic Called when an existing effect gains additional stacks and reapply_on_stack is true (override in child classes if needed)
+Virtual method for custom stack reapply logic, called by `stacks_changed`: when an existing effect gains stacks (reapply_on_stack is on) and when stacks leave (override in child classes if needed)
 
 ### void on_apply_finished( effect_instance: EffectInstance ) {#method-on-apply-finished}
 

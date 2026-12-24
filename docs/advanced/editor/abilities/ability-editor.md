@@ -14,6 +14,11 @@ Ability Editor for managing ability resources - refactored to use ResourceEditor
 | `TargetStrategyDynamicPanel` | [target_strategy_editor](#var-target-strategy-editor) |  |
 | `AbilityDefinition` | [current_ability](#var-current-ability) |  |
 | `PopupMenu` | [requirements_context_menu](#var-requirements-context-menu) |  |
+| `HSplitContainer` | [page](#var-page) |  |
+| `AbilityOutline` | [outline](#var-outline) |  |
+| `AbilityEffectForm` | [effect_form](#var-effect-form) |  |
+| `AbilityBranchForm` | [branch_form](#var-branch-form) |  |
+| `AbilityStepForm` | [step_form](#var-step-form) |  |
 
 ## Methods
 
@@ -53,6 +58,26 @@ Ability Editor for managing ability resources - refactored to use ResourceEditor
 *No description yet.*
 
 ### PopupMenu requirements_context_menu {#var-requirements-context-menu}
+
+*No description yet.*
+
+### HSplitContainer page {#var-page}
+
+The file list, then the page: in the middle the outline of the ability, on the right the form of what is selected in it (sections of the ability, a step or tier, or an effect)
+
+### AbilityOutline outline {#var-outline}
+
+*No description yet.*
+
+### AbilityEffectForm effect_form {#var-effect-form}
+
+*No description yet.*
+
+### AbilityBranchForm branch_form {#var-branch-form}
+
+*No description yet.*
+
+### AbilityStepForm step_form {#var-step-form}
 
 *No description yet.*
 

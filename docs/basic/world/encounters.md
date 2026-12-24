@@ -64,7 +64,7 @@ A **reaction** is a group-level "when this happens, do this". The list is in the
 | **Conditions** | All must be true for it to happen | none |
 | **Actions** | What it does, each with a priority, a [cooldown](/basic/keywords#cooldown) and conditions of its own | none |
 
-**Trigger events:** a member takes damage, a member deals damage, a member dies, an enemy dies, anyone dies, a member gains or loses an effect, a member uses an ability, an enemy gains or loses an effect, an enemy uses an ability, time passes (every N seconds in combat), the group's combined health falls below a percentage. An **enemy** is anyone in the fight who is no member of the group and no friend of one.
+**Trigger events:** a member takes damage, a member deals damage (a dodged or immune hit does not count), a member dies, an enemy dies, anyone dies, a member gains or loses an effect, a member uses an ability, an enemy gains or loses an effect, an enemy uses an ability, time passes (every N seconds in combat), the group's combined health falls below a percentage. An **enemy** is anyone in the fight who is no member of the group and no friend of one.
 
 ### Actions
 

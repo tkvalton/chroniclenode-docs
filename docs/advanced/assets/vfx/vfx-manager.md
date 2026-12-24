@@ -126,7 +126,7 @@ Stop all material effects on a specific entity
 
 ### void let_go_of_the_dead( entity: Entity ) {#method-let-go-of-the-dead}
 
-An entity that is only shown here died (Entity.show_death, which does not emit entity_died): its loops stop, its one-shots stay where they are and its materials come off, as at any death
+An entity that is only shown here died (Entity.show_death, which does not emit died): its loops stop, its one-shots stay where they are and its materials come off, as at any death
 
 ### void stop_material_effect( material_effect: VFXMaterial ) {#method-stop-material-effect}
 

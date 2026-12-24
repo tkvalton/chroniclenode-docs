@@ -50,6 +50,8 @@ Pure data storage for world information Contains only world metadata, spawn poin
 | `float` | [ground_melt_seconds](#prop-ground-melt-seconds) | `300.0` |
 | `Color` | [ground_tint](#prop-ground-tint) | `Color(1.0, 0.75, 0.45)` |
 | `float` | [ground_tint_strength](#prop-ground-tint-strength) | `0.0` |
+| `FlightCeiling` | [flight_ceiling](#prop-flight-ceiling) | `FlightCeiling.NONE` |
+| `float` | [flight_ceiling_height](#prop-flight-ceiling-height) | `100.0` |
 | `TimeConfig` | [time_override](#prop-time-override) |  |
 | `SunConfig` | [sun_override](#prop-sun-override) |  |
 | `SkyConfig` | [sky_override](#prop-sky-override) |  |
@@ -118,6 +120,14 @@ Does this world follow the project's map discovery (Gameplay Config &gt; Map Dis
 - **AS_PROJECT** = `0`
 - **ON** = `1`
 - **OFF** = `2`
+
+### enum FlightCeiling {#enum-flightceiling}
+
+How the ceiling of a flight is measured: there is none, it follows the ground (over a mountain it is higher), or it is one height of the world
+
+- **NONE** = `0`
+- **ABOVE_GROUND** = `1`
+- **WORLD_HEIGHT** = `2`
 
 ## Property descriptions
 
@@ -286,6 +296,16 @@ A colour the ground is tinted with in this world (autumn orange, a withered grey
 ### float ground_tint_strength = 0.0 {#prop-ground-tint-strength}
 
 How much of the tint shows (0 = none: the ground is as painted)
+
+*Flying*
+
+### FlightCeiling flight_ceiling = FlightCeiling.NONE {#prop-flight-ceiling}
+
+How high anyone can fly in this world (a Flight effect, a flying mount). It is no wall: the way up slows down below it, and who is above it sinks to it. A zone can have its own
+
+### float flight_ceiling_height = 100.0 {#prop-flight-ceiling-height}
+
+The ceiling: metres above the ground, or the height in the world (y)
 
 *Environment Overrides*
 

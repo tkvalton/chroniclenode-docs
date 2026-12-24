@@ -110,7 +110,8 @@ The editor needs to know what an interface scene holds (to check the root class 
 | [CompassUI](/advanced/user-interface/hud/compass-ui) | The compass bar (World map M4): a bar at the top of the screen that turns with the camera, with the directions (N, NE, E ...), the followed target with its distance (on the edge of the bar when it is behind), the player's waypoints and the markers near the player. |
 | [DamageMeterUI](/advanced/user-interface/hud/damage-meter-ui) | This class manages the display of detailed combat statistics, including damage and healing done by each entity. |
 | [DamaterBarUI](/advanced/user-interface/hud/damater-bar-ui) | This class represents a details bar in the UI, typically used to display entity-specific information such as damage or healing amounts. |
-| [ExperienceBar](/advanced/user-interface/hud/experience-bar) | The experience bar of the action bar: a progress bar and a label that follow the experience of its player (`entity_xp_changed`). |
+| [ExperienceBar](/advanced/user-interface/hud/experience-bar) | The experience bar of the action bar: a progress bar and a label that follow the experience of its player (`experience_changed`). |
+| [FlightEnergyBarUI](/advanced/user-interface/hud/flight-energy-bar-ui) | The energy the player has for flying (Gameplay Config &gt; Flying): its own, or the one of the mount it flies on. |
 | [HUDUIElement](/advanced/user-interface/hud/hudui-element) | Parent class for all HUD UI elements contains useful exports for ui scaling options. |
 | [MailMarkUI](/advanced/user-interface/hud/mail-mark-ui) | The mark of unread letters on the HUD: a mailbox with the number of them, hidden when there are none. |
 | [MiniMap](/advanced/user-interface/hud/mini-map) | MinimapCamera is a specialized camera used for rendering a top-down view of the game world, typically displayed as a minimap in the user interface. |

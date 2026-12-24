@@ -595,6 +595,11 @@ export const groups = [
         "file": "runtime_classes/world/world_container.gd"
       },
       {
+        "name": "WorldEvents",
+        "base": "RefCounted",
+        "file": "runtime_classes/world/world_events.gd"
+      },
+      {
         "name": "WorldMapLayers",
         "base": "RefCounted",
         "file": "runtime_classes/world/world_map_layers.gd"

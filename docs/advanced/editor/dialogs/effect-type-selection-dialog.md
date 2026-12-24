@@ -14,6 +14,7 @@ Dialog for selecting effect types with category filtering and search
 | `String` | [selected_category](#var-selected-category) | `""` |
 | `String` | [selected_effect_type](#var-selected-effect-type) | `""` |
 | `String` | [display_name](#var-display-name) | `""` |
+| `String` | [suggested_owner](#var-suggested-owner) | `""` |
 | `Array` | [categories](#var-categories) | `[]` |
 | `Dictionary` | [all_effect_types](#var-all-effect-types) | `{}  # category -> Array[String]` |
 | `Array[String]` | [filtered_effect_types](#var-filtered-effect-types) | `[]` |
@@ -23,9 +24,11 @@ Dialog for selecting effect types with category filtering and search
 | | |
 |---|---|
 | `void` | [show_for_creation](#method-show-for-creation)() |
+| `void` | [show_for_new](#method-show-for-new)( `owner_name: String` ) |
 | `void` | [show_for_type_change](#method-show-for-type-change)() |
 | `void` | [set_selected_type](#method-set-selected-type)( `effect_type: String` ) |
 | `String` | [get_effect_name](#method-get-effect-name)() |
+| `String` | [suggested_name](#method-suggested-name)( `effect_type: String` ) |
 | `String` | [get_selected_effect_type](#method-get-selected-effect-type)() |
 | `String` | [get_selected_category](#method-get-selected-category)() |
 
@@ -51,6 +54,10 @@ Dialog for selecting effect types with category filtering and search
 
 *No description yet.*
 
+### String suggested_owner = "" {#var-suggested-owner}
+
+New Effect...: what the effect is for. Its name is "&lt;that&gt; &lt;type&gt;" unless one is typed
+
 ### Array categories = [] {#var-categories}
 
 *No description yet.*
@@ -69,6 +76,10 @@ Dialog for selecting effect types with category filtering and search
 
 *No description yet.*
 
+### void show_for_new( owner_name: String ) {#method-show-for-new}
+
+New Effect...: the name is filled in from `owner_name` and the type, and the search field has the focus: a double click on a type makes the effect
+
 ### void show_for_type_change() {#method-show-for-type-change}
 
 *No description yet.*
@@ -80,6 +91,10 @@ Dialog for selecting effect types with category filtering and search
 ### String get_effect_name() {#method-get-effect-name}
 
 *No description yet.*
+
+### String suggested_name( effect_type: String ) {#method-suggested-name}
+
+"Fireball Damage" for a damage effect of Fireball
 
 ### String get_selected_effect_type() {#method-get-selected-effect-type}
 

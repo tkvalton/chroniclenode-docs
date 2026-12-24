@@ -37,7 +37,7 @@ EnvironmentalEffects serves as a universal originator for world effects spawned 
 
 ## Signals
 
-### entity_dealt_damage( effect_instance: EffectInstance, target: Variant ) {#signal-entity-dealt-damage}
+### attack_made( effect_instance: EffectInstance, target: Variant ) {#signal-attack-made}
 
 Combat signals for effect system compatibility
 

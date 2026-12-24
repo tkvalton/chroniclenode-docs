@@ -18,6 +18,7 @@ The steering is a DriveLogic and each seat is a Seat; both are classes that you 
 | `Movement` | [movement](#prop-movement) | `Movement.GROUND` |
 | `float` | [speed_multiplier](#prop-speed-multiplier) | `1.5` |
 | `float` | [vertical_speed](#prop-vertical-speed) | `4.0` |
+| `bool` | [uses_flight_energy](#prop-uses-flight-energy) | `true` |
 | `DriveLogic` | [drive_logic](#prop-drive-logic) | `null` |
 | `Array[Seat]` | [seats](#prop-seats) | `[]` |
 | `bool` | [dismount_on_damage](#prop-dismount-on-damage) | `false` |
@@ -64,6 +65,10 @@ The speed compared with normal: the speed of the rider (Mount effect) or of the 
 ### float vertical_speed = 4.0 {#prop-vertical-speed}
 
 How fast the mount goes up and down when it swims or flies (units per second)
+
+### bool uses_flight_energy = true {#prop-uses-flight-energy}
+
+Does flying on this mount use up its energy? Only when the Gameplay Config has flight energy (Flying &gt; Flight energy users)
 
 ### DriveLogic drive_logic = null {#prop-drive-logic}
 

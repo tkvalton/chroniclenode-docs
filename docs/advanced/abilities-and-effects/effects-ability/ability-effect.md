@@ -18,6 +18,7 @@ AbilityEffect adds or removes abilities from the target entity's ability contain
 | | |
 |---|---|
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
+| `bool` | [holds_state](#method-holds-state)() |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
 | `String` | [get_effect_description](#method-get-effect-description)() |
 | `bool` | [can_modify_ability](#method-can-modify-ability)( `target_entity: Entity` ) |
@@ -49,6 +50,10 @@ ID of the ability to add/remove (uses DatabaseAbilities)
 ### void specific_effect_logic( effect_instance: EffectInstance ) {#method-specific-effect-logic}
 
 Applies the specific logic for this effect, adding or removing abilities
+
+### bool holds_state() {#method-holds-state}
+
+It holds something for as long as it lasts: a tick or a new stack does not put it on again
 
 ### void on_apply_finished( effect_instance: EffectInstance ) {#method-on-apply-finished}
 

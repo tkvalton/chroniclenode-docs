@@ -29,6 +29,8 @@ Runtime instance of an ability that references an AbilityDefinition for configur
 | `Timer` | [application_delay_timer](#var-application-delay-timer) | `null` |
 | `Variant` | [delayed_application_target](#var-delayed-application-target) | `null` |
 | `bool` | [effects_pending](#var-effects-pending) | `false` |
+| `AbilityRun` | [step_run](#var-step-run) | `null` |
+| `GameHost.SystemHub` | [game_hub](#var-game-hub) |  |
 | `Dictionary` | [last_cost_paid](#var-last-cost-paid) | `{}` |
 | `float` | [use_charge_fraction](#var-use-charge-fraction) | `1.0` |
 | `Dictionary` | [last_ammo_paid](#var-last-ammo-paid) | `{}` |
@@ -45,6 +47,7 @@ Runtime instance of an ability that references an AbilityDefinition for configur
 | `PropertyModifierSet` | [modifiers](#var-modifiers) | `PropertyModifierSet.new()` |
 | `int` | [trained_rank](#var-trained-rank) | `1` |
 | `int` | [rewarded_ranks](#var-rewarded-ranks) | `0` |
+| `AbilityDefinition` | [unmorphed_definition](#var-unmorphed-definition) | `null` |
 
 ## Methods
 
@@ -78,6 +81,7 @@ Runtime instance of an ability that references an AbilityDefinition for configur
 | `void` | [clear_all_runtime_overrides](#method-clear-all-runtime-overrides)() |
 | `AbilityUseAttemptResult` | [use_ability](#method-use-ability)( `target: Variant = null, from_action: bool = false, aim: Vector3 = Vector3.ZERO` ) |
 | `AbilityUseAttemptResult` | [use_ability_as](#method-use-ability-as)( `lent_user: Entity, target: Variant = null, from_action: bool = false, aim: Vector3 = Vector3.ZERO` ) |
+| `void` | [stop_use](#method-stop-use)() |
 | `bool` | [is_use_running](#method-is-use-running)() |
 | `void` | [apply_ability_effects](#method-apply-ability-effects)( `target: Variant` ) |
 | `CastRecord` | [new_cast_record](#method-new-cast-record)() |
@@ -95,7 +99,10 @@ Runtime instance of an ability that references an AbilityDefinition for configur
 | `bool` | [remove_effect_by_id](#method-remove-effect-by-id)( `effect_id: int` ) |
 | `bool` | [restore_effect_by_id](#method-restore-effect-by-id)( `effect_id: int` ) |
 | `void` | [reset_to_definition_effects](#method-reset-to-definition-effects)() |
+| `bool` | [is_effect_removed](#method-is-effect-removed)( `effect: Effect` ) |
+| `bool` | [is_running_steps](#method-is-running-steps)() |
 | `bool` | [has_effect_modifications](#method-has-effect-modifications)() |
+| `int` | [get_own_definition_id](#method-get-own-definition-id)() |
 | `AbilityDefinition` | [swap_definition](#method-swap-definition)( `new_definition: AbilityDefinition` ) |
 | `String` | [get_display_name](#method-get-display-name)() |
 | `String` | [get_description](#method-get-description)() |
@@ -317,6 +324,14 @@ Target stored for delayed application
 
 True from the end of the use strategy until the delayed effects have been applied: the ability cannot be used again meanwhile
 
+### AbilityRun step_run = null {#var-step-run}
+
+The run of the ability's steps while it runs (AbilityRun): the ability is busy until it ends. Not saved
+
+### GameHost.SystemHub game_hub {#var-game-hub}
+
+The hub of the game systems
+
 ### Dictionary last_cost_paid =  {#var-last-cost-paid}
 
 What the last use paid, for a refund: &#123;"pool_id": int, "amount": float&#125;
@@ -380,6 +395,10 @@ The rank the ability was trained to (1 = the first rank). The rank that counts i
 ### int rewarded_ranks = 0 {#var-rewarded-ranks}
 
 The part of trained_rank that rewards give again on every load (the ranks of a skill tree node: the tree applies its rewards again after a load). A save keeps trained_rank minus this, so a rank is never counted twice
+
+### AbilityDefinition unmorphed_definition = null {#var-unmorphed-definition}
+
+What the ability is when nothing morphs it (null = it is not morphed). A save writes down this one: the effect morphs it again after the load
 
 ## Method descriptions
 
@@ -495,6 +514,10 @@ Execute the ability with optional target and action flag
 
 Uses the ability for a user it is lent to (an item's ability: whoever uses the item, ItemInstance). The use keeps that user to its end (a cast, a channel, a delay before the effects), then the ability has its own user again (an item's has none). While a use of another user runs it is BUSY
 
+### void stop_use() {#method-stop-use}
+
+Ends what is running of the ability because what gave it is gone (its item came off, the ability is forgotten): a toggle that is on is switched off, a cast or a channel is cancelled, as the player would
+
 ### bool is_use_running() {#method-is-use-running}
 
 Is a use of the ability running: a cast or a channel, a toggle that is on, or the delay before its effects
@@ -563,9 +586,21 @@ Gives an effect back that was taken away, in its own place. False when it was no
 
 Reset to definition effects (clear live modifications)
 
+### bool is_effect_removed( effect: Effect ) {#method-is-effect-removed}
+
+Was the effect taken away from the ability?
+
+### bool is_running_steps() {#method-is-running-steps}
+
+Do the steps of the ability run now?
+
 ### bool has_effect_modifications() {#method-has-effect-modifications}
 
 Check if ability has been modified from its definition
+
+### int get_own_definition_id() {#method-get-own-definition-id}
+
+The id of the ability itself, also while an effect morphs it into another
 
 ### AbilityDefinition swap_definition( new_definition: AbilityDefinition ) {#method-swap-definition}
 

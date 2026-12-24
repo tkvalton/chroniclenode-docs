@@ -32,6 +32,8 @@ UseStrategyDefinition contains all logic for ability usage strategies. Subclasse
 | `void` | [cancel_timing_pattern](#method-cancel-timing-pattern)( `strategy_instance: UseStrategyInstance, user: Entity, target: Variant, message: String` ) |
 | `void` | [cleanup_timing_resources](#method-cleanup-timing-resources)( `strategy_instance: UseStrategyInstance, user: Entity` ) |
 | `void` | [cleanup_base_resources](#method-cleanup-base-resources)( `strategy_instance: UseStrategyInstance` ) |
+| `void` | [remember_telegraph](#method-remember-telegraph)( `strategy_instance: UseStrategyInstance, spawned: Array[VFX]` ) |
+| `void` | [break_off_telegraph](#method-break-off-telegraph)( `strategy_instance: UseStrategyInstance` ) |
 | `void` | [handle_completion_presentation](#method-handle-completion-presentation)( `strategy_instance: UseStrategyInstance, user: Entity, target: Variant` ) |
 | `void` | [handle_initial_presentation](#method-handle-initial-presentation)( `strategy_instance: UseStrategyInstance, user: Entity, target: Variant` ) |
 | `void` | [face_target](#method-face-target)( `user: Entity, target: Variant` ) |
@@ -120,6 +122,14 @@ Clean up strategy-specific timing resources - virtual method for subclasses
 ### void cleanup_base_resources( strategy_instance: UseStrategyInstance ) {#method-cleanup-base-resources}
 
 Clean up base resources used by all strategies
+
+### void remember_telegraph( strategy_instance: UseStrategyInstance, spawned: Array[VFX] ) {#method-remember-telegraph}
+
+The warning of a cast or channel, kept so that breaking the use off can take it away (with which play of the pooled effect it was)
+
+### void break_off_telegraph( strategy_instance: UseStrategyInstance ) {#method-break-off-telegraph}
+
+The use was broken off: its warning goes, when it still shows this use (VFXManager.stop_vfx passes a telegraph over)
 
 ### void handle_completion_presentation( strategy_instance: UseStrategyInstance, user: Entity, target: Variant ) {#method-handle-completion-presentation}
 

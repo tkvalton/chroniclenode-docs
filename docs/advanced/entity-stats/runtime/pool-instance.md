@@ -33,6 +33,9 @@ The definition (PoolDefinition) is shared; the instance holds what is particular
 |---|---|
 | `void` | [setup_from_definition](#method-setup-from-definition)( `p_chrono_manager: ChronoManager, pool_def: PoolDefinition, initial_current: float = -1.0` ) |
 | `void` | [set_entity](#method-set-entity)( `p_entity: Entity` ) |
+| `void` | [add_change](#method-add-change)( `source: Object, what: Change, amount: float, sets: bool = false` ) |
+| `void` | [take_changes](#method-take-changes)( `source: Object` ) |
+| `float` | [get_own_value](#method-get-own-value)( `what: Change` ) |
 | `void` | [set_capacity_bonus](#method-set-capacity-bonus)( `new_bonus: float, rule: int = -1` ) |
 | `void` | [add_capacity_bonus](#method-add-capacity-bonus)( `amount: float` ) |
 | `float` | [get_capacity_bonus](#method-get-capacity-bonus)() |
@@ -87,6 +90,16 @@ Emitted when the maximum of the pool grows: by how much.
 ### pool_healed( amount: float, source: String ) {#signal-pool-healed}
 
 Emitted when the pool is healed: the amount and where it came from.
+
+## Enumerations
+
+### enum Change {#enum-change}
+
+What a source can change on a pool until it is taken back: the maximum, the ticks per second or the amount per tick
+
+- **MAXIMUM** = `0`
+- **GEN_RATE** = `1`
+- **GEN_VALUE** = `2`
 
 ## Variable descriptions
 
@@ -148,6 +161,18 @@ Sets the pool up from its definition: the maximum, the generation settings (copi
 
 Tells the pool which entity it belongs to
 
+### void add_change( source: Object, what: Change, amount: float, sets: bool = false ) {#method-add-change}
+
+`source` (an effect instance) adds `amount` to the maximum or the generation, or sets it (`sets`), until `take_changes`. Adding again from the same source adds to its part. Several sources work side by side: each keeps its own part, whichever ends first
+
+### void take_changes( source: Object ) {#method-take-changes}
+
+Takes back all that `source` changed
+
+### float get_own_value( what: Change ) {#method-get-own-value}
+
+The value the pool has by itself, without what sources change
+
 ### void set_capacity_bonus( new_bonus: float, rule: int = -1 ) {#method-set-capacity-bonus}
 
 `rule` is a GameplayConfig.CapacityRule to use instead of the project's capacity change rule (-1: the project's); the stats component passes the level-up rule while an entity levels up
@@ -174,7 +199,7 @@ Called by the chrono manager's pool tick with the real time since the last tick:
 
 ### void set_generation_properties( new_gen_logic: int, new_gen_rate: float, new_gen_value: float ) {#method-set-generation-properties}
 
-Changes how the pool regenerates or decays at runtime: the logic, the ticks per second and the amount per tick
+Changes how the pool regenerates or decays at runtime: the logic, the ticks per second and the amount per tick (what sources add to it with `add_change` stays on top)
 
 ### String get_generation_description() {#method-get-generation-description}
 
@@ -230,7 +255,7 @@ Shows the values another machine has: the current value, the maximum (below 0: a
 
 ### void set_max_value( new_max: float ) {#method-set-max-value}
 
-Sets the base maximum outright (the capacity bonus is added on top) and caps the current value
+Sets the base maximum outright (the capacity bonus is added on top) and caps the current value (while sources change the maximum, the difference goes to the pool's own value: their parts still go when they end)
 
 ### String get_display_string() {#method-get-display-string}
 

@@ -59,6 +59,53 @@ Encounters and trigger areas are registered for lookup (`get_encounter`, `get_tr
 
 The registry hooks the party for the [NPC level scaling](/advanced/entities/) rules: when the party's levels change, living NPCs rescale (see [`NpcLevels`](/advanced/entities/runtime/npc-levels)).
 
+## World events
+
+`system_hub.world_events` ([`WorldEvents`](/advanced/world/runtime/world-events)) tells what happens to **any** unit or object, also to those that come later, so you don't connect to each one. The units are the NPCs, the pets and the players of the active party. The first argument is always who or what it happened to, then what, then by whom (`null` when nobody did it).
+
+| About | Signals |
+|---|---|
+| Units | `unit_added`, `unit_removed`, `unit_died`, `unit_revived`, `unit_hit`, `unit_healed`, `combat_changed`, `level_changed`, `faction_changed`, `hostility_changed`, `stealth_changed`, `mount_changed` |
+| Effects, on units and objects | `effect_gained` (only a new effect: not a stack, a refresh or a loaded one), `effect_lost` |
+| Objects | `object_added`, `object_removed`, `object_used`, `object_opened`, `object_closed`, `object_switched`, `object_locked`, `object_unlocked`, `object_destroyed`, `trap_triggered` |
+
+`unit_hit` and `unit_healed` also tell of hits and heals on objects, and `unit_hit` of dodged ones and of ones that met an immunity: ask `result.is_hit()`. In a co-op game the signals fire where the rules are decided; a game that only shows what another decides tells nothing.
+
+Get the hub from [`InstanceUtility.system_hub`](/advanced/managers/utilities/instance-utility), or from an entity with `get_system_hub()`.
+
+**Who killed what:**
+
+```gdscript
+var events: WorldEvents = InstanceUtility.system_hub.world_events
+events.unit_died.connect(func(unit: Entity, killer: Variant) -> void:
+	if killer is Entity:
+		print(unit.display_name, " was killed by ", killer.display_name))
+```
+
+**Who opens things:**
+
+```gdscript
+events.object_opened.connect(func(object: InteractableObject, by: Entity) -> void:
+	if by != null:
+		print(by.display_name, " opened ", object.name))
+```
+
+**A signal that has no place above,** on every unit, also those that spawn later. `for_each_unit` (and `for_each_object`) calls you with each one:
+
+```gdscript
+func _watch_health(unit: Entity) -> void:
+	unit.health_changed.connect(func(new_health: float) -> void:
+		if new_health < 10.0:
+			print(unit.display_name, " is nearly dead"))
+
+func start_watching() -> void:
+	InstanceUtility.system_hub.world_events.for_each_unit(_watch_health)
+```
+
+End it with `world_events.unit_added.disconnect(_watch_health)`. `get_units()` and `get_objects()` give what is there now.
+
+To follow **one** unit or object, connect to its own signals: the [`Entity`](/advanced/entities/runtime/entity) and [`InteractableObject`](/advanced/entities/runtime/interactable-object) class pages list them. An object's signals are all on the object itself (`used`, `opened`, `locked`, `switched`, `damaged`, `destroyed`, `trap_triggered`), so a listener stays when its interaction is replaced.
+
 ## Extending
 
 | You want | Do |
@@ -189,6 +236,7 @@ The registry hooks the party for the [NPC level scaling](/advanced/entities/) ru
 | [WeatherScreen](/advanced/world/runtime/weather-screen) | The screen look of a weather while it changes: a blend of two ScreenLooks (the weather coming in, going out, a shelter weakening it). |
 | [WeatherSystem](/advanced/world/runtime/weather-system) | Deals with weather application logic: which weather is wanted (an event's choice for the zone, an event's choice for the world, the weather or table of the zone the party is in, the weather or table of the world), the particles that fall, the wind, the ground (TerrainWeatherDriver) and the sky, fog and light the weather is laid on (WorldSkyEnvironment.set_weather_look, see WeatherLook) |
 | [WorldContainer](/advanced/world/runtime/world-container) | Lightweight coordinator for world management Handles world transitions and delegates object queries to the current WorldScene |
+| [WorldEvents](/advanced/world/runtime/world-events) | Everything that happens in the world, in one place: connect here to hear it of ANY unit or object, also of those that come later. |
 | [WorldMapLayers](/advanced/world/runtime/world-map-layers) | The layers of the world map: which zones have a map of their own and how the maps hang together. |
 | [WorldMapMaker](/advanced/world/runtime/world-map-maker) | What is worked out and written when the pictures of a world's map are made (the buttons Generate Map Preview, Generate Zone Maps and Generate Reference Sheet of the WorldScene): which area each zone's picture covers and how high the camera goes, where the files go and what they are called, and the reference sheet a person who draws a stylized map traces. |
 | [WorldPhases](/advanced/world/runtime/world-phases) | Who a change to the world is for, and "does this exist for this player?" (multiplayer audit B6, D20). |

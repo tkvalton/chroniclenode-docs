@@ -23,6 +23,7 @@ Modifies an existing resource pool's values or generation properties. Does NOT a
 | | |
 |---|---|
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
+| `bool` | [holds_state](#method-holds-state)() |
 | `void` | [on_stack_reapply](#method-on-stack-reapply)( `effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int` ) |
 | `void` | [restore_after_load](#method-restore-after-load)( `effect_instance: EffectInstance` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
@@ -94,13 +95,17 @@ Run the final value through a combat pipeline before applying (useful for crits 
 
 What the effect does to its target when it is applied.
 
+### bool holds_state() {#method-holds-state}
+
+A maximum or a generation it changed lasts until its end: a tick does not change it again. What it does to the current value happens each time (a gain that is permanent is given each time too)
+
 ### void on_stack_reapply( effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int ) {#method-on-stack-reapply}
 
-Called when the effect is applied again on a target that has it (a new stack or a refresh). Only an effect that reapplies on stack does something per stack: the maximum or the generation gets one share per stack (the application that follows adds nothing more); a restore or a drain happens once per application (the application that follows does it)
+Called when the effect is applied again on a target that has it (a new stack or a refresh). Only an effect that reapplies on stack does something per stack: the maximum or the generation gets one share per stack; a restore or a drain happens once per application (the application that follows does it)
 
 ### void restore_after_load( effect_instance: EffectInstance ) {#method-restore-after-load}
 
-After a load a maximum or a generation it changed gets back the share of every stack it carried, from the pool as the load rebuilt it (that is the snapshot the end of the effect goes back to). A save from before applied_stacks: every stack of an effect that reapplies on stack. The other types apply again (Effect.restore_after_load: for a ticking one that is its next tick)
+After a load a maximum or a generation it changed gets back the share of every stack it carried, on the pool as the load rebuilt it. A save from before applied_stacks: every stack of an effect that reapplies on stack. The other types apply again (Effect.restore_after_load: for a ticking one that is its next tick)
 
 ### void on_apply_finished( effect_instance: EffectInstance ) {#method-on-apply-finished}
 

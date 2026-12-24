@@ -31,9 +31,34 @@ export const groups = [
     "slug": "abilities",
     "classes": [
       {
+        "name": "AbilityBranches",
+        "base": "RefCounted",
+        "file": "editor_components/editors/abilities/ability_page/ability_branches.gd"
+      },
+      {
+        "name": "AbilityBranchForm",
+        "base": "VBoxContainer",
+        "file": "editor_components/editors/abilities/ability_page/ability_branch_form.gd"
+      },
+      {
         "name": "AbilityEditor",
         "base": "ResourceEditor",
         "file": "editor_components/editors/abilities/ability_editor.gd"
+      },
+      {
+        "name": "AbilityEffectForm",
+        "base": "VBoxContainer",
+        "file": "editor_components/editors/abilities/ability_page/ability_effect_form.gd"
+      },
+      {
+        "name": "AbilityOutline",
+        "base": "VBoxContainer",
+        "file": "editor_components/editors/abilities/ability_page/ability_outline.gd"
+      },
+      {
+        "name": "AbilityStepForm",
+        "base": "VBoxContainer",
+        "file": "editor_components/editors/abilities/ability_page/ability_step_form.gd"
       },
       {
         "name": "ComboStepsEditor",
@@ -955,6 +980,11 @@ export const groups = [
         "file": "editor_components/editors/world/world_database_editor.gd"
       },
       {
+        "name": "WorldFlyingSection",
+        "base": "FoldableContainer",
+        "file": "editor_components/editors/world/world_flying_section.gd"
+      },
+      {
         "name": "WorldGroundSection",
         "base": "FoldableContainer",
         "file": "editor_components/editors/world/world_ground_section.gd"
@@ -1711,9 +1741,19 @@ export const groups = [
     "slug": "tools",
     "classes": [
       {
+        "name": "AbilityRecipe",
+        "base": "RefCounted",
+        "file": "editor_components/utility/recipes/ability_recipe.gd"
+      },
+      {
         "name": "AnimationPropertyMapper",
         "base": "RefCounted",
         "file": "editor_components/utility/animation_property_mapper.gd"
+      },
+      {
+        "name": "BeamRecipe",
+        "base": "AbilityRecipe",
+        "file": "editor_components/utility/recipes/beam_recipe.gd"
       },
       {
         "name": "BuildSizeReport",
@@ -1724,6 +1764,16 @@ export const groups = [
         "name": "ChanceField",
         "base": "RefCounted",
         "file": "editor_components/utility/chance_field.gd"
+      },
+      {
+        "name": "ChargeRecipe",
+        "base": "AbilityRecipe",
+        "file": "editor_components/utility/recipes/charge_recipe.gd"
+      },
+      {
+        "name": "ComboRecipe",
+        "base": "AbilityRecipe",
+        "file": "editor_components/utility/recipes/combo_recipe.gd"
       },
       {
         "name": "DatabaseFileActions",
@@ -1751,9 +1801,34 @@ export const groups = [
         "file": "editor_components/managers/ui_theme_manager.gd"
       },
       {
+        "name": "EffectAdding",
+        "base": "RefCounted",
+        "file": "editor_components/utility/effect_adding.gd"
+      },
+      {
+        "name": "EffectSummary",
+        "base": "RefCounted",
+        "file": "editor_components/utility/effect_summary.gd"
+      },
+      {
+        "name": "EffectTypeInfo",
+        "base": "RefCounted",
+        "file": "editor_components/utility/effect_type_info.gd"
+      },
+      {
+        "name": "EffectUsers",
+        "base": "RefCounted",
+        "file": "editor_components/utility/effect_users.gd"
+      },
+      {
         "name": "EffectUtil",
         "base": "RefCounted",
         "file": "editor_components/utility/effects_editor_util.gd"
+      },
+      {
+        "name": "EffectWarnings",
+        "base": "RefCounted",
+        "file": "editor_components/utility/effect_warnings.gd"
       },
       {
         "name": "EnumOptions",
@@ -1764,6 +1839,11 @@ export const groups = [
         "name": "EventTypeManager",
         "base": "RefCounted",
         "file": "editor_components/managers/event_type_manager.gd"
+      },
+      {
+        "name": "GroundAreaRecipe",
+        "base": "AbilityRecipe",
+        "file": "editor_components/utility/recipes/ground_area_recipe.gd"
       },
       {
         "name": "ImportProfileContextMenu",
@@ -1796,6 +1876,11 @@ export const groups = [
         "file": "editor_components/utility/popup_library.gd"
       },
       {
+        "name": "ProjectileRecipe",
+        "base": "AbilityRecipe",
+        "file": "editor_components/utility/recipes/projectile_recipe.gd"
+      },
+      {
         "name": "ProjectSetupUtility",
         "base": "RefCounted",
         "file": "editor_components/utility/project_setup_utility.gd"
@@ -1814,6 +1899,11 @@ export const groups = [
         "name": "RangeHint",
         "base": "RefCounted",
         "file": "editor_components/utility/range_hint.gd"
+      },
+      {
+        "name": "ResourceHistory",
+        "base": "RefCounted",
+        "file": "editor_components/utility/resource_history.gd"
       },
       {
         "name": "ResourceManager",
@@ -1846,6 +1936,21 @@ export const groups = [
         "file": "editor_components/utility/skeleton_scene_converter.gd"
       },
       {
+        "name": "StackingBurstRecipe",
+        "base": "AbilityRecipe",
+        "file": "editor_components/utility/recipes/stacking_burst_recipe.gd"
+      },
+      {
+        "name": "StanceRecipe",
+        "base": "AbilityRecipe",
+        "file": "editor_components/utility/recipes/stance_recipe.gd"
+      },
+      {
+        "name": "SummonRecipe",
+        "base": "AbilityRecipe",
+        "file": "editor_components/utility/recipes/summon_recipe.gd"
+      },
+      {
         "name": "TerrainSourceImports",
         "base": "RefCounted",
         "file": "editor_components/utility/terrain_source_imports.gd"
@@ -1874,6 +1979,11 @@ export const groups = [
         "name": "UsedAssets",
         "base": "RefCounted",
         "file": "editor_components/utility/used_assets.gd"
+      },
+      {
+        "name": "WarningsStrip",
+        "base": "VBoxContainer",
+        "file": "editor_components/utility/warnings_strip.gd"
       },
       {
         "name": "WorldSceneValidator",

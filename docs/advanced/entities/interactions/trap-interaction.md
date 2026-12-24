@@ -71,10 +71,6 @@ Trap interaction - triggers effects through proximity, interaction, or events In
 
 ## Signals
 
-### trap_triggered( target: Variant, effect_instance: EffectInstance, triggering_entity: Entity ) {#signal-trap-triggered}
-
-Emitted when the trap fires: the target, the effect and who triggered it.
-
 ### trap_activated( triggering_entity: Entity ) {#signal-trap-activated}
 
 Emitted when something sets the trap off.

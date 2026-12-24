@@ -76,7 +76,7 @@ The kinds of task:
 | **Wander** | Move at random within a radius of a point, pausing between moves |
 | **Patrol** | Walk a list of waypoints: loop, ping-pong, random or once; wait at each |
 | **Follow Entity** | Follow an entity by its unique id, keeping a distance (or its formation spot) |
-| **Perform Animation** | Play a social animation (sit, drink, wave), optionally looped or at a position |
+| **Perform Animation** | Play a social animation (sit, drink, wave) as often as **Loop Count** says, or for the **Task duration**. The task is done when the clip has played; a missing clip fails it after a second. A fight takes the NPC out of the pose, and it takes it again afterwards. See [Animation files and phases](/basic/entity-assets/animations#animation-files-and-phases) |
 | **Say or Emote** | Say a line or do an emote (a guard yawns, a merchant calls out). See [Chat > Lines](/basic/game-settings/chat#lines) |
 | **Use Ability** | Use an ability on the current target |
 | **Use Ability at Point** | Use a ground-targeted ability at a position |

@@ -45,16 +45,6 @@ Door interaction - opens/closes doors with animations Uses available_animations 
 | `void` | [load_state](#method-load-state)( `state: Dictionary` ) |
 | `void` | [cleanup](#method-cleanup)() |
 
-## Signals
-
-### door_opened( entity: Entity ) {#signal-door-opened}
-
-Emitted when the door opens.
-
-### door_closed( entity: Entity ) {#signal-door-closed}
-
-Emitted when the door closes.
-
 ## Property descriptions
 
 ### bool is_open = false {#prop-is-open}

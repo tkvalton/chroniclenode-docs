@@ -22,7 +22,7 @@ THE resource manager - handles ALL resource types and operations Live editing - 
 | | |
 |---|---|
 | `Resource` | [create_resource](#method-create-resource)( `type: String, name: String, extra_params: Dictionary = {}` ) |
-| `bool` | [delete_resource](#method-delete-resource)( `type: String, identifier` ) |
+| `bool` | [delete_resource](#method-delete-resource)( `type: String, identifier, to_bin: bool = false` ) |
 | `Resource` | [get_resource](#method-get-resource)( `type: String, identifier` ) |
 | `Array` | [get_all_resources](#method-get-all-resources)( `type: String` ) |
 | `void` | [handle_file_moved](#method-handle-file-moved)( `old_path: String, new_path: String` ) |
@@ -70,7 +70,7 @@ THE resource manager - handles ALL resource types and operations Live editing - 
 
 *No description yet.*
 
-### bool delete_resource( type: String, identifier ) {#method-delete-resource}
+### bool delete_resource( type: String, identifier, to_bin: bool = false ) {#method-delete-resource}
 
 *No description yet.*
 

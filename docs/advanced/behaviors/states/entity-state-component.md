@@ -34,6 +34,8 @@ Consolidated EntityStateComponent that manages all entity state systems. Uses cl
 | `void` | [initialize_for_entity](#method-initialize-for-entity)( `system_hub: GameHost.SystemHub, entity_ref: Entity` ) |
 | `void` | [activate](#method-activate)( `system_hub: GameHost.SystemHub` ) |
 | `void` | [complete_navigation_setup](#method-complete-navigation-setup)() |
+| `void` | [hold_detection](#method-hold-detection)( `reason: StringName, held: bool, deferred: bool = false` ) |
+| `bool` | [is_detection_held](#method-is-detection-held)() |
 | `void` | [set_active_state](#method-set-active-state)( `system_hub: GameHost.SystemHub, active: bool` ) |
 | `void` | [apply_lod_level](#method-apply-lod-level)( `level: GameplayConfig.LODLevel` ) |
 | `float` | [get_behavior_update_interval](#method-get-behavior-update-interval)() |
@@ -193,6 +195,14 @@ Activate all systems - called when entity becomes active
 ### void complete_navigation_setup() {#method-complete-navigation-setup}
 
 Complete navigation setup for entities spawned before tree entry
+
+### void hold_detection( reason: StringName, held: bool, deferred: bool = false ) {#method-hold-detection}
+
+Switches everything the entity detects with off, or lets go of it. Several can hold it, each with a reason of its own: it is on again when the last one lets go, and an area that was off before stays off. `deferred` for a call from a physics signal
+
+### bool is_detection_held() {#method-is-detection-held}
+
+Is the detection held off, by anybody?
 
 ### void set_active_state( system_hub: GameHost.SystemHub, active: bool ) {#method-set-active-state}
 

@@ -6,11 +6,16 @@
 
 Helpers of the Effects editor: where the effect resources, their property scenes and their scripts are, the name and category of every effect type (derived from the folders of the scripts), and the inheritance of the effect types (is this type a composite, what are its parents and children, the path of its script).
 
+## Variables
+
+| | | |
+|---|---|---|
+| `Callable` | [class_list](#var-class-list) | `func() -> Array[Dictionary]: return ProjectSettings.get_g...` |
+
 ## Methods
 
 | | |
 |---|---|
-| `String` | [get_effect_display_name](#method-get-effect-display-name)( `effect_type: String` ) *static* |
 | `int` | [save_embedded_effect](#method-save-embedded-effect)( `ability: AbilityDefinition, embedded_id: int` ) *static* |
 | `Dictionary` | [get_effect_categories_from_map](#method-get-effect-categories-from-map)() *static* |
 | `bool` | [inherits_from](#method-inherits-from)( `effect_type: String, parent_class: String` ) *static* |
@@ -22,6 +27,7 @@ Helpers of the Effects editor: where the effect resources, their property scenes
 | `bool` | [is_base_class](#method-is-base-class)( `effect_type: String` ) *static* |
 | `String` | [get_effect_type](#method-get-effect-type)( `effect: Effect` ) *static* |
 | `String` | [get_effect_script_path](#method-get-effect-script-path)( `effect_type: String` ) *static* |
+| `Dictionary` | [get_own_effect_types](#method-get-own-effect-types)() *static* |
 | `bool` | [is_hidden_effect](#method-is-hidden-effect)( `effect_type: String` ) *static* |
 | `int` | [count_types_built_on](#method-count-types-built-on)( `base_class: String` ) *static* |
 | `Array` | [get_available_effect_types](#method-get-available-effect-types)() *static* |
@@ -39,15 +45,16 @@ Helpers of the Effects editor: where the effect resources, their property scenes
 - `String` **EFFECT_PROPERTIES_PATH** = `"res://addons/chroniclenode/components/effect_properties/"`
 - `String` **EFFECTS_SCRIPTS_PATH** = `"res://addons/chroniclenode/data_classes/effects/"`
 - `Dictionary` **EffectScriptMap** = `{`
-- `Dictionary` **EffectDisplayNames** = `{` - Names shown in the editor instead of the class name (the class name stays: saved effects refer to the script)
 - `Dictionary` **EffectInheritance** = `{`
 - `Array` **HiddenEffects** = `[` - Base classes in the root effects folder — not intended for direct use in the editor (CompositeEffect is not one: it lives in the composite folder and can be chosen). Effects in subfolders are considered concrete and will appear in the picker.
 
+## Variable descriptions
+
+### Callable class_list = func() -&gt; Array[Dictionary]: return ProjectSettings.get_glob {#var-class-list}
+
+Godot's own list of the classes of the project: a developer's own effect types are found in it, wherever their scripts are (a test adds to it)
+
 ## Method descriptions
-
-### String get_effect_display_name( effect_type: String ) {#method-get-effect-display-name}
-
-*No description yet.*
 
 ### int save_embedded_effect( ability: AbilityDefinition, embedded_id: int ) {#method-save-embedded-effect}
 
@@ -92,6 +99,10 @@ Get effect type string from effect resource
 ### String get_effect_script_path( effect_type: String ) {#method-get-effect-script-path}
 
 Get script path for effect type
+
+### Dictionary get_own_effect_types() {#method-get-own-effect-types}
+
+The effect types that are not in EffectScriptMap: every class that extends Effect, however far up, and can be made (not abstract). &#123;name: path of its script&#125;
 
 ### bool is_hidden_effect( effect_type: String ) {#method-is-hidden-effect}
 

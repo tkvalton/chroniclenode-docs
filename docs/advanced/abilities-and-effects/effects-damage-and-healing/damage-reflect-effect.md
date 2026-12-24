@@ -23,6 +23,8 @@ DamageReflectEffect reflects a portion of damage taken back to the attacker.
 | | |
 |---|---|
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
+| `bool` | [holds_state](#method-holds-state)() |
+| `void` | [on_stack_reapply](#method-on-stack-reapply)( `effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
 | `float` | [get_damage_reflected](#method-get-damage-reflected)( `effect_instance: EffectInstance` ) |
 | `int` | [get_remaining_reflect_capacity](#method-get-remaining-reflect-capacity)( `effect_instance: EffectInstance` ) |
@@ -66,6 +68,14 @@ How many reactions deep a hit may be and still be reflected. 1: a normal hit is 
 ### void specific_effect_logic( effect_instance: EffectInstance ) {#method-specific-effect-logic}
 
 Applies the specific logic for this effect, setting up damage reflection
+
+### bool holds_state() {#method-holds-state}
+
+It holds something for as long as it lasts: a tick or a new stack does not put it on again
+
+### void on_stack_reapply( effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int ) {#method-on-stack-reapply}
+
+Another application starts counting its total again
 
 ### void on_apply_finished( effect_instance: EffectInstance ) {#method-on-apply-finished}
 

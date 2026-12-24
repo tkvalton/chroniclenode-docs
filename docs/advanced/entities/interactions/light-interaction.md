@@ -38,7 +38,6 @@ Light interaction - extends SwitchInteraction to control lighting Creates Light3
 | | |
 |---|---|
 | `void` | [setup_for_interactable_objects](#method-setup-for-interactable-objects)( `interactable: InteractableObject` ) |
-| `void` | [set_switch_state](#method-set-switch-state)( `new_state: SwitchState, triggering_entity: Entity = null` ) |
 | `void` | [turn_on_light](#method-turn-on-light)( `triggering_entity: Entity = null` ) |
 | `void` | [turn_off_light](#method-turn-off-light)( `triggering_entity: Entity = null` ) |
 | `SwitchState` | [get_light_state](#method-get-light-state)() |
@@ -54,20 +53,6 @@ Light interaction - extends SwitchInteraction to control lighting Creates Light3
 | `Dictionary` | [save_state](#method-save-state)() |
 | `void` | [load_state](#method-load-state)( `state: Dictionary` ) |
 | `void` | [cleanup](#method-cleanup)() |
-
-## Signals
-
-### light_turned_on( entity: Entity ) {#signal-light-turned-on}
-
-Emitted when the light is turned on.
-
-### light_turned_off( entity: Entity ) {#signal-light-turned-off}
-
-Emitted when the light is turned off.
-
-### light_state_changed( is_on: bool, entity: Entity ) {#signal-light-state-changed}
-
-Emitted when the light changes: whether it is on, and who changed it.
 
 ## Enumerations
 
@@ -165,10 +150,6 @@ The visual effect that shows with the light.
 ### void setup_for_interactable_objects( interactable: InteractableObject ) {#method-setup-for-interactable-objects}
 
 Sets up the switch and makes the light.
-
-### void set_switch_state( new_state: SwitchState, triggering_entity: Entity = null ) {#method-set-switch-state}
-
-Force the state: the light signals follow the switch signals
 
 ### void turn_on_light( triggering_entity: Entity = null ) {#method-turn-on-light}
 
