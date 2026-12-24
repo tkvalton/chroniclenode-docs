@@ -8,7 +8,13 @@ Saving your own systems (save plan D19): register a section with a save and a lo
 
 ## Description
 
-``` func _ready() -> void: SaveSections.register("my_farm", _save_farm, _load_farm)                                      # the world: save() -> data, load(data) SaveSections.register("my_pet_names", _save_names, _load_names, SaveSections.Scope.CHARACTER)  # each character: save(player) -> data, load(player, data) SaveSections.register("my_unlocks", _save_unlocks, _load_unlocks, SaveSections.Scope.ACCOUNT)  # across games: save() -> data, load(data) SaveSections.events.before_save.connect(func(save_name: String) -> void: print("saving ", save_name)) ```
+```gdscript
+func _ready() -> void:
+    SaveSections.register("my_farm", _save_farm, _load_farm)                                      # the world: save() -> data, load(data)
+    SaveSections.register("my_pet_names", _save_names, _load_names, SaveSections.Scope.CHARACTER)  # each character: save(player) -> data, load(player, data)
+    SaveSections.register("my_unlocks", _save_unlocks, _load_unlocks, SaveSections.Scope.ACCOUNT)  # across games: save() -> data, load(data)
+    SaveSections.events.before_save.connect(func(save_name: String) -> void: print("saving ", save_name))
+```
 
 - **World** sections go in the world part of the save (under "custom"): what the host keeps for everyone (a farm, a town's state).
 - **Character** sections go in the part of each character (under "custom"), by its id: they come back to the same character, also in another order or

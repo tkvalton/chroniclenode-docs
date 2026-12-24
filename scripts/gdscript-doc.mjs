@@ -189,11 +189,27 @@ function paragraphs(docLines) {
   const endExample = () => {
     if (!example) return
     while (example.at(-1) === '') example.pop()
-    fences.push('```gdscript\n' + example.join('\n') + '\n```')
+    fences.push('```' + (fence || 'gdscript') + '\n' + example.join('\n') + '\n```')
     out.push(`\u0000${fences.length - 1}`)
     example = null
   }
+  let fence = null // the language of a ``` block of the comment, while we are in one
   for (const [k, l] of docLines.entries()) {
+    const mark = l.match(/^\s*```(\w*)\s*$/)
+    if (fence !== null) {
+      if (!mark) { example.push(l); continue }
+      endExample()
+      fence = null
+      continue
+    }
+    if (mark) {
+      endExample()
+      if (current.length) out.push(current.join(' '))
+      current = []
+      fence = mark[1] || 'gdscript'
+      example = []
+      continue
+    }
     if (example) {
       if (l.trim() === '') { example.push(''); continue }
       if (/^(\s{2}|\t)/.test(l)) { example.push(l.replace(/^\s{2}/, '')); continue }
