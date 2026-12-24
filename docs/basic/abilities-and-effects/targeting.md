@@ -1,6 +1,6 @@
 # Targeting
 
-An active ability has a **targeting strategy**: the rule that decides who or what the ability can be aimed at, how far away, and whether the game can pick the target for you. You choose it in the **Abilities** editor with the **Strategy Type** drop-down of the targeting section. Each strategy shows its own settings below the drop-down.
+An active ability has a **targeting strategy**: the rule that decides who or what the ability can be aimed at, how far away, and whether the game can pick the target for you. You choose it in the **Abilities** editor: select the row **Who it hits** in the ability's outline and use the **Strategy Type** drop-down. Each strategy shows its own settings below the drop-down.
 
 ## The strategies
 
@@ -9,7 +9,7 @@ An active ability has a **targeting strategy**: the rule that decides who or wha
 | Strategy | The ability targets | Typical use |
 |---|---|---|
 | **Self** | The caster, always | A buff, a self-heal, a transformation |
-| **None** | Nothing in particular. It happens around the caster or in the world | An area attack around you, a global effect |
+| **No** | Nothing in particular (no target). It happens around the caster or in the world | An area attack around you, a global effect |
 | **Enemy** | A hostile entity, or a destructible object that can be targeted | An attack, a curse |
 | **Ally** | A friendly entity, a party member, or (if allowed) yourself | A heal, a blessing |
 | **Any Entity** | Any entity or targetable object, friend or foe. It does not check [factions](/basic/behaviors/factions) | A spell that works on everyone |

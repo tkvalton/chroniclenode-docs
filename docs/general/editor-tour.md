@@ -42,7 +42,7 @@ Each category holds the editors for one part of the game.
 
 Most editors share the same layout:
 
-- On the **left** is a **list** of everything of that kind. A **Filter files** box narrows it down, the **Add** button above it makes a new one, and a right click on an entry offers **Duplicate**, **Delete** and **Copy Path**.
+- On the **left** is a **list** of everything of that kind. A **Filter files** box narrows it down, the **Add** button above it (an icon without words; the guides call it **Add**) makes a new one, and a right click on an entry offers **Duplicate**, **Delete** and **Copy Path**.
 - On the **right** are the **fields** of the one you selected. A change is saved to the project as soon as you make it.
 
 Some things you will see again and again:

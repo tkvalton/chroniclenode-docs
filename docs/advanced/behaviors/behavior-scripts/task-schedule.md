@@ -99,7 +99,7 @@ The options of failure handling: skip to next, retry task, restart schedule, abo
 
 ## Constants
 
-- `float` **FAILED_ROUND_SECONDS** = `1.0`
+- `float` **EMPTY_ROUND_SECONDS** = `1.0` - How long a schedule waits after a round in which nothing took any time
 
 ## Property descriptions
 

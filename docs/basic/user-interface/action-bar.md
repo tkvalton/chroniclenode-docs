@@ -54,7 +54,7 @@ The player turns it off with *Game Settings > UI > Action Bar*; its colour is on
 | Bar | What it shows |
 |---|---|
 | A frame of the target, such as the [boss frame](/basic/types-and-groups/entity-tags#a-unit-frame-for-a-tag) | The ability's name and the seconds left, also for a cast that already runs when you target it |
-| A [nameplate](/basic/user-interface/nameplates) | A thin bar, without text |
+| A [nameplate](/basic/user-interface/nameplates) | A thin bar, with the ability's name and the seconds left under it |
 
 On these, the colour says whether the cast can be interrupted: the **interruptible** or **uninterruptible** cast bar colour of the Accessibility settings. A cast with an interrupt shield is yellow (1), orange (2) or red (3 or more).
 

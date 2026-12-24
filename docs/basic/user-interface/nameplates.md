@@ -57,7 +57,7 @@ Damage numbers, heals, *Dodge* and *Immune* float up from the nameplate marker a
 
 ## Making your own
 
-Make a scene whose root script extends `Nameplate` and keep the unique names above (leave out the ones you do not want: a plate with no cast bar is fine). Set it in UI Settings. The pieces are the same as the action bar's: the same [`PoolBarUI`](/advanced/user-interface/nameplates/pool-bar-ui) and the same [`CastBar`](/advanced/user-interface/hud/cast-bar).
+Make a scene whose root script extends `Nameplate` and keep the unique names above (leave out the ones you do not want: a plate with no cast bar is fine). Set it in UI Settings. The pieces are the same as the action bar's: the same [`PoolBarUI`](/advanced/user-interface/nameplates/pool-bar-ui) and the same [`CastBar`](/advanced/user-interface/hud/cast-bar). Labels of a cast bar that stand outside the bar, as the name and the seconds do on the default plate, go in a container set as the bar's `text_container`, so they are shown and hidden with it.
 
 ## An entity that has no plate, but a frame
 

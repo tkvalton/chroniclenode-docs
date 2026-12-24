@@ -691,6 +691,7 @@ Template scenes: `ui_scenes/in_game/HUD/components/cast_bar/castbar_nameplate.ts
 | `progress_bar` | `ProgressBar` | Progress bar showing cast progress |
 | `ability_label` | `Label` | Label showing ability name |
 | `timer_label` | `Label` | Label showing time remaining |
+| `text_container` | `Control` | What holds the labels when they stand outside the bar (under the bar of a nameplate): it is shown and hidden with the bar |
 | `tick_marker_container` | `Control` | Container for tick markers (Control overlay on progress bar) |
 
 ### ChatBox {#class-chat-box}

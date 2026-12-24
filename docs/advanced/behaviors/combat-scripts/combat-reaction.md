@@ -108,7 +108,7 @@ Internal cooldown timer
 
 ### CombatSession current_encounter = null {#var-current-encounter}
 
-Add this property at the top with other variables
+The fight the entity is in
 
 ### ChronoManager chrono_manager {#var-chrono-manager}
 

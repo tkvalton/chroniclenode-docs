@@ -13,7 +13,7 @@ In this tutorial you make **Spark** a *builder*: it gives the user a resource ea
 ## Part 1: Spark gives rage
 
 1. In **Abilities & Effects > Abilities**, select **Spark**.
-2. Under **Pool actions**, set the *gain* side:
+2. Select the row **How it is used**. Under **Pool Actions**, set the *gain* side:
    - **Gain pool type** to **Resource Pool**;
    - **Gain pool** to **Rage**;
    - **Gain amount** to `10`.
@@ -25,9 +25,9 @@ In this tutorial you make **Spark** a *builder*: it gives the user a resource ea
 
 ## Part 2: a stronger copy that costs rage
 
-4. In the list of abilities, right-click **Spark** and choose **Duplicate Ability**. Name the copy `spark_overload` and confirm. The copy opens, with the same settings as Spark.
+4. In the list of abilities, right-click **Spark** and choose **Duplicate Ability**. The copy, **Spark copy**, opens with the same settings as Spark.
 5. Set its **Display name** to `Spark Overload`.
-6. Under **Pool actions**, set the *cost* side:
+6. Select **How it is used**. Under **Pool Actions**, set the *cost* side:
    - **Cost pool type** to **Resource Pool**;
    - **Cost pool** to **Rage**;
    - **Cost amount** to `30`.
@@ -36,9 +36,9 @@ In this tutorial you make **Spark** a *builder*: it gives the user a resource ea
 
 The copy still uses the same effect as Spark, so it would hit just as hard. Give it its own, stronger effect:
 
-9. Go to the **Effects** tab, right-click **Spark Hit** and choose **Duplicate Effect**. Name the copy `spark_overload_hit`, set its **Display name** to `Overload Hit`, and set **Base Damage** to `40`.
-10. Back in the **Abilities** tab, open **Spark Overload**. In its **On Use Effects** tree, remove **Spark Hit** (select it and click **Remove Effect**) and click **Add Effect** to add **Overload Hit**.
-11. Check the **Description** preview. If you copied it from Spark it reads "Zaps an enemy. Deals 40 damage." Change the text to `Spends your rage on a huge zap. <Effect1>`.
+9. Go to the **Effects** tab, right-click **Spark Hit** and choose **Duplicate Effect**. Set the copy's **Display name** to `Overload Hit` and, under **Specific Properties**, the **Base** of its **Amount** to `40`.
+10. Back in the **Abilities** tab, open **Spark Overload**. Under **Effects on use**, select **Spark Hit** and click **Remove**. Then select the **Effects on use** row, click **Add Effect** and choose **Overload Hit**.
+11. Select the top row and check the **Preview**: it reads "Zaps an enemy. Deals 40 damage." Change the **Description** to `Spends your rage on a huge zap. <Effect1>`.
 
 <Shot name="tutorial2-overload" caption="Spark Overload: costs 30 rage, hits for 40." />
 

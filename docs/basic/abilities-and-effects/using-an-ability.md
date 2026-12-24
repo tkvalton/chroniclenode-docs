@@ -1,6 +1,6 @@
 # Using an ability
 
-How an active ability is carried out over time is its **use strategy**. You choose it in the **Abilities** editor, under the ability's general properties, with the **Strategy Type** drop-down. There are four:
+How an active ability is carried out over time is its **use strategy**. You choose it in the **Abilities** editor: select the row **How it is used** and use the **Strategy Type** drop-down under **Strategies**. There are four:
 
 | Strategy | What happens |
 |---|---|

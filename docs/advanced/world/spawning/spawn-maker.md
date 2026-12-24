@@ -14,6 +14,9 @@ Makes what a line of a spawn table says: an NPC or a group of them, an interacta
 | `Array[Node]` | [make](#method-make)( `plan: Dictionary, place: Vector3, system_hub: GameHost.SystemHub, rng: RandomNumberGenerator, rotation: Vector3 = Vector3.ZERO, from_spawner: bool = false` ) *static* |
 | `Vector3` | [ring_spot](#method-ring-spot)( `place: Vector3, index: int, count: int` ) *static* |
 | `Vector3` | [group_spot](#method-group-spot)( `system_hub: GameHost.SystemHub, place: Vector3, index: int, count: int` ) *static* |
+| `Vector3` | [spot_near](#method-spot-near)( `system_hub: GameHost.SystemHub, place: Vector3, offset: Callable, same_side: bool = true` ) *static* |
+| `Vector3` | [offset_spot](#method-offset-spot)( `system_hub: GameHost.SystemHub, place: Vector3, offset: Vector3` ) *static* |
+| `bool` | [has_room](#method-has-room)( `scene: Node3D, spot: Vector3` ) *static* |
 | `Variant` | [standing_spot](#method-standing-spot)( `system_hub: GameHost.SystemHub, place: Vector3, wanted: Vector3, same_side: bool = false` ) *static* |
 | `Dictionary` | [drops_of](#method-drops-of)( `kind: int, target_id: int, amount: int, system_hub: GameHost.SystemHub, rng: RandomNumberGenerator` ) *static* |
 | `int` | [item_level](#method-item-level)( `system_hub: GameHost.SystemHub` ) *static* |
@@ -23,6 +26,8 @@ Makes what a line of a spawn table says: an NPC or a group of them, an interacta
 
 - `float` **GROUP_RADIUS** = `1.5` - How far (metres) from the place the members of a group stand.
 - `float` **SPOT_RADIUS** = `0.3` - How much room a thing that is spawned needs (metres, measured a metre above the ground)
+- `float` **SPOT_LIFT** = `0.05` - How far above the ground a spot is (metres): the feet of a character start just over it
+- `int` **SPOT_TRIES** = `12` - How often something that picks a random spot looks for another one when the first is in a wall or has no ground
 
 ## Method descriptions
 
@@ -40,7 +45,19 @@ Where the member i of a group of count stands: the place itself for one, a ring 
 
 ### Vector3 group_spot( system_hub: GameHost.SystemHub, place: Vector3, index: int, count: int ) {#method-group-spot}
 
-Where that member really stands: the ring, on the ground there. One that would be in a wall, or on the other side of it, stands at the place itself
+Where that member really stands: the ring, on the ground there. One that would be in a wall, or on the other side of it, stands closer in, or else at the place itself
+
+### Vector3 spot_near( system_hub: GameHost.SystemHub, place: Vector3, offset: Callable, same_side: bool = true ) {#method-spot-near}
+
+A random spot beside a place for something that chooses its own: `offset` (a Callable that gives a Vector3) is asked until the spot is a good one (standing_spot), and the place itself when there is none. Everything that spreads what it makes uses this: Spawn From Table, summons, what a fighter throws down
+
+### Vector3 offset_spot( system_hub: GameHost.SystemHub, place: Vector3, offset: Vector3 ) {#method-offset-spot}
+
+A place at a set offset from a character: the ground at that side of it, on its side of a wall (a character on a slope, or beside a wall), plus the height of the offset. The character's own place when there is no room there
+
+### bool has_room( scene: Node3D, spot: Vector3 ) {#method-has-room}
+
+Is there room for a thing on the ground at `spot`: no wall, rock, crate or other object there?
 
 ### Variant standing_spot( system_hub: GameHost.SystemHub, place: Vector3, wanted: Vector3, same_side: bool = false ) {#method-standing-spot}
 

@@ -30,10 +30,6 @@ Rolls a spawn table and makes what comes up at a place, once: an ambush from the
 | `String` | [get_function_description](#method-get-function-description)() |
 | `bool` | [changes_world](#method-changes-world)() |
 
-## Constants
-
-- `int` **SPOT_TRIES** = `12` - How often a thing of a spread looks for another spot when the first is in a wall or has no ground
-
 ## Property descriptions
 
 ### int spawn_table_id = 0 {#prop-spawn-table-id}

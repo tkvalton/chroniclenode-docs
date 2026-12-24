@@ -7,7 +7,7 @@ The template project is a complete Godot project with ChronicleNode already inst
 <Shot name="general-project-import" caption="Importing the template project in the Godot Project Manager." />
 
 1. Download the template project and unpack it somewhere on your computer.
-2. Start **Godot 4.7**. In the Project Manager choose **Import**, browse to the unpacked folder, and select its `project.godot` file.
+2. Start **Godot 4.8**. In the Project Manager choose **Import**, browse to the unpacked folder, and select its `project.godot` file.
 3. Open the project.
 
 ::: info The first open is slow
@@ -54,7 +54,7 @@ Mouse sensitivity and inversion are in the in-game options, under *Gameplay*. Bo
 
 ## Open the editor
 
-Look at the row of tabs at the top of Godot, next to **2D**, **3D**, **Script** and **AssetLib**. The **Database** tab is where you author the game. Click it.
+Look at the row of tabs at the top of Godot, next to **2D**, **3D**, **Script** and **Asset Store**. The **Database** tab is where you author the game. Click it.
 
 Everything you just played is in there: the character classes, their abilities, the items, the quests and conversations, the world, and the settings that decide how the game plays. The [editor tour](/general/editor-tour) explains how it is organised.
 

@@ -1951,7 +1951,7 @@ What the ground sounds like where the entity is, when a movement volume it is in
 
 ### String get_current_surface_type() {#method-get-current-surface-type}
 
-The kind of ground under the entity (for footsteps), from the terrain of the current world.
+The kind of ground under the entity (for footsteps), from the terrain of the current world. "" while there is no world (during a change of world)
 
 ### Dictionary to_save_data() {#method-to-save-data}
 

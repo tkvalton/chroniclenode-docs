@@ -12,18 +12,17 @@ In this tutorial you build **Frost Bolt**, a spell that takes two seconds to cas
 
 ## Part 1: the effect and the ability
 
-1. In **Abilities & Effects > Effects**, click **Add**. Name it `frost_bolt_hit`, choose the category **Damage And Healing** and the type **DamageEffect**, and confirm.
-2. Set its **Display name** to `Frost Bolt Hit` and **Base Damage** to `25`. Leave **Time strategy** on **Immediate**.
-3. In **Abilities & Effects > Abilities**, click **Add**, name it `frost_bolt`, and set:
-   - **Display name** `Frost Bolt`, **Ability type** **Active**;
-   - **Description** `Hurls a bolt of frost. <Effect1>`;
-   - **Cooldown duration** `0`, and leave **On global cooldown** on;
-   - in the targeting section, **Strategy Type** **Enemy** and **Max Range** `20`.
-4. In the **On Use Effects** tree, click **Add Effect** and choose **Frost Bolt Hit**.
+1. In **Abilities & Effects > Effects**, click **Add** above the list (the icon). Name the effect `Frost Bolt Hit`, choose the category **Damage & Healing** and the type **Damage**, and click **Accept**.
+2. Under **Specific Properties**, set the **Base** of the **Amount** to `25`. Leave **Time strategy** on **Immediate**.
+3. In **Abilities & Effects > Abilities**, click **Add** above the list, name the ability `Frost Bolt`, leave **Ability Type** on **Active Ability**, and confirm. Then set, row by row of the outline:
+   - the top row: **Description** `Hurls a bolt of frost. <Effect1>`;
+   - **How it is used**: **Cooldown duration** `0`, and leave **On global cooldown** on;
+   - **Who it hits**: **Strategy Type** **Enemy** and **Max Range** `20`.
+4. Select the row **Effects on use**, click **Add Effect** and choose **Frost Bolt Hit**.
 
 ## Part 2: make it a cast
 
-5. In the use section, set **Strategy Type** to **Cast**. The settings of the Cast strategy appear:
+5. Select **How it is used**. Under **Strategies**, set **Strategy Type** to **Cast**. The settings of the Cast strategy appear:
    - **Cast Duration** `2` (this is the default);
    - leave **Immobile During Cast** on, and **Interruptable Cast** on;
    - leave **Speed Source** on **Cast Speed**.
@@ -36,7 +35,7 @@ In this tutorial you build **Frost Bolt**, a spell that takes two seconds to cas
 
 7. Play, start a new game, and put **Frost Bolt** on an action bar slot (spellbook **P**, then drag).
 8. Target a dummy and use Frost Bolt. The character stops and casts for two seconds. The bolt hits when the cast ends.
-9. Use it again, and use another ability before the cast ends. The first cast is **cancelled**: nothing is spent and no [cooldown](/basic/keywords#cooldown) starts.
+9. Use it again, and use another ability late in the cast, when the short global cooldown is over. The first cast is **cancelled**: nothing is spent and no [cooldown](/basic/keywords#cooldown) starts.
 
 ::: info Cancelled is not the same as interrupted
 When the *user* cancels (or the target is lost), the cost is **given back**. When an *effect* interrupts the cast (a stun, an interrupt effect), the cost is **kept** and the cooldown starts. See [Using an ability](/basic/abilities-and-effects/using-an-ability#cancelling-and-interrupting).
@@ -46,7 +45,7 @@ When the *user* cancels (or the target is lost), the cost is **given back**. Whe
 
 A caster who is rooted to the spot is easy to hit. You can let them move more slowly instead.
 
-10. Back in **Frost Bolt**, switch **Immobile During Cast** **off**.
+10. Back in **Frost Bolt**, under **How it is used**, switch **Immobile During Cast** **off**.
 11. Set **Movement Speed While Casting** to `0.5`. The caster now walks at half speed while casting.
 12. Try it: you can walk during the cast, at half speed.
 

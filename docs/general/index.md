@@ -9,7 +9,7 @@ Everything you author is saved as ordinary Godot resource files in your project,
 
 ## What you need
 
-- **Godot 4.7** (the Forward Plus renderer).
+- **Godot 4.8** (the Forward Plus renderer).
 - A 3D project. ChronicleNode builds 3D role-playing games, with third-person and top-down camera and controller presets.
 
 ## Two ways to start

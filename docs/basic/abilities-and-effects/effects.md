@@ -6,7 +6,7 @@ An effect is one thing that happens: damage, a heal, a change to a stat, a stun,
 
 <Shot name="effects-editor" caption="The Effects editor with an effect selected." />
 
-On the left is the list of effects, with a **Filter files** box and the **Add** button. Select an effect to edit it on the right.
+On the left is the list of effects, with a **Filter files** box and the **Add** button (an icon). Select an effect to edit it on the right.
 
 The fields at the top are the same for every effect. At the bottom, **Specific Properties** has a **Select Effect Type** button. Choose a type, such as *Damage*, *Heal*, *Stun* or *Projectile*, and the fields of that type appear below. The type decides what the effect actually does. Every type is described in [Effect types](/basic/abilities-and-effects/effect-types).
 
@@ -50,14 +50,14 @@ An effect has a **time strategy**. It decides how long the effect exists and whe
 |---|---|---|
 | **Immediate** | Happens once and is over. It is never added to the target's effect list. It has no duration and no tick rate | A hit, a heal |
 | **Persistent** | Applies and stays until something removes it. It has no timer, so no duration | A passive bonus, an aura that lasts |
-| **Persistent ticking** | Stays until something removes it, and repeats every **Tick rate** seconds | A constant drain |
+| **Persistent Ticking** | Stays until something removes it, and repeats every **Tick rate** seconds | A constant drain |
 | **Temporary** | Lasts for its **Duration**, then ends | A buff, a stun |
-| **Temporary ticking** | Lasts for its **Duration** and repeats every **Tick rate** seconds | Poison, regeneration, burning |
+| **Temporary Ticking** | Lasts for its **Duration** and repeats every **Tick rate** seconds | Poison, regeneration, burning |
 
 | Field | Shown for | What it does |
 |---|---|---|
-| **Duration** | Temporary, Temporary ticking | Seconds the effect lasts. The shortest is **0.1**: a smaller value is raised to 0.1 |
-| **Tick rate** | Persistent ticking, Temporary ticking | Seconds between repeats |
+| **Duration** | Temporary, Temporary Ticking | Seconds the effect lasts. The shortest is **0.1**: a smaller value is raised to 0.1 |
+| **Tick rate** | Persistent Ticking, Temporary Ticking | Seconds between repeats |
 | **Follows local time** | Every strategy but Immediate and Persistent | The duration and the ticks count in the own time of the entity the effect is on: a [Time Zone](/advanced/abilities-and-effects/effects-area/time-zone-effect) or a [Time Dilation](/advanced/abilities-and-effects/effects-status-and-control/time-dilation-effect) at 0.5 makes a 10 s buff last 20 s and a poison tick half as often (at 0 it waits), a haste of time shortens them. Off = they keep world time. On by default; greyed out on the time effects themselves, which always keep world time |
 
 The editor only shows a field for the strategies that use it. **Duration** is not a way to make an effect permanent: a duration of `0` on a temporary effect still ends after 0.1 seconds. An effect that never ends, until something removes it, uses the **Persistent** strategy. An effect that happens once and is gone is **Immediate**.

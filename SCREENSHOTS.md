@@ -51,9 +51,9 @@ Save each picture as a **PNG** in `docs/public/screenshots/`, named exactly as i
 | `use-cast-settings.png` | `/basic/abilities-and-effects/using-an-ability` | The settings of the Cast strategy. |
 | `use-channel-settings.png` | `/basic/abilities-and-effects/using-an-ability` | The settings of the Channel strategy. |
 | `use-toggle-settings.png` | `/basic/abilities-and-effects/using-an-ability` | The settings of the Toggle strategy, with resource drain. |
-| `general-plugins-enable.png` | `/general/adding-the-addon` | Project Settings > Plugins, with the ChronicleNode plugin enabled. |
-| `general-database-tab.png` | `/general/adding-the-addon` | The Database tab, next to 2D, 3D, Script and AssetLib. |
-| `general-no-starting-map.png` | `/general/adding-the-addon` | The message in the Output panel when the project has no world yet. |
+| `general-plugins-enable.png` | `/general/adding-the-addon` | Project Settings > Addons > Plugins, with the ChronicleNode plugin enabled. |
+| `general-database-tab.png` | `/general/adding-the-addon` | The Database tab, next to 2D, 3D, Script and Asset Store. |
+| `general-no-starting-map.png` | `/general/adding-the-addon` | The message in Debugger > Errors when the project has no world yet. |
 | `general-top-bar.png` | `/general/editor-tour` | The top bar: category drop-down, tabs, Docs and the version. |
 | `general-category-dropdown.png` | `/general/editor-tour` | The category drop-down. |
 | `general-editor-layout.png` | `/general/editor-tour` | The list on the left and the fields of the selected item on the right. |

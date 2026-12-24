@@ -29,6 +29,10 @@ Above the lines, the table's **Pick style** says how a line is picked: none = by
 
 Each line can be moved (**Up**, **Down**) or taken away (**Remove**). **Add line** adds one.
 
+## Where things stand
+
+What a table makes stands on the ground. The members of a group, and the things spread round a place, each take the height of the ground where they are, so on a slope none ends up inside the hill or under it. A spot in a wall, a rock or a crate is not used: a member of a group stands closer in, and a spread thing looks for another spot. When there is none, it goes to the place itself. Round a place up in the air, with no ground, the height stays.
+
 ## Nothing
 
 A line of **Nothing** is the chance that the place stays empty. A table of three lines of weight `1` and a *Nothing* line of weight `1` leaves the place empty one time in four.

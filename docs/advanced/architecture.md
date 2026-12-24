@@ -9,7 +9,7 @@ A map of the whole toolkit: what lives where, how the game starts, how the big s
 | `res://addons/chroniclenode/` | The **toolkit**: the editor plugin and every reusable runtime system. It knows nothing about your game |
 | `res://src/data/` | Your **content**: the resources the editor makes (`.tres`), the asset folders, the configuration. The demo's content is here, so the project runs out of the box |
 
-A rule of thumb: *behaviour* belongs in the addon; *values, content and which preset is active* belong in `src/data/`. The engine is Godot 4.7 with the Forward Plus renderer.
+A rule of thumb: *behaviour* belongs in the addon; *values, content and which preset is active* belong in `src/data/`. The engine is Godot 4.8 with the Forward Plus renderer.
 
 ## The addon
 

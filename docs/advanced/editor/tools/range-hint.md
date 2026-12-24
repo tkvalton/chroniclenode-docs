@@ -10,10 +10,19 @@ The range hint of an exported number (`@export_range(least, most, step, "or_grea
 
 | | |
 |---|---|
+| `String` | [unit_of](#method-unit-of)( `property: Dictionary` ) *static* |
 | `Dictionary` | [parse](#method-parse)( `property: Dictionary` ) *static* |
 | `Range` | [apply](#method-apply)( `range_control: Range, property: Dictionary, fallback_step: float = 0.01, fallback_min: float = -999999.0, fallback_max: float = 999999.0` ) *static* |
 
+## Constants
+
+- `PackedStringArray` **SECONDS_PROPERTIES** = `["cast_duration", "channel_duration", "channel_tick_rate", "min_hold", "max_h...` - The numbers of abilities, effects and ability steps that are a time in seconds (a field gets the "s")
+
 ## Method descriptions
+
+### String unit_of( property: Dictionary ) {#method-unit-of}
+
+The unit a number's field shows: what its hint says ("suffix:%"), else "s" for a time in seconds, else none
 
 ### Dictionary parse( property: Dictionary ) {#method-parse}
 

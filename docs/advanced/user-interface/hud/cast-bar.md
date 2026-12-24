@@ -18,6 +18,7 @@ Modular cast bar component that can be used by ActionBarUI, Nameplate, or any UI
 | `ProgressBar` | [progress_bar](#prop-progress-bar) |  |
 | `Label` | [ability_label](#prop-ability-label) |  |
 | `Label` | [timer_label](#prop-timer-label) |  |
+| `Control` | [text_container](#prop-text-container) |  |
 | `Control` | [tick_marker_container](#prop-tick-marker-container) |  |
 
 ## Variables
@@ -82,6 +83,10 @@ Label showing ability name
 ### Label timer_label {#prop-timer-label}
 
 Label showing time remaining
+
+### Control text_container {#prop-text-container}
+
+What holds the labels when they stand outside the bar (under the bar of a nameplate): it is shown and hidden with the bar
 
 ### Control tick_marker_container {#prop-tick-marker-container}
 

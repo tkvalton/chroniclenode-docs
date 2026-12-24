@@ -6,7 +6,7 @@ An ability describes something an entity can do, and when and how it can do it. 
 
 <Shot name="abilities-editor" caption="The Abilities editor with an ability selected." />
 
-The whole ability is one page. On the left is the list of abilities, with a **Filter files** box and the **Add** button. A selected ability shows as an **outline** in the middle, and on the right the form of whatever is selected in the outline.
+The whole ability is one page. On the left is the list of abilities, with a **Filter files** box and the **Add** button (an icon). A selected ability shows as an **outline** in the middle, and on the right the form of whatever is selected in the outline.
 
 | Row of the outline | What the right side shows |
 |---|---|

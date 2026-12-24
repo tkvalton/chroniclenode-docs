@@ -70,9 +70,9 @@ An effect has a **time behaviour** that decides how long it lasts:
 |---|---|
 | **Immediate** | Happens once and is over: a hit, a heal |
 | **Persistent** | Applies and stays until something removes it: an aura |
-| **Persistent ticking** | Stays, and repeats at a set rate |
+| **Persistent Ticking** | Stays, and repeats at a set rate |
 | **Temporary** | Lasts for a duration, then ends: a buff, a stun |
-| **Temporary ticking** | Lasts for a duration and repeats at a set rate: poison, regeneration |
+| **Temporary Ticking** | Lasts for a duration and repeats at a set rate: poison, regeneration |
 
 An effect that is applied again while it is still running can **stack**, so a second application adds a [stack](/basic/keywords#stacks) instead of a second copy, up to a maximum, and can restart the timer.
 

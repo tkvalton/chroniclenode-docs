@@ -3,7 +3,7 @@
 This page adds ChronicleNode to a Godot project of your own. It shows the steps, what enabling the plugin does to your project, and what you see the first time you run it.
 
 ::: info Before you start
-You need **Godot 4.7** and a 3D project. If you only want to try the toolkit, the [template project](/general/template) needs no setup.
+You need **Godot 4.8** and a 3D project. If you only want to try the toolkit, the [template project](/general/template) needs no setup.
 :::
 
 ## 1. Copy the addon
@@ -24,10 +24,10 @@ If your project has no `addons` folder yet, create it. Go back to the Godot edit
 
 ## 2. Enable the plugin
 
-<Shot name="general-plugins-enable" caption="Project Settings > Plugins, with the ChronicleNode plugin enabled." />
+<Shot name="general-plugins-enable" caption="Project Settings > Addons > Plugins, with the ChronicleNode plugin enabled." />
 
 1. Open **Project > Project Settings**.
-2. Choose the **Plugins** tab.
+2. Choose the **Addons** tab, then **Plugins**.
 3. Tick **Enable** next to the ChronicleNode plugin.
 
 ::: tip Restart the editor
@@ -46,21 +46,21 @@ Enabling the plugin prepares your project so the toolkit can run. It never overw
 | **Adds shader globals** | The [shader globals](/basic/world/shader-globals) of the toolkit (the weather of the ground, the wind, the pictures of the water and of the plants that are pushed aside) |
 | **Creates the data folders** | A `res://src/data/` folder with one subfolder for each kind of content: abilities, effects, items, quests, worlds and so on. They start empty |
 | **Creates the settings files** | Five files in `res://src/data/config_data/` with the default settings: *Settings*, *[Gameplay Config](/basic/game-settings/gameplay-config)*, *UI Settings*, *Character Creation* and *[Collision Layers](/basic/game-settings/collision-layers)*. You edit them in the **Game Settings** editors |
-| **Adds the editor tab** | A **Database** tab next to **2D**, **3D**, **Script** and **AssetLib** |
+| **Adds the editor tab** | A **Database** tab next to **2D**, **3D**, **Script** and **Asset Store** |
 
 It does not create any content: there are no classes, abilities, items, quests or worlds until you make them.
 
 ## 3. Open the editor
 
-<Shot name="general-database-tab" caption="The Database tab, next to 2D, 3D, Script and AssetLib." />
+<Shot name="general-database-tab" caption="The Database tab, next to 2D, 3D, Script and Asset Store." />
 
 Click the **Database** tab. The editor opens on the **World** category, with nothing in it yet. Use the drop-down at the top left to move between the categories. The [editor tour](/general/editor-tour) explains them.
 
 ## What happens when you press Play
 
-<Shot name="general-no-starting-map" caption="The message in the Output panel when the project has no world yet." />
+<Shot name="general-no-starting-map" caption="The message in Debugger > Errors when the project has no world yet." />
 
-Press **Play** (**F5**) right away and the game starts, then stops with a message like this in Godot's *Output* panel:
+Press **Play** (**F5**) right away and the game starts, then stops with a message like this in Godot's *Debugger* panel, under *Errors*:
 
 ```
 No starting map found (id 5754345). Create a world in the editor (World > Worlds) and

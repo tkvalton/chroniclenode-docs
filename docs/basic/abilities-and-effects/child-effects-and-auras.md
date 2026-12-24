@@ -19,7 +19,7 @@ An [aura](/basic/keywords#aura) is an effect shown on the interface. You decide,
 | Effect | Type | Time strategy | Show as buff/debuff | Notes |
 |---|---|---|---|---|
 | **Blessing of Vigor** | Composite | Temporary, 30 s | **on**, Buff | **Remove child effects on end** on. Its children are the two below |
-| Vigor Regeneration | Heal | Temporary ticking, 30 s, tick 2 s | off | Heals every 2 seconds |
+| Vigor Regeneration | Heal | Temporary Ticking, 30 s, tick 2 s | off | Heals every 2 seconds |
 | Vigor Strength | Stat Modifier | Temporary, 30 s | off | +10 Strength |
 
 The player sees one icon, *Blessing of Vigor*, with one 30-second timer. Dispelling it removes the heal and the stat bonus with it, because the composite takes its children along.

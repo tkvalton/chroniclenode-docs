@@ -15,7 +15,7 @@ The shot flies from the muzzle towards the aimed point, so even with a camera ov
 
 <Shot name="aiming-aimed-settings" caption="The settings of the Aimed strategy." />
 
-Choose **Aimed** with **Strategy Type** in the targeting section of the [Abilities](/basic/abilities-and-effects/abilities) editor. It resolves to an entity when it can, and otherwise to the point the aim hits.
+Choose **Aimed** with **Strategy Type** on the row **Who it hits** in the [Abilities](/basic/abilities-and-effects/abilities) editor. It resolves to an entity when it can, and otherwise to the point the aim hits.
 
 The ability picks its target in this order, and uses the first that gives an answer:
 

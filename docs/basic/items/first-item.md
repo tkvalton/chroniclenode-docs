@@ -23,7 +23,7 @@ A material cannot be used. It is something to sell or to craft with. See [Items]
 
 The potion needs an **effect** to apply when it is drunk.
 
-5. Go to **Abilities & Effects > Effects**, click **Add**, name it `healing_potion_heal`, choose the category **Damage And Healing** and the type **HealEffect**, and confirm. Set **Display name** to `Healing Potion Heal`, leave **Time strategy** on **Immediate**, and under **Specific Properties** give the heal an amount of `40`. See [The amount of an effect](/basic/abilities-and-effects/effect-amount).
+5. Go to **Abilities & Effects > Effects**, click **Add**, name it `Healing Potion Heal`, choose the category **Damage & Healing** and the type **Heal**, and click **Accept**. Leave **Time strategy** on **Immediate**, and under **Specific Properties** set the **Base** of the **Amount** to `40`. See [The amount of an effect](/basic/abilities-and-effects/effect-amount).
 6. Back in **Items > Items**, click **Add**, name it `Healing Potion`, choose the kind **Consumable** and confirm.
 7. Tick **Stackable** with a **Max stack size** of `20`, and set a **Vendor value**.
 8. Under **Consumable**, set **Effect** to `Healing Potion Heal` (the button opens the catalog).
