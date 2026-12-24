@@ -79,6 +79,11 @@ export const groups = [
         "name": "PlayerEventTrigger",
         "base": "EventTrigger",
         "file": "data_classes/events/event_triggers/player_event_trigger.gd"
+      },
+      {
+        "name": "UnitEventTrigger",
+        "base": "PlayerEventTrigger",
+        "file": "data_classes/events/event_triggers/unit_event_trigger.gd"
       }
     ]
   },
@@ -126,42 +131,42 @@ export const groups = [
     "classes": [
       {
         "name": "EntityAbilityCastTrigger",
-        "base": "EventTrigger",
+        "base": "UnitAbilityCastTrigger",
         "file": "data_classes/events/event_triggers/entity/entity_ability_cast_trigger.gd"
       },
       {
         "name": "EntityBasicAttackCastTrigger",
-        "base": "EventTrigger",
+        "base": "UnitBasicAttackCastTrigger",
         "file": "data_classes/events/event_triggers/entity/entity_basic_attack_cast_trigger.gd"
       },
       {
         "name": "EntityCastingTrigger",
-        "base": "EventTrigger",
+        "base": "UnitCastingTrigger",
         "file": "data_classes/events/event_triggers/entity/entity_casting_trigger.gd"
       },
       {
         "name": "EntityCombatStateChangeTrigger",
-        "base": "EventTrigger",
+        "base": "UnitCombatStateTrigger",
         "file": "data_classes/events/event_triggers/entity/entity_combat_state_changed_trigger.gd"
       },
       {
         "name": "EntityDamageDealtTrigger",
-        "base": "EventTrigger",
+        "base": "UnitDamageDealtTrigger",
         "file": "data_classes/events/event_triggers/entity/entity_damage_dealt_trigger.gd"
       },
       {
         "name": "EntityDamageIncomingTrigger",
-        "base": "EventTrigger",
+        "base": "UnitDamageIncomingTrigger",
         "file": "data_classes/events/event_triggers/entity/entity_damage_incoming_trigger.gd"
       },
       {
         "name": "EntityDamageMitigatedTrigger",
-        "base": "EventTrigger",
+        "base": "UnitDamageMitigatedTrigger",
         "file": "data_classes/events/event_triggers/entity/entity_damage_mitigated_trigger.gd"
       },
       {
         "name": "EntityDamageTakenTrigger",
-        "base": "EventTrigger",
+        "base": "UnitDamageTakenTrigger",
         "file": "data_classes/events/event_triggers/entity/entity_damage_taken_trigger.gd"
       },
       {
@@ -171,32 +176,32 @@ export const groups = [
       },
       {
         "name": "EntityDeathTypeTrigger",
-        "base": "EventTrigger",
+        "base": "UnitDeathTrigger",
         "file": "data_classes/events/event_triggers/entity/entity_death_type_trigger.gd"
       },
       {
         "name": "EntityDeathUniqueTrigger",
-        "base": "EventTrigger",
+        "base": "UnitDeathTrigger",
         "file": "data_classes/events/event_triggers/entity/entity_death_unique_trigger.gd"
       },
       {
         "name": "EntityEffectTrigger",
-        "base": "EventTrigger",
+        "base": "UnitEffectTrigger",
         "file": "data_classes/events/event_triggers/entity/entity_effect_trigger.gd"
       },
       {
         "name": "EntityHealCastTrigger",
-        "base": "EventTrigger",
+        "base": "UnitHealCastTrigger",
         "file": "data_classes/events/event_triggers/entity/entity_heal_cast_trigger.gd"
       },
       {
         "name": "EntityHealingReceivedTrigger",
-        "base": "EventTrigger",
+        "base": "UnitHealingReceivedTrigger",
         "file": "data_classes/events/event_triggers/entity/entity_healing_recived_trigger.gd"
       },
       {
         "name": "EntityHealthChangedTrigger",
-        "base": "EventTrigger",
+        "base": "UnitHealthChangedTrigger",
         "file": "data_classes/events/event_triggers/entity/entity_health_changed_trigger.gd"
       },
       {
@@ -206,52 +211,52 @@ export const groups = [
       },
       {
         "name": "EntityInterruptedTrigger",
-        "base": "EventTrigger",
+        "base": "UnitInterruptedTrigger",
         "file": "data_classes/events/event_triggers/entity/entity_interrupted_trigger.gd"
       },
       {
         "name": "EntityLocalTimeTrigger",
-        "base": "EventTrigger",
+        "base": "UnitLocalTimeTrigger",
         "file": "data_classes/events/event_triggers/entity/entity_local_time_trigger.gd"
       },
       {
         "name": "EntityPetGainedTrigger",
-        "base": "EventTrigger",
+        "base": "UnitPetGainedTrigger",
         "file": "data_classes/events/event_triggers/entity/entity_pet_trigger.gd"
       },
       {
         "name": "EntityResourceChangedTrigger",
-        "base": "EventTrigger",
+        "base": "UnitResourceChangedTrigger",
         "file": "data_classes/events/event_triggers/entity/entity_resource_changed_trigger.gd"
       },
       {
         "name": "EntitySpecialDefensiveEffectTrigger",
-        "base": "EventTrigger",
+        "base": "UnitSpecialDefensiveEffectTrigger",
         "file": "data_classes/events/event_triggers/entity/entity_special_defensive_effect_trigger.gd"
       },
       {
         "name": "EntitySpecialHealingReceivedTrigger",
-        "base": "EventTrigger",
+        "base": "UnitSpecialHealingReceivedTrigger",
         "file": "data_classes/events/event_triggers/entity/entity_special_healing_received_trigger.gd"
       },
       {
         "name": "EntitySpecialOffensiveEffectTrigger",
-        "base": "EventTrigger",
+        "base": "UnitSpecialOffensiveEffectTrigger",
         "file": "data_classes/events/event_triggers/entity/entity_special_offensive_effect_trigger.gd"
       },
       {
         "name": "EntitySpecificAbilityCastTrigger",
-        "base": "EventTrigger",
+        "base": "UnitAbilityCastTrigger",
         "file": "data_classes/events/event_triggers/entity/entity_specific_ability_cast_trigger.gd"
       },
       {
         "name": "EntityStatChangedTrigger",
-        "base": "EventTrigger",
+        "base": "UnitStatChangedTrigger",
         "file": "data_classes/events/event_triggers/entity/entity_stat_changed_trigger.gd"
       },
       {
         "name": "EntityTargetChangedTrigger",
-        "base": "EventTrigger",
+        "base": "UnitTargetChangedTrigger",
         "file": "data_classes/events/event_triggers/entity/entity_target_changed_trigger.gd"
       }
     ]
@@ -418,12 +423,12 @@ export const groups = [
     "classes": [
       {
         "name": "PlayerAbilityCastTrigger",
-        "base": "PlayerEventTrigger",
+        "base": "UnitAbilityCastTrigger",
         "file": "data_classes/events/event_triggers/player/player_ability_cast_trigger.gd"
       },
       {
         "name": "PlayerBasicAttackCastTrigger",
-        "base": "PlayerEventTrigger",
+        "base": "UnitBasicAttackCastTrigger",
         "file": "data_classes/events/event_triggers/player/player_basic_attack_trigger.gd"
       },
       {
@@ -433,27 +438,27 @@ export const groups = [
       },
       {
         "name": "PlayerCombatStateChangedTrigger",
-        "base": "PlayerEventTrigger",
+        "base": "UnitCombatStateTrigger",
         "file": "data_classes/events/event_triggers/player/player_combat_state_change_trigger.gd"
       },
       {
         "name": "PlayerDamageDealtTrigger",
-        "base": "PlayerEventTrigger",
+        "base": "UnitDamageDealtTrigger",
         "file": "data_classes/events/event_triggers/player/player_damage_dealt_trigger.gd"
       },
       {
         "name": "PlayerDamageTakenTrigger",
-        "base": "PlayerEventTrigger",
+        "base": "UnitDamageTakenTrigger",
         "file": "data_classes/events/event_triggers/player/player_damage_taken_trigger.gd"
       },
       {
         "name": "PlayerDeathTrigger",
-        "base": "PlayerEventTrigger",
+        "base": "UnitDeathTrigger",
         "file": "data_classes/events/event_triggers/player/player_death_trigger.gd"
       },
       {
         "name": "PlayerEffectTrigger",
-        "base": "PlayerEventTrigger",
+        "base": "UnitEffectTrigger",
         "file": "data_classes/events/event_triggers/player/player_effect_trigger.gd"
       },
       {
@@ -463,17 +468,17 @@ export const groups = [
       },
       {
         "name": "PlayerHealCastTrigger",
-        "base": "PlayerEventTrigger",
+        "base": "UnitHealCastTrigger",
         "file": "data_classes/events/event_triggers/player/player_heal_cast_trigger.gd"
       },
       {
         "name": "PlayerHealingReceivedTrigger",
-        "base": "PlayerEventTrigger",
+        "base": "UnitHealingReceivedTrigger",
         "file": "data_classes/events/event_triggers/player/player_healing_received_trigger.gd"
       },
       {
         "name": "PlayerHealthChangedTrigger",
-        "base": "PlayerEventTrigger",
+        "base": "UnitHealthChangedTrigger",
         "file": "data_classes/events/event_triggers/player/player_health_changed_trigger.gd"
       },
       {
@@ -483,37 +488,37 @@ export const groups = [
       },
       {
         "name": "PlayerLocalTimeTrigger",
-        "base": "PlayerEventTrigger",
+        "base": "UnitLocalTimeTrigger",
         "file": "data_classes/events/event_triggers/player/player_local_time_trigger.gd"
       },
       {
         "name": "PlayerResourceChangedTrigger",
-        "base": "PlayerEventTrigger",
+        "base": "UnitResourceChangedTrigger",
         "file": "data_classes/events/event_triggers/player/player_resource_changed.gd"
       },
       {
         "name": "PlayerSpecialDefensiveEffectTrigger",
-        "base": "PlayerEventTrigger",
+        "base": "UnitSpecialDefensiveEffectTrigger",
         "file": "data_classes/events/event_triggers/player/player_special_defensive_effect_trigger.gd"
       },
       {
         "name": "PlayerSpecialHealingReceivedTrigger",
-        "base": "PlayerEventTrigger",
+        "base": "UnitSpecialHealingReceivedTrigger",
         "file": "data_classes/events/event_triggers/player/player_special_healing_received_trigger.gd"
       },
       {
         "name": "PlayerSpecialOffensiveEffectTrigger",
-        "base": "PlayerEventTrigger",
+        "base": "UnitSpecialOffensiveEffectTrigger",
         "file": "data_classes/events/event_triggers/player/player_special_offensive_effect_trigger.gd"
       },
       {
         "name": "PlayerSpecificAbilityCastTrigger",
-        "base": "PlayerEventTrigger",
+        "base": "UnitAbilityCastTrigger",
         "file": "data_classes/events/event_triggers/player/player_specific_ability_cast_trigger.gd"
       },
       {
         "name": "PlayerStatChangedTrigger",
-        "base": "PlayerEventTrigger",
+        "base": "UnitStatChangedTrigger",
         "file": "data_classes/events/event_triggers/player/player_stat_change_trigger.gd"
       }
     ]
@@ -600,6 +605,122 @@ export const groups = [
         "name": "TimeScaleChangedTrigger",
         "base": "EventTrigger",
         "file": "data_classes/events/event_triggers/time/time_scale_changed_trigger.gd"
+      }
+    ]
+  },
+  {
+    "text": "Triggers: unit",
+    "slug": "triggers-unit",
+    "classes": [
+      {
+        "name": "UnitAbilityCastTrigger",
+        "base": "UnitEventTrigger",
+        "file": "data_classes/events/event_triggers/unit/unit_ability_cast_trigger.gd"
+      },
+      {
+        "name": "UnitBasicAttackCastTrigger",
+        "base": "UnitEventTrigger",
+        "file": "data_classes/events/event_triggers/unit/unit_basic_attack_cast_trigger.gd"
+      },
+      {
+        "name": "UnitCastingTrigger",
+        "base": "UnitEventTrigger",
+        "file": "data_classes/events/event_triggers/unit/unit_casting_trigger.gd"
+      },
+      {
+        "name": "UnitCombatStateTrigger",
+        "base": "UnitEventTrigger",
+        "file": "data_classes/events/event_triggers/unit/unit_combat_state_trigger.gd"
+      },
+      {
+        "name": "UnitDamageDealtTrigger",
+        "base": "UnitEventTrigger",
+        "file": "data_classes/events/event_triggers/unit/unit_damage_dealt_trigger.gd"
+      },
+      {
+        "name": "UnitDamageIncomingTrigger",
+        "base": "UnitEventTrigger",
+        "file": "data_classes/events/event_triggers/unit/unit_damage_incoming_trigger.gd"
+      },
+      {
+        "name": "UnitDamageMitigatedTrigger",
+        "base": "UnitEventTrigger",
+        "file": "data_classes/events/event_triggers/unit/unit_damage_mitigated_trigger.gd"
+      },
+      {
+        "name": "UnitDamageTakenTrigger",
+        "base": "UnitEventTrigger",
+        "file": "data_classes/events/event_triggers/unit/unit_damage_taken_trigger.gd"
+      },
+      {
+        "name": "UnitDeathTrigger",
+        "base": "UnitEventTrigger",
+        "file": "data_classes/events/event_triggers/unit/unit_death_trigger.gd"
+      },
+      {
+        "name": "UnitEffectTrigger",
+        "base": "UnitEventTrigger",
+        "file": "data_classes/events/event_triggers/unit/unit_effect_trigger.gd"
+      },
+      {
+        "name": "UnitHealCastTrigger",
+        "base": "UnitEventTrigger",
+        "file": "data_classes/events/event_triggers/unit/unit_heal_cast_trigger.gd"
+      },
+      {
+        "name": "UnitHealingReceivedTrigger",
+        "base": "UnitEventTrigger",
+        "file": "data_classes/events/event_triggers/unit/unit_healing_received_trigger.gd"
+      },
+      {
+        "name": "UnitHealthChangedTrigger",
+        "base": "UnitEventTrigger",
+        "file": "data_classes/events/event_triggers/unit/unit_health_changed_trigger.gd"
+      },
+      {
+        "name": "UnitInterruptedTrigger",
+        "base": "UnitEventTrigger",
+        "file": "data_classes/events/event_triggers/unit/unit_interrupted_trigger.gd"
+      },
+      {
+        "name": "UnitLocalTimeTrigger",
+        "base": "UnitEventTrigger",
+        "file": "data_classes/events/event_triggers/unit/unit_local_time_trigger.gd"
+      },
+      {
+        "name": "UnitPetGainedTrigger",
+        "base": "UnitEventTrigger",
+        "file": "data_classes/events/event_triggers/unit/unit_pet_gained_trigger.gd"
+      },
+      {
+        "name": "UnitResourceChangedTrigger",
+        "base": "UnitEventTrigger",
+        "file": "data_classes/events/event_triggers/unit/unit_resource_changed_trigger.gd"
+      },
+      {
+        "name": "UnitSpecialDefensiveEffectTrigger",
+        "base": "UnitEventTrigger",
+        "file": "data_classes/events/event_triggers/unit/unit_special_defensive_effect_trigger.gd"
+      },
+      {
+        "name": "UnitSpecialHealingReceivedTrigger",
+        "base": "UnitEventTrigger",
+        "file": "data_classes/events/event_triggers/unit/unit_special_healing_received_trigger.gd"
+      },
+      {
+        "name": "UnitSpecialOffensiveEffectTrigger",
+        "base": "UnitEventTrigger",
+        "file": "data_classes/events/event_triggers/unit/unit_special_offensive_effect_trigger.gd"
+      },
+      {
+        "name": "UnitStatChangedTrigger",
+        "base": "UnitEventTrigger",
+        "file": "data_classes/events/event_triggers/unit/unit_stat_changed_trigger.gd"
+      },
+      {
+        "name": "UnitTargetChangedTrigger",
+        "base": "UnitEventTrigger",
+        "file": "data_classes/events/event_triggers/unit/unit_target_changed_trigger.gd"
       }
     ]
   },

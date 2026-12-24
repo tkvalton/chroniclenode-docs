@@ -16,6 +16,7 @@ Popup for editing array parameters with type support
 | `Array` | [element_containers](#var-element-containers) | `[]` |
 | `String` | [array_element_type](#var-array-element-type) | `"string"  # Default type` |
 | `bool` | [is_content_created](#var-is-content-created) | `false` |
+| `String` | [pick_kind](#var-pick-kind) | `""  # ids of this kind of thing: each element is picked b...` |
 | `Dictionary` | [available_types](#var-available-types) | `{ ... }` |
 
 ## Methods
@@ -51,6 +52,10 @@ Popup for editing array parameters with type support
 *No description yet.*
 
 ### bool is_content_created = false {#var-is-content-created}
+
+*No description yet.*
+
+### String pick_kind = ""  # ids of this kind of thing: each element is picked by n {#var-pick-kind}
 
 *No description yet.*
 

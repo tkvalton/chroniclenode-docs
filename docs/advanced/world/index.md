@@ -90,7 +90,20 @@ events.object_opened.connect(func(object: InteractableObject, by: Entity) -> voi
 		print(by.display_name, " opened ", object.name))
 ```
 
-**A signal that has no place above,** on every unit, also those that spawn later. `for_each_unit` (and `for_each_object`) calls you with each one:
+**A signal of a unit that has no place above,** on every unit, also those that spawn later: `listen_to_units`. Your listener gets the values of the signal and then the unit. Stop with `stop_listening_to_units` and the same listener:
+
+```gdscript
+func start_watching_casts() -> void:
+	InstanceUtility.system_hub.world_events.listen_to_units(&"ability_cast", _on_any_cast)
+
+func _on_any_cast(ability: AbilityInstance, _target: Variant, unit: Entity) -> void:
+	print(unit.display_name, " casts ", ability.get_display_name())
+
+func stop_watching_casts() -> void:
+	InstanceUtility.system_hub.world_events.stop_listening_to_units(&"ability_cast", _on_any_cast)
+```
+
+**To do something with each unit** instead, `for_each_unit` (and `for_each_object` for objects) calls you with every one there is and every one that comes later:
 
 ```gdscript
 func _watch_health(unit: Entity) -> void:

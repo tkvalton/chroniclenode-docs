@@ -99,7 +99,7 @@ The options of failure handling: skip to next, retry task, restart schedule, abo
 
 ## Constants
 
-- `float` **EMPTY_ROUND_SECONDS** = `1.0` - How long a schedule waits after a round in which nothing took any time
+- `float` **EMPTY_ROUND_SECONDS** = `1.0` - How long a schedule waits after a round in which nothing took any time, or when no task is possible
 
 ## Property descriptions
 
@@ -237,7 +237,7 @@ Get the current task being executed
 
 ### void reset_schedule() {#method-reset-schedule}
 
-Reset the schedule to its initial state
+Reset the schedule to its initial state. Nothing runs afterwards: the kinds of schedule start again themselves
 
 ### String get_debug_status() {#method-get-debug-status}
 

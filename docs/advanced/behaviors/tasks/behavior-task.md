@@ -164,7 +164,7 @@ Duration after which the task automatically completes (0 = no limit)
 
 ### float cooldown_time = 0.0 {#prop-cooldown-time}
 
-Cooldown after task completion before it can run again
+Cooldown after task completion before it can run again (seconds). Meanwhile the schedule passes over it
 
 ### float minimum_runtime = 0.0 {#prop-minimum-runtime}
 
@@ -196,7 +196,7 @@ Whether to allow teleportation as last resort
 
 ### Array[EntityCondition] execution_conditions = [] {#prop-execution-conditions}
 
-Conditions that must be met for this task to start
+Conditions that must be met for this task to start. While they are not met the schedule passes over it
 
 ### float max_distance_from_start = -1.0 {#prop-max-distance-from-start}
 

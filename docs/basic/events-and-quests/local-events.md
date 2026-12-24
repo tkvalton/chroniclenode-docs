@@ -63,6 +63,8 @@ Adding a row that is about a thing starts **Pick target** by itself: click the *
 | A container is opened | A chest or crate is opened |
 | An object is unlocked | A lock opens |
 | An NPC dies | A placed NPC dies |
+| Anyone dies | Any unit dies: an NPC, a pet or a player of the party |
+| The player dies | A player of the party dies |
 | A timer ends / Every few seconds | After a time, or again and again |
 
 **If**: a switch is on / off, a door is open / closed, the player is / is not in an area, a spawner has nothing alive, random chance, a place is discovered on the map ([discovery](/basic/world/world-map#discovery)), a travel route is known ([fast travel](/basic/world/world-map#fast-travel)).

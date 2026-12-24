@@ -15,7 +15,7 @@ Most quests are offered and handed in through a [conversation](/basic/behaviors/
 
 ### Objectives
 
-Right-click **Objectives** in the tree and **Add Objective**. An objective is a thing the player must do. It is made of an **event trigger** (the same [triggers](/basic/events-and-quests/event-triggers) that start events) and some display settings. "Kill 3 wolves" is an *Entity Death Type* trigger with a count of 3; "Talk to the king" is an *Entity Interact* trigger; "Reach the old mill" is a *Trigger area Detection Player* trigger.
+Right-click **Objectives** in the tree and **Add Objective**. An objective is a thing the player must do. It is made of an **event trigger** (the same [triggers](/basic/events-and-quests/event-triggers) that start events) and some display settings. "Kill 3 wolves" is a *Unit Death* trigger (**Who** *This Type*) with a count of 3; "Talk to the king" is an *Entity Interact* trigger; "Reach the old mill" is a *Trigger area Detection Player* trigger.
 
 | Setting | What it does | Default |
 |---|---|---|
@@ -38,7 +38,7 @@ The quest is complete when every **required** objective is complete.
 
 #### Objectives that count
 
-An objective that counts shows a tally (**3 / 10**): the *Entity Death Type* trigger (defeat 10 wolves), the *Player Has X Items* trigger (have 10 herbs), the *Player Currency Changed* trigger (gain 10 boar meat) and the *Player Gathered* trigger (gather from a [node](/basic/entities/interaction-types#gather) 8 times). *Player Has X Items* is done the moment the player holds that many, **including what the player already holds** when the objective starts. If the player drops below it again, the objective that was done stays done.
+An objective that counts shows a tally (**3 / 10**): the *Unit Death* trigger (defeat 10 wolves), the *Player Has X Items* trigger (have 10 herbs), the *Player Currency Changed* trigger (gain 10 boar meat) and the *Player Gathered* trigger (gather from a [node](/basic/entities/interaction-types#gather) 8 times). *Player Has X Items* is done the moment the player holds that many, **including what the player already holds** when the objective starts. If the player drops below it again, the objective that was done stays done.
 
 #### Currency as a quest track
 

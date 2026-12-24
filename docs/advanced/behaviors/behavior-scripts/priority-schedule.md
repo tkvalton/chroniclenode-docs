@@ -4,7 +4,7 @@
 
 **Inherits:** [TaskSchedule](/advanced/behaviors/behavior-scripts/task-schedule) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-PrioritySchedule executes tasks based on priority and conditions using clean signal-based communication. Tasks are evaluated each time and the highest priority valid task is selected. This is ideal for reactive behavior where conditions frequently change.
+PrioritySchedule executes tasks based on priority and conditions using clean signal-based communication. Tasks are evaluated each time and the highest priority valid task is selected. This is ideal for reactive behavior where conditions frequently change. The task that just ran comes after the other possible ones, so they take turns; alone it runs again. When no task is possible, the schedule looks again after a second.
 
 ## Properties
 
@@ -68,7 +68,7 @@ The execution strategy for this schedule
 
 ### ExecutionType execution_type = ExecutionType.PRIORITY {#prop-execution-type}
 
-Priority: the highest task whose conditions are met runs.
+Priority: the highest task whose conditions are met runs. When it is over the others that are possible come first; when it is the only one it runs again. When no task is possible, the schedule looks again after a second.
 
 *Priority Settings*
 

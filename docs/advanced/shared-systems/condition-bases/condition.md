@@ -12,6 +12,7 @@ Base class for all conditions that evaluate game state. Conditions return true o
 
 | | | |
 |---|---|---|
+| `Callable` | [id_names](#var-id-names) |  |
 | `GameHost.SystemHub` | [system_hub](#var-system-hub) |  |
 
 ## Methods
@@ -41,6 +42,10 @@ The options of check logic: equal, greater, less, greater equal, less equal, not
 - **NOT_CONTAINS** = `7`
 
 ## Variable descriptions
+
+### Callable id_names {#var-id-names}
+
+What the editor calls the thing an id of a condition means: Callable(property_name, value) -&gt; String. A running game has none and says the number
 
 ### GameHost.SystemHub system_hub {#var-system-hub}
 

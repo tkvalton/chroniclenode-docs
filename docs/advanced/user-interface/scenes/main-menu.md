@@ -32,6 +32,7 @@ Key features:
 | `void` | [connect_signals](#method-connect-signals)() |
 | `void` | [set_ui_scale](#method-set-ui-scale)( `ui_scale: float` ) |
 | `bool` | [check_if_saves_exist](#method-check-if-saves-exist)() |
+| `void` | [update_save_buttons](#method-update-save-buttons)() |
 | `String` | [get_most_recent_save](#method-get-most-recent-save)() |
 | `void` | [close_all_windows](#method-close-all-windows)() |
 
@@ -58,6 +59,10 @@ Apply UI scale to all panel interfaces
 ### bool check_if_saves_exist() {#method-check-if-saves-exist}
 
 Check if any save files exist (autosave or manual saves)
+
+### void update_save_buttons() {#method-update-save-buttons}
+
+Continue and Load Game are offered only when there is a save
 
 ### String get_most_recent_save() {#method-get-most-recent-save}
 

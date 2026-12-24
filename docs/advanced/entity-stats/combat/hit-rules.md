@@ -14,7 +14,9 @@ The hit roll: does an attack reach its target? It is made once per use of an abi
 
 The chance to hit is one readable number (see get_chance), so a tooltip or an AI can ask for it:
 
+```gdscript
 chance = base (melee or ranged) + accuracy of the attacker - evasion of the target + the change of the level gap, kept between the minimum and the maximum
+```
 
 Everything is set in Game settings, Gameplay Config, Combat, Hit Rules, on the ability (Hit rule, Attack style) and in the stats (HitChanceStatEffect). See docs/systems/entity-stats.md, section 32.
 

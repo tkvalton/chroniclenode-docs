@@ -94,6 +94,7 @@ Rules for triggers: connect with a handler you keep (a bound `Callable` made onc
 | [LetterTrigger](/advanced/events-and-quests/bases/letter-trigger) | The base of the triggers about a letter (arrived, read, taken). |
 | [PlayerEventAction](/advanced/events-and-quests/bases/player-event-action) | Base class for actions that target player(s). |
 | [PlayerEventTrigger](/advanced/events-and-quests/bases/player-event-trigger) | Base class for triggers that monitor player(s). |
+| [UnitEventTrigger](/advanced/events-and-quests/bases/unit-event-trigger) | Base class for triggers about something that happens to a unit: a player, an NPC or a pet. |
 <!-- /classes -->
 
 ### Popups

@@ -10,6 +10,8 @@ Utility class for mapping property names to database/selector types Single sourc
 
 | | |
 |---|---|
+| `String` | [event_selector](#method-event-selector)( `property_name: String` ) *static* |
+| `String` | [describe_definition](#method-describe-definition)( `database: String, id: Variant` ) *static* |
 | `String` | [get_database_for_property](#method-get-database-for-property)( `property_name: String` ) *static* |
 | `bool` | [has_database_mapping](#method-has-database-mapping)( `property_name: String` ) *static* |
 | `Array[String]` | [get_properties_for_database](#method-get-properties-for-database)( `database_name: String` ) *static* |
@@ -24,8 +26,17 @@ Utility class for mapping property names to database/selector types Single sourc
 ## Constants
 
 - `Dictionary` **PROPERTY_SELECTORS** = `{`
+- `Dictionary` **EVENT_SELECTORS** = `{` - Names that only events, conditions and triggers use: the definition, or the thing in a world (PlacedThings), that their number or text means. (Kept apart: the effect and Unique Object panels read PROPERTY_SELECTORS)
 
 ## Method descriptions
+
+### String event_selector( property_name: String ) {#method-event-selector}
+
+What an event, condition or trigger setting of this name means ("" = a plain value)
+
+### String describe_definition( database: String, id: Variant ) {#method-describe-definition}
+
+A definition by its id, in words; an id that leads nowhere says so
 
 ### String get_database_for_property( property_name: String ) {#method-get-database-for-property}
 

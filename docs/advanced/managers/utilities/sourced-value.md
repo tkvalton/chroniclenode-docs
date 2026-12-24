@@ -8,7 +8,10 @@ One value of something (its faction, its gravity, a switch) that several sources
 
 ## Description
 
-target.faction = SourcedValue.give(target, &amp;"faction", effect_instance, charmer.faction, target.faction) target.faction = SourcedValue.take_back(target, &amp;"faction", effect_instance, target.faction)
+```gdscript
+target.faction = SourcedValue.give(target, &"faction", effect_instance, charmer.faction, target.faction)
+target.faction = SourcedValue.take_back(target, &"faction", effect_instance, target.faction)
+```
 
 ## Variables
 

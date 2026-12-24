@@ -45,6 +45,14 @@ The actions run **in order, one after another**: each one finishes before the ne
 - An action that **cannot do its job fails**: a quest that does not exist, an object that does not exist, an NPC that is not there. The event fails with it. The rest of its actions do not run. **The Godot output shows a warning** for the action and for the event ("Event action failed: ...", "Event 12 (name) failed"), so a developer can see why an event stopped.
 - **An event decides.** The quest actions do not ask the quest for permission: *Activate Quest* starts the quest even if the player does not meet its requirements, it is on a cooldown, it was done and is not repeatable, or it failed for good (it starts again from the beginning), and the limit of active quests does not stop it. *Complete Quest* on a quest that is not running starts it first. If a quest must not change under some conditions, put those conditions on the event. A quest that is already running is left as it is. Two things an event still cannot do: change a quest that is not running with *Fail Quest* or *Complete Quest Objective* (there is nothing to change: the action fails with a warning), and start a quest of a quest line before the line reaches its step.
 
+## Pointing at things in a world
+
+Some settings of triggers, conditions and actions mean one thing in a world: a placed NPC or object, a spawner, an encounter, a trigger area, a local event, a map marker, a travel point or a route. Where the window offers the list, you pick it **by name**: the list shows every one with its world, the open world first. The sentences and descriptions then say names too.
+
+The thing is stored as its number. You can still type one (**Or type the id:** under the list), for a thing that is in no list: one made by code or by a spawner. A setting that has no list takes the number.
+
+A text such as *12: no spawner has this id* means that nothing in the lists has that number: the thing was deleted, the number was mistyped, or it is one that only exists while the game runs. The number stays as it is until you change it.
+
 ## How often an event runs
 
 By default an event runs **every time**: when it finishes, it is ready again, and the next time one of its triggers fires (and the conditions hold) it runs again from its first action. An event does not run while it is already running.
@@ -68,7 +76,7 @@ Each event has its own **local variables**: named values of type int, float, boo
 
 **Hand out a quest at sunrise.** Trigger: *Game Time* 06:00. Action: *Activate Quest* (the daily quest). A quest that is already running is left as it is; one that was done or is on a cooldown starts again, because the event decides.
 
-**The king's death changes the world.** Trigger: *Entity Death Unique* (the king). Actions: *Set Global Variable* `king_dead` = true; *Set Entity [Faction](/basic/behaviors/factions)* (the guards, hostile); *Fail Quest* (Serve the Crown).
+**The king's death changes the world.** Trigger: *Unit Death* with **Who** *This One* (the king). Actions: *Set Global Variable* `king_dead` = true; *Set Entity [Faction](/basic/behaviors/factions)* (the guards, hostile); *Fail Quest* (Serve the Crown).
 
 ## See also
 

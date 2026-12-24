@@ -10,7 +10,10 @@ Keeps values what they are through a save file.
 
 A save is JSON, and JSON only has text, true and false, one kind of number, lists, and dictionaries with text as keys. Everything else changes on the way: a whole number comes back as a float, a number key as text, a Vector3 or a Color as text like "(1.0, 0.5, 0.2)". For data whose shape the code does not know (custom data of an effect, metadata of an entity, variables of an event), turn it around on both sides:
 
-save_data["meta_data"] = SaveValues.encode(meta_data)                  # in to_save_data meta_data = SaveValues.decode(save_data.get("meta_data", &#123;&#125;))          # in from_save_data
+```gdscript
+  save_data["meta_data"] = SaveValues.encode(meta_data)                  # in to_save_data
+  meta_data = SaveValues.decode(save_data.get("meta_data", {}))          # in from_save_data
+```
 
 A value JSON keeps is written as it is. The others are written as a dictionary with one key that starts with "$" and says the type: 5                    &#123;"$int": "5"&#125; Vector3(1, 2, 3)     &#123;"$Vector3": [1.0, 2.0, 3.0]&#125; &#123;7: "a"&#125;             &#123;"$Dictionary": [[&#123;"$int": "7"&#125;, "a"]]&#125;
 

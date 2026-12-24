@@ -2,70 +2,19 @@
 
 # PlayerEffectTrigger
 
-**Inherits:** [PlayerEventTrigger](/advanced/events-and-quests/bases/player-event-trigger) < [EventTrigger](/advanced/events-and-quests/bases/event-trigger) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
+**Inherits:** [UnitEffectTrigger](/advanced/events-and-quests/triggers-unit/unit-effect-trigger) < [UnitEventTrigger](/advanced/events-and-quests/bases/unit-event-trigger) < [PlayerEventTrigger](/advanced/events-and-quests/bases/player-event-trigger) < [EventTrigger](/advanced/events-and-quests/bases/event-trigger) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-Triggers when target player(s) gain or lose a specific effect
-
-## Properties
-
-| | | |
-|---|---|---|
-| `int` | [effect_id](#prop-effect-id) | `0` |
-| `EffectTriggerType` | [trigger_on](#prop-trigger-on) | `EffectTriggerType.GAINED` |
+The old class of UnitEffectTrigger, for files and code that name it: about the player. Use UnitEffectTrigger, and its setting `who`
 
 ## Methods
 
 | | |
 |---|---|
 | `String` | [get_display_name](#method-get-display-name)() |
-| `String` | [get_function_description](#method-get-function-description)() |
-| `void` | [setup_player_connection](#method-setup-player-connection)( `player: Player` ) |
-| `void` | [cleanup_player_connection](#method-cleanup-player-connection)( `player: Player` ) |
-| `bool` | [is_triggered](#method-is-triggered)( `event_data: Dictionary` ) |
-| `String` | [generate_objective_description](#method-generate-objective-description)() |
-
-## Enumerations
-
-### enum EffectTriggerType {#enum-effecttriggertype}
-
-The options of effect trigger type: gained, lost.
-
-- **GAINED** = `0`
-- **LOST** = `1`
-
-## Property descriptions
-
-### int effect_id = 0 {#prop-effect-id}
-
-The effect to wait for.
-
-### EffectTriggerType trigger_on = EffectTriggerType.GAINED {#prop-trigger-on}
-
-Fire when the effect is gained or lost.
 
 ## Method descriptions
 
 ### String get_display_name() {#method-get-display-name}
 
-The name of the trigger in the editor.
-
-### String get_function_description() {#method-get-function-description}
-
-The sentence the editor shows for the trigger, with &#123;placeholders&#125; for its values.
-
-### void setup_player_connection( player: Player ) {#method-setup-player-connection}
-
-Connects the signal of a player this trigger listens to.
-
-### void cleanup_player_connection( player: Player ) {#method-cleanup-player-connection}
-
-Disconnects the signal of a player.
-
-### bool is_triggered( event_data: Dictionary ) {#method-is-triggered}
-
-Does this event data satisfy the trigger? Called when the signal the trigger listens to fires.
-
-### String generate_objective_description() {#method-generate-objective-description}
-
-The line of the quest objective this trigger makes ("Kill 5 wolves").
+The name of the trigger in the editor
 

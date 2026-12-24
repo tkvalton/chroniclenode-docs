@@ -183,19 +183,42 @@ const inlineCode = text => {
 function paragraphs(docLines) {
   const out = []
   let current = []
-  for (const l of docLines) {
+  // an indented block after an empty line is an example: it stays as it is written
+  const fences = []
+  let example = null
+  const endExample = () => {
+    if (!example) return
+    while (example.at(-1) === '') example.pop()
+    fences.push('```gdscript\n' + example.join('\n') + '\n```')
+    out.push(`\u0000${fences.length - 1}`)
+    example = null
+  }
+  for (const [k, l] of docLines.entries()) {
+    if (example) {
+      if (l.trim() === '') { example.push(''); continue }
+      if (/^(\s{2}|\t)/.test(l)) { example.push(l.replace(/^\s{2}/, '')); continue }
+      endExample()
+    }
+    if (/^\s{2,}\S/.test(l) && !/^\s*([-*]|\d+\.)\s/.test(l) && (k === 0 || docLines[k - 1].trim() === '')) {
+      if (current.length) out.push(current.join(' '))
+      current = []
+      example = [l.replace(/^\s{2}/, '')]
+      continue
+    }
     if (l.trim() === '') { if (current.length) out.push(current.join(' ')); current = []; continue }
     if (/^\s*[-*]\s/.test(l) || /^\d+\.\s/.test(l)) { if (current.length) out.push(current.join(' ')); current = []; out.push(l.trim()); continue }
     current.push(l.trim())
   }
   if (current.length) out.push(current.join(' '))
+  endExample()
   // list items stay together
   const merged = []
   for (const p of out) {
     if (/^[-*]\s/.test(p) && merged.length && /^[-*]\s/.test(merged[merged.length - 1].split('\n').pop())) merged[merged.length - 1] += '\n' + p
     else merged.push(p)
   }
-  return merged.map(p => inlineCode(p)).join('\n\n')
+  // (an example has no empty line inside what the page is split by: see renderClass)
+  return merged.map(p => p.startsWith('\u0000') ? fences[Number(p.slice(1))].replace(/\n\n/g, '\n \n') : inlineCode(p)).join('\n\n')
 }
 
 const anchor = name => name.toLowerCase().replace(/_/g, '-')

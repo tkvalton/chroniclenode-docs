@@ -8,7 +8,9 @@ A list of resources edited in place: a container for each item (titled with a li
 
 ## Description
 
-list.setup(config.exposed_effects, func() -&gt; Resource: return WeatherEffectEntry.new(), func(item: Resource) -&gt; String: return item.describe(), func(_item: Resource) -&gt; Control: return WeatherEffectEntryForm.new())
+```gdscript
+list.setup(config.exposed_effects, func() -> Resource: return WeatherEffectEntry.new(), func(item: Resource) -> String: return item.describe(), func(_item: Resource) -> Control: return WeatherEffectEntryForm.new())
+```
 
 ## Methods
 

@@ -41,7 +41,7 @@ The conditions are in [Conditions](/basic/shared-systems/conditions), the requir
         spawn · open a door · start a quest · set a variable · show a popup
 ```
 
-A **trigger** listens to something in the game. The same triggers are used by events (to start them) and by quest objectives (to complete them): "kill 3 wolves" is an objective with an *Entity Death Type* trigger and a count of 3. This is why there is one list of triggers, not two.
+A **trigger** listens to something in the game. The same triggers are used by events (to start them) and by quest objectives (to complete them): "kill 3 wolves" is an objective with a *Unit Death* trigger for the wolf type and a count of 3. This is why there is one list of triggers, not two.
 
 ## The run-time state is separate from your data
 

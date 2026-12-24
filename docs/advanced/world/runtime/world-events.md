@@ -8,7 +8,11 @@ Everything that happens in the world, in one place: connect here to hear it of A
 
 ## Description
 
-system_hub.world_events.unit_died.connect(func(unit: Entity, killer: Variant) -&gt; void: print(unit.display_name, " died"))
+```gdscript
+system_hub.world_events.unit_died.connect(func(unit: Entity, killer: Variant) -> void: print(unit.display_name, " died"))
+```
+
+A signal of the units that has no place here can be heard of all of them too, see listen_to_units.
 
 The first argument is always who or what it happened to, then what, then by whom (null when nobody did it: an event, a timer, the world). The units are the NPCs, the pets and the players of the active party.
 
@@ -21,6 +25,8 @@ In a co-op game these fire where the rules are: a game that only shows what anot
 | `Array[Entity]` | [get_units](#method-get-units)() |
 | `Array[InteractableObject]` | [get_objects](#method-get-objects)() |
 | `void` | [for_each_unit](#method-for-each-unit)( `callable: Callable` ) |
+| `void` | [listen_to_units](#method-listen-to-units)( `signal_name: StringName, listener: Callable` ) |
+| `void` | [stop_listening_to_units](#method-stop-listening-to-units)( `signal_name: StringName, listener: Callable` ) |
 | `void` | [for_each_object](#method-for-each-object)( `callable: Callable` ) |
 | `void` | [follow_registry](#method-follow-registry)( `registry: ObjectRegistry` ) |
 | `void` | [follow_party](#method-follow-party)( `party: PartyManager` ) |
@@ -136,6 +142,20 @@ Every object that is there now
 ### void for_each_unit( callable: Callable ) {#method-for-each-unit}
 
 Calls you with every unit there is, and with every one that comes later: to connect to signals of theirs that have no place above. Ends with `unit_added.disconnect(callable)`
+
+### void listen_to_units( signal_name: StringName, listener: Callable ) {#method-listen-to-units}
+
+Hears a signal of every unit there is and of every one that comes later: the listener gets the values of the signal and then the unit.
+
+```gdscript
+system_hub.world_events.listen_to_units(&"ability_cast", func(ability: AbilityInstance, target: Variant, unit: Entity) -> void: print(unit.display_name))
+```
+
+The units are connected once for a signal, however many listen, and only while somebody does. Ends with stop_listening_to_units
+
+### void stop_listening_to_units( signal_name: StringName, listener: Callable ) {#method-stop-listening-to-units}
+
+Stops what listen_to_units began (the same listener)
 
 ### void for_each_object( callable: Callable ) {#method-for-each-object}
 

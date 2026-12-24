@@ -12,7 +12,12 @@ Slot 1 of a per-point stat effect (optional, off by default): reshapes the stat 
 
 To add your own, create a child class in your project folder (see docs/systems/entity-stats.md, section 18.2):
 
-@tool class_name MyDiminishingReturns extends DiminishingReturns func apply(points: float, context: FormulaContext = null) -&gt; float: return sqrt(points) * 10.0
+```gdscript
+@tool
+class_name MyDiminishingReturns extends DiminishingReturns
+func apply(points: float, context: FormulaContext = null) -> float:
+    return sqrt(points) * 10.0
+```
 
 Rules: `@tool`, a pure function of the inputs (no state, no scene access), and a `class_name`.
 

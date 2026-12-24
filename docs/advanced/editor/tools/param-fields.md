@@ -12,6 +12,7 @@ The settings fields of the windows that make and edit a condition or an action f
 
 Cancel leaves the resource as it was; a preset stays referred to). Its chance readout reads the chance box of the same window;
 
+- the id of a definition or of a thing in a world (PropertySelectorRegistry.event_selector): picked by name, or typed (IdPickField);
 - a number with a range hint: a box with that least, most and step (RangeHint); a chance 0 to 1 on the one chance step (ChanceField);
 - an enum: a list; a bool, an int, a float, a String, a Vector3: a box each.
 

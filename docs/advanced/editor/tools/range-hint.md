@@ -17,6 +17,7 @@ The range hint of an exported number (`@export_range(least, most, step, "or_grea
 ## Constants
 
 - `PackedStringArray` **SECONDS_PROPERTIES** = `["cast_duration", "channel_duration", "channel_tick_rate", "min_hold", "max_h...` - The numbers of abilities, effects and ability steps that are a time in seconds (a field gets the "s")
+- `Dictionary` **MINUS_ONE_MEANS** = `{"max_active_duration": "unlimited", "pierce_count": "every target", "enchant...` - The numbers whose value below zero (-1) is not a number: what it means, shown in words beside the field (PropertyRowHelp)
 
 ## Method descriptions
 

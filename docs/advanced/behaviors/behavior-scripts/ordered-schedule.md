@@ -6,7 +6,7 @@
 
 **Inherited by:** [WanderSchedule](/advanced/behaviors/behavior-scripts/wander-schedule)
 
-OrderedSchedule executes tasks in a defined sequence using clean signal-based communication. Tasks are run one after another: Task 1 → Task 2 → Task 3 → repeat (if looping).
+OrderedSchedule executes tasks in a defined sequence using clean signal-based communication. Tasks are run one after another: Task 1 → Task 2 → Task 3 → repeat (if looping). A task that is on its cooldown or whose conditions are not met is passed over in that round. When no task is possible at all, the schedule looks again after a second.
 
 ## Properties
 
@@ -53,7 +53,7 @@ The execution strategy for this schedule
 
 ### ExecutionType execution_type = ExecutionType.ORDERED {#prop-execution-type}
 
-Ordered: the tasks run one after the other.
+Ordered: the tasks run one after the other. A task that is on its cooldown or whose conditions are not met is passed over in that round; when no task is possible at all, the schedule looks again after a second.
 
 ## Variable descriptions
 
@@ -93,7 +93,7 @@ Get total number of completed cycles
 
 ### void reset_schedule() {#method-reset-schedule}
 
-Reset the schedule to the beginning
+Starts the schedule again from its first task (while the behaviour waits: when it goes on)
 
 ### void restart_schedule() {#method-restart-schedule}
 

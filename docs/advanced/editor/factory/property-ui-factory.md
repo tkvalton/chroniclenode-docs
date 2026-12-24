@@ -17,6 +17,7 @@ Factory for creating UI controls with consistent styling and behavior Uses class
 | | |
 |---|---|
 | `HBoxContainer` | [create_property_row](#method-create-property-row)( `label_text: String, control: Control, target_container: Control = null, tooltip: String = ""` ) *static* |
+| `String` | [picker_label](#method-picker-label)( `label_text: String` ) *static* |
 | `VBoxContainer` | [create_section_header](#method-create-section-header)( `title: String, target_container: Control` ) *static* |
 | `SpinBox` | [create_spinbox](#method-create-spinbox)( `initial_value: float, options: Dictionary = {}, callback: Callable = Callable()` ) *static* |
 | `LineEdit` | [create_line_edit](#method-create-line-edit)( `initial_value: String, placeholder: String = "", callback: Callable = Callable()` ) *static* |
@@ -68,6 +69,10 @@ When above 0, a row is this wide (not the width of the whole panel): the label h
 ### HBoxContainer create_property_row( label_text: String, control: Control, target_container: Control = null, tooltip: String = "" ) {#method-create-property-row}
 
 *No description yet.*
+
+### String picker_label( label_text: String ) {#method-picker-label}
+
+The label of a field that picks by name has no "Id": "Effect Id:" is "Effect:", "Weapon Type Ids:" is "Weapon Types:". Every shared field that is a picker asks here; a field where a number is typed keeps its label
 
 ### VBoxContainer create_section_header( title: String, target_container: Control ) {#method-create-section-header}
 

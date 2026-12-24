@@ -54,6 +54,10 @@ A scene of your own can have a Button %DeleteButton and a ConfirmationDialog %Qu
 
 Emitted when the exit button is clicked
 
+### save_deleted() {#signal-save-deleted}
+
+A save was deleted here (the main menu shows its buttons anew)
+
 ### load_game_button_pressed( save_file_name: String ) {#signal-load-game-button-pressed}
 
 Emitted when a save file is selected to load save_file_name: The name of the save file to load (without extension)

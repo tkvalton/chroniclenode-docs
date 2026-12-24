@@ -257,6 +257,7 @@ const SYSTEMS = {
       { text: 'Triggers: zone', slug: 'triggers-zone', dirs: [['data_classes/events/event_triggers/zone', true]] },
       { text: 'Triggers: spawner', slug: 'triggers-spawner', dirs: [['data_classes/events/event_triggers/spawner', true]] },
       { text: 'Triggers: time', slug: 'triggers-time', dirs: [['data_classes/events/event_triggers/time', true]] },
+      { text: 'Triggers: unit', slug: 'triggers-unit', dirs: [['data_classes/events/event_triggers/unit', true]] },
       { text: 'Triggers: user interface', slug: 'triggers-user-interface', dirs: [['data_classes/events/event_triggers/user_interface', true]] },
       { text: 'Triggers: variable', slug: 'triggers-variable', dirs: [['data_classes/events/event_triggers/variable', true]] },
       { text: 'Actions: audio', slug: 'actions-audio', dirs: [['data_classes/events/event_actions/audio', true]] },

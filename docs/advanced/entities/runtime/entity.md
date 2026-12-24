@@ -674,6 +674,7 @@ What is turning the entity: its own navigation (it faces where it walks) or dire
 - `float` **LANDING_MIN_AIR_SECONDS** = `0.25` - Seconds in the air before a landing is heard (a step off a kerb, or the drop at the spawn, makes no sound)
 - `float` **JUMP_MIN_UP_SPEED** = `1.0` - Upward speed (units per second) at which leaving the ground counts as a jump
 - `String` **SWIM_SURFACE** = `"water"` - The kind of ground a swimmer's strokes sound like when the water does not say (the folder of the swim sounds)
+- `float` **STEP_HOLD_SECONDS** = `0.2`
 
 ## Property descriptions
 
@@ -701,7 +702,7 @@ The name shown above the entity and in the interface. The name of the entity. An
 
 ### Variant target {#var-target}
 
-The entity or object this entity has targeted now (null when none).
+The entity or object this entity has targeted now (null when none, also when it was taken out of the world without dying: a freed one raises an error in every `is`, `as` and typed variable).
 
 ### int spawn_level_override = 0 {#var-spawn-level-override}
 

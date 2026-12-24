@@ -2,7 +2,7 @@
 
 <!-- generated from the code comments by scripts/event-lists.mjs: change the comments in the code, not this page -->
 
-A **trigger** is the *when* of an [event](/basic/events-and-quests/events) (and of the objectives of a [quest](/basic/events-and-quests/quests)). An event can have several triggers; any one of them can start it. There are 89 kinds, in 18 categories. Choose one with **Add Trigger** in the event editor; its own fields appear below. The class name is the name in the code, and the link goes to the page of the class.
+A **trigger** is the *when* of an [event](/basic/events-and-quests/events) (and of the objectives of a [quest](/basic/events-and-quests/quests)). An event can have several triggers; any one of them can start it. There are 70 kinds, in 19 categories. Choose one with **Add Trigger** in the event editor; its own fields appear below. The class name is the name in the code, and the link goes to the page of the class.
 
 ## Conversation
 
@@ -31,36 +31,12 @@ An [encounter](/basic/world/encounters) starts or ends a fight.
 
 ## Entity
 
-Something happens to or with an NPC or a character: it dies, takes damage, uses an ability, changes stats, is talked to.
+An NPC is talked to, or a group of NPCs is killed. Everything else that happens to one is under [Unit](#unit).
 
 | Trigger | What it does |
 |---|---|
-| [**Entity Ability Cast**](/advanced/events-and-quests/triggers-entity/entity-ability-cast-trigger) (`EntityAbilityCastTrigger`) | Triggers when a specific entity casts any ability |
-| [**Entity Basic Attack Cast**](/advanced/events-and-quests/triggers-entity/entity-basic-attack-cast-trigger) (`EntityBasicAttackCastTrigger`) | Triggers when a specific entity casts their basic attack |
-| [**Entity Casting**](/advanced/events-and-quests/triggers-entity/entity-casting-trigger) (`EntityCastingTrigger`) | Triggers when a specific entity starts casting an ability |
-| [**Entity Combat State Change**](/advanced/events-and-quests/triggers-entity/entity-combat-state-change-trigger) (`EntityCombatStateChangeTrigger`) | Triggers when a specific entity enters or exits combat |
-| [**Entity Damage Dealt**](/advanced/events-and-quests/triggers-entity/entity-damage-dealt-trigger) (`EntityDamageDealtTrigger`) | Triggers when a specific entity deals damage. A dodged or immune hit is not damage dealt |
-| [**Entity Damage Incoming**](/advanced/events-and-quests/triggers-entity/entity-damage-incoming-trigger) (`EntityDamageIncomingTrigger`) | Triggers when a specific entity is about to take damage (before mitigation) |
-| [**Entity Damage Mitigated**](/advanced/events-and-quests/triggers-entity/entity-damage-mitigated-trigger) (`EntityDamageMitigatedTrigger`) | Triggers when a specific entity's defences (armor, block, dodge ...) reduce a hit it receives. |
-| [**Entity Damage Taken**](/advanced/events-and-quests/triggers-entity/entity-damage-taken-trigger) (`EntityDamageTakenTrigger`) | Triggers when a specific entity takes a specific amount of damage |
 | [**Entity Death Group**](/advanced/events-and-quests/triggers-entity/entity-death-group-trigger) (`EntityDeathGroupTrigger`) | Triggers when a group of specific unique entities are all killed |
-| [**Entity Death Type**](/advanced/events-and-quests/triggers-entity/entity-death-type-trigger) (`EntityDeathTypeTrigger`) | Triggers when a certain amount of entities of a specific type are killed |
-| [**Entity Death Unique**](/advanced/events-and-quests/triggers-entity/entity-death-unique-trigger) (`EntityDeathUniqueTrigger`) | Triggers when a specific unique entity is killed |
-| [**Entity Effect**](/advanced/events-and-quests/triggers-entity/entity-effect-trigger) (`EntityEffectTrigger`) | Triggers when a specific entity gains or loses a specific effect |
-| [**Entity Heal Cast**](/advanced/events-and-quests/triggers-entity/entity-heal-cast-trigger) (`EntityHealCastTrigger`) | Triggers when a specific entity casts a heal |
-| [**Entity Healing Received**](/advanced/events-and-quests/triggers-entity/entity-healing-received-trigger) (`EntityHealingReceivedTrigger`) | Triggers when a specific entity receives healing |
-| [**Entity Health Changed**](/advanced/events-and-quests/triggers-entity/entity-health-changed-trigger) (`EntityHealthChangedTrigger`) | Triggers when a specific entity's health changes to a specific value or meets certain conditions |
 | [**Entity Interact**](/advanced/events-and-quests/triggers-entity/entity-interact-trigger) (`EntityInteractTrigger`) | Triggers when the player interacts with a specific NPC |
-| [**Entity Interrupted**](/advanced/events-and-quests/triggers-entity/entity-interrupted-trigger) (`EntityInterruptedTrigger`) | Triggers when a specific entity is interrupted while casting |
-| [**Entity Local Time Changed**](/advanced/events-and-quests/triggers-entity/entity-local-time-trigger) (`EntityLocalTimeTrigger`) | The own time of one unique entity changes: it is slowed, sped up, stopped, or runs normally again (a Time Dilation, a time zone, your own code). **Change**: *Slowed* (default), *Sped Up*, *Stopped*, *Normal* or *Any*; it fires when the time goes into that state. **Channel**: *Any* (default), *Movement*, *Animation*, *Actions*, *Vfx* or *Timers*. **Count Hit Stops**: off by default, so the short freeze of a hit is left out. The global time scale is *Time Scale Changed* |
-| [**Entity Pet Gained**](/advanced/events-and-quests/triggers-entity/entity-pet-gained-trigger) (`EntityPetGainedTrigger`) | Triggers when a specific entity gains/summons a pet |
-| [**Entity Resource Changed**](/advanced/events-and-quests/triggers-entity/entity-resource-changed-trigger) (`EntityResourceChangedTrigger`) | Triggers when a specific entity's resource changes to a specific value or meets certain conditions |
-| [**Entity Special Defensive Effect**](/advanced/events-and-quests/triggers-entity/entity-special-defensive-effect-trigger) (`EntitySpecialDefensiveEffectTrigger`) | Triggers when a specific entity fires a defensive trigger (dodge, parry, block ...) while receiving a hit. |
-| [**Entity Special Healing Received**](/advanced/events-and-quests/triggers-entity/entity-special-healing-received-trigger) (`EntitySpecialHealingReceivedTrigger`) | Triggers when a specific entity receives a heal on which a trigger fired (a critical heal ...). |
-| [**Entity Special Offensive Effect**](/advanced/events-and-quests/triggers-entity/entity-special-offensive-effect-trigger) (`EntitySpecialOffensiveEffectTrigger`) | Triggers when a specific entity fires an offensive trigger (critical strike ...) on a hit that lands. |
-| [**Entity Specific Ability Cast**](/advanced/events-and-quests/triggers-entity/entity-specific-ability-cast-trigger) (`EntitySpecificAbilityCastTrigger`) | Triggers when a specific entity casts a specific ability |
-| [**Entity Stat Changed**](/advanced/events-and-quests/triggers-entity/entity-stat-changed-trigger) (`EntityStatChangedTrigger`) | Triggers when a specific entity's stat changes |
-| [**Entity Target Changed**](/advanced/events-and-quests/triggers-entity/entity-target-changed-trigger) (`EntityTargetChangedTrigger`) | Triggers when a specific entity changes target |
 
 ## Faction
 
@@ -130,30 +106,13 @@ The party changes: it grows, shrinks, or someone joins or leaves.
 
 ## Player
 
-Something happens to a player character: it levels up, dies, gains experience, learns a skill.
+Something that happens only to player characters. Deaths, damage, abilities and the like are under [Unit](#unit).
 
 | Trigger | What it does |
 |---|---|
-| [**Player Ability Cast**](/advanced/events-and-quests/triggers-player/player-ability-cast-trigger) (`PlayerAbilityCastTrigger`) | Triggers when target player(s) cast any ability |
-| [**Player Basic Attack Cast**](/advanced/events-and-quests/triggers-player/player-basic-attack-cast-trigger) (`PlayerBasicAttackCastTrigger`) | Triggers when target player(s) cast basic attack |
 | [**Player Became Current**](/advanced/events-and-quests/triggers-player/player-became-current-trigger) (`PlayerBecameCurrentTrigger`) | Triggers when a player becomes the current/active player (character switching) |
-| [**Player Combat State Changed**](/advanced/events-and-quests/triggers-player/player-combat-state-changed-trigger) (`PlayerCombatStateChangedTrigger`) | Triggers when target player(s) enter or exit combat |
-| [**Player Damage Dealt**](/advanced/events-and-quests/triggers-player/player-damage-dealt-trigger) (`PlayerDamageDealtTrigger`) | Triggers when target player(s) deal damage. A dodged or immune hit does not count |
-| [**Player Damage Taken**](/advanced/events-and-quests/triggers-player/player-damage-taken-trigger) (`PlayerDamageTakenTrigger`) | Triggers when target player(s) take damage |
-| [**Player Death**](/advanced/events-and-quests/triggers-player/player-death-trigger) (`PlayerDeathTrigger`) | Triggers when target player(s) die |
-| [**Player Effect**](/advanced/events-and-quests/triggers-player/player-effect-trigger) (`PlayerEffectTrigger`) | Triggers when target player(s) gain or lose a specific effect |
 | [**Player Experience Gained**](/advanced/events-and-quests/triggers-player/player-experience-gained-trigger) (`PlayerExperienceGainedTrigger`) | Triggers when a player gains a specific amount of experience |
-| [**Player Heal Cast**](/advanced/events-and-quests/triggers-player/player-heal-cast-trigger) (`PlayerHealCastTrigger`) | Triggers when target player(s) cast a heal |
-| [**Player Healing Received**](/advanced/events-and-quests/triggers-player/player-healing-received-trigger) (`PlayerHealingReceivedTrigger`) | Triggers when target player(s) receive healing |
-| [**Player Health Changed**](/advanced/events-and-quests/triggers-player/player-health-changed-trigger) (`PlayerHealthChangedTrigger`) | Triggers when target player(s) health changes |
 | [**Player Level Up**](/advanced/events-and-quests/triggers-player/player-level-up-trigger) (`PlayerLevelUpTrigger`) | Triggers when a player reaches a specific level or levels up |
-| [**Player Local Time Changed**](/advanced/events-and-quests/triggers-player/player-local-time-trigger) (`PlayerLocalTimeTrigger`) | The same for the own time of a player's character, with the same **Change**, **Channel** and **Count Hit Stops** |
-| [**Player Resource Changed**](/advanced/events-and-quests/triggers-player/player-resource-changed-trigger) (`PlayerResourceChangedTrigger`) | Triggers when target player(s) resource changes |
-| [**Player Special Defensive Effect**](/advanced/events-and-quests/triggers-player/player-special-defensive-effect-trigger) (`PlayerSpecialDefensiveEffectTrigger`) | Triggers when target player(s) fire a defensive trigger (dodge, parry, block ...) while receiving a hit |
-| [**Player Special Healing Received**](/advanced/events-and-quests/triggers-player/player-special-healing-received-trigger) (`PlayerSpecialHealingReceivedTrigger`) | Triggers when target player(s) receive a heal on which a trigger fired (a critical heal ...) |
-| [**Player Special Offensive Effect**](/advanced/events-and-quests/triggers-player/player-special-offensive-effect-trigger) (`PlayerSpecialOffensiveEffectTrigger`) | Triggers when target player(s) fire an offensive trigger (critical strike ...) on a hit that lands |
-| [**Player Specific Ability Cast**](/advanced/events-and-quests/triggers-player/player-specific-ability-cast-trigger) (`PlayerSpecificAbilityCastTrigger`) | Triggers when target player(s) cast a specific ability |
-| [**Player Stat Changed**](/advanced/events-and-quests/triggers-player/player-stat-changed-trigger) (`PlayerStatChangedTrigger`) | Triggers when target player(s) stat changes |
 
 ## Quest
 
@@ -200,6 +159,52 @@ A time of day arrives, a timer runs out, the game starts, or the time of the who
 | [**Game Time**](/advanced/events-and-quests/triggers-time/game-time-trigger) (`GameTimeTrigger`) | Triggers when a specific game time is reached |
 | [**Timer**](/advanced/events-and-quests/triggers-time/timer-trigger) (`TimerTrigger`) | Triggers after a specific time has elapsed |
 | [**Time Scale Changed**](/advanced/events-and-quests/triggers-time/time-scale-changed-trigger) (`TimeScaleChangedTrigger`) | Triggers when a slow motion, a stop or a pause of the whole game starts or ends: a Time Scale action, a Time Scale effect, a hit-stop, a window, the pause. **When**: started, ended or either. **Key**: empty for any, or the Key of a Time Scale action. **Kind**: which kind counts; hit-stops come very often in a fight, so the default, *Any but hit-stops*, leaves them out |
+
+## Unit
+
+Something happens to a **unit**: a player's character, an NPC or a pet. Each of these triggers has the setting **Who**, and one more setting that goes with it:
+
+| **Who** | Whom the trigger means | The setting beside it |
+|---|---|---|
+| **Player** (default) | A player of the party | **Player Target**: the current player, all players, or a slot |
+| **This One** | One NPC placed in a world | **Entity Unique Id**: that NPC |
+| **This Type** | Every NPC of one definition, also one that spawns later | **Entity Id**: the definition |
+| **Anyone** | Every unit: NPCs, pets and the players of the party | none |
+
+The sentence of the trigger in the editor follows your choice. In the settings named in the table below, `0` means *any* where it says so.
+
+**Any wolf dies:** add **Unit Death**, set **Who** to **This Type** and **Entity Id** to your wolf. Leave **Amount Required** at `1`.
+
+**This guard is hit:** add **Unit Damage Taken**, set **Who** to **This One** and **Entity Unique Id** to the guard you placed. As it stands (at least `0` damage) any hit counts.
+
+| Trigger | When the unit ... |
+|---|---|
+| [**Unit Ability Cast**](/advanced/events-and-quests/triggers-unit/unit-ability-cast-trigger) (`UnitAbilityCastTrigger`) | Casts an ability. **Ability Id**: only this ability (`0` = any) |
+| [**Unit Basic Attack Cast**](/advanced/events-and-quests/triggers-unit/unit-basic-attack-cast-trigger) (`UnitBasicAttackCastTrigger`) | Has made a number of basic attacks, counted together (**Required Basic Attack Count**) |
+| [**Unit Casting**](/advanced/events-and-quests/triggers-unit/unit-casting-trigger) (`UnitCastingTrigger`) | Starts to cast an ability (`0` = any) |
+| [**Unit Combat State Changed**](/advanced/events-and-quests/triggers-unit/unit-combat-state-trigger) (`UnitCombatStateTrigger`) | Enters or leaves combat |
+| [**Unit Damage Dealt**](/advanced/events-and-quests/triggers-unit/unit-damage-dealt-trigger) (`UnitDamageDealtTrigger`) | Deals damage. A dodged or immune hit does not count |
+| [**Unit Damage Incoming**](/advanced/events-and-quests/triggers-unit/unit-damage-incoming-trigger) (`UnitDamageIncomingTrigger`) | Is about to take damage, before armor, blocks and shields. An amount, and a damage type (`0` = any) |
+| [**Unit Damage Mitigated**](/advanced/events-and-quests/triggers-unit/unit-damage-mitigated-trigger) (`UnitDamageMitigatedTrigger`) | Its defences (armor, block, dodge) take something off a hit. A least amount, and a stat (`0` = any) |
+| [**Unit Damage Taken**](/advanced/events-and-quests/triggers-unit/unit-damage-taken-trigger) (`UnitDamageTakenTrigger`) | Takes damage: the amount of one hit, compared with a number |
+| [**Unit Death**](/advanced/events-and-quests/triggers-unit/unit-death-trigger) (`UnitDeathTrigger`) | Dies. **Amount Required** counts several deaths ("kill 5 wolves") |
+| [**Unit Effect Change**](/advanced/events-and-quests/triggers-unit/unit-effect-trigger) (`UnitEffectTrigger`) | Gains or loses an effect (`0` = any) |
+| [**Unit Heal Cast**](/advanced/events-and-quests/triggers-unit/unit-heal-cast-trigger) (`UnitHealCastTrigger`) | Casts a heal |
+| [**Unit Healing Received**](/advanced/events-and-quests/triggers-unit/unit-healing-received-trigger) (`UnitHealingReceivedTrigger`) | Receives healing. A least amount, and a pool (`0` = any) |
+| [**Unit Health Changed**](/advanced/events-and-quests/triggers-unit/unit-health-changed-trigger) (`UnitHealthChangedTrigger`) | Its health changes to a value, or above or below it |
+| [**Unit Interrupted**](/advanced/events-and-quests/triggers-unit/unit-interrupted-trigger) (`UnitInterruptedTrigger`) | A cast of it is interrupted |
+| [**Unit Local Time Changed**](/advanced/events-and-quests/triggers-unit/unit-local-time-trigger) (`UnitLocalTimeTrigger`) | Its own time is slowed, sped up, stopped or runs normally again (a Time Dilation, a time zone, your own code). **Change**: *Slowed* (default), *Sped Up*, *Stopped*, *Normal* or *Any*; it fires when the time goes into that state. **Channel**: *Any* (default), *Movement*, *Animation*, *Actions*, *Vfx* or *Timers*. **Count Hit Stops**: off by default, so the short freeze of a hit is left out. The global time scale is *Time Scale Changed* |
+| [**Unit Pet Gained**](/advanced/events-and-quests/triggers-unit/unit-pet-gained-trigger) (`UnitPetGainedTrigger`) | Summons a pet (`0` = any) |
+| [**Unit Resource Changed**](/advanced/events-and-quests/triggers-unit/unit-resource-changed-trigger) (`UnitResourceChangedTrigger`) | A resource of it changes to a value, or above or below it |
+| [**Unit Special Defensive Effect**](/advanced/events-and-quests/triggers-unit/unit-special-defensive-effect-trigger) (`UnitSpecialDefensiveEffectTrigger`) | A defensive trigger of a stat fires for it (dodge, parry, block). A stat, a trigger tag, a least damage prevented |
+| [**Unit Special Healing Received**](/advanced/events-and-quests/triggers-unit/unit-special-healing-received-trigger) (`UnitSpecialHealingReceivedTrigger`) | Receives a heal on which a trigger of a stat fired (a critical heal). A stat, a trigger tag, a least amount |
+| [**Unit Special Offensive Effect**](/advanced/events-and-quests/triggers-unit/unit-special-offensive-effect-trigger) (`UnitSpecialOffensiveEffectTrigger`) | An offensive trigger of a stat fires for it (a critical hit). A stat, a trigger tag, a least damage |
+| [**Unit Stat Changed**](/advanced/events-and-quests/triggers-unit/unit-stat-changed-trigger) (`UnitStatChangedTrigger`) | A stat of it (`0` = any) changes to a value, or above or below it |
+| [**Unit Target Changed**](/advanced/events-and-quests/triggers-unit/unit-target-changed-trigger) (`UnitTargetChangedTrigger`) | Takes another target. **Target Entity Id**: only this NPC as the new target (`0` = any, and no target) |
+
+::: info Events made with the old triggers
+The *Entity ...* and *Player ...* triggers that did the same are no longer in the list. An event, quest or local event that has one goes on working, and takes the new class when you open and save it.
+:::
 
 ## User interface
 

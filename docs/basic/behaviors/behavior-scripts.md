@@ -54,6 +54,14 @@ Every schedule has:
 
 A priority schedule also has **Priority evaluation interval** (how often it looks again, `1` s), **Allow task interruption** (a better task may cut in), and **Interruption priority threshold** (how much better it must be, `10`). A wander schedule has the **Wander radius** (`5`), **Use walk speed**, and the **Min / Max idle time** at each stop (`3` to `8` s).
 
+**A schedule goes on.** It does not stop for good because of one task:
+
+- After a round in which nothing took any time (only tasks that are done at once, or that fail), it waits 1 second before the next task.
+- An **ordered** schedule passes over a task that is not possible at the moment (on its cooldown, a condition not met). Without a loop, the schedule is then done at its end. *Retry the task* passes over such a task too.
+- When no task is possible at all, it looks again after 1 second, or when a fight or a pause ends.
+- In a **priority** schedule the other possible tasks take their turn first; a task that is the only possible one runs again.
+- **Reset Schedule** starts an ordered schedule again at its first task (when the behaviour is waiting, as soon as it goes on).
+
 ## Tasks
 
 Every task has these common settings:

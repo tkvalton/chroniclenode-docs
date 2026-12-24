@@ -1625,6 +1625,11 @@ export const groups = [
         "file": "editor_components/controls/id_multi_select.gd"
       },
       {
+        "name": "IdPickField",
+        "base": "HBoxContainer",
+        "file": "editor_components/controls/id_pick_field.gd"
+      },
+      {
         "name": "InteractionFields",
         "base": "RefCounted",
         "file": "editor_components/controls/interaction_fields.gd"
@@ -1899,6 +1904,11 @@ export const groups = [
         "name": "ParamFields",
         "base": "RefCounted",
         "file": "editor_components/utility/param_fields.gd"
+      },
+      {
+        "name": "PlacedThings",
+        "base": "RefCounted",
+        "file": "editor_components/utility/placed_things.gd"
       },
       {
         "name": "PopupLibrary",

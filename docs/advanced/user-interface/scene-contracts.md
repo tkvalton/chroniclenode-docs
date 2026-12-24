@@ -407,7 +407,7 @@ Template scene: `ui_scenes/menus/save_load/load_game_menu_template.tscn`
 |---|---|---|
 | `save_file_button_scene` | `PackedScene` | The scene to instantiate for each save file button |
 
-Signals: `save_load_menu_exit_button_clicked`, `load_game_button_pressed(save_file_name: String)`
+Signals: `save_load_menu_exit_button_clicked`, `save_deleted`, `load_game_button_pressed(save_file_name: String)`
 
 ### SettingsCheckBox {#class-settings-check-box}
 

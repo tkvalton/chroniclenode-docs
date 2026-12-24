@@ -42,6 +42,8 @@ Manages all event type scanning, creation, and parameter handling Updated to wor
 | `Dictionary` | [extract_parameters_from_script](#method-extract-parameters-from-script)( `script_path: String` ) |
 | `Dictionary` | [extract_parameters_from_instance](#method-extract-parameters-from-instance)( `instance: Resource` ) |
 | `String` | [get_function_description](#method-get-function-description)( `script_path: String` ) |
+| `void` | [renew_triggers](#method-renew-triggers)( `triggers: Array` ) *static* |
+| `String` | [sentence_for](#method-sentence-for)( `script: Script, values: Dictionary, sentence: String` ) *static* |
 | `Array[Dictionary]` | [validate_script](#method-validate-script)( `script_path: String, expected_base_class: String = ""` ) |
 | `String` | [format_description_with_parameters](#method-format-description-with-parameters)( `description: String, instance: Resource` ) |
 | `String` | [format_parameter_value_with_type](#method-format-parameter-value-with-type)( `param_name: String, value, param_info: Dictionary` ) |
@@ -175,6 +177,14 @@ Extract parameters from an existing instance
 ### String get_function_description( script_path: String ) {#method-get-function-description}
 
 Get function description from script (with fallbacks)
+
+### void renew_triggers( triggers: Array ) {#method-renew-triggers}
+
+Puts the triggers of old classes in the classes that replaced them. An editor does it with what it opens: saving that writes the new classes
+
+### String sentence_for( script: Script, values: Dictionary, sentence: String ) {#method-sentence-for}
+
+The sentence of a trigger whose values change its words (whom it is about), with its &#123;placeholders&#125;
 
 ### Array[Dictionary] validate_script( script_path: String, expected_base_class: String = "" ) {#method-validate-script}
 
