@@ -33,7 +33,7 @@ In this tutorial you build **Frost Bolt**, a spell that takes three seconds to c
 
 ## Part 3: try it
 
-7. Play and start a new game. **Frost Bolt** is on the action bar already, after the class's other abilities. To have it on a key you like, drag it from the spellbook (**P**) onto that slot.
+7. Play and start a new game. **Frost Bolt** is on the action bar already, on the second row at **Shift+5**. To have it on another key, drag it from the spellbook (**P**) onto that slot. The ability that was there comes off the bar; you still have it in the spellbook.
 8. Target a dummy and use Frost Bolt. The character stops and casts for three seconds. The bolt hits when the cast ends.
 9. Use it again, and use another ability late in the cast, when the 2-second global cooldown is over. The first cast is **canceled**: nothing is spent and no [cooldown](/basic/keywords#cooldown) starts.
 
