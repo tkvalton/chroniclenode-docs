@@ -8,15 +8,17 @@ A **panel** is a window of the interface: the character sheet, the spellbook, th
 2. In the **Input Map**, give `panel_keybind_N` the key you want.
 3. Name the key for the player in **Game Settings > Settings > Keybinds** (see [What the player reads](#what-the-player-reads)).
 
-The template sets the number of its three numbered panels (the combat report has none), and the project setup gives the first four numbers a key:
+The template sets the number of its four numbered panels (the combat report has none), and the project setup gives the first four numbers a key:
 
 | Number | Panel in the template | Default key |
 |---|---|---|
 | 1 | Character sheet | **K** |
 | 2 | Spellbook | **P** |
 | 3 | Quest log | **L** |
-| 4 | *(nothing yet: a map panel of yours)* | **M** |
-| 5 to 20 | *free* | none |
+| 4 | [World map](/basic/world/world-map) | **M** |
+| 5 | *free* (see below) | none |
+| 6 | [Reputation window](/basic/behaviors/factions#the-reputation-window), in a game with a faction to list | none |
+| 7 to 20 | *free* | none |
 
 Where [mail](/basic/events-and-quests/mail#where-mail-is-read) can be read anywhere, the mailbox window takes number 5 when no other panel has it.
 

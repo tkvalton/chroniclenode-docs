@@ -17,7 +17,9 @@ The demo adds **Friendly** (allied with the Player, hostile to Hostile) and **Ho
 
 | Field | What it does |
 |---|---|
-| **Name**, **Description**, **Icon**, **Color** | The name and color in the editor and in nameplates |
+| **Name**, **Description**, **Icon** | What the player reads in the [reputation window](#the-reputation-window) |
+| **Color** | Colors the figure shown for a faction **without an icon** in the reputation window, and the faction's territory on the [world map](/basic/world/world-map) where territories are drawn in faction colors. White by default |
+| **Show in the reputation window** | Off: the faction is never listed there (a hidden faction). Its reputation counts all the same. On by default |
 | **Faction standings** (*Add Reputation Level*) | The ranks of reputation, see below |
 | **Faction relationships** (*Refresh List*) | A line for every other faction: how this faction treats it by default |
 
@@ -31,7 +33,7 @@ How two factions are compared:
 |---|---|
 | Is a faction hostile to **itself**? | Never. Members of the same faction are friends |
 | Is anything hostile to **Environmental**? | Never. Environmental is neutral to all |
-| Otherwise | The **reputation** standing decides if there is one (below), else the relationship listed in the editor |
+| Otherwise | **Hostile** when the listed relationship **or** the [reputation standing](#reputation) says Hostile. **Friendly** when one of them says Friendly. Hostile is looked at first |
 | Can it **target** the other as an enemy? | When it is hostile to it **or not friendly** to it. A neutral can be attacked |
 
 What the relationships do in play:
@@ -60,7 +62,9 @@ The **Faction standings** are the ranks along the number.
 | **Color**, **Icon** | Shown round the name of the level in the [entity tooltip](/basic/user-interface/tooltips#the-entity-tooltip) and in the chat line of a new standing. White and no icon show nothing extra |
 | **Relationship** | Hostile, Neutral or Friendly: what this standing means for the fight |
 
-When the standing a reputation puts you in has a relationship, **it wins over the default relationship**: raise your reputation with the Hostile faction enough, and its guards stop attacking you. A change of standing raises a signal the interface can show.
+A standing can **add** an enemy or a friend, but it does not take away what the relationship list says: a faction listed as Hostile to the Player stays an enemy whatever the reputation, and one listed as Friendly stays a friend until a Hostile standing. For a faction whose reputation shall decide, set the relationship to **Neutral** and let the standings say the rest: drop low enough with the Guild and its guards attack.
+
+When the standing changes, the chat says so and names the new level (*Your standing with the Guild is now Honored.*).
 
 The Environmental faction keeps no reputation.
 
@@ -72,9 +76,31 @@ The Environmental faction keeps no reputation.
 | **Faction Standing** reward | Sets the reputation to the start of a standing by its name |
 | **Faction** [requirement](/basic/shared-systems/requirements) | Needs a minimum reputation or a named standing with a faction: "Honored with the Guild" |
 
+## The reputation window
+
+The player sees where they stand in the **Reputation** window. It opens from its button on the [mini menu](/basic/game-settings/panel-keys#the-mini-menu), or with **panel key 6**, which has **no key** until you or the player give it one.
+
+| Part | What it shows |
+|---|---|
+| The list (left) | The factions the party has met, by name: icon, name, the level in its color and a bar to the next level with the numbers |
+| The chosen faction (right) | Its description, the description of the level, and the next level with how much reputation is still missing |
+
+- The numbers are the reputation itself, not the part since the last level, the same numbers that requirements and prices ask for.
+- A faction that is an enemy or a friend by its relationship list is shown as that. Such an enemy has no next level, because reputation does not change it. The [entity tooltip](/basic/user-interface/tooltips#the-entity-tooltip) names it the same way.
+- **Player** and **Environmental** are not listed, nor a faction with **Show in the reputation window** off.
+- The arrow keys and the directional pad go through the list.
+
+### When a faction counts as met
+
+A faction is met when a character of the party **targets** one of its members, **talks to** or **uses** one, or is **attacked** by one, and also the first time the reputation with it changes. A member that only stands in sight does not count. Meeting writes a reputation of 0, which changes nothing between the two, and it is saved and shared by the party like any reputation.
+
+### A window of your own
+
+The window is added in a game that has a faction to list, when the in-game scene has none. To replace it, add a [panel](/basic/user-interface/ui-panels) with the **Panel name** `reputation` to `UIPanels`. If another panel already has number 6, the window gets no number, so no key and no mini menu button.
+
 ## Skill trees
 
-The **Skill Trees** section of the faction editor lists the [skill trees](/basic/abilities-and-effects/skill-trees) of the faction: a tree for the Mages Guild, a tree of favors. A tree opens once the party has **met** the faction (the faction has a standing with the party's faction) and spends the points of **faction pools** (**Points belong to**: *The party*). Use the tree rules (a requirement on the standing, say) to open it later. Factions belong to the party for now.
+The **Skill Trees** section of the faction editor lists the [skill trees](/basic/abilities-and-effects/skill-trees) of the faction: a tree for the Mages Guild, a tree of favors. A tree opens once the party has [**met**](#when-a-faction-counts-as-met) the faction (the lock reads *Meet ... first*) and spends the points of **faction pools** (**Points belong to**: *The party*). Use the tree rules (a requirement on the standing, say) to open it later. Factions belong to the party for now.
 
 ## Where a faction is chosen
 

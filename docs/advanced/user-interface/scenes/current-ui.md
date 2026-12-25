@@ -47,6 +47,10 @@ Emitted on tooltip requests
 
 Emitted to show the tooltip of a skill node.
 
+### show_choice_tooltip( node: ChoiceSkillNode, choice_index: int ) {#signal-show-choice-tooltip}
+
+Emitted to show the tooltip of one option of a choice node of a skill tree.
+
 ### show_item_tooltip( item: ItemInstance, definition: ItemDefinition, context: String, additional_data: Dictionary ) {#signal-show-item-tooltip}
 
 Emitted to show the tooltip of an item: the item, its definition, where it is and extra data.

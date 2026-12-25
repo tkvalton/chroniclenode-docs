@@ -389,6 +389,11 @@ export const groups = [
         "file": "ui_scenes/in_game/panels/quest_log/quest_log_objective_label_ui.gd"
       },
       {
+        "name": "ReputationPanelUI",
+        "base": "PanelUI",
+        "file": "ui_scenes/in_game/panels/reputation/reputation_panel_ui.gd"
+      },
+      {
         "name": "SkillNodeUIVisual",
         "base": "Control",
         "file": "ui_scenes/in_game/panels/spellbook/skill_tree/skill_node_ui.gd"

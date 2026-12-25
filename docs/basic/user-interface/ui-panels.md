@@ -12,6 +12,7 @@ A panel is opened by a **panel key**, by its button on the [mini menu](/basic/us
 | **Spellbook** | [`SpellBookPanelUI`](/advanced/user-interface/panels/spell-book-panel-ui) | 2 | **P** | The abilities the character knows (drag them to the action bar) and the [skill trees](/basic/abilities-and-effects/skill-trees) |
 | **Quest log** | [`QuestLogPanelUI`](/advanced/user-interface/panels/quest-log-panel-ui) | 3 | **L** | The quests in progress and their objectives |
 | **World map** | [`WorldMapPanelUI`](/advanced/user-interface/panels/world-map-panel-ui) | 4 | **M** | The world from above with its zones: hover a zone, click it to zoom into it, a marker for the party. See [World map](/basic/world/world-map) |
+| **Reputation** | [`ReputationPanelUI`](/advanced/user-interface/panels/reputation-panel-ui) | 6 | none | Where the party stands with each faction it has met. Added in a game that has a faction to list. See [Factions](/basic/behaviors/factions#the-reputation-window) |
 | **Combat report** | [`CombatReportPanelUI`](/advanced/user-interface/panels/combat-report-panel-ui) | none | `/report` | The fights the game kept, their events, and the export to a file. See [Chat](/basic/game-settings/chat#the-combat-report) |
 
 The key is not stored on the panel: a panel stores a **number** (1 to 20), and the key is the input action `panel_keybind_N` in the Input Map. That is how a player can rebind a key without touching the interface. Number 4 (**M**) is the world map.
@@ -65,7 +66,7 @@ The window that shows a **chest or a body** next to your bag is a different one,
 
 ## The map
 
-The **map panel** will be one of the UI panels (number 4 and the **M** key are held for it). It is planned together with the [zones](/planned/zones).
+The [world map](/basic/world/world-map) is one of the UI panels, number 4 with the **M** key.
 
 ## The spellbook, abilities and talents
 

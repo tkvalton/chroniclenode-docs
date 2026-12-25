@@ -65,6 +65,7 @@ Every [HUD element](/basic/user-interface/hud) and every [panel](/basic/user-int
 | `ability_tooltip_requested` | the ability |
 | `effect_tooltip_requested` | the effect |
 | `skill_node_tooltip_requested` | the skill node |
+| `choice_tooltip_requested` (panels only) | the choice node of a skill tree, the number of the choice |
 | `description_tooltip_requested` | a name, a text |
 | `entity_tooltip_requested` | an entity or an object |
 | `hide_tooltip` | `force_hide` |

@@ -47,6 +47,10 @@ Emitted when points are spent/refunded
 
 Asks the interface to show the tooltip of a skill node.
 
+### choice_tooltip_requested( node: ChoiceSkillNode, choice_index: int ) {#signal-choice-tooltip-requested}
+
+Asks the interface to show the tooltip of one option of a choice node.
+
 ### hide_tooltip( force_hide: bool ) {#signal-hide-tooltip}
 
 Asks the interface to hide the tooltip (force hides it at once).

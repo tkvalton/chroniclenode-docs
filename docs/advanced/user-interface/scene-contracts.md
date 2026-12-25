@@ -1587,7 +1587,7 @@ Template scene: `ui_scenes/in_game/panels/spellbook/skill_tree/choice_selection_
 |---|---|---|
 | `choice_button_scene` | `PackedScene` | The scene of one choice. |
 
-Signals: `choice_selected(choice_index: int)`, `skill_node_tooltip_requested(node: SkillNode)`, `hide_tooltip(force_hide: bool)`, `popup_closed`
+Signals: `choice_selected(choice_index: int)`, `choice_tooltip_requested(node: ChoiceSkillNode, choice_index: int)`, `hide_tooltip(force_hide: bool)`, `popup_closed`
 
 ### CombatReportPanelUI {#class-combat-report-panel-ui}
 
@@ -1716,7 +1716,7 @@ Script: `ui_scenes/in_game/panels/panel_ui.gd`
 | `time_while_open` | `TimeStyles.WhileOpen` | What this window does to time while it is on the screen. Runs: nothing, the world goes on. Slow: the world slows to the slow style below (the character can still act). Stop: the world stops and gameplay input is off, as in the pause menu. It ends however the window goes: closed, hidden, swapped for another window. Two windows that are open together: the slowest counts. A crafting window should be Runs or Slow: crafting jobs run on game time, so Stop stops them too. Turned off for the whole game by the switches of Gameplay Config > General > Time (Pause for Stop, Interface for Slow) |
 | `slow_style` | `TimeStyle` | How slow, for Slow: a preset of Types & Groups > Time Styles or a style of its own. None = the shipped preset Inventory slow |
 
-Signals: `window_closed(panel: PanelUI)`, `ability_tooltip_requested(ability: AbilityInstance)`, `skill_node_tooltip_requested(node: SkillNode)`, `item_tooltip_requested(item: ItemInstance, definition: ItemDefinition, context: String, additional_data: Dictionary)`, `effect_tooltip_requested(effect: EffectInstance)`, `description_tooltip_requested(object_name: String, description: String)`, `entity_tooltip_requested(target: Variant)`, `hide_tooltip(force_hide: bool)`, `message_requested(message: String)`, `warning_message_requested(message: String)`, `ui_sfx_request(sound: AudioManager.UISound, volume_modifier: float)`, `socket_panel_requested(item: ItemInstance)`, `drag_from_inventory_requested(item: ItemInstance, quantity: int, slot_data: SlotInstance)`, `split_drag_from_inventory_requested(item: ItemInstance, split_amount: int, slot_data: SlotInstance)`, `drag_from_equipment_requested(item: ItemInstance, slot_data: SlotInstance)`, `enchant_scroll_use_requested(scroll: ItemInstance, player: Entity)`, `ability_drag_requested(ability: AbilityInstance)`
+Signals: `window_closed(panel: PanelUI)`, `ability_tooltip_requested(ability: AbilityInstance)`, `skill_node_tooltip_requested(node: SkillNode)`, `choice_tooltip_requested(node: ChoiceSkillNode, choice_index: int)`, `item_tooltip_requested(item: ItemInstance, definition: ItemDefinition, context: String, additional_data: Dictionary)`, `effect_tooltip_requested(effect: EffectInstance)`, `description_tooltip_requested(object_name: String, description: String)`, `entity_tooltip_requested(target: Variant)`, `hide_tooltip(force_hide: bool)`, `message_requested(message: String)`, `warning_message_requested(message: String)`, `ui_sfx_request(sound: AudioManager.UISound, volume_modifier: float)`, `socket_panel_requested(item: ItemInstance)`, `drag_from_inventory_requested(item: ItemInstance, quantity: int, slot_data: SlotInstance)`, `split_drag_from_inventory_requested(item: ItemInstance, split_amount: int, slot_data: SlotInstance)`, `drag_from_equipment_requested(item: ItemInstance, slot_data: SlotInstance)`, `enchant_scroll_use_requested(scroll: ItemInstance, player: Entity)`, `ability_drag_requested(ability: AbilityInstance)`
 
 ### QuestLogButtonUI {#class-quest-log-button-ui}
 
@@ -1775,6 +1775,16 @@ Template scene: `ui_scenes/in_game/panels/quest_log/quest_log_objective_label_ui
 | `progress_label` | `Label` | `%ProgressLabel` | The progress label (a Label) of the scene, found by its unique name %ProgressLabel. |
 | `complete` | `Label` | `%Complete` | The complete (a Label) of the scene, found by its unique name %Complete. |
 
+### ReputationPanelUI {#class-reputation-panel-ui}
+
+`ReputationPanelUI` extends `PanelUI` ([class page](/advanced/user-interface/panels/reputation-panel-ui))
+
+The reputation window: the factions the party has met on the left, each with its icon, its name, the level the player has with it in its color and the way to the next level; the chosen one on the right, with its description and what the next level is.
+
+Script: `ui_scenes/in_game/panels/reputation/reputation_panel_ui.gd`
+
+It looks for no nodes by name.
+
 ### SkillNodeUIVisual {#class-skill-node-ui-visual}
 
 `SkillNodeUIVisual` extends `Control` ([class page](/advanced/user-interface/panels/skill-node-ui-visual))
@@ -1817,7 +1827,7 @@ Template scene: `ui_scenes/in_game/panels/spellbook/skill_tree/skill_tree_panel_
 |---|---|---|
 | `skill_node_scene` | `PackedScene` | The scene of one node. |
 
-Signals: `points_changed`, `skill_node_tooltip_requested(skill_node: SkillNode)`, `hide_tooltip(force_hide: bool)`, `message_requested(message: String)`, `warning_message_requested(message: String)`
+Signals: `points_changed`, `skill_node_tooltip_requested(skill_node: SkillNode)`, `choice_tooltip_requested(node: ChoiceSkillNode, choice_index: int)`, `hide_tooltip(force_hide: bool)`, `message_requested(message: String)`, `warning_message_requested(message: String)`
 
 ### SpellBookAbilityUI {#class-spell-book-ability-ui}
 
@@ -2335,7 +2345,7 @@ Parent class for current UIs Holds logifc for all possible singals to be connect
 
 Script: `ui_scenes/current_ui.gd`
 
-Signals: `new_game_requested(custom_character_def: CustomCharacterDefinition)`, `character_creation_requested`, `load_game_requested(save_file_name: String)`, `return_to_main_menu_requested`, `show_ability_tooltip(ability: Variant)`, `show_skill_node_tooltip(node: SkillNode)`, `show_item_tooltip(item: ItemInstance, definition: ItemDefinition, context: String, additional_data: Dictionary)`, `show_effect_tooltip(effect: EffectInstance)`, `show_description_tooltip(object_name: String, description: String)`, `show_entity_tooltip(target: Variant)`, `hide_tooltip(force_hide: bool)`, `message_request(message: String)`, `warning_message_request(message: String)`, `ui_sfx_request(sound: AudioManager.UISound, volume_modifier: float)`
+Signals: `new_game_requested(custom_character_def: CustomCharacterDefinition)`, `character_creation_requested`, `load_game_requested(save_file_name: String)`, `return_to_main_menu_requested`, `show_ability_tooltip(ability: Variant)`, `show_skill_node_tooltip(node: SkillNode)`, `show_choice_tooltip(node: ChoiceSkillNode, choice_index: int)`, `show_item_tooltip(item: ItemInstance, definition: ItemDefinition, context: String, additional_data: Dictionary)`, `show_effect_tooltip(effect: EffectInstance)`, `show_description_tooltip(object_name: String, description: String)`, `show_entity_tooltip(target: Variant)`, `hide_tooltip(force_hide: bool)`, `message_request(message: String)`, `warning_message_request(message: String)`, `ui_sfx_request(sound: AudioManager.UISound, volume_modifier: float)`
 
 ### HudFit {#class-hud-fit}
 

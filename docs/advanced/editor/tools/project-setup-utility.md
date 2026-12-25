@@ -14,6 +14,7 @@ Utility for setting up project-wide settings like global shader parameters, audi
 | `void` | [setup_global_shader_parameters](#method-setup-global-shader-parameters)() *static* |
 | `void` | [setup_audio_buses](#method-setup-audio-buses)() *static* |
 | `void` | [setup_default_configs](#method-setup-default-configs)() *static* |
+| `void` | [give_addon_looks](#method-give-addon-looks)( `config: GameplayConfig` ) *static* |
 | `void` | [setup_input_actions](#method-setup-input-actions)() *static* |
 | `void` | [setup_all](#method-setup-all)() *static* |
 
@@ -34,6 +35,10 @@ Setup all required audio buses: create the missing ones and save them into the p
 ### void setup_default_configs() {#method-setup-default-configs}
 
 The settings files of the game (src/data/config_data/): a new project gets the toolkit's defaults, to edit in the Game Settings editors. A file that exists is never touched.
+
+### void give_addon_looks( config: GameplayConfig ) {#method-give-addon-looks}
+
+The looks the addon brings, for a new Gameplay Config: without them a target has no outline
 
 ### void setup_input_actions() {#method-setup-input-actions}
 

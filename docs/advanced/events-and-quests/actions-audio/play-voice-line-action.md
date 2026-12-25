@@ -21,6 +21,7 @@ Speaks a voice line: a character of the voice lines and a file (empty = a random
 | | |
 |---|---|
 | `String` | [get_function_description](#method-get-function-description)() |
+| `void` | [cleanup](#method-cleanup)() |
 | `Dictionary` | [save](#method-save)() |
 | `void` | [load_data](#method-load-data)( `data: Dictionary` ) |
 | `bool` | [is_presentation](#method-is-presentation)() |
@@ -62,6 +63,10 @@ The action completes when the line is over (the next action of the event waits f
 ### String get_function_description() {#method-get-function-description}
 
 Return a description of this action with parameter placeholders
+
+### void cleanup() {#method-cleanup}
+
+The wait ends with the action
 
 ### Dictionary save() {#method-save}
 

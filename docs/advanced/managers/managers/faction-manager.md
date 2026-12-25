@@ -44,6 +44,11 @@ FactionManager - Global singleton that orchestrates faction relationships Delega
 | `void` | [load_player_reputation](#method-load-player-reputation)( `table: Dictionary` ) |
 | `ReputationLevel` | [get_player_standing_level](#method-get-player-standing-level)( `other_faction_id: int` ) |
 | `String` | [get_player_standing_name](#method-get-player-standing-name)( `other_faction_id: int` ) |
+| `bool` | [has_met](#method-has-met)( `faction_id: int` ) |
+| `bool` | [meet](#method-meet)( `faction_id: int` ) |
+| `void` | [follow_party](#method-follow-party)( `party: PartyManager, requests: PlayerRequests, world_events: WorldEvents` ) |
+| `Array[FactionDefinition]` | [get_listed_factions](#method-get-listed-factions)() |
+| `Dictionary` | [describe_player_standing](#method-describe-player-standing)( `faction_id: int` ) |
 | `void` | [refresh_all_data](#method-refresh-all-data)() |
 | `void` | [clear_all_reputation](#method-clear-all-reputation)() |
 | `void` | [initialize_starting_reputation](#method-initialize-starting-reputation)( `starting_reputation: Dictionary = {}` ) |
@@ -60,6 +65,14 @@ Emitted when faction standing changes between two factions (after synchronizatio
 ### player_standing_changed( other_faction_id: int, old_standing: String, new_standing: String ) {#signal-player-standing-changed}
 
 Emitted when player's standing with another faction changes
+
+### player_reputation_changed( other_faction_id: int, old_reputation: int, new_reputation: int ) {#signal-player-reputation-changed}
+
+Emitted once for every change of the player's reputation with another faction, also within one standing
+
+### player_faction_met( faction_id: int ) {#signal-player-faction-met}
+
+Emitted when the party meets a faction before it had any reputation with it (see `meet`). A first change of the reputation makes it met too, and tells player_reputation_changed
 
 ## Variable descriptions
 
@@ -180,6 +193,26 @@ Get player's standing with another faction
 ### String get_player_standing_name( other_faction_id: int ) {#method-get-player-standing-name}
 
 Get player's standing name with another faction
+
+### bool has_met( faction_id: int ) {#method-has-met}
+
+Has the party met this faction? It has as soon as there is a reputation with it, be it 0: that is saved with the reputation itself and belongs to the party as that does
+
+### bool meet( faction_id: int ) {#method-meet}
+
+The party meets a faction: from now on it has a reputation with it, 0 at first, which changes nothing between the two. False when it knew it already, and for the player's own faction and the one of the environment
+
+### void follow_party( party: PartyManager, requests: PlayerRequests, world_events: WorldEvents ) {#method-follow-party}
+
+The party meets the faction of whoever one of its characters targets or uses, and of whoever starts a fight with it. (Who only stands somewhere in sight is not met yet)
+
+### Array[FactionDefinition] get_listed_factions() {#method-get-listed-factions}
+
+The factions the reputation window lists: those the party has met and that may be shown (FactionDefinition.show_in_reputation_window), by name
+
+### Dictionary describe_player_standing( faction_id: int ) {#method-describe-player-standing}
+
+Where the player stands with a faction, for showing it: &#123;"reputation", "level" (null below the lowest), "next" (the next level, null when there is none), "progress" (the way to it, 0 to 1)&#125;. A faction that is an enemy or a friend by its relationships is shown as that, as it acts, while its reputation alone says less; an enemy like that stays one whatever the reputation, so it has no next level
 
 ### void refresh_all_data() {#method-refresh-all-data}
 

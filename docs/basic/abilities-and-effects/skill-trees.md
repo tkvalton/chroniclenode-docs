@@ -15,7 +15,7 @@ A tree is a resource of its own, so you can make as many as you like: one for th
 | **A player class** | The **Skill Trees** section of the class editor | From the start |
 | **A character** | The **Skill Trees** section of the [Playable Character](/basic/entities/playable-character) editor: trees on top of the class's, for a general tree that does not belong to a class | From the start |
 | **A profession** | The **Skill Trees** section of the [Craft Schools](/basic/items/craft-schools#skill-trees) editor | When the profession is **learned** |
-| **A faction** | The **Skill Trees** section of the [Factions](/basic/behaviors/factions#skill-trees) editor | Once the party has **met** the faction (it has a standing with it) |
+| **A faction** | The **Skill Trees** section of the [Factions](/basic/behaviors/factions#skill-trees) editor | Once the party has [**met**](/basic/behaviors/factions#when-a-faction-counts-as-met) the faction (it has a standing with it) |
 | **A reward** | The **Skill Tree** [reward](/basic/shared-systems/rewards): a specialization, a quest, an event, a conversation | When the reward is given. Taking the reward back takes the tree away again |
 
 Every tree can also have [Tree rules](#tree-rules): requirements that decide when the player can spend points in it.
