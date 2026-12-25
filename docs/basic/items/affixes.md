@@ -63,7 +63,7 @@ An effect affix fills the **effect affix** slots of the quality, not the prefix/
 
 ## The preview
 
-The **Preview** at the bottom shows what the affix would bring alone, on an item of the level you choose (and the quality, for its budget multiplier). **Roll a sample** rolls the *Pick* modes again. Problems of the affix (no name, no grants, both stats and effects, a weight of 0) are listed there too.
+The **Preview**, on the right of the page, stays in view while the fields are scrolled. It shows what the affix would bring alone, on an item of the level you choose (and the quality, for its budget multiplier). **Roll a sample** rolls the *Pick* modes again. Problems of the affix (no name, no grants, both stats and effects, a weight of 0) are listed there too.
 
 ## Examples
 

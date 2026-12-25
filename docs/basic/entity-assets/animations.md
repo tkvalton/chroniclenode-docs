@@ -104,7 +104,7 @@ The animations of triggers are stored in the map by the **slot name** of the tri
 ## Where animations are chosen
 
 - The **Animation type** of an [NPC](/basic/entities/npcs), character or class is a pack from this library.
-- A [weapon class](/basic/equipment-definitions/weapon-class#animation-tags) or an NPC picks a [weapon profile](/basic/entity-assets/weapon-profiles): the attack, stance, block, aim and reload clips of the weapon.
+- A [weapon class](/basic/equipment-definitions/weapon-class#animations) or an NPC picks a [weapon profile](/basic/entity-assets/weapon-profiles): the attack, stance, block, aim and reload clips of the weapon.
 - An [ability](/basic/abilities-and-effects/abilities) picks the animation it plays: a casting or special attack from the ability section, or *the weapon in hand*.
 - A [status effect](/basic/abilities-and-effects/status-effects) can play a looping animation while it lasts.
 

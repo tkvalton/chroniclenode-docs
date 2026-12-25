@@ -11,7 +11,7 @@ A **weapon class** is the kind of a weapon: Sword, Dagger, Mace, Bow, Staff, Wan
 | **Display name**, **Description**, **Icon**, **Color** | What the editors and lists show | |
 | **Weapon type** | The [weapon type](/basic/equipment-definitions/equipment-type#weapon-types) of the class: one-handed, two-handed, ranged. It decides the hand the weapon is drawn in and the slots it blocks | none |
 
-### Animation tags
+### Animations
 
 The wielder plays the animations of a **[Weapon Profile](/basic/entity-assets/weapon-profiles)**: one choice instead of four tags. Several weapon classes can use the same profile (an axe, a sword and a mace are all *One Hand*).
 

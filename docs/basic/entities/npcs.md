@@ -44,7 +44,7 @@ An NPC can **follow a [template](/basic/entities/templates)**: the stats, pools,
 |---|---|
 | **Animation type** | The animation set from the [animation library](/basic/entity-assets/animations) |
 | **Weapon Profile** | How the NPC fights: the attack, stance, block, aim and reload clips of a [Weapon Profile](/basic/entity-assets/weapon-profiles). An NPC that carries no weapon item says here which profile it uses (a bow for an archer, *Unarmed* for a wolf). Without a profile it uses the old tags below |
-| **Is ranged**, **Attack tag**, **Stance tag**, **Aim tag**, **Reload tag** | The old tags, only shown when the NPC has *no profile*. They work like the old tags of a [weapon class](/basic/equipment-definitions/weapon-class#animation-tags): an NPC that carries no weapon item says here how it fights |
+| **Is ranged**, **Attack tag**, **Stance tag**, **Aim tag**, **Reload tag** | The old tags, only shown when the NPC has *no profile*. They work like the old tags of a [weapon class](/basic/equipment-definitions/weapon-class#animations): an NPC that carries no weapon item says here how it fights |
 
 ## Audio
 

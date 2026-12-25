@@ -22,7 +22,7 @@ These are the rules that [equipment](/basic/items/items#equipment) is built from
 Item: "Iron Longsword"
   equipment type ... One Hand       ---> accepted by: Main Hand slot, Off Hand slot
   weapon class ..... Sword          ---> animations, basic attack, is it ranged?
-                     weapon type: One Hand (mesh slot: main hand, blocks nothing)
+                     weapon type: One Hand (blocks nothing)
 
 Item: "Oak Greatbow"
   equipment type ... Two Hand       ---> accepted by: Main Hand slot

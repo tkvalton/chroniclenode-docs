@@ -18,19 +18,20 @@ The list of body parts and attachment points comes from the [skeleton](/basic/en
 
 ## Weapon types
 
-A weapon type is an equipment type with two more fields.
+A weapon type is an equipment type with one more field.
 
 | Field | What it does |
 |---|---|
-| **Weapon mesh slot** | Which hand the weapon is drawn in: **main hand** (right) or **off hand** (left). A weapon class that uses a main-hand type is shown in the right hand |
 | **Blocked slots** | **Add Blocked Slot**: [equipment slots](/basic/equipment-definitions/equipment-slot) that are emptied and blocked while a weapon of this type is wielded. A two-handed type blocks the off hand |
+
+Which hand holds the weapon is not set here: it is the **Held in** row of the [equipment slot](/basic/equipment-definitions/equipment-slot#fields) the weapon is worn in.
 
 A weapon with a type that blocks slots takes **two hands** (the game counts it as needing two). A one-handed type blocks nothing.
 
 The demo has the weapon types *One Hand*, *Two Hand*, *Main Hand*, *Off Hand*, *Shield* and *Ranged*.
 
 ::: tip Weapon type or weapon class?
-The **weapon type** decides *where and how many hands* (a mesh slot, blocked slots). The [weapon class](/basic/equipment-definitions/weapon-class) decides *what it is and does* (sword or mace, its animations, its basic attack, its ammo). Many classes share a type: sword, mace and axe can all be *One Hand*.
+The **weapon type** decides *how many hands* (blocked slots). The [weapon class](/basic/equipment-definitions/weapon-class) decides *what it is and does* (sword or mace, its animations, its basic attack, its ammo). Many classes share a type: sword, mace and axe can all be *One Hand*.
 :::
 
 ## See also

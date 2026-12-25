@@ -1,6 +1,6 @@
 # Weapon Profiles
 
-A **weapon profile** is one way of fighting that your game has animations for: *One Hand*, *Two Hand*, *Bow*, *Rifle*, *Staff*, *Unarmed*. You define it **once**, here, and **every animation pack gets a folder for it**, with a subfolder for each kind of clip. A [weapon class](/basic/equipment-definitions/weapon-class#animation-tags) or an [NPC](/basic/entities/npcs) picks a profile, and from then on the creature plays the clips in that profile's folders: its attacks, its combat idle (the **stance**), its block, and for a ranged weapon its aim and reload.
+A **weapon profile** is one way of fighting that your game has animations for: *One Hand*, *Two Hand*, *Bow*, *Rifle*, *Staff*, *Unarmed*. You define it **once**, here, and **every animation pack gets a folder for it**, with a subfolder for each kind of clip. A [weapon class](/basic/equipment-definitions/weapon-class#animations) or an [NPC](/basic/entities/npcs) picks a profile, and from then on the creature plays the clips in that profile's folders: its attacks, its combat idle (the **stance**), its block, and for a ranged weapon its aim and reload.
 
 This is the part of the toolkit that decides **which animation plays when a creature fights with a particular weapon**. What the weapons *are* depends on your game: a fantasy game has swords and bows, a shooter has pistols and rifles, and both can have a profile for fists. The toolkit does not know any of them until you make the profile.
 
@@ -72,7 +72,7 @@ Git does not keep empty folders. After a clone, the folders you have not put cli
 
 ## Using a profile
 
-- **Weapon class.** Pick the **Weapon Profile** in the *Animation tags* section. The weapon is ranged when the profile is.
+- **Weapon class.** Pick the **Weapon Profile** in the *Animations* section. The weapon is ranged when the profile is.
 - **NPC.** Pick the **Weapon Profile** in the *Animations* section: an archer uses *Bow*, a wolf uses *Unarmed*. An NPC with no profile uses the old tags.
 - **A creature with no weapon** plays the **Unarmed** profile: its attack clips, its stance and its block.
 - **Abilities.** In the animation window of an ability, the category **Weapon** (and **Aim** and **Reload**) with *Auto from equipped* plays the profile of the weapon in hand. *Specific weapon* lists the profiles, and the hand (left, right, random) chooses `attack_left` for a profile with left hand attacks.
@@ -107,6 +107,6 @@ The old **Combat Idle**, **Block**, **Sheathe** and **Unsheathe** lists of the a
 ## See also
 
 - [Animations](/basic/entity-assets/animations): the packs, the sections and the animation map.
-- [Weapon Class](/basic/equipment-definitions/weapon-class#animation-tags) and [NPCs](/basic/entities/npcs): where a profile is picked.
+- [Weapon Class](/basic/equipment-definitions/weapon-class#animations) and [NPCs](/basic/entities/npcs): where a profile is picked.
 - [Trigger Tags](/basic/entity-stats/trigger-tags#entity-reactions): animations by weapon.
 - [How the animation library is built](/advanced/assets/).

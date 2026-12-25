@@ -17,7 +17,7 @@ Characters are used in three places:
 | Field | What it does | Default |
 |---|---|---|
 | **Display name**, **Description**, **Icon**, **Class color** | What the party frames and the character window show | |
-| **Starting level** | The level the character joins at. `0` = level 1 | `0` |
+| **Starting level** | The level the character joins at. `0` = level 1: the box then reads *0 (level 1)* | `0` |
 | **Class** | The [player class](/basic/entities/player-classes) the character is. Required | none |
 
 ## Visual properties

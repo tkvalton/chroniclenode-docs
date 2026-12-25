@@ -9,12 +9,12 @@ An **equipment slot** is a place on a character that holds one piece of equipmen
 | Field | What it does | Default |
 |---|---|---|
 | **Display name**, **Description**, **Icon** | The name and the empty-slot picture in the equipment window | |
-| **Slot category** | **Armor**, **Weapon** or **Accessory**. The interface groups the slots by category | Armor |
-| **Sort order** | The position inside its category. Lower comes first | `0` |
+| **Slot category** | **Armor**, **Weapon** or **Accessory**. The interface groups the slots by category. Set in Godot's Inspector, not on this page | Armor |
+| **Sort order** | The position inside its category. Lower comes first. Set in the Inspector too | `0` |
 | **Allowed equipment types** | The [equipment types](/basic/equipment-definitions/equipment-type) the slot accepts. An item fits if its type is in the list. The slot needs at least one | none |
 | **Slot instances** | How many slots of this kind a character has. `2` for a ring slot gives two ring fingers | `1` |
 | **Is weapon slot** | The slot holds weapons. It must accept at least one weapon type, and should use the Weapon category | off |
-| **Mesh slot** | For a weapon slot, which hand the weapon is drawn in: main hand or off hand | main hand |
+| **Held in** | Shown for a weapon slot: the hand of the model that holds the weapon worn in this slot, **Main hand (right)** or **Off hand (left)** | Main hand (right) |
 
 ## Item budget
 

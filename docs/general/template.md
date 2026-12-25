@@ -24,28 +24,38 @@ Press **Play** (**F5**). The project's main scene is the ChronicleNode game root
 
 ### The demo world
 
-<Shot name="general-demo-world" caption="The demo world: a target dummy and an enemy by the river." />
+<Shot name="general-demo-world" caption="The demo world, The Alder Valley: where a new game begins." />
 
-The demo world (**Test World**) is small. In it you find:
+A new game starts in **The Alder Valley**, on the road west of a village. It is a small game made with the editor, so you can see the systems working together:
 
-- a **target dummy** to try abilities on;
-- an **enemy** that fights back;
-- a **house**, a **lake** and a **river** to swim in;
-- a piece of armour lying on the ground to pick up.
+| You find | The system it shows |
+|---|---|
+| A village, a farm, a wood, a camp and a tower, with a river and a lake | [Worlds](/basic/world/worlds), terrain and [volumes](/basic/world/movement-volumes), with water to swim in |
+| People with a day of their own | [Behaviors and schedules](/basic/behaviors/behavior-scripts), and a day that turns into night |
+| People to talk to | [Conversations](/basic/behaviors/conversations) and [quests](/basic/events-and-quests/quests) |
+| A shop, teachers and a place to make things | [Vendors](/basic/items/vendors), [trainers](/basic/behaviors/trainers) and [craft recipes](/basic/items/craft-recipes) |
+| Plants and ore to collect | [Interactables](/basic/entities/interactables) and [quest items](/basic/items/quest-items) |
+| Training dummies to try abilities on | [Abilities](/basic/abilities-and-effects/abilities) |
+| Enemies, alone and in groups, and a boss with several phases | [Combat scripts](/basic/behaviors/combat-scripts) and [loot](/basic/items/loot-tables) |
+| Doors, keys, a chest, floor spikes and a lever | [Interactables](/basic/entities/interactables) and [local events](/basic/events-and-quests/local-events) |
+| A horse | [Mounts](/basic/entities/mounts) |
+| A mailbox | [Mail](/basic/events-and-quests/mail) |
+| A minimap and a map | The map and its markers |
 
-It has no vendors, no NPCs to talk to and no quest to accept. The Database holds more than the world shows (other interactables, such as a door and a ladder, and one test quest that no NPC offers). You add the rest yourself, and each of these pages walks you through it:
+To add things of your own, these pages walk you through it:
 
 - [Your first item](/basic/items/first-item): an item, a potion and loot;
 - [Your first NPC](/basic/entities/first-npc): a person in the world with a shop and a conversation;
 - [Your first quest](/basic/events-and-quests/first-quest): a quest an NPC gives and takes back;
-- the [ability tutorials](/basic/abilities-and-effects/tutorials/): abilities and effects to try on the dummy.
+- the [ability tutorials](/basic/abilities-and-effects/tutorials/): abilities and effects to try on the dummies.
 
-### Two more worlds
+### The other worlds
 
 | World | What is in it |
 |---|---|
-| **Terrain Demo** | Another landscape, with three target dummies, an enemy, a house and a piece of armour on the ground |
+| **Terrain Demo** | Another landscape, with three target dummies, an enemy and a chest |
 | **Mount Test Ground** | A test course with slopes, steps, jumps, tight turns and rough ground, and a horse and a cart to ride and drive |
+| **Dev World** | A test place for single systems: levers, dummies, chests, people and portals between its areas |
 
 To play one, open **Database > World > Worlds**, select it and click **Play Test World** (see [Worlds](/basic/world/worlds)).
 
