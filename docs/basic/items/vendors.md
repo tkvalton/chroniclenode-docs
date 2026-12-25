@@ -4,6 +4,8 @@
 
 A **vendor** is a shop. It has a list of items it **stocks**, a purse of its own, and rules for what it pays for the items of the player and what it charges for its own. A **vendor interactable** (or an NPC that has one) opens the shop window.
 
+The editor warns at the top of the page when the vendor has no **Preferred currency**, or sells nothing and buys nothing.
+
 ## Fields
 
 | Field | What it does | Default |

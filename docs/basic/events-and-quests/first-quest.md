@@ -38,14 +38,14 @@ An orange warning under the text says that no conversation takes this quest in. 
 10. Go to **Behaviors > Conversations**. Click **New** and name it `Farmer Talk`.
 11. Click **Add Chat** and write the text: *The wolves keep taking my sheep. Will you drive them off?*
 12. The graph already has its **Conversation Start** box. Click **< Add Start >** on it, then drag from the port of the new line to the chat, so the conversation opens there.
-13. On the chat box click **< Add Response >** twice: that gives the chat two lines, each with a port on its right. Then click **Add Response** in the toolbar twice: that makes two response boxes, which are loose until you connect them. Drag from each port of the chat to one box. Write `I will deal with them.` in the first and `Not now.` in the second.
+13. On the chat box click **< Add Response >** twice: that gives the chat two lines, each with a port on its right. Then click **Add Response Node** in the toolbar twice: that makes two response boxes, which are loose until you connect them. Drag from each port of the chat to one box. Write `I will deal with them.` in the first and `Not now.` in the second.
 
-The two buttons are different: **< Add Response >** on the chat gives it a port, **Add Response** in the toolbar makes the box. In the picture, the chats have their lines and ports:
+The two buttons are different: **< Add Response >** on the chat gives it a port, **Add Response Node** in the toolbar makes the box. In the picture, the chats have their lines and ports:
 
 <Shot name="conversations-editor" caption="A start box and two chats. Each line under < Add Response > on a chat has its own port, which leads to a response box." />
 14. Give the second response the action **End Chat** (the button on the response box that adds an action). A response with no action also ends the line, but an explicit action is clearer.
 15. Click **Show Quests**. Right-click in **Offer Quests** and add **Wolves at the Farm**. Right-click in **Hand In Quests** and add it there too.
-16. Click **Validate**. It should report nothing.
+16. Click **Validate**. A quiet line at the lower edge says `Farmer Talk is fine: nothing found.`
 
 The offer list shows the quest to players who meet its requirements, and the hand-in list is what makes the orange warning go away: go back to the quest and check that the warning is gone. See [Conversations](/basic/behaviors/conversations#quests-in-a-conversation).
 

@@ -2,6 +2,8 @@
 
 An ability describes something an entity can do, and when and how it can do it. You build abilities in the **Abilities** tab of the **Abilities & Effects** category. For how abilities and effects fit together, read the [overview](/basic/abilities-and-effects/) first.
 
+The editor warns at the top of the page when an ability does nothing: no effects, no steps and no gain.
+
 ## The editor
 
 <Shot name="abilities-editor" caption="The Abilities editor with an ability selected." />

@@ -4,6 +4,8 @@
 
 An **item** definition says what a thing in the bag is: a sword, a potion, a letter, a gem. The list on the left holds every item of the game. **New** asks for the **kind** of item and makes a new one; the kind decides which section of properties the editor shows. The kind of an item cannot be changed afterward.
 
+The editor warns at the top of the page about a consumable without an effect.
+
 ## The kinds
 
 | Kind | What it is | Its section |

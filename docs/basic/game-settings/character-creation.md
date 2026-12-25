@@ -42,7 +42,7 @@ A **profile** is a ruleset for making a character of one archetype. The **Profil
 
 ## Validate
 
-**Validate Configuration** checks the setup and lists the problems: an empty template slot, a template that is not a valid character, an empty profile slot, and the warnings of each profile (a missing body type, voices and display names that do not match, and so on).
+**Validate Configuration** checks the setup and lists the problems: an empty template slot, a template that is not a valid character, an empty profile slot, and the warnings of each profile (a missing body type, voices and display names that do not match, and so on). The problems open in a window; with none, a quiet line says so.
 
 ## What happens when the player confirms
 

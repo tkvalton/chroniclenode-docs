@@ -26,7 +26,7 @@ In this tutorial you build a small **talent tree** for your player class: the pl
 
 8. Click **Add Connection**, choose `Spark` as the **from** node and `Spark Mastery` as the **to** node, and the type **Prerequisite**. You need Spark before you can take its mastery. The line points the way.
 9. Click **Auto Layout** to arrange the nodes, or drag them in the **Visual editor** where you want them.
-10. Click **Validate**. It should report nothing. See [Nodes](/basic/abilities-and-effects/skill-trees#nodes) and [Connections](/basic/abilities-and-effects/skill-trees#connections).
+10. Click **Validate**. A quiet line at the lower edge says `Warrior Talents is fine: nothing found.` See [Nodes](/basic/abilities-and-effects/skill-trees#nodes) and [Connections](/basic/abilities-and-effects/skill-trees#connections).
 
 ## Part 4: give it to the class
 

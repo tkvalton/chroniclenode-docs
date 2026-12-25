@@ -48,7 +48,7 @@ Choose **sounds** in the editors with a [sound selection](/basic/abilities-and-e
 | **Search**, **Refresh** | Filter; read the folders again |
 | **Import** | Copy audio files in, **from anywhere on your computer**. For a category with types, it asks for a **new folder name** and imports into it; for music and ambience it asks for **loop** or **non-loop**. A file the folder has already is not copied again |
 | **Settings > Add a sound folder...** | Makes a new type folder in a category (`fire`, `ice`), see [Adding a sound folder](#adding-a-sound-folder) |
-| **Settings > Validate Database** | Checks every file and lists the ones that cannot be read |
+| **Settings > Validate Database** | Checks every file and lists the ones that cannot be read, in a window; with none, a quiet line says so |
 | **Play**, **Pause**, **Stop** and the time bar | Listen to the selected file |
 | The label | The selected file and its category |
 | **Sound variation** | For a folder, a footstep surface or a voice: how its sounds vary, see [below](#sound-variation) |

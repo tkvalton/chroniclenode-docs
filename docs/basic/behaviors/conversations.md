@@ -93,9 +93,9 @@ The toolbar above the graph has:
 
 | Button | What it does |
 |---|---|
-| **Add Chat**, **Add Response**, **Add Dice Roll** | Add a box of that kind to the graph. The box is loose until you connect it. The **Conversation Start** box is there already: **< Add Start >** on it adds a way in |
+| **Add Chat**, **Add Response Node**, **Add Dice Roll** | Add a box of that kind to the graph. The box is loose until you connect it. The **Conversation Start** box is there already: **< Add Start >** on it adds a way in |
 | **Add Requirement** | Adds a requirement box (a gate) to put on a response |
-| **Validate** | Checks the conversation for broken links and empty boxes |
+| **Validate** | Checks the conversation for broken links and empty boxes. It [answers](/general/editor-tour#what-the-editor-tells-you) with a window that lists them, or a quiet line when there is nothing |
 | **Show Quests** | Shows the **Offer quests** and **Hand-in quests** lists. Right-click in a list to add or remove a quest |
 | **Language** | Chooses which language's text the boxes show and edit: the source language is the text stored in the conversation, another language is its translation in the [Localization](/basic/game-settings/localization) tables. The voice line button is for the source language only |
 

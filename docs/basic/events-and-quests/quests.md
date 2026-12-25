@@ -4,6 +4,8 @@ A **quest** is a job the player takes on: *Kill three wolves*, *Bring the herbs 
 
 Most quests are offered and handed in through a [conversation](/basic/behaviors/conversations); an [event](/basic/events-and-quests/events) can also start, complete or fail a quest (the *Quest* actions), so a trigger area, a timer or a death can give one.
 
+The editor warns at the top of the page about what will not work, such as a quest without an objective.
+
 ## The editor
 
 | Field | What it does | Default |

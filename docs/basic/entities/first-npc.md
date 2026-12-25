@@ -31,13 +31,13 @@ She has no abilities and no AI script, which is what you want for a shopkeeper: 
 
 10. Go to **Behaviors > Conversations**. Click **New** and name it `Marta Talk`.
 11. Click **Add Chat** and write: *Welcome. Herbs for the sick, roots for the hungry. What do you need?* On the **Conversation Start** box, which is there already, click **< Add Start >** and drag from the port of the new line to the chat.
-12. On the chat box click **< Add Response >** three times, which gives it three ports. Then click **Add Response** in the toolbar three times, which makes three loose response boxes, and drag from each port to a box. Write `Show me what you have.`, `Who are you?` and `Goodbye.` in them. (**< Add Response >** on the chat gives it a port; **Add Response** in the toolbar makes the box.)
+12. On the chat box click **< Add Response >** three times, which gives it three ports. Then click **Add Response Node** in the toolbar three times, which makes three loose response boxes, and drag from each port to a box. Write `Show me what you have.`, `Who are you?` and `Goodbye.` in them. (**< Add Response >** on the chat gives it a port; **Add Response Node** in the toolbar makes the box.)
 
 <Shot name="conversations-editor" caption="A start box and two chats. Each line under < Add Response > on a chat has its own port, which leads to a response box." />
 13. Give **Show me what you have.** the action **Trigger new interaction**, and choose the **Vendor** interaction with `Marta's Herbs`. The conversation ends and the shop opens.
 14. Add a second chat for **Who are you?**: *Marta. I have grown these herbs since before the village had a name.* Give the response the action **Proceed to chat** to that chat, and give that chat a response `Back.` (a port on the chat and a box, as in step 12) that goes to the first chat.
 15. Give **Goodbye.** the action **End Chat**.
-16. Click **Validate**. See [Conversations](/basic/behaviors/conversations).
+16. Click **Validate**. A quiet line at the lower edge says `Marta Talk is fine: nothing found.` See [Conversations](/basic/behaviors/conversations).
 
 ## Part 4: place her
 

@@ -52,6 +52,12 @@ Some things you will see again and again:
 - **Every item has an id.** The toolkit assigns it when you create the item, and it is how everything else refers to it. You never need to type one, and changing an item's name does not change its id.
 - **Display Name and Description.** Almost everything has a name and a description that the player sees in the game.
 
+## What the editor tells you
+
+- **Validate** (conversations, factions, skill trees, worlds, character creation, animation packs, audio files) opens a window **Validate: (name)** with what there is to look at. When there is nothing, a quiet line at the lower edge says *(name) is fine: nothing found.*
+- **Errors** open one window, with a line for each; they also stay in the Output.
+- **The top of an editor page warns** about what will not work in the game: a vendor without a Preferred Currency or with nothing to sell or buy, a quest without an objective, a consumable without an effect, stacks that change nothing, a percentage of a stat that is 0, an effect to consume that nothing puts on, an ability with nothing in it.
+
 ## Choosing from a list: the tag picker
 
 Where a field holds **several things of one kind** (the groups of an ability, the schools a skill is trained by, the effects of an entity type), it is a **tag picker**:

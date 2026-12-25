@@ -2,6 +2,8 @@
 
 An effect is one thing that happens: damage, a heal, a change to a stat, a stun, a push, a projectile, a summon. Abilities, items, [quests](/basic/events-and-quests/quests) and events all apply effects. You build them in the **Effects** tab of the **Abilities & Effects** category. For how effects and abilities fit together, read the [overview](/basic/abilities-and-effects/) first.
 
+The editor warns at the top of the page about settings that do nothing: stacks that change nothing, a percentage of a stat that is 0, an effect to consume that nothing puts on.
+
 ## The editor
 
 <Shot name="effects-editor" caption="The Effects editor with an effect selected." />

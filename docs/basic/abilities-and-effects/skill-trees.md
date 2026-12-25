@@ -148,6 +148,8 @@ A node can be unlocked when its **tree is open** (see [Tree rules](#tree-rules))
 
 The **Validate** button reports: a tree without an id or name, a node without a name or with a non-positive level, duplicate node ids, connections that point to a node that is not there, a node that is its own prerequisite, **circular dependencies** (A needs B needs A), and a tree with **no root** (every node has a prerequisite, so nothing could ever be unlocked first).
 
+What it finds is listed in a window **Validate: (the tree's name)**; with nothing to report, a quiet line at the lower edge says so ([What the editor tells you](/general/editor-tour#what-the-editor-tells-you)).
+
 ## Saving
 
 The ranks, the choices, the points earned and spent in each pool, and which rewards were given are saved with the character. The tree itself is data: change a tree in an update and the saves keep working, because the character only remembers the node ids and ranks.
