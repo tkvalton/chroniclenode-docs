@@ -53,11 +53,11 @@ The NPC in the world that it follows
 
 ### float follow_distance = 3.0 {#prop-follow-distance}
 
-How far behind the other it stays, in metres
+How far behind the other it stays, in meters
 
 ### float max_follow_distance = 10.0 {#prop-max-follow-distance}
 
-Farther away than this it always sets off after the other, in metres
+Farther away than this it always sets off after the other, in meters
 
 ### bool use_formation_position = false {#prop-use-formation-position}
 
@@ -71,11 +71,11 @@ On: it always walks. Off: it runs
 
 ### float catch_up_threshold = 15.0 {#prop-catch-up-threshold}
 
-Farther away than this, in metres, it is put beside the other at once
+Farther away than this, in meters, it is put beside the other at once
 
 ### float stop_following_distance = 1.5 {#prop-stop-following-distance}
 
-It stops this near to the place it walks to, in metres
+It stops this near to the place it walks to, in meters
 
 ### float update_interval = 0.5 {#prop-update-interval}
 

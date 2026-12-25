@@ -4,7 +4,7 @@
 
 **Inherits:** `MarginContainer`
 
-Active Effects Display UI - Shows all active effects on the current player Gets initial data from GameHost.party_manager.current_player, then uses effects component signals for updates Uses color coding: Green for buffs, Red for debuffs, Grey/White for neutral effects No stored references needed - connects once to signals at setup Refactored to emit effect tooltip signals
+Active Effects Display UI - Shows all active effects on the current player Gets initial data from GameHost.party_manager.current_player, then uses effects component signals for updates Uses color coding: Green for buffs, Red for debuffs, Gray/White for neutral effects No stored references needed - connects once to signals at setup Refactored to emit effect tooltip signals
 
 ## Variables
 

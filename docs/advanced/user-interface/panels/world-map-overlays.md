@@ -4,16 +4,16 @@
 
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 
-What the overlays of the world map show (World map M6, parts P6 and P7), kept by the map (WorldMapView.overlays) and filled by the window (WorldMapPanelUI) about once a second: the weather icon of each zone, how dark the night is, which faction holds each zone, the level of the player for the colours of the level ranges. The map draws what the developer turned on (Gameplay Config &gt; Map Look) and the player did not turn off (Settings &gt; UI &gt; Maps, or the Overlays list of the window): MapLook says which.
+What the overlays of the world map show (World map M6, parts P6 and P7), kept by the map (WorldMapView.overlays) and filled by the window (WorldMapPanelUI) about once a second: the weather icon of each zone, how dark the night is, which faction holds each zone, the level of the player for the colors of the level ranges. The map draws what the developer turned on (Gameplay Config &gt; Map Look) and the player did not turn off (Settings &gt; UI &gt; Maps, or the Overlays list of the window): MapLook says which.
 
 ## Description
 
 - **Night shade:** the picture darker and bluer at night, faded in over the hour round the sunrise and the sunset of the Sun config in use (a sun with no day night cycle: no night).
 - **Weather:** the icon of the weather of each zone beside its name (WeatherConfig.map_icon_id; a weather with no icon, a clear sky or a table that has not picked yet: none).
-- **Faction territory:** each zone held by a faction (ZoneDefinition.map_faction_id, or the faction of the zone it is a part of, or what a Map Overlay event action set since: MapOverlays) is shaded in the colour of its relation to the player (the Accessibility colours of the settings) with a pattern of its own (friendly: dots, neutral: level lines, hostile: a grid), so it reads without the colour; or in the faction's own colour. The patterns are level and upright on purpose: the stripes of an objective lean one way and the hatch of an undiscovered zone the other.
-- **Level ranges:** "Lv 10-15" under the name of a zone (ZoneDefinition.level_min, level_max), in the colour of how hard it is for the player; not shown while NPC Level Scaling is on.
+- **Faction territory:** each zone held by a faction (ZoneDefinition.map_faction_id, or the faction of the zone it is a part of, or what a Map Overlay event action set since: MapOverlays) is shaded in the color of its relation to the player (the Accessibility colors of the settings) with a pattern of its own (friendly: dots, neutral: level lines, hostile: a grid), so it reads without the color; or in the faction's own color. The patterns are level and upright on purpose: the stripes of an objective lean one way and the hatch of an undiscovered zone the other.
+- **Level ranges:** "Lv 10-15" under the name of a zone (ZoneDefinition.level_min, level_max), in the color of how hard it is for the player; not shown while NPC Level Scaling is on.
 
-The table for the shader is 256 x 1 like the zone colours: the pixel of a zone number holds the colour of its territory (rgb) and its pattern (alpha: Pattern / 8).
+The table for the shader is 256 x 1 like the zone colors: the pixel of a zone number holds the color of its territory (rgb) and its pattern (alpha: Pattern / 8).
 
 ## Variables
 
@@ -48,12 +48,12 @@ The pattern of a territory
 - **DOTS** = `1` - Friendly: dots
 - **LINES** = `2` - Neutral: level lines
 - **GRID** = `3` - Hostile: a grid
-- **SOLID** = `4` - A faction's own colour: shaded only
+- **SOLID** = `4` - A faction's own color: shaded only
 
 ## Constants
 
 - `float` **NIGHT_FADE_HOURS** = `1.0` - How long the shade of the night takes to come in or go (hours of the game, half before the sunset, half after)
-- `int` **TRIVIAL_LEVELS** = `5` - The level ranges more than this many levels under the player are grey (nothing to fear there)
+- `int` **TRIVIAL_LEVELS** = `5` - The level ranges more than this many levels under the player are gray (nothing to fear there)
 - `int` **DEADLY_LEVELS** = `3` - The level ranges more than this many levels over the player are red
 
 ## Variable descriptions
@@ -72,7 +72,7 @@ The faction of each zone changed by events since the world began (zone id -&gt; 
 
 ### int player_level = 0 {#var-player-level}
 
-The level of the player (0 = unknown: the level ranges are drawn in one colour)
+The level of the player (0 = unknown: the level ranges are drawn in one color)
 
 ## Method descriptions
 
@@ -90,11 +90,11 @@ The faction that holds a zone (0 = none), with the changes events made (zone id 
 
 ### Dictionary territory_of( zone_id: int, own_colours: bool ) {#method-territory-of}
 
-The colour and pattern of the territory of a zone (&#123;"color", "pattern"&#125;; pattern NONE = no faction). `own_colours` = in the faction's own colour (Gameplay Config &gt; Map Look &gt; Territory colours)
+The color and pattern of the territory of a zone (&#123;"color", "pattern"&#125;; pattern NONE = no faction). `own_colours` = in the faction's own color (Gameplay Config &gt; Map Look &gt; Territory colors)
 
 ### ImageTexture territory_table( zone_map: ZoneMap, own_colours: bool ) {#method-territory-table}
 
-The table of the territories for the shader: the pixel of each zone number of the zone picture (its index + 1) holds the colour (rgb) and the pattern (alpha: Pattern / 8). Null when no zone is held
+The table of the territories for the shader: the pixel of each zone number of the zone picture (its index + 1) holds the color (rgb) and the pattern (alpha: Pattern / 8). Null when no zone is held
 
 ### float night_amount( hour: float, sun: SunConfig ) {#method-night-amount}
 
@@ -110,5 +110,5 @@ The text of a level range in the player's language: "Lv 10-15", "Lv 12" when bot
 
 ### Color difficulty_color( level_min: int, level_max: int, level: int ) {#method-difficulty-color}
 
-The colour of a level range for a player of a level (0 = unknown: a light grey-white): grey when it is far under the player, green under, yellow round the player, orange over, red far over
+The color of a level range for a player of a level (0 = unknown: a light gray-white): gray when it is far under the player, green under, yellow round the player, orange over, red far over
 

@@ -35,10 +35,10 @@ In this tutorial you build **Frost Bolt**, a spell that takes two seconds to cas
 
 7. Play, start a new game, and put **Frost Bolt** on an action bar slot (spellbook **P**, then drag).
 8. Target a dummy and use Frost Bolt. The character stops and casts for two seconds. The bolt hits when the cast ends.
-9. Use it again, and use another ability late in the cast, when the short global cooldown is over. The first cast is **cancelled**: nothing is spent and no [cooldown](/basic/keywords#cooldown) starts.
+9. Use it again, and use another ability late in the cast, when the short global cooldown is over. The first cast is **canceled**: nothing is spent and no [cooldown](/basic/keywords#cooldown) starts.
 
-::: info Cancelled is not the same as interrupted
-When the *user* cancels (or the target is lost), the cost is **given back**. When an *effect* interrupts the cast (a stun, an interrupt effect), the cost is **kept** and the cooldown starts. See [Using an ability](/basic/abilities-and-effects/using-an-ability#cancelling-and-interrupting).
+::: info Canceled is not the same as interrupted
+When the *user* cancels (or the target is lost), the cost is **given back**. When an *effect* interrupts the cast (a stun, an interrupt effect), the cost is **kept** and the cooldown starts. See [Using an ability](/basic/abilities-and-effects/using-an-ability#canceling-and-interrupting).
 :::
 
 ## Part 4: moving while casting
@@ -59,7 +59,7 @@ A caster who is rooted to the spot is easy to hit. You can let them move more sl
 - The **use strategy** decides how an ability is carried out over time. **Cast** adds a cast time before the effects apply.
 - **Immobile During Cast** and **Movement Speed While Casting** decide whether the caster can move.
 - **Interruptable Cast** and **Interrupt Shield Level** decide how hard the cast is to stop.
-- A cancelled cast gives the cost back; an interrupted one does not.
+- A canceled cast gives the cost back; an interrupted one does not.
 
 ## Next
 

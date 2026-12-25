@@ -754,7 +754,7 @@ Script: `ui_scenes/in_game/HUD/compass/compass_ui.gd`
 |---|---|---|
 | `bar_size` | `Vector2` | The size of the bar (pixels) |
 | `icon_size` | `float` | The size of an icon (pixels) |
-| `bar_color` | `Color` | The colours of the bar, its ticks and letters, and the target |
+| `bar_color` | `Color` | The colors of the bar, its ticks and letters, and the target |
 | `tick_color` | `Color` |  |
 | `letter_color` | `Color` |  |
 | `target_color` | `Color` |  |
@@ -879,7 +879,7 @@ Template scene: `ui_scenes/in_game/HUD/mini_map/mini_map_ui_template.tscn`
 
 | Export | Type | What it is |
 |---|---|---|
-| `open_world_map_on_click` | `bool` | A left click on the mini map opens the world map (the panel named world_map) centred on the place clicked |
+| `open_world_map_on_click` | `bool` | A left click on the mini map opens the world map (the panel named world_map) centered on the place clicked |
 | `waypoint_on_right_click` | `bool` | A right click on the mini map puts a waypoint at the place clicked (when waypoints are on) |
 
 ### MiniMapMarkers {#class-mini-map-markers}
@@ -902,7 +902,7 @@ Script: `ui_scenes/in_game/HUD/mini_map/mini_map_markers.gd`
 | `show_fog` | `bool` | Draw the map fog (map discovery) under the icons |
 | `show_areas` | `bool` | Draw the areas of quest objectives (circles) under the icons |
 | `show_route` | `bool` | Draw the route to the followed target |
-| `route_color` | `Color` | The colour of the route and of the areas |
+| `route_color` | `Color` | The color of the route and of the areas |
 | `area_color` | `Color` |  |
 
 ### MiniMenuButton {#class-mini-menu-button}
@@ -1079,11 +1079,11 @@ Script: `ui_scenes/in_game/HUD/screen_markers/screen_markers_ui.gd`
 | Export | Type | What it is |
 |---|---|---|
 | `icon_size` | `float` | The size of an icon (pixels) |
-| `height_offset` | `float` | How far above the place the icon is drawn (metres) |
+| `height_offset` | `float` | How far above the place the icon is drawn (meters) |
 | `edge_margin` | `float` | How far in from the edge of the screen the target is held (pixels) |
 | `show_waypoints` | `bool` | Draw the waypoints too |
-| `min_distance` | `float` | Nothing is drawn for a place nearer than this (metres) |
-| `text_color` | `Color` | The colour of the distance and of the target's ring |
+| `min_distance` | `float` | Nothing is drawn for a place nearer than this (meters) |
+| `text_color` | `Color` | The color of the distance and of the target's ring |
 
 ### SubtitlesUI {#class-subtitles-ui}
 
@@ -1376,7 +1376,7 @@ Signals: `socket_item_removed(socket_index: int, removed_item: ItemInstance)`, `
 
 `TrainerPanelUI` extends `PanelUI` ([class page](/advanced/user-interface/interaction-panels/trainer-panel-ui))
 
-The list of lessons of a trainer: what each teaches, what it costs, a Learn button, grey with the reason when a requirement is not met, "Known" when the character has all of it.
+The list of lessons of a trainer: what each teaches, what it costs, a Learn button, gray with the reason when a requirement is not met, "Known" when the character has all of it.
 
 Script: `ui_scenes/in_game/panels/interaction_panels/trainer_panel/trainer_panel_ui.gd`
 
@@ -1458,7 +1458,7 @@ Signals: `ability_tooltip_requested(ability: AbilityInstance)`, `hide_tooltip(fo
 
 `ActiveEffectsDisplayUI` extends `MarginContainer` ([class page](/advanced/user-interface/panels/active-effects-display-ui))
 
-Active Effects Display UI - Shows all active effects on the current player Gets initial data from GameHost.party_manager.current_player, then uses effects component signals for updates Uses color coding: Green for buffs, Red for debuffs, Grey/White for neutral effects No stored references needed - connects once to signals at setup Refactored to emit effect tooltip signals.
+Active Effects Display UI - Shows all active effects on the current player Gets initial data from GameHost.party_manager.current_player, then uses effects component signals for updates Uses color coding: Green for buffs, Red for debuffs, Gray/White for neutral effects No stored references needed - connects once to signals at setup Refactored to emit effect tooltip signals.
 
 Script: `ui_scenes/in_game/panels/character/active_effects_display_ui.gd`
 
@@ -1910,7 +1910,7 @@ It looks for no nodes by name.
 
 `WorldMapOverlays` extends `RefCounted` ([class page](/advanced/user-interface/panels/world-map-overlays))
 
-What the overlays of the world map show (World map M6, parts P6 and P7), kept by the map (WorldMapView.overlays) and filled by the window (WorldMapPanelUI) about once a second: the weather icon of each zone, how dark the night is, which faction holds each zone, the level of the player for the colours of the level ranges.
+What the overlays of the world map show (World map M6, parts P6 and P7), kept by the map (WorldMapView.overlays) and filled by the window (WorldMapPanelUI) about once a second: the weather icon of each zone, how dark the night is, which faction holds each zone, the level of the player for the colors of the level ranges.
 
 Script: `ui_scenes/in_game/panels/world_map/world_map_overlays.gd`
 
@@ -1984,7 +1984,7 @@ Script: `ui_scenes/in_game/tooltips/tooltip.gd`
 |---|---|---|
 | `placement` | `Placement` | Next to the mouse (default), or at a fixed place of the screen. Each tooltip scene has its own setting |
 | `fixed_corner` | `ScreenCorner` | For a fixed tooltip: the corner of the screen it is placed from. The tooltip is anchored by the same corner of itself, so it grows away from the corner |
-| `fixed_offset` | `Vector2` | For a fixed tooltip: the distance from that corner in pixels, towards the inside of the screen (from the middle: right and down) |
+| `fixed_offset` | `Vector2` | For a fixed tooltip: the distance from that corner in pixels, toward the inside of the screen (from the middle: right and down) |
 | `font_size` | `int` |  |
 | `outline_size` | `int` |  |
 | `outline_color` | `Color` |  |

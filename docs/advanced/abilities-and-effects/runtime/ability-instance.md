@@ -287,7 +287,7 @@ Current target for this ability execution
 
 ### Vector3 use_aim = Vector3.ZERO {#var-use-aim}
 
-The way the person who aimed the use that runs now aimed it (flat, one metre long); ZERO when it was not aimed. Every cast record of the use gets it
+The way the person who aimed the use that runs now aimed it (flat, one meter long); ZERO when it was not aimed. Every cast record of the use gets it
 
 ### Dictionary runtime_data =  {#var-runtime-data}
 
@@ -521,7 +521,7 @@ Uses the ability for a user it is lent to (an item's ability: whoever uses the i
 
 ### void stop_use() {#method-stop-use}
 
-Ends what is running of the ability because what gave it is gone (its item came off, the ability is forgotten): a toggle that is on is switched off, a cast or a channel is cancelled, as the player would
+Ends what is running of the ability because what gave it is gone (its item came off, the ability is forgotten): a toggle that is on is switched off, a cast or a channel is canceled, as the player would
 
 ### bool is_use_running() {#method-is-use-running}
 
@@ -545,7 +545,7 @@ Is it a toggle that is on now?
 
 ### void refund_cost() {#method-refund-cost}
 
-Give back what the last use cost (a cast that was cancelled, not one that an interrupt effect stopped)
+Give back what the last use cost (a cast that was canceled, not one that an interrupt effect stopped)
 
 ### bool try_interrupt() {#method-try-interrupt}
 
@@ -757,5 +757,5 @@ What to tell the player when the last attempt was refused for missing ammo or a 
 
 ### void release_input() {#method-release-input}
 
-The key that started this ability was released: a drawn shot is loosed (or cancelled when released too early)
+The key that started this ability was released: a drawn shot is loosed (or canceled when released too early)
 

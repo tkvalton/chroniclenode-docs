@@ -8,7 +8,7 @@ A route to the followed target (World map M4): the points of a walkable path on 
 
 ## Description
 
-- **Path**: a walkable path reaches the target (within `reach` metres on the ground).
+- **Path**: a walkable path reaches the target (within `reach` meters on the ground).
 - **Partial**: the path ends short of the target (the target is off the navigation, behind a wall): the path, then a straight last leg.
 - **Straight**: no path at all (no navigation baked, or the player off it): a straight line, when Gameplay Config &gt; Route no path says so; else no route (None).
 
@@ -61,7 +61,7 @@ The interior each point is in (0 = outdoors): the maps draw the part of the rout
 
 ### float length = 0.0 {#var-length}
 
-Its length in metres along the points
+Its length in meters along the points
 
 ### int walkable_end = 0 {#var-walkable-end}
 
@@ -71,7 +71,7 @@ Where the walkable part ends (the index of the first point of the straight last 
 
 ### MapRoute compute( map: RID, from: Vector3, to: Vector3, straight_when_none: bool = true, reach: float = 3.0 ) {#method-compute}
 
-Works out a route on a navigation map from one place to another. `straight_when_none`: a straight line when no path is found (else Kind.NONE). `reach`: how near the end of a path has to come to the target (metres on the ground) to be a whole path
+Works out a route on a navigation map from one place to another. `straight_when_none`: a straight line when no path is found (else Kind.NONE). `reach`: how near the end of a path has to come to the target (meters on the ground) to be a whole path
 
 ### PackedVector3Array whole_path( map: RID, from: Vector3, to: Vector3 ) {#method-whole-path}
 
@@ -87,7 +87,7 @@ The navigation map a node walks on: an entity's own navigation agent (the map ba
 
 ### float length_of( line: PackedVector3Array ) {#method-length-of}
 
-The length of a line of points (metres)
+The length of a line of points (meters)
 
 ### void clear() {#method-clear}
 
@@ -99,7 +99,7 @@ Is there no route?
 
 ### float remaining_from( at: Vector3, max_off: float = INF ) {#method-remaining-from}
 
-The length left from a place on the way (the nearest point of the route to it, then along the route): what the distance shows between two looks at the route. -1 with no route, or when the place is more than `max_off` metres from the route
+The length left from a place on the way (the nearest point of the route to it, then along the route): what the distance shows between two looks at the route. -1 with no route, or when the place is more than `max_off` meters from the route
 
 ### Array[PackedVector2Array] runs_in( interior_id: int ) {#method-runs-in}
 

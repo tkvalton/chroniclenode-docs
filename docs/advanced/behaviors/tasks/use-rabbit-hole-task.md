@@ -67,7 +67,7 @@ On: it walks to the rabbit hole first
 
 ### float interaction_distance = 2.0 {#prop-interaction-distance}
 
-How near it must be, in metres. The rabbit hole's own distance counts when that is shorter
+How near it must be, in meters. The rabbit hole's own distance counts when that is shorter
 
 *Behavior*
 
@@ -137,7 +137,7 @@ The rabbit hole the entity uses.
 
 ### bool is_teleportation_in_progress() {#method-is-teleportation-in-progress}
 
-Is the entity travelling now?
+Is the entity traveling now?
 
 ### bool is_rabbit_hole_accessible() {#method-is-rabbit-hole-accessible}
 

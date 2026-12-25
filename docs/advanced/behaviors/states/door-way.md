@@ -37,8 +37,8 @@ The way through a door for everybody who follows a way of the navigation: villag
 - `int` **FIRST_LOCKED_LAYER** = `24` - The links of locked doors are on the last eight layers of the navigation, by the number of the key: only the agents of those who hold such a key ask for them. (Two keys may share a layer, there are only so many: the holder of one then plans a way through the door of the other too, and is stopped there)
 - `int` **LOCKED_LAYERS** = `8`
 - `StringName` **KEYS_META** = `&"door_keys"` - What an agent remembers: the keys it holds, of all locked doors
-- `float` **LOOK_AHEAD** = `1.0` - How far ahead on its way somebody opens a door (metres), beyond the reach of the link
-- `float` **SWING** = `1.0` - The half depth of the place that has to be free before the door shuts (metres)
+- `float` **LOOK_AHEAD** = `1.0` - How far ahead on its way somebody opens a door (meters), beyond the reach of the link
+- `float` **SWING** = `1.0` - The half depth of the place that has to be free before the door shuts (meters)
 - `float` **SHUT_AFTER** = `0.5` - How long nobody may need the door before it shuts (seconds)
 - `float` **REST** = `0.6` - How long a door that was just shut stays shut, whoever comes (seconds)
 - `float` **KEY_LOOK** = `1.0` - How often a locked door looks for those who hold its key (seconds)

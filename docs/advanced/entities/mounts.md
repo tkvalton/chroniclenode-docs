@@ -82,7 +82,7 @@ The driver logic, `seat.process(input, delta)` and the rest get the input withou
 
 ### Steering the navigation
 
-An AI driver cannot let the navigation move the body: the vehicle must move the way its drive logic says. `NavigationController.steered_externally` is the switch. While it is on, `process_physics` only applies gravity and the velocity the driver gave (`set_direct_movement_input`, as for a player's keys), and the navigation says **where it wants to go**: `get_steer_heading()` is the flat direction towards the next point of the path (or of what it follows). Reaching the end of the path still stops the navigation, so the behavior that sent it goes on. `DriverSeatAI` turns the angle between the front of the mount and that heading into steering and throttle.
+An AI driver cannot let the navigation move the body: the vehicle must move the way its drive logic says. `NavigationController.steered_externally` is the switch. While it is on, `process_physics` only applies gravity and the velocity the driver gave (`set_direct_movement_input`, as for a player's keys), and the navigation says **where it wants to go**: `get_steer_heading()` is the flat direction toward the next point of the path (or of what it follows). Reaching the end of the path still stops the navigation, so the behavior that sent it goes on. `DriverSeatAI` turns the angle between the front of the mount and that heading into steering and throttle.
 
 Whose navigation? `MountSession.get_brain_navigation()`: the **rider's** if there is a rider (a companion that follows its leader keeps giving move orders to its own navigation, which no longer moves it because it is carried), the **mount's** when there is none (the NPC vehicle's own brain).
 

@@ -4,7 +4,7 @@
 
 **Inherits:** [VBoxContainer](https://docs.godotengine.org/en/stable/classes/class_vboxcontainer.html)
 
-The Behaviour tab: what the NPC selected in the 3D viewport does, and the place to change it. It shows the behaviour script of the NPC and where it comes from (its definition or its own), the day as a strip of 24 hours, the schedules with their tasks and conditions (a colour per schedule, the same as the lines in the viewport), the reactions and the fallback, and who else uses the script. Choosing a schedule or a task in the list makes it bright in the viewport (BehaviorGizmoPlugin asks this panel what to draw). The list works like the lists of the Behavior Scripts editor: right click a row for Edit, Add Task, Add Condition, Delete, Move Up and Move Down (double click edits), and the same windows open (the new schedule window, the schedule window, the task windows, the condition window). The strip of the day can be dragged to set the time of a schedule. Everything changes only the script that is **this NPC's own** (a script of the definition is shared); each change is saved and is one step of Undo.
+The Behavior tab: what the NPC selected in the 3D viewport does, and the place to change it. It shows the behavior script of the NPC and where it comes from (its definition or its own), the day as a strip of 24 hours, the schedules with their tasks and conditions (a color per schedule, the same as the lines in the viewport), the reactions and the fallback, and who else uses the script. Choosing a schedule or a task in the list makes it bright in the viewport (BehaviorGizmoPlugin asks this panel what to draw). The list works like the lists of the Behavior Scripts editor: right click a row for Edit, Add Task, Add Condition, Delete, Move Up and Move Down (double click edits), and the same windows open (the new schedule window, the schedule window, the task windows, the condition window). The strip of the day can be dragged to set the time of a schedule. Everything changes only the script that is **this NPC's own** (a script of the definition is shared); each change is saved and is one step of Undo.
 
 ## Variables
 
@@ -121,7 +121,7 @@ What the items of the right click menu do (the ids of the menus of the Behavior 
 
 ## Constants
 
-- `String` **NOT_OWN** = `"Make this NPC's own behaviour first (the shared script would change for ever...`
+- `String` **NOT_OWN** = `"Make this NPC's own behavior first (the shared script would change for every...`
 
 ## Variable descriptions
 
@@ -329,7 +329,7 @@ The answer to the gizmo: what to draw for this NPC (empty when nothing)
 
 ### void load_npc( npc: NPC ) {#method-load-npc}
 
-An NPC is selected in the viewport (null = none): the tab shows its behaviour
+An NPC is selected in the viewport (null = none): the tab shows its behavior
 
 ### void clear() {#method-clear}
 
@@ -409,7 +409,7 @@ A window changed the script: it is saved, the list and the viewport show it, and
 
 ### void apply_state( state: Dictionary, save: bool = true ) {#method-apply-state}
 
-Puts the script back as a state of BehaviorEditing.capture (Undo and Redo, and a cancelled drag)
+Puts the script back as a state of BehaviorEditing.capture (Undo and Redo, and a canceled drag)
 
 ### bool build_menu( entry: Dictionary ) {#method-build-menu}
 

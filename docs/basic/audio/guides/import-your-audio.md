@@ -12,7 +12,7 @@ In this guide you put sound files into the project so the editors can offer them
 
 ## The one rule
 
-**Every sound of the game is a file in the audio library: `src/data/audio/`.** The editors list what the library holds. A sound file lying elsewhere in the project cannot be chosen from a list, so everything starts by getting the file into the library. Inside it, the **folder is the organisation**: a *category* folder (`music/`, `impact/` ...), and inside it, usually, a *type* folder named for the sound.
+**Every sound of the game is a file in the audio library: `src/data/audio/`.** The editors list what the library holds. A sound file lying elsewhere in the project cannot be chosen from a list, so everything starts by getting the file into the library. Inside it, the **folder is the organization**: a *category* folder (`music/`, `impact/` ...), and inside it, usually, a *type* folder named for the sound.
 
 ## Part 1: music
 

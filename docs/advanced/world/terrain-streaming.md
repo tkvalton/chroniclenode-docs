@@ -9,9 +9,9 @@ This page is for developers. For the fields and the way to use them, see [Terrai
 | `ChronicleTerrain.streaming`, `stream_load_distance`, `stream_unload_distance` | The settings. Streaming only applies in the game (`Engine.is_editor_hint()` loads everything) |
 | `TerrainStreaming` (`runtime_classes/world/terrain/terrain_streaming.gd`) | One look (`update(positions, force_now)`): `tiles_within(data, positions, load_distance)` are requested, finished ones are applied (`APPLIES_PER_LOOK` = 1), tiles farther than the unload distance from every position are unloaded. `finish_all()` waits for the readings, `get_pending()` lists them |
 | `TerrainData.request_tile`, `take_requested_tile`, `check_tile`, `load_tile` | The reading of a tile file in the background with the engine's threaded loader (`ResourceLoader.load_threaded_request`, cache mode ignore), and the checks every loaded tile passes |
-| `ChronicleTerrain.stream_apply(coord, tile)`, `stream_unload(coord)`, `is_tile_loaded`, `is_loaded_at` | Put a read tile in (`_load_tile` with the tile, navigation, the drawing of the tile and its neighbours, `heights_changed`) and take one out (`_remove_tile_live(coord, true)`: nothing is marked changed) |
+| `ChronicleTerrain.stream_apply(coord, tile)`, `stream_unload(coord)`, `is_tile_loaded`, `is_loaded_at` | Put a read tile in (`_load_tile` with the tile, navigation, the drawing of the tile and its neighbors, `heights_changed`) and take one out (`_remove_tile_live(coord, true)`: nothing is marked changed) |
 
-## Behaviour
+## Behavior
 
 - `_physics_process` of the terrain runs the look every 0.25 s with the focus positions (the group `terrain_focus` and the extra focus nodes). The first look reads what is wanted on the spot.
 - With streaming `get_bounds()` stays the bounds of the whole manifest (`data.get_bounds()`), and `covers(x, z)` is true for any tile of the manifest: a tile that is not loaded has no height (NAN), a normal of up, no hole, and `is_solid_at` is false (there is no collision body), so what stands on it is held by the same rule as ground beyond the collision radius.

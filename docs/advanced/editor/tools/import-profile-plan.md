@@ -4,7 +4,7 @@
 
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 
-What an Import profile (ImportProfile) would change, and the change itself. `plan` gives one row per sound and texture of a scope (a folder, an album or the whole project): its kind, how it is imported now, how the profile would import it, the size now (the imported copies the editor made) and the estimated size afterwards. `apply` rewrites the `.import` files of the rows it is given (only the keys the profile sets: the uid and every other line stay), keeping each file's old text so that `restore` brings back the exact file; the editor then reimports them.
+What an Import profile (ImportProfile) would change, and the change itself. `plan` gives one row per sound and texture of a scope (a folder, an album or the whole project): its kind, how it is imported now, how the profile would import it, the size now (the imported copies the editor made) and the estimated size afterward. `apply` rewrites the `.import` files of the rows it is given (only the keys the profile sets: the uid and every other line stay), keeping each file's old text so that `restore` brings back the exact file; the editor then reimports them.
 
 ## Description
 
@@ -27,7 +27,7 @@ Left alone: terrain sources (TerrainSourceImports fits them to the terrain: Terr
 | `bool` | [is_interface](#method-is-interface)( `path: String` ) *static* |
 | `Dictionary` | [plan](#method-plan)( `profile: ImportProfile, scope: Dictionary = {}, context: Dictionary = {}` ) *static* |
 | `Dictionary` | [plan_file](#method-plan-file)( `profile: ImportProfile, path: String, context: Dictionary = {}` ) *static* |
-| `String` | [localised](#method-localised)( `import_text: String, path: String` ) *static* |
+| `String` | [localized](#method-localised)( `import_text: String, path: String` ) *static* |
 | `int` | [imported_bytes](#method-imported-bytes)( `import_text: String, fallback: int` ) *static* |
 | `Dictionary` | [wav_settings](#method-wav-settings)( `params: Dictionary` ) *static* |
 | `String` | [describe_wav](#method-describe-wav)( `settings: Dictionary, info: Dictionary` ) *static* |

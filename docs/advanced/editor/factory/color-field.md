@@ -4,7 +4,7 @@
 
 **Inherits:** [ConfigField](/advanced/editor/factory/config-field) < [HBoxContainer](https://docs.godotengine.org/en/stable/classes/class_hboxcontainer.html)
 
-A Color property in a colour button.
+A Color property in a color button.
 
 ## Properties
 
@@ -16,5 +16,5 @@ A Color property in a colour button.
 
 ### bool with_alpha = true {#prop-with-alpha}
 
-Does the colour have an alpha?
+Does the color have an alpha?
 

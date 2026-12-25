@@ -267,7 +267,7 @@ Get total number of timers in the pool
 
 ### void apply_time_config( config: TimeConfig, reset_clock: bool = true ) {#method-apply-time-config}
 
-Apply a TimeConfig to control time flow `reset_clock` true (the start of a game): the clock of the day and the running clock both start at the config's starting time. False (a world was loaded): the running clock is never set back (timed worlds and cooldowns count on it); only when the config is a different one (a dream, a frozen dungeon) does the time of day go to its starting time, forwards, the same way set_time does
+Apply a TimeConfig to control time flow `reset_clock` true (the start of a game): the clock of the day and the running clock both start at the config's starting time. False (a world was loaded): the running clock is never set back (timed worlds and cooldowns count on it); only when the config is a different one (a dream, a frozen dungeon) does the time of day go to its starting time, forward, the same way set_time does
 
 ### Dictionary to_save_data() {#method-to-save-data}
 

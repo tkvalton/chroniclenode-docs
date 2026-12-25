@@ -24,7 +24,7 @@ What happens to the **current** value when the maximum changes is a project sett
 | Setting | Used when | Choices |
 |---|---|---|
 | `capacity_change_rule` | Equipment, buffs or stats change the maximum | **Keep percentage** (the default: 60/100 with +50 becomes 90/150, and undoing it undoes the gain), **Add gain**, **Keep current**, **Full restore** |
-| `level_up_capacity_rule` | The maximum grows because the entity levelled up | The same four. The default is **Add gain**: level-up health is there at once |
+| `level_up_capacity_rule` | The maximum grows because the entity leveled up | The same four. The default is **Add gain**: level-up health is there at once |
 
 ### Generation, decay and timers
 

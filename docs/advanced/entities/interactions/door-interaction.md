@@ -75,7 +75,7 @@ Do those who follow a way (villagers, enemies, companions, pets) open this door 
 
 ### float npc_reach = 1.5 {#prop-npc-reach}
 
-How far in front of the door and behind it the way through begins and ends (metres). Bigger for a thick wall, smaller for a narrow corridor.
+How far in front of the door and behind it the way through begins and ends (meters). Bigger for a thick wall, smaller for a narrow corridor.
 
 *Animations*
 

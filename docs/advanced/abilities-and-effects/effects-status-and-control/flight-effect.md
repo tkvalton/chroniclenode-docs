@@ -51,7 +51,7 @@ How fast it moves compared with how fast it moves on the ground (1 = as fast as 
 
 ### float vertical_speed = 5.0 {#prop-vertical-speed}
 
-How fast it goes up and down, in metres per second
+How fast it goes up and down, in meters per second
 
 ### bool follows_camera_pitch = true {#prop-follows-camera-pitch}
 

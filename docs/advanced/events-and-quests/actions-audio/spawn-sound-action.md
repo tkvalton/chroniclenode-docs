@@ -27,6 +27,10 @@ Spawns a sound in the world at a place: a bell from a tower, a growl from the da
 | | |
 |---|---|
 | `String` | [get_function_description](#method-get-function-description)() |
+| `void` | [make_sound](#method-make-sound)() |
+| `bool` | [holder_is_there](#method-holder-is-there)() |
+| `Dictionary` | [sound_to_save_data](#method-sound-to-save-data)() |
+| `void` | [make_saved](#method-make-saved)( `hub: GameHost.SystemHub, saved: Dictionary` ) *static* |
 | `Node3D` | [resolve_place](#method-resolve-place)() |
 | `bool` | [is_presentation](#method-is-presentation)() |
 
@@ -92,6 +96,22 @@ The name of the sound, to stop it with Stop Sound. Spawning a sound with a name 
 ### String get_function_description() {#method-get-function-description}
 
 Return a description of this action with parameter placeholders *(from [EventAction](/advanced/events-and-quests/bases/event-action))*
+
+### void make_sound() {#method-make-sound}
+
+Makes the sound (the action's work, and again when a world that remembers it is entered). A looping one is noted for the world's state (WorldChanges)
+
+### bool holder_is_there() {#method-holder-is-there}
+
+Is the object or the NPC the sound belongs to still there? (A position and a marker always are)
+
+### Dictionary sound_to_save_data() {#method-sound-to-save-data}
+
+What it takes to make the sound again
+
+### void make_saved( hub: GameHost.SystemHub, saved: Dictionary ) {#method-make-saved}
+
+Makes a saved sound again, when its holder is there
 
 ### Node3D resolve_place() {#method-resolve-place}
 

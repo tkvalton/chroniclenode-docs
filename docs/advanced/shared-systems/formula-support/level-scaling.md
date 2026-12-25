@@ -38,11 +38,11 @@ Whose level is read
 
 ### int reference_level = 60 {#prop-reference-level}
 
-The level at which the factor is exactly 1.0 (default behaviour only)
+The level at which the factor is exactly 1.0 (default behavior only)
 
 ### float start_factor = 0.25 {#prop-start-factor}
 
-The factor at level 1 (default behaviour only)
+The factor at level 1 (default behavior only)
 
 *Custom Curve*
 

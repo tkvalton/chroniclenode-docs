@@ -45,7 +45,7 @@ These fields work for **every** kind of object, whatever its interaction does: a
 | **Hide the prompt until they are met** | The "interact" prompt of the object is not shown to a user who cannot use it. Off: the prompt is shown, and using the object says why not | off |
 | **Time to use (seconds)** | How long using the object takes. The user's **cast bar** shows it and the use happens when it ends. `0` = at once | `0` |
 | **Cast bar text** | The text of the bar. Empty = "Using" and the name of the object | empty |
-| **Moving interrupts** | Walking away (more than three quarters of a metre) cancels the use | on |
+| **Moving interrupts** | Walking away (more than three quarters of a meter) cancels the use | on |
 | **Taking damage interrupts** | Being hurt cancels the use | on |
 | **User animation** | The animation the user plays while the object is used: a [social animation](/basic/entity-assets/animations) of the **actions** kind (kneel, mine, pick). It stops when the use ends | none |
 | **Object animation** | The animation of the object's own model that plays when the use starts | none |

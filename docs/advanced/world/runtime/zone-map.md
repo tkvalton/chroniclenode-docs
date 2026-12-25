@@ -41,14 +41,14 @@ The zones of a world as a picture from above, the same area the map image of the
 
 - `int` **MAX_CELLS** = `2048` - The most cells a side of the picture has
 - `int` **MIN_CELLS** = `16`
-- `float` **TERRAIN_CELL** = `4.0` - The side of a cell of the terrain's zone layer (metres)
+- `float` **TERRAIN_CELL** = `4.0` - The side of a cell of the terrain's zone layer (meters)
 - `int` **NAME_SAMPLES** = `64` - The most samples along a side of the box of a zone `name_place_of` looks at
 
 ## Variable descriptions
 
 ### Rect2 rect = Rect2() {#var-rect}
 
-The area of the world (x, z in metres) the picture covers
+The area of the world (x, z in meters) the picture covers
 
 ### Vector2i cells = Vector2i(MIN_CELLS, MIN_CELLS) {#var-cells}
 
@@ -66,7 +66,7 @@ The default zone of the world (0 = none): it is everywhere nothing else is, so t
 
 ### ZoneMap build( zone_ids: Array[int], default_zone: int, map_rect: Rect2, terrain: Object, volumes: Array, cell: float = TERRAIN_CELL ) {#method-build}
 
-Makes the picture. `zone_ids` are the zones of the world (the picture holds them, and any other zone it finds painted), `default_zone` the default zone of the world (0 = none), `map_rect` the area of the world it covers, `terrain` a ChronicleTerrain (or null), `volumes` the ZoneVolumes of the world. `cell` is the side of a cell in metres: the 4 m of the terrain's zone layer, or smaller for the map of an interior, which is made of volumes only (a room of 6 m is more than a cell or two).
+Makes the picture. `zone_ids` are the zones of the world (the picture holds them, and any other zone it finds painted), `default_zone` the default zone of the world (0 = none), `map_rect` the area of the world it covers, `terrain` a ChronicleTerrain (or null), `volumes` the ZoneVolumes of the world. `cell` is the side of a cell in meters: the 4 m of the terrain's zone layer, or smaller for the map of an interior, which is made of volumes only (a room of 6 m is more than a cell or two).
 
 ### AABB world_box_of( volume: Node3D ) {#method-world-box-of}
 
@@ -118,7 +118,7 @@ How many cells a zone has (of its own, not of its sub-zones)
 
 ### Rect2 bounds_of( zone_id: int, with_children: bool = true ) {#method-bounds-of}
 
-The box (world metres) round the cells of a zone and, with `with_children`, of its sub-zones. An empty rectangle when it has none
+The box (world meters) round the cells of a zone and, with `with_children`, of its sub-zones. An empty rectangle when it has none
 
 ### Vector2 centre_of( zone_id: int, with_children: bool = true ) {#method-centre-of}
 
@@ -126,7 +126,7 @@ The middle of the cells of a zone (and its sub-zones): where its name goes. The 
 
 ### Dictionary name_place_of( zone_id: int, without: Array[int] = [] ) {#method-name-place-of}
 
-Where the name of a zone has most room (World map M6): &#123;"at": the place of its ground farthest from its border (x, z; of places as far, the one nearest its middle), "room": how far the border is (metres), "axis": the direction its ground is longest in (a direction to the right on the map), "long": how many times longer than wide it is, "area": its ground (square metres)&#125;. Unlike `centre_of` it is never in the bay of a zone shaped like a C, or on its edge. `without`: zones whose ground does not count (sub-zones with a name of their own on the map); when nothing is left the whole zone counts. Looked at on a grid of at most 64 by 64 places over the box of the zone, once for each zone (the answer is kept)
+Where the name of a zone has most room (World map M6): &#123;"at": the place of its ground farthest from its border (x, z; of places as far, the one nearest its middle), "room": how far the border is (meters), "axis": the direction its ground is longest in (a direction to the right on the map), "long": how many times longer than wide it is, "area": its ground (square meters)&#125;. Unlike `centre_of` it is never in the bay of a zone shaped like a C, or on its edge. `without`: zones whose ground does not count (sub-zones with a name of their own on the map); when nothing is left the whole zone counts. Looked at on a grid of at most 64 by 64 places over the box of the zone, once for each zone (the answer is kept)
 
 ### Array[int] family_of( zone_id: int ) {#method-family-of}
 

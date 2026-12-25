@@ -4,7 +4,7 @@
 
 **Inherits:** `ConfirmationDialog`
 
-The window of "Save as template": a name and a line about it. It gives them to whoever listens to `template_named`; the Behaviour tab saves the chosen schedule as a record (BehaviorTemplates.save_schedule).
+The window of "Save as template": a name and a line about it. It gives them to whoever listens to `template_named`; the Behavior tab saves the chosen schedule as a record (BehaviorTemplates.save_schedule).
 
 ## Variables
 

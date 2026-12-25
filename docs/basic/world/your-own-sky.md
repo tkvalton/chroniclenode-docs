@@ -1,6 +1,6 @@
 # Your own sky
 
-The sky of a world is a **Sky config** (colours of the day, dusk and night, clouds, stars) shown by a **sky driver**. Without a driver you get the **stylized sky** of the toolkit. A driver is how you change what the sky *is*: a panorama picture, Godot's own procedural sky, or a sky shader of your own.
+The sky of a world is a **Sky config** (colors of the day, dusk and night, clouds, stars) shown by a **sky driver**. Without a driver you get the **stylized sky** of the toolkit. A driver is how you change what the sky *is*: a panorama picture, Godot's own procedural sky, or a sky shader of your own.
 
 ## The drivers that come with the toolkit
 
@@ -9,10 +9,10 @@ Set the **Driver** of the Sky config (in **Sky Driver**; the picker offers *New 
 | Driver | What the sky is | Settings |
 |---|---|---|
 | *(none)* | The stylized sky: gradient, clouds with shadows, stars, shooting stars, a sun and a moon disc | The clouds, astro and stars groups of the Sky config |
-| **SkyDriverProcedural** | Godot's procedural sky. The top is the *top colour* of the day, dusk or night, the horizon the *bottom colour*, the ground a darker one. Cheap | **Sun angle max**, **Sun curve**, **Energy** |
-| **SkyDriverPanorama** | Two pictures (2:1 panoramas, an HDRI): a day one and a night one, crossfaded by the hour, the horizon warmed by the *sun scatter* colour at dawn and dusk. Clouds and stars are in the pictures | **Day panorama**, **Night panorama**, **Energy**, **Dusk warmth** |
+| **SkyDriverProcedural** | Godot's procedural sky. The top is the *top color* of the day, dusk or night, the horizon the *bottom color*, the ground a darker one. Cheap | **Sun angle max**, **Sun curve**, **Energy** |
+| **SkyDriverPanorama** | Two pictures (2:1 panoramas, an HDRI): a day one and a night one, crossfaded by the hour, the horizon warmed by the *sun scatter* color at dawn and dusk. Clouds and stars are in the pictures | **Day panorama**, **Night panorama**, **Energy**, **Dusk warmth** |
 
-The colours of the day, dusk and night of the Sky config are used by every driver. The groups that only the stylized sky uses (clouds, astro, stars) are hidden for a driver that does not use them. In the [Environment Debugger](/basic/world/world-configs#see-it-in-the-editor) the time slider moves the sky of any driver.
+The colors of the day, dusk and night of the Sky config are used by every driver. The groups that only the stylized sky uses (clouds, astro, stars) are hidden for a driver that does not use them. In the [Environment Debugger](/basic/world/world-configs#see-it-in-the-editor) the time slider moves the sky of any driver.
 
 **The hours.** The sky changes at the hours the **sun** of the world rises and sets (the [Sun config](/basic/world/world-configs#sun)): half an hour before to half an hour after. The Sky config has no hours of its own.
 
@@ -20,8 +20,8 @@ The colours of the day, dusk and night of the Sky config are used by every drive
 
 A sky shader you write (a `shader_type sky;` file) is shown by a driver (below), but even before that:
 
-- **The sun.** `LIGHT0_DIRECTION` in a sky shader is the direction of the sun, `LIGHT0_COLOR` its colour and `LIGHT0_ENERGY` its brightness. Draw your sun disc from them and it follows the sun path and the [Sun Light](/basic/world/world-configs#environment) of the environment (the sun fades when an environment dims it). If you draw your own sun, set the **Sun sky mode** of the environment to *light only*. At night the same light is the moon.
-- **Ambient light and reflections.** The ambient light of the environment (when its source is the sky) and the reflections come from the sky: a sky of yours colours the world too.
+- **The sun.** `LIGHT0_DIRECTION` in a sky shader is the direction of the sun, `LIGHT0_COLOR` its color and `LIGHT0_ENERGY` its brightness. Draw your sun disc from them and it follows the sun path and the [Sun Light](/basic/world/world-configs#environment) of the environment (the sun fades when an environment dims it). If you draw your own sun, set the **Sun sky mode** of the environment to *light only*. At night the same light is the moon.
+- **Ambient light and reflections.** The ambient light of the environment (when its source is the sky) and the reflections come from the sky: a sky of yours colors the world too.
 - **Three global shader parameters**, written by the toolkit:
 
 | Global | What it is |
@@ -46,7 +46,7 @@ void sky() {
 
 ## Your own driver
 
-When the shader needs values from the Sky config (colours by the hour, a texture, a setting), write a **driver**: a script that extends `SkyDriver`, and give it to the Sky config like the others.
+When the shader needs values from the Sky config (colors by the hour, a texture, a setting), write a **driver**: a script that extends `SkyDriver`, and give it to the Sky config like the others.
 
 ```gdscript
 @tool
@@ -97,9 +97,9 @@ func apply_weather(params: Dictionary, look: WeatherLook) -> Dictionary:
     return WeatherLook.apply_sky_colours(params, look, ["zenith_color", "horizon_color"])
 ```
 
-Without it your sky is the stylized one's default (it looks for the stylized names and finds none, so your sky is not changed). The procedural and panorama drivers of the toolkit are written this way. A sky shader can also read the weather itself, with no driver code: the globals `weather_sky` (x = how much darker, y = how much of the tint, z = how many more clouds) and `weather_sky_tint` (the colour) are written every time the weather changes. Fog, ambient light and the sun follow the weather with every sky.
+Without it your sky is the stylized one's default (it looks for the stylized names and finds none, so your sky is not changed). The procedural and panorama drivers of the toolkit are written this way. A sky shader can also read the weather itself, with no driver code: the globals `weather_sky` (x = how much darker, y = how much of the tint, z = how many more clouds) and `weather_sky_tint` (the color) are written every time the weather changes. Fog, ambient light and the sun follow the weather with every sky.
 
 ## Good to know
 
-- A change between two Sky configs with **different drivers** switches at the halfway point of the [blend](/basic/world/world-configs#changing-a-look-over-time): give both a sky with colours that suit if you want it smooth.
+- A change between two Sky configs with **different drivers** switches at the halfway point of the [blend](/basic/world/world-configs#changing-a-look-over-time): give both a sky with colors that suit if you want it smooth.
 - A sky is a costly thing to draw: the stylized sky uses a half resolution pass for its clouds. Keep your shader cheap, and test it at the lowest video settings.

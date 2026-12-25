@@ -2,7 +2,7 @@
 
 The **audio library** is every sound file of the game: music, ambience, voices, footsteps, the sounds of abilities and objects. **Audio > Sound Library** lists them by category, plays them so you can listen, and helps you add and sort them.
 
-Sounds are `.wav`, `.ogg` or `.mp3` files under `res://src/data/audio/`. The folder is the organisation: a **category** folder, then (usually) a **type** folder inside it named for what the sound is. The game asks for "a sound of this category and type" and picks one of the files in that folder **at random**, so putting several files in a folder gives variety for free.
+Sounds are `.wav`, `.ogg` or `.mp3` files under `res://src/data/audio/`. The folder is the organization: a **category** folder, then (usually) a **type** folder inside it named for what the sound is. The game asks for "a sound of this category and type" and picks one of the files in that folder **at random**, so putting several files in a folder gives variety for free.
 
 ## Where the files go
 
@@ -72,7 +72,7 @@ Wherever the editor asks for music or an ambient sound, the **+** (or **...**) b
 
 ## Interface sounds
 
-The **ui_sfx** category holds the sounds of the interface. The game looks for them by name: click, hover, confirm, cancel, error_click, panel, navigation, tab_switch, window_open, window_close, loot, purchase_sell_item, inventory_move, equip_item, quest_complete, quest_failed, game_over, character_select, level_up, notification, mail, and the item, crafting and map sounds: item_drop, item_use, money, craft_complete, item_break, item_repair, map_open, map_close, journal_update, achievement, cant_do. The item and crafting sounds are interface sounds, not a separate kind. In the tree of the Audio tab the names the game knows that have no folder yet are listed greyed, **(no sound yet)**: create the folder and import files into it.
+The **ui_sfx** category holds the sounds of the interface. The game looks for them by name: click, hover, confirm, cancel, error_click, panel, navigation, tab_switch, window_open, window_close, loot, purchase_sell_item, inventory_move, equip_item, quest_complete, quest_failed, game_over, character_select, level_up, notification, mail, and the item, crafting and map sounds: item_drop, item_use, money, craft_complete, item_break, item_repair, map_open, map_close, journal_update, achievement, cant_do. The item and crafting sounds are interface sounds, not a separate kind. In the tree of the Audio tab the names the game knows that have no folder yet are listed grayed, **(no sound yet)**: create the folder and import files into it.
 
 An **event** can play any of them with Play SFX Global (choose the *Interface sound* type of sound effect and the name). The interface itself plays them as it is built (the UI work).
 

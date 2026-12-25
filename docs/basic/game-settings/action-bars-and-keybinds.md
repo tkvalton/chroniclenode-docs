@@ -66,7 +66,7 @@ A [player class](/basic/entities/player-classes#action-bar) can **plan its bar**
 |---|---|
 | An ability that is **known** goes on its slot when the character is made | |
 | An ability that is **not known yet** is **reserved**: the slot waits, and the ability goes there the moment it is learned (a level reward, a quest, a trainer, a skill tree) | |
-| A **free** (unlocked) plan is used **once**: afterwards the player can rearrange | |
+| A **free** (unlocked) plan is used **once**: afterward the player can rearrange | |
 | A **locked** plan **stays**: if the ability is forgotten and learned again it goes back to its slot, and the player cannot use the slot for anything else | |
 | If the player has put something else on a free reserved slot before the ability came, the player's choice stays | |
 | A locked slot with **no ability** is a locked empty slot (a slot the player cannot use, for a bar that shows only what you want) | |

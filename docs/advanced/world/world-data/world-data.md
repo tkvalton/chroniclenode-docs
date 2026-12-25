@@ -189,7 +189,7 @@ Low Quality map image (read-only in editor, for preview)
 
 ### Rect2 map_rect = Rect2() {#prop-map-rect}
 
-The area of the world (x, z in metres) that map_image shows: the corner and the size, a square. Set when the map preview is made from the minimap tiles: the minimap square (the one map space of the world). An empty rectangle = the minimap square. The world map window places the picture by it (a picture of your own may cover another area: nudge it with Check my maps over the minimap in the Worlds editor)
+The area of the world (x, z in meters) that map_image shows: the corner and the size, a square. Set when the map preview is made from the minimap tiles: the minimap square (the one map space of the world). An empty rectangle = the minimap square. The world map window places the picture by it (a picture of your own may cover another area: nudge it with Check my maps over the minimap in the Worlds editor)
 
 ### bool map_is_custom = false {#prop-map-is-custom}
 
@@ -233,11 +233,11 @@ The heights of the ground for the contour lines of a map style (world_height.png
 
 ### Rect2 map_height_rect = Rect2() {#prop-map-height-rect}
 
-The area of the world (x, z in metres) map_height_image covers: the minimap square
+The area of the world (x, z in meters) map_height_image covers: the minimap square
 
 ### Vector2 map_height_range = Vector2.ZERO {#prop-map-height-range}
 
-The metres of the lowest (x) and highest (y) value of map_height_image
+The meters of the lowest (x) and highest (y) value of map_height_image
 
 ### Texture loading_screen_texture_override {#prop-loading-screen-texture-override}
 
@@ -291,7 +291,7 @@ Seconds of play the snow takes to melt
 
 ### Color ground_tint = Color(1.0, 0.75, 0.45) {#prop-ground-tint}
 
-A colour the ground is tinted with in this world (autumn orange, a withered grey), as a season: the textures are multiplied by it
+A color the ground is tinted with in this world (autumn orange, a withered gray), as a season: the textures are multiplied by it
 
 ### float ground_tint_strength = 0.0 {#prop-ground-tint-strength}
 
@@ -305,7 +305,7 @@ How high anyone can fly in this world (a Flight effect, a flying mount). It is n
 
 ### float flight_ceiling_height = 100.0 {#prop-flight-ceiling-height}
 
-The ceiling: metres above the ground, or the height in the world (y)
+The ceiling: meters above the ground, or the height in the world (y)
 
 *Environment Overrides*
 

@@ -183,7 +183,7 @@ Somebody started a use that takes time (the object has a use time), and how long
 
 ### use_ended( user: Entity, completed: bool ) {#signal-use-ended}
 
-The use that took time ended: it was finished (true) or cancelled (false)
+The use that took time ended: it was finished (true) or canceled (false)
 
 ### interaction_refused( user: Entity, message: String ) {#signal-interaction-refused}
 
@@ -409,7 +409,7 @@ Is somebody using the object now (a use that takes time)?
 
 ### void cancel_use() {#method-cancel-use}
 
-The use that takes time is cancelled (the user moved, was hurt, cast an ability, died, or an event cancels it)
+The use that takes time is canceled (the user moved, was hurt, cast an ability, died, or an event cancels it)
 
 ### bool is_locked() {#method-is-locked}
 

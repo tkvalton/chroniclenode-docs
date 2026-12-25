@@ -104,13 +104,13 @@ The brightness that is shown as pure white (higher = a flatter, less burnt pictu
 
 ### float sky_rotation_degrees = 0.0 {#prop-sky-rotation-degrees}
 
-Turns the whole sky (clouds, stars, the colours) around the vertical axis, in degrees. The sun is not moved: its direction is in the Sun config
+Turns the whole sky (clouds, stars, the colors) around the vertical axis, in degrees. The sun is not moved: its direction is in the Sun config
 
 *Wind*
 
 ### Vector3 wind_direction = Vector3(1.0, 0.0, 0.0) {#prop-wind-direction}
 
-The direction the wind blows towards on the ground (x and z of the vector; up and down are ignored)
+The direction the wind blows toward on the ground (x and z of the vector; up and down are ignored)
 
 ### float wind_intensity = 0.35 {#prop-wind-intensity}
 
@@ -144,7 +144,7 @@ How much fog affects sky rendering (0 = no effect, 1 = full effect). Low keeps t
 
 ### float fog_height = 10.0 {#prop-fog-height}
 
-Height (in metres, world Y) under which the fog gets thicker the lower things are: a mist that lies in the valleys and on the ground. Needs Height Density above 0
+Height (in meters, world Y) under which the fog gets thicker the lower things are: a mist that lies in the valleys and on the ground. Needs Height Density above 0
 
 ### float fog_height_density = 0.0 {#prop-fog-height-density}
 
@@ -218,7 +218,7 @@ How much sky contributes to ambient light (0 = none, 1 = full)
 
 ### bool sun_enabled = true {#prop-sun-enabled}
 
-Is there a sun here? Off: no sunlight and no sun shadows at all, for an inside, a cave or a dungeon lit only by its own lights (the light nodes and the ambient light of this config). The sky shader, if there is one, loses its sun too: use a flat background colour in the Sky config
+Is there a sun here? Off: no sunlight and no sun shadows at all, for an inside, a cave or a dungeon lit only by its own lights (the light nodes and the ambient light of this config). The sky shader, if there is one, loses its sun too: use a flat background color in the Sky config
 
 ### float sun_max_energy = 1.0 {#prop-sun-max-energy}
 
@@ -236,19 +236,19 @@ How bright it is at dawn and dusk
 
 ### Color sun_day_color = Color("fffff2ff") {#prop-sun-day-color}
 
-The colour of the light at noon
+The color of the light at noon
 
 ### Color sun_dawn_color = Color("ffcc99ff") {#prop-sun-dawn-color}
 
-The colour at sunrise
+The color at sunrise
 
 ### Color sun_dusk_color = Color("ffb380ff") {#prop-sun-dusk-color}
 
-The colour at sunset
+The color at sunset
 
 ### Color sun_night_color = Color("6f7080") {#prop-sun-night-color}
 
-The colour at night
+The color at night
 
 *Sun Light Properties*
 
@@ -276,7 +276,7 @@ How bright a sun that stays where it is (a Sun config with the day-night cycle o
 
 ### Color sun_static_color = Color("fffff2ff") {#prop-sun-static-color}
 
-Its colour
+Its color
 
 *Glow and Occlusion*
 
@@ -312,11 +312,11 @@ Blur what is far from the camera (Forward+ and Mobile renderers). Off by default
 
 ### float dof_far_distance = 20.0 {#prop-dof-far-distance}
 
-From this distance (metres) things start to blur
+From this distance (meters) things start to blur
 
 ### float dof_far_transition = 10.0 {#prop-dof-far-transition}
 
-Over how many metres the blur grows to its full amount
+Over how many meters the blur grows to its full amount
 
 ### bool dof_near_enabled = false {#prop-dof-near-enabled}
 
@@ -324,21 +324,21 @@ Blur what is very close to the camera
 
 ### float dof_near_distance = 2.0 {#prop-dof-near-distance}
 
-Things closer than this (metres) are blurred
+Things closer than this (meters) are blurred
 
 ### float dof_near_transition = 1.0 {#prop-dof-near-transition}
 
-Over how many metres the blur fades out
+Over how many meters the blur fades out
 
 ### float dof_amount = 0.1 {#prop-dof-amount}
 
 How strong the blur is at its most
 
-*Colour Grade*
+*Color Grade*
 
 ### Texture2D grade_lut {#prop-grade-lut}
 
-A colour lookup table (LUT): a picture of a strip of N squares of N by N (16 squares of 16 by 16 = 256 x 16), graded in any image editor. Start from addons/chroniclenode/assets/color_grading/neutral_lut_16.png. Empty = none
+A color lookup table (LUT): a picture of a strip of N squares of N by N (16 squares of 16 by 16 = 256 x 16), graded in any image editor. Start from addons/chroniclenode/assets/color_grading/neutral_lut_16.png. Empty = none
 
 ### float grade_lut_strength = 1.0 {#prop-grade-lut-strength}
 
@@ -346,7 +346,7 @@ How much of the LUT is used (0 = none, 1 = all of it)
 
 ### float grade_brightness = 1.0 {#prop-grade-brightness}
 
-Brightness of the colours (1 = as they are)
+Brightness of the colors (1 = as they are)
 
 ### float grade_contrast = 1.0 {#prop-grade-contrast}
 
@@ -354,11 +354,11 @@ How far apart darks and lights are (1 = as they are)
 
 ### float grade_saturation = 1.0 {#prop-grade-saturation}
 
-How strong the colours are (1 = as they are, 0 = black and white)
+How strong the colors are (1 = as they are, 0 = black and white)
 
 ### Color grade_tint = Color.WHITE {#prop-grade-tint}
 
-A colour the picture is tinted with (a cold blue for a cave, a warm orange for a desert)
+A color the picture is tinted with (a cold blue for a cave, a warm orange for a desert)
 
 ### float grade_tint_amount = 0.0 {#prop-grade-tint-amount}
 
@@ -368,7 +368,7 @@ How much of the tint is used (0 = none)
 
 ### Gradient fog_color_by_hour {#prop-fog-color-by-hour}
 
-The colour of the fog by the hour of the day. The line is the day: the left end is 0:00, the right end 24:00. Empty = the Fog light color above all day
+The color of the fog by the hour of the day. The line is the day: the left end is 0:00, the right end 24:00. Empty = the Fog light color above all day
 
 ### Curve fog_density_by_hour {#prop-fog-density-by-hour}
 
@@ -376,7 +376,7 @@ How thick the fog is by the hour: the value is what Fog density is multiplied wi
 
 ### Gradient ambient_color_by_hour {#prop-ambient-color-by-hour}
 
-The colour of the ambient light by the hour (when its source is a colour). Left 0:00, right 24:00. Empty = the Ambient light color all day
+The color of the ambient light by the hour (when its source is a color). Left 0:00, right 24:00. Empty = the Ambient light color all day
 
 ### Curve ambient_energy_by_hour {#prop-ambient-energy-by-hour}
 
@@ -388,5 +388,5 @@ How bright the camera sees the world by the hour: what Exposure is multiplied wi
 
 ### Gradient grade_tint_by_hour {#prop-grade-tint-by-hour}
 
-The tint of the colour grade by the hour (its strength is Grade tint amount). Left 0:00, right 24:00. Empty = the Grade tint all day
+The tint of the color grade by the hour (its strength is Grade tint amount). Left 0:00, right 24:00. Empty = the Grade tint all day
 

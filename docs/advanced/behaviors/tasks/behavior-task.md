@@ -79,6 +79,7 @@ CORRECTED: Restored proper movement functionality and signal handling
 | `void` | [face](#method-face)( `direction: Vector3, speed: int` ) |
 | `bool` | [is_at_destination](#method-is-at-destination)() |
 | `void` | [stop_movement](#method-stop-movement)() |
+| `float` | [growing_pause](#method-growing-pause)( `times: int` ) *static* |
 | `void` | [handle_path_failure](#method-handle-path-failure)() |
 | `bool` | [is_active](#method-is-active)() |
 | `bool` | [is_held](#method-is-held)() |
@@ -117,7 +118,7 @@ Task execution states
 - **COMPLETED** = `4` - Task finished successfully
 - **INTERRUPTED** = `5` - Task was stopped before completion
 - **FAILED** = `6` - Task failed due to error
-- **HELD** = `7` - Task waits (a fight, a rider on the mount): it goes on afterwards
+- **HELD** = `7` - Task waits (a fight, a rider on the mount): it goes on afterward
 
 ### enum CompletionCriteria {#enum-completioncriteria}
 
@@ -145,6 +146,11 @@ Path failure recovery strategies
 - **TELEPORT_CLOSE** = `2` - Teleport closer and try again (last resort)
 - **SKIP_GRACEFULLY** = `3` - Skip with meaningful fallback behavior
 - **WAIT_AND_RETRY** = `4` - Wait for obstacle to clear
+
+## Constants
+
+- `float` **FIRST_PAUSE** = `4.0`
+- `float` **LONGEST_PAUSE** = `30.0`
 
 ## Property descriptions
 
@@ -190,7 +196,7 @@ Seconds between two tries
 
 ### float nearby_search_radius = 5.0 {#prop-nearby-search-radius}
 
-How far from the place it was going to, in metres, it looks for another one (Find Nearby)
+How far from the place it was going to, in meters, it looks for another one (Find Nearby)
 
 ### bool allow_teleport_recovery = false {#prop-allow-teleport-recovery}
 
@@ -204,13 +210,13 @@ The task only starts while all of these are met. While they are not, the schedul
 
 ### float max_distance_from_start = -1.0 {#prop-max-distance-from-start}
 
-The task fails when the NPC gets farther than this from where it began, in metres (a follower that is led too far away). On its way back it is let go on. -1 = no limit
+The task fails when the NPC gets farther than this from where it began, in meters (a follower that is led too far away). On its way back it is let go on. -1 = no limit
 
 *Places*
 
 ### bool relative_to_spawn = false {#prop-relative-to-spawn}
 
-The places of this task (patrol points, the place to walk to, the centre of a wander, the point of an ability) are distances from where the NPC is placed, not places of the world: the same shape works wherever the NPC is put. Off = they are places of the world. The Behaviour tab of the 3D viewport sets it
+The places of this task (patrol points, the place to walk to, the center of a wander, the point of an ability) are distances from where the NPC is placed, not places of the world: the same shape works wherever the NPC is put. Off = they are places of the world. The Behavior tab of the 3D viewport sets it
 
 *Error Handling*
 
@@ -373,6 +379,10 @@ Check if entity is at destination
 ### void stop_movement() {#method-stop-movement}
 
 Stop current movement
+
+### float growing_pause( times: int ) {#method-growing-pause}
+
+4, 8, 16 and then 30 seconds: long enough to cost nothing, short enough for a door that opens later
 
 ### void handle_path_failure() {#method-handle-path-failure}
 

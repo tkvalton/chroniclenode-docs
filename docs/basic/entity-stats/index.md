@@ -53,7 +53,7 @@ Every entity has an instance of **every** stat in the database. What differs bet
 
 ## The core stats
 
-Nine stats are ChronicleNode's own. The toolkit makes them for you the first time the database is used (they have the ids 1 to 9), and they are ordinary stats afterwards: you can change their default, give them growth or effects, but not their id.
+Nine stats are ChronicleNode's own. The toolkit makes them for you the first time the database is used (they have the ids 1 to 9), and they are ordinary stats afterward: you can change their default, give them growth or effects, but not their id.
 
 | Core stat | Default | What it controls |
 |---|---|---|

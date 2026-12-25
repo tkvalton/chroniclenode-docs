@@ -31,7 +31,7 @@ An element that extends [`HUDUIElement`](/advanced/user-interface/hud/hudui-elem
 | Option | What it does |
 |---|---|
 | **Affected by UI scaling** | The element follows the player's **UI scale** setting. Turn it off for something that must keep its size |
-| **Pivot type** | The point the element grows from when it is scaled: a corner, an edge, the centre, or **Custom** (keep the pivot you set by hand) |
+| **Pivot type** | The point the element grows from when it is scaled: a corner, an edge, the center, or **Custom** (keep the pivot you set by hand) |
 | **Makes room** | The element keeps off the others and inside the window (see below). On by default; off for the breath bar, the flight energy bar, subtitles and speech bubbles |
 
 Without this class an element still works, but it does not scale with the setting and it is not given the signals below. A node in `HUD` that is not a [`HUDUIElement`](/advanced/user-interface/hud/hudui-element) is reported by the [UI Settings editor](/basic/game-settings/ui-settings#the-interface-at-a-glance).

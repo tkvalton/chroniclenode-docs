@@ -75,7 +75,7 @@ Why the entity may not fly now
 - `float` **CEILING_CHECK** = `0.25` - How often the zone is looked up for its ceiling (seconds)
 - `float` **EDGE** = `0.6` - A place that holds flyers back: how near the edge they come, and how far ahead (seconds) it is looked at
 - `float` **EDGE_SECONDS** = `0.15`
-- `float` **EDGE_SLIP** = `3.0` - Who gets this far into it all the same (metres) is pushed out again; further in it comes down
+- `float` **EDGE_SLIP** = `3.0` - Who gets this far into it all the same (meters) is pushed out again; further in it comes down
 - `int` **WARN_AGAIN** = `8000` - The same warning is not said again for this long (milliseconds of the game)
 - `float` **LOW_ENERGY** = `0.2` - The player is warned when this share of the energy is left
 

@@ -54,7 +54,7 @@ Emitted when entity moves outside wander bounds
 
 ### float wander_radius = 5.0: set = _set_wander_radius {#prop-wander-radius}
 
-How far from the place it was put the NPC wanders (metres)
+How far from the place it was put the NPC wanders (meters)
 
 ### bool use_walk_speed = true: set = _set_use_walk_speed {#prop-use-walk-speed}
 

@@ -1,6 +1,6 @@
 # Chat
 
-Everything the game tells the player goes through one place, the **message manager**. A system **posts** a message to a **channel**; a **viewer** (the chat box, a level up toast, the warning label) shows the channels it is given. The channels, their colours and their texts are set on the **Chat** page of the Game Settings.
+Everything the game tells the player goes through one place, the **message manager**. A system **posts** a message to a **channel**; a **viewer** (the chat box, a level up toast, the warning label) shows the channels it is given. The channels, their colors and their texts are set on the **Chat** page of the Game Settings.
 
 ::: tip What is built
 The message manager, the channels, the Chat page, the viewers, the chat box with its tabs, the messages for the events of the game, the combat channels, **lines** (say and emote from interactions, NPC tasks, combat actions and events), the **emote library**, the **speech bubbles**, **typing and commands**, the **developer commands** and the **languages** are built. The channels that carry messages between players are [planned](/planned/chat-box).
@@ -29,11 +29,11 @@ Most of these are posted by the toolkit already: experience, level up, skill up 
 |---|---|
 | **Id** | The key that viewers and code name the channel by (lower case letters, numbers and `_`). It cannot be changed for a channel of the toolkit |
 | **Name** | The name the player reads. It is translated like the other names |
-| **Colour** | The colour of the lines of the channel in the chat box, the toasts and the labels |
+| **Color** | The color of the lines of the channel in the chat box, the toasts and the labels |
 | **Group** | The heading the channel is listed under in this page |
 | **Text of a line** | What a line says, with `{holes}` that the system fills in (`You gain {amount} experience.`). Empty = the system writes the line itself |
 | **Also show as a fading message** | A line also appears as a short message at the top of the screen |
-| **Range** | How far a line of this channel is heard, in metres, from the one who says it (Say 10, Yell 30, Emote 10). `0` = no limit |
+| **Range** | How far a line of this channel is heard, in meters, from the one who says it (Say 10, Yell 30, Emote 10). `0` = no limit |
 | **Keep the lines in the save** | The lines come back after a load |
 
 **Add channel** makes a channel of your own; **Remove** takes one of yours away (the toolkit's channels cannot be removed); **Reset** gives a channel of the toolkit its own values back. **Lines remembered per channel** (200) is how much the manager remembers while the game runs, so a viewer that appears late can show it.
@@ -47,7 +47,7 @@ A **viewer** is a node that shows messages. You give it **channels** in the insp
 | Viewer | What it shows |
 |---|---|
 | **Chat box** ([`ChatBox`](/advanced/user-interface/hud/chat-box)) | A HUD element with tabs. It replaces the old combat log in the template |
-| **Fading messages** ([`MessagesManager`](/advanced/user-interface/in-game/messages-manager)) | The short messages at the top of the screen: every channel marked *Also show as a fading message*, in the colour of its channel |
+| **Fading messages** ([`MessagesManager`](/advanced/user-interface/in-game/messages-manager)) | The short messages at the top of the screen: every channel marked *Also show as a fading message*, in the color of its channel |
 
 `ui_manager.message()`, `warning_message()` and `yellow_message()` keep working: they post to the System, Warning and Highlight channels.
 
@@ -137,7 +137,7 @@ A **line** is something an entity says, or something that is described. *Say*, *
 | **Emote** | An emote of the [library](#emotes) instead of a text of its own. A text written on the line wins over the one of the emote | none |
 | **Animation**, **Sound** | The animation the speaker plays, and a sound (a voice line plays on the Voice channel with its subtitle) | none |
 | **Audience** | Who reads it (below) | Near |
-| **Range** | For *Near*: how far, in metres. `0` = the range of the channel (or of the emote) | `0` |
+| **Range** | For *Near*: how far, in meters. `0` = the range of the channel (or of the emote) | `0` |
 | **Trigger area** | For *Trigger area*: the trigger area the players have to be in | none |
 | **Bubble seconds** | How long a [speech bubble](#speech-bubbles) stays over the speaker. `0` = none | `5` |
 
@@ -168,7 +168,7 @@ An **emote** is a definition in the project: the commands a player types (`/wave
 | **Command** | `wave` for `/wave`. **Aliases** are other words for it (a translated game adds its own: `saluer`) |
 | **Animation**, **Sound** | Both optional |
 | **Target** | **None**: never uses a target. **Optional**: the target texts are used when there is a target. **Required**: with no target the player gets *You need a target* |
-| **Target range** | How far the target can be, in metres |
+| **Target range** | How far the target can be, in meters |
 | **Heard within** | How far the line is heard. `0` = the range of the Emote channel |
 | **Texts** | One for each way the line is read (below) |
 

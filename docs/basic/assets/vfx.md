@@ -24,13 +24,13 @@ The effect you select **plays in a 3D preview** that fills the panel on the righ
 | **One shot** | Plays when you select it and **repeats** after its length (the **Repeat** box, on to begin with). **Play** plays it once more |
 | **Weather** | Plays by itself over the view, with an **Intensity** slider (0 to 1) |
 | **Beam** | Stretches between two points: a **Length** slider (1 to 20 m) and **Sweep**, which moves the far end around so you can see the beam follow a target. The mesh named *Beam* is as long as the beam and turned to the far end, the way the game places it. A beam with a **Curve Intensity** bends toward a point beside its middle, as in the game. **Chain** shows the beam going on from its far end to two more targets, to see a beam that chains (lightning) |
-| **Path** | Puts a copy of what is under its source node every *section size* metres along a line, each one of the source's variants (see [Making a path](#making-a-path)); the **Length** slider makes the line longer or shorter |
-| **Telegraph** | The warning that fills up on the ground, as the game draws it: the shape of the picture you selected (its outline and its fill), a **Size**, a **Colour** (red to begin with) and the **Fill** (or **Auto**, which fills it again and again). The **Shape** menu (circle or square) is for the old telegraphs that have no picture and is off while a picture is shown. The size and colour of a real telegraph come from the ability that uses it |
+| **Path** | Puts a copy of what is under its source node every *section size* meters along a line, each one of the source's variants (see [Making a path](#making-a-path)); the **Length** slider makes the line longer or shorter |
+| **Telegraph** | The warning that fills up on the ground, as the game draws it: the shape of the picture you selected (its outline and its fill), a **Size**, a **Color** (red to begin with) and the **Fill** (or **Auto**, which fills it again and again). The **Shape** menu (circle or square) is for the old telegraphs that have no picture and is off while a picture is shown. The size and color of a real telegraph come from the ability that uses it |
 | **Material** | The material on a capsule the size of a character, as its material override |
 
 **Move** lets the figure walk with its points and the effect on them, forward, back, to the sides or in a circle, with the camera and the ground going along: see how trails, emitters that follow the speed and the orientation **Travel** behave when their owner moves.
 
-The **Speed** slider (0.1x to 2x) slows the effect down to look at it. The **Scale** slider (0.1x to 4x, **1x** puts it back) shows a loop or a one shot bigger or smaller, as a selection's *Scale* plays it in game (below). The **Offset** boxes beside it (**Side**, **Up**, **Fwd**, in metres) show the effect moved from its point, as a selection's *Offset* plays it. The preview starts the particles and the animations of the scene the way the effect does and places the parts of a beam and a path itself; it does not run the game side of the effect (pools, timers, attaching to a creature).
+The **Speed** slider (0.1x to 2x) slows the effect down to look at it. The **Scale** slider (0.1x to 4x, **1x** puts it back) shows a loop or a one shot bigger or smaller, as a selection's *Scale* plays it in game (below). The **Offset** boxes beside it (**Side**, **Up**, **Fwd**, in meters) show the effect moved from its point, as a selection's *Offset* plays it. The preview starts the particles and the animations of the scene the way the effect does and places the parts of a beam and a path itself; it does not run the game side of the effect (pools, timers, attaching to a creature).
 
 The same preview is in the **Select VFX** window of an ability or an effect: the effect you click in the list plays next to it.
 
@@ -59,7 +59,7 @@ vfx_<theme>_<category>_<name>_<nn>        e.g.  vfx_fire_projectile_fireball_01
 | Part | What it is |
 |---|---|
 | `vfx` | Always the first word |
-| **theme** | The colour, the magic or the style of the effect: `fire`, `frost`, `holy`, `blood`, `physical` ... One word |
+| **theme** | The color, the magic or the style of the effect: `fire`, `frost`, `holy`, `blood`, `physical` ... One word |
 | **category** | What the effect does: `slash`, `projectile`, `area`, `buff`, `debuff`, `movement`, `beam`, `cone` ... One word |
 | **name** | What it is called. It can hold underscores: `fireball_big` |
 | **nn** | Two digits for the variant: `01`, `02` ... |
@@ -91,7 +91,7 @@ An **environmental** effect is scenery rather than an ability effect: a campfire
 
 ### Making a path
 
-A path repeats one **section** along the line between its points: the children of its *VFX source node*, copied every *Section size* metres (less the overlap). Make a section from its point **forward along +X**, *Section size* long, standing on the ground. With *Align to path* on, each copy is turned so its +X runs the way the path goes there, so a wall or a crack made along X follows a bending path. The copies belong to the path, so its fade reaches them.
+A path repeats one **section** along the line between its points: the children of its *VFX source node*, copied every *Section size* meters (less the overlap). Make a section from its point **forward along +X**, *Section size* long, standing on the ground. With *Align to path* on, each copy is turned so its +X runs the way the path goes there, so a wall or a crack made along X follows a bending path. The copies belong to the path, so its fade reaches them.
 
 - **Variants.** Children of the source node named `Variant 1`, `Variant 2` ... are versions of the section. Each section is a copy of one of them, picked at random each time the path plays, so a long path does not repeat the same piece. Without them, every section is a copy of all the source's children. When sections must meet (a crack or a wall running on unbroken), make the two ends of every variant the same.
 - **Start, loop and end.** An *AnimationPlayer* in the section (inside each variant) with an animation named `start` is played as each section appears, then its `loop` if it has one. When the path is stopped, every section plays its `end` animation while the path fades out, and the fade lasts as long as that animation. A section with a `start` and no `loop` plays once: the path ends by itself when every section has played it (an impact along a line). A section with none of these plays its animation as it was made (*autoplay*).
@@ -105,7 +105,7 @@ The **weather** folder of the project has five weather effects, each a scene of 
 
 | Effect | What it is |
 |---|---|
-| **rain** | Thin streaks that fall through a box of about 28 by 28 metres around the camera and slant with the wind. Where a drop lands it throws a few **splash droplets** |
+| **rain** | Thin streaks that fall through a box of about 28 by 28 meters around the camera and slant with the wind. Where a drop lands it throws a few **splash droplets** |
 | **thunderstorm** | Heavy rain with splashes, a second layer of wind-driven spray, a low murk and a few faint **wind streaks**. It blows hard even when the wind of the world is weak |
 | **wind_and_leaves** | Leaves that tumble and flutter across the view (green, autumn orange and brown), a little dust and faint **wind streaks** that sweep along the wind. They always blow at least a breeze |
 | **snow** | Soft flakes that drift down and wobble |
@@ -120,7 +120,7 @@ The particles **lean with the wind**: the shader reads the global `world_wind` (
 | **Shape** | *Streak* (a thin box that turns along the way it moves, for rain), *Flake* (a quad that faces the camera), *Leaf* (a quad that tumbles) or *Ribbon* (a mesh that keeps its own size and turns its length along the way it moves: a ribbon of wind) |
 | **Area**, **Spread y** | Half the width, the height above the camera the particles start at, half the depth. *Spread y* is how far below the top they start (0 = rain that falls from the top; a number fills the box, for streaks that stay at one height) |
 | **Floor below** | How far below the camera a particle goes before it is gone when nothing stops it earlier. The rain has a collision under it and stops on the ground, so this only matters where there is none |
-| **Fall speed** | Metres a second (a random one between the two numbers) |
+| **Fall speed** | Meters a second (a random one between the two numbers) |
 | **Wind pull**, **Min wind**, **Wind response** | How fast the wind carries a particle for each unit of wind strength; the least wind it feels (so a storm blows whatever the world wind is); how quickly it takes the speed of the wind |
 | **Flutter**, **Flutter speed** | A sideways wobble: flakes drifting, leaves fluttering |
 | **Size**, **Streak**, **Stretch**, **Spin speed** | The size, the thickness and length of a streak (a streak in the wind is longer) and how fast a leaf turns |
@@ -130,13 +130,13 @@ The particles **lean with the wind**: the shader reads the global `world_wind` (
 
 ### The rain lands on the world
 
-All five weather effects carry a **height field** (a *GPUParticlesCollisionHeightField3D* called *RainFloor*): Godot draws everything solid in a box of 36 by 36 metres around the weather, seen from above, into a height picture, and a particle that is below the highest surface of its column has landed. So with **nothing set up**:
+All five weather effects carry a **height field** (a *GPUParticlesCollisionHeightField3D* called *RainFloor*): Godot draws everything solid in a box of 36 by 36 meters around the weather, seen from above, into a height picture, and a particle that is below the highest surface of its column has landed. So with **nothing set up**:
 
 - the rain lands on **floors, roofs and any mesh** of your world, and throws splashes there (the terrain has its own way, below);
 - **indoors it does not rain**: the roof is the highest surface over the room, so the drops land on the roof, none fall inside, and through an open door or window the rain outside still falls (tested with a hut: no rain inside, rain at the doorway and beyond);
 - the same goes for a porch, a bridge deck and the ceiling of a cave.
 
-What it cannot do: it sees one surface for each spot seen from above, so a room that is **under a roof but open at the side** keeps the rain off the whole spot under the roof (which is what you want), and it cannot tell a window from a wall (rain outside the window is outside the footprint, so it falls). Only meshes that are drawn into it count: a transparent surface (water, glass) does not stop the rain, a mesh on a visual layer you turned off in the height field does not (the property *Heightfield mask*), and a surface more than 20 metres above or below the weather is outside the box. The player's own body is a mesh like any other and catches rain too.
+What it cannot do: it sees one surface for each spot seen from above, so a room that is **under a roof but open at the side** keeps the rain off the whole spot under the roof (which is what you want), and it cannot tell a window from a wall (rain outside the window is outside the footprint, so it falls). Only meshes that are drawn into it count: a transparent surface (water, glass) does not stop the rain, a mesh on a visual layer you turned off in the height field does not (the property *Heightfield mask*), and a surface more than 20 meters above or below the weather is outside the box. The player's own body is a mesh like any other and catches rain too.
 
 The height field moves with the weather (which follows the camera) and is drawn again when it moves. On the test machine the cost was not measurable; on a weak graphics card lower its **Resolution** (256 is enough for the splashes) or take the node out (the rain then falls to *Floor below* and stops there, with no splashes). Particle collision needs the Forward+ or Mobile renderer; with the Compatibility renderer the rain falls without landing.
 
@@ -144,9 +144,9 @@ Your own weather effect gets all of this by giving the particle node the shader,
 
 #### The terrain has its own picture
 
-A terrain is not always something the height field can see (the terrain of the toolkit draws itself through the rendering server, and a terrain addon draws in its own way), so the weather does not rely on it. The weather system asks the [terrain service](/basic/world/terrain) for the **height of the ground** on a grid round the rain (64 by 64 metres, 96 by 96 cells) and keeps it as a small picture in two [shader globals](/basic/world/shader-globals) (`weather_ground`, `weather_ground_rect`). The weather shader reads it: a particle that falls below the ground **lands there**: a splash for the rain, gone for snow and leaves. It works for **every terrain the service knows**: the terrain of the toolkit, Terrain3D, HTerrain, Terra Brush. A hole in the terrain has no ground (the rain falls through).
+A terrain is not always something the height field can see (the terrain of the toolkit draws itself through the rendering server, and a terrain addon draws in its own way), so the weather does not rely on it. The weather system asks the [terrain service](/basic/world/terrain) for the **height of the ground** on a grid round the rain (64 by 64 meters, 96 by 96 cells) and keeps it as a small picture in two [shader globals](/basic/world/shader-globals) (`weather_ground`, `weather_ground_rect`). The weather shader reads it: a particle that falls below the ground **lands there**: a splash for the rain, gone for snow and leaves. It works for **every terrain the service knows**: the terrain of the toolkit, Terrain3D, HTerrain, Terra Brush. A hole in the terrain has no ground (the rain falls through).
 
-- The picture is made a few rows a frame and made again when the camera has moved eight metres, so nothing hitches and there is no cost while you stand still. A world with no terrain provider makes none (the height field of the effect handles the meshes).
+- The picture is made a few rows a frame and made again when the camera has moved eight meters, so nothing hitches and there is no cost while you stand still. A world with no terrain provider makes none (the height field of the effect handles the meshes).
 - It only exists while something falls. The first second of a storm that starts in a world may fall through the terrain until the picture is ready.
 - Your own weather shader gets it by declaring `global uniform sampler2D weather_ground;` and `global uniform vec4 weather_ground_rect;` and reading the height with `texelFetch` (the shipped shader's `ground_height()` is a copy to start from). Other collision nodes of Godot (a box, a sphere) work as well, for a place the height field does not cover.
 
@@ -167,7 +167,7 @@ In between the layer keeps a **share** of its particles: the part of the way fro
 
 ### Making your own weather effect: the hooks
 
-An effect is a scene that any developer can make. This is everything the toolkit looks for, so your own scene and your own shaders get the same behaviour as the ones that come with it.
+An effect is a scene that any developer can make. This is everything the toolkit looks for, so your own scene and your own shaders get the same behavior as the ones that come with it.
 
 | What | Where | What the toolkit does with it |
 |---|---|---|
@@ -179,7 +179,7 @@ An effect is a scene that any developer can make. This is everything the toolkit
 
 How a layer is **thinned**, in this order:
 
-1. If its **process material is a shader** that has a uniform called `density`, the toolkit sets `density` (a float, 0 to 1) to the share of the layer. If the shader also has a uniform called `intensity`, it gets the intensity of the weather itself (0 to 1), for a shader that wants to change more than the count: the colour, the size, the lean.
+1. If its **process material is a shader** that has a uniform called `density`, the toolkit sets `density` (a float, 0 to 1) to the share of the layer. If the shader also has a uniform called `intensity`, it gets the intensity of the weather itself (0 to 1), for a shader that wants to change more than the count: the color, the size, the lean.
 2. Otherwise (a normal particle material, or a shader without those uniforms) the toolkit sets the **Amount ratio** of the node. Godot applies it only to particles that restart and with weak effect on a system that is already full, so for a good result give your shader a `density`.
 
 In your shader, the `density` hook is two lines. A particle gets a fixed random number for its life and is alive only while `density` has reached it:
@@ -208,7 +208,7 @@ Nothing restarts when the intensity changes, so it can fade smoothly. A scene sh
 | `weather_particles` | Falling and blowing particles: rain streaks, snow, leaves, dust, wind streaks. Leans with `world_wind`, fades at the edge of the box and near the lens, makes splashes where a particle lands | `density`, `intensity` |
 | `weather_splash` | The droplets of a splash: the sub emitter of a `weather_particles` node | none (they follow the particles that make them) |
 
-The settings of `weather_particles` are the table above (*Shape*, *Area*, *Spread y*, *Floor below*, *Fall speed*, the wind numbers, *Flutter*, *Size*, *Streak*, *Stretch*, *Spin speed*, the colours, the fades, the splash numbers). The shaders of the **world** that react to the weather are set by the weather too, through [shader globals](/basic/world/shader-globals): the terrain shader (wet ground, cover, tint), the plant shaders (`world_wind`) and the sky (clouds, darkening): they follow the weather's own numbers scaled by its intensity, so they need nothing from you.
+The settings of `weather_particles` are the table above (*Shape*, *Area*, *Spread y*, *Floor below*, *Fall speed*, the wind numbers, *Flutter*, *Size*, *Streak*, *Stretch*, *Spin speed*, the colors, the fades, the splash numbers). The shaders of the **world** that react to the weather are set by the weather too, through [shader globals](/basic/world/shader-globals): the terrain shader (wet ground, cover, tint), the plant shaders (`world_wind`) and the sky (clouds, darkening): they follow the weather's own numbers scaled by its intensity, so they need nothing from you.
 
 ## Using an effect in an ability
 
@@ -237,7 +237,7 @@ An effect scene can also say it itself, with metadata on its root node. It is re
 | `vfx_follow` (bool) | **Follow** of a oneshot |
 | `attach_point` (`base`, `feet` or `front`) | The **Location**. Only for effects with `_movement_` in their name |
 | `variance_turn` (degrees) | The **Orientation**: `180` gives Point, less gives Travel. Only for effects with `_movement_` in their name |
-| `vfx_design_speed` (metres a second) | The speed the effect was made for. On an entity that moves slower, the particle nodes with the metadata `vfx_speed_emit` give fewer particles, and none when it stands still |
+| `vfx_design_speed` (meters a second) | The speed the effect was made for. On an entity that moves slower, the particle nodes with the metadata `vfx_speed_emit` give fewer particles, and none when it stands still |
 
 Effects that come in pairs fill each other in. When you pick a `_movement_warp_out_` or `_movement_leap_launch_` effect as the **VFX on leave** of a [movement effect](/basic/abilities-and-effects/effect-types#movement), an empty **VFX on arrival** gets the `_warp_in_` or `_leap_land_` with the same number, if there is one.
 
@@ -255,10 +255,10 @@ The **Movement VFX** section holds the effects of how a character moves. It is i
 | **Replace terrain marks** | On: the effect takes the place of the [footprint of the ground](/basic/world/ground-weather#footprints). Off: both show | off |
 | **Trail** | A loop on the character while it moves. For a trail behind it, use the orientation **Travel** | none |
 | **Trail plays when** | **Moving**: on the ground. **Sprinting**: on the ground, with a movement speed at least a fifth above the character's own. **Flying**. **Mounted**. One that holds is enough | Moving |
-| **Trail min speed** | No trail below this speed, in metres a second | `0` |
+| **Trail min speed** | No trail below this speed, in meters a second | `0` |
 | **Jump launch** | A oneshot where a jump leaves the ground | none |
 | **Landing** | A oneshot where a jump or a fall ends | none |
-| **Landing min fall speed** | The landing plays when the character comes down faster than this, in metres a second | `5` |
+| **Landing min fall speed** | The landing plays when the character comes down faster than this, in meters a second | `5` |
 
 - **Which set plays.** The character's own set, or the set of its class when it has none. A rider uses the set of the mount.
 - **From an effect.** An [effect](/basic/abilities-and-effects/effects#sfx-and-vfx) can give **Footprints** and a **Trail** while it lasts, such as burning steps from a haste. It wins over the set, and of two effects the one applied last wins. Such a trail plays for any movement.
@@ -273,17 +273,17 @@ A projectile ability uses a **loop** as its projectile VFX (it flies with the pr
 
 ### Tinting an effect
 
-An effect can be put in another colour without making a new one. A **tint** is one colour put on the whole effect (every mesh and particle of it, and its lights):
+An effect can be put in another color without making a new one. A **tint** is one color put on the whole effect (every mesh and particle of it, and its lights):
 
-- **Multiply** multiplies the colours of the effect by the tint. It is made for neutral effects (white, grey, steel): a white effect becomes the colour.
-- **Colorize** keeps the brightness of the effect and replaces its colour, so an effect that has its own colours (a red flame) becomes another colour (a blue flame) and stays bright. Multiply on a coloured effect only darkens it.
-- **Strength** (0 to 1) mixes the tint with the colours the effect was made with. The brightest parts of an effect lean back to white, so a tinted bolt is still hot in the middle.
+- **Multiply** multiplies the colors of the effect by the tint. It is made for neutral effects (white, gray, steel): a white effect becomes the color.
+- **Colorize** keeps the brightness of the effect and replaces its color, so an effect that has its own colors (a red flame) becomes another color (a blue flame) and stays bright. Multiply on a colored effect only darkens it.
+- **Strength** (0 to 1) mixes the tint with the colors the effect was made with. The brightest parts of an effect lean back to white, so a tinted bolt is still hot in the middle.
 
 Where a tint is set:
 
-- In the **Select VFX** window of an ability or an effect: the **Tint** section at the bottom of every kind has a switch, a colour, the mode and the strength. That tint is put on the effect every time it plays, and an effect that plays next without a tint has none (effects are [pooled](/advanced/pooling), and a tint never stays on the next use).
+- In the **Select VFX** window of an ability or an effect: the **Tint** section at the bottom of every kind has a switch, a color, the mode and the strength. That tint is put on the effect every time it plays, and an effect that plays next without a tint has none (effects are [pooled](/advanced/pooling), and a tint never stays on the next use).
 - On the **root node** of an effect scene: *Tint Color*, *Tint Strength* and *Tint Mode* are the tint the scene is saved with (strength 0 = none). A selection that sets its own tint wins.
-- In the **VFX tab**: the **Tint** row under the preview puts a colour on the effect you are looking at, to try it. It stays on while you pick other effects, so you can look at a set in one colour.
+- In the **VFX tab**: the **Tint** row under the preview puts a color on the effect you are looking at, to try it. It stays on while you pick other effects, so you can look at a set in one color.
 
 The tint works through the shaders of the toolkit (`fx_tint.gdshaderinc`, an instance uniform `vfx_tint`). The water and refraction shaders and shaders you wrote yourself do not have it, so they are not tinted; add the include to your own shader to make it follow the tint.
 
@@ -303,7 +303,7 @@ Name your variants with the [naming rule](#naming-an-effect) so they group: the 
 A beam is stretched between two points, so every part of it has to follow the length. The game does this for these parts of a beam scene (all under *BeamRotation*):
 
 - **The Beam tube** and every **layer tube**: a `MeshInstance3D` with a `CylinderMesh` (no caps, `resource_local_to_scene` on) and the metadata `beam_layer`, a number: its width as a part of the beam's width. Layers of different widths and shaders make the beam's **onion layers**: a thin hot core (0.3), the body (the Beam itself), a sleeve round it (1.5 to 2), a faint haze (2.5 and up). Every tube is as long as the beam at any length.
-- **Particles along the beam**: a `GPUParticles3D` with a **box** emission shape, local coordinates and the metadata `beam_along`, a number: the part of the length its particles are born over (0.9: all but the ends). Make it for a beam **10 m** long: a shorter beam shows a part of the particles, so they stay as dense at any length. Particles that fly toward the target (snow streaking, shards in a stream) get the metadata `beam_travel`, the metres they go in their life: they are born that far from the end, so none fly past the target.
+- **Particles along the beam**: a `GPUParticles3D` with a **box** emission shape, local coordinates and the metadata `beam_along`, a number: the part of the length its particles are born over (0.9: all but the ends). Make it for a beam **10 m** long: a shorter beam shows a part of the particles, so they stay as dense at any length. Particles that fly toward the target (snow streaking, shards in a stream) get the metadata `beam_travel`, the meters they go in their life: they are born that far from the end, so none fly past the target.
 - **BeamStart** and **BeamEnd**: the flare at the caster and the **contact** where the beam touches the target.
 
 The **Select VFX** window of a beam has:
@@ -311,7 +311,7 @@ The **Select VFX** window of a beam has:
 - **Width (1 = as the beam was made)**: a scale of the beam's own width. The layer tubes and the particles along it widen with it.
 - **Show the start** and **Show the end**: hide the flare at the caster or the contact at the target. An ability that plays its own hit effect where the beam lands can turn the end off, so the beam's contact and the hit do not double up. A beam made for the toolkit keeps its end small (a glow, a little mist, a few chips) rather than a full hit, so both work together too.
 
-The beam shader (`fx_beam_add` for light, `fx_beam_mix` for matter) has, besides its flow, pulses and jitter: **edge** (0 is a glow bright in the middle, 1 a glass tube bright at its outline), **twist** (the streaks wind round the tube), **helix** strands (clean strands wound round it: how many, turns a metre, width, speed), and **body** (0 hides the tube's own glow so only its strands show).
+The beam shader (`fx_beam_add` for light, `fx_beam_mix` for matter) has, besides its flow, pulses and jitter: **edge** (0 is a glow bright in the middle, 1 a glass tube bright at its outline), **twist** (the streaks wind round the tube), **helix** strands (clean strands wound round it: how many, turns a meter, width, speed), and **body** (0 hides the tube's own glow so only its strands show).
 
 ### Fading in and out
 
@@ -349,11 +349,11 @@ The preview in the window plays as the selection: **Play** (and the Fade row) us
 
 **Scale in a selection.** A loop or a one shot selection has **Scale** (0.05x to 10x, 1 = as made). It is on top of the size of the point the effect is on (a big model's points are bigger) and of the effect's own variance.
 
-**Offset in a selection.** Under Scale, **Offset** moves a loop or a one shot away from its point: **Side**, **Up** and **Forward**, in metres, in the effect's own frame after its turn. With the Orientation **Facing**, Forward is in front of the entity, so a ground mark made centred (an arc of cracks, a fissure) can be put in front of its caster. The offset grows with the Scale. Zero plays the effect where it was made. Beams, paths, enchants, telegraphs, materials and weather have no Scale: they take their size from what they cover (the two ends, the line, the weapon, the ability's area, the body, the weather box).
+**Offset in a selection.** Under Scale, **Offset** moves a loop or a one shot away from its point: **Side**, **Up** and **Forward**, in meters, in the effect's own frame after its turn. With the Orientation **Facing**, Forward is in front of the entity, so a ground mark made centered (an arc of cracks, a fissure) can be put in front of its caster. The offset grows with the Scale. Zero plays the effect where it was made. Beams, paths, enchants, telegraphs, materials and weather have no Scale: they take their size from what they cover (the two ends, the line, the weapon, the ability's area, the body, the weather box).
 
 **A material** (barkskin, burning, a coat on a weapon). The **Fade** row of the **Select VFX** window sets the seconds in, the seconds out (default 0.4 s each) and the style (default Dissolve, so the material spreads over the body in patches). A skin or form that replaces the body is drawn over the body while it comes on, and replaces it only once it is all there; it is drawn over it again while it goes. The material fades out when its time is up, when the effect that put it on ends and when the entity dies.
 
-**Glowing eyes.** A material can go on the **Eyes** of a model: pick *Eyes (the eye meshes)* as the **Material Target**. The eyes are the meshes of the skeleton named for an eye (`FaceEyeLeft`, `FaceEyeRight`), not the brows, lashes or lids. A model whose eyes are part of its body mesh has no eye meshes, so an eye material does not show on it. The library's **eye glow** (`vfx_neutral_material_eye_glow_01`) is made for this. Picking it sets the Eyes target, and the window shows an **Eye colour and glow** row: the colour of the glow and how bright it is. Each selection sets its own, so one eye glow serves a red-eyed demon and a blue-eyed spirit. The glow is drawn over the eye, so when it fades out the eye is as it was. In the VFX tab the eye glow goes on the eyes of the chosen skeleton (with the camera on the head), with an **Eye colour** and **Glow** row to try them.
+**Glowing eyes.** A material can go on the **Eyes** of a model: pick *Eyes (the eye meshes)* as the **Material Target**. The eyes are the meshes of the skeleton named for an eye (`FaceEyeLeft`, `FaceEyeRight`), not the brows, lashes or lids. A model whose eyes are part of its body mesh has no eye meshes, so an eye material does not show on it. The library's **eye glow** (`vfx_neutral_material_eye_glow_01`) is made for this. Picking it sets the Eyes target, and the window shows an **Eye color and glow** row: the color of the glow and how bright it is. Each selection sets its own, so one eye glow serves a red-eyed demon and a blue-eyed spirit. The glow is drawn over the eye, so when it fades out the eye is as it was. In the VFX tab the eye glow goes on the eyes of the chosen skeleton (with the camera on the head), with an **Eye color** and **Glow** row to try them.
 
 **In the VFX tab**, **Play** and **Restart** fade the effect in, and **End** plays its `end` animation with its fade out. **End** shows for every loop, beam and enchant now, with or without an `end` animation.
 
@@ -382,7 +382,7 @@ A projectile effect that has a node called **ProjectileMesh** (a MeshInstance3D)
 - *The weapon the user holds*: the first weapon the user has equipped (a thrown axe looks like the axe).
 - *The ammo the ability spends*: the ammo that was spent (an arrow for a bow), then the ammo that is equipped, then the *Ammo Model* of the weapon in hand.
 
-The mesh is the item's **Projectile Model** (a field under *Item Model* in the Items tab; its item model when that is empty), turned by its **Turn** (**Projectile Rotation**) so its tip points along +Y (the way projectile effects fly), scaled to the length of the effect's own mesh (or left at its own size) and centred, so the glow and the trail of the effect stay where they are. *Keep the mesh's own materials* shows it as the item looks; turned off, it gets the material of the effect (a glowing weapon). A ranged weapon has an **Ammo Model** field (with its own turn) at the end of its weapon section: the arrow it shoots when no ammo item is spent (an NPC's bow). To make your own effect take a mesh, name a MeshInstance3D **ProjectileMesh**, lay it along +Y and give it a metadata value `projectile_slot_length` (its length in metres).
+The mesh is the item's **Projectile Model** (a field under *Item Model* in the Items tab; its item model when that is empty), turned by its **Turn** (**Projectile Rotation**) so its tip points along +Y (the way projectile effects fly), scaled to the length of the effect's own mesh (or left at its own size) and centered, so the glow and the trail of the effect stay where they are. *Keep the mesh's own materials* shows it as the item looks; turned off, it gets the material of the effect (a glowing weapon). A ranged weapon has an **Ammo Model** field (with its own turn) at the end of its weapon section: the arrow it shoots when no ammo item is spent (an NPC's bow). To make your own effect take a mesh, name a MeshInstance3D **ProjectileMesh**, lay it along +Y and give it a metadata value `projectile_slot_length` (its length in meters).
 
 ## Telegraph outlines
 
@@ -390,7 +390,7 @@ A telegraph is the warning an ability shows while it is being cast. It lies on t
 
 With **Size: Match Ability** (a new one has it) the telegraph takes the shape, size, place and direction of the area the ability, a delayed effect or a step really hits, and follows the caster where the area does. When several areas are hit, or none can be known before, what is set **By Hand** is used. The editor says when a hand-made telegraph does not fit what the ability hits.
 
-Its **picture** is the shape, and the game draws three things from it: the **outline** (a line that is the same width on the screen at any distance), the **shape** faintly, and the **fill**, which sweeps through the shape as the cast goes on with a bright front and gets stronger as the cast nears its end (diagonal stripes run through the fill so it reads as danger). Choose the picture by its name as the *VFX type* of a telegraph selection; the *size* of the selection is the size of the picture on the ground, in metres, and *Color* tints it.
+Its **picture** is the shape, and the game draws three things from it: the **outline** (a line that is the same width on the screen at any distance), the **shape** faintly, and the **fill**, which sweeps through the shape as the cast goes on with a bright front and gets stronger as the cast nears its end (diagonal stripes run through the fill so it reads as danger). Choose the picture by its name as the *VFX type* of a telegraph selection; the *size* of the selection is the size of the picture on the ground, in meters, and *Color* tints it.
 
 A shape that points somewhere points **forward** (the way the caster faces); turn them with the *orientation offset*. **Make your own:** a telegraph picture is any image in `src/data/vfx/telegraph/` with the shape in the **red** channel (white inside, black outside, with a soft edge), how far inside the edge a point is in the **green** channel (0 on the edge, 1 deeper than about a sixth of the width) and the order of the fill in the **blue** channel (0 where it starts, 1 where it ends). In the import settings of the picture set *Compress > Mode* to **Lossless** and *Detect 3D > Compress to* to **Disabled**, or the engine compresses it and the edges break. The library's are drawn by `tools/vfx/make_telegraphs.gd`, which you can copy and add shapes to. A telegraph with no picture still draws the old circle and square.
 

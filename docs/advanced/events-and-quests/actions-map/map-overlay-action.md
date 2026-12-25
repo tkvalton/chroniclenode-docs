@@ -4,7 +4,7 @@
 
 **Inherits:** [EventAction](/advanced/events-and-quests/bases/event-action) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-Changes the overlays of the world map from an event (World map M6, P7): "the orcs take the pass" (Set zone faction: the pass is shaded as theirs on the territory overlay), "the town is free again" (Clear zone faction: the faction of its definition), "a dragon attacks the harbour" (Show event: a marker of the kind Events with a pulsing ring at a place, until Hide event). What it changes is the world's (MapOverlays, saved with the world state of the game: the same for every player). The territory shows only with Gameplay Config &gt; Map Look &gt; Map territory on; the events show on the map unless the player hides the kind Events in the legend. See docs: World &gt; World map &gt; Overlays.
+Changes the overlays of the world map from an event (World map M6, P7): "the orcs take the pass" (Set zone faction: the pass is shaded as theirs on the territory overlay), "the town is free again" (Clear zone faction: the faction of its definition), "a dragon attacks the harbor" (Show event: a marker of the kind Events with a pulsing ring at a place, until Hide event). What it changes is the world's (MapOverlays, saved with the world state of the game: the same for every player). The territory shows only with Gameplay Config &gt; Map Look &gt; Map territory on; the events show on the map unless the player hides the kind Events in the legend. See docs: World &gt; World map &gt; Overlays.
 
 ## Properties
 
@@ -76,7 +76,7 @@ Show event: where it is (x, y, z in the world)
 
 ### float radius = 0.0 {#prop-radius}
 
-Show event: the radius of its pulsing ring (metres, 0 = no ring)
+Show event: the radius of its pulsing ring (meters, 0 = no ring)
 
 ### StringName icon_id = &amp;"" {#prop-icon-id}
 

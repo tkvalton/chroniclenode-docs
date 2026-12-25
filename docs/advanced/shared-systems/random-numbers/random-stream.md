@@ -35,7 +35,7 @@ Gotcha for this file: inside a script that extends RandomNumberGenerator a bare 
 | `RandomStream` | [combat](#method-combat)() *static* |
 | `RandomStream` | [loot](#method-loot)() *static* |
 | `RandomStream` | [spawns](#method-spawns)() *static* |
-| `RandomStream` | [behaviour](#method-behaviour)() *static* |
+| `RandomStream` | [behavior](#method-behaviour)() *static* |
 | `RandomStream` | [events](#method-events)() *static* |
 | `RandomStream` | [world](#method-world)() *static* |
 | `RandomStream` | [audio](#method-audio)() *static* |
@@ -126,7 +126,7 @@ Spawners and spawn tables: what comes up, how many, where and when it comes back
 
 ### RandomStream behaviour() {#method-behaviour}
 
-NPC behaviour: tasks, attack logic, combat actions, encounters, flee and wander
+NPC behavior: tasks, attack logic, combat actions, encounters, flee and wander
 
 ### RandomStream events() {#method-events}
 
@@ -218,11 +218,11 @@ An angle from 0 to TAU (radians)
 
 ### Vector3 point_in_circle( radius: float ) {#method-point-in-circle}
 
-A point on the ground inside a circle of `radius` around the origin, spread evenly over the circle (y = 0). The distance is the square root of a draw times the radius: a plain draw times the radius bunches the points towards the centre. Every random point in a circle or a disc of the toolkit comes from here (scale x and z for an ellipse: point_in_circle(1.0) * extents)
+A point on the ground inside a circle of `radius` around the origin, spread evenly over the circle (y = 0). The distance is the square root of a draw times the radius: a plain draw times the radius bunches the points toward the center. Every random point in a circle or a disc of the toolkit comes from here (scale x and z for an ellipse: point_in_circle(1.0) * extents)
 
 ### Vector3 point_in_ring( inner: float, outer: float ) {#method-point-in-ring}
 
-A point on the ground in a ring around the origin, from `inner` to `outer` metres (ends in either order), spread evenly over the ring's area (the square root of a draw between the squares of the two radii: a plain draw between them bunches the points towards the inside). With `inner` 0 it is an even disc, like point_in_circle (an angle, then one draw)
+A point on the ground in a ring around the origin, from `inner` to `outer` meters (ends in either order), spread evenly over the ring's area (the square root of a draw between the squares of the two radii: a plain draw between them bunches the points toward the inside). With `inner` 0 it is an even disc, like point_in_circle (an angle, then one draw)
 
 ### Vector3 direction_xz() {#method-direction-xz}
 

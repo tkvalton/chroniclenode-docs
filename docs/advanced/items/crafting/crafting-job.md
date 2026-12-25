@@ -51,7 +51,7 @@ Emitted when the crafting is done.
 
 ### job_cancelled() {#signal-job-cancelled}
 
-Emitted when the crafting is cancelled.
+Emitted when the crafting is canceled.
 
 ## Variable descriptions
 
@@ -89,7 +89,7 @@ Whether this job is currently active
 
 ### bool was_cancelled = false {#var-was-cancelled}
 
-Whether this job was cancelled
+Whether this job was canceled
 
 ### bool is_completed = false {#var-is-completed}
 

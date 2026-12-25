@@ -4,7 +4,7 @@
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-ThreatTableComponent manages the aggression (threat) system for NPC entities. It tracks and calculates aggression levels towards players, influencing target selection and combat behavior. Key features:
+ThreatTableComponent manages the aggression (threat) system for NPC entities. It tracks and calculates aggression levels toward players, influencing target selection and combat behavior. Key features:
 
 ## Description
 

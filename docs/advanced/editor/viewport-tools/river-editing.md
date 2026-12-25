@@ -4,7 +4,7 @@
 
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 
-What the river tools do to a river, apart from the editor: the maths of dragging a point, the width or a handle with the mouse (from a ray of the camera), joining an end to another water, and keeping one change as one step of Undo. The gizmo on the river, the edit bar and the drawing of a river with clicks all use these, so the tests can too.
+What the river tools do to a river, apart from the editor: the math of dragging a point, the width or a handle with the mouse (from a ray of the camera), joining an end to another water, and keeping one change as one step of Undo. The gizmo on the river, the edit bar and the drawing of a river with clicks all use these, so the tests can too.
 
 ## Methods
 
@@ -35,7 +35,7 @@ The kinds of handle on a point (the id of a handle is the index of the point tim
 
 ## Constants
 
-- `float` **JOIN_MARGIN** = `1.5` - How close (metres) an end must be dragged to another water to join it
+- `float` **JOIN_MARGIN** = `1.5` - How close (meters) an end must be dragged to another water to join it
 
 ## Method descriptions
 

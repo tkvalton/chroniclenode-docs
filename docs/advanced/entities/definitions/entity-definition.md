@@ -80,7 +80,7 @@ Where the navigation of an entity goes (NavigationController): **Amphibious** wa
 
 ## Constants
 
-- `Dictionary` **COLLISION_SIZES** = `{` - The capsule of every collision shape: x = radius, y = height, z = how high the capsule's centre is above the entity's feet (half its height: it stands on them). The one table the collision, the navigation bake and the navigation agents read.
+- `Dictionary` **COLLISION_SIZES** = `{` - The capsule of every collision shape: x = radius, y = height, z = how high the capsule's center is above the entity's feet (half its height: it stands on them). The one table the collision, the navigation bake and the navigation agents read.
 
 ## Property descriptions
 
@@ -154,7 +154,7 @@ True when this definition is a template: other definitions follow it and it is n
 
 ### Vector3 get_collision_size( shape: EntityCollisionShape ) {#method-get-collision-size}
 
-The capsule of a collision shape: x = radius, y = height, z = the height of its centre above the feet.
+The capsule of a collision shape: x = radius, y = height, z = the height of its center above the feet.
 
 ### void set_entity_name( new_name: String ) {#method-set-entity-name}
 

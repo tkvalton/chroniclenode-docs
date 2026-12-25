@@ -8,7 +8,7 @@ Rain already stays off a roof by itself: the particles of the weather land on an
 
 | While... | The shelter |
 |---|---|
-| the **camera** is inside | weakens the screen look of the weather by its **amount** (the dark corners, the grey, the tint of the storm), plays its **audio profile** (a muffled world) and the **sound for the weather** that is on (the rain on the roof) |
+| the **camera** is inside | weakens the screen look of the weather by its **amount** (the dark corners, the gray, the tint of the storm), plays its **audio profile** (a muffled world) and the **sound for the weather** that is on (the rain on the roof) |
 | an **entity** is inside | stops the [exposed effects](/basic/world/weather#exposed-effects) of the weather for it (a burn, a Wet debuff), if the shelter says so |
 | nobody is inside | nothing: it only measures |
 
@@ -20,7 +20,7 @@ Select a shelter volume and the Unique Object panel shows its settings, with the
 
 | Where | Setting | What it does | Default |
 |---|---|---|---|
-| Strip | **Preset** | A menu of presets: choosing one **copies** its settings into this volume. The settings are the volume's own afterwards. **Save as preset...** keeps the settings of this volume as a preset of the project, **Update preset** puts the numbers into the preset it came from, **Delete preset** removes one of yours. *(modified)* shows when the numbers differ from the preset | none |
+| Strip | **Preset** | A menu of presets: choosing one **copies** its settings into this volume. The settings are the volume's own afterward. **Save as preset...** keeps the settings of this volume as a preset of the project, **Update preset** puts the numbers into the preset it came from, **Delete preset** removes one of yours. *(modified)* shows when the numbers differ from the preset | none |
 | Strip | **Keeps off** | How much of the screen look of the weather is kept off (0 to 1). A tent 0.6, a porch 0.8, a cabin or a cave 1 | 1 |
 | Strip | **Stops effects** | Do the exposed effects of the weather stop for whoever is inside? Off for a tent that keeps the rain off but not the cold | on |
 | Sound page | **Audio profile** | How the sound changes while the camera is inside (the muffle of the world outside, an echo): an [audio profile](/basic/world/audio-zones#the-audio-profile). Empty = it does not change | none |

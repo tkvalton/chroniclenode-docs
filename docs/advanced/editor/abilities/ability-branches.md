@@ -65,7 +65,7 @@ A copy after this one, with the same effects. A tier gets a threshold between th
 
 ### void move( ability: AbilityDefinition, index: int, by: int ) {#method-move}
 
-Changes places with a neighbour. A tier takes its effects along: the thresholds are the levels of the charge, and stay in their order
+Changes places with a neighbor. A tier takes its effects along: the thresholds are the levels of the charge, and stay in their order
 
 ### Array lists( ability: AbilityDefinition ) {#method-lists}
 
@@ -89,7 +89,7 @@ A copy of a step after it, with an id of its own and the same effects. Returns t
 
 ### bool can_move_flow_step( ability: ActiveAbilityDefinition, index: int, by: int ) {#method-can-move-flow-step}
 
-Is there a neighbour to change places with (in the same list: a step does not leave or enter a Repeat)?
+Is there a neighbor to change places with (in the same list: a step does not leave or enter a Repeat)?
 
 ### int move_flow_step( ability: ActiveAbilityDefinition, index: int, by: int ) {#method-move-flow-step}
 

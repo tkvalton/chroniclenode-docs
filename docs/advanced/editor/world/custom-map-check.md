@@ -4,7 +4,7 @@
 
 **Inherits:** [VBoxContainer](https://docs.godotengine.org/en/stable/classes/class_vboxcontainer.html)
 
-The check of a map you drew yourself, in the Worlds editor (Map Preview &gt; Check my maps over the minimap): your picture over the minimap of the world (its tiles put together: the real ground, to scale) at half opacity, so you see at once whether it lines up. The minimap is the guide: every map is a window on the same coordinates (the world's x and z in metres), so a drawing made over the reference sheet fits by itself. When it is a little off, **Move** (metres east and south) and **Scale** (round its middle) nudge the area it covers; **Save** writes it to the world (WorldData.map_rect for the world's picture with Map Is Custom ticked, ZoneMapEntry.rect for a zone picture with Is custom ticked). See docs: World &gt; World map.
+The check of a map you drew yourself, in the Worlds editor (Map Preview &gt; Check my maps over the minimap): your picture over the minimap of the world (its tiles put together: the real ground, to scale) at half opacity, so you see at once whether it lines up. The minimap is the guide: every map is a window on the same coordinates (the world's x and z in meters), so a drawing made over the reference sheet fits by itself. When it is a little off, **Move** (meters east and south) and **Scale** (round its middle) nudge the area it covers; **Save** writes it to the world (WorldData.map_rect for the world's picture with Map Is Custom ticked, ZoneMapEntry.rect for a zone picture with Is custom ticked). See docs: World &gt; World map.
 
 ## Variables
 
@@ -112,7 +112,7 @@ The picture being checked (an index of `pictures`, -1 = none) and the area it co
 
 ### Rect2 nudge( rect: Rect2, offset: Vector2, scale: float ) {#method-nudge}
 
-The area nudged: moved by `offset` (metres, x east and z south) and scaled by `scale` round its middle
+The area nudged: moved by `offset` (meters, x east and z south) and scaled by `scale` round its middle
 
 ### Array[Dictionary] custom_pictures( world_data: WorldData ) {#method-custom-pictures}
 

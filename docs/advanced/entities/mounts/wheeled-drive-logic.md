@@ -73,7 +73,7 @@ It ran into a wall or someone at this speed (units per second): a place for a so
 
 ### landed( speed: float ) {#signal-landed}
 
-It came down after being in the air, at this speed downwards
+It came down after being in the air, at this speed downward
 
 ## Constants
 
@@ -84,7 +84,7 @@ It came down after being in the air, at this speed downwards
 - `float` **BODY_HEIGHT** = `0.8` - How high the bodywork is that meets walls
 - `float` **CLEARANCE** = `0.25` - The bodywork is this far above the highest step it climbs, so its nose goes over the bumps its wheels are still to meet
 - `float` **TAKE_OFF** = `1.2` - Going up this much faster than the ground after the edge of a ramp does, it flies off it; less stays on the ground
-- `float` **MOST_TAKE_OFF** = `5.0` - It leaves the ground no faster than this upwards, however steep the ramp
+- `float` **MOST_TAKE_OFF** = `5.0` - It leaves the ground no faster than this upward, however steep the ramp
 - `float` **GRAVITY** = `9.8`
 
 ## Property descriptions
@@ -233,7 +233,7 @@ A save keeps how fast it falls or rises; a logic adds what it has (call super an
 
 ### float get_speed() {#method-get-speed}
 
-The speed it has now along the way it points (units per second, negative backwards)
+The speed it has now along the way it points (units per second, negative backward)
 
 ### float get_slip() {#method-get-slip}
 

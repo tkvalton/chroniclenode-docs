@@ -113,5 +113,5 @@ The growth profile that closes the chain of every NPC (a GrowthProfile id, 0 = n
 
 ### GameplayConfig.CapacityRule level_up_capacity_rule() {#method-level-up-capacity-rule}
 
-What happens to a pool whose maximum grows because the entity levelled up
+What happens to a pool whose maximum grows because the entity leveled up
 

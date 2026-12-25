@@ -30,7 +30,7 @@ Environment configuration to apply
 
 ### float blend_seconds = 0.0 {#prop-blend-seconds}
 
-Seconds the environment takes to change into it (0 = at once). Fog, ambient light, the sun's light, the colour grade, the camera and the wind slide from one environment to the other; switches change at the halfway point
+Seconds the environment takes to change into it (0 = at once). Fog, ambient light, the sun's light, the color grade, the camera and the wind slide from one environment to the other; switches change at the halfway point
 
 ### float hold_seconds = 0.0 {#prop-hold-seconds}
 

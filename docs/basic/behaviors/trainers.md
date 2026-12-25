@@ -14,7 +14,7 @@ Every lesson has the same parts: **what it teaches**, **a price**, and **who can
 
 | Teaches | What the player gets | The lesson sells |
 |---|---|---|
-| **An ability** | The ability, saved with the character | The ability once. Known afterwards |
+| **An ability** | The ability, saved with the character | The ability once. Known afterward |
 | **A rank of an ability** | One more [rank](/basic/abilities-and-effects/ability-ranks) | The **next** rank, up to the highest rank the trainer teaches. Needs the ability first |
 | **Levels of a proficiency** | Levels in a [proficiency](/basic/entity-stats/proficiencies) | The next levels (*Levels in one purchase* of them), up to the cap of the tier |
 | **A profession** | A [craft school](/basic/items/craft-schools) that is not known from the start | The profession once |
@@ -52,7 +52,7 @@ Every lesson has the same parts: **what it teaches**, **a price**, and **who can
 | Field | What it does | Default |
 |---|---|---|
 | **Requirements** | [Requirements](/basic/shared-systems/requirements) the character must meet: a level, a quest, a faction standing, "knows Fireball", "Blacksmithing 150" | none |
-| **Hide until the requirements are met** | Off: the lesson is listed, greyed, with the reason of the first requirement that is not met. On: it is not listed at all | off |
+| **Hide until the requirements are met** | Off: the lesson is listed, grayed, with the reason of the first requirement that is not met. On: it is not listed at all | off |
 
 A lesson also has requirements of its own that you do not set: a **tier** needs the tier before it and its level full (and the requirements of the tier itself); a **specialization** needs its tier and the requirements of the specialization; a **rank** or **levels of a profession** need the ability or the profession first. They show the same way.
 
@@ -61,7 +61,7 @@ A lesson also has requirements of its own that you do not set: a **tier** needs 
 | State | What the list shows |
 |---|---|
 | **Available** | The name, the price and a **Learn** button. A price the player cannot pay is red and the button is off; the reason is in its tooltip ("Not enough Gold") |
-| **Locked** | Greyed, with the reason ("Learn Fireball first", "Needs a higher tier", "Reach level 75 first (you are level 60)"). The price is shown |
+| **Locked** | Grayed, with the reason ("Learn Fireball first", "Needs a higher tier", "Reach level 75 first (you are level 60)"). The price is shown |
 | **Known** | "Known": the character has everything this lesson teaches |
 | **Hidden** | Not listed (when you ticked *Hide until the requirements are met*) |
 

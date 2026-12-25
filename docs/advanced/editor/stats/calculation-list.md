@@ -25,6 +25,7 @@ Displays all CalculationModifierStatEffects affecting a calculation type Provide
 | | |
 |---|---|
 | `void` | [collect_effects](#method-collect-effects)() |
+| `String` | [get_calculation_display_name](#method-get-calculation-display-name)() |
 | `void` | [refresh](#method-refresh)() |
 | `int` | [get_effect_count](#method-get-effect-count)() |
 | `Dictionary` | [get_selected_entry](#method-get-selected-entry)() |
@@ -108,6 +109,10 @@ Filter state
 ### void collect_effects() {#method-collect-effects}
 
 Collect all effects from database for this calculation type
+
+### String get_calculation_display_name() {#method-get-calculation-display-name}
+
+What this list is of, in words (the title of its tab)
 
 ### void refresh() {#method-refresh}
 

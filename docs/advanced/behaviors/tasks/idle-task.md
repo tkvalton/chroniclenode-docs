@@ -68,7 +68,7 @@ On: it walks to the place first. Off: it stands still where it is
 
 ### float position_threshold = 0.5 {#prop-position-threshold}
 
-This near to the place, in metres, it has arrived
+This near to the place, in meters, it has arrived
 
 *Facing*
 

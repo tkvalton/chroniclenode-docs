@@ -21,11 +21,11 @@ Everything the party meets in a world is placed in the scene and stored as a **u
 | [Shelters](/basic/world/shelter) | A cabin, a cave or a tent keeps the weather off the screen and its effects off the party, and sounds like a roof in the rain |
 | [Sound layers](/basic/world/sound-layers) | The zone, the weather, a shelter and an event each play music and ambient sound over the album of the world |
 | [Ground weather](/basic/world/ground-weather) | The ground gets wet and snowy with the weather, takes time to dry, can be sheltered by a zone, and can be tinted as a season |
-| [Terrain streaming](/basic/world/terrain-streaming) | A world of many kilometres: only the tiles round the party are in memory |
+| [Terrain streaming](/basic/world/terrain-streaming) | A world of many kilometers: only the tiles round the party are in memory |
 | [Other terrain plugins](/basic/world/terrain-plugins) | Terrain3D, HTerrain, TerraBrush or a voxel terrain: what the toolkit reads from each, and what needs the terrain of the toolkit |
 | [Terrain](/basic/world/terrain) | The ground: make the terrain of a map, add tiles, save, and check it. With [Sculpting](/basic/world/terrain-sculpting) and [Painting](/basic/world/terrain-painting) for the brushes, and [Terrain Textures](/basic/assets/terrain-textures) for the library |
 | [Movement volumes](/basic/world/movement-volumes) | Water to swim in, a room with no gravity, a pool of lava: spaces that change how whoever is in them moves, with breath and a look for the camera |
-| [Camera effects](/basic/world/camera-effects) | How the screen looks (tint, vignette, blur, grey) and the shake of the camera, from effects, events and water; what the player can turn down |
+| [Camera effects](/basic/world/camera-effects) | How the screen looks (tint, vignette, blur, gray) and the shake of the camera, from effects, events and water; what the player can turn down |
 | [Audio zones](/basic/world/audio-zones) | Caves, houses and tunnels that change how the world sounds while the camera is inside: muffle, echo and volume for each audio channel |
 | [Encounters](/basic/world/encounters) | A group of NPCs that fights as one, with formations and reactions |
 

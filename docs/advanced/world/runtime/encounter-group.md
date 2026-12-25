@@ -227,7 +227,7 @@ Sets the active state of the encounter and all its entities
 
 ### bool stays_out( entity: Entity ) {#method-stays-out}
 
-A member farther from the centre of the group than the auto-join radius (0 = no limit) is not pulled into the fight by the others
+A member farther from the center of the group than the auto-join radius (0 = no limit) is not pulled into the fight by the others
 
 ### void respawn_group() {#method-respawn-group}
 

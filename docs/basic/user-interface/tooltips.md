@@ -91,7 +91,7 @@ A tooltip is a `MarginContainer` drawn above the rest of the interface, kept at 
 |---|---|---|
 | **Placement** | **Mouse**: next to the mouse pointer, with its bottom right corner on it. **Fixed**: at a place of the screen of your choice, whatever the mouse does | Mouse |
 | **Fixed corner** | For a fixed tooltip: the corner of the screen it is placed from (top left, top right, bottom left, bottom right, center). The same corner of the tooltip is put on that point, so it grows away from the corner | Bottom right |
-| **Fixed offset** | For a fixed tooltip: the distance from that corner in pixels, towards the inside of the screen. From the center: right and down | 16, 16 |
+| **Fixed offset** | For a fixed tooltip: the distance from that corner in pixels, toward the inside of the screen. From the center: right and down | 16, 16 |
 
 For example, to show the item tooltip in a box in the top right corner of the screen like a character sheet: open `tooltip_item_template.tscn`, set *Placement* to *Fixed*, *Fixed corner* to *Top right* and *Fixed offset* to `20, 80`. Each tooltip can differ: the item tooltip fixed, the ability tooltip on the mouse.
 

@@ -4,7 +4,7 @@
 
 **Inherits:** `ConfirmationDialog`
 
-The dialog that chooses a zone, like the dialogs that choose a track, an animation or a sound effect: a search box and the zones of the world as a tree (a sub-zone under its zone, each with the colour of the zone), a double click or OK chooses. The caller gives it the rows of the zones it offers (ZoneLookup.get_tree_list), the zone that is chosen now and the name of the "no zone" choice (empty = there is none). Used by the Zones section of the Worlds editor (the default zone of the world, the zone a zone is a part of) through ZonePickerButton.
+The dialog that chooses a zone, like the dialogs that choose a track, an animation or a sound effect: a search box and the zones of the world as a tree (a sub-zone under its zone, each with the color of the zone), a double click or OK chooses. The caller gives it the rows of the zones it offers (ZoneLookup.get_tree_list), the zone that is chosen now and the name of the "no zone" choice (empty = there is none). Used by the Zones section of the Worlds editor (the default zone of the world, the zone a zone is a part of) through ZonePickerButton.
 
 ## Methods
 

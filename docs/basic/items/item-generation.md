@@ -21,7 +21,7 @@ You choose how much to randomize. A game with hand-made gear never touches this 
 4. The **affixes** are picked: as many prefixes, suffixes, silent affixes and effect affixes as the quality says, from the pool of the item, by weight, never two of one exclusive group.
 5. The **effects** the affixes bring are paid (each has a fixed price). What is left is shared between the **stat bonuses**: each gets a share, a slice of the budget, and its points are the slice divided by the cost of the stat.
 6. The item gets its **name** (Heavy Great Axe of the Monkey), extra **sockets** if its quality gives some, and any [custom rule](/basic/equipment-definitions/quality#custom-rules) of the quality runs.
-7. What was rolled is **saved on the item**. It never changes afterwards: changing a formula, a quality or an affix later does not alter an item that already dropped.
+7. What was rolled is **saved on the item**. It never changes afterward: changing a formula, a quality or an affix later does not alter an item that already dropped.
 
 ## The budget
 

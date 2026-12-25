@@ -33,7 +33,7 @@ How the [navigation of the terrain](/basic/world/terrain-navigation) is baked (*
 |---|---|
 | **Navigation cell size** | How fine the mesh is: 0.5 m (the default, about five times faster to bake) or 0.25 m (follows narrow gaps more exactly). Changing it makes the baked navigation out of date |
 | **Navigation max slope** | The steepest ground an entity walks, in degrees (default 45). Steeper ground has no navigation |
-| **Navigation max climb** | The highest step an entity climbs without a ramp, in metres (default 0.5) |
+| **Navigation max climb** | The highest step an entity climbs without a ramp, in meters (default 0.5) |
 | **Navigation objects** | Which solid objects of the map the bake includes next to the ground: **Static colliders** (default: the `StaticBody3D` nodes on the World Terrain collision layer), **Meshes**, both, or **Nothing**. See [Buildings and other objects](/basic/world/terrain-navigation#buildings-and-other-objects) |
 | **Navigation objects group** | Only the nodes of this group and their children are used as objects (empty: every node of the map) |
 | **Navigation tiny, small, normal, large, huge** | Which entity [collision shape](/basic/world/terrain-navigation#entity-sizes) sizes get a mesh (all on by default). Shapes whose size rounds to the same agent share one mesh. Leave **Normal** on: the world's own questions about the ground use it |
@@ -61,7 +61,7 @@ An entry's own **View distance** overrides the default of its kind. The player's
 
 | Setting | What it does |
 |---|---|
-| **Max view distance** | The farthest the terrain is ever drawn, whatever the player asks (metres) |
+| **Max view distance** | The farthest the terrain is ever drawn, whatever the player asks (meters) |
 | **Weight maps 16 bit** | Keep the painting on the graphics card with 16 bits per value (a soft brush paints smoothly: needed while painting in the editor) or 8 (half the memory; a finished terrain can use it) |
 
 ## Terrain detail levels
@@ -73,12 +73,12 @@ What each level the player can pick means in your game, one row per level:
 | **Slots drawn** | How many of the textures of a chunk are drawn (the strongest first); never more than the slots stored |
 | **Detail reach** | Scales how far each level of ground detail reaches: below 1 coarser sooner (cheaper), above 1 sharper further away (more triangles) |
 | **Sharpness bias** | 0 full-size textures, 1 half size |
-| **Texture size** | The size the terrain textures are made at on this level: **Full**, **Half** or **Quarter** of the Library texture size (never below 256). Each step down takes a quarter of the video memory. It only shows close up: a level with a sharpness bias of 1 already draws the half size a few metres away. Defaults: **Low** and **Medium** half, **High** and **Ultra** full. A player who changes the terrain detail to a level of another size gets the textures made again (a short pause) |
+| **Texture size** | The size the terrain textures are made at on this level: **Full**, **Half** or **Quarter** of the Library texture size (never below 256). Each step down takes a quarter of the video memory. It only shows close up: a level with a sharpness bias of 1 already draws the half size a few meters away. Defaults: **Low** and **Medium** half, **High** and **Ultra** full. A player who changes the terrain detail to a level of another size gets the textures made again (a short pause) |
 | **Resident textures** | How many library textures stay on the graphics card at once |
 | **Detail distance (m)** | How far the ground keeps its full detail. The bump of the normal textures and all but the strongest 3 textures of a chunk **fade out smoothly** between 45 percent of this distance and the distance itself; beyond it the ground is drawn flat from the strongest textures. A bigger distance looks better (no visible edge near you) and costs more |
 | **Shadows** | Does the terrain cast shadows |
 | **Hex detiling slots** | How many of the textures of a chunk get hex tiling at this level, when the terrain asks for it (see [Detiling](/basic/assets/terrain-textures#detiling)). 0 = none: the second look only. Low 0, Medium 1, High 3, Ultra 4 |
-| **Anti-tiling** | Break up the visible repeats of the ground (see [Detiling](/basic/assets/terrain-textures#detiling)); off turns all detiling off at this level. Costs one more colour read per painted texture, far from the camera only. Off on **Low**, on from **Medium** up |
+| **Anti-tiling** | Break up the visible repeats of the ground (see [Detiling](/basic/assets/terrain-textures#detiling)); off turns all detiling off at this level. Costs one more color read per painted texture, far from the camera only. Off on **Low**, on from **Medium** up |
 | **Height blend, Parallax, ORM, Metallic, Emission, Subsurface** | Which [texture maps](/basic/assets/terrain-textures#texture-maps) this level uses. A map a level leaves out is not loaded on the graphics card at all (it saves the memory) and its effect is simply not drawn. The defaults: **Low** uses only emission; **Medium** adds height blending, ORM and metal; **High** and **Ultra** use everything |
 
 Under the table the editor shows what the settings cost: the memory of the textures kept on the graphics card for each level, and of the painting of one tile. **Low is the level the minimum hardware** (about a GTX 1060 or RX 580 class card at 1080p) **is designed for**; make sure it is playable on a machine like that.

@@ -4,7 +4,7 @@
 
 **Inherits:** [VBoxContainer](https://docs.godotengine.org/en/stable/classes/class_vboxcontainer.html)
 
-The Import profiles page of the Build Size tab: choose an Import profile (Safe, Balanced, Small or the project's own; ImportProfile), edit its rules per kind of sound and texture, and preview what it would change in the whole project, a folder or an album: each file with how it is imported now and after, its size now and the estimated size, and the totals of the ticked rows (after a preview the changes that save are ticked; one that makes the file bigger on disk is left for you to tick). *Apply ticked* rewrites their `.import` files (the uid stays) and reimports them; the old files are kept in the editor's project metadata, so *Restore* brings each one back exactly. WAVs a rule wants as Ogg Vorbis are only listed as recommendations (Godot cannot convert them). Terrain sources and streamed textures are left alone. The Optimise buttons of the Music Albums tab and of the FileSystem dock's folders open this page on their album or folder (open_scope).
+The Import profiles page of the Build Size tab: choose an Import profile (Safe, Balanced, Small or the project's own; ImportProfile), edit its rules per kind of sound and texture, and preview what it would change in the whole project, a folder or an album: each file with how it is imported now and after, its size now and the estimated size, and the totals of the ticked rows (after a preview the changes that save are ticked; one that makes the file bigger on disk is left for you to tick). *Apply ticked* rewrites their `.import` files (the uid stays) and reimports them; the old files are kept in the editor's project metadata, so *Restore* brings each one back exactly. WAVs a rule wants as Ogg Vorbis are only listed as recommendations (Godot cannot convert them). Terrain sources and streamed textures are left alone. The Optimize buttons of the Music Albums tab and of the FileSystem dock's folders open this page on their album or folder (open_scope).
 
 ## Description
 
@@ -103,7 +103,7 @@ The scope the controls say (or the files open_scope was given)
 
 ### void open_scope( scope: Dictionary, run_preview: bool = true ) {#method-open-scope}
 
-Shows the page on a folder (&#123;"folder": ...&#125;), an album (&#123;"album": a SoundAlbum or DynamicMusic&#125;) or the whole project (&#123;&#125;) and previews it when a profile is chosen; else it asks for one (the Optimise buttons; no profile is chosen for you)
+Shows the page on a folder (&#123;"folder": ...&#125;), an album (&#123;"album": a SoundAlbum or DynamicMusic&#125;) or the whole project (&#123;&#125;) and previews it when a profile is chosen; else it asks for one (the Optimize buttons; no profile is chosen for you)
 
 ### void preview( context: Dictionary = &#123;&#125; ) {#method-preview}
 

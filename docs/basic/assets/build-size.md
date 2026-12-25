@@ -97,10 +97,10 @@ If you would rather keep a kind of sound as WAV, set its *Ogg Vorbis from* to *n
 
 The **Show** filter picks changes, recommendations, unchanged files or the files a profile changed (to restore them); **Type** picks sounds or pictures.
 
-### Optimise buttons
+### Optimize buttons
 
-- **Audio > Music Albums**: the **Optimise...** button of an album opens the page on its tracks.
-- **FileSystem dock**: right-click a folder > **Optimise imports (Build Size)...** opens the page on that folder.
+- **Audio > Music Albums**: the **Optimize...** button of an album opens the page on its tracks.
+- **FileSystem dock**: right-click a folder > **Optimize imports (Build Size)...** opens the page on that folder.
 
 If you have not chosen a profile yet, the page asks for one and previews nothing; once you have, it previews at once. Either way nothing changes until you press **Apply ticked**.
 
@@ -115,7 +115,7 @@ It does **not** make the game smaller to download: a streamed texture is a file 
 | Stream | Keep normal |
 |---|---|
 | **Props and world assets** (houses, crates, rocks, ruins) | **Interface** textures, icons, fonts, cursors: they are 2D and always shown whole |
-| **Characters**: bodies, faces, hair, armour and weapons | **Sky** textures (a panorama, cloud pictures): the sky gives the streaming no feedback, so a streamed sky stays at its smallest level and looks blurry |
+| **Characters**: bodies, faces, hair, armor and weapons | **Sky** textures (a panorama, cloud pictures): the sky gives the streaming no feedback, so a streamed sky stays at its smallest level and looks blurry |
 | **Foliage**: trees, bushes, grass cards (the foliage shaders stream with no change) | **Terrain** textures: see below |
 | **VFX** textures of effects seen in the world | Small textures (256 pixels or less): there is nothing to save |
 
@@ -130,7 +130,7 @@ What the terrain sources **weigh in your project** is another matter: the terrai
 The last page of the Build Size tab.
 
 1. Press **Scan textures**. It lists **only the textures of in-game 3D objects**: what the skeletons and character meshes, the world assets and foliage, the equipment meshes, the terrain textures and the VFX use (it follows their scenes, materials and models). Interface textures, icons and the toolkit's own editor textures are never listed.
-2. Each row shows the **group** it came from, how it is **imported** (*VRAM compressed*, *lossless*, *Streamed* ...), its **size** in pixels and its imported size. Hover the file to see what uses it. Terrain rows are greyed out and say *cannot stream* (they can be ticked for the Fit buttons only).
+2. Each row shows the **group** it came from, how it is **imported** (*VRAM compressed*, *lossless*, *Streamed* ...), its **size** in pixels and its imported size. Hover the file to see what uses it. Terrain rows are grayed out and say *cannot stream* (they can be ticked for the Fit buttons only).
 3. Filter by **Group** or **Import**, tick the textures (or **Tick all shown**) and press **Switch ticked to streamed**. The import of each ticked texture is changed to *Texture2D Streamed* and it is reimported. Its uid stays, so every scene, material and record that uses it keeps it.
 4. **Restart the editor** when asked: a texture the editor has already loaded keeps its old type until then (the Output may show *Compressed texture file is corrupt* for it in the meantime).
 5. **Switch ticked back to normal** undoes it: the texture gets back the import settings it had before (they are remembered on your computer; if they are not known, it becomes *VRAM compressed* with mipmaps, what Godot gives a 3D texture).

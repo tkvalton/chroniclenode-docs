@@ -40,7 +40,7 @@ Comprehensive tooltip for all item types with vendor context support Now support
 
 ## Constants
 
-- `Color` **SWITCHED_OFF_COLOR** = `Color.RED` - The colour of the line of a worn item that is switched off (its wearer no longer meets its requirements)
+- `Color` **SWITCHED_OFF_COLOR** = `Color.RED` - The color of the line of a worn item that is switched off (its wearer no longer meets its requirements)
 
 ## Property descriptions
 

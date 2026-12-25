@@ -14,7 +14,7 @@ The tab is built like the other editors of the toolkit. On the left is **the lis
 
 ## How the clock behaves
 
-The game clock **keeps running between worlds**. Going through a door does not set the time back to the starting time; only a new game does. A world with its *own* time config moves the time of day to that config's starting time when you arrive (forwards: the game does not run time backwards, because [cooldowns](/basic/keywords#cooldown) and timed worlds count on it), and uses its day length and speed while you are there.
+The game clock **keeps running between worlds**. Going through a door does not set the time back to the starting time; only a new game does. A world with its *own* time config moves the time of day to that config's starting time when you arrive (forwards: the game does not run time backward, because [cooldowns](/basic/keywords#cooldown) and timed worlds count on it), and uses its day length and speed while you are there.
 
 A good project has the default set up for the normal world and a few extra time configs for the places that are different: a dream where time runs ten times faster, a dungeon where it stands still.
 

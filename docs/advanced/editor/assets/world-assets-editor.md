@@ -71,7 +71,7 @@ Shows a scene: the preview, its name, category and file, and the buttons
 
 ### String category_folder( category: String ) {#method-category-folder}
 
-The folder of a category of the asset folder ("trees" -&gt; .../world_assets/trees/; "Uncategorised" or all -&gt; the folder itself)
+The folder of a category of the asset folder ("trees" -&gt; .../world_assets/trees/; "Uncategorized" or all -&gt; the folder itself)
 
 ### String folder_name_of( text: String ) {#method-folder-name-of}
 

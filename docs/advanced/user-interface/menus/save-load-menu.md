@@ -96,7 +96,7 @@ The yes/no question of the menu (overwrite, delete): a ConfirmationDialog of the
 
 ### bool refresh_save_block( again: bool = false ) {#method-refresh-save-block}
 
-Greys out Save and says why while the hub refuses a save (GameHost.SystemHub.save_block_reason). Loading is not affected. Returns true when saving is refused. `again` writes the text again for the same reason (the window opens: the language may have changed)
+Grays out Save and says why while the hub refuses a save (GameHost.SystemHub.save_block_reason). Loading is not affected. Returns true when saving is refused. `again` writes the text again for the same reason (the window opens: the language may have changed)
 
 ### void open( can_save: bool ) {#method-open}
 

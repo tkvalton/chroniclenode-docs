@@ -56,7 +56,7 @@ Controls all visual aspects of the sky including colors, clouds, stars, and atmo
 
 ### SkyDriver driver {#prop-driver}
 
-What shows this sky: empty = the stylized sky of the toolkit (day, dusk and night colours, clouds, stars, sun and moon discs). Another driver shows a panorama picture for the day and one for the night, Godot's procedural sky, or your own sky shader (a script that extends SkyDriver). The colours of the day, dusk and night below are used by every driver. The hours the sky changes are the sun's: see the Sun config
+What shows this sky: empty = the stylized sky of the toolkit (day, dusk and night colors, clouds, stars, sun and moon discs). Another driver shows a panorama picture for the day and one for the night, Godot's procedural sky, or your own sky shader (a script that extends SkyDriver). The colors of the day, dusk and night below are used by every driver. The hours the sky changes are the sun's: see the Sun config
 
 *Background*
 

@@ -4,7 +4,7 @@
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-The settings of the message manager: the **channels** of the game (their names, colours, templates and flags) and how much it remembers. Edited on the Chat page of the Game Settings. A project without the file has the channels of the toolkit; a channel that is not in the file but is one of the toolkit channels (a later version added it) is added when the settings are loaded.
+The settings of the message manager: the **channels** of the game (their names, colors, templates and flags) and how much it remembers. Edited on the Chat page of the Game Settings. A project without the file has the channels of the toolkit; a channel that is not in the file but is one of the toolkit channels (a later version added it) is added when the settings are loaded.
 
 ## Properties
 
@@ -44,7 +44,7 @@ How many lines the manager remembers for each channel while the game runs (a vie
 
 ### Array[ChatChannel] default_channels() {#method-default-channels}
 
-The channels of the toolkit: id, name, colour, group, whether a line is also a fading message, whether it is kept in the save, and the template of a line
+The channels of the toolkit: id, name, color, group, whether a line is also a fading message, whether it is kept in the save, and the template of a line
 
 ### ChatConfig create_default() {#method-create-default}
 

@@ -18,7 +18,7 @@ Use a local event for something that belongs to one place. When a rule needs que
 
 ## The Local Events tab
 
-The tab sits in the bottom panel beside Behaviour and Unique Object and shows the rules of the world scene you have open (it is empty for a scene that is not a world). Choose a rule and it is chosen in the viewport too, with its wires.
+The tab sits in the bottom panel beside Behavior and Unique Object and shows the rules of the world scene you have open (it is empty for a scene that is not a world). Choose a rule and it is chosen in the viewport too, with its wires.
 
 | Button | What it does |
 |---|---|
@@ -86,7 +86,7 @@ Use them in the full **Event actions** list too ([Run Event](/advanced/events-an
 
 With a rule chosen (or **Show all wires**) the 3D view draws, from the rule's gold marker:
 
-| Colour | What it is |
+| Color | What it is |
 |---|---|
 | **Green**, with an arrow into the rule | A thing that sets the rule off |
 | **Blue** | A thing that the rule checks (If) |

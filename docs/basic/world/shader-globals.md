@@ -10,21 +10,21 @@ The plugin **adds all of them to your project** every time the editor starts (ne
 |---|---|---|---|
 | `terrain_wetness` | float | How wet the ground is: 0 dry, 1 soaked | The [ground weather](/basic/world/ground-weather) |
 | `terrain_snow` | float | How much cover (snow, sand, ash ...) lies on the ground: 0 none, 1 covered | The ground weather |
-| `terrain_cover_color` | vec4 | The cover of the ground: rgb = its colour, a = how rough it is (0 a mirror, 1 matte) | The ground weather (the [weather](/basic/world/weather)) |
+| `terrain_cover_color` | vec4 | The cover of the ground: rgb = its color, a = how rough it is (0 a mirror, 1 matte) | The ground weather (the [weather](/basic/world/weather)) |
 | `terrain_cover_stick` | float | How steep the ground can be for the cover to stick: 0 flat ground only (snow), 1 everywhere | The ground weather |
-| `terrain_wet_tint` | vec4 | rgb = the colour wet ground is multiplied with, a = how much of it shows on soaked ground | The ground weather |
-| `terrain_tint` | vec4 | rgb = the colour the ground is tinted with, a = how much of it shows | The ground weather (the tint of the [world config](/basic/world/worlds)) |
-| `world_wind` | vec4 | x, y = the direction the wind blows towards on the ground (x, z) as a unit vector, z = how strong (0 still, 1 a breeze, 2 a storm), w = how fast the gusts go | The wind (below) |
+| `terrain_wet_tint` | vec4 | rgb = the color wet ground is multiplied with, a = how much of it shows on soaked ground | The ground weather |
+| `terrain_tint` | vec4 | rgb = the color the ground is tinted with, a = how much of it shows | The ground weather (the tint of the [world config](/basic/world/worlds)) |
+| `world_wind` | vec4 | x, y = the direction the wind blows toward on the ground (x, z) as a unit vector, z = how strong (0 still, 1 a breeze, 2 a storm), w = how fast the gusts go | The wind (below) |
 | `world_time` | float | The hour of the day, 0 to 24 (12 for a sun that stays where it is) | The sky of the world (every game minute) |
 | `world_day_factor` | float | How much of the day it is: 0 at night, 1 in daylight, between at sunrise and sunset (the hours of the Sun config) | The sky of the world |
 | `world_cloud_cover` | float | How cloudy the sky is: 0 clear, 1 overcast (the cloud density of the sky shown) | The sky of the world |
 | `foliage_pushers` | sampler2D | 8 x 1 float texture: each texel (x, y, z, radius) of a body that pushes plants aside (radius 0 = nobody) | The bodies near the camera |
 | `weather_ground` | sampler2D | The height of the terrain around the rain: one float for each cell (very low where there is no ground), so the particles of the weather land on a terrain whatever draws it | [Weather](/basic/assets/vfx#the-terrain-has-its-own-picture) |
-| `weather_ground_rect` | vec4 | x, z = the corner of the ground picture in the world, z = its width in metres (0 = no terrain), w = how many cells a side | The same |
+| `weather_ground_rect` | vec4 | x, z = the corner of the ground picture in the world, z = its width in meters (0 = no terrain), w = how many cells a side | The same |
 | `weather_sky` | vec4 | What the weather does to the sky, for a sky shader of your own: x = how much darker (0 to 1), y = how much of the tint (0 to 1), z = how many more clouds (0 to 1) | [Weather](/basic/world/weather#the-sky-and-the-light) |
-| `weather_sky_tint` | vec4 | rgb = the colour the weather tints the sky with (shown by y of `weather_sky`) | The same |
+| `weather_sky_tint` | vec4 | rgb = the color the weather tints the sky with (shown by y of `weather_sky`) | The same |
 | `water_map` | sampler2D | The picture of the water for the wet shore and the caustics of the terrain | [Movement volumes](/basic/world/movement-volumes#the-shore-and-the-bed-wet-ground-and-caustics) with shore effects |
-| `water_map_rect` | vec4 | x, z = the corner of the water picture in the world, z = the size of a texel in metres, w = how far the shore reaches | The same |
+| `water_map_rect` | vec4 | x, z = the corner of the water picture in the world, z = the size of a texel in meters, w = how far the shore reaches | The same |
 
 ## Using one
 

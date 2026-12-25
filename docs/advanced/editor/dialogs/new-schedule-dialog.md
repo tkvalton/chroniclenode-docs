@@ -4,7 +4,7 @@
 
 **Inherits:** `ConfirmationDialog`
 
-The window that makes a new schedule: a name and a kind (ordered, priority, wander) with a line about each. The Behavior Scripts editor and the Behaviour tab of the 3D viewport both use it, so a schedule is made the same way in both. It gives the schedule (BehaviorEditing.new_schedule) to whoever listens to `schedule_created`.
+The window that makes a new schedule: a name and a kind (ordered, priority, wander) with a line about each. The Behavior Scripts editor and the Behavior tab of the 3D viewport both use it, so a schedule is made the same way in both. It gives the schedule (BehaviorEditing.new_schedule) to whoever listens to `schedule_created`.
 
 ## Methods
 

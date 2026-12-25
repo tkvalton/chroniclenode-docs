@@ -28,6 +28,7 @@ Put it in the world with the **Sound** entry of the Add Object palette and choos
 | | |
 |---|---|
 | `AmbientSound` | [make](#method-make)( `parent: Node, audio: AudioStream, world_position: Vector3, p_name: String = "", p_loop: bool = true` ) *static* |
+| `bool` | [is_fading_out](#method-is-fading-out)() |
 | `void` | [fade_out_and_free](#method-fade-out-and-free)( `seconds: float` ) |
 | `float` | [next_delay](#method-next-delay)() |
 | `float` | [next_pitch_offset](#method-next-pitch-offset)() |
@@ -71,6 +72,10 @@ The name an event can stop the sound by (Stop Sound). Empty = it has none
 ### AmbientSound make( parent: Node, audio: AudioStream, world_position: Vector3, p_name: String = "", p_loop: bool = true ) {#method-make}
 
 Makes one: a node at a place, playing a stream (used by the Spawn Sound action). `parent` is the node it goes under; it keeps its place in the world
+
+### bool is_fading_out() {#method-is-fading-out}
+
+Is it on its way out (stopped)?
 
 ### void fade_out_and_free( seconds: float ) {#method-fade-out-and-free}
 

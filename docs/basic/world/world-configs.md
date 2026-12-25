@@ -6,8 +6,8 @@ A **world config** sets how a world *looks* and how its *clock* runs. There are 
 |---|---|---|
 | **World > Time** | [Time](/basic/world/time-config) | How long a game day lasts, how fast time runs, what time it is at the start |
 | **World > Sun** | [Sun](/basic/world/sun-config) | The **path** of the sun: where it stands and when it rises and sets, one per world |
-| **World > Sky** | [Sky](/basic/world/sky-config) | The sky shader: colours of day, dusk and night, clouds, stars, the sun and moon discs |
-| **World > Environment** | [Environment](/basic/world/environment-config) | The **mood** of a place: how bright and what colour the sun is, tonemap, fog, ambient light, wind, glow, the camera and the colour grade |
+| **World > Sky** | [Sky](/basic/world/sky-config) | The sky shader: colors of day, dusk and night, clouds, stars, the sun and moon discs |
+| **World > Environment** | [Environment](/basic/world/environment-config) | The **mood** of a place: how bright and what color the sun is, tonemap, fog, ambient light, wind, glow, the camera and the color grade |
 | **World > Weather** | [Weather](/basic/world/weather) | What falls, the wind of the weather, what it does to the ground (wet, tinted, covered with snow, sand or ash) and how it darkens the sky, thickens the fog and dims the sun |
 
 ## The tabs
@@ -28,17 +28,17 @@ A bar opens at the top of the viewport:
 |---|---|
 | **Look at** | Shown when the world has zones: **The world**, or one of its [zones](/basic/world/zones#a-look-for-each-zone). A zone shows the sky and environment it has (its own, or the ones it takes from the zone above and the world). The sun path is always the world's |
 | **Sun**, **Sky**, **Env** | Which config to look at. The first one shown is the world's own (its override, else the default), marked *(world)* in the list. Choose another to try it |
-| **Time** | The hour of the day: the sun, the sky colours, the stars and the light follow it. **Play** lets the day go by (the speed is in hours of the game per second) |
+| **Time** | The hour of the day: the sun, the sky colors, the stars and the light follow it. **Play** lets the day go by (the speed is in hours of the game per second) |
 | **Default video settings** | Shows it with the video settings of the project (the defaults you set in Game Settings): reflections, ambient occlusion, indirect light, glow, volumetric fog quality, brightness, contrast and saturation. Off: none of those |
 | **Use for this world** | Makes the shown Sun, Sky and Environment the configs of this world (a config that is the default is stored as *no override*) and saves the world. With a zone chosen in **Look at** it reads **Use for this zone** and gives the zone the shown Sky and Environment (one that is the same as the zone would take anyway is stored as none) |
-| **Colour blindness** | Shows the world as a person with that kind of colour blindness sees it (normal vision, no red, no green, no blue), to check that things can be told apart. Only a view for you: the game uses the player's own setting |
+| **Color blindness** | Shows the world as a person with that kind of color blindness sees it (normal vision, no red, no green, no blue), to check that things can be told apart. Only a view for you: the game uses the player's own setting |
 | **World's own** | Goes back to the configs the world has now |
 | **World Configs** | Opens the editor of the configs. The preview **follows every change you make there** (each change is saved and the viewport shows it when you come back to it). **Refresh** only reads the lists again, for a config you just made |
 
 The shadow size setting is not part of the preview: the shadow atlas belongs to the editor's own viewports.
 
 ::: tip A sky you cannot see
-The **Fog** of a new Environment config has **Sky affect** at `0.2`, so the sky stays visible and the fog is mostly down by the horizon. At `1` fog fully hides the sky and it shows as one flat colour, whatever the hour. For a mist that lies low (in valleys, on the ground) use **Height** and **Height density**: everything under Height gets foggier the lower it is, at any distance. `0.02` is a light haze, `0.1` is thick. Height is a world height in metres, so it suits flat or gently rolling maps; it is off by default (Height density `0`).
+The **Fog** of a new Environment config has **Sky affect** at `0.2`, so the sky stays visible and the fog is mostly down by the horizon. At `1` fog fully hides the sky and it shows as one flat color, whatever the hour. For a mist that lies low (in valleys, on the ground) use **Height** and **Height density**: everything under Height gets foggier the lower it is, at any distance. `0.02` is a light haze, `0.1` is thick. Height is a world height in meters, so it suits flat or gently rolling maps; it is off by default (Height density `0`).
 :::
 
 ## Time
@@ -51,11 +51,11 @@ The path of the sun: the hours it rises and sets and the direction it crosses th
 
 ## Sky
 
-The sky shader and its driver: colours, clouds, stars, the sun and moon discs. See [Sky config](/basic/world/sky-config).
+The sky shader and its driver: colors, clouds, stars, the sun and moon discs. See [Sky config](/basic/world/sky-config).
 
 ## Environment
 
-The mood: tonemap, fog, ambient light, wind, the look of the sun, glow, the camera and the colour grade. See [Environment config](/basic/world/environment-config).
+The mood: tonemap, fog, ambient light, wind, the look of the sun, glow, the camera and the color grade. See [Environment config](/basic/world/environment-config).
 
 ## Changing a look over time
 
@@ -63,11 +63,11 @@ The **Set Environment Config** and **Set Sky Config** event actions have **Blend
 
 | What | How it changes |
 |---|---|
-| Numbers (fog density, brightness, exposure, glow amount, the colour grade numbers, wind), colours, directions | Slide from one to the other |
+| Numbers (fog density, brightness, exposure, glow amount, the color grade numbers, wind), colors, directions | Slide from one to the other |
 | Switches and lists of choices (fog on or off, the fog mode, the tonemapper) | Change at the **halfway point** |
 | The **sun** | A look with a sun going to a look with none (or the other way) **fades** the sun through zero instead of switching it: it dims out, then is gone |
-| The **LUT** of the colour grade | **Crossfades** between the two LUTs (or fades in from none) |
-| The **sky** | Colours, clouds and stars slide. A change between a sky shader and a flat background colour switches at the halfway point: to blend smoothly give both looks a sky with the colours you want |
+| The **LUT** of the color grade | **Crossfades** between the two LUTs (or fades in from none) |
+| The **sky** | Colors, clouds and stars slide. A change between a sky shader and a flat background color switches at the halfway point: to blend smoothly give both looks a sky with the colors you want |
 | The clock, the **path** of the sun, the music | Do not blend (a different path is a different world) |
 
 The change ends exactly on the config you chose.

@@ -99,5 +99,5 @@ Where a preset is used: one line per data file that refers to it ("Effect 112897
 
 ### ChanceStyle chance_style_from_legacy( values: Dictionary ) {#method-chance-style-from-legacy}
 
-The inline chance style with the same maths as the old luck settings: &#123;"rng_mode": 0 pure random, 1 pity timer, 2 streak breaker, 3 weighted streak, "pity_increase", "max_pity_chance" / "pity_max_chance", "max_failures" / "streak_max_failures"&#125;. Pure random gives null (the default, Independent)
+The inline chance style with the same math as the old luck settings: &#123;"rng_mode": 0 pure random, 1 pity timer, 2 streak breaker, 3 weighted streak, "pity_increase", "max_pity_chance" / "pity_max_chance", "max_failures" / "streak_max_failures"&#125;. Pure random gives null (the default, Independent)
 

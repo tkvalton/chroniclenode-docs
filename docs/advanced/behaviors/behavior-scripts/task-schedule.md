@@ -166,7 +166,7 @@ Currently executing task
 
 ### bool held = false {#var-held}
 
-True while the behaviour of the entity waits (a fight): the task is held, and one that should start waits for the end
+True while the behavior of the entity waits (a fight): the task is held, and one that should start waits for the end
 
 ### bool gives_way = false {#var-gives-way}
 
@@ -256,7 +256,7 @@ Get the current task being executed
 
 ### void reset_schedule() {#method-reset-schedule}
 
-Reset the schedule to its initial state. Nothing runs afterwards: the kinds of schedule start again themselves
+Reset the schedule to its initial state. Nothing runs afterward: the kinds of schedule start again themselves
 
 ### String get_debug_status() {#method-get-debug-status}
 

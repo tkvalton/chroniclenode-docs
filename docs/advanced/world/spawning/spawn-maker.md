@@ -24,10 +24,10 @@ Makes what a line of a spawn table says: an NPC or a group of them, an interacta
 
 ## Constants
 
-- `float` **GROUP_RADIUS** = `1.5` - How far (metres) from the place the members of a group stand.
+- `float` **GROUP_RADIUS** = `1.5` - How far (meters) from the place the members of a group stand.
 - `float` **GROUP_APART** = `0.85` - How far apart the middles of two members of a group are at least: two bodies of the usual radius of 0.4 m, and a little
-- `float` **SPOT_RADIUS** = `0.3` - How much room a thing that is spawned needs (metres, measured a metre above the ground)
-- `float` **SPOT_LIFT** = `0.05` - How far above the ground a spot is (metres): the feet of a character start just over it
+- `float` **SPOT_RADIUS** = `0.3` - How much room a thing that is spawned needs (meters, measured a meter above the ground)
+- `float` **SPOT_LIFT** = `0.05` - How far above the ground a spot is (meters): the feet of a character start just over it
 - `int` **SPOT_TRIES** = `12` - How often something that picks a random spot looks for another one when the first is in a wall or has no ground
 
 ## Method descriptions

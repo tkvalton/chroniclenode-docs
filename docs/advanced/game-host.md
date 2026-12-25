@@ -8,7 +8,7 @@ It does three jobs:
 2. It **starts the game**: it asks the [`TransitionManager`](/advanced/managers/game-host/transition-manager) to go to the main menu (or straight into a world, for the editor's "play this world").
 3. It **owns the pause key**.
 
-Everything that changes the *state* of the game afterwards is the job of `TransitionManager`, which is a `RefCounted`, not a node.
+Everything that changes the *state* of the game afterward is the job of `TransitionManager`, which is a `RefCounted`, not a node.
 
 ```text
 GameHost ──creates──► SystemHub   (the managers, three flags, the signals)

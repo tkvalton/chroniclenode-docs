@@ -35,14 +35,14 @@ That is all. The Volumes palette lists **Slow Zone**. Place it, and the Unique O
 | `_on_entity_exited(entity)` | An entity went out, or was removed from the world while inside |
 | `entities_inside` | The entities in the volume now |
 | `contains_point(point)`, `is_camera_inside()`, `get_surface_y()` | Where a point, the camera or the surface is, for a box, sphere, cylinder or capsule shape |
-| `debug_color` | The colour of the shape in the editor (it is in the *Editor* page) |
+| `debug_color` | The color of the shape in the editor (it is in the *Editor* page) |
 
 The base class does **nothing in the editor** with these hooks: they run in the game only.
 
 ## What the editor gives
 
 - **The palette.** Every script of `res://src/volumes/` (and the folders in it) that extends `SpaceVolume` is an entry of the Volumes palette. A script that does not extend it is left out, and so is a spawner (it has a record of its own).
-- **The panel.** The exports of the script are in the [Unique Object panel](/basic/world/unique-object-tool): a number, a switch, a colour, a list of ids and the other usual types get their inputs, grouped by `@export_group`, and the comment above an export is its tooltip. Several volumes of one script selected together are set together. Each change is one step of Undo.
+- **The panel.** The exports of the script are in the [Unique Object panel](/basic/world/unique-object-tool): a number, a switch, a color, a list of ids and the other usual types get their inputs, grouped by `@export_group`, and the comment above an export is its tooltip. Several volumes of one script selected together are set together. Each change is one step of Undo.
 - **Selecting and resizing.** A click in the viewport selects the volume, and the handles on it resize its shape.
 - **Presets of the whole volume.** *Save selected as preset...* in the palette keeps it with its shape.
 

@@ -82,7 +82,7 @@ Get total number of completed cycles
 
 ### void reset_schedule() {#method-reset-schedule}
 
-Starts the schedule again from its first task (while the behaviour waits: when it goes on)
+Starts the schedule again from its first task (while the behavior waits: when it goes on)
 
 ### void restart_schedule() {#method-restart-schedule}
 

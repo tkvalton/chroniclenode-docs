@@ -22,7 +22,7 @@ The skeletons of creatures and characters are in the [Skeletons](/basic/entity-a
 
 A marker is a `Marker3D` on the scene, named by the scene's **Body Mark**, **Top Mark** and **Nameplate Marker** settings. If a setting is empty, the game looks for a marker by name (`ChestMarker`, `OverheadMarker`, `NameplateMarker`). A marker the scene lacks says **missing**; **Add missing points** makes it (Chest in the middle of the object, Overhead and Nameplate above it), sets the setting to it and saves the scene.
 
-Pick a marker in the list or click its dot in the view, then **hold an arrow** of the move gizmo and drag to move it along that axis (Ctrl: steps of a centimetre). **Position** and **Turn** type it in; **Reset** puts it back where it starts. **Effect** plays a loop effect on it to judge it. Every change is saved into the scene at once. The tool works the same as in [Skeletons](/basic/entity-assets/skeletons#the-points-tool), without bones.
+Pick a marker in the list or click its dot in the view, then **hold an arrow** of the move gizmo and drag to move it along that axis (Ctrl: steps of a centimeter). **Position** and **Turn** type it in; **Reset** puts it back where it starts. **Effect** plays a loop effect on it to judge it. Every change is saved into the scene at once. The tool works the same as in [Skeletons](/basic/entity-assets/skeletons#the-points-tool), without bones.
 
 ## Create Interactable
 

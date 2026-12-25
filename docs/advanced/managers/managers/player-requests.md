@@ -230,7 +230,7 @@ The slot of a bag of the party that holds the item, or null
 
 ### String respawn( player: Entity, member: Entity = null ) {#method-respawn}
 
-The player takes the respawn offered to a member who fell: themselves, or a companion they lead. Only a respawn the party offered (PartyManager: the death behaviour and the co-op death rule decide), at the point it chose. "" = they are back
+The player takes the respawn offered to a member who fell: themselves, or a companion they lead. Only a respawn the party offered (PartyManager: the death behavior and the co-op death rule decide), at the point it chose. "" = they are back
 
 ### Dictionary buy( player: Entity, vendor: VendorInventoryComponent, item_id: int, quantity: int ) {#method-buy}
 

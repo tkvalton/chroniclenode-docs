@@ -148,7 +148,7 @@ Trigger when timer expires
 
 ### bool trigger_on_cancelled = false {#prop-trigger-on-cancelled}
 
-Manual detonation when effect cancelled
+Manual detonation when effect canceled
 
 ### bool also_trigger_on_collision_timer = false {#prop-also-trigger-on-collision-timer}
 

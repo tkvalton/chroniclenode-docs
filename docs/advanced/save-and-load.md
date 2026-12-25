@@ -75,7 +75,7 @@ A storage is given and gives back plain JSON data. Write whole numbers as whole 
 
 Each entry of `persistent_worlds` is what `_build_world_save_data` made: the id, the `exit_timestamp` (for a timed reset) and the **objects** of [`ObjectRegistry.to_save_data`](/advanced/world/runtime/object-registry):
 
-- `placed_entities`: for each NPC placed in the scene, its unique id and its state ([`NPC.to_save_data`](/advanced/entities/runtime/npc) on top of [`Entity.to_save_data`](/advanced/entities/runtime/entity): position and rotation, the stats and pools, the effects, the abilities, the movement and action states, the equipment and inventory (which holds the loot), its target, its threat table, its conversation or vendor state, and whether it is dead or counting down to a respawn). Also what an event changed: whether it is shown (`active`; one an event hid stays hidden), the interaction an event gave (`event_interaction`) and the behaviour and combat scripts an event gave (`event_behavior_script_id`, `event_combat_script_id` in its state component; it keeps them when it is switched off and on);
+- `placed_entities`: for each NPC placed in the scene, its unique id and its state ([`NPC.to_save_data`](/advanced/entities/runtime/npc) on top of [`Entity.to_save_data`](/advanced/entities/runtime/entity): position and rotation, the stats and pools, the effects, the abilities, the movement and action states, the equipment and inventory (which holds the loot), its target, its threat table, its conversation or vendor state, and whether it is dead or counting down to a respawn). Also what an event changed: whether it is shown (`active`; one an event hid stays hidden), the interaction an event gave (`event_interaction`) and the behavior and combat scripts an event gave (`event_behavior_script_id`, `event_combat_script_id` in its state component; it keeps them when it is switched off and on);
 - `dynamic_entities`: NPCs that were spawned while playing, with the id of their definition (they are made again on load);
 - `placed_interactables`, `dynamic_interactables`: the same for objects (open or closed, locked, health, the contents of a container, an interaction an event gave);
 - `spawners`: for each slot its state, the time it still waits, what it made (`plan`) and what became of each one (`members`: an NPC with its health, place and loot, alive or dead; an object with its contents; `{"gone": true}` for a body that was removed or an item that was taken). A slot that waits keeps the bodies that still lie there (`remains`). On a load the spawner makes the same things again at once and puts each saved state on them, without `spawned` (it is not a new spawn, so the spawner's events do not fire);
@@ -139,7 +139,7 @@ The *Saving* tab of the Gameplay Config decides what the player may save, when t
 
 | Setting | What it does |
 |---|---|
-| `allow_manual_save` | Off: the player cannot save from the menu (Save is grey); only the autosaves keep the game |
+| `allow_manual_save` | Off: the player cannot save from the menu (Save is gray); only the autosaves keep the game |
 | `allow_save_during_combat` | Off (the default): no save the player asks for during a fight, also when the menu stops time. An autosave in a fight waits until the fight ends |
 | `max_save_slots` | How many saves of their own the player can keep for each character (0 = no limit). Saving over one is always allowed; autosaves and the quick save do not count |
 | `save_directory` | The folder the saves go in (a `user://` path; empty = `user://saves`): `SaveLoadUtil.save_folder()` |
@@ -153,7 +153,7 @@ The *Saving* tab of the Gameplay Config decides what the player may save, when t
 | `save_checked` | The files carry a check value, and a save changed outside the game is refused (off) |
 | `save_check_key` | The secret text of the check value (empty: one made from the project's name) |
 
-`SystemHub.save_game(name)` is a save the player asks for: the rules that always count (a load or a map change under way, the whole party dead) and the rules above can refuse it (`player_save_block_reason`). `save_block_reason()` adds the pause style of the menu; the save menu greys out Save and shows it. Code that must save whatever the rules calls `SaveLoadUtil.save_game(system_hub, name)`.
+`SystemHub.save_game(name)` is a save the player asks for: the rules that always count (a load or a map change under way, the whole party dead) and the rules above can refuse it (`player_save_block_reason`). `save_block_reason()` adds the pause style of the menu; the save menu grays out Save and shows it. Code that must save whatever the rules calls `SaveLoadUtil.save_game(system_hub, name)`.
 
 ### Autosaves
 

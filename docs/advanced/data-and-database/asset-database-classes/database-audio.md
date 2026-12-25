@@ -8,7 +8,7 @@ The audio library of the project, read from the folders under `res://src/data/au
 
 ## Description
 
-SFX_CATEGORIES lists the categories (music, ambience, UI, voices, voicelines, footsteps, casting, impact, loops, environmental, interactables ...) with their folder, how the folder is organised and the file types. The folders are scanned once on first use. The albums (collections of tracks) are not here: they are the Music Albums of the project (SoundAlbum, Audio &gt; Music Albums).
+SFX_CATEGORIES lists the categories (music, ambience, UI, voices, voicelines, footsteps, casting, impact, loops, environmental, interactables ...) with their folder, how the folder is organized and the file types. The folders are scanned once on first use. The albums (collections of tracks) are not here: they are the Music Albums of the project (SoundAlbum, Audio &gt; Music Albums).
 
 ## Methods
 

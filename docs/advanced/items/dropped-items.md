@@ -53,7 +53,7 @@ Copy `dropped_item.tscn`, change the nodes (a different label font, a ring on th
 | **Walk over** | The pickup area. Only a `Player` that `is_current_player` takes the item; the check runs when someone enters, when the delay ends, and every physics frame while someone stands there |
 | **Interact key** | The interaction area of the player already includes layer 8. `DroppedItem` answers what the player asks of an interact target (`is_interactable()`, `process_interaction`, `show_interact_prompt`, `set_current_target_on/off`) and `Player._is_valid_interact_target` accepts it. `is_interactable()` is only the *setting* (not the delay), because the list of nearby targets of the player is built when a body enters |
 | **Mouse over** | `DroppedItemTargeting` casts a ray from the pointer on layers 1 and 8 twenty times a second; the item hit within *Mouse range* is hovered (`set_hover`: label and outline). A left click that the interface did not use picks it up. A pointer over a [`PanelUI`](/advanced/user-interface/panels/panel-ui) or a [`HUDUIElement`](/advanced/user-interface/hud/hudui-element) counts as not over the world |
-| **Look at** | The same ray from the centre of the screen, when the mouse is captured; the interact key picks it up |
+| **Look at** | The same ray from the center of the screen, when the mouse is captured; the interact key picks it up |
 
 `try_pickup(taker, warn)` is the one door: it checks the delay, asks the bag, takes what fits, and (with `warn`) says "Your bag is full" through [`InstanceUtility.warn_player`](/advanced/managers/utilities/instance-utility). After a refusal the item waits 1.5 seconds (`RETRY_DELAY`) before it tries again, so a full bag does not warn every frame.
 

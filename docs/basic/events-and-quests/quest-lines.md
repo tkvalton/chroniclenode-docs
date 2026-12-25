@@ -1,6 +1,6 @@
 # Quest Lines
 
-A **quest line** is a story told in several quests: *The Missing Caravan* (find the tracks, follow them to the camp, free the prisoners), a [faction](/basic/behaviors/factions)'s chain of favours, a tutorial. **Events > Quest Lines** puts quests in order, in **steps**.
+A **quest line** is a story told in several quests: *The Missing Caravan* (find the tracks, follow them to the camp, free the prisoners), a [faction](/basic/behaviors/factions)'s chain of favors, a tutorial. **Events > Quest Lines** puts quests in order, in **steps**.
 
 ## Steps
 
@@ -39,7 +39,7 @@ When you create a quest while a step is open, the new quest goes into that step.
 | **A step** | **Add Quest**, **Rename Step** (its new number: the steps run in the order of their numbers), **Move Step Up**, **Move Step Down**, **Delete Step** |
 | **A quest of a step** | **Edit Quest** (opens it), **Duplicate Quest** (a new quest with its own id, in the same step), **Move Up in Step**, **Move Down in Step**, **Move to Different Step**, **Remove from Step** |
 
-An entry that cannot do anything, such as moving the first step up, is greyed out. Each change can be undone. A saved game remembers the quests of the step the player is in, so renaming or moving a step later does not move the player's place in the line, and a step already done is passed over.
+An entry that cannot do anything, such as moving the first step up, is grayed out. Each change can be undone. A saved game remembers the quests of the step the player is in, so renaming or moving a step later does not move the player's place in the line, and a step already done is passed over.
 
 ## Things to know
 

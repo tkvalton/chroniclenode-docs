@@ -104,8 +104,8 @@ A proficiency is a number the player owns, so the rest of the toolkit can ask fo
 | Action | Lasts | What it does |
 |---|---|---|
 | **Add levels** | Permanent | Adds whole levels to the trained level. A **negative** amount takes levels away |
-| **Add experience** | Permanent | Adds experience towards the next level. Levels follow when it is enough |
-| **Set level** | Permanent | Sets the trained level. The experience towards the next level starts again |
+| **Add experience** | Permanent | Adds experience toward the next level. Levels follow when it is enough |
+| **Set level** | Permanent | Sets the trained level. The experience toward the next level starts again |
 | **Boost levels** | While the effect lasts | Adds levels when the effect starts and takes them away when it ends. A **negative** amount is a curse |
 
 The level always stays between 0 and the highest level of the proficiency. Only players train proficiencies, so the effect does nothing to other targets.

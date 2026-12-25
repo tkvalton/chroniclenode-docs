@@ -4,7 +4,7 @@
 
 **Inherits:** [PanelUI](/advanced/user-interface/panels/panel-ui) < [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
 
-The list of lessons of a trainer: what each teaches, what it costs, a Learn button, grey with the reason when a requirement is not met, "Known" when the character has all of it. It is built in code, so a game can replace it by its own panel (the TrainerInteraction gives the offers: get_offers, learn).
+The list of lessons of a trainer: what each teaches, what it costs, a Learn button, gray with the reason when a requirement is not met, "Known" when the character has all of it. It is built in code, so a game can replace it by its own panel (the TrainerInteraction gives the offers: get_offers, learn).
 
 ## Variables
 

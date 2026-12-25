@@ -137,7 +137,7 @@ Play casting sound effect
 
 ### void on_input_released( strategy_instance: UseStrategyInstance, user: Entity, target: Variant ) {#method-on-input-released}
 
-The key was released: a drawn shot is loosed at the charge it has (released before `min_hold` it is cancelled and gives back what it cost)
+The key was released: a drawn shot is loosed at the charge it has (released before `min_hold` it is canceled and gives back what it cost)
 
 ### void cleanup_timing_resources( strategy_instance: UseStrategyInstance, user: Entity ) {#method-cleanup-timing-resources}
 

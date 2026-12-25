@@ -113,7 +113,7 @@ A rider sat down. Override for your own setup and call super *(from [Seat](/adva
 
 ### void aim_at( world_point: Vector3 ) {#method-aim-at}
 
-Aims at a point of the world (what an AI does). The turret turns towards it on the next frames
+Aims at a point of the world (what an AI does). The turret turns toward it on the next frames
 
 ### void aim_in_direction( direction: Vector3 ) {#method-aim-in-direction}
 

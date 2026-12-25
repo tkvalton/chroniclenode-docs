@@ -24,7 +24,7 @@ The corpse of a party member: when a member of the party dies a `corpse` marker 
 
 ### float reach_distance = 10.0 {#var-reach-distance}
 
-How close (metres) a member that is alive again must come to its corpse for the marker to go
+How close (meters) a member that is alive again must come to its corpse for the marker to go
 
 ## Method descriptions
 

@@ -9,7 +9,7 @@ A map of the whole toolkit: what lives where, how the game starts, how the big s
 | `res://addons/chroniclenode/` | The **toolkit**: the editor plugin and every reusable runtime system. It knows nothing about your game |
 | `res://src/data/` | Your **content**: the resources the editor makes (`.tres`), the asset folders, the configuration. The demo's content is here, so the project runs out of the box |
 
-A rule of thumb: *behaviour* belongs in the addon; *values, content and which preset is active* belong in `src/data/`. The engine is Godot 4.8 with the Forward Plus renderer.
+A rule of thumb: *behavior* belongs in the addon; *values, content and which preset is active* belong in `src/data/`. The engine is Godot 4.8 with the Forward Plus renderer.
 
 ## The addon
 
@@ -53,7 +53,7 @@ Content is `Resource` files. [`Database`](/advanced/data-and-database/database-c
 
 ## Entities and their components
 
-[`Entity`](/advanced/entities/runtime/entity) (`CharacterBody3D`) is the base of players, NPCs and pets. It is built from **components** reached through `entity.components`: abilities, effects, stats (with pools, status effects and immunities), inventory and equipment, rig (skeleton, meshes, animations), states (navigation, movement and action state machines), audio, threat, pets. Anything that changes behaviour shared by players and NPCs (facing, movement, states) has to be checked against both. See [Entities](/advanced/entities/) and [Entity Stats](/advanced/entity-stats/).
+[`Entity`](/advanced/entities/runtime/entity) (`CharacterBody3D`) is the base of players, NPCs and pets. It is built from **components** reached through `entity.components`: abilities, effects, stats (with pools, status effects and immunities), inventory and equipment, rig (skeleton, meshes, animations), states (navigation, movement and action state machines), audio, threat, pets. Anything that changes behavior shared by players and NPCs (facing, movement, states) has to be checked against both. See [Entities](/advanced/entities/) and [Entity Stats](/advanced/entity-stats/).
 
 ## What a hit goes through
 

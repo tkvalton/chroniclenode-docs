@@ -89,7 +89,7 @@ The presets fill the fields for the usual cases: Water, Weightless, Lava, River 
 
 ### enum Preset {#enum-preset}
 
-The usual volumes. Picking one fills the fields below (what you set afterwards is yours)
+The usual volumes. Picking one fills the fields below (what you set afterward is yours)
 
 - **CUSTOM** = `0`
 - **WATER** = `1`
@@ -187,7 +187,7 @@ The speed while wading compared with outside the water
 
 ### float swim_depth = 1.35 {#prop-swim-depth}
 
-How deep a swimmer sits in the water: the distance from the surface down to its feet while it floats, in metres. About the height of a person's shoulders, so that the body is in the water and the head is out. Swimming up stops a little higher than this. 0 = worked out from the wade depth (80 %)
+How deep a swimmer sits in the water: the distance from the surface down to its feet while it floats, in meters. About the height of a person's shoulders, so that the body is in the water and the head is out. Swimming up stops a little higher than this. 0 = worked out from the wade depth (80 %)
 
 ### bool allows_surface_leap = true {#prop-allows-surface-leap}
 
@@ -225,7 +225,7 @@ May who flies by an effect or on a mount fly in here: Allowed, Descend (it can c
 
 ### float flow_strength = 0.0 {#prop-flow-strength}
 
-How fast the water or the air carries whoever is in it, in metres per second (0 = it is still). A river, a current, a wind
+How fast the water or the air carries whoever is in it, in meters per second (0 = it is still). A river, a current, a wind
 
 ### Vector3 flow_direction = Vector3(0.0, 0.0, -1.0) {#prop-flow-direction}
 
@@ -263,7 +263,7 @@ Every face is made twice, looking both ways, so the surface is seen from under i
 
 ### int look_grid = 24 {#prop-look-grid}
 
-How many cells the top and the bottom are cut in along the long side: a shader that moves the surface (waves) needs the vertices. 0 = worked out from the size of the volume (about half a metre a cell, up to 128), which water wants
+How many cells the top and the bottom are cut in along the long side: a shader that moves the surface (waves) needs the vertices. 0 = worked out from the size of the volume (about half a meter a cell, up to 128), which water wants
 
 ### bool shore_effects = false {#prop-shore-effects}
 
@@ -271,7 +271,7 @@ The ground near this water is wet (darker and shinier, the way each texture is w
 
 ### float shore_wet_height = 0.4 {#prop-shore-wet-height}
 
-How high above the water the ground is still wet, in metres: a flat bank is wet over a wide strip, a steep one over a narrow strip. 0 = no wet shore, only the caustics under the water
+How high above the water the ground is still wet, in meters: a flat bank is wet over a wide strip, a steep one over a narrow strip. 0 = no wet shore, only the caustics under the water
 
 *Reflections*
 
@@ -285,11 +285,11 @@ Take the picture again every frame, so that what moves shows in the water (it co
 
 ### float reflection_probe_height = 4.0 {#prop-reflection-probe-height}
 
-How high above the water the picture is taken, in metres
+How high above the water the picture is taken, in meters
 
 ### float reflection_probe_range = 20.0 {#prop-reflection-probe-range}
 
-How far around the volume the probe sees and reaches, in metres
+How far around the volume the probe sees and reaches, in meters
 
 *Camera*
 

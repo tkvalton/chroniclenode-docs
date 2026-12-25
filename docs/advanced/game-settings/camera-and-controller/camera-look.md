@@ -4,7 +4,7 @@
 
 **Inherits:** [Node](https://docs.godotengine.org/en/stable/classes/class_node.html)
 
-What the player's camera does besides following: the LOOK of the screen (tint, vignette, blur, grey, colour fringes, grain, a push of the field of view) and its SHAKE. Looks come in layers (an effect on the player, an event, a zone, the water the camera is in): each layer has a key, a priority (a higher one is laid over a lower one), a time to fade in and out and a look; the layers are added up into one look that one shader draws over the finished 3D picture, under the interface. The shake is a "trauma": impacts add to it, it dies away, the picture moves by its square (a small shake is small, a big one is wild). The player's video settings scale it all: Camera shake, Screen effects (off / reduced / full) and the field of view offset. One CameraLook belongs to the CameraController; `CameraLook.current` is the one that is on now (effects, events and volumes call it).
+What the player's camera does besides following: the LOOK of the screen (tint, vignette, blur, gray, color fringes, grain, a push of the field of view) and its SHAKE. Looks come in layers (an effect on the player, an event, a zone, the water the camera is in): each layer has a key, a priority (a higher one is laid over a lower one), a time to fade in and out and a look; the layers are added up into one look that one shader draws over the finished 3D picture, under the interface. The shake is a "trauma": impacts add to it, it dies away, the picture moves by its square (a small shake is small, a big one is wild). The player's video settings scale it all: Camera shake, Screen effects (off / reduced / full) and the field of view offset. One CameraLook belongs to the CameraController; `CameraLook.current` is the one that is on now (effects, events and volumes call it).
 
 ## Variables
 
@@ -48,7 +48,7 @@ What the player's camera does besides following: the LOOK of the screen (tint, v
 - `int` **PRIORITY_WATER** = `100`
 - `float` **MIN_FOV** = `30.0`
 - `float` **MAX_FOV** = `120.0`
-- `float` **SHAKE_OFFSET** = `0.15` - How far a full shake moves the picture sideways and up (metres at the camera) and rolls it (degrees), and how fast the noise moves
+- `float` **SHAKE_OFFSET** = `0.15` - How far a full shake moves the picture sideways and up (meters at the camera) and rolls it (degrees), and how fast the noise moves
 - `float` **SHAKE_ROLL** = `3.0`
 - `float` **SHAKE_SPEED** = `25.0`
 - `String` **EVENT_PREFIX** = `"event_"` - The prefix of the keys of the layers events put on (ScreenLookAction)

@@ -69,7 +69,7 @@ Rotation direction
 
 ### float orbit_duration = 3.0 {#prop-orbit-duration}
 
-How long the orbit lasts (0 = permanent until cancelled)
+How long the orbit lasts (0 = permanent until canceled)
 
 *Orbit Behavior*
 

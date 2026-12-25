@@ -33,7 +33,7 @@ What the action does
 
 - **HEARD_OF** = `0` - The place becomes Heard of (faded on the map, its name only); a place known better stays as it is
 - **DISCOVERED** = `1` - The place becomes Discovered; a cleared one stays cleared
-- **CLEARED** = `2` - The place becomes Cleared (done: greyed on the map)
+- **CLEARED** = `2` - The place becomes Cleared (done: grayed on the map)
 - **FORGET** = `3` - The player forgets it: Hidden again (a marker goes back to how it is drawn until found)
 - **USE_VIEWPOINT** = `4` - Uses the viewpoint with the Marker Id: what it shows is revealed, with its experience and message
 

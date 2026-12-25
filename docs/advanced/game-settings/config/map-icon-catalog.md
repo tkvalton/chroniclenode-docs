@@ -33,7 +33,7 @@ The map icons of the project: named pictures (MapIconDefinition) that the mini m
 
 - `String` **CATALOG_PATH** = `"res://src/data/config_data/map_icon_catalog.tres"` - The file the catalog is saved in
 - `String` **ICON_FOLDER** = `"res://assets/ui/map_icons/"` - The folder of the pictures that come with the toolkit
-- `Array[Array]` **DEFAULTS** = `[` - The icons that come with the toolkit: id, name, group, the colour laid on it (white = as drawn), tinted by faction
+- `Array[Array]` **DEFAULTS** = `[` - The icons that come with the toolkit: id, name, group, the color laid on it (white = as drawn), tinted by faction
 
 ## Property descriptions
 
@@ -61,7 +61,7 @@ The picture of an icon (null when there is no such icon)
 
 ### Color get_color( id: StringName, faction_color: Variant = null ) {#method-get-color}
 
-The colour an icon is drawn in: its tint, or `faction_color` when it is tinted by faction (and a colour is given)
+The color an icon is drawn in: its tint, or `faction_color` when it is tinted by faction (and a color is given)
 
 ### Array[StringName] get_ids( category: String = "" ) {#method-get-ids}
 

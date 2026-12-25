@@ -4,7 +4,7 @@
 
 **Inherits:** [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
 
-The day of an NPC in one picture: 24 hours across, one bar per schedule in the colour the viewport draws it, from the hour its Time of Day condition starts to the hour it ends (a schedule with no time is for any time: a faint bar all along). The schedules are in the order the NPC checks them: the first whose time and conditions hold runs. The bar of the chosen schedule is bright. When it is `editable` the bars can be changed with the mouse: drag a bar to move its time, drag its left or right edge to stretch it, drag over an empty stretch of a row to make a time there (to the quarter hour), right click a row to make it any time. The strip only says what the user did (the signals); BehaviorPanel changes the script, saves it and makes it one step of Undo.
+The day of an NPC in one picture: 24 hours across, one bar per schedule in the color the viewport draws it, from the hour its Time of Day condition starts to the hour it ends (a schedule with no time is for any time: a faint bar all along). The schedules are in the order the NPC checks them: the first whose time and conditions hold runs. The bar of the chosen schedule is bright. When it is `editable` the bars can be changed with the mouse: drag a bar to move its time, drag its left or right edge to stretch it, drag over an empty stretch of a row to make a time there (to the quarter hour), right click a row to make it any time. The strip only says what the user did (the signals); BehaviorPanel changes the script, saves it and makes it one step of Undo.
 
 ## Variables
 

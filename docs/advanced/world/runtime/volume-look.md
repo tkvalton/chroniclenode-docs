@@ -37,13 +37,13 @@ The look of a movement volume: a mesh made from its box shape (the top, the bott
 - `String` **LAVA_SHADER** = `"res://addons/chroniclenode/assets/shaders/volume_lava.gdshader"`
 - `String` **RIVER_SHADER** = `"res://addons/chroniclenode/assets/shaders/volume_river.gdshader"`
 - `int` **SIDE_CELLS** = `4` - How many cells the sides of a box are cut in (they are flat: waves are for the top).
-- `float` **AUTO_CELL** = `0.5` - The cells of a look mesh when the volume works them out itself (Look grid 0): about this many metres each
+- `float` **AUTO_CELL** = `0.5` - The cells of a look mesh when the volume works them out itself (Look grid 0): about this many meters each
 
 ## Method descriptions
 
 ### ArrayMesh build_mesh( size: Vector3, faces: Faces, grid: int = 24, double_sided: bool = true, proportional: bool = false ) {#method-build-mesh}
 
-The mesh of a box of this size, centred on the origin: the top and the bottom are grids of `grid` x `grid` cells (a shader that moves the surface needs the vertices), the sides are coarse. With `double_sided` every face is made again looking the other way (a surface seen from under the water). Null for NONE.
+The mesh of a box of this size, centered on the origin: the top and the bottom are grids of `grid` x `grid` cells (a shader that moves the surface needs the vertices), the sides are coarse. With `double_sided` every face is made again looking the other way (a surface seen from under the water). Null for NONE.
 
 ### Material make_material( material: Material, texture: Texture2D, tint: Color ) {#method-make-material}
 
@@ -71,15 +71,15 @@ Does the shader of the material have a parameter of this name and type?
 
 ### void apply_vertex_flow( material: Material, on: bool ) {#method-apply-vertex-flow}
 
-Tells a shader that has a use_vertex_flow switch (the river shader) to take the flow and the banks from the mesh (a river that winds): the colour of a vertex is its flow, the texture x is across the river
+Tells a shader that has a use_vertex_flow switch (the river shader) to take the flow and the banks from the mesh (a river that winds): the color of a vertex is its flow, the texture x is across the river
 
 ### void apply_size( material: Material, box_size: Vector3 ) {#method-apply-size}
 
-Gives the shader the size of the volume (half of its box), for the water that flattens towards the edge of its volume. Nothing happens when the shader has no volume_half_size.
+Gives the shader the size of the volume (half of its box), for the water that flattens toward the edge of its volume. Nothing happens when the shader has no volume_half_size.
 
 ### int auto_grid( box_size: Vector3 ) {#method-auto-grid}
 
-How many cells the long side of the look has for a box of this size when the grid is automatic: AUTO_CELL metres each, at least 8, at most 128
+How many cells the long side of the look has for a box of this size when the grid is automatic: AUTO_CELL meters each, at least 8, at most 128
 
 ### ShaderMaterial make_lava_material() {#method-make-lava-material}
 

@@ -104,7 +104,7 @@ Whether all children auto-join combat when any member enters combat
 
 ### float auto_join_radius = 0.0 {#prop-auto-join-radius}
 
-Members farther than this from the centre of the encounter (metres) do not auto-join: they come into the fight when they notice for themselves (0 = no limit)
+Members farther than this from the center of the encounter (meters) do not auto-join: they come into the fight when they notice for themselves (0 = no limit)
 
 ### bool respawns = false {#prop-respawns}
 
@@ -186,7 +186,7 @@ Get spacing priority (higher = more important to maintain spacing)
 
 ### void update_center( center: Vector3 ) {#method-update-center}
 
-Keeps the centre of the group (the average position of its NPCs; the Uniques list frames it)
+Keeps the center of the group (the average position of its NPCs; the Uniques list frames it)
 
 ### String get_effective_display_name() {#method-get-effective-display-name}
 

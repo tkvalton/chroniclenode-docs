@@ -13,7 +13,7 @@ Letters come from the game. Players cannot write letters to each other.
 | **Subject** | What the player sees in the list of the mailbox, and above the text | |
 | **Text** | The text of the letter. It can use [words in `<angle brackets>`](/basic/events-and-quests/quests#words-in-the-texts) | empty |
 | **Sender (NPC)** | The NPC who sent it: the letter shows the NPC's name | none |
-| **Sender (written)** | A sender who is no NPC (*The Harbour Guild*). It wins over the NPC. With neither, the letter does not say who sent it | empty |
+| **Sender (written)** | A sender who is no NPC (*The Harbor Guild*). It wins over the NPC. With neither, the letter does not say who sent it | empty |
 | **Stays for (game hours)** | How long the letter stays in the mailbox after it arrived. `0` = it stays | `0` |
 | **Paper** | A picture behind the text of the open letter. **Clear** goes back to the paper of the window | the paper of the window |
 

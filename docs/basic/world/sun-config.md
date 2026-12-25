@@ -2,7 +2,7 @@
 
 The **Sun** tab (**World > Sun**) sets the **path** of the sun: where it is in the sky and when. A planet has one sun that rises and sets the same way in every valley, so there is **one sun config per world**. It is one of the five [world configs](/basic/world/world-configs).
 
-**How the sun looks** (how bright, what colour, how soft its shadows are) is the mood of a place and lives in the [Environment config](/basic/world/environment-config) (the **Sun Light** containers), so a zone or an event that changes the environment can dim or warm the sun **without moving it**. A [weather](/basic/world/weather#the-sky-and-the-light) can dim it too.
+**How the sun looks** (how bright, what color, how soft its shadows are) is the mood of a place and lives in the [Environment config](/basic/world/environment-config) (the **Sun Light** containers), so a zone or an event that changes the environment can dim or warm the sun **without moving it**. A [weather](/basic/world/weather#the-sky-and-the-light) can dim it too.
 
 ## The tab
 

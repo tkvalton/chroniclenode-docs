@@ -15,6 +15,7 @@ Lightweight coordinator for world management Handles world transitions and deleg
 | `ChronoManager` | [chrono_manager](#var-chrono-manager) |  |
 | `WorldScene` | [current_world_scene](#var-current-world-scene) | `null` |
 | `WorldData` | [current_world_data](#var-current-world-data) |  |
+| `SpawnsAhead` | [spawns_ahead](#var-spawns-ahead) | `SpawnsAhead.new()` |
 | `bool` | [is_loading_world](#var-is-loading-world) | `false` |
 | `Dictionary` | [persistent_worlds_cache](#var-persistent-worlds-cache) | `{}` |
 | `Dictionary` | [session_worlds_cache](#var-session-worlds-cache) | `{}` |
@@ -85,9 +86,13 @@ Reference to the currently loaded WorldScene
 
 Reference to the current world's data
 
+### SpawnsAhead spawns_ahead = SpawnsAhead.new() {#var-spawns-ahead}
+
+Whether we're currently loading a world Reads what the spawners of the world can make before they make it
+
 ### bool is_loading_world = false {#var-is-loading-world}
 
-Whether we're currently loading a world
+*No description yet.*
 
 ### Dictionary persistent_worlds_cache =  {#var-persistent-worlds-cache}
 

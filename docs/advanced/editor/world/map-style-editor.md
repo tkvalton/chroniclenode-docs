@@ -4,7 +4,7 @@
 
 **Inherits:** [VBoxContainer](https://docs.godotengine.org/en/stable/classes/class_vboxcontainer.html)
 
-The fields of a MapStyle (World map M6: the look of the picture of the world map), made in code: the base look (None, Parchment, Painted) and how strong, the paper and ink colours of Parchment, the softness of Painted, contour lines (interval, every Nth stronger, colour, width), sepia, darker edges and whether pictures drawn by hand are styled. The rows a choice does not use are hidden. Used by the Gameplay Config editor (Map Look &gt; Map style) and the Worlds editor (Map look). `edit(style)` shows a style; every change is made on it at once and `style_changed` is emitted.
+The fields of a MapStyle (World map M6: the look of the picture of the world map), made in code: the base look (None, Parchment, Painted) and how strong, the paper and ink colors of Parchment, the softness of Painted, contour lines (interval, every Nth stronger, color, width), sepia, darker edges and whether pictures drawn by hand are styled. The rows a choice does not use are hidden. Used by the Gameplay Config editor (Map Look &gt; Map style) and the Worlds editor (Map look). `edit(style)` shows a style; every change is made on it at once and `style_changed` is emitted.
 
 ## Variables
 
@@ -100,7 +100,7 @@ A field of the style was changed (the style itself is changed already)
 
 ### void edit( new_style: MapStyle ) {#method-edit}
 
-Shows a style (null: nothing to edit, the fields are greyed)
+Shows a style (null: nothing to edit, the fields are grayed)
 
 ### bool is_row_shown( property: String ) {#method-is-row-shown}
 

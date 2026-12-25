@@ -125,7 +125,7 @@ The skill level at which the node teaches the most
 
 ### int skill_up_until = 0 {#prop-skill-up-until}
 
-The skill level at which the node stops teaching anything (grey). 0 = it never stops
+The skill level at which the node stops teaching anything (gray). 0 = it never stops
 
 ### CalculationFormula skill_up_curve {#prop-skill-up-curve}
 

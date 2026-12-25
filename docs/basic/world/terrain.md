@@ -13,9 +13,9 @@ The **terrain** is the ground of a world: hills, valleys, plains, the textures p
 
 ## What a terrain is made of
 
-A terrain is made of **tiles** of 256 m by 256 m. Each tile is one file, so two people can work on different tiles and only the tiles you change are saved. A tile holds 16 x 16 **chunks** of 16 m; a chunk is the piece the painting is organised in (each chunk can use up to 8 textures). You never place a chunk on its own: the size of a terrain is a number of tiles.
+A terrain is made of **tiles** of 256 m by 256 m. Each tile is one file, so two people can work on different tiles and only the tiles you change are saved. A tile holds 16 x 16 **chunks** of 16 m; a chunk is the piece the painting is organized in (each chunk can use up to 8 textures). You never place a chunk on its own: the size of a terrain is a number of tiles.
 
-The ground has one height for every metre. The heights of all the tiles share one **range** (by default from -500 m to 1500 m, stored with steps of about 3 cm).
+The ground has one height for every meter. The heights of all the tiles share one **range** (by default from -500 m to 1500 m, stored with steps of about 3 cm).
 
 A world has **one terrain**. A second terrain node in the same scene is ignored and shows a warning.
 
@@ -28,10 +28,10 @@ A world has **one terrain**. A second terrain node in the same scene is ignored 
 | Setting | What it does |
 |---|---|
 | **Tiles across / deep** | How many tiles the terrain is wide and deep, 1 to 8 each way (default 2 x 2 = 512 m). You can add more tiles later |
-| **Where** | **Centred on the origin** (the default): the origin is in the middle, so the terrain grows in every direction. **From the origin**: tile 0, 0 has its corner at the origin and the terrain grows east and south only (positive coordinates) |
+| **Where** | **Centered on the origin** (the default): the origin is in the middle, so the terrain grows in every direction. **From the origin**: tile 0, 0 has its corner at the origin and the terrain grows east and south only (positive coordinates) |
 | **Start height** | The ground starts flat at this height |
 | **Lowest height** and **Height range** | The range of heights the whole terrain can hold. Make it big enough for your tallest mountain and deepest valley; you can change what is *in* it freely, the range not so easily |
-| **Fill the ground with a texture** | Off: the ground starts grey and you paint it yourself. On: pick a texture and every new tile is painted with it |
+| **Fill the ground with a texture** | Off: the ground starts gray and you paint it yourself. On: pick a texture and every new tile is painted with it |
 
 4. Press **Create**. The files are written to `res://src/data/worlds/terrain/<map id>/` (the `terrain.tres` file and a `tiles` folder), a **Terrain** node is added to the scene, and the Terrain mode turns on. **Save the scene** to keep the node.
 
@@ -45,7 +45,7 @@ Press the **Terrain** button to turn the mode on or off. When it is off the view
 - **Undo and redo** are two buttons in the toolbar of the 3D viewport, just before the **Terrain** button. They undo and redo everything in the scene, the strokes of the terrain and the objects you placed alike.
 - **The bars at the top** sit on the same row as the viewport's **Perspective** menu, to the right of it.
 - **The bar along the bottom** shows the tool you chose and its settings. Every number has a slider and a box where you can type an exact value. Above it a **palette** shows while the tool needs one: the **textures** for the paint tools, the **foliage** for the foliage tools.
-- **The bars at the top left** are the overlay buttons with a warning when tiles are not saved, and the **Cursor** bar: the colour of the ring, the shape of the brush and **Add shape...**.
+- **The bars at the top left** are the overlay buttons with a warning when tiles are not saved, and the **Cursor** bar: the color of the ring, the shape of the brush and **Add shape...**.
 - **Terrain settings**, a drop-down next to the Terrain button, has **Objects**, **Navigation**, **World check**, **Detiling** (how this terrain hides the repeats of its textures: [Detiling](/basic/assets/terrain-textures#detiling)) and **Hotkeys**.
 - **A box in the bottom right corner** tells you what is under the mouse: position, tile, chunk, slope, surface and textures.
 
@@ -74,7 +74,7 @@ The buttons of the top bar show things over the terrain **in the editor only** (
 | **Chunk grid** | The squares of 16 m |
 | **Tile grid** | The squares of 256 m (one file each) |
 | **Holes** | Where the ground is cut (a hole is not drawn, so without this you would not see it) |
-| **Layer budget** | Each chunk coloured by how many of its 8 textures it uses: green up to 4, yellow 5 or 6, orange 7, red 8 (full) |
+| **Layer budget** | Each chunk colored by how many of its 8 textures it uses: green up to 4, yellow 5 or 6, orange 7, red 8 (full) |
 | **Not walkable** | The cells marked not walkable (orange), see [Navigation](/basic/world/terrain-navigation) |
 | **Navigation mesh** | The baked navigation (green) |
 
@@ -86,14 +86,14 @@ The bar at the bottom of the viewport has four modes for a click:
 
 | Mode | What a click does |
 |---|---|
-| **Add** | **Click** a green square to add a flat tile there (**Ctrl + click** removes a tile, as before). **Paint new tiles with the chosen texture** is off by default (new tiles are grey). |
+| **Add** | **Click** a green square to add a flat tile there (**Ctrl + click** removes a tile, as before). **Paint new tiles with the chosen texture** is off by default (new tiles are gray). |
 | **Remove** | Click a tile to remove it. It asks first, and tells you what is lost. |
 | **Select** | **Drag** over the tiles to select a rectangle of them (it shows in blue). Then **Copy**, **Cut** (copy and remove) or **Delete**. |
 | **Paste** | Shows what you copied under the mouse; a click puts it down with its north-west tile at the tile you click. You can paste again and again. |
 
 In Add and Remove the **X** and **Z** boxes (they follow the mouse) with **Add tile** and **Remove tile** buttons work on an exact tile.
 
-**What Copy takes:** for each tile its **shape**, its **holes**, the cells marked **not walkable**, its **textures and colours**, and the **foliage you painted by hand**. It does not take the **objects** that stand on the ground, the **zones** or the **spawner paint**: those belong to the place. Cut and Delete remove the tiles and take everything on them with the removal, as before. A rectangle can have gaps (a place with no tile): only the tiles that exist are copied.
+**What Copy takes:** for each tile its **shape**, its **holes**, the cells marked **not walkable**, its **textures and colors**, and the **foliage you painted by hand**. It does not take the **objects** that stand on the ground, the **zones** or the **spawner paint**: those belong to the place. Cut and Delete remove the tiles and take everything on them with the removal, as before. A rectangle can have gaps (a place with no tile): only the tiles that exist are copied.
 
 **Paste:**
 - A place where there is a tile already is **left alone** (the toast says how many). Tick **Replace tiles that are there** to paste over them: the old tile comes back with Ctrl+Z, and the zones painted on it stay.
@@ -101,7 +101,7 @@ In Add and Remove the **X** and **Z** boxes (they follow the mouse) with **Add t
 - A paste or a delete of many tiles is **one** Ctrl+Z.
 - The navigation of the pasted tiles is out of date until you bake it again.
 
-A new tile **joins its neighbours without a seam**: its edges copy the edges of the tiles next to it, the ground beside such an edge blends from their heights to a flat level over 96 m, and the rest is flat. You can then sculpt it. A tile away from the others (an island) is allowed; you get a message, and the world check lists it. **The last tile of a terrain cannot be removed.**
+A new tile **joins its neighbors without a seam**: its edges copy the edges of the tiles next to it, the ground beside such an edge blends from their heights to a flat level over 96 m, and the rest is flat. You can then sculpt it. A tile away from the others (an island) is allowed; you get a message, and the world check lists it. **The last tile of a terrain cannot be removed.**
 
 Both can be **undone** (Ctrl+Z). A new tile has no file until you save the scene; a removed tile keeps its file until then, and the save deletes it (a copy goes to the `backup` folder).
 
@@ -123,13 +123,13 @@ On top of that, **Game Settings > Terrain Settings > Saving while editing** can 
 | Finding | What it means |
 |---|---|
 | **Error:** a tile of the terrain has no file | The game would not load that tile |
-| **Error:** a painted texture is not in the database | That ground is drawn grey. The texture was deleted after it was painted |
+| **Error:** a painted texture is not in the database | That ground is drawn gray. The texture was deleted after it was painted |
 | **Warning:** a painted texture has no surface type | Footsteps and effects use the default surface there. Set a [surface type](/basic/assets/terrain-textures#surface) on the texture |
 | **Warning:** a painted texture has a texture problem | For example no albedo, or a texture that is not square |
-| **Warning:** an object is under the ground | A unique, spawn marker or other object with a script is more than half a metre below the ground |
+| **Warning:** an object is under the ground | A unique, spawn marker or other object with a script is more than half a meter below the ground |
 | **Warning:** a tile reaches the top or the bottom of the height range | Higher or lower ground is cut off there. Make the range bigger |
 | **Note:** an object stands over a hole | It falls through unless something is under it |
-| **Note:** tiles are in separate groups, or not painted, or not saved | Islands, grey tiles, unsaved work |
+| **Note:** tiles are in separate groups, or not painted, or not saved | Islands, gray tiles, unsaved work |
 | **Note / Warning:** the navigation was never baked, is out of date, or a tile is all not walkable | See [Navigation](/basic/world/terrain-navigation#the-world-check) |
 
 An object that is under the ground on purpose (the floor of a pit, a cave) can be left out of the check: give the node the metadata **terrain_check_ignore**.

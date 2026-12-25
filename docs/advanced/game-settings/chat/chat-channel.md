@@ -31,7 +31,7 @@ The name the player reads.
 
 ### Color color = Color.WHITE {#prop-color}
 
-The colour of the lines of the channel. The chat box, the toasts and the labels all use it
+The color of the lines of the channel. The chat box, the toasts and the labels all use it
 
 ### String template = "" {#prop-template}
 
@@ -43,7 +43,7 @@ Also show a line of this channel as a short message that fades at the top of the
 
 ### float range_meters = 0.0 {#prop-range-meters}
 
-How far a line of this channel is heard, in metres, from the one who says it (Say 10, Yell 30). Players farther away do not get the line. 0 = no limit
+How far a line of this channel is heard, in meters, from the one who says it (Say 10, Yell 30). Players farther away do not get the line. 0 = no limit
 
 ### bool keep_in_save = false {#prop-keep-in-save}
 

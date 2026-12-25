@@ -37,7 +37,7 @@ Where the objective is
 
 - **AUTO** = `0` - Worked out from the objective's trigger (nothing on the map when the trigger names no place)
 - **NONE** = `1` - Not on the map
-- **PLACE** = `2` - A place of a world: a point (radius 0) or an area (a circle of `radius` metres)
+- **PLACE** = `2` - A place of a world: a point (radius 0) or an area (a circle of `radius` meters)
 - **ZONE** = `3` - A zone: the whole zone is the area, the marker is in its middle
 - **NPC** = `4` - A placed NPC (by its unique id): the marker follows it
 - **OBJECT** = `5` - A placed object (an interactable, by its unique id): the marker follows it
@@ -67,7 +67,7 @@ The place (Place): x, y, z in the world
 
 ### float radius = 0.0 {#prop-radius}
 
-The radius of the area in metres (Place; 0 = a point. Spawner: 0 = the spawner's own area)
+The radius of the area in meters (Place; 0 = a point. Spawner: 0 = the spawner's own area)
 
 ### int zone_id = 0 {#prop-zone-id}
 

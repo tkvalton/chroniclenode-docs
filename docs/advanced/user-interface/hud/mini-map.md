@@ -44,7 +44,7 @@ The icons over it are the map marker list (MiniMapMarkers, the node %TagMarkers;
 
 ### bool open_world_map_on_click = true {#prop-open-world-map-on-click}
 
-A left click on the mini map opens the world map (the panel named world_map) centred on the place clicked
+A left click on the mini map opens the world map (the panel named world_map) centered on the place clicked
 
 ### bool waypoint_on_right_click = true {#prop-waypoint-on-right-click}
 
@@ -68,5 +68,5 @@ Puts a waypoint at the place of the world under a point of the marker layer (at 
 
 ### bool open_world_map_at( layer_point: Vector2 ) {#method-open-world-map-at}
 
-Opens the world map centred on the place of the world under a point of the marker layer. False when it cannot (no layer, no world map panel)
+Opens the world map centered on the place of the world under a point of the marker layer. False when it cannot (no layer, no world map panel)
 

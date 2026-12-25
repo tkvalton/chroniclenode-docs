@@ -144,7 +144,7 @@ The camera shakes when the character lands from a fall. Off by default; the play
 
 ### float landing_min_height = 3.0 {#prop-landing-min-height}
 
-Falls shorter than this (metres) do not shake the camera
+Falls shorter than this (meters) do not shake the camera
 
 ### float landing_shake_amount = 0.3 {#prop-landing-shake-amount}
 

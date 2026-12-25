@@ -27,10 +27,10 @@ For the combat rules there is a thin layer, [`CombatOptions`](/advanced/entity-s
 
 1. `load_settings()` loads the developer defaults, `SettingsConfig.get_config()`.
 2. It opens `user://settings.cfg` with [`SettingsFile`](/advanced/game-settings/config/settings-file) (a `ConfigFile` subclass) and `read_settings(defaults)` returns a **new** `SettingsConfig` with the player's changes on top.
-3. That object becomes `SettingsConfig.active`, the one the whole game reads. `settings_loaded` is emitted and the specialised managers apply it.
+3. That object becomes `SettingsConfig.active`, the one the whole game reads. `settings_loaded` is emitted and the specialized managers apply it.
 4. `save_settings()` writes only the properties that **differ from the defaults** (`SettingsFile.write_settings`). `restore_default_settings()` and `has_unsaved_changes()` complete it.
 
-`SettingsFile` works by **reflection** over the exports of `SettingsConfig`, so a setting you add is saved and loaded without code. The specialised managers (`runtime_classes/settings/`) apply the settings that need work:
+`SettingsFile` works by **reflection** over the exports of `SettingsConfig`, so a setting you add is saved and loaded without code. The specialized managers (`runtime_classes/settings/`) apply the settings that need work:
 
 | Manager | Applies |
 |---|---|
@@ -38,7 +38,7 @@ For the combat rules there is a thin layer, [`CombatOptions`](/advanced/entity-s
 | [`AudioSettingsManager`](/advanced/game-settings/settings-runtime/audio-settings-manager) | The volume of the audio buses |
 | [`KeybindSettingsManager`](/advanced/game-settings/settings-runtime/keybind-settings-manager) | The rebound actions (`action_binding_overrides`) |
 
-The in-game options menu (`ui_scenes/menus/settings/settings_menu.gd`) also builds itself from `SettingsConfig` by reflection, showing only the properties ticked in `player_accessible_settings`. It edits `SettingsConfig.active` directly, so changes apply live. **Each instance must be initialised with `initialize_ui(system_hub)`.**
+The in-game options menu (`ui_scenes/menus/settings/settings_menu.gd`) also builds itself from `SettingsConfig` by reflection, showing only the properties ticked in `player_accessible_settings`. It edits `SettingsConfig.active` directly, so changes apply live. **Each instance must be initialized with `initialize_ui(system_hub)`.**
 
 ## The configuration editors
 
@@ -62,7 +62,7 @@ The script's own category must be skipped when building tabs: use [`PropertyCate
 
 ## Character creation
 
-`CharacterCreationSettings` has `available_templates: Array[CharacterDefinition]` and `skeleton_profiles: Array[CharacterCreationProfile]`; `validate()` returns `{type, message, severity}` rows. A profile (`character_creation_profile.gd`) holds the body-type scenes, voice and animation options, `active_facial_features: Array[GeneralSkeleton.FacialFeature]`, `blend_shape_map`, the three colour palettes and `allowed_player_classes`. The creator builds a [`CustomCharacterDefinition`](/advanced/entities/definitions/custom-character-definition) (a [`CharacterDefinition`](/advanced/entities/definitions/character-definition) that remembers its `profile_id` and a **customization snapshot**: body type, colours, blend shape values, voice, animation, class). Saving writes the snapshot, loading calls [`SaveLoadUtil._recreate_custom_character_definition`](/advanced/managers/save-and-load/save-load-util), which finds the profile by id and calls `apply_customization_snapshot`, which [`CustomSkeleton.apply_customization`](/advanced/assets/rig/custom-skeleton) then applies to the materials. See [Save and load](/advanced/save-and-load).
+`CharacterCreationSettings` has `available_templates: Array[CharacterDefinition]` and `skeleton_profiles: Array[CharacterCreationProfile]`; `validate()` returns `{type, message, severity}` rows. A profile (`character_creation_profile.gd`) holds the body-type scenes, voice and animation options, `active_facial_features: Array[GeneralSkeleton.FacialFeature]`, `blend_shape_map`, the three color palettes and `allowed_player_classes`. The creator builds a [`CustomCharacterDefinition`](/advanced/entities/definitions/custom-character-definition) (a [`CharacterDefinition`](/advanced/entities/definitions/character-definition) that remembers its `profile_id` and a **customization snapshot**: body type, colors, blend shape values, voice, animation, class). Saving writes the snapshot, loading calls [`SaveLoadUtil._recreate_custom_character_definition`](/advanced/managers/save-and-load/save-load-util), which finds the profile by id and calls `apply_customization_snapshot`, which [`CustomSkeleton.apply_customization`](/advanced/assets/rig/custom-skeleton) then applies to the materials. See [Save and load](/advanced/save-and-load).
 
 ## Camera, controller and input
 
@@ -106,7 +106,7 @@ Players and NPCs share `Entity`, so facing is private state with methods: `turn_
 
 ### Writing a type
 
-**A camera** (`extends CameraLogic`, `@tool`, in `data_classes/controller_logic/camera/`): override `setup`, `process_camera(delta)`, `set_target`, `cleanup`, `get_type_display_name` and `validate`. For input return `true` from `uses_input_manager()`, declare gestures in `get_look_bindings()` and implement `handle_look`, `on_look_state` and `handle_zoom`; never poll buttons or set the mouse mode. Honour the controller's basis with `_controller_moves_relative_to_camera()`. Expose `get_view_yaw()` if your yaw is not the socket's. Scale per-frame constants with [`FacingMath.frame_scale`](/advanced/game-settings/camera-and-controller/facing-math), `smoothing_weight` and `decay_factor` for frame-rate independence. Bind the target's lock with `bind_lock_source(player)` in `set_target` and undo it in `cleanup`.
+**A camera** (`extends CameraLogic`, `@tool`, in `data_classes/controller_logic/camera/`): override `setup`, `process_camera(delta)`, `set_target`, `cleanup`, `get_type_display_name` and `validate`. For input return `true` from `uses_input_manager()`, declare gestures in `get_look_bindings()` and implement `handle_look`, `on_look_state` and `handle_zoom`; never poll buttons or set the mouse mode. Honor the controller's basis with `_controller_moves_relative_to_camera()`. Expose `get_view_yaw()` if your yaw is not the socket's. Scale per-frame constants with [`FacingMath.frame_scale`](/advanced/game-settings/camera-and-controller/facing-math), `smoothing_weight` and `decay_factor` for frame-rate independence. Bind the target's lock with `bind_lock_source(player)` in `set_target` and undo it in `cleanup`.
 
 **A controller** (`extends ControllerLogic`, `@tool`, in `data_classes/controller_logic/player/`): handle actions in `handle_input_event` (ignore mouse motion), declare gestures in `get_look_bindings()` and owned buttons in `get_exclusive_buttons()`, turn the player only through the facing API, return your scheme from `get_movement_basis()`, and `can_handle_direct_movement()` true if you move the player with WASD (so a free camera does not also pan).
 

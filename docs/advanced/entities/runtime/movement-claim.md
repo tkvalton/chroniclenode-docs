@@ -103,7 +103,7 @@ Can the entity steer up and down (jump, crouch and the camera pitch)? A boat can
 
 ### Vector3 flow_velocity = Vector3.ZERO {#var-flow-velocity}
 
-How fast the water or the wind carries the entity (a river, a current), in the world, metres per second. It is added to how the entity moves, and the claims add up
+How fast the water or the wind carries the entity (a river, a current), in the world, meters per second. It is added to how the entity moves, and the claims add up
 
 ### String footstep_surface = "" {#var-footstep-surface}
 

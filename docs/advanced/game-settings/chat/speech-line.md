@@ -78,7 +78,7 @@ Who receives the line
 
 ### float range_override = 0.0 {#prop-range-override}
 
-For *Near*: how far the line is heard, in metres. 0 = the range of the channel (or of the emote)
+For *Near*: how far the line is heard, in meters. 0 = the range of the channel (or of the emote)
 
 ### int trigger_area_id = 0 {#prop-trigger-area-id}
 

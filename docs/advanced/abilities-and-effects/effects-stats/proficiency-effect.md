@@ -38,8 +38,8 @@ Four actions. Three are permanent and happen once: add levels (a negative number
 The options of action: add levels, add experience, set level, boost levels.
 
 - **ADD_LEVELS** = `0` - Permanent: add whole levels to the trained level. A negative amount takes levels away
-- **ADD_EXPERIENCE** = `1` - Permanent: add experience towards the next level (levels follow when it is enough)
-- **SET_LEVEL** = `2` - Permanent: set the trained level (the experience towards the next one starts again)
+- **ADD_EXPERIENCE** = `1` - Permanent: add experience toward the next level (levels follow when it is enough)
+- **SET_LEVEL** = `2` - Permanent: set the trained level (the experience toward the next one starts again)
 - **BOOST_LEVELS** = `3` - Temporary: add levels while the effect lasts. A negative amount is a curse
 
 ## Property descriptions

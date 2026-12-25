@@ -4,7 +4,7 @@
 
 **Inherits:** [AimProvider](/advanced/game-settings/camera-and-controller/aim-provider) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 
-Aims through the camera: the ray from the screen centre (the crosshair) while the mouse is captured for mouse-look, otherwise the ray under the mouse pointer (which is also what a point-and-click game wants). See AimProvider.
+Aims through the camera: the ray from the screen center (the crosshair) while the mouse is captured for mouse-look, otherwise the ray under the mouse pointer (which is also what a point-and-click game wants). See AimProvider.
 
 ## Variables
 
@@ -22,7 +22,7 @@ Aims through the camera: the ray from the screen centre (the crosshair) while th
 
 ### bool always_use_screen_center = false {#var-always-use-screen-center}
 
-Use the screen centre even when the mouse is not captured (a game with a fixed crosshair)
+Use the screen center even when the mouse is not captured (a game with a fixed crosshair)
 
 ## Method descriptions
 

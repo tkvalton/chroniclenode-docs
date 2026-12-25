@@ -39,5 +39,5 @@ Sets the text of the response.
 
 ### void set_disabled( is_disabled: bool ) {#method-set-disabled}
 
-Greys the response out, or not.
+Grays the response out, or not.
 

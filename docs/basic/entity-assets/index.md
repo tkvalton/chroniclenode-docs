@@ -2,7 +2,7 @@
 
 The **entity assets** are what creatures and their equipment are made of: the **model scenes** (the bodies and their skeletons), the **equipment meshes** (the weapons, the armor pieces and the faces worn on them), the **animations** that play on those bodies, and the **weapon profiles** that say which animations go with which way of fighting. The **Entity Assets** category of the editor is where you see what the project has, add to it and check that it is in order. The other art (effects, icons, terrain, foliage) is in [Assets](/basic/assets/); sound is in [Audio](/basic/audio/).
 
-Like the other asset libraries, these are not `.tres` records with an id. They are **files in folders**, and the folder is the organisation: you add an asset by putting a file in the right folder (or with the **Import** and **Create** buttons), and **Refresh** reads the folders again. The one exception is the **Weapon Profile**, a small record that tells every animation pack which folders to have.
+Like the other asset libraries, these are not `.tres` records with an id. They are **files in folders**, and the folder is the organization: you add an asset by putting a file in the right folder (or with the **Import** and **Create** buttons), and **Refresh** reads the folders again. The one exception is the **Weapon Profile**, a small record that tells every animation pack which folders to have.
 
 | Page | What it holds | Folder |
 |---|---|---|

@@ -171,7 +171,7 @@ Load the passive_effects array from a PassiveAbilityDefinition (or subclass). Us
 
 ### void load_ability_effects( ability: AbilityDefinition ) {#method-load-ability-effects}
 
-Legacy entry point: loads ability.effects (now maps to on_use for active, passive for passive). Kept for backwards compatibility — prefer the explicit methods above.
+Legacy entry point: loads ability.effects (now maps to on_use for active, passive for passive). Kept for backward compatibility — prefer the explicit methods above.
 
 ### void load_composite_effects( composite_effect: CompositeEffect ) {#method-load-composite-effects}
 

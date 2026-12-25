@@ -14,7 +14,7 @@ New to the toolkit? Do the [three ability tutorials](/basic/abilities-and-effect
 | Page | What it covers |
 |---|---|
 | [Abilities](/basic/abilities-and-effects/abilities) | The Abilities editor: the five kinds of ability, and every field |
-| [Using an ability](/basic/abilities-and-effects/using-an-ability) | Instant, cast, channel and toggle: every setting, interrupts and cancelling |
+| [Using an ability](/basic/abilities-and-effects/using-an-ability) | Instant, cast, channel and toggle: every setting, interrupts and canceling |
 | [Targeting](/basic/abilities-and-effects/targeting) | Who or what an ability can be aimed at: the eight strategies, range, line of sight, markers |
 | [Aiming](/basic/abilities-and-effects/aiming) | Bows and guns: the Aimed strategy, aim assist, draw and release, charge, hitscan |
 | [Ability ranks](/basic/abilities-and-effects/ability-ranks) | Abilities that get stronger by rank, and where the ranks come from (skill tree nodes, quests, trainers) |
@@ -64,9 +64,9 @@ And it chooses its targets with a **targeting strategy**: yourself, nothing, an 
 
 ## Effects
 
-An effect has a **time behaviour** that decides how long it lasts:
+An effect has a **time behavior** that decides how long it lasts:
 
-| Time behaviour | What it does |
+| Time behavior | What it does |
 |---|---|
 | **Immediate** | Happens once and is over: a hit, a heal |
 | **Persistent** | Applies and stays until something removes it: an aura |

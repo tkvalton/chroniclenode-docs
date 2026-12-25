@@ -73,7 +73,7 @@ Add random rotation variance (degrees)
 
 ### bool face_target = false {#prop-face-target}
 
-Face towards entity's target (overrides other rotation settings for applicable interactables)
+Face toward entity's target (overrides other rotation settings for applicable interactables)
 
 *Behavior*
 

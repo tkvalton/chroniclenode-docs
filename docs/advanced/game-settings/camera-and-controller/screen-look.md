@@ -4,7 +4,7 @@
 
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 
-One look of the screen: how it is tinted, how dark the corners are, how blurred, grey, fringed and grainy the picture is, and how far the field of view is pushed. CameraLook blends the looks of its layers (an effect, an event, a zone, the water) and shows the result. Every number is 0 for "nothing".
+One look of the screen: how it is tinted, how dark the corners are, how blurred, gray, fringed and grainy the picture is, and how far the field of view is pushed. CameraLook blends the looks of its layers (an effect, an event, a zone, the water) and shows the result. Every number is 0 for "nothing".
 
 ## Variables
 
@@ -32,7 +32,7 @@ One look of the screen: how it is tinted, how dark the corners are, how blurred,
 
 ### Color tint = Color(0.0, 0.0, 0.0, 0.0) {#var-tint}
 
-The colour of a tint over the picture; its alpha is how strong it is
+The color of a tint over the picture; its alpha is how strong it is
 
 ### float vignette = 0.0 {#var-vignette}
 
@@ -40,7 +40,7 @@ How dark the corners are (0 to 1)
 
 ### Color vignette_color = Color.BLACK {#var-vignette-color}
 
-The colour of the dark corners
+The color of the dark corners
 
 ### float blur = 0.0 {#var-blur}
 
@@ -48,11 +48,11 @@ Blur of the whole picture (0 to 1)
 
 ### float desaturate = 0.0 {#var-desaturate}
 
-0 = the colours as they are, 1 = black and white
+0 = the colors as they are, 1 = black and white
 
 ### float aberration = 0.0 {#var-aberration}
 
-Colour fringes towards the edges (0 to 1)
+Color fringes toward the edges (0 to 1)
 
 ### float grain = 0.0 {#var-grain}
 
@@ -74,7 +74,7 @@ Does it change nothing?
 
 ### ScreenLook filtered( level: int ) {#method-filtered}
 
-What the player's "screen effects" setting leaves of it: Full all of it, Reduced the tint, the grey and half of the vignette (no blur, fringes, grain or kicks), Off nothing
+What the player's "screen effects" setting leaves of it: Full all of it, Reduced the tint, the gray and half of the vignette (no blur, fringes, grain or kicks), Off nothing
 
 ### ScreenLook from_tint( color: Color ) {#method-from-tint}
 

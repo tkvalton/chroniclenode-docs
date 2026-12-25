@@ -23,7 +23,7 @@ Sets the text and the progress of the objective.
 
 ### void set_completed( compelted: bool ) {#method-set-completed}
 
-Greys the objective out and marks it done.
+Grays the objective out and marks it done.
 
 ### void set_followed( followed: bool ) {#method-set-followed}
 

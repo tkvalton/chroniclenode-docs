@@ -36,20 +36,20 @@ The nameplate script finds its parts by **unique name**:
 
 ## What the player controls
 
-The **UI > Nameplates** options of the player's [Game Settings](/basic/game-settings/settings#ui) decide what the plates show: friendly, enemy and pet plates on or off, only in combat, which auras, health text, the resource bar, the cast bar, the colour by class, and the maximum distance (`0` = unlimited). You choose the defaults and which options the player may change.
+The **UI > Nameplates** options of the player's [Game Settings](/basic/game-settings/settings#ui) decide what the plates show: friendly, enemy and pet plates on or off, only in combat, which auras, health text, the resource bar, the cast bar, the color by class, and the maximum distance (`0` = unlimited). You choose the defaults and which options the player may change.
 
-## Colours
+## Colors
 
-The health bar colour comes from the relationship of the owner to the current player:
+The health bar color comes from the relationship of the owner to the current player:
 
-| Owner | Colour |
+| Owner | Color |
 |---|---|
-| A party member | The **class colour** (if the player turned *class colours* on), otherwise the **player** colour |
-| A friendly NPC or pet | The **friendly** or **pet** colour |
-| A hostile entity (and a hostile pet) | The **hostile** colour |
-| Neutral | The **neutral** colour |
+| A party member | The **class color** (if the player turned *class colors* on), otherwise the **player** color |
+| A friendly NPC or pet | The **friendly** or **pet** color |
+| A hostile entity (and a hostile pet) | The **hostile** color |
+| Neutral | The **neutral** color |
 
-The colours are the **Accessibility** options of the player's settings, so a colour-blind player can choose their own.
+The colors are the **Accessibility** options of the player's settings, so a color-blind player can choose their own.
 
 ## Floating text
 

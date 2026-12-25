@@ -4,7 +4,7 @@
 
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 
-The fog of the world map (M3, discovery): which parts of a world the player has explored, as a grid of cells over the one map space of the world (the minimap square: x and z in metres). The party clears it by walking (MapDiscovery reveals a circle round each member a few times a second), a viewpoint or a map item clears the ground of a zone or a circle. The world map and the mini map draw the part not explored darker. It is NOT the fog of war of the world (FogOfWarSystem, which darkens the 3D world itself): this one is only on the maps, costs a byte a cell and is saved with the character.
+The fog of the world map (M3, discovery): which parts of a world the player has explored, as a grid of cells over the one map space of the world (the minimap square: x and z in meters). The party clears it by walking (MapDiscovery reveals a circle round each member a few times a second), a viewpoint or a map item clears the ground of a zone or a circle. The world map and the mini map draw the part not explored darker. It is NOT the fog of war of the world (FogOfWarSystem, which darkens the 3D world itself): this one is only on the maps, costs a byte a cell and is saved with the character.
 
 ## Description
 
@@ -54,11 +54,11 @@ The fog of the world map (M3, discovery): which parts of a world the player has 
 
 ### Rect2 rect = Rect2() {#var-rect}
 
-The area of the world (x, z in metres) the grid covers: the map area of the world
+The area of the world (x, z in meters) the grid covers: the map area of the world
 
 ### float cell = 4.0 {#var-cell}
 
-The side of a cell (metres)
+The side of a cell (meters)
 
 ### Vector2i size = Vector2i(MIN_CELLS, MIN_CELLS) {#var-size}
 
@@ -76,7 +76,7 @@ How many cells are explored
 
 ### MapFog make( area: Rect2, cell_size: float = 4.0 ) {#method-make}
 
-A grid over an area of the world with cells of about `cell_size` metres (larger when the area would need more than MAX_CELLS a side)
+A grid over an area of the world with cells of about `cell_size` meters (larger when the area would need more than MAX_CELLS a side)
 
 ### void setup( area: Rect2, cell_size: float = 4.0 ) {#method-setup}
 
@@ -100,7 +100,7 @@ How much of the grid is explored (0 to 1)
 
 ### int reveal_circle( centre: Vector2, radius: float ) {#method-reveal-circle}
 
-Clears the fog in a circle of the world (x, z, radius in metres). Returns how many cells were newly explored
+Clears the fog in a circle of the world (x, z, radius in meters). Returns how many cells were newly explored
 
 ### bool reveal_cell( x: int, y: int ) {#method-reveal-cell}
 

@@ -4,7 +4,7 @@
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-One icon of the map icon catalog (UI settings &gt; Map icons): a picture with a name that things on the map point at (a quest giver, a blacksmith, an ore node, a town ...). The pictures that come with the toolkit are white glyphs with a dark outline (assets/ui/map_icons, SVG): the game lays a colour on them, so one picture serves every faction and state.
+One icon of the map icon catalog (UI settings &gt; Map icons): a picture with a name that things on the map point at (a quest giver, a blacksmith, an ore node, a town ...). The pictures that come with the toolkit are white glyphs with a dark outline (assets/ui/map_icons, SVG): the game lays a color on them, so one picture serves every faction and state.
 
 ## Properties
 
@@ -39,11 +39,11 @@ The picture (SVG or any image). White shapes are tinted, so draw it white with a
 
 ### Color tint = Color.WHITE {#prop-tint}
 
-The colour laid on the picture (white leaves it as drawn). When the icon is tinted by faction this is only used for what has no faction
+The color laid on the picture (white leaves it as drawn). When the icon is tinted by faction this is only used for what has no faction
 
 ### bool tinted_by_faction = false {#prop-tinted-by-faction}
 
-The colour comes from the faction of whoever it marks (friendly, neutral, hostile colours of the settings) instead of the tint above
+The color comes from the faction of whoever it marks (friendly, neutral, hostile colors of the settings) instead of the tint above
 
 ### bool on_minimap = true {#prop-on-minimap}
 

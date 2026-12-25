@@ -2,7 +2,7 @@
 
 The **icon library** is every small picture of the game: the icons of items, abilities, effects, [quests](/basic/events-and-quests/quests) and the interface. **Assets > Icons** shows them as a grid, by category, and imports new ones.
 
-An icon is an **image file named by its number**: `12.png` is icon 12. The number is its **id**, and it is what the rest of the game stores; the icon pickers show the grid and save the number. A folder is a **category** (`weapons`, `potions`, `abilities`) and only organises the grid: an id is unique across all categories, and the game finds the file in whichever category it is in.
+An icon is an **image file named by its number**: `12.png` is icon 12. The number is its **id**, and it is what the rest of the game stores; the icon pickers show the grid and save the number. A folder is a **category** (`weapons`, `potions`, `abilities`) and only organizes the grid: an id is unique across all categories, and the game finds the file in whichever category it is in.
 
 Icons live in `res://src/data/icons/<category>/<id>.png`. The demo has two categories, one for items and one for abilities.
 

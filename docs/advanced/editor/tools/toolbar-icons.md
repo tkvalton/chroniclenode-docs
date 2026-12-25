@@ -4,7 +4,7 @@
 
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 
-Turns an SVG file into the picture of a toolbar button. The icons of the toolkit's toolbars are plain SVG files in `res://addons/chroniclenode/assets/toolbar_icons/` (a folder for each toolbar: terrain, placement): white outlines, so a button colours them like the text of the editor theme. Replace a file with your own SVG to change an icon. The size follows the scale of the editor.
+Turns an SVG file into the picture of a toolbar button. The icons of the toolkit's toolbars are plain SVG files in `res://addons/chroniclenode/assets/toolbar_icons/` (a folder for each toolbar: terrain, placement): white outlines, so a button colors them like the text of the editor theme. Replace a file with your own SVG to change an icon. The size follows the scale of the editor.
 
 ## Methods
 

@@ -170,7 +170,7 @@ Start the telegraph animation with given duration
 
 ### void interrupt_telegraph() {#method-interrupt-telegraph}
 
-Called when telegraph is interrupted (cast cancelled, etc.)
+Called when telegraph is interrupted (cast canceled, etc.)
 
 ### float default_fade_in() {#method-default-fade-in}
 

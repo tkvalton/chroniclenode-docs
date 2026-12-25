@@ -64,7 +64,7 @@ The options of target priority: none, closest to center, closest to originator, 
 - **CLOSEST_TO_CENTER** = `1` - Closest to the collision shape's origin first
 - **CLOSEST_TO_ORIGINATOR** = `2` - Closest to the originator's position first
 - **RANDOM** = `3` - Random shuffle before capping
-- **LOWEST_HEALTH_PERCENT** = `4` - Lowest HP% first — useful for heal prioritisation
+- **LOWEST_HEALTH_PERCENT** = `4` - Lowest HP% first — useful for heal prioritization
 - **HIGHEST_HEALTH_PERCENT** = `5` - Highest HP% first
 
 ### enum CapRule {#enum-caprule}

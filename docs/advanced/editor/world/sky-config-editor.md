@@ -4,7 +4,7 @@
 
 **Inherits:** [ConfigEditorBase](/advanced/editor/world/config-editor-base) < [ResourceEditor](/advanced/editor/base/resource-editor) < [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
 
-The Sky tab (World &gt; Sky): the list of the sky configs on the left, the settings on the right in a container for each group. With a flat background colour only the colour shows; a sky driver that does not use the clouds, the astro and the stars hides those containers. See docs: World &gt; Sky config.
+The Sky tab (World &gt; Sky): the list of the sky configs on the left, the settings on the right in a container for each group. With a flat background color only the color shows; a sky driver that does not use the clouds, the astro and the stars hides those containers. See docs: World &gt; Sky config.
 
 ## Constants
 

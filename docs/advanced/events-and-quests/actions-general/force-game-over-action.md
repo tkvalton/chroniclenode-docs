@@ -4,7 +4,7 @@
 
 **Inherits:** [EventAction](/advanced/events-and-quests/bases/event-action) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-Ends the game now: the game over screen, whatever the death behaviour of the gameplay settings says
+Ends the game now: the game over screen, whatever the death behavior of the gameplay settings says
 
 ## Methods
 

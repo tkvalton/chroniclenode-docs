@@ -107,7 +107,7 @@ The marker of this source with this key (null when there is none)
 
 ### Color faction_tint( icon_id: StringName, faction: FactionDefinition, hostile: bool = false ) {#method-faction-tint}
 
-The colour of an icon for a thing of a faction (the faction colours of the settings for an icon tinted by faction, else the icon's own tint)
+The color of an icon for a thing of a faction (the faction colors of the settings for an icon tinted by faction, else the icon's own tint)
 
 ### StringName relation_of( faction: FactionDefinition, hostile: bool = false ) {#method-relation-of}
 

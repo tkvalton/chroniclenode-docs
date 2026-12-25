@@ -107,7 +107,7 @@ Initial setup - directly updates sky without interpolation
 
 ### Dictionary calculate_sky_parameters( current_time: float ) {#method-calculate-sky-parameters}
 
-Calculate sky parameters based on time of day (the colours, the clouds and the stars of the stylized sky, by the sun's hours)
+Calculate sky parameters based on time of day (the colors, the clouds and the stars of the stylized sky, by the sun's hours)
 
 ### void apply_params( params: Dictionary ) {#method-apply-params}
 
@@ -115,7 +115,7 @@ Sets the parameters of the sky from a dictionary: parameter name -&gt; value, as
 
 ### void apply_environment_config( config: EnvironmentConfig, blend_seconds: float = 0.0 ) {#method-apply-environment-config}
 
-Apply an EnvironmentConfig to reconfigure environment settings. With `blend_seconds` above 0 the environment changes into it over that time (fog, light, sun, colour grade, camera, wind), starting from the look shown now, even if it is in the middle of another change
+Apply an EnvironmentConfig to reconfigure environment settings. With `blend_seconds` above 0 the environment changes into it over that time (fog, light, sun, color grade, camera, wind), starting from the look shown now, even if it is in the middle of another change
 
 ### void set_weather_look( config: WeatherConfig, seconds: float, intensity: float = 1.0 ) {#method-set-weather-look}
 

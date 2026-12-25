@@ -29,14 +29,14 @@ The load sub-menu ([`SaveLoadMenu`](/advanced/user-interface/menus/save-load-men
 
 ## Settings
 
-The settings menu (`SettingsMenuUI`) is **built at run time** from the [Game Settings](/basic/game-settings/settings): one tab for each category, one row for each setting the developer made **player accessible**. A checkbox, a list, a slider, a colour picker or a key rebinding button is made for each, from the scenes you give it (set on the root node):
+The settings menu (`SettingsMenuUI`) is **built at run time** from the [Game Settings](/basic/game-settings/settings): one tab for each category, one row for each setting the developer made **player accessible**. A checkbox, a list, a slider, a color picker or a key rebinding button is made for each, from the scenes you give it (set on the root node):
 
 | Option on the node | The row it makes |
 |---|---|
 | `checkbox_scene` | A yes/no setting |
 | `option_button_scene` | A choice from a list |
 | `drag_bar_scene` | A number on a slider |
-| `color_picker_scene` | A colour |
+| `color_picker_scene` | A color |
 | `hotkey_rebind_button_scene` | A [key](/basic/game-settings/settings#keybinds) the player may change |
 | `section_label_scene`, `button_sub_menu_scene` | The section headings and the tab buttons |
 
@@ -48,7 +48,7 @@ So **a new setting never needs a change to this scene**: add it to the Game Sett
 
 ## Your own main menu
 
-Build a scene whose root has a script that **extends `MainMenu`** (to keep the template's behaviour) or **extends `CurrentUI`** (to write it all yourself). A `CurrentUI` gives you the signals the game listens to:
+Build a scene whose root has a script that **extends `MainMenu`** (to keep the template's behavior) or **extends `CurrentUI`** (to write it all yourself). A `CurrentUI` gives you the signals the game listens to:
 
 | Signal | The game then |
 |---|---|

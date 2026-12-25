@@ -4,11 +4,11 @@
 
 **Inherits:** [PanelUI](/advanced/user-interface/panels/panel-ui) < [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
 
-The world map window: the picture of the world with its zones laid over it, in LAYERS: **World** &gt; **Region** (a zone of the ground with a map of its own) &gt; **Interior** (a zone that is only zone volumes: a building, a cave, a dungeon). Move the mouse over the map and the zone under it lights up with its name; click a zone that has a map of its own and the map goes into it (an interior is entered from its region's map); **Back** goes up one map, and every crumb of the breadcrumb ("World &gt; Elwynn &gt; Fargodeep Mine") can be clicked. An interior with floors (an interior inside an interior) has a floor drop-down, the highest floor first. The map opens on the player's layer: the deepest zone with a map of its own the party is in, on its floor. Which zones have a map is the zone's Map choice (ZoneDefinition.map_rule; see WorldMapLayers). The pictures: the world's (WorldData.map_image over WorldData.map_rect), a region's or an interior's (its ZoneMapEntry, over its rect) laid over it; every map is a window on the same coordinates (the world's x and z in metres), so the party marker is at its real place on every map. The zones are worked out from the world (ZoneMap): painted on the terrain, zone volumes and the default zone. It opens like any panel: its panel name is `world_map`. See docs: World &gt; World map.
+The world map window: the picture of the world with its zones laid over it, in LAYERS: **World** &gt; **Region** (a zone of the ground with a map of its own) &gt; **Interior** (a zone that is only zone volumes: a building, a cave, a dungeon). Move the mouse over the map and the zone under it lights up with its name; click a zone that has a map of its own and the map goes into it (an interior is entered from its region's map); **Back** goes up one map, and every crumb of the breadcrumb ("World &gt; Elwynn &gt; Fargodeep Mine") can be clicked. An interior with floors (an interior inside an interior) has a floor drop-down, the highest floor first. The map opens on the player's layer: the deepest zone with a map of its own the party is in, on its floor. Which zones have a map is the zone's Map choice (ZoneDefinition.map_rule; see WorldMapLayers). The pictures: the world's (WorldData.map_image over WorldData.map_rect), a region's or an interior's (its ZoneMapEntry, over its rect) laid over it; every map is a window on the same coordinates (the world's x and z in meters), so the party marker is at its real place on every map. The zones are worked out from the world (ZoneMap): painted on the terrain, zone volumes and the default zone. It opens like any panel: its panel name is `world_map`. See docs: World &gt; World map.
 
 ## Description
 
-**Markers** (M2): the map marker list (MapMarkerRegistry) drawn on the map, those of the open map only: outdoors on the world and region maps, an interior's own on its floor, the kinds the map shows (the Worlds editor's Map markers: WorldData.map_hidden_kinds, ZoneMapEntry.hidden_kinds) and the layers and zoom range of each marker. The legend (%MarkerLegend) lists the kinds on the open map with how many there are, each with a tick the player turns off and on (kept for the player: MapMarkerFilters). The search box (%MarkerSearch) finds markers by name or kind and centres the map on them (Enter again for the next one). The list of markers is read `marker_refresh_seconds` apart while the window is open.
+**Markers** (M2): the map marker list (MapMarkerRegistry) drawn on the map, those of the open map only: outdoors on the world and region maps, an interior's own on its floor, the kinds the map shows (the Worlds editor's Map markers: WorldData.map_hidden_kinds, ZoneMapEntry.hidden_kinds) and the layers and zoom range of each marker. The legend (%MarkerLegend) lists the kinds on the open map with how many there are, each with a tick the player turns off and on (kept for the player: MapMarkerFilters). The search box (%MarkerSearch) finds markers by name or kind and centers the map on them (Enter again for the next one). The list of markers is read `marker_refresh_seconds` apart while the window is open.
 
 **Quests and routes** (M4, MapNavigation): the areas of the objectives on the open map (circles) and the zones they ask for (shaded), the route to the followed target (the part of it on the open map: outdoors, or in the interior that is open), the followed marker with a double ring. A right click on a marker follows it (again: stops; super-tracking off: tracks it, as in M2), a right click on a waypoint takes it off, a left click on a waypoint follows it, a right click on the map away from the markers puts a waypoint there (followed at once).
 
@@ -131,7 +131,7 @@ The smallest part of the map a zoom shows (0.05 = a twentieth of its width): a h
 
 ### float interior_cell = 1.0 {#prop-interior-cell}
 
-The cell of the map of an interior (metres): finer than the 4 m of the ground, so a small room has a shape of its own
+The cell of the map of an interior (meters): finer than the 4 m of the ground, so a small room has a shape of its own
 
 ### float marker_refresh_seconds = 0.1 {#prop-marker-refresh-seconds}
 
@@ -279,7 +279,7 @@ What events changed of the overlays (the factions of the zones; null = the world
 
 ### int player_level = 0 {#var-player-level}
 
-The level of the player for the colours of the level ranges (0 = the level of the player on this screen). A check sets it
+The level of the player for the colors of the level ranges (0 = the level of the player on this screen). A check sets it
 
 ## Method descriptions
 
@@ -341,11 +341,11 @@ The marker list of the world (null when there is none)
 
 ### void request_focus( at: Variant ) {#method-request-focus}
 
-Centres the next opening of the world map on a place of the world (null = none): a click on the mini map. Applied at once when the window is open
+Centers the next opening of the world map on a place of the world (null = none): a click on the mini map. Applied at once when the window is open
 
 ### Variant get_pending_focus() {#method-get-pending-focus}
 
-The place the next opening is centred on (null = none)
+The place the next opening is centered on (null = none)
 
 ### WorldMapLayers.Kind open_layer_kind() {#method-open-layer-kind}
 
@@ -357,7 +357,7 @@ The kinds of marker the open map does not show (the developer's choice: the worl
 
 ### bool shows_on_open_map( marker: MapMarkerInfo, view_width: float = 0.0, hidden_kinds: Variant = null ) {#method-shows-on-open-map}
 
-Is a marker one of the open map (before the player's filters)? Shown, on the world map, a kind this map shows, on this layer and zoom (`view_width`: metres across; 0 = the open map's own), and on this map: outdoors for the world and region maps, in the interior and on the floor that is open for an interior
+Is a marker one of the open map (before the player's filters)? Shown, on the world map, a kind this map shows, on this layer and zoom (`view_width`: meters across; 0 = the open map's own), and on this map: outdoors for the world and region maps, in the interior and on the floor that is open for an interior
 
 ### void refresh_markers() {#method-refresh-markers}
 
@@ -373,15 +373,15 @@ Shows or hides a kind of marker (the player's filter, kept for the player)
 
 ### MapMarkerInfo search_markers( text: String ) {#method-search-markers}
 
-Finds the markers whose name or kind holds the text and centres the map on the first one; again with the same text, on the next one. Opens the map the marker is on when it is not the open one. The marker found is lit up for highlight_seconds. Returns the marker (null when none)
+Finds the markers whose name or kind holds the text and centers the map on the first one; again with the same text, on the next one. Opens the map the marker is on when it is not the open one. The marker found is lit up for highlight_seconds. Returns the marker (null when none)
 
 ### void focus_marker( marker: MapMarkerInfo, animate: bool = true ) {#method-focus-marker}
 
-Opens the map a marker is on (its interior and floor, or the outdoor map that shows it) and centres it there, lit up
+Opens the map a marker is on (its interior and floor, or the outdoor map that shows it) and centers it there, lit up
 
 ### void focus_world_point( at: Vector3, animate: bool = true ) {#method-focus-world-point}
 
-Opens the map of a place of the world (the deepest zone with a map of its own there, on its floor) centred on it: what a click on the mini map does
+Opens the map of a place of the world (the deepest zone with a map of its own there, on its floor) centered on it: what a click on the mini map does
 
 ### Vector3 ground_point( ground: Vector2 ) {#method-ground-point}
 
@@ -417,11 +417,11 @@ Reads where the party can go again (the list, the network on the map, the bar)
 
 ### bool select_travel( key: String, centre: bool = true ) {#method-select-travel}
 
-Chooses a destination by its key ("&lt;world&gt;:&lt;point&gt;" or "zone:&lt;id&gt;"): the map is centred on it (when it is in this world and `centre`). False when the party cannot go there from here
+Chooses a destination by its key ("&lt;world&gt;:&lt;point&gt;" or "zone:&lt;id&gt;"): the map is centered on it (when it is in this world and `centre`). False when the party cannot go there from here
 
 ### void show_travel_place( at: Vector3 ) {#method-show-travel-place}
 
-Shows a destination chosen in the travel list: the map it is on, whole, so the view stays inside the map (M6 fix: it was centred on the place, which moved a map shown whole off its edges); on the map that is open and zoomed in, the place is put in the middle as before
+Shows a destination chosen in the travel list: the map it is on, whole, so the view stays inside the map (M6 fix: it was centered on the place, which moved a map shown whole off its edges); on the map that is open and zoomed in, the place is put in the middle as before
 
 ### bool travel_to_selected() {#method-travel-to-selected}
 
@@ -461,7 +461,7 @@ What events changed of the overlays of the world (null when there is none)
 
 ### int get_player_level() {#method-get-player-level}
 
-The level of the player looking at the map (0 = unknown): for the colours of the level ranges only (a look: it decides nothing)
+The level of the player looking at the map (0 = unknown): for the colors of the level ranges only (a look: it decides nothing)
 
 ### WeatherSystem get_weather_system() {#method-get-weather-system}
 

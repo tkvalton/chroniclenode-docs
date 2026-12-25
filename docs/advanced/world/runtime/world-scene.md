@@ -108,11 +108,11 @@ A button of the editor: sets the size and the middle of the minimap to the area 
 
 ### float minimap_size = 512.0 {#prop-minimap-size}
 
-The side of the square of the world the minimap covers (metres; it is cut into grid tiles). This square is the ONE map space of the world: the minimap, the world map picture, the fog of war and the reference sheet all cover it
+The side of the square of the world the minimap covers (meters; it is cut into grid tiles). This square is the ONE map space of the world: the minimap, the world map picture, the fog of war and the reference sheet all cover it
 
 ### Vector2 minimap_center = Vector2.ZERO {#prop-minimap-center}
 
-The middle of the area the minimap covers (x, z in metres). 0, 0 for a world built round the origin; Fit Size to Terrain sets it for a terrain that is not
+The middle of the area the minimap covers (x, z in meters). 0, 0 for a world built round the origin; Fit Size to Terrain sets it for a terrain that is not
 
 ### int minimap_grid_divisions = 4 {#prop-minimap-grid-divisions}
 
@@ -156,7 +156,7 @@ Takes the top-down pictures (rect, side, top_y, depth) -&gt; Image instead of th
 
 ### Callable height_override = Callable() {#var-height-override}
 
-Gives the height of the ground (x, z) -&gt; metres (NAN = none) instead of the terrain or physics rays, for the heights of the map style's contour lines. A check sets it
+Gives the height of the ground (x, z) -&gt; meters (NAN = none) instead of the terrain or physics rays, for the heights of the map style's contour lines. A check sets it
 
 ## Method descriptions
 
@@ -190,11 +190,11 @@ Get the bounds of the entire scene (uses same area as minimap)
 
 ### Rect2 get_map_rect() {#method-get-map-rect}
 
-The ONE map space of the world (x, z in metres): the square of the minimap (minimap_center, minimap_size). The minimap tiles, the world picture (WorldData.map_rect), the zone pictures, the fog of war and the reference sheet all cover it, so a place of the world is the same place on every map. Fit Size to Terrain puts it round the terrain with its corner on the grid of 4 m (the cell of the zones)
+The ONE map space of the world (x, z in meters): the square of the minimap (minimap_center, minimap_size). The minimap tiles, the world picture (WorldData.map_rect), the zone pictures, the fog of war and the reference sheet all cover it, so a place of the world is the same place on every map. Fit Size to Terrain puts it round the terrain with its corner on the grid of 4 m (the cell of the zones)
 
 ### Camera3D make_capture_camera( map_rect: Rect2, top_y: float, depth: float ) {#method-make-capture-camera}
 
-The camera that takes a top-down picture of an area of the world (a square, x and z in metres): ORTHOGONAL, as wide as the area, at top_y looking straight down and seeing `depth` metres, on the layers of the minimap. Every pixel of its picture is the place of the world below it, whatever the height of the ground there
+The camera that takes a top-down picture of an area of the world (a square, x and z in meters): ORTHOGONAL, as wide as the area, at top_y looking straight down and seeing `depth` meters, on the layers of the minimap. Every pixel of its picture is the place of the world below it, whatever the height of the ground there
 
 ### String get_terrain_surface_type( target_position: Vector3 ) {#method-get-terrain-surface-type}
 
@@ -202,7 +202,7 @@ The kind of ground at a position (for footsteps): the object under it first, the
 
 ### Dictionary get_ground_hit( position: Vector3 ) {#method-get-ground-hit}
 
-Updated raycast to return the full result dictionary The ground under a foot at a position, from half a metre above it to a metre below: &#123;"position", "normal", "collider"&#125;, or &#123;&#125; when there is none (for the marks on the ground)
+Updated raycast to return the full result dictionary The ground under a foot at a position, from half a meter above it to a meter below: &#123;"position", "normal", "collider"&#125;, or &#123;&#125; when there is none (for the marks on the ground)
 
 ### int sync_travel_points() {#method-sync-travel-points}
 

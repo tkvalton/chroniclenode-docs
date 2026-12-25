@@ -147,7 +147,7 @@ What a character needs, besides what the lesson itself needs (the tier before, t
 
 ### bool hide_until_requirements_met = false {#prop-hide-until-requirements-met}
 
-Not met = the lesson is not listed at all. Off: it is listed, greyed, with the reason
+Not met = the lesson is not listed at all. Off: it is listed, grayed, with the reason
 
 ## Method descriptions
 

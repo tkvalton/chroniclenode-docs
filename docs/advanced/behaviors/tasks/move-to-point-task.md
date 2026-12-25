@@ -54,7 +54,7 @@ The options of movement style: normal, keep facing, backpedal.
 
 - **NORMAL** = `0` - Regular movement with turning
 - **KEEP_FACING** = `1` - Move without changing facing direction
-- **BACKPEDAL** = `2` - Move backwards while keeping current facing
+- **BACKPEDAL** = `2` - Move backward while keeping current facing
 
 ## Property descriptions
 
@@ -66,7 +66,7 @@ Where it walks to. All zeros = no place is set, and the task fails
 
 ### float min_distance = -1.0 {#prop-min-distance}
 
-How far from the place it stops, in metres. -1 = as near as it can
+How far from the place it stops, in meters. -1 = as near as it can
 
 ### bool force_walking = true {#prop-force-walking}
 
@@ -74,7 +74,7 @@ On: it walks. Off: it runs
 
 ### float position_threshold = 0.1 {#prop-position-threshold}
 
-This near to the place, in metres, it is already there and does not set off
+This near to the place, in meters, it is already there and does not set off
 
 *Destination Behavior*
 
@@ -94,7 +94,7 @@ The way it looks when it is there, as a direction (X, Y, Z)
 
 ### MovementStyle movement_style = MovementStyle.NORMAL {#prop-movement-style}
 
-Walk as usual, keep looking the same way, or walk backwards
+Walk as usual, keep looking the same way, or walk backward
 
 *Error Handling*
 

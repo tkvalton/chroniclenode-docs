@@ -115,7 +115,7 @@ Loading screen overlay for scene transitions.
 
 ### ColorRect transition_rect {#var-transition-rect}
 
-Full-screen colour overlay for fade transitions.
+Full-screen color overlay for fade transitions.
 
 ### MessagesManager messages {#var-messages}
 

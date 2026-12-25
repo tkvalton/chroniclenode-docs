@@ -21,7 +21,7 @@ Sound files come in three formats the toolkit accepts: **Ogg Vorbis** (`.ogg`), 
 
 ## Ogg, MP3, WAV
 
-- **Ogg Vorbis** is the all-rounder. Small, free of licences, loops with no gap. Choose it for anything longer than a few seconds.
+- **Ogg Vorbis** is the all-rounder. Small, free of licenses, loops with no gap. Choose it for anything longer than a few seconds.
 - **MP3** also works, but it can leave a **small gap when it loops** (the format pads the ends), so keep it for sounds that play once. For Dynamic Music MP3 is accepted.
 - **WAV** is uncompressed: biggest, fastest. Use it for short sounds that play very often. **A WAV has no place for a tempo**, so it cannot be used in a Dynamic Music (the editor warns).
 

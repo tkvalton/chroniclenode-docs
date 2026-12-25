@@ -57,11 +57,11 @@ The terrain node the provider reads.
 
 ### float search_top = PhysicsGround.DEFAULT_TOP {#prop-search-top}
 
-How high above the world origin the search for the ground at a position starts (metres).
+How high above the world origin the search for the ground at a position starts (meters).
 
 ### float search_depth = PhysicsGround.DEFAULT_DEPTH {#prop-search-depth}
 
-The total length of that search (metres).
+The total length of that search (meters).
 
 ## Method descriptions
 
@@ -87,7 +87,7 @@ The direction the ground at x, z faces.
 
 ### Dictionary get_ground( world: World3D, position: Vector3, up: float, down: float, exclude: Array = [], mask: int = -1 ) {#method-get-ground}
 
-The first ground below `up` metres above the position down to `down` metres below it: &#123;&#125; or &#123;"position", "normal", "collider"&#125;. A mask of -1 is the ground layers of the provider.
+The first ground below `up` meters above the position down to `down` meters below it: &#123;&#125; or &#123;"position", "normal", "collider"&#125;. A mask of -1 is the ground layers of the provider.
 
 ### Dictionary raycast_ground( world: World3D, from: Vector3, to: Vector3, exclude: Array = [] ) {#method-raycast-ground}
 

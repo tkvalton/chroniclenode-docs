@@ -9,14 +9,14 @@ The toolkit comes with one popup, **Message**: a title, a text with formatting, 
 1. Open **Game Settings > UI Settings**, go to the **Popups** list at the bottom and press **Create new popup**. Give it a name.
 2. The editor saves a **copy of the Message scene** in `src/data/popups/`, named after the popup (`welcome_message.tscn` for *Welcome message*; a second one of the same name gets `_2`) and puts it in the list, so it works straight away.
 3. Press **Open** in the list to design it. The root of the scene is a **PopupUI** node. Add labels, images, an animation, anything a Godot UI scene can have.
-4. If the popup has a button that closes it, name that button **ExitButton** (as a *unique name*, with `%`). Nothing else is fixed: the layout, the colours and the animation are yours.
-5. Select the root node and set its **Behaviour** options in the inspector (below). Save the scene. The popup is in the database.
+4. If the popup has a button that closes it, name that button **ExitButton** (as a *unique name*, with `%`). Nothing else is fixed: the layout, the colors and the animation are yours.
+5. Select the root node and set its **Behavior** options in the inspector (below). Save the scene. The popup is in the database.
 
 **Remove** in the list takes a popup out of the list. The scene stays; saving it puts the popup back. A scene that is missing, or whose root is not a PopupUI, is shown in red.
 
 ## The options
 
-These are the **behaviour** of the popup. They are options of the root node of the scene, under **Behaviour** in the inspector:
+These are the **behavior** of the popup. They are options of the root node of the scene, under **Behavior** in the inspector:
 
 | Option | What it does | Default |
 |---|---|---|

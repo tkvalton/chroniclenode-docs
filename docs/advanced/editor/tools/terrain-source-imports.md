@@ -41,10 +41,10 @@ Fitting a source sets its import's size limit (process/size_limit) to the Librar
 - `int` **MODE_LOSSY** = `1`
 - `int` **MODE_VRAM** = `2`
 - `Dictionary` **MODE_NAMES** = `{0: "Lossless", 1: "Lossy", 2: "VRAM compressed", 3: "VRAM uncompressed", 4: ...`
-- `Dictionary` **MAP_KINDS** = `{"albedo": "colour", "emission_map": "colour", "normal": "normal", "roughness...` - The kind of picture each map of a TerrainTextureDefinition is: colour (seen as it is), normal (directions: lighting) or data (numbers: roughness, occlusion, height, subsurface)
+- `Dictionary` **MAP_KINDS** = `{"albedo": "colour", "emission_map": "colour", "normal": "normal", "roughness...` - The kind of picture each map of a TerrainTextureDefinition is: color (seen as it is), normal (directions: lighting) or data (numbers: roughness, occlusion, height, subsurface)
 - `Dictionary` **MAP_NAMES** = `{"albedo": "albedo", "emission_map": "emission texture", "normal": "normal ma...` - The names of the maps for messages
-- `Dictionary` **RECOMMENDED_MODE** = `{"colour": MODE_LOSSLESS, "normal": MODE_LOSSLESS, "data": MODE_LOSSLESS}` - The compression a source should be imported with, by kind (measured on the demo's 73 sources, see docs/systems/texture-streaming-tests.md): lossless keeps the picture exactly and, at the Library texture size without mip levels, is already small. Lossy (WebP) is kept for colour maps a developer chooses it for (source_import = Lossy); normal and data maps stay lossless (lossy blocks show as bumps in the lighting and steps in the height blend)
-- `float` **LOSSY_QUALITY** = `0.9` - The quality of a Lossy colour source (WebP, 0 to 1)
+- `Dictionary` **RECOMMENDED_MODE** = `{"colour": MODE_LOSSLESS, "normal": MODE_LOSSLESS, "data": MODE_LOSSLESS}` - The compression a source should be imported with, by kind (measured on the demo's 73 sources, see docs/systems/texture-streaming-tests.md): lossless keeps the picture exactly and, at the Library texture size without mip levels, is already small. Lossy (WebP) is kept for color maps a developer chooses it for (source_import = Lossy); normal and data maps stay lossless (lossy blocks show as bumps in the lighting and steps in the height blend)
+- `float` **LOSSY_QUALITY** = `0.9` - The quality of a Lossy color source (WebP, 0 to 1)
 - `int` **CHOICE_RECOMMENDED** = `0` - source_import of a TerrainTextureDefinition
 - `int` **CHOICE_LOSSLESS** = `1`
 - `int` **CHOICE_LOSSY** = `2`

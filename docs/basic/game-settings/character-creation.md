@@ -14,7 +14,7 @@ Player picks ─► a template   (a ready-made character, loaded as it is)
                   ├─ an animation set   (from the animation library)
                   ├─ facial features    (which can be edited)
                   ├─ blend shapes       (sliders: nose width, jaw size)
-                  ├─ colours            (skin, hair, eyes)
+                  ├─ colors             (skin, hair, eyes)
                   └─ a class            (which classes may be chosen)
 ```
 
@@ -37,7 +37,7 @@ A **profile** is a ruleset for making a character of one archetype. The **Profil
 | **Animation selection** | The **animation types** the player can choose (`humanoid_default`, `humanoid_heavy`) from the [animation library](/basic/entity-assets/animations), with display names |
 | **Facial features** | Which features appear in the creator for editing: eyes, eyebrows, ears, eye and eyebrow and ear (left and right), nose, teeth, tongue, hair, facial hair |
 | **Blend shapes** | A map of the **label the player sees** to the **blend shape of the mesh**, for sliders: `Nose Width` to `nose_width_blend`. **Add Shape** and **Remove Selected** edit the map |
-| **Color palettes** | The **skin**, **hair** and **eye** colours the player picks from. A default palette is provided |
+| **Color palettes** | The **skin**, **hair** and **eye** colors the player picks from. A default palette is provided |
 | **Class selection** | The [player classes](/basic/entities/player-classes) this profile can choose. Empty = every class |
 
 ## Validate
@@ -46,7 +46,7 @@ A **profile** is a ruleset for making a character of one archetype. The **Profil
 
 ## What happens when the player confirms
 
-The creator builds a **custom character** definition from the choices (the profile id, the body type, the colours, the sliders, the voice, the animations, the class), the new game starts with it as the first member of the party, and it is **saved with the game** as that data: when the game loads, the character is rebuilt from the profile id and the saved choices. This is why a profile id should never be changed once players have used it.
+The creator builds a **custom character** definition from the choices (the profile id, the body type, the colors, the sliders, the voice, the animations, the class), the new game starts with it as the first member of the party, and it is **saved with the game** as that data: when the game loads, the character is rebuilt from the profile id and the saved choices. This is why a profile id should never be changed once players have used it.
 
 ## See also
 

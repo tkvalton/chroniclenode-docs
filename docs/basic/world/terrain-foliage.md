@@ -26,7 +26,7 @@ Turn the terrain mode on, choose a foliage tool and pick the entry in the **foli
 
 The **paint tools** have a box in their bar, **Clear hand-placed foliage** (on at first): where you paint a texture, the foliage you painted by hand goes back to what the textures give, so the clutter of the new texture grows there. Turn it off to keep a tree you placed when you repaint the ground round it. The paint and the clearing are one undo action.
 
-The tools work on **one entry at a time**, the one you chose (Remove all works on every entry). Radius, strength and hardness are the ones of the bar at the bottom, and the **shape** of the [Cursor bar](/basic/world/terrain-sculpting#the-cursor-ring-colour-and-brush-shape) works here too (a square brush, a ring, a spray of spots). Strength is how fast it grows or goes away; hardness is how much of the brush works fully. A stroke is one undo action.
+The tools work on **one entry at a time**, the one you chose (Remove all works on every entry). Radius, strength and hardness are the ones of the bar at the bottom, and the **shape** of the [Cursor bar](/basic/world/terrain-sculpting#the-cursor-ring-color-and-brush-shape) works here too (a square brush, a ring, a spray of spots). Strength is how fast it grows or goes away; hardness is how much of the brush works fully. A stroke is one undo action.
 
 The amounts are saved in the tiles, with the rest of the painting, when you save the scene.
 
@@ -36,18 +36,18 @@ Many numbers meet in the foliage, so here they are in the order they are used. E
 
 | Question | The number | Where it is |
 |---|---|---|
-| How thick can it be at most? | **Density**: the most plants in a square metre (short grass 55, long grass 12, a tree 0.02) | the foliage entry (a group has one for all its scenes) |
+| How thick can it be at most? | **Density**: the most plants in a square meter (short grass 55, long grass 12, a tree 0.02) | the foliage entry (a group has one for all its scenes) |
 | Where do the textures grow it, and how much of the density? | **Weight** of the entry in the **Ground clutter** list of a texture: 1 = the full density, 0.2 = a fifth | the terrain texture |
 | Where do you add it by hand? | The **foliage brush**: painting up to the full density, never more | the brush |
 | Which scene of a group is placed, how often? | **Weight** of each scene in the group (2 = twice as often as 1, 0 = never) | the group |
 | How much of the ground is left bare? | **Patchiness**: 0 none, 0.5 half, 1 all | the foliage entry |
-| How big are the patches and the gaps? | **Patch size** in metres | the foliage entry |
-| How close can two stand? | **Spacing** in metres | the foliage entry |
+| How big are the patches and the gaps? | **Patch size** in meters | the foliage entry |
+| How close can two stand? | **Spacing** in meters | the foliage entry |
 | What can the player turn down? | The clutter setting of the game's settings: it only **takes some away**, nothing moves | the player |
 
-In words, for one square metre of ground: *the density is the most there can be; the texture weight or the brush decides how much of that there is; patchiness and patch size cut patches out of it; spacing keeps neighbours apart; the player's setting can thin it out further.*
+In words, for one square meter of ground: *the density is the most there can be; the texture weight or the brush decides how much of that there is; patchiness and patch size cut patches out of it; spacing keeps neighbors apart; the player's setting can thin it out further.*
 
-**A worked example.** Short grass with density 55, on a texture with the weight 0.5, patchiness 0.3 and patch size 10 m: about 27 blades a square metre where it grows, in patches of about 10 m, with about 30% of the ground bare between them. Paint the same grass by hand with the brush at full and the bare parts stay bare (patchiness applies to the brush too), but where it grows it is the full 55, not more. A tree with density 0.02 and spacing 4 m: one tree in 50 square metres at most, and none closer than 4 m to another.
+**A worked example.** Short grass with density 55, on a texture with the weight 0.5, patchiness 0.3 and patch size 10 m: about 27 blades a square meter where it grows, in patches of about 10 m, with about 30% of the ground bare between them. Paint the same grass by hand with the brush at full and the bare parts stay bare (patchiness applies to the brush too), but where it grows it is the full 55, not more. A tree with density 0.02 and spacing 4 m: one tree in 50 square meters at most, and none closer than 4 m to another.
 
 **Things that are easy to mix up**
 - *Density* is how thick, *weight* is how much of that grows **here**. A weight never makes it thicker than the density.
@@ -56,15 +56,15 @@ In words, for one square metre of ground: *the density is the most there can be;
 - A **group** has the density, spacing, patchiness and patch size; its scenes only have how they look, and their **weights** in the group say how often each is placed. A tree in a group never has a density of its own.
 
 **The brush numbers** do not say how much grows, only what one stroke does:
-- **Radius**: the size of the brush on the ground, in metres.
+- **Radius**: the size of the brush on the ground, in meters.
 - **Strength**: how much **one stroke** does, as a share of the way to full. At 1 a stroke puts down (or takes away) everything under the core of the brush at once; at 0.3 it goes 30% of the way, and you paint again to add more. Holding the mouse still adds nothing more.
-- **Hardness**: how big the full-strength core is, as a share of the radius. At 1 the brush is at full strength right to its edge; at 0.5 it is full in the inner half and fades to nothing at the edge; at 0 only the centre is full. A soft edge makes your strokes thin out into what is round them.
+- **Hardness**: how big the full-strength core is, as a share of the radius. At 1 the brush is at full strength right to its edge; at 0.5 it is full in the inner half and fades to nothing at the edge; at 0 only the center is full. A soft edge makes your strokes thin out into what is round them.
 
 ## What you see
 
 While you paint, the cells of 32 m near the camera are made again behind the scenes and swapped in when they are ready, so the picture does not flicker. Entries are drawn up to their **view distance** (40 m for ground scatter, 250 m for foliage by default: both are set in [Terrain Settings](/basic/game-settings/terrain-settings#foliage-distance); the player's Foliage distance and View distance settings scale them). A cell is made in a worker thread, so a big brush costs frames, not seconds.
 
-**The edge fades.** The last quarter of the view distance of an entry **fades out in a circle round the camera**, and what comes into range fades in: the foliage thins out and is gone, it does not switch off a square cell at a time. The **Foliage fade** property of the Terrain node (*Drawing*, default 0.25) is the share of the view distance the fade takes; 0 turns it off. It is done by the **material**: the materials of the entries are copied with the *Distance Fade* of a StandardMaterial3D set to *Pixel Dither* (cheap, and nothing has to be sorted). A material that already has a distance fade of its own is left as it is, the **foliage shaders** (the ones the trees, bushes and plants of the toolkit use) fade by themselves: the copy of their material gets two numbers, `fade_start` and `fade_end` (metres from the camera), and the shader dithers the pixels away between them. A **material with another shader of your own does not fade** unless it has the two uniforms `fade_start` and `fade_end` (copy the few lines of `foliage_tree_core.gdshaderinc`), or it is cut off at the view distance.
+**The edge fades.** The last quarter of the view distance of an entry **fades out in a circle round the camera**, and what comes into range fades in: the foliage thins out and is gone, it does not switch off a square cell at a time. The **Foliage fade** property of the Terrain node (*Drawing*, default 0.25) is the share of the view distance the fade takes; 0 turns it off. It is done by the **material**: the materials of the entries are copied with the *Distance Fade* of a StandardMaterial3D set to *Pixel Dither* (cheap, and nothing has to be sorted). A material that already has a distance fade of its own is left as it is, the **foliage shaders** (the ones the trees, bushes and plants of the toolkit use) fade by themselves: the copy of their material gets two numbers, `fade_start` and `fade_end` (meters from the camera), and the shader dithers the pixels away between them. A **material with another shader of your own does not fade** unless it has the two uniforms `fade_start` and `fade_end` (copy the few lines of `foliage_tree_core.gdshaderinc`), or it is cut off at the view distance.
 
 **How far foliage is drawn** is set in three places: the **defaults** of [Terrain Settings](/basic/game-settings/terrain-settings#foliage-distance) (40 m for ground scatter, 250 m for foliage), the **View distance** of each entry (Assets > Foliage; 0 = the default of its kind, any other number overrides it) and, for the player, the **Foliage distance** option (a share the game sets) and the **View distance** option of the video settings, which scale it (**Ground clutter** sets how much grass and pebbles there are, not how far).
 
@@ -91,7 +91,7 @@ Plants sway in the wind of the world and bend away from whoever walks through th
 | Grass, flowers, weeds, small plants | `foliage_plant.gdshader` | `foliage_plant_vertex_lit.gdshader` | `foliage_plant_unshaded.gdshader` |
 | The leaves, needles, branches and trunks of trees and bushes | `foliage_tree.gdshader` | `foliage_tree_vertex_lit.gdshader` | `foliage_tree_unshaded.gdshader` |
 
-To use one, give the entry's mesh a **ShaderMaterial** with the shader. **Plant height** (or **Tree height**) is how tall the plant stands **in the world, in metres**: the root stays put and the tip moves most. Heights are measured in the world from the foot, so it does not matter whether the model was made Y-up or Z-up, in metres or centimetres, or scaled in its scene; if the **origin of the model is not at the foot** (it is in the middle of the tree, say) set **Origin above foot** to how many metres above the foot it is. A material is made for one height, so a mesh of another height needs a material of its own.
+To use one, give the entry's mesh a **ShaderMaterial** with the shader. **Plant height** (or **Tree height**) is how tall the plant stands **in the world, in meters**: the root stays put and the tip moves most. Heights are measured in the world from the foot, so it does not matter whether the model was made Y-up or Z-up, in meters or centimeters, or scaled in its scene; if the **origin of the model is not at the foot** (it is in the middle of the tree, say) set **Origin above foot** to how many meters above the foot it is. A material is made for one height, so a mesh of another height needs a material of its own.
 
 ### Why plants light badly, and the fix
 
@@ -103,8 +103,8 @@ A plant made of flat cards is lit by the way each card happens to face the sun: 
 The three lightings:
 
 - **Lit per pixel**: the soft light described above, with shadows. Use this one unless you have a reason.
-- **Lit per vertex**: the light is worked out at the corners of the triangles, which is cheaper and softer still. There is no wrap of the light (turn the normal mode towards the sky or the crown to soften it).
-- **Unshaded**: no light at all: the colours as they are, a flat painted look, the cheapest. It gets no sunlight and no shadows, so night is as bright as day: **Flat brightness** sets how bright it is.
+- **Lit per vertex**: the light is worked out at the corners of the triangles, which is cheaper and softer still. There is no wrap of the light (turn the normal mode toward the sky or the crown to soften it).
+- **Unshaded**: no light at all: the colors as they are, a flat painted look, the cheapest. It gets no sunlight and no shadows, so night is as bright as day: **Flat brightness** sets how bright it is.
 
 ### The settings
 
@@ -112,22 +112,22 @@ Both shaders (and all three lightings) have the same settings, in groups in the 
 
 | Group | Setting | What it does |
 |---|---|---|
-| Look | **Albedo texture** | The picture (alpha cuts out the shape). Empty = plain colour: grass blades |
-| | **Root color**, **Tip color** (plants) / **Tint** (trees) | The colour at the root and at the tip; the tint of a tree. The vertex colours of the mesh and the tint variation of the scatter are used too |
+| Look | **Albedo texture** | The picture (alpha cuts out the shape). Empty = plain color: grass blades |
+| | **Root color**, **Tip color** (plants) / **Tint** (trees) | The color at the root and at the tip; the tint of a tree. The vertex colors of the mesh and the tint variation of the scatter are used too |
 | | **Alpha cutoff** | Pixels with less alpha than this are not drawn |
 | | **UV scale** (trees) | How often the picture repeats (a trunk: 1 by 2) |
 | | **Use normal map**, **Normal texture**, **Normal strength** (trees) | The bumps of the bark. The mesh needs tangents, as an imported model with a normal map has |
 | | **Roughness** (trees) | How rough the surface is |
-| Movement | **Plant height** / **Tree height** | How tall it stands in the world, in metres |
-| | **Origin above root** / **Origin above foot** | How far above its foot the origin of the model is, in metres (0 = at the foot) |
+| Movement | **Plant height** / **Tree height** | How tall it stands in the world, in meters |
+| | **Origin above root** / **Origin above foot** | How far above its foot the origin of the model is, in meters (0 = at the foot) |
 | | **Wind amount** / **Sway amount** | 0 = still, 1 = as the wind says, 2 = twice as much |
 | | **Stiffness** | 0 = bends from the ground up, 1 = only the top bends (a thick trunk) |
 | | **Flutter amount** (trees) | How much the leaves flutter by themselves (0 for a trunk) |
 | | **Brush amount** | How much a body that walks through bends it: 0 = not at all (a tree), 1 = as much as it can (a low bush) |
 | Lighting | **Normal mode** | *Plants:* Mesh normals, Up, or a Mix of mesh and up. *Trees:* Mesh normals (a trunk), Canopy (a ball: leaves made of cards), or Up |
-| | **Normal soften** | How far the normals go towards the sky or the ball (0 = the mesh, 1 = all the way) |
-| | **Canopy center**, **Canopy radius** (trees) | Where the middle of the crown is (a move in metres from 65 percent of the tree's height) and how big it is in metres (0 = 40 percent of the height) |
-| | **Inner tint**, **Outer tint** (trees) | Leaves deep in the crown are darker: the colour is mixed from one to the other by how deep the leaf is |
+| | **Normal soften** | How far the normals go toward the sky or the ball (0 = the mesh, 1 = all the way) |
+| | **Canopy center**, **Canopy radius** (trees) | Where the middle of the crown is (a move in meters from 65 percent of the tree's height) and how big it is in meters (0 = 40 percent of the height) |
+| | **Inner tint**, **Outer tint** (trees) | Leaves deep in the crown are darker: the color is mixed from one to the other by how deep the leaf is |
 | | **Light wrap** | How far the light wraps round a card (lit per pixel only) |
 | | **Translucency** | How much light shows through a thin leaf |
 | | **Flat brightness** | How bright the plant is without light (unshaded only) |
@@ -138,7 +138,7 @@ For a **trunk** use the tree shader with **Normal mode = Mesh normals**, **Flutt
 
 ### The trees and bushes of the demo
 
-The tree and bush scenes of the asset pack (birch, common, maple, palm, pine, twisted, dead and burnt trees, the common bushes) already use the **tree shader**: each scene has its materials in `assets/foliage/pack_materials/<folder>/` (a bark and a leaves material, and a flowers one for the bushes with flowers), set as the **material overrides** of the scene's mesh nodes. Each material has the height, the origin and the crown of **its own scene** (measured, not typed), the picture and the colour of the pack material it replaces, the bark's normal map where the pack had one, a stiff trunk with no flutter, and leaves that are lit as a ball and flutter. The look of a kind of tree (how much it sways, how much its leaves flutter) is in the table `LOOKS` of `tests/tools/make_pack_materials.gd`: change it and run the tool again to make every material of that kind again:
+The tree and bush scenes of the asset pack (birch, common, maple, palm, pine, twisted, dead and burnt trees, the common bushes) already use the **tree shader**: each scene has its materials in `assets/foliage/pack_materials/<folder>/` (a bark and a leaves material, and a flowers one for the bushes with flowers), set as the **material overrides** of the scene's mesh nodes. Each material has the height, the origin and the crown of **its own scene** (measured, not typed), the picture and the color of the pack material it replaces, the bark's normal map where the pack had one, a stiff trunk with no flutter, and leaves that are lit as a ball and flutter. The look of a kind of tree (how much it sways, how much its leaves flutter) is in the table `LOOKS` of `tests/tools/make_pack_materials.gd`: change it and run the tool again to make every material of that kind again:
 
 ```bash
 Godot --headless --script res://tests/tools/make_pack_materials.gd

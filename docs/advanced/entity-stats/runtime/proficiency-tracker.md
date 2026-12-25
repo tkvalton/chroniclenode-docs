@@ -94,7 +94,7 @@ Adds levels for as long as something lasts (an effect with a duration). Give the
 
 ### float get_experience( proficiency_id: int ) {#method-get-experience}
 
-The experience towards the next level
+The experience toward the next level
 
 ### float get_experience_to_next( proficiency_id: int ) {#method-get-experience-to-next}
 
@@ -106,7 +106,7 @@ Adds experience, and levels up as far as it reaches. Returns the levels gained
 
 ### void set_level( proficiency_id: int, level: int ) {#method-set-level}
 
-Sets the level directly (a trainer, a reward, a cheat). The experience towards the next level starts again
+Sets the level directly (a trainer, a reward, a cheat). The experience toward the next level starts again
 
 ### int add_levels( proficiency_id: int, levels: int ) {#method-add-levels}
 

@@ -42,7 +42,7 @@ The numbers of an ability a rank can change
 - **CAST_DURATION** = `3` - The cast time (abilities with a cast)
 - **CHANNEL_DURATION** = `4` - How long a channel lasts (abilities with a channel)
 - **CHANNEL_TICK_RATE** = `5` - How often a channel ticks (abilities with a channel)
-- **MAX_RANGE** = `6` - The range in metres (unlimited stays unlimited)
+- **MAX_RANGE** = `6` - The range in meters (unlimited stays unlimited)
 - **DRAIN_PER_SECOND** = `7` - The resource a toggle drains each second (toggle abilities)
 - **COMBO_TIMEOUT** = `8` - The time to the next step of a combo (combo abilities)
 

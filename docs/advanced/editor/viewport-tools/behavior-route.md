@@ -4,11 +4,11 @@
 
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 
-The map of a behaviour script, without any editor object: what each task is on the ground (a route, a point, an area, a link to a person or an object), the lines to draw for it, and the texts the Behaviour tab shows (a title and a summary of a task, the kind and the time of a schedule, who uses a script). BehaviorGizmoPlugin draws the lines in the 3D viewport and BehaviorPanel shows the texts; this class only answers, so it can be tested without an editor.
+The map of a behavior script, without any editor object: what each task is on the ground (a route, a point, an area, a link to a person or an object), the lines to draw for it, and the texts the Behavior tab shows (a title and a summary of a task, the kind and the time of a schedule, who uses a script). BehaviorGizmoPlugin draws the lines in the 3D viewport and BehaviorPanel shows the texts; this class only answers, so it can be tested without an editor.
 
 ## Description
 
-A task is described by a Dictionary: kind     "route" (points, one after the other), "point" (one place), "area" (a centre and a radius), "link" (a line to the thing with a unique id) or "none" (nothing on the ground) points   the places (route, point) closed   a route that goes round (the loop pattern) center, radius   the area target_id        the unique id of a link facing           a direction the NPC faces on arrival (point) label    what the shape is ("Patrol", "Move to", "Wander" ...)
+A task is described by a Dictionary: kind     "route" (points, one after the other), "point" (one place), "area" (a center and a radius), "link" (a line to the thing with a unique id) or "none" (nothing on the ground) points   the places (route, point) closed   a route that goes round (the loop pattern) center, radius   the area target_id        the unique id of a link facing           a direction the NPC faces on arrival (point) label    what the shape is ("Patrol", "Move to", "Wander" ...)
 
 ## Methods
 
@@ -36,8 +36,8 @@ A task is described by a Dictionary: kind     "route" (points, one after the oth
 
 ## Constants
 
-- `Array[Color]` **SCHEDULE_COLORS** = `[` - One colour per schedule (the first schedule is the first colour); more schedules than colours use them again
-- `float` **MARK** = `0.3` - The size of the mark of a point, in metres
+- `Array[Color]` **SCHEDULE_COLORS** = `[` - One color per schedule (the first schedule is the first color); more schedules than colors use them again
+- `float` **MARK** = `0.3` - The size of the mark of a point, in meters
 - `float` **LIFT** = `0.15` - How high over the point the lines are drawn (so they are not inside the ground)
 - `int` **CIRCLE_SEGMENTS** = `40` - The number of segments of the circle of an area
 
@@ -113,7 +113,7 @@ The shapes of the tasks of a schedule, in order (a wander schedule with no task 
 
 ### Dictionary build_lines( script: ModularBehaviorScript, origin: Vector3, to_local: Callable, find_target: Callable, focus_schedule: int = -1, focus_task: int = -1, only_focus: bool = false ) {#method-build-lines}
 
-The lines to draw for a script, by the name of the material they are drawn with ("s0" ... "s7" the bright colour of a schedule, "d0" ... "d7" its dim one, "focus" the task being looked at, "link" the lines to people and objects). `origin` is where the NPC is placed. `to_local` turns a world point into the space of the drawing; `find_target` answers with the world position of a unique id (a Vector3, or null when the thing is not in the scene). `focus_schedule` / `focus_task` are the ones the tab has chosen (-1 = none: every schedule is bright); `only_focus` leaves out the other schedules
+The lines to draw for a script, by the name of the material they are drawn with ("s0" ... "s7" the bright color of a schedule, "d0" ... "d7" its dim one, "focus" the task being looked at, "link" the lines to people and objects). `origin` is where the NPC is placed. `to_local` turns a world point into the space of the drawing; `find_target` answers with the world position of a unique id (a Vector3, or null when the thing is not in the scene). `focus_schedule` / `focus_task` are the ones the tab has chosen (-1 = none: every schedule is bright); `only_focus` leaves out the other schedules
 
 ### Variant find_unique_position( scene_root: Node, unique_id: int ) {#method-find-unique-position}
 

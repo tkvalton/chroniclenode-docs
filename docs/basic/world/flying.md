@@ -19,7 +19,7 @@ It is in the **Status and control** group of the effect editor. It needs a **dur
 |---|---|---|
 | **Flight logic** | How the entity flies (see [your own flight](#your-own-flight)). Empty = it floats | empty |
 | **Speed multiplier** | How fast it moves compared with how fast it moves on the ground | `1` |
-| **Vertical speed** | How fast it goes up and down, in metres per second | `5` |
+| **Vertical speed** | How fast it goes up and down, in meters per second | `5` |
 | **Follows camera pitch** | Forward goes up when the camera looks up. Off: only jump and crouch go up and down | on |
 | **Hover when idle** | Hangs where it is when no key is pressed. Off: it sinks slowly | on |
 | **Priority** | Which flight wins when two are on: a flight effect is `5`, a mount `10`, a volume `0`. A flying mount wins while it is ridden and the flight is back when the rider gets off | `5` |
@@ -46,7 +46,7 @@ With **Fly key** on *None* (default) one flies as long as the flight lasts. With
 
 A flight that is stopped is not taken away: the entity comes down gently, walks when it touches the ground (or swims in water), and flies again when nothing stops it any more. This counts for Flight effects and flying mounts, not for a weightless room.
 
-- **A ceiling.** A [world](/basic/world/worlds#flying) has **Flying up to**: no ceiling, metres above the ground, or a height of the world. A [zone](/basic/world/zones#flying-in-a-zone) can have its own. It is no wall: the way up slows down over the last 6 m, and whoever is above it sinks to it.
+- **A ceiling.** A [world](/basic/world/worlds#flying) has **Flying up to**: no ceiling, meters above the ground, or a height of the world. A [zone](/basic/world/zones#flying-in-a-zone) can have its own. It is no wall: the way up slows down over the last 6 m, and whoever is above it sinks to it.
 - **No flying.** A [movement volume](/basic/world/movement-volumes#where-nobody-may-fly) can forbid it.
 
 ## Falling

@@ -17,7 +17,7 @@ What the panels that make their fields from a script share: the comment of a fie
 
 ### void finish( container: Container, before: int, object: Object, property: String, docs: Dictionary ) {#method-finish}
 
-Called after a field was added to `container` (it had `before` children): the new row gets the comment of the field as its tooltip, unless it has one. When nothing was added, a grey row says that the field cannot be edited here, with a button to the Inspector
+Called after a field was added to `container` (it had `before` children): the new row gets the comment of the field as its tooltip, unless it has one. When nothing was added, a gray row says that the field cannot be edited here, with a button to the Inspector
 
 ### bool is_class_or_child( type: String, base: String ) {#method-is-class-or-child}
 

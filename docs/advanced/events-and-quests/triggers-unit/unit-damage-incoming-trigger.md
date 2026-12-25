@@ -6,7 +6,7 @@
 
 **Inherited by:** [EntityDamageIncomingTrigger](/advanced/events-and-quests/triggers-entity/entity-damage-incoming-trigger)
 
-Triggers when a unit is about to take damage: before its armour, blocks and shields. Whom it is about: `who` (UnitEventTrigger)
+Triggers when a unit is about to take damage: before its armor, blocks and shields. Whom it is about: `who` (UnitEventTrigger)
 
 ## Properties
 

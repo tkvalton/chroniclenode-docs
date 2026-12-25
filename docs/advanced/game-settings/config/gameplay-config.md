@@ -50,6 +50,7 @@ Configuration for gameplay rules and mechanics
 | `SoundVariation` | [sound_variation_world](#prop-sound-variation-world) |  |
 | `SoundVariation` | [sound_variation_interface](#prop-sound-variation-interface) |  |
 | `bool` | [developer_commands](#prop-developer-commands) | `false` |
+| `bool` | [load_spawns_ahead](#prop-load-spawns-ahead) | `true` |
 | `bool` | [fog_of_war_enabled](#prop-fog-of-war-enabled) | `true` |
 | `int` | [fog_layers](#prop-fog-layers) | `2` |
 | `bool` | [fog_persist_exploration](#prop-fog-persist-exploration) | `true` |
@@ -328,6 +329,7 @@ Configuration for gameplay rules and mechanics
 | `float` | [lod_distance_low](#prop-lod-distance-low) | `250.0` |
 | `float` | [lod_distance_minimal](#prop-lod-distance-minimal) | `400.0` |
 | `FarAnimations` | [lod_far_animations](#prop-lod-far-animations) | `FarAnimations.PLAY` |
+| `bool` | [lod_rest_standing](#prop-lod-rest-standing) | `false` |
 | `bool` | [lod_lock_outside_terrain](#prop-lod-lock-outside-terrain) | `true` |
 | `float` | [lod_interval_high](#prop-lod-interval-high) | `0.1` |
 | `float` | [lod_interval_medium](#prop-lod-interval-medium) | `0.5` |
@@ -379,8 +381,8 @@ How much experience a defeated NPC gives
 Whether the levels of NPCs follow the level of the player
 
 - **OFF** = `0` - NPCs keep the level of their definition
-- **SCALE_UP** = `1` - NPCs weaker than the player are raised towards the player's level
-- **SCALE_DOWN** = `2` - NPCs stronger than the player are lowered towards the player's level
+- **SCALE_UP** = `1` - NPCs weaker than the player are raised toward the player's level
+- **SCALE_DOWN** = `2` - NPCs stronger than the player are lowered toward the player's level
 - **BOTH** = `3` - Both
 
 ### enum ScalingReference {#enum-scalingreference}
@@ -557,7 +559,7 @@ What the animations of NPCs at the farthest detail (beyond the MINIMAL distance)
 Fog visibility states (fog-based)
 
 - **VISIBLE** = `0` - In player vision range - fully visible
-- **EXPLORED** = `1` - Previously seen but not in vision - greyed/hidden
+- **EXPLORED** = `1` - Previously seen but not in vision - grayed/hidden
 - **SHROUDED** = `2` - Never seen - completely hidden
 
 ### enum FogEntityHideMode {#enum-fogentityhidemode}
@@ -743,11 +745,11 @@ Make the footstep, jump and landing sounds from the movement of the entities (a 
 
 ### float footstep_stride_walk = 0.8 {#prop-footstep-stride-walk}
 
-The distance in metres between two footsteps while walking (or crouching)
+The distance in meters between two footsteps while walking (or crouching)
 
 ### float footstep_stride_run = 1.5 {#prop-footstep-stride-run}
 
-The distance in metres between two footsteps while running
+The distance in meters between two footsteps while running
 
 ### bool footprints_enabled = true {#prop-footprints-enabled}
 
@@ -759,7 +761,7 @@ The most marks (footprints, tracks, scorches ...) there can be on the ground at 
 
 ### float footprint_view_distance = 40.0 {#prop-footprint-view-distance}
 
-How far from the camera the marks on the ground are drawn, in metres
+How far from the camera the marks on the ground are drawn, in meters
 
 ### float footstep_swim_interval = 1.3 {#prop-footstep-swim-interval}
 
@@ -773,7 +775,7 @@ The walk and run animations play at the movement speed: a slowed entity walks sl
 
 ### float step_height = 0.35 {#prop-step-height}
 
-The highest step a character walks up without a jump, in metres: stairs and kerbs, for the player and for NPCs. Walls, steep slopes and other characters are never climbed. 0 = none (a round body still rolls over about 11 cm). Mounts have a step height of their own (their drive logic)
+The highest step a character walks up without a jump, in meters: stairs and curbs, for the player and for NPCs. Walls, steep slopes and other characters are never climbed. 0 = none (a round body still rolls over about 11 cm). Mounts have a step height of their own (their drive logic)
 
 ### float crouch_height = 0.65 {#prop-crouch-height}
 
@@ -858,6 +860,12 @@ Interface: the sounds of the menus, buttons and windows. Default = Off (each sou
 ### bool developer_commands = false {#prop-developer-commands}
 
 The developer commands of the chat box (/give, /xp, /level, /money, /addtime, /settime, /quest). Turn them off for a release
+
+*Loading*
+
+### bool load_spawns_ahead = true {#prop-load-spawns-ahead}
+
+What the spawners of a world can make (NPCs, objects, items) is read while the world loads, on a thread: the loading takes no longer. Off: each is read when the first of its kind appears, and the game may stand still for a moment (0.05 to 0.15 s for an NPC with new meshes). It costs the memory of the kinds that never appear
 
 *Fog of War*
 
@@ -949,15 +957,15 @@ The map fog: the world map and the mini map are dark where the party has not wal
 
 ### float map_fog_cell = 4.0 {#prop-map-fog-cell}
 
-The side of a cell of the map fog (metres): smaller = finer edges and more memory (a 1024 m world at 4 m is 256 x 256 bytes). A large world gets larger cells (at most 1024 a side)
+The side of a cell of the map fog (meters): smaller = finer edges and more memory (a 1024 m world at 4 m is 256 x 256 bytes). A large world gets larger cells (at most 1024 a side)
 
 ### float map_fog_reveal_radius = 40.0 {#prop-map-fog-reveal-radius}
 
-How far round each member of the party walking clears the map fog (metres)
+How far round each member of the party walking clears the map fog (meters)
 
 ### Color map_fog_color = Color(0.04, 0.04, 0.06, 0.85) {#prop-map-fog-color}
 
-The colour of the map fog over the maps (its alpha: how dark)
+The color of the map fog over the maps (its alpha: how dark)
 
 ### bool map_fog_hides_creatures = true {#prop-map-fog-hides-creatures}
 
@@ -977,7 +985,7 @@ Loot in the map fog is not drawn
 
 ### float marker_found_radius = 30.0 {#prop-marker-found-radius}
 
-A placed marker (Discovery: Found) is found when a member of the party walks this close (metres; 0 = only viewpoints, map items and events find it). A marker can say its own
+A placed marker (Discovery: Found) is found when a member of the party walks this close (meters; 0 = only viewpoints, map items and events find it). A marker can say its own
 
 ### int marker_discovery_xp = 0 {#prop-marker-discovery-xp}
 
@@ -1003,7 +1011,7 @@ Draw the area of an objective (a circle, or the zone shaded on the world map) ro
 
 ### float objective_area_radius = 30.0 {#prop-objective-area-radius}
 
-The radius of the area of a spawner that has no shape of its own (a painted spawner: the circle round the spawner; metres)
+The radius of the area of a spawner that has no shape of its own (a painted spawner: the circle round the spawner; meters)
 
 ### bool super_tracking_enabled = true {#prop-super-tracking-enabled}
 
@@ -1027,7 +1035,7 @@ A waypoint is taken off when the player reaches it
 
 ### float waypoint_arrival_radius = 6.0 {#prop-waypoint-arrival-radius}
 
-How close the player has to come to reach a waypoint (metres)
+How close the player has to come to reach a waypoint (meters)
 
 ### bool route_enabled = true {#prop-route-enabled}
 
@@ -1043,7 +1051,7 @@ How often the route may be worked out again (real seconds; it is only worked out
 
 ### float route_move_threshold = 8.0 {#prop-route-move-threshold}
 
-How far the player or the target has to move before the route is worked out again (metres)
+How far the player or the target has to move before the route is worked out again (meters)
 
 ### String tracked_beam_vfx = "" {#prop-tracked-beam-vfx}
 
@@ -1051,7 +1059,7 @@ A beam at the followed target: an effect of the VFX library (a Loop effect, the 
 
 ### float beam_hide_distance = 15.0 {#prop-beam-hide-distance}
 
-The beam is hidden when the player is this close to the target (metres; 0 = always shown)
+The beam is hidden when the player is this close to the target (meters; 0 = always shown)
 
 ### bool screen_markers_enabled = true {#prop-screen-markers-enabled}
 
@@ -1067,7 +1075,7 @@ The kinds of marker the compass shows near the player (the followed target and t
 
 ### float compass_range = 200.0 {#prop-compass-range}
 
-How far round the player the compass shows markers (metres)
+How far round the player the compass shows markers (meters)
 
 ### float compass_field = 180.0 {#prop-compass-field}
 
@@ -1097,7 +1105,7 @@ What a free trip costs (in the currency above)
 
 ### float free_travel_cost_per_km = 0.0 {#prop-free-travel-cost-per-km}
 
-What a free trip costs more for each kilometre of a straight line (rounded up; a trip to another world costs the amount above only)
+What a free trip costs more for each kilometer of a straight line (rounded up; a trip to another world costs the amount above only)
 
 ### float free_travel_cooldown = 0.0 {#prop-free-travel-cooldown}
 
@@ -1105,7 +1113,7 @@ Seconds of play before the party can travel freely again (0 = none). The travel 
 
 ### float free_travel_minutes_per_km = 10.0 {#prop-free-travel-minutes-per-km}
 
-The game minutes a free trip takes for each kilometre (with Travel advances clock; a trip to another world takes 60)
+The game minutes a free trip takes for each kilometer (with Travel advances clock; a trip to another world takes 60)
 
 ### bool travel_network_enabled = false {#prop-travel-network-enabled}
 
@@ -1125,7 +1133,7 @@ A route with a ride plays it (the party carried along the route's path); off: ev
 
 ### float travel_point_radius = 10.0 {#prop-travel-point-radius}
 
-How close the party stands to a travel point to travel from it (metres)
+How close the party stands to a travel point to travel from it (meters)
 
 ### bool travel_blocked_in_combat = true {#prop-travel-blocked-in-combat}
 
@@ -1141,7 +1149,7 @@ No travel while mounted; off: the party gets off its mounts and travels
 
 ### bool travel_advances_clock = false {#prop-travel-advances-clock}
 
-A trip moves the clock of the game on by its travel time (the minutes of a route; free trips by the kilometre)
+A trip moves the clock of the game on by its travel time (the minutes of a route; free trips by the kilometer)
 
 ### float travel_fade_seconds = 0.4 {#prop-travel-fade-seconds}
 
@@ -1149,7 +1157,7 @@ The real seconds the screen takes to go dark, and again to come back (a trip in 
 
 ### bool travel_notice = true {#prop-travel-notice}
 
-Show a message ("Travelled to Goldshire") when the party arrives
+Show a message ("Traveled to Goldshire") when the party arrives
 
 *Map Look*
 
@@ -1179,7 +1187,7 @@ The size of the names of zones (pixels; 0 = a little bigger than the text of the
 
 ### Color map_names_color = Color(1.0, 1.0, 1.0, 0.92) {#prop-map-names-color}
 
-The colour of the names of zones (a zone only heard of is faded, the one under the mouse is lit)
+The color of the names of zones (a zone only heard of is faded, the one under the mouse is lit)
 
 ### int map_names_letter_spacing = 0 {#prop-map-names-letter-spacing}
 
@@ -1223,15 +1231,15 @@ The icon of the weather of each zone beside its name on the world map (the Map i
 
 ### bool map_territory = false {#prop-map-territory}
 
-Each zone held by a faction (Worlds editor &gt; Zones &gt; Held by; an event can change it) is shaded on the world map in the colour of what the faction is to the player, with a pattern of its own: friendly dots, neutral level lines, a hostile grid. The player can turn it off
+Each zone held by a faction (Worlds editor &gt; Zones &gt; Held by; an event can change it) is shaded on the world map in the color of what the faction is to the player, with a pattern of its own: friendly dots, neutral level lines, a hostile grid. The player can turn it off
 
 ### bool map_territory_faction_colors = false {#prop-map-territory-faction-colors}
 
-The territory in each faction's own colour (the Faction's colour, shaded only, no pattern) instead of the colour of what it is to the player
+The territory in each faction's own color (the Faction's color, shaded only, no pattern) instead of the color of what it is to the player
 
 ### bool map_level_ranges = false {#prop-map-level-ranges}
 
-"Lv 10-15" under the name of each zone that has levels (Worlds editor &gt; Zones &gt; Levels), coloured by how hard it is for the player. Never shown while NPC Level Scaling is on. The player can turn it off
+"Lv 10-15" under the name of each zone that has levels (Worlds editor &gt; Zones &gt; Levels), colored by how hard it is for the player. Never shown while NPC Level Scaling is on. The player can turn it off
 
 *Breath*
 
@@ -1281,11 +1289,11 @@ Who is hurt by a deep fall: nobody, only the players, or everyone
 
 ### float fall_damage_safe_height = 6.0 {#prop-fall-damage-safe-height}
 
-A fall up to this many metres does nothing
+A fall up to this many meters does nothing
 
 ### float fall_damage_per_meter = 0.05 {#prop-fall-damage-per-meter}
 
-The share of the full health each metre above that takes (0.05 = 5 %; 20 metres more are deadly)
+The share of the full health each meter above that takes (0.05 = 5 %; 20 meters more are deadly)
 
 ### bool fall_damage_after_flight = false {#prop-fall-damage-after-flight}
 
@@ -1467,7 +1475,7 @@ The player can save from the menu (off: only the autosaves keep the game)
 
 ### bool allow_save_during_combat = false {#prop-allow-save-during-combat}
 
-The player can save during a fight, also when the menu stops time (off: Save is grey in a fight; an autosave waits until the fight ends)
+The player can save during a fight, also when the menu stops time (off: Save is gray in a fight; an autosave waits until the fight ends)
 
 ### int max_save_slots = 10 {#prop-max-save-slots}
 
@@ -1605,7 +1613,7 @@ Who in the party gets the experience of a defeated NPC: Everyone (wherever they 
 
 ### float party_experience_range = 60.0 {#prop-party-experience-range}
 
-Nearby: how far (in metres) from the defeated NPC a member still gets its experience
+Nearby: how far (in meters) from the defeated NPC a member still gets its experience
 
 ### int max_reserve_companions = 6 {#prop-max-reserve-companions}
 
@@ -1637,11 +1645,11 @@ The first member of the party is the main character: it cannot wait in the reser
 
 ### float companion_follow_distance = 3.0 {#prop-companion-follow-distance}
 
-How far (in metres) a companion stays behind the member the player controls (each further companion stands a little farther back)
+How far (in meters) a companion stays behind the member the player controls (each further companion stands a little farther back)
 
 ### float companion_assist_range = 25.0 {#prop-companion-assist-range}
 
-How far from a fighting party member (in metres) a companion joins the fight
+How far from a fighting party member (in meters) a companion joins the fight
 
 ### bool companions_use_abilities = true {#prop-companions-use-abilities}
 
@@ -1823,7 +1831,7 @@ An enemy leaves its target for someone else when they have more than this percen
 
 ### float leash_distance = 40.0 {#prop-leash-distance}
 
-How far an enemy follows, in metres from the place where it joined the fight (not from its target). Farther than that it gives up: it walks back, cannot be hurt or pulled on its way, and is healthy again. It also gives up a target it cannot get to for 10 seconds. 0: enemies never give up. A combat script can have its own distance
+How far an enemy follows, in meters from the place where it joined the fight (not from its target). Farther than that it gives up: it walks back, cannot be hurt or pulled on its way, and is healthy again. It also gives up a target it cannot get to for 10 seconds. 0: enemies never give up. A combat script can have its own distance
 
 *Damage Results*
 
@@ -1871,7 +1879,7 @@ What happens to a pool's current value when its maximum changes from equipment, 
 
 ### CapacityRule level_up_capacity_rule = CapacityRule.ADD_GAIN {#prop-level-up-capacity-rule}
 
-What happens to the current value of a pool whose maximum grows because the entity levelled up (stat growth, see the stat editor's Level Growth). Add the gain: the level-up health is available at once
+What happens to the current value of a pool whose maximum grows because the entity leveled up (stat growth, see the stat editor's Level Growth). Add the gain: the level-up health is available at once
 
 *Combat Log*
 
@@ -1899,7 +1907,7 @@ Do attacks have to hit? Off (default): no attack ever misses, whatever the abili
 
 ### float melee_range = 5.0 {#prop-melee-range}
 
-An ability with Attack style: Automatic is melee when its range is at most this many metres, ranged beyond that
+An ability with Attack style: Automatic is melee when its range is at most this many meters, ranged beyond that
 
 ### float base_melee_hit_chance = 0.95 {#prop-base-melee-hit-chance}
 
@@ -1957,7 +1965,7 @@ Whose hits count: only the player's hits, the player's hits and hurts (also a he
 
 ### float hit_stop_camera_radius = 30.0 {#prop-hit-stop-camera-radius}
 
-For any hit near the camera: the metres from the camera within which the attacker or the target counts as near (with Only the fighters: the metres from the nearest member of the party; Only the look measures from the camera, as it is a look of this screen)
+For any hit near the camera: the meters from the camera within which the attacker or the target counts as near (with Only the fighters: the meters from the nearest member of the party; Only the look measures from the camera, as it is a look of this screen)
 
 ### HitStopWhere hit_stop_where = HitStopWhere.WHOLE_WORLD {#prop-hit-stop-where}
 
@@ -2064,6 +2072,12 @@ Distance for MINIMAL detail (rare updates)
 ### FarAnimations lod_far_animations = FarAnimations.PLAY {#prop-lod-far-animations}
 
 What the animations of NPCs beyond the MINIMAL distance do (each costs a little every frame, also behind the camera). Stop unseen: they stop while no camera sees the NPC; the sounds of its animations stop with them, so do not use it with a MINIMAL distance within earshot. Stop: they stop in view as well, and the NPC stands still in its pose. An NPC that fights or is dead always plays them, and one that comes back is in the pose it would have had
+
+*LOD Standing*
+
+### bool lod_rest_standing = false {#prop-lod-rest-standing}
+
+NPCs who stand still on firm ground move their body only in every 6th physics step (about 0.1 ms each and step: worth it with many people standing about). They wake at once when anything moves them. Never the player, party members, a mount with a rider or an NPC in a fight, and never on a floor that can move. What may be seen: something that pushes them without a velocity of their own is noticed up to 0.1 s later
 
 *Terrain Range*
 

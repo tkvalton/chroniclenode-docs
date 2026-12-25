@@ -36,7 +36,7 @@ A place is a dictionary: &#123;"kind": &amp;"point" / &amp;"area" / &amp;"zone",
 ## Constants
 
 - `int` **MAX_NODES** = `6` - The most NPCs or nodes of a kind given as places (the nearest to the player)
-- `float` **DEFAULT_AREA_RADIUS** = `30.0` - The radius of the area of a spawner that has no shape of its own (a painted or a point spawner; metres): the project's Gameplay Config &gt; Map Quests and Routes &gt; Objective area radius
+- `float` **DEFAULT_AREA_RADIUS** = `30.0` - The radius of the area of a spawner that has no shape of its own (a painted or a point spawner; meters): the project's Gameplay Config &gt; Map Quests and Routes &gt; Objective area radius
 
 ## Method descriptions
 

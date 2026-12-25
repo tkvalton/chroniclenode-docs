@@ -4,7 +4,7 @@
 
 **Inherits:** [HBoxContainer](https://docs.godotengine.org/en/stable/classes/class_hboxcontainer.html)
 
-The field of a setting that holds the id of a part of a definition (PropertySelectorRegistry.register_part): a list of the parts of what the other settings choose, by name. Greyed out while nothing is chosen there. An id that is no part of it stays, and is shown as missing.
+The field of a setting that holds the id of a part of a definition (PropertySelectorRegistry.register_part): a list of the parts of what the other settings choose, by name. Grayed out while nothing is chosen there. An id that is no part of it stays, and is shown as missing.
 
 ## Variables
 

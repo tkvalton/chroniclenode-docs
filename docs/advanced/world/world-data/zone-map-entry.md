@@ -40,7 +40,7 @@ The picture
 
 ### Rect2 rect = Rect2() {#prop-rect}
 
-The area of the world (x, z in metres) the picture covers: the corner and the size, a square. A picture of your own must say here which area it is drawn over
+The area of the world (x, z in meters) the picture covers: the corner and the size, a square. A picture of your own must say here which area it is drawn over
 
 ### bool is_custom = false {#prop-is-custom}
 

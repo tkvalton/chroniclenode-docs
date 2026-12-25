@@ -62,7 +62,7 @@ The 3D view on the right shows the skeleton in the middle, playing an animation 
 The picked point has the **move gizmo**: a red X, a green Y and a blue Z arrow.
 
 - **Hold an arrow and drag** to move the point along that axis only.
-- Hold **Ctrl** to move in steps of a centimetre.
+- Hold **Ctrl** to move in steps of a centimeter.
 - **Local axes** (above the view) turns the arrows to the axes of the bone; off, they are the world's (Y is up).
 
 Under the list, for the picked point:
@@ -70,7 +70,7 @@ Under the list, for the picked point:
 | Control | What it does |
 |---|---|
 | **Bone** | The bone the point is on (**The model**: on the model itself). It stays where it is in the view; its place on the new bone is worked out |
-| **Position** | Where it is on its bone, in metres along the bone's axes (typed) |
+| **Position** | Where it is on its bone, in meters along the bone's axes (typed) |
 | **Turn** | How it is turned on its bone, in degrees. An effect or a weapon on it is turned the same way |
 | **X +90**, **Y +90**, **Z +90** | A quarter turn round an axis of the bone |
 | **Reset** | Back where it starts on its bone |

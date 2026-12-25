@@ -21,5 +21,5 @@ The scale the player chose (1 when there are no settings yet).
 
 ### float scaled( metres: float ) {#method-scaled}
 
-A distance in metres scaled by the player's setting.
+A distance in meters scaled by the player's setting.
 

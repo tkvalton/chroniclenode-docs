@@ -41,7 +41,7 @@ Plays the movement VFX of one character (D, E, F and I of docs/systems/vfx-hooks
 - `float` **MIN_STEP_SECONDS** = `0.12`
 - `float` **TRAIL_STOP_DELAY** = `0.3` - A trail stops this long after what it plays for ends
 - `float` **TRAIL_AIR_LIMIT** = `1.2` - A trail holds through a jump (its particles pause); in the air longer than this it stops
-- `float` **TRAIL_STANDING_SPEED** = `0.5` - Metres a second below which a character stands (no trail)
+- `float` **TRAIL_STANDING_SPEED** = `0.5` - Meters a second below which a character stands (no trail)
 - `float` **SPRINT_FACTOR** = `1.2` - Sprinting: its Movement Speed is this much above its own
 - `float` **JUMP_UP_SPEED** = `1.0` - Upward speed at which leaving the ground is a jump
 - `float` **PLACED_SPEED** = `60.0` - Above this it was placed, not moved

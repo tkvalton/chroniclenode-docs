@@ -82,7 +82,7 @@ For whom it slows the game: when the player is involved (the default), near the 
 
 ### float camera_radius = 30.0 {#prop-camera-radius}
 
-Near the camera: metres from the camera within which the target counts as near
+Near the camera: meters from the camera within which the target counts as near
 
 ### float chance = 1.0 {#prop-chance}
 

@@ -32,13 +32,13 @@ When you change the **Ability type** (or a strategy of the ability), what both t
 |---|---|
 | **Projectile** | A cast, then a bolt that flies at the enemy and damages what it hits |
 | **Beam (channelled)** | A channel of 3 seconds that damages the enemy in the line of the beam twice a second |
-| **Ground area with a delay** | You choose a place; after a moment everything hostile within 4 metres of it is damaged |
+| **Ground area with a delay** | You choose a place; after a moment everything hostile within 4 meters of it is damaged |
 | **Charge with a hit** | You rush to the enemy and damage it when you arrive |
 | **Three-step combo** | Three hits one after another, each stronger than the one before |
 | **Stance (switched on and off)** | A toggle that raises a stat of yours while it is on. Stances made from this switch each other off |
 | **Stacking debuff with a burst** | Each use adds a stack of a wound that bleeds; the fifth stack is consumed in a burst of damage |
 | **Summon** | A cast that calls a companion to fight beside you for 30 seconds |
-| **Leap, then slam** | Step by step: you leap to a place, and when you land everything hostile within 4 metres is damaged |
+| **Leap, then slam** | Step by step: you leap to a place, and when you land everything hostile within 4 meters is damaged |
 | **Bolt, then burst** | Step by step: a bolt flies at the enemy; a second after it lands, the place bursts and damages everything hostile there |
 | **Warning, then strike, five times** | Step by step, for a boss: a warning lies where the enemy stands, a second later that place is struck. Five times; the caster stands meanwhile, and a stun ends it |
 
@@ -205,7 +205,7 @@ Every step also has **Only if** (conditions, **Asked about** the ability's targe
 
 **When the list runs:**
 
-- It begins with the effects on use for an instant ability, when the cast succeeds for a cast, and after the channel has run to its end for a channel. An interrupted or cancelled cast or channel starts none.
+- It begins with the effects on use for an instant ability, when the cast succeeds for a cast, and after the channel has run to its end for a channel. An interrupted or canceled cast or channel starts none.
 - The ability is busy until the list ends. Cost and cooldown are as for any ability, and nothing is refunded.
 - A wait with the caster standing (**Stands**, **Moving Ends**) shows on the [cast bar](/basic/user-interface/action-bar#cast-bar); one without a set time shows a full bar with no countdown.
 - The list stops when the caster dies, changes world or loses the ability; while the caster stands (**Stands**, **Moving Ends**), also on a stun, a silence or an interrupt. What has begun stays: a projectile flies on, a jump lands.

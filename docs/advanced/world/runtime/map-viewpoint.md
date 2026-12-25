@@ -38,7 +38,7 @@ It is a map marker too (the same settings: icon, name, Discovery; Heard of until
 
 ### float reach_radius = 6.0 {#prop-reach-radius}
 
-The party within this many metres reaches it (0 = only an event uses it: Add To Map &gt; Use a viewpoint)
+The party within this many meters reaches it (0 = only an event uses it: Add To Map &gt; Use a viewpoint)
 
 ### Array[int] reveal_zones = [] {#prop-reveal-zones}
 
@@ -46,7 +46,7 @@ The zones it shows on the map (their ground, their sub-zones, their placed marke
 
 ### float reveal_radius = 0.0 {#prop-reveal-radius}
 
-The circle round it it shows (metres; 0 = none, only the zones)
+The circle round it it shows (meters; 0 = none, only the zones)
 
 ### MapMarkerInfo.State reveal_as = MapMarkerInfo.State.HEARD_OF {#prop-reveal-as}
 

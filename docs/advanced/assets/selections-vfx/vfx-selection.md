@@ -102,19 +102,19 @@ Set top_level = true when activated (for world-space positioning)
 
 ### bool tint_enabled = false {#prop-tint-enabled}
 
-Puts a colour on the whole effect when it plays. Off: the effect keeps the colours it was made with (or the tint saved in its scene).
+Puts a color on the whole effect when it plays. Off: the effect keeps the colors it was made with (or the tint saved in its scene).
 
 ### Color tint_color = Color.WHITE {#prop-tint-color}
 
-The colour put on the effect.
+The color put on the effect.
 
 ### float tint_strength = 1.0 {#prop-tint-strength}
 
-How much of the tint is put on: 1 is all of it, less mixes it with the colours the effect was made with.
+How much of the tint is put on: 1 is all of it, less mixes it with the colors the effect was made with.
 
 ### VFXTint.Mode tint_mode = VFXTint.Mode.MULTIPLY {#prop-tint-mode}
 
-Multiply: the colours of the effect are multiplied by the tint (for neutral white and grey effects). Colorize: the brightness is kept and the colour is replaced (for effects that have their own colours).
+Multiply: the colors of the effect are multiplied by the tint (for neutral white and gray effects). Colorize: the brightness is kept and the color is replaced (for effects that have their own colors).
 
 *Start and end*
 
@@ -146,7 +146,7 @@ How big the effect plays (1: as made). It multiplies the size of its point (a bi
 
 ### Vector3 effect_offset = Vector3.ZERO {#prop-effect-offset}
 
-Where the effect plays from its point (2026-11-20): metres in the effect's own frame, after its turn (its Orientation), so with Facing -Z is in front of the entity and +Y up; it grows with the Scale. A ground mark made centred can be put in front of its caster this way. Zero: where it was made.
+Where the effect plays from its point (2026-11-20): meters in the effect's own frame, after its turn (its Orientation), so with Facing -Z is in front of the entity and +Y up; it grows with the Scale. A ground mark made centered can be put in front of its caster this way. Zero: where it was made.
 
 *Variety*
 

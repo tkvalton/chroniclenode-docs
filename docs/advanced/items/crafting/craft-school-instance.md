@@ -113,7 +113,7 @@ Current skill level in this school
 
 ### int current_experience = 0 {#var-current-experience}
 
-Current experience points towards next level
+Current experience points toward next level
 
 ### int total_experience = 0 {#var-total-experience}
 
@@ -295,7 +295,7 @@ Get array of all jobs (active + queued) for UI display
 
 ### void gain_skill( factor: float, base_points: int ) {#method-gain-skill}
 
-What an activity of the profession (a craft, a gather) does to the skill: `factor` (0 to 1) says how much it teaches at this level, `base_points` are its points. Points mode: points towards the next level. Skill-ups mode: a chance of one level at once
+What an activity of the profession (a craft, a gather) does to the skill: `factor` (0 to 1) says how much it teaches at this level, `base_points` are its points. Points mode: points toward the next level. Skill-ups mode: a chance of one level at once
 
 ### bool roll_chance( style: ChanceStyle, chance: float ) {#method-roll-chance}
 

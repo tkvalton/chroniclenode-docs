@@ -4,7 +4,7 @@
 
 **Inherits:** `EditorContextMenuPlugin`
 
-The Optimise entry of the FileSystem dock's right-click menu on a folder: it opens Assets &gt; Build Size &gt; Import profiles on that folder, where the developer chooses a profile and previews what it would change and save there (no profile is chosen for you, and nothing changes until it is applied on the page). Added by the toolkit's plugin.
+The Optimize entry of the FileSystem dock's right-click menu on a folder: it opens Assets &gt; Build Size &gt; Import profiles on that folder, where the developer chooses a profile and previews what it would change and save there (no profile is chosen for you, and nothing changes until it is applied on the page). Added by the toolkit's plugin.
 
 ## Variables
 
@@ -20,7 +20,7 @@ The Optimise entry of the FileSystem dock's right-click menu on a folder: it ope
 
 ## Constants
 
-- `String` **LABEL** = `"Optimise imports (Build Size)..."`
+- `String` **LABEL** = `"Optimize imports (Build Size)..."`
 
 ## Variable descriptions
 

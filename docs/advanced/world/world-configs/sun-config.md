@@ -8,7 +8,7 @@ The PATH of the sun: where it is in the sky and when. One per world (a planet ha
 
 ## Description
 
-How the sun LOOKS (its brightness and colour by the hour, shadows, how it lights the fog and the sky) is the mood of a place, so it is in the Environment config (the "Sun Light" groups): a zone or an event that changes the Environment can dim or warm the sun without moving it. Set day_night_cycle to false for a sun that stays where it is.
+How the sun LOOKS (its brightness and color by the hour, shadows, how it lights the fog and the sky) is the mood of a place, so it is in the Environment config (the "Sun Light" groups): a zone or an event that changes the Environment can dim or warm the sun without moving it. Set day_night_cycle to false for a sun that stays where it is.
 
 ## Properties
 

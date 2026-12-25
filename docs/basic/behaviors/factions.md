@@ -74,7 +74,7 @@ The Environmental faction keeps no reputation.
 
 ## Skill trees
 
-The **Skill Trees** section of the faction editor lists the [skill trees](/basic/abilities-and-effects/skill-trees) of the faction: a tree for the Mages Guild, a tree of favours. A tree opens once the party has **met** the faction (the faction has a standing with the party's faction) and spends the points of **faction pools** (**Points belong to**: *The party*). Use the tree rules (a requirement on the standing, say) to open it later. Factions belong to the party for now.
+The **Skill Trees** section of the faction editor lists the [skill trees](/basic/abilities-and-effects/skill-trees) of the faction: a tree for the Mages Guild, a tree of favors. A tree opens once the party has **met** the faction (the faction has a standing with the party's faction) and spends the points of **faction pools** (**Points belong to**: *The party*). Use the tree rules (a requirement on the standing, say) to open it later. Factions belong to the party for now.
 
 ## Where a faction is chosen
 

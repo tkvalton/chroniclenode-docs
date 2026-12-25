@@ -11,7 +11,7 @@ The ground of a [terrain](/basic/world/terrain) **follows the weather**: rain ma
 
 ### What a weather asks of the ground
 
-The ground follows the **[weather](/basic/world/weather)** of the world. A weather has *Ground wetness* and *Cover amount* (the cover is snow, sand, ash or anything: its colour and where it sticks are in the weather too), plus a wet tint. Weathers of old worlds were understood by their **name**; the Worlds editor turns them into weathers with these starting numbers:
+The ground follows the **[weather](/basic/world/weather)** of the world. A weather has *Ground wetness* and *Cover amount* (the cover is snow, sand, ash or anything: its color and where it sticks are in the weather too), plus a wet tint. Weathers of old worlds were understood by their **name**; the Worlds editor turns them into weathers with these starting numbers:
 
 | Field | What it does | Default |
 |---|---|---|
@@ -35,7 +35,7 @@ In **Worlds > Ground weather** (seconds of play):
 | **Dries in** | Seconds it takes to dry when the rain stops | 240 |
 | **Snow covers in** | Seconds the snow takes to cover the ground | 120 |
 | **Snow melts in** | Seconds the snow takes to melt | 300 |
-| **Season tint** and **Tint strength** | A colour the ground of this world is multiplied by (autumn orange, a withered grey) and how much of it shows. This is the **season** of the world: 0 = the ground as painted | none |
+| **Season tint** and **Tint strength** | A color the ground of this world is multiplied by (autumn orange, a withered gray) and how much of it shows. This is the **season** of the world: 0 = the ground as painted | none |
 
 A world the party arrives in starts with the ground where its weather is taking it (it has been raining for a while); the weather itself is not saved, so after loading a game the ground is again at what the weather of the world asks.
 
@@ -54,15 +54,15 @@ A script can do the same: `WeatherSystem.ground` (a `TerrainWeatherDriver`) has 
 
 ## Marks on the ground
 
-Feet, spells and vehicles can leave **marks** on the ground: footprints, scorch marks, craters, stains and tyre tracks. A mark is a flat picture projected on the terrain (and on the floors and slopes it lies on), it fades out after some seconds, and the oldest are used again when there are too many, so they cost very little.
+Feet, spells and vehicles can leave **marks** on the ground: footprints, scorch marks, craters, stains and tire tracks. A mark is a flat picture projected on the terrain (and on the floors and slopes it lies on), it fades out after some seconds, and the oldest are used again when there are too many, so they cost very little.
 
 ### Footprints
 
-Only an entity that has a **Footprint** picture (in its [NPC](/basic/entities/npcs) or [playable character](/basic/entities/playable-character) settings) leaves footprints: the picture is the shape (a boot, a paw, a hoof), so a ghost or a floating creature simply has none. Where the footprint shows, and in what colour and for how long, is up to the ground, in this order:
+Only an entity that has a **Footprint** picture (in its [NPC](/basic/entities/npcs) or [playable character](/basic/entities/playable-character) settings) leaves footprints: the picture is the shape (a boot, a paw, a hoof), so a ghost or a floating creature simply has none. Where the footprint shows, and in what color and for how long, is up to the ground, in this order:
 
 1. **A body of the world** (a StaticBody3D: a wooden floor, a stone bridge) with the meta `footprints` (true or false) decides for itself. The metas `footprint_color` (a Color) and `footprint_fade` (seconds) set how it looks. This wins over the terrain under it.
 2. **Snow on the ground** (the weather) on a texture that takes snow leaves pale footprints that last a long time. The weather forces this, whatever the texture says.
-3. **A terrain texture with Leaves footprints on** ([Footprints](/basic/assets/terrain-textures#footprints)) leaves them in its own colour for its own time. Sand, mud and soft earth.
+3. **A terrain texture with Leaves footprints on** ([Footprints](/basic/assets/terrain-textures#footprints)) leaves them in its own color for its own time. Sand, mud and soft earth.
 4. **Soft ground in heavy rain** (a texture that darkens a lot when wet) leaves dark footprints that fill up fast.
 
 Nothing else leaves footprints: grass, rock and stone stay clean. The feet take turns (left, right), the toes point the way the entity faces, and the size comes from the size of the entity. Use a white shape: the ground tints it. Footprints are drawn only near the camera. A visual effect for each step, beside the mark or in its place, is set in [Movement VFX](/basic/assets/vfx#how-a-character-moves).
@@ -71,9 +71,9 @@ The switch, the limit and the distance are in the [Gameplay Config](/basic/game-
 
 ### Other marks: the Ground Mark effect
 
-The [**Ground Mark** effect](/basic/abilities-and-effects/effect-types#utility) puts a mark where the target stands (or where an area effect lands): a **scorch** under a fireball, a **crater** under a slam, a **stain** (blood, slime, oil), a **footprint**, a **tyre track**, or **your own picture**. You choose its size, colour, how long it lasts and whether it is turned at random.
+The [**Ground Mark** effect](/basic/abilities-and-effects/effect-types#utility) puts a mark where the target stands (or where an area effect lands): a **scorch** under a fireball, a **crater** under a slam, a **stain** (blood, slime, oil), a **footprint**, a **tire track**, or **your own picture**. You choose its size, color, how long it lasts and whether it is turned at random.
 
-A script can put one anywhere: `weather_system.marks.add_mark(kind, position, normal, yaw, size, color, fade_seconds)` on the `GroundMarkManager` of the world (kinds: `GroundMarkTextures.Kind.FOOTPRINT`, `TRACK`, `SCORCH`, `CRATER`, `BLOB`). Tyre tracks have no hook on mounts yet: a script that calls `add_mark` with the `TRACK` kind makes them.
+A script can put one anywhere: `weather_system.marks.add_mark(kind, position, normal, yaw, size, color, fade_seconds)` on the `GroundMarkManager` of the world (kinds: `GroundMarkTextures.Kind.FOOTPRINT`, `TRACK`, `SCORCH`, `CRATER`, `BLOB`). Tire tracks have no hook on mounts yet: a script that calls `add_mark` with the `TRACK` kind makes them.
 
 ## Not built
 

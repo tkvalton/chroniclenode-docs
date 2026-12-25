@@ -46,7 +46,7 @@ How many times the table is rolled
 
 ### float spread_radius = 0.0 {#prop-spread-radius}
 
-Spread the things over a disc of this radius (metres) round the place, so several rolls do not stand on each other. 0 = all at the place
+Spread the things over a disc of this radius (meters) round the place, so several rolls do not stand on each other. 0 = all at the place
 
 ### PlacementStyle spread_style {#prop-spread-style}
 

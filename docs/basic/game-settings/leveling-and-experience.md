@@ -59,13 +59,13 @@ An NPC far below the party is not much of a fight, so it can give less experienc
 
 | You want | Settings |
 |---|---|
-| **Grey enemies give nothing** | Free levels `5`, Curve: Linear `20` (nothing from 5 levels past the free ones) |
+| **Gray enemies give nothing** | Free levels `5`, Curve: Linear `20` (nothing from 5 levels past the free ones) |
 | **A soft fade** | Free levels `2`, Curve: Hyperbolic, max `90` |
 | **No falloff** | Off (default) |
 
 ## NPC level scaling
 
-By default an NPC has the level you gave it: a level 4 wolf is a level 4 wolf, however strong the player is. **Level scaling** moves the level of an NPC towards the level of the party when it is made, so the world stays a challenge (or a hand-made level curve stays safe). It is a decision of your game, so it is a set of choices, and **Off** keeps things as they were.
+By default an NPC has the level you gave it: a level 4 wolf is a level 4 wolf, however strong the player is. **Level scaling** moves the level of an NPC toward the level of the party when it is made, so the world stays a challenge (or a hand-made level curve stays safe). It is a decision of your game, so it is a set of choices, and **Off** keeps things as they were.
 
 | Field | What it does | Default |
 |---|---|---|
@@ -99,7 +99,7 @@ An NPC that is already inside the band is not touched. With the reference at 13 
 
 A rescaled NPC keeps its share of health, **whatever the Level up capacity rule below says** (that rule is for the player's characters). An NPC at 65 % health that is raised from level 4 to level 10 has a bigger maximum and is still at 65 %; one that is lowered is still at 65 %. The level always stays between 1 and **Max level**. Turn both rescale options off for a game where an NPC keeps the level it was made with.
 
-**The stats follow.** An NPC's [stats and pools grow with its level](/basic/entities/growth-profiles), so a raised NPC is really stronger, not just labelled differently. *How much* each stat grows is the job of the [growth profile](/basic/entities/growth-profiles): one for every kind of NPC (heavy, caster, minion), with the project's default profile behind them all.
+**The stats follow.** An NPC's [stats and pools grow with its level](/basic/entities/growth-profiles), so a raised NPC is really stronger, not just labeled differently. *How much* each stat grows is the job of the [growth profile](/basic/entities/growth-profiles): one for every kind of NPC (heavy, caster, minion), with the project's default profile behind them all.
 
 ### Ranks: elite, rare, boss
 

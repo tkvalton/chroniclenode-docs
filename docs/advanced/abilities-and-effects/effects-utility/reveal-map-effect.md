@@ -40,7 +40,7 @@ Placed markers it reveals, by their Marker Id, separated by commas (a viewpoint,
 
 ### float radius = 0.0 {#prop-radius}
 
-A circle round the target it reveals (metres; 0 = none)
+A circle round the target it reveals (meters; 0 = none)
 
 ### MapMarkerInfo.State reveal_as = MapMarkerInfo.State.DISCOVERED {#prop-reveal-as}
 

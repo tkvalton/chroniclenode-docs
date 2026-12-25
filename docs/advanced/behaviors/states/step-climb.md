@@ -40,7 +40,7 @@ It costs next to nothing while nothing is in the way: it looks for a step only a
 
 - `float` **HOLD_SECONDS** = `0.1` - On its way over the edge for this long after the last lift (seconds)
 - `float` **ON_STEPS_SECONDS** = `0.25` - On steps for this long after the last one (seconds)
-- `float` **DOWN_SPEED** = `4.0` - How fast it goes down a step (metres per second), and for each metre per second it walks: the feet reach a step before the next one begins, also at a run down steep stairs
+- `float` **DOWN_SPEED** = `4.0` - How fast it goes down a step (meters per second), and for each meter per second it walks: the feet reach a step before the next one begins, also at a run down steep stairs
 - `float` **DOWN_SPEED_PER_WALK** = `1.5`
 - `float` **BODY_CATCH_UP** = `25.0` - How fast the drawn body and the camera catch up (per second)
 - `float` **CAMERA_CATCH_UP** = `10.0`
@@ -67,7 +67,7 @@ How far what the camera follows is above the true place (below it: a minus)
 
 ### float get_step_height() {#method-get-step-height}
 
-The step height of the project (metres)
+The step height of the project (meters)
 
 ### float rise_over( body: Entity, direction: Vector3, distance: float, step: float, way: NavigationController = null ) {#method-rise-over}
 

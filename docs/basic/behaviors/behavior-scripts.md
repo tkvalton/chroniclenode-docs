@@ -2,7 +2,7 @@
 
 <Shot name="behavior-scripts-editor" caption="The Behavior Scripts editor (Behaviors > Behavior Scripts)." />
 
-A **behavior script** says what an NPC does when it is **not in a fight**: the guard that patrols, the baker who opens the shop at 7 and walks home at 20, the rabbit that wanders, the thief who steals from a chest and runs up a ladder. A fight is handled by the [combat script](/basic/behaviors/combat-scripts); when the fight is over the entity goes back to its behavior. The task that was running waits meanwhile, no other one starts, and afterwards it goes on with the rest of its time (a patrol towards the point it was going to). The same holds for a ridden mount, an NPC that is switched off and **Pause Behavior**; an NPC far from the player keeps walking.
+A **behavior script** says what an NPC does when it is **not in a fight**: the guard that patrols, the baker who opens the shop at 7 and walks home at 20, the rabbit that wanders, the thief who steals from a chest and runs up a ladder. A fight is handled by the [combat script](/basic/behaviors/combat-scripts); when the fight is over the entity goes back to its behavior. The task that was running waits meanwhile, no other one starts, and afterward it goes on with the rest of its time (a patrol toward the point it was going to). The same holds for a ridden mount, an NPC that is switched off and **Pause Behavior**; an NPC far from the player keeps walking.
 
 You give a script to an NPC, a placed NPC or a [class](/basic/entities/player-classes#ai-scripts). Several NPCs that share one script each follow it on their own.
 
@@ -60,7 +60,7 @@ A priority schedule also has **Priority evaluation interval** (how often it look
 - An **ordered** schedule passes over a task that is not possible at the moment (on its cooldown, a condition not met). Without a loop, the schedule is then done at its end. *Retry the task* passes over such a task too.
 - When no task is possible at all, it looks again after 1 second, or when a fight or a pause ends.
 - In a **priority** schedule the other possible tasks take their turn first; a task that is the only possible one runs again.
-- **Reset Schedule** starts an ordered schedule again at its first task (when the behaviour is waiting, as soon as it goes on).
+- **Reset Schedule** starts an ordered schedule again at its first task (when the behavior is waiting, as soon as it goes on).
 
 ## Tasks
 
@@ -71,7 +71,7 @@ Every task has these common settings:
 | **General** | **Interruptible** (a reaction may stop it), **Priority** (in a priority schedule) |
 | **Timing** | **Completion criteria** (when the task is complete: when its action finishes, when its **Task duration** ends, or whichever is first), **Task duration** (`0` = no limit), **Cooldown time**, **Minimum runtime** |
 | **Movement** | **Path failure strategy** when it cannot get there: *Retry original*, *Find nearby* (default), *Teleport close* (last resort, only if **Allow teleport recovery**), *Skip gracefully*, *Wait and retry*; **Max recovery attempts** (`3`), **Recovery attempt delay**, **Nearby search radius** |
-| **Places** | **Relative to spawn**: the places of the task (patrol points, the place to walk to, the centre of a wander, the point of an ability) are distances from where the NPC is placed, so the same shape works wherever the NPC is put. Set it in the [Behaviour tab](#the-behaviour-tab-see-it-in-the-world) | off |
+| **Places** | **Relative to spawn**: the places of the task (patrol points, the place to walk to, the center of a wander, the point of an ability) are distances from where the NPC is placed, so the same shape works wherever the NPC is put. Set it in the [Behavior tab](#the-behavior-tab-see-it-in-the-world) | off |
 | **Conditions** | **Execution conditions** for this task, and **Max distance from start** (`-1` = unlimited) |
 | **Error handling** | **Max retry attempts**, **Retry delay** |
 
@@ -84,7 +84,7 @@ The kinds of task:
 | **Wander** | Move at random within a radius of a point, pausing between moves |
 | **Patrol** | Walk a list of waypoints: loop, ping-pong, random or once; wait at each |
 | **Follow Entity** | Follow an entity by its unique id, keeping a distance (or its formation spot) |
-| **Perform Animation** | Play a social animation (sit, drink, wave) as often as **Loop Count** says, or for the **Task duration**. The task is done when the clip has played; a missing clip fails it after a second. With **Animation Position** the NPC walks there first, and the **Task duration** counts from its arrival. A fight takes the NPC out of the pose, and it takes it again afterwards. See [Animation files and phases](/basic/entity-assets/animations#animation-files-and-phases) |
+| **Perform Animation** | Play a social animation (sit, drink, wave) as often as **Loop Count** says, or for the **Task duration**. The task is done when the clip has played; a missing clip fails it after a second. With **Animation Position** the NPC walks there first, and the **Task duration** counts from its arrival. A fight takes the NPC out of the pose, and it takes it again afterward. See [Animation files and phases](/basic/entity-assets/animations#animation-files-and-phases) |
 | **Say or Emote** | Say a line or do an emote (a guard yawns, a merchant calls out). See [Chat > Lines](/basic/game-settings/chat#lines) |
 | **Use Ability** | Use an ability on the current target |
 | **Use Ability at Point** | Use a ground-targeted ability at a position |
@@ -116,32 +116,32 @@ A **schedule reaction** watches for something and changes what the entity is doi
 
 "When the player comes near, switch to the Greet schedule, and 2 seconds after they leave, go back."
 
-**What works.** The triggers the game watches are **Player nearby** (the player comes within 10 m of the NPC), **Player left**, **Time changed**, **Health below percent**, **Quest accepted** and **Quest completed**. **Event started**, **Event ended**, **Item equipped** and **Item unequipped** are in the list but nothing in the game connects them yet, and the reaction type **Trigger task** does nothing yet; the Behaviour tab marks such reactions with a red (!). A reaction that **switches** the schedule is in charge until it gives it back: the schedule check every two seconds does not take the NPC back to the first schedule that fits. With **Return to previous** on, "Player nearby" gives it back the **Return delay** after the player has gone away; the other triggers after the delay from the moment they fired; when it returns, the NPC takes the schedule that fits then (the one before, unless the hour has moved on). With Return to previous off the switch stays. A schedule is looked up by **name** first, then by **number**.
+**What works.** The triggers the game watches are **Player nearby** (the player comes within 10 m of the NPC), **Player left**, **Time changed**, **Health below percent**, **Quest accepted** and **Quest completed**. **Event started**, **Event ended**, **Item equipped** and **Item unequipped** are in the list but nothing in the game connects them yet, and the reaction type **Trigger task** does nothing yet; the Behavior tab marks such reactions with a red (!). A reaction that **switches** the schedule is in charge until it gives it back: the schedule check every two seconds does not take the NPC back to the first schedule that fits. With **Return to previous** on, "Player nearby" gives it back the **Return delay** after the player has gone away; the other triggers after the delay from the moment they fired; when it returns, the NPC takes the schedule that fits then (the one before, unless the hour has moved on). With Return to previous off the switch stays. A schedule is looked up by **name** first, then by **number**.
 
-## The Behaviour tab (see it in the world)
+## The Behavior tab (see it in the world)
 
-Select an NPC in the 3D viewport and open the **Behaviour** tab (it sits beside **Unique Object** in the bottom panel; the **Behaviour** button of the NPC's Unique Object panel jumps to it). It shows what the NPC does and draws it in the viewport.
+Select an NPC in the 3D viewport and open the **Behavior** tab (it sits beside **Unique Object** in the bottom panel; the **Behavior** button of the NPC's Unique Object panel jumps to it). It shows what the NPC does and draws it in the viewport.
 
 | In the tab | What it shows |
 |---|---|
 | **Header** | The NPC, its script, and where the script comes from (*from its definition* or *this NPC's own*). **Used by** says who else has the script: changing a shared script changes all of them |
-| **The list** | Each schedule (a colour of its own) with its time and kind, and under it its tasks, one line each ("Patrol: 4 points, loop, waits 2 s") |
+| **The list** | Each schedule (a color of its own) with its time and kind, and under it its tasks, one line each ("Patrol: 4 points, loop, waits 2 s") |
 | **The day** | 24 hours across, one bar per schedule from the hour its *Time Of Day* starts to the hour it ends. The schedules are checked from the top: the first whose time and conditions hold runs |
 | **Details** | The schedule or task chosen in the list: its conditions and what it does |
 | **Show paths**, **Only the chosen schedule** | Draw or hide the lines in the viewport; draw only the chosen schedule |
 | **Refresh**, **Open script** | Read the script again; open it in the Behavior Scripts editor |
 
-In the viewport, for the selected NPC only: a **patrol** is its points with arrows between them (a loop closes), a **move** is a point with an arrow for the way it faces, a **wander** is the circle it wanders in (round where the NPC is placed unless the task has a centre), and a task that talks to, uses or follows someone is a yellow line to them. Each schedule has the colour of its row; the chosen schedule is bright and the others dim; the chosen task is white. You can also edit the routes here, for an NPC that has **its own** script.
+In the viewport, for the selected NPC only: a **patrol** is its points with arrows between them (a loop closes), a **move** is a point with an arrow for the way it faces, a **wander** is the circle it wanders in (round where the NPC is placed unless the task has a center), and a task that talks to, uses or follows someone is a yellow line to them. Each schedule has the color of its row; the chosen schedule is bright and the others dim; the chosen task is white. You can also edit the routes here, for an NPC that has **its own** script.
 
 #### Editing in the viewport
 
-A behaviour script of a definition is shared by every NPC of it, so the tab only changes the script that is **this NPC's own**. **Make this NPC's own** copies the script into a new behaviour script (named after the NPC, for instance "Town guard behaviour") and gives it to this placed NPC; **New behaviour for this NPC** does the same with an empty one. The copy is an ordinary script of the Behavior Scripts: **if you delete the NPC, the script stays** until you delete it there (its **Used by** says nobody), so you can place the NPC again and choose it. **Use the definition's script** goes back to the shared one without deleting the copy. Everything below can be undone with **Undo**.
+A behavior script of a definition is shared by every NPC of it, so the tab only changes the script that is **this NPC's own**. **Make this NPC's own** copies the script into a new behavior script (named after the NPC, for instance "Town guard behavior") and gives it to this placed NPC; **New behavior for this NPC** does the same with an empty one. The copy is an ordinary script of the Behavior Scripts: **if you delete the NPC, the script stays** until you delete it there (its **Used by** says nobody), so you can place the NPC again and choose it. **Use the definition's script** goes back to the shared one without deleting the copy. Everything below can be undone with **Undo**.
 
 | You want | Do |
 |---|---|
-| **Move a point** | Choose its schedule in the list: its points get handles. Drag one over the ground (a patrol point, the place of a move, the centre of a wander) |
+| **Move a point** | Choose its schedule in the list: its points get handles. Drag one over the ground (a patrol point, the place of a move, the center of a wander) |
 | **Change a wander's radius** | Drag the small handle on its circle |
-| **Move a point along one axis** | The point you last dragged has the **move gizmo**: a red X, a green Y and a blue Z arrow. Drag the tip of an arrow to move the point along that axis only (Y: up and down, off the ground). Hold **Ctrl** for steps of a centimetre |
+| **Move a point along one axis** | The point you last dragged has the **move gizmo**: a red X, a green Y and a blue Z arrow. Drag the tip of an arrow to move the point along that axis only (Y: up and down, off the ground). Hold **Ctrl** for steps of a centimeter |
 | **Add patrol points** | Press **Add patrol points** and click the ground: each click adds a point to the chosen patrol (or starts a patrol in the chosen schedule, or in a new one) |
 | **Add a place to walk to** | **Add a place**, click the ground: a *Move to Point* task in the chosen schedule (or a new schedule) |
 | **Add a wander area** | **Add a wander area**, click the ground: a *Wander* task, 5 m round the click |
@@ -160,7 +160,7 @@ The list works like the lists of the [Behavior Scripts editor](#the-script) and 
 | **Task** | Edit (the task window), Add Condition, Delete, Move Up, Move Down |
 | **Condition** ("Condition:" under a schedule, "Only when:" under a task) | Edit, Delete |
 
-Reactions and the fallback are still edited in the Behavior Scripts editor. A change to a script that is not the NPC's own is refused with the reason, and the menu items are greyed.
+Reactions and the fallback are still edited in the Behavior Scripts editor. A change to a script that is not the NPC's own is refused with the reason, and the menu items are grayed.
 
 #### The day
 
@@ -176,7 +176,7 @@ With **Check paths** on (the default) the viewport also shows how the NPC would 
 
 | You see | It means |
 |---|---|
-| A **light green line** next to the coloured one | The real path between the places: round the rock, the house, the lake |
+| A **light green line** next to the colored one | The real path between the places: round the rock, the house, the lake |
 | A **red cross, a circle and a red line** | A place the NPC cannot reach. Either the place is not on ground it can walk on (water, a slope that is too steep, lava, a gap) or there is no way to it from the place before (a wall, water or a drop in between). The tab's row says which |
 | A red **(!)** after a row of the list | That schedule or task has a problem; hover the row to read it |
 
@@ -192,7 +192,7 @@ Tick **Walker** to put a figure (a ring, a post and an arrow for the way it goes
 
 #### Reactions in the tab
 
-The **Reactions** group of the list has one row for each reaction ("Greet the player: when the player comes within 10 m, switch to Greet, back 3 s after") and its conditions under it ("Only when:"). **Add Reaction** opens the reaction window (the same as the Behavior Scripts editor), and the row's right-click menu has Edit, Add Condition, Delete, Move Up and Move Down. Each change is one step of Undo. A reaction that is chosen shows its schedule in bright colour and, for **Player nearby** and **Player left**, draws an amber **circle** round the NPC: how near the player has to come. A reaction with a problem has a red (!): the trigger is not watched yet, the type does nothing yet, or the schedule it switches to is not in the script. Moving or deleting a schedule keeps the reactions that switch by number pointing at the same schedule.
+The **Reactions** group of the list has one row for each reaction ("Greet the player: when the player comes within 10 m, switch to Greet, back 3 s after") and its conditions under it ("Only when:"). **Add Reaction** opens the reaction window (the same as the Behavior Scripts editor), and the row's right-click menu has Edit, Add Condition, Delete, Move Up and Move Down. Each change is one step of Undo. A reaction that is chosen shows its schedule in bright color and, for **Player nearby** and **Player left**, draws an amber **circle** round the NPC: how near the player has to come. A reaction with a problem has a red (!): the trigger is not watched yet, the type does nothing yet, or the schedule it switches to is not in the script. Moving or deleting a schedule keeps the reactions that switch by number pointing at the same schedule.
 
 #### Templates and copies
 
@@ -203,11 +203,11 @@ The **Reactions** group of the list has one row for each reaction ("Greet the pl
 | **Templates** | Guard patrol (a square of 8 m round the NPC, waits 3 s at each corner), Sentry (stands and looks at players), Wanderer (wanders within 8 m), Day and night (wanders 06:00 to 20:00, goes back to where it is placed and stands there 20:00 to 06:00), Errand (10 m ahead, wait, back, wait), Greeter (wanders; stops and looks at the player who comes near, wanders again 3 s after they leave: two schedules and a reaction) |
 | **Your templates** | Templates you saved |
 | **Other NPCs in this scene** | The schedules of the other placed NPCs that have a script |
-| **Behaviour scripts** | The schedules of every other behaviour script of the database |
+| **Behavior scripts** | The schedules of every other behavior script of the database |
 
 Choose one and press **Add**. A template is added at the end of the NPC's own script with its places **relative to where the NPC is placed**, so it fits wherever the NPC stands (the schedules get a new name if theirs is taken, and the reactions follow the new name). A schedule of another NPC or script is **copied**, and you choose what happens to its places: **keep them where they are in the world** (several guards walking the same wall) or **make them relative to where this NPC is placed** (the shape moves with the NPC; it counts from where the NPC you copied it from stands, so a script of the database, which has no NPC, can only be copied as it is). A copy is a copy: later changes to the source do not follow. Both are one step of Undo. The buttons need the NPC's own script (**Make this NPC's own** first).
 
-**Save as template...** saves the chosen schedule, with the reactions that switch to it, as a template of your own: a record of the database (the category *behavior_template*, a small behaviour script), with its places turned into distances from the NPC, so it can be added to any NPC. Select your template in the window and press **Delete this template** to remove it; the NPCs that used it keep their copies.
+**Save as template...** saves the chosen schedule, with the reactions that switch to it, as a template of your own: a record of the database (the category *behavior_template*, a small behavior script), with its places turned into distances from the NPC, so it can be added to any NPC. Select your template in the window and press **Delete this template** to remove it; the NPCs that used it keep their copies.
 
 ### Time of day
 

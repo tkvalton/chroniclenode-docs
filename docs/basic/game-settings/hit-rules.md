@@ -64,7 +64,7 @@ Every field has a tooltip in the editor. These are the fields of **Hit Rules**:
 | Field | What it does | Default |
 |---|---|---|
 | **Use hit system** | The master switch. Off: no attack ever misses, whatever the abilities and stats say, except abilities whose *Hit rule* is *Can miss*. On: every ability rolls to hit, except those that *Always hit* | off |
-| **Melee range** | An ability whose **Attack style** is *Automatic* counts as melee when its range is at most this many metres, and as ranged beyond. An ability with no range limit counts as melee | `5` |
+| **Melee range** | An ability whose **Attack style** is *Automatic* counts as melee when its range is at most this many meters, and as ranged beyond. An ability with no range limit counts as melee | `5` |
 | **Base melee hit chance** | The chance to hit (0 to 1, like every chance) of a melee attack before stats, the level gap and the limits. `0.95` is a flat 5 % chance to miss | `0.95` |
 | **Base ranged hit chance** | The same for ranged attacks. Give ranged attacks a different base if you want ranged and melee to feel different | `0.95` |
 | **Minimum hit chance** | The chance never goes below this, so a target is never untouchable. `0` means an enemy can be impossible to hit | `0.05` |

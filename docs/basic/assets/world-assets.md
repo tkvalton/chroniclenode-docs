@@ -2,7 +2,7 @@
 
 The **world assets** are the scenes you collect to dress your worlds: houses, trees, rocks, furniture, props. They live in one folder, `res://src/data/world_assets/`, and the **Assets** button of the [placement tool](/basic/world/add-object#assets) puts them in the world. **Assets > World Assets** is the list of them: what you have, in which category, with a **picture** of each and a **3D preview** you can turn around, and the buttons to add to it.
 
-Like the other asset libraries, it is **files in folders**: there is no record with an id. A **category is a folder** (`world_assets/trees/`, `world_assets/buildings/ruins/`), and a scene put in the folder itself is *Uncategorised*.
+Like the other asset libraries, it is **files in folders**: there is no record with an id. A **category is a folder** (`world_assets/trees/`, `world_assets/buildings/ruins/`), and a scene put in the folder itself is *Uncategorized*.
 
 ## The tab
 

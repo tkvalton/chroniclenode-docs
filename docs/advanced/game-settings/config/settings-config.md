@@ -321,7 +321,7 @@ How much of the screen effects of the game the player wants (a stun's blur, a hu
 
 ### enum ColourBlindOption {#enum-colourblindoption}
 
-The kinds of colour blindness the picture of the world can be corrected for
+The kinds of color blindness the picture of the world can be corrected for
 
 - **NONE** = `0`
 - **PROTANOPIA** = `1`
@@ -330,7 +330,7 @@ The kinds of colour blindness the picture of the world can be corrected for
 
 ### enum ColourSetOption {#enum-coloursetoption}
 
-The colours of the interface for the entities and the bars: the ones of the game, or a set that people with colour blindness can tell apart
+The colors of the interface for the entities and the bars: the ones of the game, or a set that people with color blindness can tell apart
 
 - **DEFAULT** = `0`
 - **COLOUR_BLIND_SAFE** = `1`
@@ -384,11 +384,11 @@ Enumeration of crouch control modes
 - `Dictionary` **AURAS_MODE** = `{` - Dictionary of nameplate aura display options for the game's settings
 - `Dictionary` **HEALTH_DISPLAY** = `{` - Dictionary of nameplate aura display options for the game's settings
 - `Dictionary` **CROUCH_MODE** = `{` - Dictionary of crouch mode options for the game's settings
-- `Dictionary` **COLOUR_SET_OPTION** = `{` - Dictionary of colour set options for the game's settings
+- `Dictionary` **COLOUR_SET_OPTION** = `{` - Dictionary of color set options for the game's settings
 - `Dictionary` **SCREEN_EFFECTS** = `{` - Dictionary of screen effect options for the game's settings
-- `Dictionary` **COLOUR_BLIND_OPTIONS** = `{` - Dictionary of colour blind options for the game's settings
+- `Dictionary` **COLOUR_BLIND_OPTIONS** = `{` - Dictionary of color blind options for the game's settings
 - `Dictionary` **SCREEN_EFFECT_OPTIONS** = `{` - Dictionary of screen effect options for the game's settings
-- `Dictionary` **COLOUR_BLIND_SAFE_PALETTE** = `{` - The colours of the colour-blind safe set: the Okabe-Ito colours (blue, vermillion, yellow, sky blue, orange, reddish purple)
+- `Dictionary` **COLOUR_BLIND_SAFE_PALETTE** = `{` - The colors of the color-blind safe set: the Okabe-Ito colors (blue, vermillion, yellow, sky blue, orange, reddish purple)
 - `Dictionary` **PROPERTY_ENUM_MAP** = `{` - Central mapping: property name -&gt; enum dictionary Add your enum properties here to make them work in runtime menus automatically
 - `Dictionary` **SETTING_DESCRIPTIONS** = `{` - Dictionary of setting descriptions for tooltips and help text Add descriptions for your settings here - they'll show up in both editor and runtime
 
@@ -576,7 +576,7 @@ Action bar cast bar visibility
 
 ### ColourSetOption colour_set = ColourSetOption.DEFAULT {#prop-colour-set}
 
-The colours of the interface below: the game's, or a colour-blind safe set (blue, orange, yellow, sky blue: the Okabe-Ito colours). Choosing one writes the colours below; change one after that if you like
+The colors of the interface below: the game's, or a color-blind safe set (blue, orange, yellow, sky blue: the Okabe-Ito colors). Choosing one writes the colors below; change one after that if you like
 
 ### Color player_color = Color(0.2, 0.6, 1.0):  # Blue {#prop-player-color}
 
@@ -630,7 +630,7 @@ Maps that are easier to read: a calmer picture, thick borders, a dark plate behi
 
 ### bool map_marker_shapes = false {#prop-map-marker-shapes}
 
-Shapes and patterns instead of colour alone: friendly, neutral and hostile markers on a circle, a square or a diamond, the lines of the travel routes doubled
+Shapes and patterns instead of color alone: friendly, neutral and hostile markers on a circle, a square or a diamond, the lines of the travel routes doubled
 
 ### bool show_compass = true {#prop-show-compass}
 
@@ -746,7 +746,7 @@ Screen space ambient occlusion: soft shadows in corners and where things touch. 
 
 ### SSILOption SSIL = SSILOption.LOW {#prop-ssil}
 
-Screen space indirect lighting: lit surfaces bounce a little light onto their neighbours. Costs frame rate
+Screen space indirect lighting: lit surfaces bounce a little light onto their neighbors. Costs frame rate
 
 ### SDFGIOption sdfgi = SDFGIOption.LOW {#prop-sdfgi}
 
@@ -772,7 +772,7 @@ How far apart the darks and lights are (1 = as the game made it)
 
 ### float saturation = 1.0 {#prop-saturation}
 
-How strong the colours are (1 = as the game made it, 0.1 nearly grey)
+How strong the colors are (1 = as the game made it, 0.1 nearly gray)
 
 *Camera and Screen*
 
@@ -798,11 +798,11 @@ Blur of things that are far or very close to the camera, in the worlds that have
 
 ### ColourBlindOption colour_blind_mode = ColourBlindOption.NONE {#prop-colour-blind-mode}
 
-Corrects the colours of the world for a kind of colour blindness (the interface colours are in the Accessibility settings)
+Corrects the colors of the world for a kind of color blindness (the interface colors are in the Accessibility settings)
 
 ### float colour_blind_strength = 1.0 {#prop-colour-blind-strength}
 
-How strong the colour-blind correction is (1 = full)
+How strong the color-blind correction is (1 = full)
 
 *Audio*
 

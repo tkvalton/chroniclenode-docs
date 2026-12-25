@@ -4,7 +4,7 @@
 
 **Inherits:** `ConfirmationDialog`
 
-The window of "Add from template or copy": a list of starting points (the templates that come with the toolkit and the ones you saved) and of the schedules of other NPCs and behaviour scripts. Choose one and press Add: a template is added with its places relative to where the NPC is placed; a schedule of another NPC or script is copied either keeping its places in the world or making them relative to the NPC. The window only chooses: it gives the choice to whoever listens to `chosen` (the Behaviour tab does the adding, as one step of Undo). kind "template"   &#123;"script": the template&#125; kind "copy"       &#123;"script": the source script, "index": the schedule, "origin": where the source NPC is placed, "places": BehaviorTemplates.Places&#125;
+The window of "Add from template or copy": a list of starting points (the templates that come with the toolkit and the ones you saved) and of the schedules of other NPCs and behavior scripts. Choose one and press Add: a template is added with its places relative to where the NPC is placed; a schedule of another NPC or script is copied either keeping its places in the world or making them relative to the NPC. The window only chooses: it gives the choice to whoever listens to `chosen` (the Behavior tab does the adding, as one step of Undo). kind "template"   &#123;"script": the template&#125; kind "copy"       &#123;"script": the source script, "index": the schedule, "origin": where the source NPC is placed, "places": BehaviorTemplates.Places&#125;
 
 ## Variables
 
@@ -63,7 +63,7 @@ Opens the window for an NPC: `target` is the script the choice will go into (the
 
 ### void fill( npc: Node, target: ModularBehaviorScript ) {#method-fill}
 
-Fills the list: the templates, then the other NPCs of the scene with the schedules of their scripts, then the other behaviour scripts of the database
+Fills the list: the templates, then the other NPCs of the scene with the schedules of their scripts, then the other behavior scripts of the database
 
 ### Array[Dictionary] other_npcs( npc: Node, target: ModularBehaviorScript ) {#method-other-npcs}
 

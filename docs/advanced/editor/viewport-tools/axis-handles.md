@@ -4,7 +4,7 @@
 
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 
-THE MOVE GIZMO IN GODOT'S OWN 3D VIEW (2026-11-14, the user: the X, Y, Z arrows of our views for the 3D tools too: the river, the behaviour routes). A tool whose points are handles of an EditorNode3DGizmoPlugin draws three arrows on its picked point (the handle pressed last): red X, green Y, blue Z, along the world's axes. The tip of each arrow is a handle: drag it and the point moves along that axis only (Ctrl: in steps of a centimetre), one step of Undo like any drag of the tool. The arrows are as long on the screen as those of AxisGizmo3D (when the plugin draws them; zooming far in or out, select the point again to fit them). The maths are AxisGizmo3D's.
+THE MOVE GIZMO IN GODOT'S OWN 3D VIEW (2026-11-14, the user: the X, Y, Z arrows of our views for the 3D tools too: the river, the behavior routes). A tool whose points are handles of an EditorNode3DGizmoPlugin draws three arrows on its picked point (the handle pressed last): red X, green Y, blue Z, along the world's axes. The tip of each arrow is a handle: drag it and the point moves along that axis only (Ctrl: in steps of a centimeter), one step of Undo like any drag of the tool. The arrows are as long on the screen as those of AxisGizmo3D (when the plugin draws them; zooming far in or out, select the point again to fit them). The math are AxisGizmo3D's.
 
 ## Methods
 

@@ -14,7 +14,7 @@ A fighting entity is always in one **state**. The script chooses which states it
 |---|---|
 | **Inactive** | Not in a fight. It idles, and it goes back here when the target is too far (it **leashes**) |
 | **Target search** | It has no target. An NPC picks the enemy with the most [threat](/basic/keywords#threat) (or the nearest, when the project does not use threat). It then searches a while, and gives up |
-| **Chasing** | It moves towards the target until it is in range of its attack. It routes around obstacles and finds a spot with line of sight. When others stand in the way it waits and tries again; when no spot sees the target it closes in |
+| **Chasing** | It moves toward the target until it is in range of its attack. It routes around obstacles and finds a spot with line of sight. When others stand in the way it waits and tries again; when no spot sees the target it closes in |
 | **Attacking** | It is in range and fights. This is where the script's **attack logic** runs |
 | **Following** | It follows another entity: a companion behind the player, a pet behind its summoner |
 | **Player command** | It does what the player ordered (move to a point) and then returns to what it was doing |

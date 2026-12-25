@@ -2,7 +2,7 @@
 
 The **assets** are the art the game is made of: visual effects, icons, terrain textures and foliage, and what the project weighs. (The models, meshes and animations of creatures have a category of their own: [Entity Assets](/basic/entity-assets/). Sound has one too: [Audio](/basic/audio/).) The **Assets** category of the editor is where you see what the project has, add to it, and check that it is in order.
 
-Unlike the rest of the editor, assets are not `.tres` records with an id. They are **files in folders**, and the folder is the organisation: the editor reads `res://src/data/` and lists what it finds. You add an asset by putting a file in the right folder (or with the **Import** and **Create** buttons, which do it for you), and **Refresh** reads the folders again.
+Unlike the rest of the editor, assets are not `.tres` records with an id. They are **files in folders**, and the folder is the organization: the editor reads `res://src/data/` and lists what it finds. You add an asset by putting a file in the right folder (or with the **Import** and **Create** buttons, which do it for you), and **Refresh** reads the folders again.
 
 | Page | What it holds | Folder |
 |---|---|---|

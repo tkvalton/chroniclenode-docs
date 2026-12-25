@@ -112,7 +112,7 @@ Emitted when the effect gives back the remote transform it used.
 - `Array[String]` **END_ANIMATION_NAMES** = `["end", "End", "Finish", "finish", "Stop", "stop", "EXIT", "Exit"]` - The animation names that count as the end part of an effect.
 - `float` **SPEED_SMOOTHING** = `0.08` - How long the measured speed takes to follow the real one (seconds)
 - `StringName` **FOLLOW_TIME_KEY** = `&"owner"` - The key of the source that comes from what the effect is on
-- `Array[String]` **SCALED_PARTICLE_SETTINGS** = `["scale_min", "scale_max", "gravity", "damping_min", "damping_max", "linear_a...` - What _scale_world_parts multiplies on a world-space emitter's process material (sizes, and the pulls in metres per second per second)
+- `Array[String]` **SCALED_PARTICLE_SETTINGS** = `["scale_min", "scale_max", "gravity", "damping_min", "damping_max", "linear_a...` - What _scale_world_parts multiplies on a world-space emitter's process material (sizes, and the pulls in meters per second per second)
 
 ## Property descriptions
 
@@ -152,15 +152,15 @@ How much its size may change (0.1: up to a tenth bigger or smaller)
 
 ### float tint_strength = 0.0 {#prop-tint-strength}
 
-How much of the tint colour this scene is saved with (0 = none: the effect has the colours it was made with). A selection that plays the effect can set its own tint instead.
+How much of the tint color this scene is saved with (0 = none: the effect has the colors it was made with). A selection that plays the effect can set its own tint instead.
 
 ### Color tint_color = Color.WHITE {#prop-tint-color}
 
-The colour the scene is tinted with when `tint_strength` is above 0.
+The color the scene is tinted with when `tint_strength` is above 0.
 
 ### VFXTint.Mode tint_mode = VFXTint.Mode.MULTIPLY {#prop-tint-mode}
 
-Multiply: the colours of the effect are multiplied by the tint (for neutral white and grey effects). Colorize: the brightness is kept and the colour is replaced (for effects that have their own colours).
+Multiply: the colors of the effect are multiplied by the tint (for neutral white and gray effects). Colorize: the brightness is kept and the color is replaced (for effects that have their own colors).
 
 *Fade*
 
@@ -290,7 +290,7 @@ How much of its particles such an emitter gives at a speed: all of them at the s
 
 ### Vector3 travel_direction( target: Variant ) {#method-travel-direction}
 
-The way `target` moves, level: the movement that drives it, else its velocity, else towards its target (standing), else the way it faces
+The way `target` moves, level: the movement that drives it, else its velocity, else toward its target (standing), else the way it faces
 
 ### Basis orientation_basis( orientation: VFXSelection.VfxOrientation, point: Node3D, target: Variant ) {#method-orientation-basis}
 

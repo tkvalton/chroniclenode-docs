@@ -82,7 +82,7 @@ Create slot data for an item - now takes direct item instance
 
 ### ActionBarSlotData for_waiting( definition_id: int, amount: int = 1 ) {#method-for-waiting}
 
-Slot data that waits for an item of a kind: the slot shows it greyed out, and takes the next one the player gets (Player.validate_action_bar_integrity)
+Slot data that waits for an item of a kind: the slot shows it grayed out, and takes the next one the player gets (Player.validate_action_bar_integrity)
 
 ### bool comes_back( item: ItemInstance ) {#method-comes-back}
 

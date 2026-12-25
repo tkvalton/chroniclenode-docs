@@ -15,13 +15,13 @@ In this tutorial a dungeon gets a mood of its own (dark, close, a little cold), 
 1. Open **World > World Configs > Sky** and click **Create New**: `Dungeon sky`. Set **Background mode** to **Custom Color** and the **Background color** to near black. There is no sky shader to draw.
 2. Open the **Environment** tab, **Create New**: `Dungeon mood`.
 3. In **Sun Light** untick **Sun enabled**. There is no sun underground: no sunlight and no sun shadows, only what you light yourself (the torches, the ambient light below).
-4. In **Ambient Light** set the **Ambient light source** to a colour (a dim blue-grey) and **Ambient light energy** to `0.4`.
-5. In **Fog Settings** set **Fog density** to `0.03`, the colour dark blue-grey and **Fog sky affect** to `1`.
+4. In **Ambient Light** set the **Ambient light source** to a color (a dim blue-gray) and **Ambient light energy** to `0.4`.
+5. In **Fog Settings** set **Fog density** to `0.03`, the color dark blue-gray and **Fog sky affect** to `1`.
 
 ## Part 2: the feel
 
 6. In **Glow and Occlusion** set **Glow amount** to `1.5` (torches glow) and **SSAO amount** to `2` (corners go dark). These need the player's Glow and Ambient occlusion video settings to be on: they are the switch, you say how much.
-7. In **Colour Grade** set **Grade saturation** to `0.7` and **Grade tint** to a cold blue with **Grade tint amount** `0.15`.
+7. In **Color Grade** set **Grade saturation** to `0.7` and **Grade tint** to a cold blue with **Grade tint amount** `0.15`.
 8. In **Camera** set **Exposure** to `1.2` so it is dark and still readable.
 
 Look at it in the Environment bar: choose `Dungeon sky` and `Dungeon mood`. When it is right, open **World > Worlds**, select the dungeon and under [Config overrides](/basic/world/worlds#config-overrides) set the **Sky** and **Environment** (or click **Use for this world** in the bar).
@@ -36,7 +36,7 @@ Look at it in the Environment bar: choose `Dungeon sky` and `Dungeon mood`. When
 ## Part 4: try it
 
 13. Click **Test World** and walk into the trigger area. The edges of the screen go red and the picture drains, the camera shakes, and after four seconds the look fades away.
-14. Open the settings menu, **Display > Camera and Screen**, and set **Screen effects** to **Reduced** and **Camera shake** to `0`: the same door now has half the red at the edges, no colour fringes and no shake. This is what a player who gets sick from motion sees: they can always turn it down.
+14. Open the settings menu, **Display > Camera and Screen**, and set **Screen effects** to **Reduced** and **Camera shake** to `0`: the same door now has half the red at the edges, no color fringes and no shake. This is what a player who gets sick from motion sees: they can always turn it down.
 
 ## Going further
 

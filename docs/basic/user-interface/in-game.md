@@ -51,7 +51,7 @@ A UI panel is opened by one of **twenty panel keys**, tied to the panel by the n
 
 ## The pause menu and game over
 
-- **`InGameMenuUI`** is shown when the player presses Esc: *Resume*, *Save / Load*, *Settings*, *Return to main menu* and *Exit*. The window of *Save / Load* is titled **Save/Load** when saving is allowed and **Load Game** when it is not. During a fight, the last two ask first: the game is saved when you leave, but the fight is not, and it is over when you come back. What the world does behind it is the **pause style** of [Gameplay Config > General > Time](/basic/game-settings/gameplay-config#time): it stops (the default), slows or runs on. Returning to the menu or exiting **autosaves** first; during a fight, when the autosave is skipped, they ask first (*Leave* or *Stay*, the node `LeaveCombatPanel` of the menu's scene). Its Load button opens `LoadGameMenu`, the same list as the main menu with a Save button, which greys out Save when the game does not allow saving now (*Save while the game runs*).
+- **`InGameMenuUI`** is shown when the player presses Esc: *Resume*, *Save / Load*, *Settings*, *Return to main menu* and *Exit*. The window of *Save / Load* is titled **Save/Load** when saving is allowed and **Load Game** when it is not. During a fight, the last two ask first: the game is saved when you leave, but the fight is not, and it is over when you come back. What the world does behind it is the **pause style** of [Gameplay Config > General > Time](/basic/game-settings/gameplay-config#time): it stops (the default), slows or runs on. Returning to the menu or exiting **autosaves** first; during a fight, when the autosave is skipped, they ask first (*Leave* or *Stay*, the node `LeaveCombatPanel` of the menu's scene). Its Load button opens `LoadGameMenu`, the same list as the main menu with a Save button, which grays out Save when the game does not allow saving now (*Save while the game runs*).
 - When the character dies with the menu open, the menu closes and the game over screen comes.
 - **`GameOverPanelUI`** answers the death of the party, as the [Gameplay Config](/basic/game-settings/gameplay-config) chose: *game over* (load or return to the menu), *respawn at a checkpoint* (a prompt to respawn) or *permadeath*.
 
@@ -61,7 +61,7 @@ The scene finds its parts by **name**. When you restructure it, keep:
 
 | Name | What the game does with it |
 |---|---|
-| `HUD` | Every child is initialised. A child that is a [`HUDUIElement`](/advanced/user-interface/hud/hudui-element) also gets the signals, the scale and the pivot |
+| `HUD` | Every child is initialized. A child that is a [`HUDUIElement`](/advanced/user-interface/hud/hudui-element) also gets the signals, the scale and the pivot |
 | `UIPanels` | Every child must be a [`PanelUI`](/advanced/user-interface/panels/panel-ui). It is registered as a window, and the mini menu makes its button |
 | `InteractionPanels` | Holds the windows of interactions: the template's windows are looked up there by **unique name** (see [Interaction Panels](/basic/user-interface/interaction-panels)) |
 | `InGameMenuUI`, [`GameOverPanelUI`](/advanced/user-interface/in-game/game-over-panel-ui), `LoadGameMenu`, [`DraggedContent`](/advanced/user-interface/in-game/dragged-content) | The game uses them by unique name |
@@ -70,7 +70,7 @@ The editor [checks the scene](/basic/game-settings/ui-settings#the-interface-at-
 
 ## Changing what the interface does
 
-To change **behaviour** and not only the look, make your own root class:
+To change **behavior** and not only the look, make your own root class:
 
 1. Write `class_name MyInGameUI extends InGameUI`.
 2. Put it on the root node of a copy of the template (or of your own scene) and set that scene in UI Settings.

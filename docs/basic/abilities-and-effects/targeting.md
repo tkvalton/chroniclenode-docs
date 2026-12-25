@@ -54,7 +54,7 @@ A marker is a picture shown on the ground or on the target while the player is c
 
 While an ability with a marker is aimed, a marker at the **Mouse** follows the ground under the pointer and marks the characters under it, and a ring round the user shows the ability's **Max Range** (drawn with the *Max distance circle marker* of the [Gameplay Config](/basic/game-settings/gameplay-config); no ring when that is empty or the range is `0`). Both go away however the aim ends: the ability used, the same key again, Escape, a right click, another key. They are only a look: the ability works the same without them.
 
-With the marker on the **User**, an area effect of the ability lands **where the marker sits**: on the user, or **Marker Offset** metres away in the direction of the pointer. An area made where a projectile or a shot hits stays where it hit.
+With the marker on the **User**, an area effect of the ability lands **where the marker sits**: on the user, or **Marker Offset** meters away in the direction of the pointer. An area made where a projectile or a shot hits stays where it hit.
 
 ## Settings of one strategy
 
@@ -68,7 +68,7 @@ With the marker on the **User**, an area effect of the ability lands **where the
 
 | Field | What it does | Default |
 |---|---|---|
-| **Fixed Point** | If set, the ability always targets this point, measured from the caster, and the player does not choose. Use it for an effect that always lands, say, two metres in front | not set |
+| **Fixed Point** | If set, the ability always targets this point, measured from the caster, and the player does not choose. Use it for an effect that always lands, say, two meters in front | not set |
 
 ### Multi Point
 

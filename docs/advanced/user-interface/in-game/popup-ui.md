@@ -48,7 +48,7 @@ Emitted when the popup closes (the manager removes it)
 
 ## Property descriptions
 
-*Behaviour*
+*Behavior*
 
 ### bool close_on_escape = true {#prop-close-on-escape}
 

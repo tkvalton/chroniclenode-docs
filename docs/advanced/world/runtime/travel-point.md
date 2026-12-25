@@ -44,7 +44,7 @@ A stop of the travel network (its routes: Worlds editor &gt; Travel)
 
 ### int cost_override = -1 {#prop-cost-override}
 
-What free travel to this point costs (-1 = the project's cost and cost per kilometre: Gameplay Config &gt; Fast Travel)
+What free travel to this point costs (-1 = the project's cost and cost per kilometer: Gameplay Config &gt; Fast Travel)
 
 ### Array[Condition] conditions = [] {#prop-conditions}
 

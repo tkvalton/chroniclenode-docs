@@ -31,11 +31,11 @@ These settings are shared by all four, under the heading of the base use strateg
 4. The use strategy runs: it completes at once, waits out the cast, ticks through the channel or switches the toggle.
 5. When it completes, the on-use effects apply (after the **On-use application delay**), the cooldown starts, any resource gain is given, and the global cooldown starts if the ability is on it.
 
-### Cancelling and interrupting
+### Canceling and interrupting
 
 An ability can stop before it completes in two different ways:
 
-- **Cancelled** by its user, or because the target was lost: the **cost is given back** and no cooldown starts, if the strategy has a start-up to lose (a cast or a channel).
+- **Canceled** by its user, or because the target was lost: the **cost is given back** and no cooldown starts, if the strategy has a start-up to lose (a cast or a channel).
 - **Interrupted** by an effect such as a stun or an interrupt: the **cost is kept** and the cooldown starts.
 
 When a cast or a channel is broken off (a stun, movement, death, a cancel, an interrupt, a lost line of sight), its warning on the ground goes with it. The warning of a delayed effect stays.

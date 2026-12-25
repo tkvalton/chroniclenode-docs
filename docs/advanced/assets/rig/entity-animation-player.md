@@ -255,7 +255,7 @@ Where a social animation is now
 - `String` **DEFAULT_UNARMED_STANCE** = `"combat_idle"` - Default stance animation when unarmed
 - `float` **REST_CATCH_UP_MAX** = `8.0` - The most of a rest that is caught up, in seconds (longer than a death animation or a fall)
 - `int` **REST_CATCH_UP_STEPS** = `4` - In how many steps: a blend or a transition that waits for another needs more than one
-- `float` **SEEN_REACH** = `5.0` - How far round the feet a camera sees the entity, in metres (its weapon and the largest models included)
+- `float` **SEEN_REACH** = `5.0` - How far round the feet a camera sees the entity, in meters (its weapon and the largest models included)
 - `float` **LOCOMOTION_LOCAL_MAX** = `4.0` - The most the walk and run are sped up against the rest of the tree when only the animations are slowed and the movement is not
 - `Array[float]` **TURN_POSITIONS** = `[-1.0, -0.5, 0.0, 0.5, 1.0]` - Turn blend space layout, by blend POSITION (not point index - the order of points inside the tree resource is not guaranteed, and it did not match the order assumed here before):   -1.0 = turn 180 left, -0.5 = turn 90 left, 0.0 = idle (center), 0.5 = turn 90 right, 1.0 = turn 180 right
 
@@ -301,7 +301,7 @@ What the entity does in a free movement mode: `air` plays the flying animations 
 
 ### void set_free_vertical_motion( fraction: float ) {#method-set-free-vertical-motion}
 
-How fast the entity moves up (1) or down (-1) in a free movement mode, as a share of its vertical speed. The swimming blend moves towards the swim up or swim down animation with it.
+How fast the entity moves up (1) or down (-1) in a free movement mode, as a share of its vertical speed. The swimming blend moves toward the swim up or swim down animation with it.
 
 ### void play_movement( movement_data: MovementData ) {#method-play-movement}
 
@@ -401,7 +401,7 @@ Get the duration of a status effect animation phase
 
 ### void play_block_animation( weapon_type: String = "" ) {#method-play-block-animation}
 
-Simple wrapper functions for backwards compatibility Plays a block. `weapon_type` is the animation tag of the weapon in hand: when it is a Weapon Profile with block clips, one of them is played; otherwise the block of the animation map for the weapon type
+Simple wrapper functions for backward compatibility Plays a block. `weapon_type` is the animation tag of the weapon in hand: when it is a Weapon Profile with block clips, one of them is played; otherwise the block of the animation map for the weapon type
 
 ### bool play_profile_clip( weapon_tag: String, role: String ) {#method-play-profile-clip}
 

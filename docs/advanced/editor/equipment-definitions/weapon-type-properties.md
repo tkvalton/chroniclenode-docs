@@ -16,7 +16,6 @@ Conditional component for weapon-specific properties in EquipmentTypeDefinitionE
 | `Array[Dictionary]` | [blocked_slot_controls](#var-blocked-slot-controls) | `[]` |
 | `Array[Dictionary]` | [required_empty_slot_controls](#var-required-empty-slot-controls) | `[]` |
 | `Variant` | [hand_requirement_options](#var-hand-requirement-options) | `[ ... ]` |
-| `Variant` | [weapon_mesh_slot_options](#var-weapon-mesh-slot-options) | `[ ... ]` |
 
 ## Methods
 
@@ -56,10 +55,6 @@ Conditional component for weapon-specific properties in EquipmentTypeDefinitionE
 *No description yet.*
 
 ### hand_requirement_options {#var-hand-requirement-options}
-
-*No description yet.*
-
-### weapon_mesh_slot_options {#var-weapon-mesh-slot-options}
 
 *No description yet.*
 

@@ -27,7 +27,7 @@ A **gathering node**: an ore vein, an herb, a tree to chop, a fishing spot. Usin
 | **Respawn seconds** | Game seconds until a used-up node is full again. `0` = never (until an event brings it back) | `0` |
 | **Profession** (*Craft school*) | The [profession](/basic/items/craft-schools) a gather raises (Mining, Herbalism). `0` = none | none |
 | **Skill points** | What one gather gives (Points mode), or the weight of the chance of a skill-up (Skill-ups mode) | `1` |
-| **Skill up from / until** | The skill range the node teaches in, with a **curve** inside it, exactly as a [recipe](/basic/items/craft-recipes#what-a-recipe-teaches) does. From the *until* level the node teaches nothing (grey). `0` = it never stops | `1`, `0` |
+| **Skill up from / until** | The skill range the node teaches in, with a **curve** inside it, exactly as a [recipe](/basic/items/craft-recipes#what-a-recipe-teaches) does. From the *until* level the node teaches nothing (gray). `0` = it never stops | `1`, `0` |
 | **Full / Gather / Depleted animation** | Animations of the object's model: when it is full (and comes back), at every gather, when it is used up | none |
 
 **Where the loot comes from.** Add a [loot rule](/basic/items/loot-rules) to the object with the trigger **On Gathered**. Each gather rolls it again, so a node with a table of three herbs gives one of them each time. A rule can give currency too.
@@ -60,7 +60,7 @@ A used-up node can be brought back by an event or later by a [spawner](/planned/
 | **Animations** | The animations of opening, closing and being locked. Choose them from the scene's animations | open, close, locked |
 | **Sounds** | Open, close, locked, creak | none |
 | **Npcs Use** | Whoever follows a way (villagers, enemies, companions, pets) opens this door and shuts it behind them, and the navigation leads through it. Off: only players, scripts and events move it, and the navigation of the world has to lead through the opening by itself | on |
-| **Npc Reach** | How far in front of the door and behind it the way through begins and ends, in metres. More for a thick wall, less for a narrow corridor | `1.5` |
+| **Npc Reach** | How far in front of the door and behind it the way through begins and ends, in meters. More for a thick wall, less for a narrow corridor | `1.5` |
 
 A locked door is a wall to an NPC, except for one that carries its key, who locks it again behind them. A door a player opened stays open. NPCs that should be stopped by doors have **Opens Doors** off ([NPCs](/basic/entities/npcs#movement)).
 
@@ -76,7 +76,7 @@ A chest, a crate, a corpse-less loot pile.
 | **Max slots** | How many slots it has | `20` |
 | **Inventory style** | Own rules for this container: no limit, a weight limit ... Off = the **container inventory style** of the [Gameplay Config](/basic/game-settings/gameplay-config#inventory-styles). See [Inventories](/basic/shared-systems/inventories#inventory-styles) | off |
 | **Loot table** | An older setting: a [loot table](/basic/items/loot-tables) rolled into the container when it is created. Use a [loot rule](/basic/items/loot-rules) instead: it can roll when the chest is **first opened**, at the level of the one who opens it | none |
-| **Auto close**, **Auto close distance** | The container closes when the player walks this many metres away (`2` to `10`) | on, `4` |
+| **Auto close**, **Auto close distance** | The container closes when the player walks this many meters away (`2` to `10`) | on, `4` |
 | **Animations**, **Sounds** | Closed, locked, open; open, close, locked | |
 
 A container can be locked with the object's key. Using the key opens the lock and the chest in one go.
@@ -93,13 +93,13 @@ A destroyed container that still holds something stays **lootable**, like a corp
 
 A switch raises signals your [events](/basic/events-and-quests/events) can react to: a lever that opens a gate.
 
-A **Light** is a switch that lights something: **Light type** (Omni or Spot), color, energy, shadows, the range and attenuation of each type, the spot angle, and an optional VFX while it is on, played like any effect: with its tint, scale, place and start animation. Turning the light off ends it with its end animation, and a light that goes away takes it along. A coloured light is saved with its color.
+A **Light** is a switch that lights something: **Light type** (Omni or Spot), color, energy, shadows, the range and attenuation of each type, the spot angle, and an optional VFX while it is on, played like any effect: with its tint, scale, place and start animation. Turning the light off ends it with its end animation, and a light that goes away takes it along. A colored light is saved with its color.
 
 ### Ladder
 
 | Field | What it does | Default |
 |---|---|---|
-| **Climb speed** | Metres per second | `3` |
+| **Climb speed** | Meters per second | `3` |
 | **Allow multiple climbers** | More than one entity on the ladder at once | off |
 
 The scene of a ladder needs a path with a start marker and an end marker. While climbing, the controls of the climber are locked.

@@ -1,7 +1,7 @@
 # Spawners
 
 ::: tip Built
-Everything the first design of this page asked for is built now: see [Spawners](/basic/world/spawners) (the three modes, the paint tools, events, conditions and the trigger). What is **not** built yet is below: faction or behaviour settings of the spawner itself (what an NPC that spawns here is and what it does). The conditions (hours, weather, an event's conditions) are built: see [Spawners](/basic/world/spawners#conditions-of-a-spawner).
+Everything the first design of this page asked for is built now: see [Spawners](/basic/world/spawners) (the three modes, the paint tools, events, conditions and the trigger). What is **not** built yet is below: faction or behavior settings of the spawner itself (what an NPC that spawns here is and what it does). The conditions (hours, weather, an event's conditions) are built: see [Spawners](/basic/world/spawners#conditions-of-a-spawner).
 :::
 
 A **spawner** makes the world fill itself: you describe **where** something can appear, **what** can appear, and **how often**, and the toolkit places it for you and keeps the place alive. It will cover both of the things a world is full of:
@@ -29,7 +29,7 @@ The tables are built: see [Spawn tables](/basic/entities/spawn-tables). A spawne
 | **Entries** | The NPCs or the nodes that can appear, each with a **weight** |
 | **Level range** | For NPCs: the level they appear at, or a range |
 | **Group size** | How many appear at once: a lone wolf, a pack of three to five |
-| **Faction, behaviour** | What an NPC that spawns here is and what it does (a patrol, a sleep, a wander) |
+| **Faction, behavior** | What an NPC that spawns here is and what it does (a patrol, a sleep, a wander) |
 
 ## How often: respawn and limits
 
@@ -44,7 +44,7 @@ The tables are built: see [Spawn tables](/basic/entities/spawn-tables). A spawne
 
 ## How it fits what exists
 
-- A spawner makes the same **uniques** the [Add Object tool](/basic/world/add-object) places by hand, so everything about an NPC or an object (loot, behaviour, quests that count its death) works for what a spawner makes.
+- A spawner makes the same **uniques** the [Add Object tool](/basic/world/add-object) places by hand, so everything about an NPC or an object (loot, behavior, quests that count its death) works for what a spawner makes.
 - A [gathering node](/basic/entities/interaction-types#gather) already comes back by itself on a timer. A spawner will take over the job of **placing** the nodes and choosing which one appears where.
 - [Encounters](/basic/world/encounters) stay for hand-made groups with a story (a camp that fights together). A spawner is for the living world around them.
 

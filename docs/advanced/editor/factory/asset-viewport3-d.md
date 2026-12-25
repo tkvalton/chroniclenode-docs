@@ -26,7 +26,7 @@ A 3D preview of a scene you can turn around: the scene is shown in a world of it
 | `VBoxContainer` | [overlay_bottom](#var-overlay-bottom) | `null` |
 | `Node` | [content](#var-content) | `null` |
 | `Node3D` | [mover](#var-mover) | `null` |
-| `bool` | [travelling](#var-travelling) | `false` |
+| `bool` | [traveling](#var-travelling) | `false` |
 | `TravelWay` | [travel_way](#var-travel-way) | `TravelWay.FORWARD` |
 | `float` | [travel_speed](#var-travel-speed) | `6.0` |
 | `float` | [travel_time_scale](#var-travel-time-scale) | `1.0` |
@@ -130,8 +130,8 @@ The ways the figure can move: ahead, and to its back and sides while it keeps fa
 
 ## Constants
 
-- `Array[Dictionary]` **LOOKS** = `[` - The light of the world of the view: the name, the colour of the background, the ambient light and the strength of the sun
-- `float` **PARTICLE_FRAME_SIZE** = `3.0` - How big the box of one particle node counts when a scene is framed (metres across, at most)
+- `Array[Dictionary]` **LOOKS** = `[` - The light of the world of the view: the name, the color of the background, the ambient light and the strength of the sun
+- `float` **PARTICLE_FRAME_SIZE** = `3.0` - How big the box of one particle node counts when a scene is framed (meters across, at most)
 - `String` **SCENE** = `"res://addons/chroniclenode/editor_components/controls/asset_viewport_3d.tscn"` - The scene of the control
 - `Array` **ATTACH_POINTS** = `[["None", ""], ["Base", "base"], ["Feet", "feet"], ["Left foot", "left_foot"]...` - The places the scene can be put on the figure: [what it is called, its key] (the VFX locations, and the two weapons) (Hands, 2026-11-16: both hands, as the VFX location HANDS plays an effect: the scene on the right hand and a copy of it on the left, hand_twin; Feet the same on the two foot points, or one on the base of a skeleton without them)
 - `String` **STAND_IN** = `"None"` - The first entry of the Skeleton list: the plain 1.8 m figure (2026-11-14, the user: no skeleton and no animation set at first, None in both lists; a set that does not suit the skeleton floods the output with track warnings)
@@ -190,7 +190,7 @@ The scene in the view (null when there is none)
 
 THE MOVE (2026-12-24): everything that is shown (the scene, the figure, what is on it) stands under this node, which can travel over the ground (start_travel); the camera, the sun and the ground go with it. It does not turn back at the end of a stretch, so particles left behind stay where they are, as in the game
 
-### bool travelling = false {#var-travelling}
+### bool traveling = false {#var-travelling}
 
 *No description yet.*
 
@@ -200,7 +200,7 @@ THE MOVE (2026-12-24): everything that is shown (the scene, the figure, what is 
 
 ### float travel_speed = 6.0 {#var-travel-speed}
 
-Metres in a second, and how fast time goes (the speed slider of the VFX preview)
+Meters in a second, and how fast time goes (the speed slider of the VFX preview)
 
 ### float travel_time_scale = 1.0 {#var-travel-time-scale}
 
@@ -334,7 +334,7 @@ Shows a material on a capsule (1.8 m tall, the size of a character) as its mater
 
 ### Material material_shown() {#method-material-shown}
 
-The copy of the material shown (its settings can be changed for the preview: the eye glow's colour)
+The copy of the material shown (its settings can be changed for the preview: the eye glow's color)
 
 ### bool material_is_eyes() {#method-material-is-eyes}
 

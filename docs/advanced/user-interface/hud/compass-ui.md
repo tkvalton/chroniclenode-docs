@@ -71,7 +71,7 @@ The most markers near the player on the bar (the nearest; the target and the way
 
 ### Color bar_color = Color(0.05, 0.05, 0.07, 0.62) {#prop-bar-color}
 
-The colours of the bar, its ticks and letters, and the target
+The colors of the bar, its ticks and letters, and the target
 
 ### Color tick_color = Color(1.0, 1.0, 1.0, 0.45) {#prop-tick-color}
 

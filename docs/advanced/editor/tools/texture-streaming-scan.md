@@ -95,7 +95,7 @@ The text of an `.import` file that imports the texture normally again: the setti
 
 ### Dictionary switch( paths: Array, to_streamed: bool, saved: Dictionary ) {#method-switch}
 
-Rewrites the `.import` files of these textures to streamed (`to_streamed`) or back to normal. `saved` holds the [params] of textures from before they were streamed (path -&gt; Dictionary): it is filled when a texture is switched to streamed and read when it is switched back. Gives the paths whose file changed (to reimport) and the paths left alone with why. Only writes files: the editor reimports them (EditorFileSystem.reimport_files) afterwards.
+Rewrites the `.import` files of these textures to streamed (`to_streamed`) or back to normal. `saved` holds the [params] of textures from before they were streamed (path -&gt; Dictionary): it is filled when a texture is switched to streamed and read when it is switched back. Gives the paths whose file changed (to reimport) and the paths left alone with why. Only writes files: the editor reimports them (EditorFileSystem.reimport_files) afterward.
 
 ### bool is_enabled() {#method-is-enabled}
 

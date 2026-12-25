@@ -33,7 +33,7 @@ A tile keeps `layers: {layer name: {"cells": 64 x 64 bytes, "palette": PackedInt
 
 Every change takes a **record** (`{"tiles": {coord: {layer: {cells, palette} or null}}}`) and keeps what it touches before it changes it. `snapshot_after(before)` reads the same tiles after the stroke; `apply_layers_record(record)` puts either back: that is the undo and the redo of a stroke (`TerrainEditHistory.commit(..., &"apply_layers_record")`). A full palette is tidied (numbers no cell uses are dropped) before a new number is refused. The spawn mask of the planned spawners is meant to be a second layer of the same kind.
 
-The overlay is a pass of the terrain material (`terrain_overlay.gdshader`): the cells of a tile as a 64 x 64 `R8` picture of palette positions, the colours of the zones as a 256 x 1 picture, a line where two neighbouring cells differ. `ChronicleTerrain.refresh_zone_overlay()` redraws it all after zones changed.
+The overlay is a pass of the terrain material (`terrain_overlay.gdshader`): the cells of a tile as a 64 x 64 `R8` picture of palette positions, the colors of the zones as a 256 x 1 picture, a line where two neighboring cells differ. `ChronicleTerrain.refresh_zone_overlay()` redraws it all after zones changed.
 
 ## Which zone is a place in
 

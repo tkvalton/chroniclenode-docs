@@ -4,7 +4,7 @@
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-A text written on the map of a world (World map M6): the name of a sea, a mountain range, a warning on a hand-drawn map. It has a place on the ground (x, z in metres), a look of its own (font, size, colour, outline, angle, spacing) and says on which layers of the map and between which zooms it is shown. Kept in WorldData.map_labels; made in the Worlds editor &gt; Map labels (a click on the map picture places it). WorldMapLabels lays it out with the names of the zones, the world map draws it. See docs: World &gt; World map &gt; Labels.
+A text written on the map of a world (World map M6): the name of a sea, a mountain range, a warning on a hand-drawn map. It has a place on the ground (x, z in meters), a look of its own (font, size, color, outline, angle, spacing) and says on which layers of the map and between which zooms it is shown. Kept in WorldData.map_labels; made in the Worlds editor &gt; Map labels (a click on the map picture places it). WorldMapLabels lays it out with the names of the zones, the world map draws it. See docs: World &gt; World map &gt; Labels.
 
 ## Description
 
@@ -53,7 +53,7 @@ What it says. A new line starts a new line on the map
 
 ### Vector2 position = Vector2.ZERO {#prop-position}
 
-Where its middle is (x, z in metres: the world's own coordinates)
+Where its middle is (x, z in meters: the world's own coordinates)
 
 ### int zone_id = 0 {#prop-zone-id}
 
@@ -67,11 +67,11 @@ The layers of the map it is shown on
 
 ### float min_view = 0.0 {#prop-min-view}
 
-Shown only while the map shows at least this many metres across (0 = no limit): a big name that goes away when the player zooms in
+Shown only while the map shows at least this many meters across (0 = no limit): a big name that goes away when the player zooms in
 
 ### float max_view = 0.0 {#prop-max-view}
 
-Shown only while the map shows at most this many metres across (0 = no limit): a small name that appears when the player zooms in
+Shown only while the map shows at most this many meters across (0 = no limit): a small name that appears when the player zooms in
 
 ### int priority = 10 {#prop-priority}
 
@@ -101,11 +101,11 @@ The angle of the text (degrees, clockwise)
 
 ### Color color = Color(1.0, 1.0, 1.0, 0.92) {#prop-color}
 
-The colour of the text
+The color of the text
 
 ### Color outline_color = Color(0.0, 0.0, 0.0, 0.85) {#prop-outline-color}
 
-The colour of its outline
+The color of its outline
 
 ### int outline_size = 4 {#prop-outline-size}
 
@@ -123,7 +123,7 @@ Written in capitals
 
 ### bool shows_on_layer( layer_kind: int, view_width: float ) {#method-shows-on-layer}
 
-Is it shown on a map of this layer kind (WorldMapLayers.Kind) showing this much of the world (metres across)?
+Is it shown on a map of this layer kind (WorldMapLayers.Kind) showing this much of the world (meters across)?
 
 ### String get_drawn_text() {#method-get-drawn-text}
 

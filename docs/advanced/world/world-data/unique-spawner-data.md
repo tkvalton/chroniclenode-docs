@@ -108,7 +108,7 @@ NPCs only appear where they can walk (there is baked navigation there). A world 
 
 ### Color paint_color = Color(1.0, 0.55, 0.2, 1.0) {#prop-paint-color}
 
-The colour of the spawner on the ground while you paint it (a Painted spawner only)
+The color of the spawner on the ground while you paint it (a Painted spawner only)
 
 ### PlacementStyle placement_style {#prop-placement-style}
 
@@ -142,7 +142,7 @@ Whether the first thing appears at once when the spawner starts working (a playe
 
 ### float density = 4.0 {#prop-density}
 
-For a Painted spawner: how many things stand on every 1000 square metres of painted ground (a chunk of 16 m by 16 m that is all painted is 256 square metres). Less than one means some chunks have none
+For a Painted spawner: how many things stand on every 1000 square meters of painted ground (a chunk of 16 m by 16 m that is all painted is 256 square meters). Less than one means some chunks have none
 
 *Only when*
 
@@ -178,15 +178,15 @@ What the spawner made leaves (when nothing is fighting) as soon as the condition
 
 ### float activation_radius = 80.0 {#prop-activation-radius}
 
-The spawner only works while a player of the party is this close (metres; for a Volume spawner counted from its shape, for a Painted one from each chunk). 0 = it works everywhere, always (a Painted spawner then works 80 m round the players)
+The spawner only works while a player of the party is this close (meters; for a Volume spawner counted from its shape, for a Painted one from each chunk). 0 = it works everywhere, always (a Painted spawner then works 80 m round the players)
 
 ### float min_player_distance = 12.0 {#prop-min-player-distance}
 
-Nothing appears this close to a player (metres): it does not pop up in front of the party
+Nothing appears this close to a player (meters): it does not pop up in front of the party
 
 ### float despawn_radius = 0.0 {#prop-despawn-radius}
 
-What stands there when no player is within this distance (metres) leaves again, so a world full of spawners costs nothing while nobody is there. Things in a fight stay. 0 = they stay
+What stands there when no player is within this distance (meters) leaves again, so a world full of spawners costs nothing while nobody is there. Things in a fight stay. 0 = they stay
 
 ## Method descriptions
 

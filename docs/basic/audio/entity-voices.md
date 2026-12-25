@@ -61,7 +61,7 @@ Make a trigger (an *Evade*, a *Reflect*) and tick **Has a voice call**: every vo
 
 ## Your own calls
 
-An ability can ask the voice for **any name**: its **Voice sound effect** holds an *action*, `shout` say, and the creature that uses the ability plays `shout` from its own voice, so a goblin and a dragon with the same ability each shout their own way. The selection window offers the calls above and common names (`attack`, `shout`, `roar`, `taunt`, `laugh` ...); a name the voice you are browsing has no files for is shown in grey. If the creature's voice has no folder with the name, nothing plays and the output says so: check the tab.
+An ability can ask the voice for **any name**: its **Voice sound effect** holds an *action*, `shout` say, and the creature that uses the ability plays `shout` from its own voice, so a goblin and a dragon with the same ability each shout their own way. The selection window offers the calls above and common names (`attack`, `shout`, `roar`, `taunt`, `laugh` ...); a name the voice you are browsing has no files for is shown in gray. If the creature's voice has no folder with the name, nothing plays and the output says so: check the tab.
 
 Folders of a voice that are not calls of the game appear in **Your own calls**.
 

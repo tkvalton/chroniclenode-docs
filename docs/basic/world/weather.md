@@ -73,9 +73,9 @@ Open **World > Weather**, pick a weather in the list or press **New** (name it).
 | **Wind** | **Uses own wind** | Does this weather blow a wind of its own? Off = the wind of the [environment](/basic/world/environment-config) goes on. The next two fields show only when it is on | off |
 | | **Wind direction**, **Wind intensity** | Where the wind blows (on the ground) and how strongly: the plants bend by it, and it takes the place of the wind of the environment while the weather lasts. It blows whether or not particles fall | east, 0.5 |
 | **Ground Wetness** | **Ground wetness** | How wet the weather makes the ground in the end: 0 dry, 1 soaked | 0 |
-| | **Wet tint**, **Wet tint amount** | A colour wet ground is multiplied with, and how much of it shows when it is soaked: a blue-grey for rain, dark red for a rain of blood, green for acid. 0 = the ground only gets darker and shinier as its textures say | none |
+| | **Wet tint**, **Wet tint amount** | A color wet ground is multiplied with, and how much of it shows when it is soaked: a blue-gray for rain, dark red for a rain of blood, green for acid. 0 = the ground only gets darker and shinier as its textures say | none |
 | **Ground Cover** | **Cover amount** | How much of the ground the weather covers in the end: 0 none, 1 covered | 0 |
-| | **Cover color** | The colour of the cover: white for snow, tan for sand, grey for ash | snow white |
+| | **Cover color** | The color of the cover: white for snow, tan for sand, gray for ash | snow white |
 | | **Cover sticks on** | **Flat ground** (snow: the slopes stay bare), **Most ground** (sand, ash: gentle slopes get it too) or **Everywhere** (a thick dust, a magic frost: even steep ground) | flat ground |
 | | **Cover roughness** | How shiny the cover is: 0 a mirror, 1 matte (wet snow and ice shine more than dust) | 0.6 |
 
@@ -83,15 +83,15 @@ The tint and the cover fields show only when the weather wets the ground or cove
 
 ### The screen
 
-The **Screen** container gives the weather a **look for the camera**, laid over the picture like the screen look of a [zone](/basic/world/zones) or an event: a grey-blue wash and dark corners for a storm, blur for a blizzard. It is a layer of the [camera look](/basic/world/camera-effects) between a zone's (under) and an effect's or an event's (over), so a zone's mood and the weather add up and a poison effect still wins. It comes in over the **Fade seconds** of the weather, scaled by the **intensity**.
+The **Screen** container gives the weather a **look for the camera**, laid over the picture like the screen look of a [zone](/basic/world/zones) or an event: a gray-blue wash and dark corners for a storm, blur for a blizzard. It is a layer of the [camera look](/basic/world/camera-effects) between a zone's (under) and an effect's or an event's (over), so a zone's mood and the weather add up and a poison effect still wins. It comes in over the **Fade seconds** of the weather, scaled by the **intensity**.
 
 | Field | What it does | Default |
 |---|---|---|
-| **Screen tint** | The colour laid over the picture; its alpha is how strong (0 = none) | none |
-| **Screen vignette**, **Screen vignette color** | How dark the corners are (0 to 1), and their colour | 0, black |
+| **Screen tint** | The color laid over the picture; its alpha is how strong (0 = none) | none |
+| **Screen vignette**, **Screen vignette color** | How dark the corners are (0 to 1), and their color | 0, black |
 | **Screen blur** | How blurred the whole picture is (0 to 1) | 0 |
-| **Screen desaturate** | How much colour goes (1 = black and white) | 0 |
-| **Screen aberration** | Colour fringes towards the edges (0 to 1) | 0 |
+| **Screen desaturate** | How much color goes (1 = black and white) | 0 |
+| **Screen aberration** | Color fringes toward the edges (0 to 1) | 0 |
 | **Screen grain** | Film grain (0 to 1) | 0 |
 
 A [shelter](/basic/world/shelter) weakens the whole look for the camera by its amount: inside a full shelter the weather shows nothing on the screen. The preview of the tab shows the screen look too. The player's own screen effects setting (Reduced, Off) still applies to it.
@@ -113,19 +113,19 @@ A weather does not bring a sky of its own: it is **laid on top of the look that 
 
 | Group | Field | What it does | Default (no change) |
 |---|---|---|---|
-| **Sky and Light** | **More clouds** | The clouds of the sky come this far towards a full overcast (0 = the sky as it is, 1 = overcast). The stars and the glow of the sun are hidden by them. Only for a sky with clouds of its own (the stylized sky) | 0 |
+| **Sky and Light** | **More clouds** | The clouds of the sky come this far toward a full overcast (0 = the sky as it is, 1 = overcast). The stars and the glow of the sun are hidden by them. Only for a sky with clouds of its own (the stylized sky) | 0 |
 | | **Sky darken** | How much darker the sky is: 0 as it is, 1 black | 0 |
-| | **Sky tint amount**, **Sky tint** | How much of the sky colour is replaced by the colour: a green sky of acid rain, a yellow one of a sandstorm | 0 |
+| | **Sky tint amount**, **Sky tint** | How much of the sky color is replaced by the color: a green sky of acid rain, a yellow one of a sandstorm | 0 |
 | | **Sun brightness** | How bright the sun is while the weather lasts (1 as it is, 0 no sunlight and no shadows) | 1 |
 | | **Ambient brightness** | How bright the ambient light is (1 as it is, above 1 for a magic glow) | 1 |
 | **Fog** | **Fog thicker** | The fog of the look is this many times as thick (4 = a thick fog) | 1 |
 | | **Fog added** | Fog the weather adds even where the look has none, so a clear valley fills with mist (0.01 light, 0.05 thick) | 0 |
-| | **Fog color amount**, **Fog color** | How much of the colour of the fog is replaced by the colour | 0 |
+| | **Fog color amount**, **Fog color** | How much of the color of the fog is replaced by the color | 0 |
 
 The weather **fades in** over its *Fade seconds*, starting from what is shown (even in the middle of another change) and it **fades out** the same way when another weather or a clear one takes over. A [Set Weather](/basic/events-and-quests/event-actions) event with a *transition time* uses that time instead. The clouds and the hour of the day still work under the weather: the sky goes on turning to dusk and night with the weather on it.
 
 ::: tip Every sky takes the weather
-How a sky takes the weather is up to its **sky driver**, because only the driver knows what the parameters of its sky are called. The **stylized sky** takes all of it (colours, clouds, stars, the glow of the sun). The **procedural sky** and the **panorama sky** take the **tint and the darkening** (the clouds, stars and glow are the stylized sky's). A [sky of your own](/basic/world/your-own-sky) has three ways: write `apply_weather` in your driver to say which of its parameters the weather changes (`WeatherLook.apply_sky_colours` does the colours for you), read the globals `weather_sky` and `weather_sky_tint` in your sky shader (see [shader globals](/basic/world/shader-globals)), or do nothing and keep your sky as it is. The fog, the ambient light and the sun follow the weather with every sky.
+How a sky takes the weather is up to its **sky driver**, because only the driver knows what the parameters of its sky are called. The **stylized sky** takes all of it (colors, clouds, stars, the glow of the sun). The **procedural sky** and the **panorama sky** take the **tint and the darkening** (the clouds, stars and glow are the stylized sky's). A [sky of your own](/basic/world/your-own-sky) has three ways: write `apply_weather` in your driver to say which of its parameters the weather changes (`WeatherLook.apply_sky_colours` does the colors for you), read the globals `weather_sky` and `weather_sky_tint` in your sky shader (see [shader globals](/basic/world/shader-globals)), or do nothing and keep your sky as it is. The fog, the ambient light and the sun follow the weather with every sky.
 :::
 
 ### Snow, sand and ash are the same thing
@@ -136,12 +136,12 @@ There is no snow built into the ground any more: the ground has a **cover**, and
 |---|---|---|---|---|
 | Snow | 0.9 | white | Flat ground | 0.6 |
 | Sandstorm | 0.8 | tan | Most ground | 0.9 |
-| Ash fall | 0.7 | dark grey | Most ground | 1 |
+| Ash fall | 0.7 | dark gray | Most ground | 1 |
 | Frost from a spell | 0.5 | pale blue | Everywhere | 0.3 |
 
 Each [terrain texture](/basic/assets/terrain-textures#weather) still says **how much of the cover sticks to it** (the **Cover** field of the texture, once called *Snow cover*): a swept road or a roof takes none, whatever the weather covers the world with.
 
-The ground goes to the amount the weather asks **over time**, at the speeds of the world (see [Ground weather](/basic/world/ground-weather)). When the weather changes and the new one covers the ground too, the cover takes the **new look** at once; when it covers nothing, what is left keeps its colour while it melts or dries.
+The ground goes to the amount the weather asks **over time**, at the speeds of the world (see [Ground weather](/basic/world/ground-weather)). When the weather changes and the new one covers the ground too, the cover takes the **new look** at once; when it covers nothing, what is left keeps its color while it melts or dries.
 
 ## Intensity
 
@@ -149,7 +149,7 @@ A weather has an **Intensity** (0 to 1) and it scales **everything** the weather
 
 - the **particles**: how many fall. Each layer of the [effect](/basic/assets/vfx#intensity) comes in over its own part of the range, so a Thunderstorm at 0.3 is thin rain and at 1 it has spray, murk and wind streaks too;
 - the **ground**: how wet and how covered it ends up (a Rain of wetness 0.8 at intensity 0.5 wets the ground to 0.4);
-- the **sky, fog and sun**: every change is that far from the look towards the weather (at 0.5 a storm darkens the sky half as much);
+- the **sky, fog and sun**: every change is that far from the look toward the weather (at 0.5 a storm darkens the sky half as much);
 - the **wind**: its strength.
 
 So **Light rain** is the Rain weather at 0.3, with no second weather to keep in step. The **Set Weather** event has its own **Intensity** (times the weather's), and the **Set Weather Intensity** event changes it **while the weather lasts**: the rain thins or comes down harder over the seconds you give, and the ground, the sky, the fog, the sun, the wind, the screen and the ambient sound all ease to the new level. A storm that builds up over a quest is that action again and again with a higher number. From a script: `WeatherSystem.set_intensity(scale, seconds)`.

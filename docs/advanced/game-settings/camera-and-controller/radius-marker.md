@@ -49,7 +49,7 @@ Sets the size of the decal (marker) x: width of the marker z: depth of the marke
 
 ### void show_round( entity: Node3D, range_radius: float ) {#method-show-round}
 
-Shows the ring round an entity at a range (metres; the texture spans the circle's width). Nothing is shown when the range is 0 or less (no limit), or when the Gameplay Config has no Max Distance Circle Marker texture (clearing it turns the ring off)
+Shows the ring round an entity at a range (meters; the texture spans the circle's width). Nothing is shown when the range is 0 or less (no limit), or when the Gameplay Config has no Max Distance Circle Marker texture (clearing it turns the ring off)
 
 ### void remove() {#method-remove}
 

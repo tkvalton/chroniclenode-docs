@@ -22,7 +22,7 @@ What the drive logics of a creature and of a vehicle on the ground share (HorseD
 ## Constants
 
 - `float` **JUMP_GRACE** = `0.15` - Off the ground for less than this is a bump, not the air (seconds)
-- `float` **GROUND_SNAP** = `0.1` - It stays on the ground over a drop this deep while it runs (metres, on top of the step height)
+- `float` **GROUND_SNAP** = `0.1` - It stays on the ground over a drop this deep while it runs (meters, on top of the step height)
 
 ## Method descriptions
 

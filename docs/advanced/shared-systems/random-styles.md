@@ -48,14 +48,14 @@ Other functions of `RandomStyles`: `family_of(value)`, `family_of_property(prope
 
 ## Data from before the styles
 
-Before 2026-12-13 a chance with bad-luck protection was an enum (`rng_mode`: pure random, pity timer, streak breaker, weighted streak) with `pity_increase`, `max_pity_chance` / `pity_max_chance` and `max_failures` / `streak_max_failures` on `RandomChanceCondition`, `RandomChanceConditionalEffect` and `ProcEffect`, and `RandomStream.luck_roll`. A resource saved with those fields loads into an inline style with the same maths (pity timer: [PityTimerChance](/advanced/shared-systems/random-styles/pity-timer-chance); streak breaker: [StreakBreakerChance](/advanced/shared-systems/random-styles/streak-breaker-chance); weighted streak: a pity timer with **Guarantee after**), and `ProcEffect.success_chance` loads into `chance`. Saved again, the old names are gone. `luck_roll`, `luck_chance` and `LuckMode` were removed from `RandomStream`.
+Before 2026-12-13 a chance with bad-luck protection was an enum (`rng_mode`: pure random, pity timer, streak breaker, weighted streak) with `pity_increase`, `max_pity_chance` / `pity_max_chance` and `max_failures` / `streak_max_failures` on `RandomChanceCondition`, `RandomChanceConditionalEffect` and `ProcEffect`, and `RandomStream.luck_roll`. A resource saved with those fields loads into an inline style with the same math (pity timer: [PityTimerChance](/advanced/shared-systems/random-styles/pity-timer-chance); streak breaker: [StreakBreakerChance](/advanced/shared-systems/random-styles/streak-breaker-chance); weighted streak: a pity timer with **Guarantee after**), and `ProcEffect.success_chance` loads into `chance`. Saved again, the old names are gone. `luck_roll`, `luck_chance` and `LuckMode` were removed from `RandomStream`.
 
 ## Classes
 
 <!-- classes:shared-systems/random-styles -->
 | Class | What it is |
 |---|---|
-| [BellCurveValue](/advanced/shared-systems/random-styles/bell-curve-value) | A bell curve (normal distribution) over the range: the numbers near the centre come up most, the ends seldom. |
+| [BellCurveValue](/advanced/shared-systems/random-styles/bell-curve-value) | A bell curve (normal distribution) over the range: the numbers near the center come up most, the ends seldom. |
 | [ChanceStyle](/advanced/shared-systems/random-styles/chance-style) | The family of the chance styles: how a chance from 0 to 1 becomes true or false. |
 | [DiceValue](/advanced/shared-systems/random-styles/dice-value) | Dice: the sum of a number of dice plus a modifier ("2d6 + 1"). |
 | [EvenCirclePlacement](/advanced/shared-systems/random-styles/even-circle-placement) | Each point anywhere in the circle, spread evenly over its area (the square root of a draw for the distance). |

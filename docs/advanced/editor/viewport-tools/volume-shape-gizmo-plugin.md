@@ -4,7 +4,7 @@
 
 **Inherits:** `EditorNode3DGizmoPlugin`
 
-Resize handles on a volume itself. A click in the viewport selects the volume (not the CollisionShape3D under it), and the handles of the shape are Godot's only while the shape node is selected: so the volume gets the same handles. Drag a handle to resize a box (three axes), a sphere (radius), a cylinder or a capsule (radius and height), from the centre, as the handles of the shape do. One drag is one step of Undo.
+Resize handles on a volume itself. A click in the viewport selects the volume (not the CollisionShape3D under it), and the handles of the shape are Godot's only while the shape node is selected: so the volume gets the same handles. Drag a handle to resize a box (three axes), a sphere (radius), a cylinder or a capsule (radius and height), from the center, as the handles of the shape do. One drag is one step of Undo.
 
 ## Variables
 
@@ -48,5 +48,5 @@ Gives a shape the size that shape_values read
 
 ### void set_from_handle( shape: Shape3D, handle_id: int, distance: float ) {#method-set-from-handle}
 
-A handle was dragged to `distance` from the centre along its axis: the size follows (never under a millimetre; a capsule is never shorter than its two caps)
+A handle was dragged to `distance` from the center along its axis: the size follows (never under a millimeter; a capsule is never shorter than its two caps)
 

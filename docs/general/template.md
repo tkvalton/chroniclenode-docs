@@ -76,7 +76,7 @@ Mouse sensitivity and inversion are in the in-game options, under *Gameplay*. Bo
 
 Look at the row of tabs at the top of Godot, next to **2D**, **3D**, **Script** and **Asset Store**. The **Database** tab is where you author the game. Click it.
 
-Everything you just played is in there: the character classes, their abilities, the items, the quest, the worlds, and the settings that decide how the game plays. The [editor tour](/general/editor-tour) explains how it is organised.
+Everything you just played is in there: the character classes, their abilities, the items, the quest, the worlds, and the settings that decide how the game plays. The [editor tour](/general/editor-tour) explains how it is organized.
 
 ::: tip Try a small change
 Open **Abilities & Effects**, pick an ability, change a number such as its damage or [cooldown](/basic/keywords#cooldown), and play again. Changes in the editor are saved to the project's data files straight away.

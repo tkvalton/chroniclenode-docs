@@ -21,7 +21,7 @@ The zones the player has **discovered** (for a map that fills in) and the zone t
 
 ## A zone map
 
-A view of the world **from above** in the colours of its zones, to see holes (ground with no zone) and volumes that overlap with the same priority. Today the zone overlay on the ground in the 3D viewport shows the painted zones.
+A view of the world **from above** in the colors of its zones, to see holes (ground with no zone) and volumes that overlap with the same priority. Today the zone overlay on the ground in the 3D viewport shows the painted zones.
 
 ## Still to decide
 

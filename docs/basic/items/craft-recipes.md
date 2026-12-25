@@ -23,20 +23,20 @@ A **recipe** turns materials into an item: ore and coal into a sword, three herb
 
 ## What a recipe teaches
 
-A recipe can say how much skill it gives to a crafter of a given level. It teaches **most where it starts** (the skill level it needs) and **nothing from its grey level**; a curve in between says how much.
+A recipe can say how much skill it gives to a crafter of a given level. It teaches **most where it starts** (the skill level it needs) and **nothing from its gray level**; a curve in between says how much.
 
 | Field | What it does | Default |
 |---|---|---|
 | **Teaches nothing from level** | The skill level from which the recipe gives no skill. `0` = it never stops teaching, as before | `0` |
-| **How much inside the range** | A [formula](/basic/shared-systems/formulas) that gets the position in the range (0 at the level the recipe needs, 1 at the grey level) and gives a factor from 0 to 1. Empty = a straight fall from 1 to 0. A step formula makes bands like orange, yellow, green and grey | none |
+| **How much inside the range** | A [formula](/basic/shared-systems/formulas) that gets the position in the range (0 at the level the recipe needs, 1 at the gray level) and gives a factor from 0 to 1. Empty = a straight fall from 1 to 0. A step formula makes bands like orange, yellow, green and gray | none |
 
-In a profession that raises skill by [points](/basic/items/craft-schools#points-or-skill-ups) the factor multiplies the points of the craft; in one that raises it by **skill-ups** it is the chance of one. A recipe with a range is coloured in the crafting window: orange (teaches well), yellow, green (teaches little), grey (teaches nothing).
+In a profession that raises skill by [points](/basic/items/craft-schools#points-or-skill-ups) the factor multiplies the points of the craft; in one that raises it by **skill-ups** it is the chance of one. A recipe with a range is colored in the crafting window: orange (teaches well), yellow, green (teaches little), gray (teaches nothing).
 
 ## How a craft runs
 
 1. The player chooses a recipe and a quantity. The game checks that the recipe is known, that the **skill level** and the **requirements** are met, and that the bag holds the **materials** for the whole quantity.
 2. The materials are taken at once. The game then checks that the **result fits** in the bag. If it does not, the materials are given back and the craft does not start.
-3. Each piece is a job in a **queue** and runs for the *craft duration*, one after the other. The materials of every job are taken when the jobs are queued. A craft can be cancelled: every job that has not finished, the running one too, gives back the materials of its own recipe to the character who queued it.
+3. Each piece is a job in a **queue** and runs for the *craft duration*, one after the other. The materials of every job are taken when the jobs are queued. A craft can be canceled: every job that has not finished, the running one too, gives back the materials of its own recipe to the character who queued it.
 4. A finished job puts the item in the bag and adds the *skill points per craft* to the school. If the bag is full when a job finishes, the item waits in the school and is delivered as soon as there is room.
 
 A craft in progress is saved with the game and continues after a load.

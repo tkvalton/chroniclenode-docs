@@ -72,7 +72,7 @@ How much of the fight is recorded (GameplayConfig.combat_log_detail)
 
 ## Constants
 
-- `Dictionary` **KIND_COLORS** = `{` - The colour of the lines of each kind (the chat box uses it for the combat channels)
+- `Dictionary` **KIND_COLORS** = `{` - The color of the lines of each kind (the chat box uses it for the combat channels)
 
 ## Variable descriptions
 
@@ -160,7 +160,7 @@ An event from a dictionary
 
 ### String color_of( event_kind: Kind ) {#method-color-of}
 
-The colour of the line of an event of this kind (html, no #)
+The color of the line of an event of this kind (html, no #)
 
 ### String personalize( text: String, character_name: String ) {#method-personalize}
 

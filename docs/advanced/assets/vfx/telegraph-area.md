@@ -100,7 +100,7 @@ What the effects on use hit, else those of the steps, as they are written in the
 
 ### Vector2 size_of( of: Effect ) {#method-size-of}
 
-How wide and how long an area is on the ground, in metres. Zero: it does not reach the ground
+How wide and how long an area is on the ground, in meters. Zero: it does not reach the ground
 
 ### Dictionary compare( telegraph: VFXSelectionTelegraph, found: Dictionary ) {#method-compare}
 
@@ -116,7 +116,7 @@ The same area at another point
 
 ### Dictionary now( context: Node3D ) {#method-now}
 
-Where the area is now: &#123;"place": Vector3 on the ground, "yaw": float, "outline": the lines around it (from, to, from, to ...; metres from the place, x to its right and y behind it)&#125;. Empty: nothing to show
+Where the area is now: &#123;"place": Vector3 on the ground, "yaw": float, "outline": the lines around it (from, to, from, to ...; meters from the place, x to its right and y behind it)&#125;. Empty: nothing to show
 
 ### PackedVector2Array lines_of( shape: Shape3D, where: Transform3D ) {#method-lines-of}
 

@@ -11,10 +11,10 @@ The **Party Management** category of the [Gameplay Config](/basic/game-settings/
 | **Reserve experience enabled** | Companions in the reserve gain experience too | on |
 | **Reserve experience percentage** | The share of every experience grant the reserve gets (`0.5` = half) | `0.5` |
 | **Party experience rule** | Who in the party gets the experience of a defeated NPC: **Everyone** (wherever they are), **Nearby** (the members within the range below of the NPC, and anyone who fought it), or **Fought** (only the members in the fight with it). Experience that is not for a kill (a zone found) goes to everyone; the reserve gets its share either way | Nearby |
-| **Party experience range** | *Nearby*: how far (in metres) from the defeated NPC a member still gets its experience | `60` |
+| **Party experience range** | *Nearby*: how far (in meters) from the defeated NPC a member still gets its experience | `60` |
 | **Allow character switching** | The player may take over any living party member. Off: the player only ever controls the first member, and the others are companions (when that member falls, control still passes to a living one) | on |
 | **Allow switching in combat** | The player may switch characters while the party is fighting | on |
-| **Has main character** | On: the first member of the party is the **main character**. It cannot wait in the reserve, and its death ends the game under *Game over* and *Permadeath*. Off: there is **no main character**: any member, the first included, can be put in the reserve and swapped out, and the game ends only when the **whole party** is down. Needs *Allow character switching*: when the player cannot take over the others, the first member is the only one the player controls, so it is always the main character (the switch is greyed out in the editor) | on |
+| **Has main character** | On: the first member of the party is the **main character**. It cannot wait in the reserve, and its death ends the game under *Game over* and *Permadeath*. Off: there is **no main character**: any member, the first included, can be put in the reserve and swapped out, and the game ends only when the **whole party** is down. Needs *Allow character switching*: when the player cannot take over the others, the first member is the only one the player controls, so it is always the main character (the switch is grayed out in the editor) | on |
 
 With **Has main character** on, the first member of the party is the **main character**: it cannot be put in the reserve, and its death ends the game when the death behavior is *Game over* or *Permadeath* (a companion that falls does not end it). With it off, nobody is special: the party can rotate its first member into the reserve, and only a party wipe ends the game. Use it for a game of a band of equals, where the player picks a squad from a roster.
 
@@ -32,7 +32,7 @@ Choose both before the game starts: a save made with another choice is not conve
 
 | Field | What it does | Default |
 |---|---|---|
-| **Companion follow distance** | How far (in metres) a companion stays behind the character the player controls. Each companion further down the line stands a little farther back | `3` |
+| **Companion follow distance** | How far (in meters) a companion stays behind the character the player controls. Each companion further down the line stands a little farther back | `3` |
 | **Companion assist range** | How far from a fighting party member a companion joins the fight | `25` |
 | **Companions use abilities** | Off: a companion only uses its basic attack | on |
 

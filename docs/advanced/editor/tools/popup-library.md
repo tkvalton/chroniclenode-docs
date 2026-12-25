@@ -50,5 +50,5 @@ Opens the scene of the popup in the editor
 
 ### String describe( popup: PopupData ) {#method-describe}
 
-One line about the behaviour of a popup, from its options
+One line about the behavior of a popup, from its options
 

@@ -48,7 +48,7 @@ Under a chance style the field shows the **real average chance**: how often the 
 | Style | What it does | Settings |
 |---|---|---|
 | **Even circle** | Anywhere in the circle, spread evenly over its area | None |
-| **Poisson-disk spacing** | The points of one batch (a group, a drop) keep a least distance apart. When the circle is too small it still places every point, as far from the others as it can | **Min spacing** (metres), **Attempts**, **Memory** (how many of the last points a spawner keeps apart from) |
+| **Poisson-disk spacing** | The points of one batch (a group, a drop) keep a least distance apart. When the circle is too small it still places every point, as far from the others as it can | **Min spacing** (meters), **Attempts**, **Memory** (how many of the last points a spawner keeps apart from) |
 
 ## Where the fields are
 
@@ -56,7 +56,7 @@ Under a chance style the field shows the **real average chance**: how often the 
 |---|---|---|
 | **Chance style** of a proc effect (on hit, on crit, on kill, ...) | Chance | Abilities & Effects > Effects, under the chance |
 | **Chance style** of the Random chance effect | Chance | Abilities & Effects > Effects |
-| **Chance style** of the Random chance condition | Chance | Any condition list (events, dialogue, quests), the condition window of behaviours and scripts |
+| **Chance style** of the Random chance condition | Chance | Any condition list (events, dialogue, quests), the condition window of behaviors and scripts |
 | **Chance style** of a loot line | Chance | Items > Loot Tables, the window of a line |
 | **Pick style**, **Item count style** of a loot table; **Quantity style** of a loot line | Pick, Value | Items > Loot Tables; an inline loot table (an NPC's loot rules) has the same, with **Chance style** and **Quantity style** of a line under its **Styles** button |
 | **Pick style** of a spawn table; **Spread together**, **Spread amount** of a line | Pick, Value | Entities > Spawn Tables |

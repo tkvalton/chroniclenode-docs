@@ -40,7 +40,7 @@ Each use calls `_gain_from_use`, which honors `minimum_seconds_between_gains` (t
 |---|---|
 | `get_level`, `get_experience`, `get_experience_to_next` | The state. A proficiency the player never trained has its starting level |
 | `add_experience(id, amount)` | Adds experience and levels up as far as it reaches. Returns the levels gained. Emits `experience_gained` and, for a change, `level_changed(id, new_level, old_level)` |
-| `add_levels`, `set_level` | Whole levels. The experience towards the next level starts again |
+| `add_levels`, `set_level` | Whole levels. The experience toward the next level starts again |
 | `get_active_points(id)` | The points the hidden stat gets now: the level, or 0 when `effects_need_matching_equipment` is on, the proficiency has weapons or armor, and the player holds or wears none of them |
 | `get_known_ids` | The proficiencies with a saved level or experience |
 | `sync_all_stats` | Puts `get_active_points` on every hidden stat, adding only the difference |

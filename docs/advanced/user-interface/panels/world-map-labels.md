@@ -111,7 +111,7 @@ A font ready for the map: more room between its letters, and the interface's fon
 
 ### void draw( canvas: CanvasItem, entry: Entry, lit: Variant = null, plate: Variant = null ) {#method-draw}
 
-Draws one label where the layout put it. `lit` = in this colour instead of its own (the zone under the mouse); `plate` = a plate in this colour behind it (high contrast; null = none)
+Draws one label where the layout put it. `lit` = in this color instead of its own (the zone under the mouse); `plate` = a plate in this color behind it (high contrast; null = none)
 
 ### Entry entry_at( point: Vector2 ) {#method-entry-at}
 

@@ -47,7 +47,7 @@ Note: window_closed signal is now inherited from PanelUI
 
 ### crafting_cancelled() {#signal-crafting-cancelled}
 
-Emitted when the crafting is cancelled.
+Emitted when the crafting is canceled.
 
 ## Constants
 
@@ -129,5 +129,5 @@ A craft is done: the item is in the bag, and the next one shows
 
 ### void on_craft_cancelled( job: CraftingJob ) {#method-on-craft-cancelled}
 
-A craft was cancelled: the materials are back. Another one may follow (a companion left the party with the craft that ran, and the player's is next)
+A craft was canceled: the materials are back. Another one may follow (a companion left the party with the craft that ran, and the player's is next)
 

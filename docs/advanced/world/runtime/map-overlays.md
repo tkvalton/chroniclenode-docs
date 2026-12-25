@@ -65,7 +65,7 @@ The faction that holds a zone now (0 = none): what an action set, else the zone'
 
 ### void show_event( key: String, label: String, world_id: int, position: Vector3, radius: float = 0.0, icon: StringName = &amp;"", label_key: String = "" ) {#method-show-event}
 
-Shows an event on the map under a key (the same key again moves or renames it): its name, the world it is in (0 = whatever world is loaded), its place, the radius of its ring (metres, 0 = none) and its icon (empty = the icon of events). `label_key` = the translation key of the name (the map shows its translation)
+Shows an event on the map under a key (the same key again moves or renames it): its name, the world it is in (0 = whatever world is loaded), its place, the radius of its ring (meters, 0 = none) and its icon (empty = the icon of events). `label_key` = the translation key of the name (the map shows its translation)
 
 ### String label_of( event: Dictionary ) {#method-label-of}
 

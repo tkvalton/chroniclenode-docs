@@ -4,7 +4,7 @@
 
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 
-One marker of the map marker list (MapMarkerRegistry): an icon at a place of the world. The mini map and the world map both draw the list, each by the real position of the marker (the world's x and z in metres), so a marker is where its thing is on every map. A source (MapMarkerSource) makes the marker, gives it to the registry and changes it; the maps only read it.
+One marker of the map marker list (MapMarkerRegistry): an icon at a place of the world. The mini map and the world map both draw the list, each by the real position of the marker (the world's x and z in meters), so a marker is where its thing is on every map. A source (MapMarkerSource) makes the marker, gives it to the registry and changes it; the maps only read it.
 
 ## Description
 
@@ -73,7 +73,7 @@ How much of the marker the player knows. A source says what it says (`state`), d
 - **HIDDEN** = `0` - Not drawn at all
 - **HEARD_OF** = `1` - Drawn faded, with its name only (the player has heard of the place, not been there)
 - **DISCOVERED** = `2` - Drawn as it is
-- **CLEARED** = `3` - Drawn greyed (done: a cleared camp, a quest hub with nothing left, a viewpoint used)
+- **CLEARED** = `3` - Drawn grayed (done: a cleared camp, a quest hub with nothing left, a viewpoint used)
 
 ### enum Discovery {#enum-discovery}
 
@@ -90,7 +90,7 @@ How the player comes to know a marker when discovery is on (MapDiscovery; with d
 - `int` **LAYER_REGION** = `2`
 - `int` **LAYER_INTERIOR** = `4`
 - `int` **LAYER_ALL** = `7`
-- `StringName` **FRIENDLY** = `&"friendly"` - What a creature or an object is to the player (`data["relation"]`, get_relation): the colour of its icon says it, and the shape behind it with Map Marker Shapes
+- `StringName` **FRIENDLY** = `&"friendly"` - What a creature or an object is to the player (`data["relation"]`, get_relation): the color of its icon says it, and the shape behind it with Map Marker Shapes
 - `StringName` **NEUTRAL** = `&"neutral"`
 - `StringName` **HOSTILE** = `&"hostile"`
 
@@ -118,7 +118,7 @@ A picture of its own, drawn instead of the catalog icon (the map icon of an enti
 
 ### Color tint = Color.WHITE {#var-tint}
 
-The colour laid on the icon
+The color laid on the icon
 
 ### StringName kind = &amp;"place" {#var-kind}
 
@@ -166,7 +166,7 @@ The layers of the world map that draw it (LAYER_* bits)
 
 ### float min_view = 0.0 {#var-min-view}
 
-The zoom range that shows it, as the width of the part of the world the map shows (metres; 0 = no limit): drawn when the map shows at least min_view and at most max_view
+The zoom range that shows it, as the width of the part of the world the map shows (meters; 0 = no limit): drawn when the map shows at least min_view and at most max_view
 
 ### float max_view = 0.0 {#var-max-view}
 
@@ -214,7 +214,7 @@ The zone whose discovery makes it known (WITH_ZONE; 0 = the zone it is in)
 
 ### float found_radius = -1.0 {#var-found-radius}
 
-The party within this many metres finds it (-1 = the project's default, Gameplay Config &gt; Map Discovery; 0 = not by walking)
+The party within this many meters finds it (-1 = the project's default, Gameplay Config &gt; Map Discovery; 0 = not by walking)
 
 ### State until_found = State.HIDDEN {#var-until-found}
 
@@ -256,7 +256,7 @@ How it is drawn: the lesser of what its source says (`state`) and what the playe
 
 ### StringName get_relation() {#method-get-relation}
 
-What it is to the player (FRIENDLY, NEUTRAL or HOSTILE), when its colour says so; empty for a marker whose colour says nothing about that (a shop, a quest)
+What it is to the player (FRIENDLY, NEUTRAL or HOSTILE), when its color says so; empty for a marker whose color says nothing about that (a shop, a quest)
 
 ### bool is_discoverable() {#method-is-discoverable}
 
@@ -268,7 +268,7 @@ Is it drawn at all (not Hidden and not held back for now)?
 
 ### bool shows_on_layer( layer_kind: int, view_width: float ) {#method-shows-on-layer}
 
-Is it drawn on a map of this layer kind (WorldMapLayers.Kind) showing this much of the world (metres across)?
+Is it drawn on a map of this layer kind (WorldMapLayers.Kind) showing this much of the world (meters across)?
 
 ### String get_tooltip_text() {#method-get-tooltip-text}
 

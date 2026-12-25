@@ -4,7 +4,7 @@
 
 **Inherits:** [Condition](/advanced/shared-systems/condition-bases/condition) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-Asks about fast travel (World map M5): "the way through the pass is known" (a route of the network, unlocked by an event or known with its points), "the harbour is a place the player can travel to" (a travel point known), "free travel is ready" (no wait left), "the party is on a trip". With fast travel off a route is still known as its rule says. For what the player knows of a point on the map, Map Discovered asks the same by the point's Marker Id. See docs: World &gt; World map &gt; Fast travel.
+Asks about fast travel (World map M5): "the way through the pass is known" (a route of the network, unlocked by an event or known with its points), "the harbor is a place the player can travel to" (a travel point known), "free travel is ready" (no wait left), "the party is on a trip". With fast travel off a route is still known as its rule says. For what the player knows of a point on the map, Map Discovered asks the same by the point's Marker Id. See docs: World &gt; World map &gt; Fast travel.
 
 ## Properties
 
@@ -37,7 +37,7 @@ What is asked
 
 ### Check check = Check.ROUTE_KNOWN {#prop-check}
 
-Route known, Point known, Free travel ready, or Travelling
+Route known, Point known, Free travel ready, or Traveling
 
 ### String route_id = "" {#prop-route-id}
 

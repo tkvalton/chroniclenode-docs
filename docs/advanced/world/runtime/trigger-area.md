@@ -59,7 +59,7 @@ Optional name for this area (used in quest descriptions) This is synced to trigg
 
 ### Color debug_color = VolumeDebug.TRIGGER_AREA {#prop-debug-color}
 
-The colour of the shape in the editor (and with Visible Collision Shapes): choose one to tell your trigger areas apart. A clear colour (alpha 0) leaves the colour Godot gives a shape
+The color of the shape in the editor (and with Visible Collision Shapes): choose one to tell your trigger areas apart. A clear color (alpha 0) leaves the color Godot gives a shape
 
 ## Variable descriptions
 

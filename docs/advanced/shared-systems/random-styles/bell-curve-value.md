@@ -4,7 +4,7 @@
 
 **Inherits:** [ValueStyle](/advanced/shared-systems/random-styles/value-style) < [RandomStyle](/advanced/shared-systems/random-styles/random-style) < [DatabaseResource](/advanced/data-and-database/database-classes/database-resource) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-A bell curve (normal distribution) over the range: the numbers near the centre come up most, the ends seldom. A result past an end is clamped to it, so the result is always in the range.
+A bell curve (normal distribution) over the range: the numbers near the center come up most, the ends seldom. A result past an end is clamped to it, so the result is always in the range.
 
 ## Properties
 
@@ -32,7 +32,7 @@ Where the peak is, 0 to 1 of the range (0.5 = the middle)
 
 ### float spread = 0.2 {#prop-spread}
 
-How wide the bell is: the standard deviation as a share of the range (0.2 = a fifth of the range; smaller = more results near the centre)
+How wide the bell is: the standard deviation as a share of the range (0.2 = a fifth of the range; smaller = more results near the center)
 
 ## Method descriptions
 

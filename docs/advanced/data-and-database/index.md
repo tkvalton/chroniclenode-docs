@@ -90,7 +90,7 @@ Some resources must exist in every project. The database makes them when they ar
 | The stat groups *Core* and *Hidden*, and a starting set (Primary, Secondary, Offensive, Defensive, Utility) when the project has none | `stat_group` | see [`StatGroupDefinition.DEFAULTS`](/advanced/entity-stats/definitions/stat-group-definition) |
 | Every core stat (movement speed, attack speed and the rest) | `stat` | see [`CoreStatDefaults.DEFINITIONS`](/advanced/entity-stats/stats-and-pools/core-stat-defaults) |
 
-Each is made and saved as a normal file, so it is the project's afterwards and can be edited. When the file cannot be written (an exported game) the stat groups, the core stats and the Shield pool still exist in the cache for the session.
+Each is made and saved as a normal file, so it is the project's afterward and can be edited. When the file cannot be written (an exported game) the stat groups, the core stats and the Shield pool still exist in the cache for the session.
 The ids are constants of `Database` (`ID_ENVIRONMENTAL_FACTION`, `ID_PLAYER_FACTION`, `ID_HEALTH_POOL`, `ID_SHIELD_POOL`, `ID_DEFAULT_POPUP` ...).
 
 ## What is not in the registry

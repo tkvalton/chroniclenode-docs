@@ -4,7 +4,7 @@
 
 **Inherits:** `DirectionalLight3D`
 
-The sun of the game: a DirectionalLight3D that follows the game clock. Its PATH is a SunConfig (one per world), its LIGHT (brightness and colour by the hour, shadow softness, indirect and volumetric light) comes from the Sun Light groups of the EnvironmentConfig that is on now, so a zone or an event that changes the environment dims or warms the sun without moving it. See SunLook.
+The sun of the game: a DirectionalLight3D that follows the game clock. Its PATH is a SunConfig (one per world), its LIGHT (brightness and color by the hour, shadow softness, indirect and volumetric light) comes from the Sun Light groups of the EnvironmentConfig that is on now, so a zone or an event that changes the environment dims or warms the sun without moving it. See SunLook.
 
 ## Variables
 
@@ -58,7 +58,7 @@ The path the sun follows now (what the sound reads to know when it is night)
 
 ### void update_sun_position( current_time: float ) {#method-update-sun-position}
 
-Update the sun's position (and brightness and colour) based on the current game time
+Update the sun's position (and brightness and color) based on the current game time
 
 ### void update_light_energy( current_time: float ) {#method-update-light-energy}
 
@@ -74,7 +74,7 @@ Apply a SunConfig: the path of the sun
 
 ### void apply_lighting( config: EnvironmentConfig ) {#method-apply-lighting}
 
-Apply the Sun Light groups of an EnvironmentConfig: how bright and what colour the sun is, and its light properties
+Apply the Sun Light groups of an EnvironmentConfig: how bright and what color the sun is, and its light properties
 
 ### void set_weather_dim( brightness: float ) {#method-set-weather-dim}
 

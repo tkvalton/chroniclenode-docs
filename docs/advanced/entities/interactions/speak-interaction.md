@@ -89,7 +89,7 @@ Who reads the line in the chat: by default the player who talked to it
 
 ### float range_override = 0.0 {#prop-range-override}
 
-For *Near*: how far it is heard, in metres. 0 = the range of the channel
+For *Near*: how far it is heard, in meters. 0 = the range of the channel
 
 ### int trigger_area_id = 0 {#prop-trigger-area-id}
 

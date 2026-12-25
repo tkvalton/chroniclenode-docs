@@ -44,7 +44,7 @@ When you write code that creates effects, use the pool to make them, not `Effect
 
 ## Projectiles
 
-`get_physical_projectile()` and `get_non_physical_projectile()` return projectiles that are Node3Ds parked in the [world container](/advanced/world/runtime/world-container). A projectile knows how to give itself back: the pool sets a **return callback** on every projectile it makes (`set_pool_return_callback`), and the projectile calls it when it hits, expires or is cancelled. Returning resets it (`reset_projectile`), hides it, stops its processing and parks it. If 400 are already parked, it is freed. `get_*` brings it back, shows it, starts its processing and makes sure it is in the world container.
+`get_physical_projectile()` and `get_non_physical_projectile()` return projectiles that are Node3Ds parked in the [world container](/advanced/world/runtime/world-container). A projectile knows how to give itself back: the pool sets a **return callback** on every projectile it makes (`set_pool_return_callback`), and the projectile calls it when it hits, expires or is canceled. Returning resets it (`reset_projectile`), hides it, stops its processing and parks it. If 400 are already parked, it is freed. `get_*` brings it back, shows it, starts its processing and makes sure it is in the world container.
 
 ## VFX
 

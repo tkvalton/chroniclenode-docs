@@ -45,7 +45,7 @@ The sections are fixed; you fill their folders. The folders of the weapon sectio
 | **core** | movement, combat system, death, interact | What every entity needs: idles, walk and run in eight directions, crouch, sprint, strafe, turn, jump, fall, landing, swim (also up and down), fly; dodge and hit; death; using an object |
 | **weapon_animations** | one folder for each [weapon profile](/basic/entity-assets/weapon-profiles) | What a weapon does: its attacks, its combat idle (stance), its block, putting it away and drawing it, and for a ranged weapon its aim and reload |
 | **ability_animations** | casting, special attack, spell cast | What an [ability](/basic/abilities-and-effects/abilities) plays: the wind-up of a cast, the release of a spell, a special attack. (An ability that uses *the weapon in hand* plays the weapon section.) |
-| **social** | actions, emotes, random | Emotes (picked at random), small actions with a start, a loop and an end, and idle behaviour such as talking |
+| **social** | actions, emotes, random | Emotes (picked at random), small actions with a start, a loop and an end, and idle behavior such as talking |
 | **status_effects** | one folder for each effect | What an entity does while it is stunned, frozen, feared and so on: a **start**, a **loop** and an **end** animation |
 
 The way the folders are arranged in a category is one of four patterns: **flat** (animations in the folder), **categorized** (subfolders, each a kind of animation), **flat categorized** (subfolders that each hold several animations, one picked at random), and **three phase** (a start, a loop and an end).

@@ -4,7 +4,7 @@
 
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 
-What the Behaviour tab does to a behaviour script, apart from the editor: the handles on the points of the tasks (a patrol point, the place of a move, the centre and the radius of a wander), dragging one, adding a point or a task with a click on the ground, a copy of a script for one NPC, and keeping what a change did as one step of Undo (a script is captured before and restored by Undo). The gizmo, the click tool and the panel use these, so the tests can too.
+What the Behavior tab does to a behavior script, apart from the editor: the handles on the points of the tasks (a patrol point, the place of a move, the center and the radius of a wander), dragging one, adding a point or a task with a click on the ground, a copy of a script for one NPC, and keeping what a change did as one step of Undo (a script is captured before and restored by Undo). The gizmo, the click tool and the panel use these, so the tests can too.
 
 ## Methods
 
@@ -55,7 +55,7 @@ What the Behaviour tab does to a behaviour script, apart from the editor: the ha
 
 ### enum Handle {#enum-handle}
 
-The kinds of handle on a task: a point (patrol point, place, centre) and the radius of a wander
+The kinds of handle on a task: a point (patrol point, place, center) and the radius of a wander
 
 - **POINT** = `0`
 - **RADIUS** = `1`
@@ -72,7 +72,7 @@ What a click in the viewport does: nothing, adds a patrol point, adds a place to
 
 ## Constants
 
-- `float` **DEFAULT_RADIUS** = `5.0` - The radius a wander area starts with, in metres
+- `float` **DEFAULT_RADIUS** = `5.0` - The radius a wander area starts with, in meters
 - `Array[Dictionary]` **SCHEDULE_TYPES** = `[` - The kinds of schedule that can be made, for the New Schedule window
 
 ## Method descriptions
@@ -111,11 +111,11 @@ Moves a point of a task to a place in the world (a task with relative places kee
 
 ### void set_wander_radius( wander: WanderTask, origin: Vector3, world: Vector3 ) {#method-set-wander-radius}
 
-The radius of a wander, from a point of the ground the user dragged to (the distance from its centre, to half a metre; at least half a metre)
+The radius of a wander, from a point of the ground the user dragged to (the distance from its center, to half a meter; at least half a meter)
 
 ### void set_relative( task: BehaviorTask, relative: bool, origin: Vector3 ) {#method-set-relative}
 
-Makes the places of a task relative to where the NPC is placed (`origin`), or absolute again: the places are converted so the task stays where it is. A wander with no centre and an idle with no place (they mean "where the NPC is placed") keep meaning it. Does nothing for a task with no places
+Makes the places of a task relative to where the NPC is placed (`origin`), or absolute again: the places are converted so the task stays where it is. A wander with no center and an idle with no place (they mean "where the NPC is placed") keep meaning it. Does nothing for a task with no places
 
 ### bool remove_last_point( task: BehaviorTask ) {#method-remove-last-point}
 

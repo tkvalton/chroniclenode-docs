@@ -56,7 +56,7 @@ Visual states
 
 ### Color insufficient_modulate = Color(0.5, 0.5, 0.5, 0.8) {#var-insufficient-modulate}
 
-Greyed out
+Grayed out
 
 ### Color normal_label_color = Color.WHITE {#var-normal-label-color}
 

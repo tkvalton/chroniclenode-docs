@@ -33,7 +33,7 @@ The NPCs of a scene that belong to an encounter (found anywhere in the scene).
 
 ### Vector3 get_center( members: Array ) {#method-get-center}
 
-The average position of some nodes (the centre of a group); the origin for none.
+The average position of some nodes (the center of a group); the origin for none.
 
 ### PackedStringArray member_names( encounter_id: int ) {#method-member-names}
 

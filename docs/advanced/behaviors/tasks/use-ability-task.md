@@ -59,7 +59,7 @@ On: it walks nearer when the target is out of range, and uses the ability when i
 
 ### float min_distance = 0.5 {#prop-min-distance}
 
-It does not go nearer to the target than this, in metres
+It does not go nearer to the target than this, in meters
 
 ## Variable descriptions
 

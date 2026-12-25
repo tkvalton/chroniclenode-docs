@@ -187,7 +187,7 @@ The capacity bonus: what stats, growth and equipment add to the maximum
 
 ### float absorb_damage( incoming_damage: float, damage_type: int ) {#method-absorb-damage}
 
-Takes the part of `incoming_damage` the pool absorbs (overfill first, by the definition's per-hit cap and damage types) and returns how much that was. Emits `pool_depleted` when the pool is empty afterwards
+Takes the part of `incoming_damage` the pool absorbs (overfill first, by the definition's per-hit cap and damage types) and returns how much that was. Emits `pool_depleted` when the pool is empty afterward
 
 ### float add_value( amount: float ) {#method-add-value}
 

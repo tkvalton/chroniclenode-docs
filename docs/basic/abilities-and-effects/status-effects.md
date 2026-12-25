@@ -19,7 +19,7 @@ A definition has a **Base status type**. The type decides what the entity cannot
 | **Flee** | The entity runs away | yes |
 | **Disorient** | The entity is disoriented | yes |
 
-A player cannot walk while rooted or incapacitated. A non-player character is put into the matching behaviour when the status lands.
+A player cannot walk while rooted or incapacitated. A non-player character is put into the matching behavior when the status lands.
 
 Two statuses of the same kind that overlap end independently: a stun that ends does not cancel a second stun still running.
 

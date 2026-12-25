@@ -31,7 +31,7 @@ The mount slows down when it is nearer than this to the end of its path (units)
 
 ### float steering_gain = 1.5 {#prop-steering-gain}
 
-How strongly it steers towards the heading (1 = it turns fully at about 57 degrees of error)
+How strongly it steers toward the heading (1 = it turns fully at about 57 degrees of error)
 
 ### float turn_first_degrees = 70.0 {#prop-turn-first-degrees}
 

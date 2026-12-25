@@ -73,7 +73,7 @@ One of the things the spawner keeps: empty (it will roll when it can), alive (wh
 - `float` **TICK** = `0.5` - The seconds between two looks of the spawner at its slots.
 - `int` **PLACE_TRIES** = `12` - How many tries a slot makes to find a good place before it waits for the next look.
 - `int` **CHUNK_CELLS** = `4` - Cells (of 4 m) along the side of a chunk (16 m): the squares a Painted spawner fills round the players.
-- `float` **CHUNK_SIZE** = `16.0` - The side of a chunk in metres.
+- `float` **CHUNK_SIZE** = `16.0` - The side of a chunk in meters.
 
 ## Property descriptions
 

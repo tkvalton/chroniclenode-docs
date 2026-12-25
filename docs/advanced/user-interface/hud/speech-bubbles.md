@@ -24,7 +24,7 @@ Shows what is said and described over the head of the one who says it: a text in
 
 ### float height = 2.8 {#prop-height}
 
-Height of the bubble over the origin of the speaker, in metres
+Height of the bubble over the origin of the speaker, in meters
 
 ### int text_size = 36 {#prop-text-size}
 

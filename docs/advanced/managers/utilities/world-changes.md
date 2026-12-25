@@ -16,17 +16,22 @@ Saved (the "world_changes" section of the world part):
 - `sound`: the music and ambience an event plays, and the state and intensity of the Dynamic Music (AudioManager.event_sound_to_save_data)
 - `screen`: the screen looks events put on, with the time a held one still holds (CameraLook.event_looks_to_save_data)
 - `ground`: how wet and covered the ground is, what an event holds it at, and a tint an event gave (TerrainWeatherDriver.to_save_data)
-- `vfx`: the looping effects events made at a place that are still there (Create VFX with a loop: note_event_vfx)
 - `time_config`: a Time config an event set (one that is not the world's own; the clock itself is saved by the ChronoManager)
 
 They are of the world the party is in: the next world starts without them, as in play. A time slowdown an event holds is saved by the time scale (TimeScale.to_save_data).
+
+The looping effects and the looping sounds events made (Create VFX with a loop, Spawn Sound with Loop) are part of what their world remembers, as its doors are: they are in the world's own state (world_to_save_data / restore_world, WorldContainer), so a Persistent world makes them again when the party comes back and an Instance world starts over without them. What was stopped meanwhile, or whose object or NPC is gone, is not made again.
 
 ## Methods
 
 | | |
 |---|---|
 | `void` | [note_event_vfx](#method-note-event-vfx)( `selection: VFXSelection, position: Vector3, nodes: Array` ) *static* |
+| `void` | [note_event_sound](#method-note-event-sound)( `action: SpawnSoundAction, node: AmbientSound` ) *static* |
 | `void` | [forget_event_vfx](#method-forget-event-vfx)() *static* |
+| `void` | [end_event_vfx](#method-end-event-vfx)( `system_hub: GameHost.SystemHub` ) *static* |
+| `Dictionary` | [world_to_save_data](#method-world-to-save-data)() *static* |
+| `void` | [restore_world](#method-restore-world)( `system_hub: GameHost.SystemHub, data: Dictionary` ) *static* |
 | `Dictionary` | [save](#method-save)( `system_hub: GameHost.SystemHub` ) *static* |
 | `void` | [restore](#method-restore)( `system_hub: GameHost.SystemHub, data: Dictionary` ) *static* |
 
@@ -36,9 +41,25 @@ They are of the world the party is in: the next world starts without them, as in
 
 An event made an effect at a place (CreateVFXAction): a loop that is still there when the game is saved is made again after a load
 
+### void note_event_sound( action: SpawnSoundAction, node: AmbientSound ) {#method-note-event-sound}
+
+An event started a looping sound (SpawnSoundAction)
+
 ### void forget_event_vfx() {#method-forget-event-vfx}
 
 Forgets the effects events made (a new game, a world that unloads take them away)
+
+### void end_event_vfx( system_hub: GameHost.SystemHub ) {#method-end-event-vfx}
+
+The world is left: the looping effects and sounds events made in it stop (they are no part of the next world; its own state keeps them, world_to_save_data)
+
+### Dictionary world_to_save_data() {#method-world-to-save-data}
+
+What the world the party is in remembers of them (part of its state, WorldContainer)
+
+### void restore_world( system_hub: GameHost.SystemHub, data: Dictionary ) {#method-restore-world}
+
+Makes them again, once the objects of the world are back
 
 ### Dictionary save( system_hub: GameHost.SystemHub ) {#method-save}
 

@@ -42,8 +42,8 @@ Not for the party, pets and summoned units (they follow their owner), for one th
 
 - `float` **LOSE_INTEREST_SECONDS** = `10.0` - This long with a target it cannot get to, and it gives up (seconds)
 - `float` **LOOK_INTERVAL** = `0.5` - How often it looks whether it can get at its target (seconds)
-- `float` **STANDS** = `1.0` - Less than this far from where it stood is standing still (metres)
-- `float` **THERE** = `1.0` - On the way home: this near is there, this long on one spot is stuck, and it never takes longer than this and a second for each metre (metres, seconds)
+- `float` **STANDS** = `1.0` - Less than this far from where it stood is standing still (meters)
+- `float` **THERE** = `1.0` - On the way home: this near is there, this long on one spot is stuck, and it never takes longer than this and a second for each meter (meters, seconds)
 - `float` **STUCK_SECONDS** = `4.0`
 - `float` **LONGEST_WAY_HOME** = `20.0`
 - `float` **WALK_AGAIN_SECONDS** = `1.0` - How often the walk home is ordered again when it stopped (seconds)
@@ -74,7 +74,7 @@ The one that called it into its fight (an add): it is not left while that one fi
 
 ### float get_distance() {#method-get-distance}
 
-How far this NPC goes from where it joined the fight, in metres (0 = it never gives up)
+How far this NPC goes from where it joined the fight, in meters (0 = it never gives up)
 
 ### void begin_fight() {#method-begin-fight}
 

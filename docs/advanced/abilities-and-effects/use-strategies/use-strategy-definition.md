@@ -118,7 +118,7 @@ Complete the timing pattern - called when strategy execution finishes successful
 
 ### void cancel_timing_pattern( strategy_instance: UseStrategyInstance, user: Entity, target: Variant, message: String ) {#method-cancel-timing-pattern}
 
-Cancel the timing pattern - called when strategy execution is interrupted or cancelled
+Cancel the timing pattern - called when strategy execution is interrupted or canceled
 
 ### void cleanup_timing_resources( strategy_instance: UseStrategyInstance, user: Entity ) {#method-cleanup-timing-resources}
 

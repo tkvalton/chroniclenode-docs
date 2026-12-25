@@ -54,7 +54,7 @@ Other things to know:
 | **An NPC or an object** | A [loot rule](/basic/items/loot-rules#where-the-drops-go) with *Drops: On the ground*: the loot lies around the body or the wreck, with **no loot window** |
 | **A gathering node** | Loot mode *On the ground*: what a gather rolls lies around the node ([Gather](/basic/entities/interaction-types#gather)) |
 | **An event** | The [Drop Item](/basic/events-and-quests/event-actions#drop-item) action: a quest reward left on a table, a key that falls from the ceiling, coins that spill from a chest |
-| **An NPC, as behaviour** | The [Drop Item](/basic/behaviors/behavior-scripts#tasks) task: a farmer who leaves a crate, a thief who drops loot |
+| **An NPC, as behavior** | The [Drop Item](/basic/behaviors/behavior-scripts#tasks) task: a farmer who leaves a crate, a thief who drops loot |
 | **You, by hand** | Place an item in your map ([below](#placing-an-item-by-hand)) |
 
 When several things drop together (the loot of a boss) they are **scattered** around the place (*Scatter radius*), each stack as one item. If dropped items are switched off, a loot rule with *On the ground* puts the loot **in the inventory of the body** instead, so nothing is lost.

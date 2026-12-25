@@ -1,6 +1,6 @@
 # Painting the terrain
 
-The **Textures** and **Colour** groups of the strip on the left of the 3D viewport paint the ground. You paint with the [terrain textures](/basic/assets/terrain-textures) of your library. For the layout of the Terrain mode and the keys, see [Terrain](/basic/world/terrain); the brush (radius, strength, hardness, shapes) is the one in [Sculpting](/basic/world/terrain-sculpting).
+The **Textures** and **Color** groups of the strip on the left of the 3D viewport paint the ground. You paint with the [terrain textures](/basic/assets/terrain-textures) of your library. For the layout of the Terrain mode and the keys, see [Terrain](/basic/world/terrain); the brush (radius, strength, hardness, shapes) is the one in [Sculpting](/basic/world/terrain-sculpting).
 
 ## Choosing a texture
 
@@ -11,7 +11,7 @@ While a paint tool is on, the **texture bar** above the tool's settings (along t
 - Click a texture to choose it. The bottom bar shows the one you chose.
 - **Refresh** looks again for new textures and packs after you have added some in the Database.
 
-Hover a texture to see its pack, its surface type and how many metres one repeat of its texture covers.
+Hover a texture to see its pack, its surface type and how many meters one repeat of its texture covers.
 
 ## The painting tools
 
@@ -21,10 +21,10 @@ Hover a texture to see its pack, its surface type and how many metres one repeat
 | **Erase** | Takes the chosen texture off the ground: what was under it shows. Where nothing else is, the texture with the most paint in the chunk takes over |
 | **Replace** | Turns the texture under the mouse **where you start** into the chosen one, only where that texture is. The others stay |
 | **Blend** | Softens the borders between textures |
-| **Lighten** / **Darken** | Makes the ground lighter or darker, keeping its colour. It paints on the tile's colour map |
-| **Tint** | Paints the colour of the bar over the ground (it multiplies the texture's colour; white changes nothing, painting white takes a tint away) |
+| **Lighten** / **Darken** | Makes the ground lighter or darker, keeping its color. It paints on the tile's color map |
+| **Tint** | Paints the color of the bar over the ground (it multiplies the texture's color; white changes nothing, painting white takes a tint away) |
 
-Lighten, Darken and Tint are on a **colour map**, a picture over the tile that is separate from the textures. They need a painted tile (paint it first). They change the look without changing which texture is where, and they undo on their own.
+Lighten, Darken and Tint are on a **color map**, a picture over the tile that is separate from the textures. They need a painted tile (paint it first). They change the look without changing which texture is where, and they undo on their own.
 
 ## Foliage you painted by hand
 
@@ -42,11 +42,11 @@ Each texture has a **surface type** (grass, rock, sand...). A character walking 
 
 ## Undo
 
-A paint stroke is one undo step: Ctrl+Z gives the weights and the colours back exactly. Escape cancels a stroke in progress.
+A paint stroke is one undo step: Ctrl+Z gives the weights and the colors back exactly. Escape cancels a stroke in progress.
 
 ## Tips
 
 - Paint the **big areas first** with a large soft brush, then add details with a smaller one.
 - **Replace** is the way to change a whole texture over a trigger area without redoing the borders.
-- If a new tile is grey, paint it, or turn on **Paint new tiles with the chosen texture** in the Tiles tool next time.
+- If a new tile is gray, paint it, or turn on **Paint new tiles with the chosen texture** in the Tiles tool next time.
 - Use a **Scatter** or **Rough** shape with a low strength for natural-looking patches of dirt on grass.

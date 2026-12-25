@@ -91,7 +91,7 @@ Does this viewer show this message? By default when it shows one of the channels
 
 ### String format_line( message: ChatMessage ) {#method-format-line}
 
-The line as it is written: the time (when shown) and the text, in the colour of the event or of the channel
+The line as it is written: the time (when shown) and the text, in the color of the event or of the channel
 
 ### void open_input( start_text: String = "" ) {#method-open-input}
 

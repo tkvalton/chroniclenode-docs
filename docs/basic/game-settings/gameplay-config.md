@@ -36,8 +36,8 @@ Fog of war hides the parts of the world the party has not seen. Unexplored groun
 | **Fog of war enabled** | The whole system on or off | on |
 | **Fog layers** | `1` = only the shroud; `2` = shroud and a dimmed "explored" layer | `2` |
 | **Fog persist exploration** | What was explored stays explored (kept per world, and saved with the game) | on |
-| **Fog shroud color** | The colour of unexplored ground; the alpha is its strength | black |
-| **Fog explored color** | The colour of explored ground out of sight | black, 60 % |
+| **Fog shroud color** | The color of unexplored ground; the alpha is its strength | black |
+| **Fog explored color** | The color of explored ground out of sight | black, 60 % |
 | **Fog edge quality** | How smooth the edge of the fog is: sharp, low, medium, high, ultra (costlier) | Medium |
 | **Fog edge softness**, **Fog blur radius** | How gradual the edge is, and how blurred | `0.3`, `1` |
 | **Fog pixels per unit** | Detail of the fog image, `1` to `6` (more is sharper and uses more memory) | `4` |
@@ -59,9 +59,9 @@ The places of the [world map](/basic/world/world-map) start unknown and the play
 | **Zone discovery xp** | Experience for discovering a zone by entering it (a zone can give its own) | `0` |
 | **Discovery notice** | A message when the party discovers a place | on |
 | **Map fog enabled** | The maps are dark where the party has not walked | off |
-| **Map fog cell** | The size of a cell of the map fog, in metres (`1` to `32`) | `4` |
+| **Map fog cell** | The size of a cell of the map fog, in meters (`1` to `32`) | `4` |
 | **Map fog reveal radius** | How far round each member of the party walking clears the map fog | `40` |
-| **Map fog color** | The colour of the map fog (the alpha is how dark) | near black, 85 % |
+| **Map fog color** | The color of the map fog (the alpha is how dark) | near black, 85 % |
 | **Map fog hides creatures**, **services**, **gathering**, **loot** | Markers of these kinds are not drawn in the map fog | on |
 | **Marker found radius** | A placed marker is found when the party walks this close (`0` = not by walking) | `30` |
 | **Marker discovery xp**, **Viewpoint xp** | Experience for finding a placed marker by walking, for reaching a viewpoint | `0` |
@@ -77,7 +77,7 @@ Quest objectives on the maps, following one objective, marker or waypoint, the p
 |---|---|---|
 | **Objective markers** | Which quests put their objectives on the maps: *Off*, *Tracked quests*, *All active* | Tracked quests |
 | **Objective areas** | Draw the area of an objective (a circle, a shaded zone) | on |
-| **Objective area radius** | The circle round a spawner (of an objective to kill or gather) that has no shape of its own, in metres | `30` |
+| **Objective area radius** | The circle round a spawner (of an objective to kill or gather) that has no shape of its own, in meters | `30` |
 | **Super tracking enabled** | The player follows one objective, marker or waypoint: the route, the distance, the compass and the beam point at it. Off: a right click on a marker tracks it as before | on |
 | **Auto super track** | A quest that is given has its first objective followed, the next one when it is done, then the hand-in | on |
 | **Waypoints enabled** | The player puts waypoints with a right click on the world map or the mini map | on |
@@ -86,13 +86,13 @@ Quest objectives on the maps, following one objective, marker or waypoint, the p
 | **Route enabled** | The way to the followed place along the walkable paths, on both maps | on |
 | **Route no path** | With no walkable path: a straight line, or nothing | Straight line |
 | **Route interval** | The route is worked out at most this often (real seconds) | `1` |
-| **Route move threshold** | ... and only after the player or the place moved this far (metres), or the target changed | `8` |
+| **Route move threshold** | ... and only after the player or the place moved this far (meters), or the target changed | `8` |
 | **Tracked beam vfx** | A Loop effect of the VFX library at the followed place (a drop-down of the library's Loop effects; *None*) | None |
 | **Beam hide distance** | No beam this close | `15` |
 | **Screen markers enabled** | An icon with the distance above the followed place and the waypoints | on |
 | **Compass enabled** | The compass bar at the top of the screen | off |
 | **Compass kinds** | The kinds of markers on the compass (a box per kind) | Quests, Waypoints, Entrances |
-| **Compass range**, **Compass field** | How far the compass shows markers (metres) and how wide it sees (degrees) | `200`, `180` |
+| **Compass range**, **Compass field** | How far the compass shows markers (meters) and how wide it sees (degrees) | `200`, `180` |
 
 ### Fast travel
 
@@ -104,18 +104,18 @@ Travel to the places the party knows: **free travel** (choose a known travel poi
 | **Free travel to zones** | The discovered zones of this world are destinations too (not interiors) | off |
 | **Free travel start** | *Anywhere*, or only *At a travel point* | Anywhere |
 | **Free travel currency id** | The currency free travel costs (a drop-down; *None (free)*) | None |
-| **Free travel cost**, **Free travel cost per km** | A flat cost a trip, and this much more a kilometre (rounded up; a trip to another world costs the flat cost only). A travel point's Cost override replaces both | `0`, `0` |
+| **Free travel cost**, **Free travel cost per km** | A flat cost a trip, and this much more a kilometer (rounded up; a trip to another world costs the flat cost only). A travel point's Cost override replaces both | `0`, `0` |
 | **Free travel cooldown** | Seconds of game time before the next free trip | `0` |
 | **Free travel minutes per km** | The travel time of a free trip, for the clock (another world: an hour) | `10` |
 | **Travel network enabled** | Routes between travel points (the Worlds editor > Travel); the party travels only from the point it stands at | off |
 | **Travel multi stop** | A trip may use several routes | on |
 | **Travel pick** | Which trip: *Fastest*, *Cheapest* or *Fewest stops* | Fastest |
 | **Travel rides** | Routes with a ride carry the party along their path (off: a fade) | on |
-| **Travel point radius** | How near a point the party must stand to be at it (metres) | `10` |
+| **Travel point radius** | How near a point the party must stand to be at it (meters) | `10` |
 | **Travel blocked in combat**, **indoors**, **mounted** | No trip in combat, from an interior, while mounted (mounted off: the party gets off first) | on, off, off |
 | **Travel advances clock** | The game clock moves on by the travel time | off |
 | **Travel fade seconds** | How long the screen takes to go dark and to come back (real time) | `0.4` |
-| **Travel notice** | *Travelled to ...* in the chat | on |
+| **Travel notice** | *Traveled to ...* in the chat | on |
 
 ### Map look
 
@@ -136,9 +136,9 @@ How the names on the world map look, how the player moves over it, the style of 
 | **Map clock** | The time of the game in the top bar of the world map | off |
 | **Map night shade** | The map darker at night, round the sunrise and sunset of the sun in use | off |
 | **Map weather icons** | The icon of the weather of each zone before its name (the Map icon of the Weather config) | off |
-| **Map territory** | Each zone held by a faction shaded in the colour of what it is to the player, with a pattern (friendly dots, neutral lines, a hostile grid) | off |
-| **Map territory faction colors** | The territory in each faction's own colour instead, with no pattern | off |
-| **Map level ranges** | *Lv 10-15* under the name of each zone with levels, coloured by how hard it is for the player. Never while NPC Level Scaling is on | off |
+| **Map territory** | Each zone held by a faction shaded in the color of what it is to the player, with a pattern (friendly dots, neutral lines, a hostile grid) | off |
+| **Map territory faction colors** | The territory in each faction's own color instead, with no pattern | off |
+| **Map level ranges** | *Lv 10-15* under the name of each zone with levels, colored by how hard it is for the player. Never while NPC Level Scaling is on | off |
 
 What the **player** chooses (the size of icons and text, high contrast, shapes, hiding the compass, the route or an overlay) is in the [player's settings](/basic/game-settings/settings#ui).
 
@@ -185,8 +185,8 @@ All off by default. See [Flying](/basic/world/flying).
 | Field | What it does | Default |
 |---|---|---|
 | **Fall damage users** | Who is hurt by a deep fall: **Nobody**, only the players, or **Everyone** | Nobody |
-| **Fall damage safe height** | A fall up to this many metres does nothing | `6` |
-| **Fall damage per meter** | The share of the full health each metre above that takes (`0.05` = 5 %) | `0.05` |
+| **Fall damage safe height** | A fall up to this many meters does nothing | `6` |
+| **Fall damage per meter** | The share of the full health each meter above that takes (`0.05` = 5 %) | `0.05` |
 | **Fall damage after flight** | A fall after a flight that ended in the air hurts too | off |
 
 The height is counted from the highest point. Water, a teleport, a ladder, a dash or a ride end a fall without harm. Fall damage cannot be dodged and is called *Fall* in the combat log.
@@ -198,8 +198,8 @@ How the footstep, jump and landing sounds of entities are timed. The sounds them
 | Field | What it does | Default |
 |---|---|---|
 | **Footsteps from movement** | The game makes a footstep every stride of ground an entity walks, a jump sound when it leaves the ground and a landing sound when it comes down. It needs nothing in the animations. Turn it off if your animations call for the sounds themselves | on |
-| **Footstep stride walk** | Metres between two footsteps while walking or crouching | `0.8` |
-| **Footstep stride run** | Metres between two footsteps while running | `1.5` |
+| **Footstep stride walk** | Meters between two footsteps while walking or crouching | `0.8` |
+| **Footstep stride run** | Meters between two footsteps while running | `1.5` |
 | **Footstep swim interval** | Seconds between two swim sounds (strokes) while swimming and moving in a [movement volume](/basic/world/movement-volumes#footsteps-in-the-volume): about the time of one stroke of your swim animation | `1.3` |
 
 ### Locomotion
@@ -209,7 +209,7 @@ How the walk and run animations follow the speed of an entity, and what a charac
 | Field | What it does | Default |
 |---|---|---|
 | **Locomotion follows speed** | The walk and run animations play at the movement speed: a slowed entity walks slower and a hasted one faster, so the feet slide less. Kept between 0.5x and 1.5x (beyond that the feet slide again); swimming and flying keep their own speed. Off = the walk plays at its own speed whatever the speed. A Time Dilation or a Time Zone (slower or faster) changes the walk either way | on |
-| **Step Height** | The highest step a player or an NPC walks up without a jump, in metres: stairs and kerbs. Down a step of that height a character stays on the ground. Dashes, charges, knockbacks and pulls on the ground go over it too. Walls, steep slopes and other characters are never climbed. `0` = no steps. Mounts have a step height of their own, in their drive logic. NPCs that follow a way of the navigation climb every step it leads over, up to the **Navigation max climb** | `0.35` |
+| **Step Height** | The highest step a player or an NPC walks up without a jump, in meters: stairs and curbs. Down a step of that height a character stays on the ground. Dashes, charges, knockbacks and pulls on the ground go over it too. Walls, steep slopes and other characters are never climbed. `0` = no steps. Mounts have a step height of their own, in their drive logic. NPCs that follow a way of the navigation climb every step it leads over, up to the **Navigation max climb** | `0.35` |
 | **Crouch Height** | How high the body of a crouching character is, as a part of its height: it passes under what is higher and shots go over it. It cannot stand up where there is no room, and stands by itself where there is. `1` = crouching does not lower the body | `0.65` |
 
 ### Time
@@ -223,7 +223,7 @@ What the pause menu does to time, and which ways of changing time the game allow
 | **Pause style** | **Full pause**: the world stops while the menu is open. **Slow**: the world goes on very slowly, at the slow pause style. **Keep running**: the world goes on as if no menu were open (a Souls game, an online game) | Full pause |
 | **Slow pause style** | How slow, for Slow: a [time style](/basic/types-and-groups/time-styles) (a preset or one of its own) | none = the preset *Menu slow* (0.1) |
 | **Pause menu music in Keep running** | For Keep running. On: the pause menu's music plays over the game. Off: the game's music goes on under the menu, as the world and perhaps a fight do. Full pause and Slow always play it. While the pause menu's music plays, in any style, a time style's music duck (*Music volume in slow motion*) is lifted, so that music plays at its own volume; the muffle stays | Off |
-| **Save while the game runs** | When the player may save while the menu is open over a world that is not stopped (Slow, Keep running, or Full pause with *Pause stops time* off): **Never**, **Out of combat** or **Always**. The save window greys out Save and says why. A menu that stops the world always allows it. Loading is always allowed | Out of combat |
+| **Save while the game runs** | When the player may save while the menu is open over a world that is not stopped (Slow, Keep running, or Full pause with *Pause stops time* off): **Never**, **Out of combat** or **Always**. The save window grays out Save and says why. A menu that stops the world always allows it. Loading is always allowed | Out of combat |
 
 During a fight, *Main menu* and *Exit* ask first in every style: they autosave, but a load starts out of the fight.
 
@@ -258,7 +258,7 @@ Footprints and the other [marks on the ground](/basic/world/ground-weather#marks
 |---|---|---|
 | **Footprints enabled** | Feet leave footprints on ground that takes them (the terrain textures and the weather say which). Off = no footprints at all; the Ground Mark effect still works | on |
 | **Footprint limit** | The most marks (footprints, tracks, scorches) on the ground at once; the oldest is used again. `0` = no marks | `96` |
-| **Footprint view distance** | How far from the camera marks are drawn, in metres | `40` |
+| **Footprint view distance** | How far from the camera marks are drawn, in meters | `40` |
 
 If an animation calls for a footstep itself (a *Call Method* track on the walk or run animation calling `_on_animation_walk_footstep_emit` or `_on_animation_run_footstep_emit` on the entity animation player; `_on_animation_jump_start_emit` and `_on_animation_jump_end_emit` for jumps, `_on_animation_swim_stroke_emit` for swim strokes), the game uses those calls and the movement adds none for that kind of sound.
 
@@ -378,7 +378,7 @@ What the player may save, when the game saves by itself, and how the files are w
 | Field | What it does | Default |
 |---|---|---|
 | **Allow manual save** | The player can save from the menu. Off: only the autosaves keep the game | on |
-| **Allow save during combat** | The player can save during a fight, also when the menu stops time. Off: Save is grey in a fight, and an autosave waits until the fight ends; it is made just after | off |
+| **Allow save during combat** | The player can save during a fight, also when the menu stops time. Off: Save is gray in a fight, and an autosave waits until the fight ends; it is made just after | off |
 | **Max save slots** | How many saves of their own the player can keep for each character (`0` = no limit). Saving over one is always allowed; autosaves and the quick save do not count | `10` |
 | **Quick save enabled** | Quick save and quick load with a key (the input actions `quick_save` and `quick_load`, F5 and F9 when your project has none). One quick save per character, saved over each time | off |
 
@@ -449,7 +449,7 @@ The **level of detail** system keeps a big world fast: NPCs far from the party t
 | Field | What it does | Default |
 |---|---|---|
 | **NPC LOD enabled** | The system on or off. Off: every NPC thinks every frame | on |
-| **LOD distance high / medium / low / minimal** | The distance (metres) where each level starts: up to *high* is full detail; beyond *minimal* an NPC is paused (culled) | 30 / 100 / 250 / 400 |
+| **LOD distance high / medium / low / minimal** | The distance (meters) where each level starts: up to *high* is full detail; beyond *minimal* an NPC is paused (culled) | 30 / 100 / 250 / 400 |
 | **Far animations** | What the animations of NPCs beyond the *minimal* distance do. **Play**: they play on. **Stop unseen**: they stop while no camera sees the NPC. **Stop**: they stop in view too, and the NPC stands still in its pose | Play |
 | **LOD interval high / medium / low / minimal** | Seconds between updates of an NPC at each level | 0.1 / 0.5 / 1 / 2 |
 | **LOD optimization interval** | Seconds between runs of the checker | `1` |

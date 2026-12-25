@@ -64,7 +64,7 @@ When the right-click action fires. RELEASE_WITHOUT_DRAG separates "click to act"
 
 ### bool auto_face_overrides_mouse_look = true {#prop-auto-face-overrides-mouse-look}
 
-What happens when an ability/effect asks the player to auto-face a target while right-mouse look is held. true = the auto-face turn wins (mouse turning pauses until it finishes; the original behaviour). false = mouse-look wins (auto-face requests are ignored while held, so the ability fires the way the player is facing).
+What happens when an ability/effect asks the player to auto-face a target while right-mouse look is held. true = the auto-face turn wins (mouse turning pauses until it finishes; the original behavior). false = mouse-look wins (auto-face requests are ignored while held, so the ability fires the way the player is facing).
 
 ### ControllerLogic.MovementBasis movement_basis = ControllerLogic.MovementBasis.CHARACTER {#prop-movement-basis}
 

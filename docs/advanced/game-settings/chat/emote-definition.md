@@ -65,11 +65,11 @@ Whether the emote uses a target
 
 ### float target_range = 10.0 {#prop-target-range}
 
-How far the target can be, in metres
+How far the target can be, in meters
 
 ### float audience_range = 0.0 {#prop-audience-range}
 
-How far the line is heard, in metres. 0 = the range of the Emote channel
+How far the line is heard, in meters. 0 = the range of the Emote channel
 
 ### String text_others = "" {#prop-text-others}
 

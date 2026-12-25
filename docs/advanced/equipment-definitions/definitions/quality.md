@@ -51,7 +51,7 @@ Defines item quality/rarity with display properties Create instances as .tres fi
 How the name of a generated item is made
 
 - **AFFIXES** = `0` - "Heavy Great Axe of the Monkey": the first prefix and the first suffix
-- **BASE_ONLY** = `1` - "Great Axe": the colour of the quality tells the rest
+- **BASE_ONLY** = `1` - "Great Axe": the color of the quality tells the rest
 - **QUALITY_WORD** = `2` - "Rare Great Axe": the name of the quality in front
 
 ## Property descriptions

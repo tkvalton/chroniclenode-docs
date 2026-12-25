@@ -56,7 +56,7 @@ The preview of a visual effect (VFX tab): the effect plays in a 3D view you can 
 
 - `Array[String]` **PREVIEWED** = `["oneshot", "loop", "enchant", "weather", "beam", "path", "telegraph", "mater...` - The kinds of effect the preview plays
 - `float` **REPEAT_GAP** = `0.6` - The seconds between the end of a one shot and the next play when it repeats
-- `Vector3` **BEAM_START** = `Vector3(0.0, 1.0, 0.0)` - Where a beam starts and a path begins (metres above the ground)
+- `Vector3` **BEAM_START** = `Vector3(0.0, 1.0, 0.0)` - Where a beam starts and a path begins (meters above the ground)
 - `Array[String]` **MOVING** = `["oneshot", "loop", "enchant"]` - THE MOVE: the figure and the effect travel over the ground, to see what an effect leaves behind it, how it turns the way it goes, and how much it gives at a speed
 
 ## Variable descriptions
@@ -75,7 +75,7 @@ The material of the warning of a telegraph, and the clock of its fill
 
 ### ColorPickerButton color_button = null {#var-color-button}
 
-The colour of the warning of a telegraph, and the switch that shows a beam that chains as a chain of beams (made in _ready)
+The color of the warning of a telegraph, and the switch that shows a beam that chains as a chain of beams (made in _ready)
 
 ### CheckBox chain_check = null {#var-chain-check}
 
@@ -83,7 +83,7 @@ The colour of the warning of a telegraph, and the switch that shows a beam that 
 
 ### HBoxContainer tint_row = null {#var-tint-row}
 
-The row with the tint of the preview (a colour put on the effect to see it in another colour: made in _ready), and its controls
+The row with the tint of the preview (a color put on the effect to see it in another color: made in _ready), and its controls
 
 ### CheckBox tint_check = null {#var-tint-check}
 
@@ -175,7 +175,7 @@ THE FADE (2026-11-16, the user: see an effect or a material fade on and off): ho
 
 ### HBoxContainer eye_row = null {#var-eye-row}
 
-THE EYES of an eye glow material: its colour and how bright, set on the preview's copy
+THE EYES of an eye glow material: its color and how bright, set on the preview's copy
 
 ### ColorPickerButton eye_color_button = null {#var-eye-color-button}
 

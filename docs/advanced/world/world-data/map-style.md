@@ -4,7 +4,7 @@
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-The look of the picture of the world map (World map M6): a base look (**None**: the picture as it was taken; **Parchment**: an old map drawn in ink on paper; **Painted**: soft colours laid on like paint), **contour lines** from the height of the ground, **sepia** and **darker edges**. The world map's shader draws it over the picture when the map is shown: nothing is baked but the heights the contours need (Generate Map Preview on the world scene writes world_height.png when the style of the world draws contours).
+The look of the picture of the world map (World map M6): a base look (**None**: the picture as it was taken; **Parchment**: an old map drawn in ink on paper; **Painted**: soft colors laid on like paint), **contour lines** from the height of the ground, **sepia** and **darker edges**. The world map's shader draws it over the picture when the map is shown: nothing is baked but the heights the contours need (Generate Map Preview on the world scene writes world_height.png when the style of the world draws contours).
 
 ## Description
 
@@ -45,7 +45,7 @@ The base look of the picture
 
 - **NONE** = `0` - The picture as it was taken
 - **PARCHMENT** = `1` - An old map: the picture inked on paper, light ground and dark ink, the grain and stains of the paper
-- **PAINTED** = `2` - Soft colours laid on like paint: the picture blurred a little and its colours in bands, with the grain of a brush
+- **PAINTED** = `2` - Soft colors laid on like paint: the picture blurred a little and its colors in bands, with the grain of a brush
 
 ## Property descriptions
 
@@ -59,25 +59,25 @@ How much of the base look is laid over the picture (0 = none, 1 = all of it)
 
 ### Color paper_color = Color(0.91, 0.83, 0.64) {#prop-paper-color}
 
-Parchment: the colour of the paper (the light ground)
+Parchment: the color of the paper (the light ground)
 
 ### Color ink_color = Color(0.28, 0.19, 0.11) {#prop-ink-color}
 
-Parchment: the colour of the ink (the dark ground, water and woods)
+Parchment: the color of the ink (the dark ground, water and woods)
 
 ### float softness = 0.5 {#prop-softness}
 
-Painted: how soft the paint is (0 = close to the picture, 1 = broad strokes and few colours)
+Painted: how soft the paint is (0 = close to the picture, 1 = broad strokes and few colors)
 
 *Contours*
 
 ### bool contours = false {#prop-contours}
 
-Draws contour lines: a line every Contour interval metres of height. Needs the heights of the world (Generate Map Preview on the world scene bakes them when this is on). Never in interiors
+Draws contour lines: a line every Contour interval meters of height. Needs the heights of the world (Generate Map Preview on the world scene bakes them when this is on). Never in interiors
 
 ### float contour_interval = 20.0 {#prop-contour-interval}
 
-The height between two contour lines (metres)
+The height between two contour lines (meters)
 
 ### int contour_major_every = 5 {#prop-contour-major-every}
 
@@ -85,7 +85,7 @@ Every this many lines one is drawn stronger (0 = all the same)
 
 ### Color contour_color = Color(0.32, 0.2, 0.08, 0.55) {#prop-contour-color}
 
-The colour of the lines (its alpha: how strong)
+The color of the lines (its alpha: how strong)
 
 ### float contour_width = 1.0 {#prop-contour-width}
 

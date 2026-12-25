@@ -57,7 +57,7 @@ An ability does nothing until an entity has it. Here you give it to the class yo
 The dummy loses 10 health, and the action bar slot starts its 3-second [cooldown](/basic/keywords#cooldown). Press **1** again straight away: nothing happens until the cooldown ends.
 
 ::: tip If nothing happens
-Make sure the dummy is within 10 metres (the **Max Range** you set) and that you can see it. Out of range, the ability tells you instead of firing. If the ability is not in the spellbook, check step 13 and start a *new* game, because a running game keeps the abilities its character started with.
+Make sure the dummy is within 10 meters (the **Max Range** you set) and that you can see it. Out of range, the ability tells you instead of firing. If the ability is not in the spellbook, check step 13 and start a *new* game, because a running game keeps the abilities its character started with.
 :::
 
 ## What you learned

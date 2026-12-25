@@ -53,7 +53,7 @@ A picture of the world from above, shown for you and used by the in-game [world 
 
 **Travel** (under Discovery) lists the world's [travel points](/basic/world/world-map#travel-points-the-travelpoint-node) (written when its scene is saved) and the **routes of the travel network** that start at them: **Add route**, **Remove route**, and for the route chosen its id, the two points (the other end in any world), both ways, the currency and cost, the minutes, when it is known, an optional ride and its conditions. A line says whether free travel and the network are on in Gameplay Config. See [The travel network](/basic/world/world-map#the-travel-network).
 
-**Map labels** (under Travel) are texts of your own on the world map: **Add label**, click its place on the picture, write it, and choose its zone, layers, font, size, angle and colours. See [Map labels](/basic/world/world-map#map-labels-texts-of-your-own).
+**Map labels** (under Travel) are texts of your own on the world map: **Add label**, click its place on the picture, write it, and choose its zone, layers, font, size, angle and colors. See [Map labels](/basic/world/world-map#map-labels-texts-of-your-own).
 
 **Map look** (under Map labels) is the [picture style](/basic/world/world-map#picture-styles) of this world's map: **This world has its own style** gives it one (parchment, painted, contour lines, sepia, darker edges) with its fields below; unticked, the line names the project's style (Gameplay Config > Map Look > Map style). When the style draws contour lines a line says whether the heights of the ground are baked (Generate Map Preview bakes them).
 
@@ -73,7 +73,7 @@ A list of the [weathers](/basic/world/weather) of the project (made in World > W
 
 ### Flying
 
-**Flying up to** is how high anyone can fly in this world, by a [Flight effect](/basic/world/flying) or on a mount: **No ceiling** (default), **Metres above the ground** (higher over a mountain) or **A height of the world**, with a number of metres. It is no wall: the way up slows down below it, and whoever is above it sinks to it. A [zone](/basic/world/zones#flying-in-a-zone) can have its own.
+**Flying up to** is how high anyone can fly in this world, by a [Flight effect](/basic/world/flying) or on a mount: **No ceiling** (default), **Meters above the ground** (higher over a mountain) or **A height of the world**, with a number of meters. It is no wall: the way up slows down below it, and whoever is above it sinks to it. A [zone](/basic/world/zones#flying-in-a-zone) can have its own.
 
 ### Persistence
 

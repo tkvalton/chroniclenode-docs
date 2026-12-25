@@ -14,7 +14,7 @@ A ride of the travel network (World map M5): the party leader carried along a ro
 | `Path3D` | [path](#var-path) | `null` |
 | `float` | [speed](#var-speed) | `20.0` |
 | `bool` | [reverse](#var-reverse) | `false` |
-| `float` | [travelled](#var-travelled) | `0.0` |
+| `float` | [traveled](#var-travelled) | `0.0` |
 | `float` | [length](#var-length) | `0.0` |
 
 ## Methods
@@ -46,19 +46,19 @@ The path ridden
 
 ### float speed = 20.0 {#var-speed}
 
-Metres a second
+Meters a second
 
 ### bool reverse = false {#var-reverse}
 
 Ridden from the end of the curve to its start
 
-### float travelled = 0.0 {#var-travelled}
+### float traveled = 0.0 {#var-travelled}
 
-How far along the path the rider is (metres)
+How far along the path the rider is (meters)
 
 ### float length = 0.0 {#var-length}
 
-The length of the path (metres)
+The length of the path (meters)
 
 ## Method descriptions
 
@@ -72,7 +72,7 @@ Where the ride is, 0 to 1
 
 ### Vector3 point_at( distance: float ) {#method-point-at}
 
-The point of the path `distance` metres along the ride (the world's coordinates)
+The point of the path `distance` meters along the ride (the world's coordinates)
 
 ### void step( seconds: float ) {#method-step}
 

@@ -17,7 +17,7 @@ A save is JSON, and JSON only has text, true and false, one kind of number, list
 
 A value JSON keeps is written as it is. The others are written as a dictionary with one key that starts with "$" and says the type: 5                    &#123;"$int": "5"&#125; Vector3(1, 2, 3)     &#123;"$Vector3": [1.0, 2.0, 3.0]&#125; &#123;7: "a"&#125;             &#123;"$Dictionary": [[&#123;"$int": "7"&#125;, "a"]]&#125;
 
-Old saves load: what has no such key comes back unchanged, so what an old save lost stays lost (a float that was a whole number, text that was a colour). Where the code knows what a value should be, read_int, read_color, read_vector3 and read_int_keys make it that again.
+Old saves load: what has no such key comes back unchanged, so what an old save lost stays lost (a float that was a whole number, text that was a color). Where the code knows what a value should be, read_int, read_color, read_vector3 and read_int_keys make it that again.
 
 What is left out (an entry of a list or a dictionary is dropped, a value of its own becomes null): objects, callables, signals and RIDs. A reference to an entity is saved as its permanent id by the code that knows what it is for. Never put an instance id, ticks or a time of the clock into a save: they mean nothing in the next session. Save the time that is left. Data whose fields the code does know (a level, an item id) needs none of this: int() on load is enough.
 
@@ -71,7 +71,7 @@ A whole number: from a number (a save before SaveValues holds a float), from tex
 
 ### Color read_color( value: Variant, fallback: Color = Color.WHITE ) {#method-read-color}
 
-A colour: an encoded one, the text an old save holds ("(1.0, 0.5, 0.2, 1.0)"), or a code or name ("#ff8800").
+A color: an encoded one, the text an old save holds ("(1.0, 0.5, 0.2, 1.0)"), or a code or name ("#ff8800").
 
 ### Vector3 read_vector3( value: Variant, fallback: Vector3 = Vector3.ZERO ) {#method-read-vector3}
 

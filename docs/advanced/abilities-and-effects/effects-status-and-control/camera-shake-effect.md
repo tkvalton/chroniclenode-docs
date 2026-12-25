@@ -57,7 +57,7 @@ Seconds a shake takes to die away
 
 ### float radius = 0.0 {#prop-radius}
 
-Metres from the target at which the shake is gone (weaker the farther the camera is). 0 = only when the target is the player's character
+Meters from the target at which the shake is gone (weaker the farther the camera is). 0 = only when the target is the player's character
 
 ## Method descriptions
 

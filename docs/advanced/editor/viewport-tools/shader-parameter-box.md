@@ -4,7 +4,7 @@
 
 **Inherits:** [VBoxContainer](https://docs.godotengine.org/en/stable/classes/class_vboxcontainer.html)
 
-An input for every parameter of the shader of a material: a number (with its range when the shader gives one), a switch, a vector, a colour, a texture. Under the look material of a volume in the Unique Object panel, so that water and lava are tuned without opening the material. The words above a `uniform` in the shader (`// ...`) are its tooltip, and `hint_range` gives a number its limits. A change is one step of Undo (a run of changes of one parameter, such as dragging a number, is one step).
+An input for every parameter of the shader of a material: a number (with its range when the shader gives one), a switch, a vector, a color, a texture. Under the look material of a volume in the Unique Object panel, so that water and lava are tuned without opening the material. The words above a `uniform` in the shader (`// ...`) are its tooltip, and `hint_range` gives a number its limits. A change is one step of Undo (a run of changes of one parameter, such as dragging a number, is one step).
 
 ## Variables
 

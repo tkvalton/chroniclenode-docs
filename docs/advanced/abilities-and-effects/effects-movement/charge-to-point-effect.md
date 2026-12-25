@@ -43,7 +43,7 @@ The options of child effect target: original target, collision target.
 ## Constants
 
 - `float` **LONGEST_TIME** = `3.0` - How long a charge may take at the most, as a part of its time (distance / speed): over uneven ground the way is longer than the line
-- `float` **GROUND_HOLD** = `1.0` - How hard it is held to the ground, metres a second
+- `float` **GROUND_HOLD** = `1.0` - How hard it is held to the ground, meters a second
 
 ## Property descriptions
 

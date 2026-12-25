@@ -30,7 +30,7 @@ Sky configuration to apply
 
 ### float blend_seconds = 0.0 {#prop-blend-seconds}
 
-Seconds the sky takes to change into it (0 = at once). Colours, clouds and stars slide from one sky to the other
+Seconds the sky takes to change into it (0 = at once). Colors, clouds and stars slide from one sky to the other
 
 ### float hold_seconds = 0.0 {#prop-hold-seconds}
 

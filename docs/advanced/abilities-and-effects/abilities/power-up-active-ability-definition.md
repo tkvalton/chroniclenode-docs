@@ -4,7 +4,7 @@
 
 **Inherits:** [ActiveAbilityDefinition](/advanced/abilities-and-effects/abilities/active-ability-definition) < [PassiveAbilityDefinition](/advanced/abilities-and-effects/abilities/passive-ability-definition) < [AbilityDefinition](/advanced/abilities-and-effects/abilities/ability-definition) < [DatabaseResource](/advanced/data-and-database/database-classes/database-resource) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-PowerUpActiveAbilityDefinition adapts its charging behaviour based on the UseStrategyDefinition.
+PowerUpActiveAbilityDefinition adapts its charging behavior based on the UseStrategyDefinition.
 
 ## Description
 
@@ -88,7 +88,7 @@ Called by the ability instance before the cost is paid: the tier is the highest 
 
 ### void handle_completion( ability_instance: AbilityInstance ) {#method-handle-completion}
 
-Standard completion; the one-use cost and tier are forgotten afterwards
+Standard completion; the one-use cost and tier are forgotten afterward
 
 ### float get_tier_threshold( tier_index: int ) {#method-get-tier-threshold}
 

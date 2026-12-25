@@ -73,7 +73,7 @@ Gold
 
 ### Color border_unselected_color = Color(0.5, 0.5, 0.5) {#prop-border-unselected-color}
 
-Grey
+Gray
 
 ### bool uses_icon = false {#prop-uses-icon}
 

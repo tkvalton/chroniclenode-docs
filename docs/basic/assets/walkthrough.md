@@ -5,7 +5,7 @@ This walkthrough takes you through the **Entity Assets** and **Assets** editors 
 You need: a model of the warrior (a `.glb` with a skeleton), a model of the sword, a model of the chest plate (made on the same skeleton), a few sounds and an icon. If you are not sure which format to export, see [Supported files and best practice](/basic/assets/file-types).
 
 ::: tip The rule of all the editors
-The **folder is the organisation**. Put a file in the right folder (or use **Import**), press **Refresh**, and it is listed. Use **Settings > Validate** at the end of each step.
+The **folder is the organization**. Put a file in the right folder (or use **Import**), press **Refresh**, and it is listed. Use **Settings > Validate** at the end of each step.
 :::
 
 ## 1. Icons
@@ -14,7 +14,7 @@ The **folder is the organisation**. Put a file in the right folder (or use **Imp
 2. Choose a category (items, abilities, interface) and press **Import**. Pick the image files.
 3. The files are **copied in and numbered** from the first free id. The list shows the new ids.
 
-**You should see** the new icons with their numbers. Note the number of the sword icon: the sword item will use it. Do not rename the files afterwards. [Icons](/basic/assets/icons).
+**You should see** the new icons with their numbers. Note the number of the sword icon: the sword item will use it. Do not rename the files afterward. [Icons](/basic/assets/icons).
 
 ## 2. The sword (a weapon mesh)
 

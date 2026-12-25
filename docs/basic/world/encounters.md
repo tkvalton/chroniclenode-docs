@@ -10,9 +10,9 @@ An encounter is **not a node** in the scene: it is a **record** (it shows in the
 2. **Or give an NPC an encounter later**: select it, and in the [Unique Object panel](/basic/world/unique-object-tool) (NPC Settings > Encounter) choose one of the encounters of the world, *None*, or *New encounter*.
 3. **Edit the encounter**: in the same place press **Edit encounter** for its settings (below); **< Back to the NPC** returns.
 
-The panel shows how many NPCs each encounter has. The [Uniques](/basic/world/uniques) list shows the members of each encounter and its centre. An encounter that has no NPC when the scene is saved is dropped.
+The panel shows how many NPCs each encounter has. The [Uniques](/basic/world/uniques) list shows the members of each encounter and its center. An encounter that has no NPC when the scene is saved is dropped.
 
-The group is **where its members are**: its centre is the average position of its living members, and the auto join radius is measured from it. The members are counted when the world loads. An NPC that joins later (reinforcements, a bystander) is a *dynamic participant* and is handled like a member while the fight lasts.
+The group is **where its members are**: its center is the average position of its living members, and the auto join radius is measured from it. The members are counted when the world loads. An NPC that joins later (reinforcements, a bystander) is a *dynamic participant* and is handled like a member while the fight lasts.
 
 ## Basic properties
 
@@ -21,7 +21,7 @@ The group is **where its members are**: its centre is the average position of it
 | **Is active** | Whether the encounter is on. An event or quest can switch it off or on; an inactive encounter hides its members and stops them | on |
 | **Encounter name** | A name for you and the debug tools | *Unnamed Encounter* |
 | **Auto join combat** | When one member enters combat, all the others are forced into it too | on |
-| **Auto join radius** | The members farther than this from the encounter's centre (metres) do not join: they come into the fight when they notice for themselves. `0` = no limit | `0` |
+| **Auto join radius** | The members farther than this from the encounter's center (meters) do not join: they come into the fight when they notice for themselves. `0` = no limit | `0` |
 | **Respawns** | The group comes back after it is defeated (see *Respawning* below) | off |
 | **Combat music** | The music of the fight with this encounter: a [sound source](/basic/audio/music-albums#a-sound-source): a track, a Combat Music Album or a [Dynamic Music](/basic/audio/dynamic-music) (a boss fight whose music changes with its phases). It wins over the combat music of the zone and the world while the party fights this encounter. None = the zone's, then the world's | None |
 | **Respawn delay** | Seconds between the defeat of the whole group and its return. Only used when *Respawns* is on | `60` |
@@ -72,9 +72,9 @@ A **reaction** is a group-level "when this happens, do this". The list is in the
 |---|---|
 | **Call reinforcements** | Spawns an NPC (by definition) at a position: how many, all at once or one every N seconds, a maximum in total, and whether they join the encounter at once |
 | **Group formation** | Puts the group into a formation: its type, radius (`0` = by group size), whether to keep it, a speed change while moving into it, and for *Scatter* a **Scatter style** ([placement style](/basic/types-and-groups/random-styles): none = anywhere in the circle; *Poisson-disk spacing* = the members stand a least distance apart) |
-| **Modify group behavior** | Changes the group behavior (and max attackers), for a time or for good, optionally going back to the original afterwards |
+| **Modify group behavior** | Changes the group behavior (and max attackers), for a time or for good, optionally going back to the original afterward |
 | **Force group target** | Makes every member target the same enemy: nearest, farthest, lowest or highest health, current target, or random; optionally changing targets they already have |
-| **Spawn effect** | Creates a [world effect](/basic/abilities-and-effects/effects) (a fire patch, a shockwave) at the encounter centre or a position |
+| **Spawn effect** | Creates a [world effect](/basic/abilities-and-effects/effects) (a fire patch, a shockwave) at the encounter center or a position |
 | **Trigger event** | Starts an [event](/basic/events-and-quests/events), so a fight can open a door, play a message or advance a quest |
 | **Activate quest** | Starts a [quest](/basic/events-and-quests/quests) |
 

@@ -14,7 +14,7 @@ The nearest place that can be walked on, for questions that are asked often. Nav
 
 ## Constants
 
-- `float` **MARGIN** = `1.0` - A region counts as beside the point when its box is this near (metres, over the ground)
+- `float` **MARGIN** = `1.0` - A region counts as beside the point when its box is this near (meters, over the ground)
 
 ## Method descriptions
 

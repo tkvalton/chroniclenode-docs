@@ -77,7 +77,7 @@ For a fixed tooltip: the corner of the screen it is placed from. The tooltip is 
 
 ### Vector2 fixed_offset = Vector2(16, 16) {#prop-fixed-offset}
 
-For a fixed tooltip: the distance from that corner in pixels, towards the inside of the screen (from the middle: right and down)
+For a fixed tooltip: the distance from that corner in pixels, toward the inside of the screen (from the middle: right and down)
 
 *Label Settings*
 

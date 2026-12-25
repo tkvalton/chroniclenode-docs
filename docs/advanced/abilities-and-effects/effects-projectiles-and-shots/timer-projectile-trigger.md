@@ -55,7 +55,7 @@ Whether to also trigger on collision (combined behavior)
 
 ### bool trigger_on_cancelled = false {#var-trigger-on-cancelled}
 
-Whether to trigger when effect is cancelled (manual detonation)
+Whether to trigger when effect is canceled (manual detonation)
 
 ### Timer countdown_timer {#var-countdown-timer}
 
@@ -93,7 +93,7 @@ Check if timer has expired
 
 ### void on_effect_cancelled() {#method-on-effect-cancelled}
 
-Called when effect is cancelled (for manual detonation)
+Called when effect is canceled (for manual detonation)
 
 ### void reset_timer() {#method-reset-timer}
 

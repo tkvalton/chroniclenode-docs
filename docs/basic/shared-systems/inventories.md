@@ -93,7 +93,7 @@ Different games hold items in different ways. An **inventory style** is the set 
 | **Number of slots from** | **The Bag Slots stat** of the owner, or **a fixed number** | The stat |
 | **Items have weight** | Turns weight on (below) | off |
 | **Capacity from** | **The Carry Capacity stat** of the owner, or a fixed number | The stat |
-| **Worn equipment weighs too** | What a character wears counts towards the load | on |
+| **Worn equipment weighs too** | What a character wears counts toward the load | on |
 | **Above the capacity** | **Nothing** (the weight is only shown), **A hard limit**, or **Encumbrance** | Nothing |
 | **Hard limit** | The share of the capacity that can be filled. 100 = the capacity itself; 200 lets a character carry twice as much | 100 |
 | **Encumbrance steps** | A list of steps: **name**, **from percent of the capacity** and an **effect** | none |

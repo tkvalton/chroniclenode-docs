@@ -4,7 +4,7 @@
 
 **Inherits:** [DatabaseResource](/advanced/data-and-database/database-classes/database-resource) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-Custom border colour for ItemSlotUI
+Custom border color for ItemSlotUI
 
 ## Properties
 
@@ -16,5 +16,5 @@ Custom border colour for ItemSlotUI
 
 ### Color color {#prop-color}
 
-Custom border colour for ItemSlotUI
+Custom border color for ItemSlotUI
 

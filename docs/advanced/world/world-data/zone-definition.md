@@ -4,7 +4,7 @@
 
 **Inherits:** [DatabaseResource](/advanced/data-and-database/database-classes/database-resource) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-A **zone**: a named place of the map ("Elderwood", "The Sunken Caves", "Port Haven"). A zone has a name, a colour and a line for the banner shown when the party enters it. A zone can have a **parent** (a sub-zone: "Elderwood &gt; The Old Mill"): the party in the sub-zone is also in the zone above it.
+A **zone**: a named place of the map ("Elderwood", "The Sunken Caves", "Port Haven"). A zone has a name, a color and a line for the banner shown when the party enters it. A zone can have a **parent** (a sub-zone: "Elderwood &gt; The Old Mill"): the party in the sub-zone is also in the zone above it.
 
 ## Description
 
@@ -75,7 +75,7 @@ Does this zone have a map of its own in the world map window? **Auto**: a zone w
 
 ### enum FlightCeilingRule {#enum-flightceilingrule}
 
-How high anyone can fly in this zone: as the zone it is a part of or the world says, no ceiling, so many metres above the ground, or at a height of the world
+How high anyone can fly in this zone: as the zone it is a part of or the world says, no ceiling, so many meters above the ground, or at a height of the world
 
 - **INHERIT** = `0`
 - **NONE** = `1`
@@ -90,11 +90,11 @@ The zone this one is a part of (0 = none: a zone of its own). A sub-zone is also
 
 ### Color color = Color(0.35, 0.7, 0.4) {#prop-color}
 
-The colour of the zone on the overlay of the terrain editor, the zone map and the palette
+The color of the zone on the overlay of the terrain editor, the zone map and the palette
 
 ### float wetness_scale = 1.0 {#prop-wetness-scale}
 
-How much of the rain reaches the ground in this zone (0 = none: a cave, under a roof; 1 = as the weather says; up to 2 = more). While the party is in the zone the ground dries or wets towards this. See docs: World &gt; Ground weather
+How much of the rain reaches the ground in this zone (0 = none: a cave, under a roof; 1 = as the weather says; up to 2 = more). While the party is in the zone the ground dries or wets toward this. See docs: World &gt; Ground weather
 
 ### float snow_scale = 1.0 {#prop-snow-scale}
 
@@ -106,7 +106,7 @@ The sky of this zone: the id of a Sky config (0 = the zone has none of its own: 
 
 ### int environment_config_id = 0 {#prop-environment-config-id}
 
-The environment of this zone (fog, ambient light, the sun's light, the colour grade ...): the id of an Environment config (0 = none of its own: the parent zone's, then the world's)
+The environment of this zone (fog, ambient light, the sun's light, the color grade ...): the id of an Environment config (0 = none of its own: the parent zone's, then the world's)
 
 ### float look_blend_seconds = 3.0 {#prop-look-blend-seconds}
 
@@ -118,7 +118,7 @@ An event that sets a sky or an environment wins over the zones. Tick this and th
 
 ### Color screen_tint = Color(0.0, 0.0, 0.0, 0.0) {#prop-screen-tint}
 
-The screen of this zone: a tint over the picture (its alpha is how strong; 0 = none), dark corners, grey and film grain: a damp green haze in a swamp, a grey wash in a ruin. Laid under the effects and events that change the screen, blended in over the look seconds above. A zone with none of these takes the screen of the zone above
+The screen of this zone: a tint over the picture (its alpha is how strong; 0 = none), dark corners, gray and film grain: a damp green haze in a swamp, a gray wash in a ruin. Laid under the effects and events that change the screen, blended in over the look seconds above. A zone with none of these takes the screen of the zone above
 
 ### float screen_vignette = 0.0 {#prop-screen-vignette}
 
@@ -126,11 +126,11 @@ How dark the corners of the screen are in this zone (0 = not at all)
 
 ### Color screen_vignette_color = Color.BLACK {#prop-screen-vignette-color}
 
-The colour of the dark corners
+The color of the dark corners
 
 ### float screen_desaturate = 0.0 {#prop-screen-desaturate}
 
-How grey the picture is in this zone (0 = the colours as they are, 1 = black and white)
+How gray the picture is in this zone (0 = the colors as they are, 1 = black and white)
 
 ### float screen_grain = 0.0 {#prop-screen-grain}
 
@@ -170,7 +170,7 @@ How high anyone can fly in this zone (see FlightCeilingRule above and the Flying
 
 ### float flight_ceiling_height = 100.0 {#prop-flight-ceiling-height}
 
-The ceiling of this zone: metres above the ground, or the height in the world (y)
+The ceiling of this zone: meters above the ground, or the height in the world (y)
 
 ### bool show_banner = true {#prop-show-banner}
 
@@ -194,7 +194,7 @@ The faction that holds this zone on the territory overlay of the world map (Worl
 
 ### int level_min = 0 {#prop-level-min}
 
-The levels of this zone, written under its name on the world map ("Lv 10-15", coloured by how hard it is for the player; 0 = none). Typed by hand. Shown with Gameplay Config &gt; Map Look &gt; Map level ranges on, and never while NPC Level Scaling is on (the levels follow the player then)
+The levels of this zone, written under its name on the world map ("Lv 10-15", colored by how hard it is for the player; 0 = none). Typed by hand. Shown with Gameplay Config &gt; Map Look &gt; Map level ranges on, and never while NPC Level Scaling is on (the levels follow the player then)
 
 ### int level_max = 0 {#prop-level-max}
 
@@ -216,7 +216,7 @@ The combat music of this zone as a source (null = it says nothing)
 
 ### bool has_screen_look() {#method-has-screen-look}
 
-Does this zone change the screen (a tint, dark corners, grey or grain)?
+Does this zone change the screen (a tint, dark corners, gray or grain)?
 
 ### ScreenLook make_screen_look() {#method-make-screen-look}
 

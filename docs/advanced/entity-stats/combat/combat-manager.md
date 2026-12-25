@@ -64,6 +64,7 @@ Complete combat orchestration system that handles damage calculations, effect po
 | `EffectInstance` | [find_existing_world_effect_by_stacking_rule](#method-find-existing-world-effect-by-stacking-rule)( `effect_def: Effect, originator: Entity` ) |
 | `int` | [cleanup_world_effects](#method-cleanup-world-effects)() |
 | `int` | [clear_world_effects_by_originator](#method-clear-world-effects-by-originator)( `originator: Entity` ) |
+| `void` | [end_world_effects](#method-end-world-effects)( `taken_along: Array` ) |
 | `void` | [clear_world_effects](#method-clear-world-effects)() |
 | `DamageResult` | [apply_damage](#method-apply-damage)( `attacker: Variant, target: Variant, raw_damage: float, damage_type: int, effect_instance: EffectInstance, can_be_avoided: bool = true, chain_depth: int = 0, named: String = ""` ) |
 | `bool` | [is_being_hit](#method-is-being-hit)( `target: Variant` ) |
@@ -330,6 +331,10 @@ Clean up finished world effects (call this in _process or _ready)
 ### int clear_world_effects_by_originator( originator: Entity ) {#method-clear-world-effects-by-originator}
 
 Remove all world effects from a specific originator (useful when entity dies/leaves)
+
+### void end_world_effects( taken_along: Array ) {#method-end-world-effects}
+
+The world is left: every effect it keeps ends, except `taken_along` (what the party's effects take to the next world: Effect.leave_world)
 
 ### void clear_world_effects() {#method-clear-world-effects}
 

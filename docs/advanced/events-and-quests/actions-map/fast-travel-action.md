@@ -4,7 +4,7 @@
 
 **Inherits:** [EventAction](/advanced/events-and-quests/bases/event-action) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-Fast travel from an event (World map M5): "the captain takes you to the harbour", "the flight master's map", "you learn the way through the pass". Sends the party to a travel point (by its Marker Id; free of charge and without the rules unless asked), opens the world map in travel mode, makes a travel point known or forgets it, or unlocks or locks a route of the network (by its route id; a route that is Known: Events only needs this). With fast travel off (Gameplay Config &gt; Fast Travel) Travel to a point still sends the party (an event decides), the map opens as it is. See docs: World &gt; World map &gt; Fast travel.
+Fast travel from an event (World map M5): "the captain takes you to the harbor", "the flight master's map", "you learn the way through the pass". Sends the party to a travel point (by its Marker Id; free of charge and without the rules unless asked), opens the world map in travel mode, makes a travel point known or forgets it, or unlocks or locks a route of the network (by its route id; a route that is Known: Events only needs this). With fast travel off (Gameplay Config &gt; Fast Travel) Travel to a point still sends the party (an event decides), the map opens as it is. See docs: World &gt; World map &gt; Fast travel.
 
 ## Properties
 

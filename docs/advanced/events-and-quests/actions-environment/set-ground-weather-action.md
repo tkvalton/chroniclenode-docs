@@ -71,7 +71,7 @@ Change the tint of the ground (a season)
 
 ### Color tint = Color(1.0, 0.75, 0.45) {#prop-tint}
 
-The colour the ground is tinted with (autumn orange, a withered grey)
+The color the ground is tinted with (autumn orange, a withered gray)
 
 ### float tint_strength = 0.5 {#prop-tint-strength}
 

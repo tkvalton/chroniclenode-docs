@@ -4,7 +4,7 @@
 
 **Inherits:** [ChatViewer](/advanced/user-interface/hud/chat-viewer) < [HUDUIElement](/advanced/user-interface/hud/hudui-element) < [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
 
-Displays the short messages that fade at the top of the screen: a viewer of every channel that is marked "also show as a fading message" in the Chat settings (System, Highlight, Warning, Level up, Quest ...). The colour of a message is the colour of its channel.
+Displays the short messages that fade at the top of the screen: a viewer of every channel that is marked "also show as a fading message" in the Chat settings (System, Highlight, Warning, Level up, Quest ...). The color of a message is the color of its channel.
 
 ## Variables
 
@@ -51,5 +51,5 @@ Every channel that is marked as a fading message
 
 ### void print_message( message: String, type: MessageType ) {#method-print-message}
 
-Displays a message with the specified type (the colour and the channel of the type).
+Displays a message with the specified type (the color and the channel of the type).
 

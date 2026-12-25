@@ -4,7 +4,7 @@
 
 **Inherits:** [Node3D](https://docs.godotengine.org/en/stable/classes/class_node3d.html)
 
-THE MOVE GIZMO of our 3D views (2026-11-14, the user: a gizmo with an X, a Y and a Z arrow, so a point is moved along one direction while the mouse holds the arrow down). Three arrows on the point: X red, Y green, Z blue. Hold an arrow and drag: the point moves along that axis only (Ctrl: in steps of `snap_step`, a centimetre). The arrow under the mouse lights up. The arrows keep the same size on the screen however far the camera is, and are drawn over everything. Axes: the world's (X east, Y up, Z south), or with `local` the axes of `local_space` (the bone or the mesh the point is in). How a view uses it (AssetViewport3D does all of it with add_gizmo()): put it in the 3D world of the view, set `camera`, give it the mouse events of the view first (handle_input: true when it used one), and listen to `dragged` (the offset from where the drag started, in the world): the editor moves its point, then puts the gizmo on it (or sets `follow`). The maths (which arrow is under the mouse, how far along its axis the mouse is) are static, so the tools that work in Godot's own 3D view (EditorNode3DGizmoPlugin) use them too.
+THE MOVE GIZMO of our 3D views (2026-11-14, the user: a gizmo with an X, a Y and a Z arrow, so a point is moved along one direction while the mouse holds the arrow down). Three arrows on the point: X red, Y green, Z blue. Hold an arrow and drag: the point moves along that axis only (Ctrl: in steps of `snap_step`, a centimeter). The arrow under the mouse lights up. The arrows keep the same size on the screen however far the camera is, and are drawn over everything. Axes: the world's (X east, Y up, Z south), or with `local` the axes of `local_space` (the bone or the mesh the point is in). How a view uses it (AssetViewport3D does all of it with add_gizmo()): put it in the 3D world of the view, set `camera`, give it the mouse events of the view first (handle_input: true when it used one), and listen to `dragged` (the offset from where the drag started, in the world): the editor moves its point, then puts the gizmo on it (or sets `follow`). The math (which arrow is under the mouse, how far along its axis the mouse is) are static, so the tools that work in Godot's own 3D view (EditorNode3DGizmoPlugin) use them too.
 
 ## Variables
 
@@ -73,7 +73,7 @@ The node whose axes are the local ones (the parent of the point: a bone, a mesh)
 
 ### float snap_step = 0.01 {#var-snap-step}
 
-The step of a drag with Ctrl held (metres)
+The step of a drag with Ctrl held (meters)
 
 ### int drag_axis = -1 {#var-drag-axis}
 

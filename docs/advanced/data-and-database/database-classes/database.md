@@ -37,6 +37,8 @@ All the resources extend DatabaseResource. The database also makes the few resou
 | `Array` | [get_all_stat_definitions](#method-get-all-stat-definitions)() *static* |
 | `void` | [reload_cache](#method-reload-cache)( `type: String` ) *static* |
 | `Dictionary` | [get_cache](#method-get-cache)( `type: String` ) *static* |
+| `Array` | [get_read_ids](#method-get-read-ids)( `type: String` ) *static* |
+| `String` | [get_unread_file](#method-get-unread-file)( `type: String, id: int` ) *static* |
 | `bool` | [resource_exists](#method-resource-exists)( `type: String, id: int` ) *static* |
 | `DatabaseResource` | [create_resource](#method-create-resource)( `type: String, res_name: String, type_override: GDScript = null` ) *static* |
 | `bool` | [save_resource](#method-save-resource)( `type: String, res: DatabaseResource` ) *static* |
@@ -160,6 +162,14 @@ The cache of a type: a dictionary id -&gt; resource of everything in its folder.
 
 *No description yet.*
 
+### Array get_read_ids( type: String ) {#method-get-read-ids}
+
+The ids of the records of a type that were read so far (all of them once somebody asked for the whole type)
+
+### String get_unread_file( type: String, id: int ) {#method-get-unread-file}
+
+The file of a record that nobody has read yet ("" when it is read, or there is none): for what reads files ahead
+
 ### bool resource_exists( type: String, id: int ) {#method-resource-exists}
 
 Check if a specific resource ID exists in a category
@@ -174,7 +184,7 @@ Writes a resource to `<folder of the type>/<id>.tres`, sets its resource_path an
 
 ### DatabaseResource get_resource( type: String, id: int ) {#method-get-resource}
 
-The resource of a type with this id, or null. The usual way to follow a reference: `Database.get_resource("effect", child_effect_id)`.
+The resource of a type with this id, or null. The usual way to follow a reference: `Database.get_resource("effect", child_effect_id)`. It reads this one record, not its whole type: prefer it to `get_cache(type).get(id)`
 
 ### String name_of( type: String, id: int ) {#method-name-of}
 

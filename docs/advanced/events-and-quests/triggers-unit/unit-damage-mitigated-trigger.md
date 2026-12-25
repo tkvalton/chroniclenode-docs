@@ -6,7 +6,7 @@
 
 **Inherited by:** [EntityDamageMitigatedTrigger](/advanced/events-and-quests/triggers-entity/entity-damage-mitigated-trigger)
 
-Triggers when the defences of a unit (armour, a block, a dodge) take something off a hit. Whom it is about: `who` (UnitEventTrigger)
+Triggers when the defenses of a unit (armor, a block, a dodge) take something off a hit. Whom it is about: `who` (UnitEventTrigger)
 
 ## Properties
 

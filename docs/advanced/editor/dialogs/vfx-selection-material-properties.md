@@ -85,7 +85,7 @@ The fade of the material: in and out (seconds) and how (fade or dissolve)
 
 ### HBoxContainer eye_row {#var-eye-row}
 
-The eye glow's colour and brightness (an eye glow material only)
+The eye glow's color and brightness (an eye glow material only)
 
 ### ColorPickerButton eye_color_button {#var-eye-color-button}
 
@@ -97,7 +97,7 @@ The eye glow's colour and brightness (an eye glow material only)
 
 ### Button eye_reset_button {#var-eye-reset-button}
 
-Back to the eye material's own colour (shown once a colour is picked)
+Back to the eye material's own color (shown once a color is picked)
 
 ## Method descriptions
 

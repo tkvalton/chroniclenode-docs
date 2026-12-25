@@ -15,6 +15,7 @@ ObjectRegistry - manages all NPCs, Interactables, Trigger areas, and special Enc
 | `Dictionary` | [placed_encounters](#var-placed-encounters) | `{}` |
 | `Dictionary` | [placed_spawners](#var-placed-spawners) | `{}` |
 | `Dictionary` | [placed_local_events](#var-placed-local-events) | `{}` |
+| `Dictionary[int, MovingPlatform]` | [placed_platforms](#var-placed-platforms) | `{}` |
 | `Array[EncounterGroup]` | [dynamic_encounters](#var-dynamic-encounters) | `[]` |
 | `Dictionary` | [placed_interactables](#var-placed-interactables) | `{}` |
 | `Dictionary` | [dynamic_interactables](#var-dynamic-interactables) | `{}` |
@@ -42,7 +43,7 @@ ObjectRegistry - manages all NPCs, Interactables, Trigger areas, and special Enc
 | | |
 |---|---|
 | `void` | [process_lod](#method-process-lod)( `delta: float` ) |
-| `void` | [register_world_objects](#method-register-world-objects)( `entities: Array, interactables: Array, trigger_areas: Array, dropped_items: Array = [], spawners: Array = [], local_events: Array = []` ) |
+| `void` | [register_world_objects](#method-register-world-objects)( `entities: Array, interactables: Array, trigger_areas: Array, dropped_items: Array = [], spawners: Array = [], local_events: Array = [], platforms: Array = []` ) |
 | `void` | [register_entity](#method-register-entity)( `entity: Entity` ) |
 | `void` | [finish_registration](#method-finish-registration)( `entity: Entity` ) |
 | `Entity` | [get_entity](#method-get-entity)( `entity_unique_id: int` ) |
@@ -70,6 +71,8 @@ ObjectRegistry - manages all NPCs, Interactables, Trigger areas, and special Enc
 | `Spawner` | [get_spawner](#method-get-spawner)( `spawner_unique_id: int` ) |
 | `Array[Spawner]` | [get_all_spawners](#method-get-all-spawners)() |
 | `void` | [unregister_spawner](#method-unregister-spawner)( `spawner: Spawner` ) |
+| `void` | [register_platform](#method-register-platform)( `platform: MovingPlatform` ) |
+| `MovingPlatform` | [get_platform](#method-get-platform)( `platform_id: int` ) |
 | `void` | [register_local_event](#method-register-local-event)( `local_event: LocalEvent` ) |
 | `LocalEvent` | [get_local_event](#method-get-local-event)( `local_id: int` ) |
 | `Array[LocalEvent]` | [get_all_local_events](#method-get-all-local-events)() |
@@ -141,6 +144,10 @@ The spawners of the world by the id of their record
 
 The local events of the world (small rules of the place, nodes of its scene) by their local id
 
+### Dictionary[int, MovingPlatform] placed_platforms =  {#var-placed-platforms}
+
+The platforms and lifts of the world, by their number (MovingPlatform.platform_id)
+
 ### Array[EncounterGroup] dynamic_encounters = [] {#var-dynamic-encounters}
 
 Array of dynamic encounters (no unique ID)
@@ -203,7 +210,7 @@ Performance monitoring - tracks count per LOD level
 
 ### bool is_restoring = false {#var-is-restoring}
 
-A world whose objects get a saved state is being made: the behaviour of its NPCs starts when that state is there (WorldContainer sets it, settle_local_events ends it)
+A world whose objects get a saved state is being made: the behavior of its NPCs starts when that state is there (WorldContainer sets it, settle_local_events ends it)
 
 ### Entity current_entity = null {#var-current-entity}
 
@@ -229,9 +236,9 @@ Track active interactions across all NPCs
 
 ### void process_lod( delta: float ) {#method-process-lod}
 
-Thins out the behaviour of what is far from every player (get_detail_places; called every frame by the WorldContainer: a RefCounted has no process of its own)
+Thins out the behavior of what is far from every player (get_detail_places; called every frame by the WorldContainer: a RefCounted has no process of its own)
 
-### void register_world_objects( entities: Array, interactables: Array, trigger_areas: Array, dropped_items: Array = [], spawners: Array = [], local_events: Array = [] ) {#method-register-world-objects}
+### void register_world_objects( entities: Array, interactables: Array, trigger_areas: Array, dropped_items: Array = [], spawners: Array = [], local_events: Array = [], platforms: Array = [] ) {#method-register-world-objects}
 
 Register all world objects at once (called by WorldContainer after world loads) This handles pre-placed objects from the WorldScene containers
 
@@ -241,7 +248,7 @@ Register an entity with the manager (called during world loading)
 
 ### void finish_registration( entity: Entity ) {#method-finish-registration}
 
-What the registration of an entity does once it has its components: its level of detail, its behaviour controller, the combat tracking and the entity_registered signal (the nameplates, the map markers ...). At once for most; for an NPC with a spawn delay when it spawns
+What the registration of an entity does once it has its components: its level of detail, its behavior controller, the combat tracking and the entity_registered signal (the nameplates, the map markers ...). At once for most; for an NPC with a spawn delay when it spawns
 
 ### Entity get_entity( entity_unique_id: int ) {#method-get-entity}
 
@@ -342,6 +349,14 @@ Every spawner of the world.
 ### void unregister_spawner( spawner: Spawner ) {#method-unregister-spawner}
 
 Takes a spawner out of the registry (it stops working).
+
+### void register_platform( platform: MovingPlatform ) {#method-register-platform}
+
+*No description yet.*
+
+### MovingPlatform get_platform( platform_id: int ) {#method-get-platform}
+
+The platform with a number (null when there is none)
 
 ### void register_local_event( local_event: LocalEvent ) {#method-register-local-event}
 

@@ -4,7 +4,7 @@
 
 **Inherits:** [EventAction](/advanced/events-and-quests/bases/event-action) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-Changes how the screen looks: a flash, a red vignette, a blurred grey picture, a tint for a flashback, a push of the field of view. A look has a NAME: set it, and clear it by that name with another action (or give it a time to hold and it goes by itself). An event look is laid over the looks of effects and zones. The player's Screen effects setting (off, reduced, full) decides how much shows. See docs: World &gt; Camera effects.
+Changes how the screen looks: a flash, a red vignette, a blurred gray picture, a tint for a flashback, a push of the field of view. A look has a NAME: set it, and clear it by that name with another action (or give it a time to hold and it goes by itself). An event look is laid over the looks of effects and zones. The player's Screen effects setting (off, reduced, full) decides how much shows. See docs: World &gt; Camera effects.
 
 ## Properties
 
@@ -60,7 +60,7 @@ Seconds the look takes to come, or to go when it is cleared
 
 ### Color tint = Color(1.0, 1.0, 1.0, 0.0) {#prop-tint}
 
-A colour laid over the picture. Its alpha is how strong it is (0 = no tint)
+A color laid over the picture. Its alpha is how strong it is (0 = no tint)
 
 ### float vignette = 0.0 {#prop-vignette}
 
@@ -68,7 +68,7 @@ How dark the corners are
 
 ### Color vignette_color = Color.BLACK {#prop-vignette-color}
 
-The colour of the dark corners
+The color of the dark corners
 
 ### float blur = 0.0 {#prop-blur}
 
@@ -76,11 +76,11 @@ Blur of the whole picture
 
 ### float desaturate = 0.0 {#prop-desaturate}
 
-0 = the colours as they are, 1 = black and white
+0 = the colors as they are, 1 = black and white
 
 ### float aberration = 0.0 {#prop-aberration}
 
-Colour fringes towards the edges
+Color fringes toward the edges
 
 ### float grain = 0.0 {#prop-grain}
 

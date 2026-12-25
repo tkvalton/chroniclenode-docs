@@ -48,7 +48,7 @@ Yaw convention: radians about +Y, Godot's -Z is "forward". Turning right (mouse 
 
 ### float frame_scale( delta: float ) {#method-frame-scale}
 
-How many reference frames (1/60 s) this frame is worth. Multiply a per-frame step by it to make the step frame-rate independent: identical to the old behaviour at 60 FPS.
+How many reference frames (1/60 s) this frame is worth. Multiply a per-frame step by it to make the step frame-rate independent: identical to the old behavior at 60 FPS.
 
 ### float smoothing_weight( per_frame_weight: float, delta: float ) {#method-smoothing-weight}
 

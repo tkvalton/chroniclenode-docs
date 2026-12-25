@@ -8,7 +8,7 @@ A weather of the world: what falls (a particle scene), how the wind blows and wh
 
 ## Description
 
-A world has a default weather (World editor &gt; Weather) and an event changes it with Set Weather. Rain, snow, a sandstorm, a rain of embers and a magic fog are all the same class with other numbers: what makes snow different from sand is the colour of the cover, how much of it lies on the ground and where it sticks. See docs: World &gt; Weather.
+A world has a default weather (World editor &gt; Weather) and an event changes it with Set Weather. Rain, snow, a sandstorm, a rain of embers and a magic fog are all the same class with other numbers: what makes snow different from sand is the color of the cover, how much of it lies on the ground and where it sticks. See docs: World &gt; Weather.
 
 ## Properties
 
@@ -117,7 +117,7 @@ How wet this weather makes the ground in the end (0 dry, 1 soaked). The ground g
 
 ### Color wet_tint = Color(0.6, 0.65, 0.75) {#prop-wet-tint}
 
-The colour a wet ground gets (multiplied with the textures): a blue-grey for rain, a dark red for a rain of blood, a green glow for acid
+The color a wet ground gets (multiplied with the textures): a blue-gray for rain, a dark red for a rain of blood, a green glow for acid
 
 ### float wet_tint_amount = 0.0 {#prop-wet-tint-amount}
 
@@ -127,11 +127,11 @@ How much of the wet tint shows when the ground is soaked (0 = none: the ground o
 
 ### float cover_amount = 0.0 {#prop-cover-amount}
 
-How much of the ground this weather covers in the end (0 none, 1 covered). The cover is snow, sand, ash, mud, moss ... the colour below says which. The ground gets there over time, at the rates of the world
+How much of the ground this weather covers in the end (0 none, 1 covered). The cover is snow, sand, ash, mud, moss ... the color below says which. The ground gets there over time, at the rates of the world
 
 ### Color cover_color = Color(0.92, 0.94, 0.97) {#prop-cover-color}
 
-The colour of the cover (white for snow, tan for sand, grey for ash)
+The color of the cover (white for snow, tan for sand, gray for ash)
 
 ### CoverSticksOn cover_sticks_on = CoverSticksOn.FLAT_GROUND {#prop-cover-sticks-on}
 
@@ -145,7 +145,7 @@ How shiny the cover is (0 a mirror, 1 matte): wet snow and ice are shinier than 
 
 ### float more_clouds = 0.0 {#prop-more-clouds}
 
-More clouds: the clouds of the sky come this far towards a full overcast (0 = the sky as it is, 1 = overcast). The stars and the glow of the sun are hidden by it too. Only for a sky that has clouds of its own (the stylized sky)
+More clouds: the clouds of the sky come this far toward a full overcast (0 = the sky as it is, 1 = overcast). The stars and the glow of the sun are hidden by it too. Only for a sky that has clouds of its own (the stylized sky)
 
 ### float sky_darken = 0.0 {#prop-sky-darken}
 
@@ -153,11 +153,11 @@ How much darker the sky is (0 = as it is, 1 = black): a storm sky
 
 ### float sky_tint_amount = 0.0 {#prop-sky-tint-amount}
 
-How much of the sky colour is replaced by the colour below (a green sky of acid rain, a yellow sky of a sandstorm)
+How much of the sky color is replaced by the color below (a green sky of acid rain, a yellow sky of a sandstorm)
 
 ### Color sky_tint = Color(0.45, 0.47, 0.5) {#prop-sky-tint}
 
-The colour the sky moves towards (when the amount above is more than 0)
+The color the sky moves toward (when the amount above is more than 0)
 
 ### float sun_brightness = 1.0 {#prop-sun-brightness}
 
@@ -179,17 +179,17 @@ Fog that this weather adds, even where the look has none (a mist over a clear va
 
 ### float fog_color_amount = 0.0 {#prop-fog-color-amount}
 
-How much of the colour of the fog is replaced by the colour below
+How much of the color of the fog is replaced by the color below
 
 ### Color fog_color = Color(0.6, 0.62, 0.66) {#prop-fog-color}
 
-The colour the fog moves towards (when the amount above is more than 0)
+The color the fog moves toward (when the amount above is more than 0)
 
 *Screen*
 
 ### Color screen_tint = Color(0.55, 0.6, 0.7, 0.0) {#prop-screen-tint}
 
-The colour laid over the picture; its alpha is how strong (0 = no tint): a grey-blue for a storm, a yellow for a sandstorm
+The color laid over the picture; its alpha is how strong (0 = no tint): a gray-blue for a storm, a yellow for a sandstorm
 
 ### float screen_vignette = 0.0 {#prop-screen-vignette}
 
@@ -197,7 +197,7 @@ How dark the corners of the screen are (0 to 1)
 
 ### Color screen_vignette_color = Color(0.0, 0.0, 0.0, 1.0) {#prop-screen-vignette-color}
 
-The colour of the dark corners
+The color of the dark corners
 
 ### float screen_blur = 0.0 {#prop-screen-blur}
 
@@ -205,11 +205,11 @@ How blurred the whole picture is (0 to 1): a blizzard, a thick fog
 
 ### float screen_desaturate = 0.0 {#prop-screen-desaturate}
 
-How much of the colour goes (0 = as it is, 1 = black and white): a grey day
+How much of the color goes (0 = as it is, 1 = black and white): a gray day
 
 ### float screen_aberration = 0.0 {#prop-screen-aberration}
 
-Colour fringes towards the edges (0 to 1): a magical storm
+Color fringes toward the edges (0 to 1): a magical storm
 
 ### float screen_grain = 0.0 {#prop-screen-grain}
 

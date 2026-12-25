@@ -35,7 +35,7 @@ State: &#123;"placed": the points of the batch&#125;.
 
 ### float min_spacing = 1.5 {#prop-min-spacing}
 
-The least distance between two points of a batch (metres)
+The least distance between two points of a batch (meters)
 
 ### int attempts = 30 {#prop-attempts}
 

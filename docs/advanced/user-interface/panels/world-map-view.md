@@ -4,11 +4,11 @@
 
 **Inherits:** [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
 
-The map itself, for the world map window: the picture of the world with the zones laid over it (the shader world_map.gdshader reads the ZoneMap), the names of the zones, the marker of the party, and the mouse: the zone under the mouse lights up (`zone_hovered`), a click on it (`zone_clicked`) is for the window to open its map. `view_uv` is the part of the map that is shown (the whole of it, or the window of a zone). The map is drawn as a square of the shape of the area it covers, in the middle of this control. Everything it needs is given with `set_map`. Every map is a window on the same coordinates (the world's x and z in metres): a picture is placed by the area of the world it covers (`set_map` for the picture of the world, `set_detail` for the picture of the open region or interior), and `view_world` is the part of the world shown. With `layers` (WorldMapLayers) the mouse follows the layers of the map: a zone with a map of its own is the one meant (and clicked into), a sub-zone shown on this map is lit up.
+The map itself, for the world map window: the picture of the world with the zones laid over it (the shader world_map.gdshader reads the ZoneMap), the names of the zones, the marker of the party, and the mouse: the zone under the mouse lights up (`zone_hovered`), a click on it (`zone_clicked`) is for the window to open its map. `view_uv` is the part of the map that is shown (the whole of it, or the window of a zone). The map is drawn as a square of the shape of the area it covers, in the middle of this control. Everything it needs is given with `set_map`. Every map is a window on the same coordinates (the world's x and z in meters): a picture is placed by the area of the world it covers (`set_map` for the picture of the world, `set_detail` for the picture of the open region or interior), and `view_world` is the part of the world shown. With `layers` (WorldMapLayers) the mouse follows the layers of the map: a zone with a map of its own is the one meant (and clicked into), a sub-zone shown on this map is lit up.
 
 ## Description
 
-**Markers** (M2): the window gives the markers of the open map (`set_markers`); they are drawn at their place with their catalog icon and colour, one icon per thing, markers that crowd together as one group with a count (`group_radius`). The mouse over a marker or group gives its tooltip (and `marker_hovered`); a click on an entrance opens its interior (`entrance_clicked`), a click on a group zooms to it (`group_clicked`), a right click on a marker tracks it or stops (`track_toggled`). A tracked marker off the part of the map shown gets an arrow on the edge pointing at it.
+**Markers** (M2): the window gives the markers of the open map (`set_markers`); they are drawn at their place with their catalog icon and color, one icon per thing, markers that crowd together as one group with a count (`group_radius`). The mouse over a marker or group gives its tooltip (and `marker_hovered`); a click on an entrance opens its interior (`entrance_clicked`), a click on a group zooms to it (`group_clicked`), a right click on a marker tracks it or stops (`track_toggled`). A tracked marker off the part of the map shown gets an arrow on the edge pointing at it.
 
 **Discovery** (M3): with `discovery` (MapDiscovery; null = the running one) a zone not discovered is drawn dark with no name and cannot be clicked into, a zone heard of has a faded name, and the map fog (`refresh_discovery` gives the shader its picture) darkens the ground the party has not walked. Markers are drawn as what the player knows of them (MapMarkerInfo.get_state).
 
@@ -167,11 +167,11 @@ The zones laid over the picture, and the area of the world they (and the picture
 
 ### Texture2D map_texture = null {#var-map-texture}
 
-The picture of the world (null = a flat colour)
+The picture of the world (null = a flat color)
 
 ### Rect2 map_texture_rect = Rect2() {#var-map-texture-rect}
 
-The area of the world (x, z in metres) the picture of the world covers
+The area of the world (x, z in meters) the picture of the world covers
 
 ### Texture2D detail_texture = null {#var-detail-texture}
 
@@ -191,7 +191,7 @@ The part of the map that is shown, from 0 to 1 over the whole map (a square, as 
 
 ### Rect2 view_world {#var-view-world}
 
-The part of the world that is shown (x, z in metres): the same as view_uv, in the world's own coordinates (it stays right when the zone picture changes, from the world to an interior)
+The part of the world that is shown (x, z in meters): the same as view_uv, in the world's own coordinates (it stays right when the zone picture changes, from the world to an interior)
 
 ### int focus_zone = 0 {#var-focus-zone}
 
@@ -231,7 +231,7 @@ The picture of the open region or interior was drawn by hand (its ZoneMapEntry i
 
 ### Texture2D height_texture = null {#var-height-texture}
 
-The heights of the ground for the contour lines of the style (WorldData.map_height_image), the area they cover (x, z) and the metres of their lowest and highest value
+The heights of the ground for the contour lines of the style (WorldData.map_height_image), the area they cover (x, z) and the meters of their lowest and highest value
 
 ### Rect2 height_rect = Rect2() {#var-height-rect}
 
@@ -283,7 +283,7 @@ The marker the search found: drawn with a ring while highlight_time is above 0 (
 
 ### Array[Dictionary] areas = [] {#var-areas}
 
-The areas of objectives drawn under the icons: [&#123;"ground": Vector2 (x, z), "radius": metres, "lit": the followed one&#125;]
+The areas of objectives drawn under the icons: [&#123;"ground": Vector2 (x, z), "radius": meters, "lit": the followed one&#125;]
 
 ### Array[int] objective_zones = [] {#var-objective-zones}
 
@@ -307,7 +307,7 @@ A right click away from the markers asks for a waypoint
 
 ### Color route_color = Color(1.0, 0.85, 0.3, 0.9) {#var-route-color}
 
-The colour of the route and of the areas
+The color of the route and of the areas
 
 ### Color area_color = Color(1.0, 0.82, 0.25, 0.22) {#var-area-color}
 
@@ -315,7 +315,7 @@ The colour of the route and of the areas
 
 ### Color event_color = Color(1.0, 0.45, 0.2) {#var-event-color}
 
-The colour of the rings of the events under way (M6: markers of the kind Events)
+The color of the rings of the events under way (M6: markers of the kind Events)
 
 ### float pulse_time = 0.0 {#var-pulse-time}
 
@@ -339,7 +339,7 @@ The place chosen to travel to (x, z: a ring), or null
 
 ### Color travel_color = Color(0.5, 0.85, 1.0, 0.75) {#var-travel-color}
 
-The colour of the routes of the network
+The color of the routes of the network
 
 ## Method descriptions
 
@@ -349,7 +349,7 @@ Gives the map its zones, its picture and the area it shows. The whole map is sho
 
 ### void set_heights( texture: Texture2D, rect: Rect2, metres: Vector2 ) {#method-set-heights}
 
-Gives the heights of the ground for the contour lines of the style: a picture of them (16 bits over red and green; null = none), the area of the world it covers and the metres of its lowest and highest value (WorldData.map_height_image, map_height_rect, map_height_range)
+Gives the heights of the ground for the contour lines of the style: a picture of them (16 bits over red and green; null = none), the area of the world it covers and the meters of its lowest and highest value (WorldData.map_height_image, map_height_rect, map_height_range)
 
 ### MapStyle get_style() {#method-get-style}
 
@@ -421,7 +421,7 @@ Draws again what the overlays show when it changed (the window calls it after fi
 
 ### Dictionary icon_of( icon_id: StringName ) {#method-icon-of}
 
-The picture and colour of a map icon by its id (&#123;&#125; when there is none): the project's catalog, else the toolkit's own icon
+The picture and color of a map icon by its id (&#123;&#125; when there is none): the project's catalog, else the toolkit's own icon
 
 ### void set_markers( shown: Array, tracked: Array = [] ) {#method-set-markers}
 
@@ -437,7 +437,7 @@ The groups drawn the last time: [&#123;"at": the point in this control, "markers
 
 ### Array[Dictionary] get_arrows() {#method-get-arrows}
 
-The arrows of the tracked markers drawn the last time: [&#123;"marker", "at", "towards"&#125;]
+The arrows of the tracked markers drawn the last time: [&#123;"marker", "at", "toward"&#125;]
 
 ### Dictionary group_at( local_position: Vector2 ) {#method-group-at}
 

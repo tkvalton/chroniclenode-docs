@@ -39,12 +39,12 @@ These fields are at the bottom of the right column, under **Learning and skill**
 
 | | **Points** | **Skill-ups** |
 |---|---|---|
-| A craft gives | Points towards the next level. A recipe's **Skill points per craft** is what it gives | A **chance** to go up one level at once (rolled with the school's **Skill-up chance style**, a [chance style](/basic/types-and-groups/random-styles): none = each craft on its own) |
+| A craft gives | Points toward the next level. A recipe's **Skill points per craft** is what it gives | A **chance** to go up one level at once (rolled with the school's **Skill-up chance style**, a [chance style](/basic/types-and-groups/random-styles): none = each craft on its own) |
 | The cost of a level | The cost formula, or the straight price | None: the level is the skill |
-| What a recipe's range does | Its factor (0 to 1) multiplies the points. Half the range left = half the points (the part of a point that is left is kept for the next craft) | Its factor is the **chance** of the skill-up. At the start of its range a craft is a sure skill-up, at its grey level it never is |
+| What a recipe's range does | Its factor (0 to 1) multiplies the points. Half the range left = half the points (the part of a point that is left is kept for the next craft) | Its factor is the **chance** of the skill-up. At the start of its range a craft is a sure skill-up, at its gray level it never is |
 | At the cap of the tier, or the highest level | Nothing is gained | Nothing is gained |
 
-A recipe's **range** (the level where it stops teaching and a curve in between) is set in the [recipe](/basic/items/craft-recipes#what-a-recipe-teaches). The crafting window can colour a recipe orange, yellow, green or grey by how much it teaches. [Specializations](/basic/shared-systems/skill-tiers-and-specializations#what-a-specialization-of-a-profession-gives) can add to what a craft teaches.
+A recipe's **range** (the level where it stops teaching and a curve in between) is set in the [recipe](/basic/items/craft-recipes#what-a-recipe-teaches). The crafting window can color a recipe orange, yellow, green or gray by how much it teaches. [Specializations](/basic/shared-systems/skill-tiers-and-specializations#what-a-specialization-of-a-profession-gives) can add to what a craft teaches.
 
 ### Tiers and specializations
 

@@ -4,7 +4,7 @@
 
 **Inherits:** [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
 
-The gamepad cursor of the world map window (World map M6): a ring that a stick moves over the map. It does what the mouse does, with the same handlers: select = a left click (into a zone, an entrance, a group; a waypoint is followed; a travel point chosen, and pressed again travelled to), waypoint = a right click (set or take off a waypoint, follow a marker), back = the map above, then the window closes. The other stick moves the map, the triggers zoom, the D-pad goes to the next marker that way, the shoulders change the floor of an interior.
+The gamepad cursor of the world map window (World map M6): a ring that a stick moves over the map. It does what the mouse does, with the same handlers: select = a left click (into a zone, an entrance, a group; a waypoint is followed; a travel point chosen, and pressed again traveled to), waypoint = a right click (set or take off a waypoint, follow a marker), back = the map above, then the window closes. The other stick moves the map, the triggers zoom, the D-pad goes to the next marker that way, the shoulders change the floor of an interior.
 
 ## Description
 

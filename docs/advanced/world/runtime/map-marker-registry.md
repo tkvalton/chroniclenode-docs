@@ -4,12 +4,12 @@
 
 **Inherits:** [Node](https://docs.godotengine.org/en/stable/classes/class_node.html)
 
-The map marker list: every marker of the world that is loaded (MapMarkerInfo), which the mini map and the world map both draw from world positions (the one map space of the world: x and z in metres). The **sources** (MapMarkerSource classes, found by their class) add, change and remove markers from the signals of what they mark; nothing scans the tree every frame.
+The map marker list: every marker of the world that is loaded (MapMarkerInfo), which the mini map and the world map both draw from world positions (the one map space of the world: x and z in meters). The **sources** (MapMarkerSource classes, found by their class) add, change and remove markers from the signals of what they mark; nothing scans the tree every frame.
 
 ## Description
 
 - It is `world_container.map_markers` (and `MapMarkerRegistry.current` while it is in the tree). It starts the sources when a world is loaded and stops them (and empties the list) when it is unloaded.
-- A marker that follows a node takes the node's position `live_interval` times a second (0.1 s, real time) and moves in the grid of cells the mini map asks (`markers_in_rect`); its zone, interior and floor are worked out again round-robin, `zone_budget` markers each update, for those that moved more than `zone_move_threshold` metres.
+- A marker that follows a node takes the node's position `live_interval` times a second (0.1 s, real time) and moves in the grid of cells the mini map asks (`markers_in_rect`); its zone, interior and floor are worked out again round-robin, `zone_budget` markers each update, for those that moved more than `zone_move_threshold` meters.
 - The zone of a place is the zone volumes holding it (highest priority, then the smallest), else the zone painted on the terrain, else the default zone (the rule of ZoneTracker.resolve_at, with the volumes and the terrain kept from the world load); the interior and floor come from the layers of the world (WorldMapLayers, made from the zone volumes and the zones painted on the terrain).
 
 See docs: World &gt; World map &gt; Markers.
@@ -103,7 +103,7 @@ The list was emptied (the world was unloaded) or filled for a new world
 
 ## Constants
 
-- `float` **CELL_SIZE** = `64.0` - The side of a cell of the grid the markers are kept in by place (metres)
+- `float` **CELL_SIZE** = `64.0` - The side of a cell of the grid the markers are kept in by place (meters)
 - `StringName` **SOURCE_BASE** = `&"MapMarkerSource"` - The base class of the sources
 - `Array[StringName]` **SOURCE_ORDER** = `[` - The toolkit's sources first, in this order; the others follow by name
 
@@ -119,7 +119,7 @@ How many moving markers have their zone worked out again at each update
 
 ### float zone_move_threshold = 2.0 {#prop-zone-move-threshold}
 
-A moving marker has its zone worked out again when it moved this far (metres)
+A moving marker has its zone worked out again when it moved this far (meters)
 
 ## Variable descriptions
 
@@ -283,7 +283,7 @@ The picture a marker is drawn with (its own picture, else its catalog icon's)
 
 ### Color color_of_icon( icon_id: StringName, faction_color: Color = Color.WHITE ) {#method-color-of-icon}
 
-The colour of an icon: `faction_color` for an icon tinted by faction, else its tint (white for no icon)
+The color of an icon: `faction_color` for an icon tinted by faction, else its tint (white for no icon)
 
 ### bool shows_on_minimap( marker: MapMarkerInfo ) {#method-shows-on-minimap}
 

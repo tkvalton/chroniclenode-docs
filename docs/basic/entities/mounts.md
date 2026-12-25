@@ -82,7 +82,7 @@ Set **Body Length**, **Body Width** and **Wheelbase** to the size of the model: 
 The model faces **+Z**. Two nodes of the toolkit can go in it:
 
 - [**VehicleWheels**](/advanced/entities/runtime/vehicle-wheels) draws the wheels and springs. It needs **Body**, one node that carries everything, and under it a node in the middle of each wheel, given as **Wheels** in the order front left, front right, back left, back right. What rolls is the first child of each wheel node. Set **Wheel Radius** (from the middle of a wheel to the ground), and **Travel**, **Stiffness** and **Damping** for the springs. The wheels roll, the front ones steer, each follows the ground and the body leans and dips, also when parked. Without this node the whole model is tilted. It is a look only.
-- [**VehicleBody**](/advanced/entities/runtime/vehicle-body) makes the bodywork solid: give it one `CollisionShape3D` with a box as long and as wide as the bodywork, its bottom above the highest kerb the vehicle climbs. People and creatures do not walk through it, also while it is parked. **Stops For People** of the logic is what makes the vehicle stop for them; there is no damage and no push.
+- [**VehicleBody**](/advanced/entities/runtime/vehicle-body) makes the bodywork solid: give it one `CollisionShape3D` with a box as long and as wide as the bodywork, its bottom above the highest curb the vehicle climbs. People and creatures do not walk through it, also while it is parked. **Stops For People** of the logic is what makes the vehicle stop for them; there is no damage and no push.
 
 Put the seat markers under the body node, so riders lean with it.
 

@@ -97,7 +97,7 @@ The mount the party leader rides on the ride (a Mount id; 0 = none: the party gl
 
 ### float ride_speed = 20.0 {#prop-ride-speed}
 
-How fast the ride goes (metres a second, in the rider's own time)
+How fast the ride goes (meters a second, in the rider's own time)
 
 ### Array[Condition] conditions = [] {#prop-conditions}
 

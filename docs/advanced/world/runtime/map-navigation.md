@@ -8,10 +8,10 @@ Where the player is going (World map M4): the one followed target (super-trackin
 
 ## Description
 
-- **The target** is an objective of a quest (its markers from ObjectiveMarkerSource: the nearest one is followed), a waypoint, or any marker of the list (a right click on the world map). Picked from the quest tracker, the quest log, the world map or an event (MapTrackingAction). Following an objective tracks its quest. The marker followed now (`get_target_marker`) is `tracked` in the registry, so the maps draw it emphasised and an arrow on their edge when it is off them; quest markers are never hidden by the map fog.
+- **The target** is an objective of a quest (its markers from ObjectiveMarkerSource: the nearest one is followed), a waypoint, or any marker of the list (a right click on the world map). Picked from the quest tracker, the quest log, the world map or an event (MapTrackingAction). Following an objective tracks its quest. The marker followed now (`get_target_marker`) is `tracked` in the registry, so the maps draw it emphasized and an arrow on their edge when it is off them; quest markers are never hidden by the map fog.
 - **Auto**: a quest that is given is followed when nothing is (Gameplay Config &gt; Auto super track); when the followed objective is done the next open one of its quest is, then its hand-in.
 - **Waypoints**: places the player puts on the maps (a right click on the world map or the mini map), at most Waypoint limit (a new one replaces the oldest), taken off when reached (an option). Each is of a world: only the waypoints of the world that runs are drawn.
-- **The route**: a walkable path (MapRoute, NavigationServer3D) to the followed marker, worked out at most every Route interval real seconds and only when the player or the target moved Route move threshold metres, or the target changed: never every frame. No path: a straight line or nothing (Route no path). A target in another world has no route.
+- **The route**: a walkable path (MapRoute, NavigationServer3D) to the followed marker, worked out at most every Route interval real seconds and only when the player or the target moved Route move threshold meters, or the target changed: never every frame. No path: a straight line or nothing (Route no path). A target in another world has no route.
 - **The beam**: a Loop effect of the VFX library at the target (Tracked beam vfx; none by default), hidden near it.
 - **Revealing**: with map discovery on, a quest that is given shows its zones and markers (Quest.map_reveal_*) and the places of the objectives that say Reveal (QuestMapLocator.reveal_quest).
 
@@ -220,7 +220,7 @@ The world the target is in when it is not the one that runs (0 = here, or nowher
 
 ### float get_target_distance( from: Variant = null ) {#method-get-target-distance}
 
-The distance to the target (metres): along the walkable route when there is one and the place is on it (within twice Route move threshold), else straight; -1 when the target has no place here
+The distance to the target (meters): along the walkable route when there is one and the place is on it (within twice Route move threshold), else straight; -1 when the target has no place here
 
 ### int add_waypoint( at: Vector3, label: String = "", world_id: int = 0, track: bool = true ) {#method-add-waypoint}
 
@@ -244,7 +244,7 @@ A waypoint by its id (&#123;&#125; when there is none)
 
 ### int waypoint_near( ground: Vector2, radius: float ) {#method-waypoint-near}
 
-The waypoint of the world that runs nearest a place of the ground, within `radius` metres (0 = none): a right click near it takes it off
+The waypoint of the world that runs nearest a place of the ground, within `radius` meters (0 = none): a right click near it takes it off
 
 ### void tick() {#method-tick}
 

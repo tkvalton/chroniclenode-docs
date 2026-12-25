@@ -47,7 +47,7 @@ The **cast bar** over the action bar shows what the player casts or channels, an
 
 The bar flashes **red** and goes when a cast is cut off: stopped by the caster, interrupted, stopped by a stun or silence, or the target out of sight. It just goes when the cast finished, was replaced by another ability, or the caster died.
 
-The player turns it off with *Game Settings > UI > Action Bar*; its colour is one of the [Accessibility](/basic/game-settings/settings#ui) colours.
+The player turns it off with *Game Settings > UI > Action Bar*; its color is one of the [Accessibility](/basic/game-settings/settings#ui) colors.
 
 **Of others:**
 
@@ -56,7 +56,7 @@ The player turns it off with *Game Settings > UI > Action Bar*; its colour is on
 | A frame of the target, such as the [boss frame](/basic/types-and-groups/entity-tags#a-unit-frame-for-a-tag) | The ability's name and the seconds left, also for a cast that already runs when you target it |
 | A [nameplate](/basic/user-interface/nameplates) | A thin bar, with the ability's name and the seconds left under it |
 
-On these, the colour says whether the cast can be interrupted: the **interruptible** or **uninterruptible** cast bar colour of the Accessibility settings. A cast with an interrupt shield is yellow (1), orange (2) or red (3 or more).
+On these, the color says whether the cast can be interrupted: the **interruptible** or **uninterruptible** cast bar color of the Accessibility settings. A cast with an interrupt shield is yellow (1), orange (2) or red (3 or more).
 
 ## Rows
 
@@ -75,7 +75,7 @@ Each slot is a scene with an `ActionBarButton` script. Its parts, by unique name
 | `AlertEffect` | A flash when a proc or a ready alert happens |
 | `ChargeCountLabel` | The charges of a charge ability, the uses left of an item, or the quantity of a stack |
 
-A slot whose item has run out (the last potion used up, sold, dropped or handed over) keeps the picture greyed out with a red `0`, and fills by itself when that character can use one again. This is for items that stack or are used up; a worn or generated item leaves an empty slot.
+A slot whose item has run out (the last potion used up, sold, dropped or handed over) keeps the picture grayed out with a red `0`, and fills by itself when that character can use one again. This is for items that stack or are used up; a worn or generated item leaves an empty slot.
 
 **What the player does with a slot**: left-click uses it; right-click uses an item (a potion) directly; **press and hold** (a fifth of a second) picks up what is on it to move it, when the slot can be changed. Dropping on a slot puts the ability or item there; dropping it off the bar takes it off. A slot that is **locked** (by the project, the class plan or an effect) cannot be picked up or filled, and the player gets a message that says so.
 

@@ -57,7 +57,7 @@ Gold
 
 ### Color brackets_inactive_color = Color(0.5, 0.5, 0.5) {#prop-brackets-inactive-color}
 
-Grey
+Gray
 
 ### Color active_colour_highlight = Color(0.4, 0.6, 0.7) {#prop-active-colour-highlight}
 

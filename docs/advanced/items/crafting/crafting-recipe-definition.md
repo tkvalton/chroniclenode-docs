@@ -41,7 +41,7 @@ Definition for a crafting recipe that can be executed multiple times Uses ItemDe
 
 ### enum SkillBand {#enum-skillband}
 
-The colour band of the recipe for a crafter of this skill level, for the interface: NONE for a recipe with no range, else ORANGE (teaches well), YELLOW, GREEN (teaches little), GREY (teaches nothing)
+The color band of the recipe for a crafter of this skill level, for the interface: NONE for a recipe with no range, else ORANGE (teaches well), YELLOW, GREEN (teaches little), GREY (teaches nothing)
 
 - **NONE** = `0`
 - **ORANGE** = `1`
@@ -85,11 +85,11 @@ Skill points awarded when this recipe is successfully crafted
 
 ### int skill_up_until = 0 {#prop-skill-up-until}
 
-The level at which the recipe stops teaching anything (the "grey" level): from there a craft gives no skill. 0 = it never stops, as before
+The level at which the recipe stops teaching anything (the "gray" level): from there a craft gives no skill. 0 = it never stops, as before
 
 ### CalculationFormula skill_up_curve {#prop-skill-up-curve}
 
-How much the recipe teaches inside its range: a formula that gets the position in the range (0 at the level the recipe needs, 1 at the level where it stops teaching) and gives a factor from 0 to 1. Empty = 1 at the start, falling in a straight line to 0 at the end. A step curve makes the coloured bands
+How much the recipe teaches inside its range: a formula that gets the position in the range (0 at the level the recipe needs, 1 at the level where it stops teaching) and gives a factor from 0 to 1. Empty = 1 at the start, falling in a straight line to 0 at the end. A step curve makes the colored bands
 
 ### Array[Requirement] requirements = [] {#prop-requirements}
 

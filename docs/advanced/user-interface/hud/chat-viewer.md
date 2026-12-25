@@ -69,7 +69,7 @@ Does this viewer show a channel? By default the channels in its list. A viewer c
 
 ### Color get_channel_color( channel_id: String ) {#method-get-channel-color}
 
-The colour of a channel (white when there is no such channel)
+The color of a channel (white when there is no such channel)
 
 ### String get_channel_name( channel_id: String ) {#method-get-channel-name}
 

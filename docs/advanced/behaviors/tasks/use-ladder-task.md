@@ -76,7 +76,7 @@ On: it walks to the ladder first
 
 ### float interaction_distance = 3.0 {#prop-interaction-distance}
 
-How near it must be, in metres. The ladder's own distance counts when that is shorter
+How near it must be, in meters. The ladder's own distance counts when that is shorter
 
 *Behavior*
 

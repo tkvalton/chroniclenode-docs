@@ -9,9 +9,9 @@ Fast travel (World map M5): free travel to the places the player knows and a tra
 ## Description
 
 - **Travel points** (TravelPoint nodes): the points of the world that runs are its nodes; the points of the other worlds are what their scenes wrote into WorldData.travel_points. What the player knows of a point is MapDiscovery's (its Marker Id, like a placed marker; with map discovery off every point is known).
-- **Free travel**: to any known point that takes free travel (and, as an option, to a discovered zone of this world), from anywhere or only from a travel point; a cost in a currency (flat or by the kilometre), a wait before the next free trip, the point's conditions.
+- **Free travel**: to any known point that takes free travel (and, as an option, to a discovered zone of this world), from anywhere or only from a travel point; a cost in a currency (flat or by the kilometer), a wait before the next free trip, the point's conditions.
 - **The network**: routes between points (WorldData.travel_routes, the Worlds editor &gt; Travel), one way or both, each with a cost, a travel time, the way it becomes known (always, with both points, or by an event: unlocked routes are kept by MapDiscovery as "route:&lt;id&gt;") and an optional ride along a path. The party travels only from a point it stands at, over one route or several (TravelNetwork picks the fastest, the cheapest or the one with the fewest stops).
-- **Both**: not in combat, from indoors or mounted (options; mounted: the party gets off), not while dead or travelling. A trip in this world fades the screen (real time), moves the party there (WorldContainer.position_party_at_spawn), sets the camera behind the leader again and moves the game clock on by its travel time (an option); a trip to another world goes through the world change (TransitionManager). The route of the map (MapNavigation) is worked out again, a destination the player followed is let go, and "Travelled to &lt;name&gt;" goes to the chat.
+- **Both**: not in combat, from indoors or mounted (options; mounted: the party gets off), not while dead or traveling. A trip in this world fades the screen (real time), moves the party there (WorldContainer.position_party_at_spawn), sets the camera behind the leader again and moves the game clock on by its travel time (an option); a trip to another world goes through the world change (TransitionManager). The route of the map (MapNavigation) is worked out again, a destination the player followed is let go, and "Traveled to &lt;name&gt;" goes to the chat.
 
 A destination is a Dictionary: &#123;"mode": Mode, "kind": &amp;"point" or &amp;"zone", "world", "id" (the point id), "zone", "label", "position", "facing", "costs": &#123;currency id: amount&#125;, "minutes", "legs" (network), "key"&#125;. See docs: World &gt; World map &gt; Fast travel.
 
@@ -27,7 +27,7 @@ A destination is a Dictionary: &#123;"mode": Mode, "kind": &amp;"point" or &amp;
 | `MapDiscovery` | [discovery](#var-discovery) | `null` |
 | `MapNavigation` | [navigation](#var-navigation) | `null` |
 | `Array[WorldData]` | [worlds](#var-worlds) | `[]` |
-| `Node3D` | [traveller](#var-traveller) | `null` |
+| `Node3D` | [traveler](#var-traveller) | `null` |
 | `Callable` | [mover](#var-mover) | `Callable()` |
 | `int` | [trips](#var-trips) | `0` |
 | `Dictionary` | [last_destination](#var-last-destination) | `{}` |
@@ -150,7 +150,7 @@ Where the player is going (the route is worked out again after a trip)
 
 The worlds it knows (empty = every world of the database); a check gives its own
 
-### Node3D traveller = null {#var-traveller}
+### Node3D traveler = null {#var-traveller}
 
 Who travels when there is no party (a check); the party leader otherwise
 
@@ -310,7 +310,7 @@ A destination by its key ("&lt;world&gt;:&lt;point&gt;" or "zone:&lt;id&gt;") am
 
 ### String start_blocker( mode: int = Mode.FREE ) {#method-start-blocker}
 
-Why the party cannot start a trip now (empty = it can): travelling, dead, in combat, indoors, mounted (an option), the wait of free travel (`mode` FREE)
+Why the party cannot start a trip now (empty = it can): traveling, dead, in combat, indoors, mounted (an option), the wait of free travel (`mode` FREE)
 
 ### String blocker_of( destination: Dictionary ) {#method-blocker-of}
 
@@ -338,7 +338,7 @@ Starts the wait of free travel again (seconds; -1 = the project's)
 
 ### Node3D get_traveller() {#method-get-traveller}
 
-The party leader (or the check's traveller)
+The party leader (or the check's traveler)
 
 ### bool travel( destination: Dictionary, check: bool = true, pay: bool = true ) {#method-travel}
 

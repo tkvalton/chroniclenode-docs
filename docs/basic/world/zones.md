@@ -1,6 +1,6 @@
 # Zones
 
-A **zone** is a **named place of the map**: *Elderwood*, *The Sunken Caves*, *Port Haven*. The player does not think in scenes, they think in places. A zone gives a place a name, a colour and a banner that shows when the party walks in, and the game can ask which zone the party is in: an [event](/basic/events-and-quests/events) can fire when the party enters it, a [quest](/basic/events-and-quests/quests) can say *Reach Elderwood*, and any text can say *You are in `<zone>`*.
+A **zone** is a **named place of the map**: *Elderwood*, *The Sunken Caves*, *Port Haven*. The player does not think in scenes, they think in places. A zone gives a place a name, a color and a banner that shows when the party walks in, and the game can ask which zone the party is in: an [event](/basic/events-and-quests/events) can fire when the party enters it, a [quest](/basic/events-and-quests/quests) can say *Reach Elderwood*, and any text can say *You are in `<zone>`*.
 
 A zone can have a **parent**: *The Old Mill* is a **sub-zone** of *Elderwood*. A party in the Old Mill is also in Elderwood.
 
@@ -16,7 +16,7 @@ Zones belong to a **world**. Open the **Worlds** editor (Database > World > Worl
 |---|---|---|
 | **Name** | The name on the banner and in texts (`<zone>`) | New zone |
 | **Description** | Free text for you (and your own map or journal) | empty |
-| **Color** | The colour of the zone on the terrain editor's overlay, in the zone bar and on the shape of a zone volume | green |
+| **Color** | The color of the zone on the terrain editor's overlay, in the zone bar and on the shape of a zone volume | green |
 | **Part of** | The parent zone. The button shows the zone; click it to open the **zone window** (see below) with the other zones. A zone cannot be part of its own part | none (a zone of its own) |
 | **Map** | Whether the zone has a map of its own on the [world map](/basic/world/world-map#layers-world-region-interior): **Auto** (a zone with no parent and every interior have one, a sub-zone is shown on its parent's map), **Own map** (a click on it goes in: a big city), **On parent's map** (a room, a small cave) | Auto |
 | **Banner** | Show the name when the party enters | on |
@@ -28,11 +28,11 @@ Zones belong to a **world**. Open the **Worlds** editor (Database > World > Worl
 | **Rain reaches**, **Snow reaches** | How much of the rain and the snow reach the ground in the zone (a cave: `0`, a mountain top: more snow). See [Ground weather](/basic/world/ground-weather) | `1` |
 | **Sky**, **Environment** | The [sky and environment](/basic/world/world-configs) the party sees in the zone. The first choice, **Same as the zone above, or the world**, gives it none of its own | the first choice |
 | **Look blends** | Seconds the look takes to come when the party walks in (and to go when it walks out into a place with no look of its own) | `3` |
-| **Screen tint**, **Dark corners**, **Grey**, **Film grain** | The screen of the zone: a tint over the picture (its alpha is how strong), dark corners, grey and grain, as a layer of the [camera look](/basic/world/camera-effects) that blends in and out with the look. A zone with none takes the screen of the zone above | none |
+| **Screen tint**, **Dark corners**, **Gray**, **Film grain** | The screen of the zone: a tint over the picture (its alpha is how strong), dark corners, gray and grain, as a layer of the [camera look](/basic/world/camera-effects) that blends in and out with the look. A zone with none takes the screen of the zone above | none |
 | **Music**, **Combat music**, **Ambient sound** | What the zone plays: each a [sound source](/basic/audio/music-albums#a-sound-source), **None** (the zone above, then the world), a **Track** of the [audio library](/basic/audio/sound-library) chosen in the track window with its loop, pause, volume and fade, or an **Album** ([Music Albums](/basic/audio/music-albums); Combat music takes a combat album; ambient sound is a track only). An [encounter](/basic/world/encounters#combat-music) can have its own combat music, which wins over the zone's. Empty = the zone above, then the world. See [Music and ambient sound](#music-and-ambient-sound) | none, 0 dB |
 | **Replaces an event's look** | See [A look for each zone](#a-look-for-each-zone) | off |
 
-Above the list, **Default zone** is the zone of the whole map (see below). Like **Part of**, it is a button that opens the **zone window**: a search box and the zones of the world as a tree (a sub-zone under its zone, each with its colour); type to find a zone, double-click one (or select it and press **Choose**). **None** is the first choice. The name and the banner line are translated when you [localize](/basic/game-settings/localization) your game.
+Above the list, **Default zone** is the zone of the whole map (see below). Like **Part of**, it is a button that opens the **zone window**: a search box and the zones of the world as a tree (a sub-zone under its zone, each with its color); type to find a zone, double-click one (or select it and press **Choose**). **None** is the first choice. The name and the banner line are translated when you [localize](/basic/game-settings/localization) your game.
 
 ## Music and ambient sound
 
@@ -49,7 +49,7 @@ There are three ways to say *where*, and they work together. For any place, the 
 
 ### Painting zones on the terrain
 
-In the 3D viewport, turn on the **Terrain** tool. The zone tools are the last group of its toolbar. Choosing one opens the **zone bar** under the viewport with the zones **of the world of the open scene** as coloured squares (a sub-zone shows an arrow before its name); click one to paint with it, or type in the filter. **Refresh** looks again for zones you made since in the Worlds editor.
+In the 3D viewport, turn on the **Terrain** tool. The zone tools are the last group of its toolbar. Choosing one opens the **zone bar** under the viewport with the zones **of the world of the open scene** as colored squares (a sub-zone shows an arrow before its name); click one to paint with it, or type in the filter. **Refresh** looks again for zones you made since in the Worlds editor.
 
 | Tool | What it does |
 |---|---|
@@ -59,7 +59,7 @@ In the 3D viewport, turn on the **Terrain** tool. The zone tools are the last gr
 
 **Ctrl** held when the stroke starts does the opposite (Paint erases, Erase paints). One stroke is one **Undo**. Painting only works on tiles that exist.
 
-The **Zones** button of the view bar (a cube) shows the zones on the ground, each in its colour, with a white line where one zone meets another. Choosing a zone tool turns it on. The zones are saved with the tile like the rest of the terrain.
+The **Zones** button of the view bar (a cube) shows the zones on the ground, each in its color, with a white line where one zone meets another. Choosing a zone tool turns it on. The zones are saved with the tile like the rest of the terrain.
 
 ::: tip Lay it out big first
 Fill the continent with 256 m or 64 m squares, then paint the borders that need to be exact with the round brush at 4 m cells.
@@ -73,7 +73,7 @@ For a cave **under** a hill, a building, a tower with its own floors or a floati
 
 | Field | What it does |
 |---|---|
-| **Zone Id** | The zone the party is in while inside. Pick it from the list of zones (the shape is drawn in the zone's colour in the editor) |
+| **Zone Id** | The zone the party is in while inside. Pick it from the list of zones (the shape is drawn in the zone's color in the editor) |
 | **Zone Priority** | Where volumes overlap, the highest wins. A volume always wins over the painted zone and the default zone |
 
 A volume needs no physics and costs nothing while the party is far away.
@@ -87,7 +87,7 @@ In the **Zones** section of the world, choose the **Default zone**: the zone of 
 A zone can have a **sky** and an **environment** of its own: a swamp with a green fog and a dim sun, a cave with no sun at all, a forest where the light comes down in pale shafts. The party that walks in sees the look **blend in** over the seconds you set, and blend out when it leaves.
 
 - **A zone with none of its own** takes the look of the zone it is a part of (the Old Mill takes Elderwood's), and then the look of the **world**. The sky and the environment are looked for one by one: a cave can have its own environment and keep the sky of the world.
-- **The screen too.** A zone can tint the picture, darken the corners, grey it or add grain (the fields above): a damp green haze in a swamp, a grey wash in a ruin. It is laid under the screen looks of effects and events and fades with the look.
+- **The screen too.** A zone can tint the picture, darken the corners, gray it or add grain (the fields above): a damp green haze in a swamp, a gray wash in a ruin. It is laid under the screen looks of effects and events and fades with the look.
 - **The sun's path is the world's**, always (one sun per world). How the sun *looks* is part of the environment, so a zone can dim it, warm it or [switch it off](/basic/world/world-configs#environment) (an inside).
 - **An event look is king.** An event that sets a sky or an environment (the [Set Sky Config and Set Environment Config](/basic/events-and-quests/event-actions) actions) wins over the zones: the party can walk from zone to zone and the look the event made stays. Tick **Replaces an event's look** on a zone and walking into it ends the event look of that kind and shows the zone's. A new world ends event looks too.
 - **A world that has just been loaded** shows the zone the party stands in at once (no blend from the world's look).
@@ -108,7 +108,7 @@ The weather changes when the party walks into the zone, as a fade over the fade 
 
 ## Flying in a zone
 
-A zone has its own **Flying up to**: *Same as the zone above, or the world* (default), *No ceiling*, *Metres above the ground* or *A height of the world*. To forbid flying in a place, put a movement volume with the [No-fly zone preset](/basic/world/movement-volumes#where-nobody-may-fly) there.
+A zone has its own **Flying up to**: *Same as the zone above, or the world* (default), *No ceiling*, *Meters above the ground* or *A height of the world*. To forbid flying in a place, put a movement volume with the [No-fly zone preset](/basic/world/movement-volumes#where-nobody-may-fly) there.
 
 ## What the party sees and what the game can ask
 

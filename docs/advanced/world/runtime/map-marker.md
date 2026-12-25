@@ -68,11 +68,11 @@ More lines for the tooltip
 
 ### bool use_icon_tint = true {#prop-use-icon-tint}
 
-Use the colour of the icon (UI settings &gt; Map icons); off: the tint below
+Use the color of the icon (UI settings &gt; Map icons); off: the tint below
 
 ### Color tint = Color.WHITE {#prop-tint}
 
-The colour laid on the icon when Use Icon Tint is off
+The color laid on the icon when Use Icon Tint is off
 
 ### int priority = -1 {#prop-priority}
 
@@ -94,11 +94,11 @@ The layers of the world map that draw it
 
 ### float min_view = 0.0 {#prop-min-view}
 
-Drawn only when the map shows at least this much of the world (metres across; 0 = any): a city icon for the zoomed-out maps
+Drawn only when the map shows at least this much of the world (meters across; 0 = any): a city icon for the zoomed-out maps
 
 ### float max_view = 0.0 {#prop-max-view}
 
-Drawn only when the map shows at most this much of the world (metres across; 0 = any): a small thing for the zoomed-in maps
+Drawn only when the map shows at most this much of the world (meters across; 0 = any): a small thing for the zoomed-in maps
 
 ### bool on_minimap = true {#prop-on-minimap}
 
@@ -112,7 +112,7 @@ On the world map
 
 ### MapMarkerInfo.State state = MapMarkerInfo.State.DISCOVERED {#prop-state}
 
-How it is drawn: Hidden is not drawn, Heard of is faded, Cleared is greyed. With map discovery on (Gameplay Config &gt; Map Discovery) the player must also know it: see Discovery below
+How it is drawn: Hidden is not drawn, Heard of is faded, Cleared is grayed. With map discovery on (Gameplay Config &gt; Map Discovery) the player must also know it: see Discovery below
 
 ### bool tracked = false {#prop-tracked}
 
@@ -134,7 +134,7 @@ How it is drawn until the player knows it: Hidden (not drawn) or Heard of (faded
 
 ### float found_radius = -1.0 {#prop-found-radius}
 
-The party within this many metres finds it (-1 = the project's default; 0 = not by walking)
+The party within this many meters finds it (-1 = the project's default; 0 = not by walking)
 
 ### int discovery_xp = -1 {#prop-discovery-xp}
 

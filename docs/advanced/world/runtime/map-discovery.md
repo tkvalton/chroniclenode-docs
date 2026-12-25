@@ -238,7 +238,7 @@ Shows a zone on the map: the zone and its sub-zones become `state` (Heard of or 
 
 ### bool reveal_circle( centre: Vector2, radius: float, state: int = HEARD_OF, with_fog: bool = true, with_markers: bool = true ) {#method-reveal-circle}
 
-Shows a circle of the world (x, z, radius in metres): the fog there is cleared (with `with_fog`), the markers in it become `state`. True when anything changed
+Shows a circle of the world (x, z, radius in meters): the fog there is cleared (with `with_fog`), the markers in it become `state`. True when anything changed
 
 ### int clear_zone_fog( zone_id: int, with_sub_zones: bool = true ) {#method-clear-zone-fog}
 

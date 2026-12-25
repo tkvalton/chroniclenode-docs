@@ -29,7 +29,7 @@ Right-click **Objectives** in the tree and **Add Objective**. An objective is a 
 An objective has a **number** (#1, #2 ... shown in the objectives list). Conversations and the *Complete Quest Objective* and *Fail Quest Objective* actions use the number, so an objective that nothing in the world can measure ("the king decides you are worthy") can be completed by an event or a conversation response.
 
 ::: tip Objective numbers never change
-The number of an objective is given when the objective is made and **never changes**: moving, duplicating or deleting other objectives does not renumber it, and a number that was deleted is not given again. Events, conversations and **saved games** find an objective by its number, so you can reorganise a quest after release and saved games in the middle of it stay right. (A quest made before this was numbered by place, once, when it is opened in the editor.)
+The number of an objective is given when the objective is made and **never changes**: moving, duplicating or deleting other objectives does not renumber it, and a number that was deleted is not given again. Events, conversations and **saved games** find an objective by its number, so you can reorganize a quest after release and saved games in the middle of it stay right. (A quest made before this was numbered by place, once, when it is opened in the editor.)
 :::
 
 **Talking to someone as an objective.** The *NPC Interaction* trigger is done when the player interacts with that NPC (any interaction). To ask for a particular moment of a conversation ("hear the blacksmith's story"), use the *Conversation Chat* trigger: it is done when the player is shown the chat you name in the conversation you name. Leave the chat empty to count any chat of the conversation.
@@ -150,7 +150,7 @@ Giving up is **not** a failure. The quest goes back to the start (no progress, a
 
 ## Quest levels
 
-The **Quest level** is only information. The interface can colour the quest by how hard it is for the player: *trivial*, *easy*, *normal*, *hard* or *deadly*, using the gaps set in the Gameplay Config: a quest 5 or more levels under the player is trivial, 2 or more is easy, 3 or more levels over the player is hard, 6 or more is deadly. **Show quest levels** turns the text off.
+The **Quest level** is only information. The interface can color the quest by how hard it is for the player: *trivial*, *easy*, *normal*, *hard* or *deadly*, using the gaps set in the Gameplay Config: a quest 5 or more levels under the player is trivial, 2 or more is easy, 3 or more levels over the player is hard, 6 or more is deadly. **Show quest levels** turns the text off.
 
 ## Words in the texts
 

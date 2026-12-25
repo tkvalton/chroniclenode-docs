@@ -4,7 +4,7 @@
 
 **Inherits:** [VBoxContainer](https://docs.godotengine.org/en/stable/classes/class_vboxcontainer.html)
 
-The Chat page of the Game Settings: the channels of the message manager (name, colour, text of a line, flags) and how much it remembers. Everything is saved when it changes, in `chat_config.tres`. The channels of the toolkit can be changed but not removed or renamed (their ids); a game adds channels of its own.
+The Chat page of the Game Settings: the channels of the message manager (name, color, text of a line, flags) and how much it remembers. Everything is saved when it changes, in `chat_config.tres`. The channels of the toolkit can be changed but not removed or renamed (their ids); a game adds channels of its own.
 
 ## Signals
 

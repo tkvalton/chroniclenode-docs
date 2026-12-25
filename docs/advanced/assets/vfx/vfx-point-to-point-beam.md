@@ -84,7 +84,7 @@ Beam animation state
 
 ### float beam_width = 1.0 {#prop-beam-width}
 
-The width of the beam as it was made (the width of the Beam mesh, in metres; its layers are parts of it).
+The width of the beam as it was made (the width of the Beam mesh, in meters; its layers are parts of it).
 
 ### int beam_segments = 10 {#prop-beam-segments}
 
@@ -208,7 +208,7 @@ Update beam geometry (enhanced for animation integration)
 
 ### void lay_out( rotation_node: Node3D, length: float, width: float, base_width: float ) {#method-lay-out}
 
-Lays out the layers of a beam `length` metres long in its BeamRotation node (the start at +Z, the end at -Z): every layer tube ("beam_layer") as long as the beam, BeamStart and BeamEnd at the two ends, the particle layers along it, the links, cords and spirals. `width` the width now, `base_width` the width as made. The Beam mesh itself is set by _set_beam_length. Used by update_beam and the preview
+Lays out the layers of a beam `length` meters long in its BeamRotation node (the start at +Z, the end at -Z): every layer tube ("beam_layer") as long as the beam, BeamStart and BeamEnd at the two ends, the particle layers along it, the links, cords and spirals. `width` the width now, `base_width` the width as made. The Beam mesh itself is set by _set_beam_length. Used by update_beam and the preview
 
 ### bool are_targets_valid() {#method-are-targets-valid}
 

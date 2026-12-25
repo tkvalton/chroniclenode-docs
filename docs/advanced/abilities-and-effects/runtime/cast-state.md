@@ -101,7 +101,7 @@ Seconds it takes at the caster's normal speed (their cast speed is counted in; a
 
 ### Vector3 aim = Vector3.ZERO {#var-aim}
 
-The way the caster aimed it (flat, one metre long); ZERO when it was not aimed
+The way the caster aimed it (flat, one meter long); ZERO when it was not aimed
 
 ### Variant target {#var-target}
 

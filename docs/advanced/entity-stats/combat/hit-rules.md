@@ -105,5 +105,5 @@ Does this effect instance take part in a hit roll? Only effects an ability appli
 
 ### Outcome outcome_for( effect_instance: EffectInstance ) {#method-outcome-for}
 
-The outcome of the roll of this use against this target: rolled the first time it is asked, the same afterwards. Announces a miss when it is rolled
+The outcome of the roll of this use against this target: rolled the first time it is asked, the same afterward. Announces a miss when it is rolled
 

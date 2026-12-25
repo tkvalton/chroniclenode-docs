@@ -43,5 +43,5 @@ The overlays of the world (null when there are none)
 
 ### MapMarkerInfo make_event_marker( key: StringName, label: String, at: Vector3, radius: float, icon: StringName ) {#method-make-event-marker}
 
-The marker of an event: the kind Events, its name, place, ring (`data["radius"]`, metres) and icon (empty = the icon of events) in the icon's colour
+The marker of an event: the kind Events, its name, place, ring (`data["radius"]`, meters) and icon (empty = the icon of events) in the icon's color
 

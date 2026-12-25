@@ -34,10 +34,10 @@ What is worked out and written when the pictures of a world's map are made (the 
 
 - `String` **FOLDER** = `"res://src/data/worlds/maps/"` - The folder the pictures of every world go in: one folder for each world (by its id), next to the other data of the worlds
 - `float` **MARGIN** = `1.25` - How much room is left round a zone in its picture (1.25 = a quarter more than its box)
-- `float` **MIN_SIDE** = `64.0` - The smallest side of a zone picture (metres): a house is not a blur
+- `float` **MIN_SIDE** = `64.0` - The smallest side of a zone picture (meters): a house is not a blur
 - `float` **GRID** = `4.0` - The grid a picture's corner sits on (the cell of the zones)
-- `float` **OUTDOOR_DEPTH** = `2000.0` - How deep (metres) the camera sees for a zone seen from above the whole world
-- `float` **SHEET_LINE** = `100.0` - A line of the reference sheet every this many metres, and a stronger one every this many
+- `float` **OUTDOOR_DEPTH** = `2000.0` - How deep (meters) the camera sees for a zone seen from above the whole world
+- `float` **SHEET_LINE** = `100.0` - A line of the reference sheet every this many meters, and a stronger one every this many
 - `float` **SHEET_STRONG_LINE** = `500.0`
 - `String` **WORLD_FILE** = `"world.png"` - The picture of the world (Generate Map Preview, or the minimap tiles put together)
 - `String` **REFERENCE_FILE** = `"world_reference.png"` - The reference sheet and the text of its numbers
@@ -57,15 +57,15 @@ The file of one minimap tile ("minimap_2_0.png": the third column, the first row
 
 ### Rect2 minimap_tile_rect( map_rect: Rect2, divisions: int, column: int, row: int ) {#method-minimap-tile-rect}
 
-The area of the world (x, z in metres) one minimap tile covers: the map area cut into `divisions` tiles a side. The tiles meet edge to edge, with no gap and no overlap
+The area of the world (x, z in meters) one minimap tile covers: the map area cut into `divisions` tiles a side. The tiles meet edge to edge, with no gap and no overlap
 
 ### Rect2 square_on_grid( box: Rect2 ) {#method-square-on-grid}
 
-The square on the grid of 4 m (the cell of the zones) round a box of the world: its corner on the grid and its side a whole number of cells, holding all of the box. The minimap, the world picture and the zone layer share this area, so a cell of the zones is a whole number of pixels of the minimap and every map is a window on the same metres
+The square on the grid of 4 m (the cell of the zones) round a box of the world: its corner on the grid and its side a whole number of cells, holding all of the box. The minimap, the world picture and the zone layer share this area, so a cell of the zones is a whole number of pixels of the minimap and every map is a window on the same meters
 
 ### Image stitch_tiles( tiles: Dictionary, divisions: int ) {#method-stitch-tiles}
 
-Puts the tiles of the minimap together: `tiles` maps Vector2i(column, row) to its picture (a missing tile is left a flat colour). Each tile is drawn at the size of the first one
+Puts the tiles of the minimap together: `tiles` maps Vector2i(column, row) to its picture (a missing tile is left a flat color). Each tile is drawn at the size of the first one
 
 ### Image world_picture_from( stitched: Image, side: int ) {#method-world-picture-from}
 
@@ -109,11 +109,11 @@ What to take a picture of: one dictionary for each zone of the world that has gr
 
 ### Dictionary bake_heights( rect: Rect2, side: int, height_of: Callable ) {#method-bake-heights}
 
-The heights of the ground over an area, for the contour lines of a map style: `side` cells a side (each read at its middle), `height_of` (x, z) -&gt; metres (NAN = no ground there: it gets the lowest height). Returns &#123;"image": an RG8 picture (16 bits a cell: red the high byte, green the low one), "low", "high": the metres of 0 and 65535, "found": how many cells had ground&#125;
+The heights of the ground over an area, for the contour lines of a map style: `side` cells a side (each read at its middle), `height_of` (x, z) -&gt; meters (NAN = no ground there: it gets the lowest height). Returns &#123;"image": an RG8 picture (16 bits a cell: red the high byte, green the low one), "low", "high": the meters of 0 and 65535, "found": how many cells had ground&#125;
 
 ### float height_of_color( color: Color, low: float, high: float ) {#method-height-of-color}
 
-The height (metres) a cell of a picture of the heights holds, from its colour and the metres of 0 and 65535
+The height (meters) a cell of a picture of the heights holds, from its color and the meters of 0 and 65535
 
 ### String save_png( image: Image, world_id: int, file_name: String ) {#method-save-png}
 
@@ -121,7 +121,7 @@ Writes a picture as a PNG file in the folder of the world (made if it is not the
 
 ### Image reference_sheet( base: Image, world_rect: Rect2, zone_map: ZoneMap, side: int ) {#method-reference-sheet}
 
-The reference sheet of the world map for someone who draws their own: the picture (or a flat colour) darkened, a line every 100 m (a stronger one every 500 m), the borders of the zones in their colours. A drawing that keeps this size and framing fits the world exactly: the corner of the picture is the corner of `world_rect`, a pixel is `world_rect.size.x / width` metres.
+The reference sheet of the world map for someone who draws their own: the picture (or a flat color) darkened, a line every 100 m (a stronger one every 500 m), the borders of the zones in their colors. A drawing that keeps this size and framing fits the world exactly: the corner of the picture is the corner of `world_rect`, a pixel is `world_rect.size.x / width` meters.
 
 ### String reference_text( world: WorldData, world_rect: Rect2, side: int, zone_map: ZoneMap ) {#method-reference-text}
 

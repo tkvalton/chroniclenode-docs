@@ -16,5 +16,5 @@ The screen look of a weather while it changes: a blend of two ScreenLooks (the w
 
 ### ScreenLook blend( a: ScreenLook, b: ScreenLook, t: float ) {#method-blend}
 
-The look `t` (0 to 1) of the way from `a` to `b`: every number slides; a tint that is not shown at one end (its alpha is 0) does not pull the colour of the other
+The look `t` (0 to 1) of the way from `a` to `b`: every number slides; a tint that is not shown at one end (its alpha is 0) does not pull the color of the other
 

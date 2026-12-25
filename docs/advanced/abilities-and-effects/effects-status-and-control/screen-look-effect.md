@@ -4,7 +4,7 @@
 
 **Inherits:** [Effect](/advanced/abilities-and-effects/effects-base/effect) < [DatabaseResource](/advanced/data-and-database/database-classes/database-resource) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-ScreenLookEffect changes how the screen of the player looks while it lasts: a red vignette when hurt, a grey blurred picture when stunned, a green tint when poisoned, colour fringes in the void, a push of the field of view when sprinting. Only the character the player controls changes the screen (an effect on an NPC or on another party member does nothing to it). Looks of several effects are added up, a higher Layer priority is laid over a lower one. The player's Screen effects setting (off, reduced, full) decides how much of it is shown. An immediate effect shows its look for a moment (a flash). See docs: World &gt; Camera effects.
+ScreenLookEffect changes how the screen of the player looks while it lasts: a red vignette when hurt, a gray blurred picture when stunned, a green tint when poisoned, color fringes in the void, a push of the field of view when sprinting. Only the character the player controls changes the screen (an effect on an NPC or on another party member does nothing to it). Looks of several effects are added up, a higher Layer priority is laid over a lower one. The player's Screen effects setting (off, reduced, full) decides how much of it is shown. An immediate effect shows its look for a moment (a flash). See docs: World &gt; Camera effects.
 
 ## Properties
 
@@ -42,7 +42,7 @@ ScreenLookEffect changes how the screen of the player looks while it lasts: a re
 
 ### Color tint = Color(0.8, 0.1, 0.1, 0.0) {#prop-tint}
 
-A colour laid over the picture. Its alpha is how strong it is (0 = no tint)
+A color laid over the picture. Its alpha is how strong it is (0 = no tint)
 
 ### float vignette = 0.0 {#prop-vignette}
 
@@ -50,7 +50,7 @@ How dark the corners are (0 = not at all, 1 = black)
 
 ### Color vignette_color = Color(0.45, 0.0, 0.0, 1.0) {#prop-vignette-color}
 
-The colour of the dark corners
+The color of the dark corners
 
 ### float blur = 0.0 {#prop-blur}
 
@@ -58,11 +58,11 @@ Blur of the whole picture (reduced and off in the player's Screen effects)
 
 ### float desaturate = 0.0 {#prop-desaturate}
 
-0 = the colours as they are, 1 = black and white
+0 = the colors as they are, 1 = black and white
 
 ### float aberration = 0.0 {#prop-aberration}
 
-Colour fringes towards the edges (reduced and off in the player's Screen effects)
+Color fringes toward the edges (reduced and off in the player's Screen effects)
 
 ### float grain = 0.0 {#prop-grain}
 

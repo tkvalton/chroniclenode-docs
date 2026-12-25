@@ -51,7 +51,7 @@ WanderTask provides simple wandering behavior around a central point. Entity wil
 
 ### float wander_radius = 5.0 {#prop-wander-radius}
 
-How far from the center it goes, in metres
+How far from the center it goes, in meters
 
 ### Vector3 wander_center = Vector3.ZERO {#prop-wander-center}
 
@@ -59,11 +59,11 @@ The middle of the area. All zeros = where it stands when the task starts
 
 ### float min_wander_distance = 2.0 {#prop-min-wander-distance}
 
-The shortest walk to a next point, and the least distance of a point from the center, in metres. In an area smaller than this: half the radius
+The shortest walk to a next point, and the least distance of a point from the center, in meters. In an area smaller than this: half the radius
 
 ### float max_wander_distance = 5.0 {#prop-max-wander-distance}
 
-The greatest distance of a point from the center, in metres
+The greatest distance of a point from the center, in meters
 
 ### bool use_walk_speed = true {#prop-use-walk-speed}
 

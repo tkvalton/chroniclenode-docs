@@ -47,7 +47,7 @@ entity.remove_movement_claim(self)    # it walks again
 In a free mode `NavigationController._handle_gravity_and_falling` does not apply gravity: `_handle_free_vertical` sets the vertical speed instead.
 
 1. With **vertical input** (set each frame by the controller logic) the target speed is the input times `vertical_speed`, plus the vertical part of the direct input (the camera pitch).
-2. With **none**, the target comes from the claim's `idle_buoyancy`: *Hover* is 0, *Float up* is a pull towards `surface_y - float_depth`, *Sink* is a slow fall.
+2. With **none**, the target comes from the claim's `idle_buoyancy`: *Hover* is 0, *Float up* is a pull toward `surface_y - float_depth`, *Sink* is a slow fall.
 3. Going **up** is limited so the entity stops at `surface_y - surface_stop_depth`: the limit slows it down as it nears, so it does not drift out of the water.
 4. The speed approaches the target at 14 units per second squared.
 
@@ -115,7 +115,7 @@ The built-in way is the **Flight effect** (`FlightEffect`): it makes one claim p
 - `collect(root)` finds the volumes under a node whose rule is not Walk Through and that do not work on players only.
 - `compute_tile(volumes, coord, height_at)` returns `{"never", "deep", "water"}`: the mask of the cells of a Never volume, the mask of the cells where the surface is higher than the ground by more than the volume's wade depth, and the triangles of the surface over those cells.
 - `blocked_for(data, domain)` is the mask a domain loses: Never for everybody, Never and deep for `DOMAIN_LAND`.
-- `fingerprint(data)` is the number the bake keeps with the tile (combined with the number of the objects, `TerrainNavigation.combine_fingerprints`; a tile counts its eight neighbours too, because a bake takes their cells in) and compares to see that a volume moved, changed or went.
+- `fingerprint(data)` is the number the bake keeps with the tile (combined with the number of the objects, `TerrainNavigation.combine_fingerprints`; a tile counts its eight neighbors too, because a bake takes their cells in) and compares to see that a volume moved, changed or went.
 
 `TerrainNavigation.bake_tile(tiles, coord, agent, objects, volumes)` takes the masks into `build_source` (they are added to the painted not-walkable cells) for the amphibious and land classes, and for a `DOMAIN_WATER` class it bakes only the surface triangles (no ground, no objects). The agent classes have a `domain` and a key suffix (`""`, `_land`, `_water`); `TerrainConfig.get_navigation_classes()` adds the land and water classes for the shapes some NPC of that domain has. `TerrainData.get_navigation_class_for_shape(shape, domain)`, `ChronicleTerrain.get_navigation_map(shape, domain)` and the navigation controller (`navigation_domain`) pick the class, falling back to the amphibious one when a domain was not baked. A water-only entity that is not swimming is "stranded": the controller keeps it still and the stall check ends its move with `path_failed`.
 

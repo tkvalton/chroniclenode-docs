@@ -4,7 +4,7 @@
 
 **Inherits:** [Reward](/advanced/shared-systems/rewards/reward) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-Trains the player in a proficiency: experience towards the next level, or whole levels.
+Trains the player in a proficiency: experience toward the next level, or whole levels.
 
 ## Properties
 

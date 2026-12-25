@@ -42,7 +42,7 @@ Definition of a crafting school (Blacksmithing, Tailoring, Alchemy, etc.) Contai
 
 How the profession gains skill
 
-- **POINTS** = `0` - Every craft gives points towards the next level (the cost of a level follows the cost formula)
+- **POINTS** = `0` - Every craft gives points toward the next level (the cost of a level follows the cost formula)
 - **SKILL_UPS** = `1` - A craft gives a chance to go up one level at once: the chance comes from the recipe (its range and its curve), as in World of Warcraft
 
 ## Property descriptions

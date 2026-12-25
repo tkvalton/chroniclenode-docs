@@ -4,7 +4,7 @@
 
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 
-The height of the terrain around the camera as a picture, for the particles of the weather. A GPUParticlesCollisionHeightField3D draws the meshes of the world to find a roof or a floor, but it cannot be trusted to see a terrain that is drawn by its own renderer or by an addon, so the rain asks the terrain itself: this class asks the TerrainService (our terrain, Terrain3D, HTerrain ... whatever the world registered) for a grid of heights around the camera and keeps them in two global shader parameters: weather_ground       a picture of floats, one texel for each cell of the grid (the height; very low where the terrain has no ground) weather_ground_rect  x, z = the corner of the picture in the world, z = its width in metres, w = how many cells a side (a width of 0 = there is no terrain) weather_particles.gdshader reads them: a particle that falls below the ground lands there (a splash, or it is gone). A world with no terrain provider makes no picture (its ground is a mesh or a physics body, which the height field of the effect finds). The picture is made a few rows a frame so it never hitches, and made again when the camera has moved eight metres.
+The height of the terrain around the camera as a picture, for the particles of the weather. A GPUParticlesCollisionHeightField3D draws the meshes of the world to find a roof or a floor, but it cannot be trusted to see a terrain that is drawn by its own renderer or by an addon, so the rain asks the terrain itself: this class asks the TerrainService (our terrain, Terrain3D, HTerrain ... whatever the world registered) for a grid of heights around the camera and keeps them in two global shader parameters: weather_ground       a picture of floats, one texel for each cell of the grid (the height; very low where the terrain has no ground) weather_ground_rect  x, z = the corner of the picture in the world, z = its width in meters, w = how many cells a side (a width of 0 = there is no terrain) weather_particles.gdshader reads them: a particle that falls below the ground lands there (a splash, or it is gone). A world with no terrain provider makes no picture (its ground is a mesh or a physics body, which the height field of the effect finds). The picture is made a few rows a frame so it never hitches, and made again when the camera has moved eight meters.
 
 ## Methods
 
@@ -22,9 +22,9 @@ The height of the terrain around the camera as a picture, for the particles of t
 
 ## Constants
 
-- `int` **CELLS** = `96` - The cells of the grid along a side, and its width in metres (a cell is about 0.67 m: the splashes are not finer than that)
+- `int` **CELLS** = `96` - The cells of the grid along a side, and its width in meters (a cell is about 0.67 m: the splashes are not finer than that)
 - `float` **SIZE** = `64.0`
-- `float` **REFRESH_DISTANCE** = `8.0` - How far the camera goes from the middle of the picture before a new one is made (metres)
+- `float` **REFRESH_DISTANCE** = `8.0` - How far the camera goes from the middle of the picture before a new one is made (meters)
 - `float` **NO_GROUND** = `-100000.0` - The height written where the terrain has no ground (nothing lands there)
 - `int` **STEP_BUDGET_USEC** = `2500` - The most time (microseconds) one step of the work takes
 - `String` **TEXTURE_GLOBAL** = `"weather_ground"`

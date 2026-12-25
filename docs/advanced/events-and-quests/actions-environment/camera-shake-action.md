@@ -44,7 +44,7 @@ Where the shake comes from (in the world)
 
 ### float radius = 40.0 {#prop-radius}
 
-Metres from the position at which the shake is gone
+Meters from the position at which the shake is gone
 
 ## Method descriptions
 

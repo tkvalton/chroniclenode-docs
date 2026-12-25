@@ -33,7 +33,7 @@ The NPC who sent it: the letter shows the NPC's name (0 = nobody of the database
 
 ### String sender_name = "" {#prop-sender-name}
 
-A written sender ("The Harbour Guild"). It wins over the NPC. Reading it gives the translation when the game is played in another language
+A written sender ("The Harbor Guild"). It wins over the NPC. Reading it gives the translation when the game is played in another language
 
 ### Texture2D paper {#prop-paper}
 

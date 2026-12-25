@@ -54,5 +54,5 @@ Says after the fact whether a box takes values below its lower end (a setting of
 
 ### String text_of( value: float ) {#method-text-of}
 
-The text of a value: a whole number without ".0", a number that came from a float of 32 bits (a vector, a colour) as that float is written
+The text of a value: a whole number without ".0", a number that came from a float of 32 bits (a vector, a color) as that float is written
 

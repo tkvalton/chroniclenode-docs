@@ -29,7 +29,7 @@ The **Combat** category of the [Gameplay Config](/basic/game-settings/gameplay-c
 | **Threat switch percent** | An enemy leaves its target for someone else only when they have more than this percentage of its target's threat. `100`: as soon as they have more. `110` to `130` stops an enemy from turning back and forth between two characters who do about the same damage. A taunt always turns it at once | `100` |
 | **Heal threat multiplier** | Healing makes threat on the enemies fighting the healed entity: this share of the healing done | `0.5` |
 | **Damage threat multiplier** | A multiplier on the threat a hit makes (damage effects have their own on top) | `1` |
-| **Leash Distance** | How far an enemy follows, in metres from the place where it joined the fight. Farther than that, or with a target it cannot get to for 10 seconds, it gives up: it walks back, cannot be hurt or pulled on its way, and is healthy again. `0` = enemies never give up. A [combat script](/basic/behaviors/combat-scripts#fields) can have its own | `40` |
+| **Leash Distance** | How far an enemy follows, in meters from the place where it joined the fight. Farther than that, or with a target it cannot get to for 10 seconds, it gives up: it walks back, cannot be hurt or pulled on its way, and is healthy again. `0` = enemies never give up. A [combat script](/basic/behaviors/combat-scripts#fields) can have its own | `40` |
 
 ### Damage Results
 
@@ -72,7 +72,7 @@ A **hit-stop** is a very short freeze at the moment a hit lands. It makes a hit 
 |---|---|---|
 | **On** | Hits may make hit-stops | on |
 | **Whose hits** | **The player's hits**, **the player's hits and hurts** (also the heavy hits the player takes, and the player's own parry, block or dodge), or **any hit near the camera**. See [below](#whose-hits-count). The player is the character you control: a companion that the AI plays does not count | The player's hits and hurts |
-| **Camera radius** | For *Near the camera*: how many metres from the camera a fighter counts as near. With *Only the fighters* it is the distance to the nearest member of the party | `30` |
+| **Camera radius** | For *Near the camera*: how many meters from the camera a fighter counts as near. With *Only the fighters* it is the distance to the nearest member of the party | `30` |
 | **Where** | What freezes. **Whole world**: the whole game. **Only the fighters**: the attacker and the target stop moving and animating, and so do the effects on them, while the world goes on; their buffs, cooldowns and casts keep running. A fighter sped up by the *Player speed* of a slow motion freezes just as hard, and comes back to its speed smoothly. **Only the look**: only what the screen shows of the attacker and the target stands still, their pose and their effects; the game itself does not change at all. See [below](#only-the-look) | Whole world |
 | **Minimum gap** | The least seconds between the end of a hit-stop and the next one, so a fast fight does not stutter. With *Only the fighters* and *Only the look* it counts for each fighter on its own | `0.15` |
 | **On a kill** and its **style** | A hit that kills its target. The style is a [time style](/basic/types-and-groups/time-styles): how slow, how long, how it eases back. None = the preset *Kill* | on |

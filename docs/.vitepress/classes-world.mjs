@@ -575,6 +575,11 @@ export const groups = [
         "file": "runtime_classes/world/map_markers/sources/waypoint_marker_source.gd"
       },
       {
+        "name": "WayQueue",
+        "base": "RefCounted",
+        "file": "runtime_classes/world/navigation/way_queue.gd"
+      },
+      {
         "name": "WeatherExposure",
         "base": "RefCounted",
         "file": "runtime_classes/world/weather_exposure.gd"

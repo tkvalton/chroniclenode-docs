@@ -4,7 +4,7 @@
 Written from the editor's fields and the reference pages. Not yet checked step by step in the editor.
 :::
 
-In this tutorial a storm comes over your valley: the sky darkens, rain falls, the screen turns grey at the edges, you hear the rain, and when the party steps into a cabin the rain is on the roof and the burn of the storm stops.
+In this tutorial a storm comes over your valley: the sky darkens, rain falls, the screen turns gray at the edges, you hear the rain, and when the party steps into a cabin the rain is on the roof and the burn of the storm stops.
 
 **Time:** about 25 minutes.
 
@@ -19,7 +19,7 @@ In this tutorial a storm comes over your valley: the sky darkens, rain falls, th
 
 ## Part 2: what the player sees
 
-5. In the **Screen** container set **Screen tint** to a grey-blue with alpha `0.12`, **Screen vignette** to `0.35` and **Screen desaturate** to `0.3`. The preview shows it at once.
+5. In the **Screen** container set **Screen tint** to a gray-blue with alpha `0.12`, **Screen vignette** to `0.35` and **Screen desaturate** to `0.3`. The preview shows it at once.
 6. Look at the preview with the **Intensity** at `0.5`: the screen look is half as strong. Everything follows the intensity.
 
 ## Part 3: what the player hears
@@ -44,7 +44,7 @@ In this tutorial a storm comes over your valley: the sky darkens, rain falls, th
 ## Part 6: try it
 
 17. Set `Valley storm` as the **Default weather** of the world (**World > Worlds**), or use a **Set Weather** event, and click **Test World**.
-18. The sky darkens, the rain falls, the edges of the screen go grey and the rain is heard. The party takes the chill.
+18. The sky darkens, the rain falls, the edges of the screen go gray and the rain is heard. The party takes the chill.
 19. Walk into the hut. Over a second the screen clears, the rain on the roof replaces the rain, the world outside is muffled and **the chill stops**. Walk out and everything comes back.
 20. Try a **Sheltered** [condition](/basic/world/shelter#asking-whether-the-party-is-sheltered) in an event: *only let the party make camp while sheltered*.
 

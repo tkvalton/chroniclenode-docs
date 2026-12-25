@@ -66,7 +66,7 @@ On: it walks. Off: it runs
 
 ### float max_interaction_distance = 2.0 {#prop-max-interaction-distance}
 
-How near it must be, in metres. The object's own distance counts when that is shorter
+How near it must be, in meters. The object's own distance counts when that is shorter
 
 ### bool face_object = true {#prop-face-object}
 

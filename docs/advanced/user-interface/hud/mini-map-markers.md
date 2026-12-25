@@ -116,7 +116,7 @@ Draw the route to the followed target
 
 ### Color route_color = Color(1.0, 0.85, 0.3, 0.95) {#prop-route-color}
 
-The colour of the route and of the areas
+The color of the route and of the areas
 
 ### Color area_color = Color(1.0, 0.82, 0.25, 0.22) {#prop-area-color}
 

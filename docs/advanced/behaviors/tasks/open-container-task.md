@@ -63,7 +63,7 @@ The container in the world
 
 ### bool desired_open_state = true {#prop-desired-open-state}
 
-On: the container is open afterwards. Off: it is closed
+On: the container is open afterward. Off: it is closed
 
 ### bool move_to_container = true {#prop-move-to-container}
 
@@ -71,7 +71,7 @@ On: it walks to the container first
 
 ### float interaction_distance = 2.0 {#prop-interaction-distance}
 
-How near it must be, in metres. The container's own distance counts when that is shorter
+How near it must be, in meters. The container's own distance counts when that is shorter
 
 *Items*
 

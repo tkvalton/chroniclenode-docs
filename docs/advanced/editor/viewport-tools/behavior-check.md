@@ -4,7 +4,7 @@
 
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 
-Phase 4 of the Behaviour tab: what the NPC would really do with a schedule. It asks the navigation the terrain baked (the map of the NPC's size and domain, TerrainNavigationRuntime) for the way between the places of the schedule, and answers with a **plan**: the walks and waits in order (a timeline), the real paths, the places that cannot be reached, how long one round takes, and the problems found. BehaviorGizmoPlugin draws the plan (paths, red places) and the walker (ghost) at a time of the timeline; BehaviorPanel shows the texts. Nothing here needs an editor object, so it is tested headless with a navigation region made by hand.
+Phase 4 of the Behavior tab: what the NPC would really do with a schedule. It asks the navigation the terrain baked (the map of the NPC's size and domain, TerrainNavigationRuntime) for the way between the places of the schedule, and answers with a **plan**: the walks and waits in order (a timeline), the real paths, the places that cannot be reached, how long one round takes, and the problems found. BehaviorGizmoPlugin draws the plan (paths, red places) and the walker (ghost) at a time of the timeline; BehaviorPanel shows the texts. Nothing here needs an editor object, so it is tested headless with a navigation region made by hand.
 
 ## Description
 
@@ -31,7 +31,7 @@ A plan is a Dictionary: entries   the timeline, in order: &#123;"kind": "walk" (
 
 ## Constants
 
-- `float` **NEAR_GROUND** = `1.5` - How far from the walkable ground a place may be, in metres, to count as on it
+- `float` **NEAR_GROUND** = `1.5` - How far from the walkable ground a place may be, in meters, to count as on it
 - `float` **NEAR_LINK** = `3.0` - The same for the place of a person or an object (it stands beside the furniture, not on the path)
 - `float` **MEET** = `0.75` - How near the end of a path must come to the place it was asked for
 - `float` **WALK_FRACTION** = `0.33` - The walking speed, as a fraction of the running speed (NavigationController)
@@ -50,7 +50,7 @@ The navigation map the NPC walks on: the terrain's map for its size and domain, 
 
 ### float run_speed_of( definition: NPCDefinition ) {#method-run-speed-of}
 
-The running speed of an NPC (its definition's Movement Speed, else the default of the core stat), in metres a second. The real speed also follows effects and gear, so the times are "about"
+The running speed of an NPC (its definition's Movement Speed, else the default of the core stat), in meters a second. The real speed also follows effects and gear, so the times are "about"
 
 ### bool has_navigation( map: RID ) {#method-has-navigation}
 

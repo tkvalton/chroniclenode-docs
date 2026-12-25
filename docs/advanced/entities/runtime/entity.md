@@ -86,6 +86,7 @@ Entity is the base class for all characters and creatures in the game world. It 
 | `bool` | [leaves_footprints](#var-leaves-footprints) | `true` |
 | `float` | [breath](#var-breath) | `-1.0` |
 | `AimProvider` | [aim_provider](#var-aim-provider) | `null` |
+| `StandingRest` | [standing_rest](#var-standing-rest) | `null` |
 | `Array` | [loot_rolled](#var-loot-rolled) | `[]` |
 | `bool` | [is_corpse_put_back](#var-is-corpse-put-back) | `false` |
 | `MovementLooks` | [movement_looks](#var-movement-looks) | `null` |
@@ -388,7 +389,7 @@ Emitted with the result of a heal the entity received.
 
 ### landed( fall_height: float ) {#signal-landed}
 
-Death signal - forwarded from StatsComponent via mediator Emitted when the entity has just died, before its effects are removed: death procs (and a resurrection) run on it. died follows The entity came down from a fall: how far it fell (metres)
+Death signal - forwarded from StatsComponent via mediator Emitted when the entity has just died, before its effects are removed: death procs (and a resurrection) run on it. died follows The entity came down from a fall: how far it fell (meters)
 
 ### dying( entity: Entity ) {#signal-dying}
 
@@ -564,7 +565,7 @@ The entity is busy with something that takes time and shows a progress bar (usin
 
 ### activity_ended( completed: bool ) {#signal-activity-ended}
 
-The activity ended: it was finished (true) or cancelled (false)
+The activity ended: it was finished (true) or canceled (false)
 
 ### gathered_from( node: InteractableObject ) {#signal-gathered-from}
 
@@ -676,7 +677,7 @@ What is turning the entity: its own navigation (it faces where it walks) or dire
 - `float` **LOCOMOTION_SPEED_MIN** = `0.5` - The walk and run animations follow the movement speed between these (Gameplay Config &gt; Locomotion: a 50% slow plays them at half speed)
 - `float` **LOCOMOTION_SPEED_MAX** = `1.5`
 - `int` **ANIMATION_FOOTSTEP_GRACE_MSEC** = `2000` - Seconds an animation call keeps the footsteps made from movement quiet (the animations make their own)
-- `float` **LANDING_MIN_AIR_SECONDS** = `0.25` - Seconds in the air before a landing is heard (a step off a kerb, or the drop at the spawn, makes no sound)
+- `float` **LANDING_MIN_AIR_SECONDS** = `0.25` - Seconds in the air before a landing is heard (a step off a curb, or the drop at the spawn, makes no sound)
 - `float` **JUMP_MIN_UP_SPEED** = `1.0` - Upward speed (units per second) at which leaving the ground counts as a jump
 - `String` **SWIM_SURFACE** = `"water"` - The kind of ground a swimmer's strokes sound like when the water does not say (the folder of the swim sounds)
 - `float` **STEP_HOLD_SECONDS** = `0.2`
@@ -735,7 +736,7 @@ The last entity that damaged this entity. When it dies: its killer, the one whos
 
 ### Dictionary meta_data =  {#var-meta-data}
 
-Free-form values behaviour tasks and conditions read and write (the Set Metadata task, the Metadata condition); saved with the entity
+Free-form values behavior tasks and conditions read and write (the Set Metadata task, the Metadata condition); saved with the entity
 
 ### bool is_active = false {#var-is-active}
 
@@ -961,6 +962,10 @@ Seconds of breath left. -1 = full (the breath is not worked out until it is need
 
 Where this entity is aiming (see AimProvider). The controller of the player in control sets a CameraAimProvider; null = aim at the target
 
+### StandingRest standing_rest = null {#var-standing-rest}
+
+The rest of an NPC that stands still (Gameplay Config &gt; NPC LOD System &gt; Standing NPCs rest). Null until it is asked for the first time, and for a Player
+
 ### Array loot_rolled = [] {#var-loot-rolled}
 
 The numbers of the loot rules that have rolled (a rule on Initialize or First Access rolls once). Saved with the NPC
@@ -1029,7 +1034,7 @@ Direct turn for player mouse-look: applies `delta_yaw` (radians) immediately and
 
 ### bool request_facing_yaw( yaw: float, speed: int = FaceTargetSpeed.INSTANT ) {#method-request-facing-yaw}
 
-Smooth/instant automatic facing (navigation, abilities, behaviour tasks, effects). This is the single entry point NavigationController.command_look_at and entity_face_direction go through. Returns false if a mouse-look lease is blocking automatic facing. NPCs never take a lease, so for them this behaves exactly as the old inline code did.
+Smooth/instant automatic facing (navigation, abilities, behavior tasks, effects). This is the single entry point NavigationController.command_look_at and entity_face_direction go through. Returns false if a mouse-look lease is blocking automatic facing. NPCs never take a lease, so for them this behaves exactly as the old inline code did.
 
 ### void begin_direct_facing( block_auto_face: bool ) {#method-begin-direct-facing}
 
@@ -1421,7 +1426,7 @@ Does it stand or walk on the ground? is_on_floor(), and also on its way over the
 
 ### float get_step_lift() {#method-get-step-lift}
 
-How far the camera stays behind while the entity takes a step (metres): it follows smoothly
+How far the camera stays behind while the entity takes a step (meters): it follows smoothly
 
 ### void jump() {#method-jump}
 
@@ -1617,7 +1622,7 @@ Counts a timer in a channel of the entity's own time (LocalTime.track_timer). Gi
 
 ### bool local_move_and_slide() {#method-local-move-and-slide}
 
-move_and_slide in the entity's own time: the step is as long as the movement factor says (the velocity stays what the entity asked for). No step at 0
+move_and_slide in the entity's own time: the step is as long as the movement factor says (the velocity stays what the entity asked for). No step at 0, and most steps are left out while an NPC stands still and may rest (StandingRest)
 
 ### float get_locomotion_speed_ratio() {#method-get-locomotion-speed-ratio}
 
@@ -1841,7 +1846,7 @@ Takes an equipped item off.
 
 ### bool equip_item_instance( item_instance: ItemInstance ) {#method-equip-item-instance}
 
-The names the behaviour tasks use for the same two actions
+The names the behavior tasks use for the same two actions
 
 ### bool unequip_item_instance( item_instance: ItemInstance ) {#method-unequip-item-instance}
 
@@ -1965,7 +1970,7 @@ Gives the entity a Map icon of the spawner that made it (empty = none)
 
 ### bool is_hostile_to_player() {#method-is-hostile-to-player}
 
-Is the entity hostile to the player: its faction is, or it is for now (it was attacked)? What the colour of its map marker follows
+Is the entity hostile to the player: its faction is, or it is for now (it was attacked)? What the color of its map marker follows
 
 ### String get_footstep_swim_override() {#method-get-footstep-swim-override}
 

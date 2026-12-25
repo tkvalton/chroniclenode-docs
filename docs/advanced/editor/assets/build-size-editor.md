@@ -39,5 +39,5 @@ The Texture streaming page
 
 ### void open_import_profiles( scope: Dictionary ) {#method-open-import-profiles}
 
-Shows the Import profiles page on a folder (&#123;"folder": "res://..."&#125;), an album (&#123;"album": ...&#125;) or the whole project (&#123;&#125;) and previews it if a profile is chosen, else asks for one (the Optimise buttons)
+Shows the Import profiles page on a folder (&#123;"folder": "res://..."&#125;), an album (&#123;"album": ...&#125;) or the whole project (&#123;&#125;) and previews it if a profile is chosen, else asks for one (the Optimize buttons)
 

@@ -46,7 +46,7 @@ The size of an icon (pixels)
 
 ### float height_offset = 2.2 {#prop-height-offset}
 
-How far above the place the icon is drawn (metres)
+How far above the place the icon is drawn (meters)
 
 ### float edge_margin = 40.0 {#prop-edge-margin}
 
@@ -58,11 +58,11 @@ Draw the waypoints too
 
 ### float min_distance = 4.0 {#prop-min-distance}
 
-Nothing is drawn for a place nearer than this (metres)
+Nothing is drawn for a place nearer than this (meters)
 
 ### Color text_color = Color(1.0, 0.93, 0.6) {#prop-text-color}
 
-The colour of the distance and of the target's ring
+The color of the distance and of the target's ring
 
 ## Variable descriptions
 

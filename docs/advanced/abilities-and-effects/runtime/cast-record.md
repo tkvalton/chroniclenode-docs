@@ -32,7 +32,7 @@ What the effects of one cast (one use of an ability, or one root effect) did so 
 
 What a number of a record measures
 
-- **DAMAGE** = `0` - Damage that reached the targets after their defences (the number the pools took)
+- **DAMAGE** = `0` - Damage that reached the targets after their defenses (the number the pools took)
 - **HEALING** = `1` - Healing that was applied
 - **ABSORBED** = `2` - Damage the shields and protective pools of the targets absorbed
 
@@ -40,7 +40,7 @@ What a number of a record measures
 
 ### Vector3 aimed_direction = Vector3.ZERO {#var-aimed-direction}
 
-The way the person who aimed this cast aimed it (flat, one metre long); ZERO when nobody aimed it. An area that follows the originator's direction, and a hitscan with no one target, go this way (what the marker showed is what happens)
+The way the person who aimed this cast aimed it (flat, one meter long); ZERO when nobody aimed it. An area that follows the originator's direction, and a hitscan with no one target, go this way (what the marker showed is what happens)
 
 ### bool on_user_marker = false {#var-on-user-marker}
 

@@ -10,7 +10,7 @@ AreaEffect with a guaranteed minimum number of effect applications. When fewer v
 
 ## Description
 
-Useful for abilities that must always fire N times — e.g. a 3-bounce lightning that chains back on itself with only 1 target, or a heal that always builds N stacks even on a single target. Also works naturally with stacking effects. Subclasses (EqualizeAreaEffect, AreaRandomizeTargetEffect) honour this minimum via their own application loops, calling _fill_minimum_applications after the main pass.
+Useful for abilities that must always fire N times — e.g. a 3-bounce lightning that chains back on itself with only 1 target, or a heal that always builds N stacks even on a single target. Also works naturally with stacking effects. Subclasses (EqualizeAreaEffect, AreaRandomizeTargetEffect) honor this minimum via their own application loops, calling _fill_minimum_applications after the main pass.
 
 ## Properties
 

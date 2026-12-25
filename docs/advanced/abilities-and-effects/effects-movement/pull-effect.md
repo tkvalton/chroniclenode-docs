@@ -67,7 +67,7 @@ Moves the entity one step in the direction of the movement.
 
 ### Vector3 shown_direction( effect_instance: EffectInstance, mover: Entity ) {#method-shown-direction}
 
-(shown only: towards the originator)
+(shown only: toward the originator)
 
 ### void handle_movement_collision( effect_instance: EffectInstance, collision: KinematicCollision3D ) {#method-handle-movement-collision}
 

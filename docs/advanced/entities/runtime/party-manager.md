@@ -383,11 +383,11 @@ Is this a co-op game: two people or more control members of the party (a single-
 
 ### void force_game_over() {#method-force-game-over}
 
-Ends the game now (a quest that ends the game when it fails, an event): the game over, whatever the death behaviour of the settings says
+Ends the game now (a quest that ends the game when it fails, an event): the game over, whatever the death behavior of the settings says
 
 ### Player get_main_character() {#method-get-main-character}
 
-The main character: the member in slot 0 of the party (its death ends the game with the game over and permadeath behaviours; it cannot be put in the reserve). null when the project has no main character (Gameplay Config: Has main character off, with character switching allowed): any member can wait in the reserve and only the death of the whole party ends the game
+The main character: the member in slot 0 of the party (its death ends the game with the game over and permadeath behaviors; it cannot be put in the reserve). null when the project has no main character (Gameplay Config: Has main character off, with character switching allowed): any member can wait in the reserve and only the death of the whole party ends the game
 
 ### bool is_party_wiped() {#method-is-party-wiped}
 
@@ -395,7 +395,7 @@ Is the whole party dead (a party wipe)? False when there is no party. The game i
 
 ### void handle_party_wipe() {#method-handle-party-wipe}
 
-What a party wipe in play does (the respawn prompt or the game over of the death behaviour), for a party that is all dead without a death now: a save made after a wipe was loaded. Does nothing while a member lives
+What a party wipe in play does (the respawn prompt or the game over of the death behavior), for a party that is all dead without a death now: a save made after a wipe was loaded. Does nothing while a member lives
 
 ### bool has_respawn_offer( member: Player ) {#method-has-respawn-offer}
 

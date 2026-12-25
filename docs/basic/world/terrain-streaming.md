@@ -1,6 +1,6 @@
 # Terrain streaming
 
-A terrain normally keeps **every tile** in memory. That is right for a world up to a few kilometres: a world of 100 tiles (2.5 km a side) holds about 27 MB of ground data and loads in under a second. For a bigger world turn on **Streaming** on the terrain node: the game then keeps only the tiles **round the party** in memory.
+A terrain normally keeps **every tile** in memory. That is right for a world up to a few kilometers: a world of 100 tiles (2.5 km a side) holds about 27 MB of ground data and loads in under a second. For a bigger world turn on **Streaming** on the terrain node: the game then keeps only the tiles **round the party** in memory.
 
 ## Turning it on
 
@@ -9,7 +9,7 @@ Select the **Terrain** node of the world scene and open **Streaming** in the Ins
 | Field | What it does | Default |
 |---|---|---|
 | **Streaming** | Load and unload the tiles as the party moves (in the game; the editor always loads all the tiles, so you can work anywhere) | off |
-| **Stream load distance** | Tiles within this distance (metres) of a player are loaded | 400 |
+| **Stream load distance** | Tiles within this distance (meters) of a player are loaded | 400 |
 | **Stream unload distance** | Tiles farther than this from every player are unloaded again. Always at least a quarter of a tile more than the load distance, so a tile at the border is not loaded and unloaded again and again | 640 |
 
 The distances must be bigger than what you see and what the party and the NPCs do: at least the **collision radius** of the terrain (96 m) plus a tile, and the view distance of your world if the far ground is drawn from the tiles (a tile that is not loaded is not drawn).
@@ -40,7 +40,7 @@ From `tests/benchmarks/terrain_streaming_bench.gd` (a world of 10 x 10 tiles, he
 
 - Turn it on only for a world that needs it: a world of a few tiles gains nothing.
 - Test the world with the party at the edge of the world and at a portal: a place the party is teleported to loads at once on the next look (a quarter of a second).
-- The things that stand in the world are not streamed. A world with thousands of placed NPCs still needs the [behaviour LOD](/basic/game-settings/gameplay-config) of the Gameplay Config.
+- The things that stand in the world are not streamed. A world with thousands of placed NPCs still needs the [behavior LOD](/basic/game-settings/gameplay-config) of the Gameplay Config.
 
 ## See also
 

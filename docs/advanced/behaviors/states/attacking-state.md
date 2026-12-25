@@ -11,7 +11,7 @@ AttackingState represents the state when an entity is actively attacking a targe
 Key features:
 
 - Manages transitions to other states (dead target, out of range, etc.)
-- Handles entity orientation towards target with angle threshold
+- Handles entity orientation toward target with angle threshold
 - Updates every 0.5 seconds via timer for performance
 
 ## Variables

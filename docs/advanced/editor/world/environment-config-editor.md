@@ -4,7 +4,7 @@
 
 **Inherits:** [ConfigEditorBase](/advanced/editor/world/config-editor-base) < [ResourceEditor](/advanced/editor/base/resource-editor) < [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
 
-The Environment tab (World &gt; Environment): the list of the environment configs on the left, the settings on the right in a container for each group (Tonemap, Fog, Sun Light, Camera, Colour Grade ...). The fields of what is switched off are hidden: the fog fields when fog is off, the sun fields when there is no sun, the camera fields of what is not used. See docs: World &gt; Environment config.
+The Environment tab (World &gt; Environment): the list of the environment configs on the left, the settings on the right in a container for each group (Tonemap, Fog, Sun Light, Camera, Color Grade ...). The fields of what is switched off are hidden: the fog fields when fog is off, the sun fields when there is no sun, the camera fields of what is not used. See docs: World &gt; Environment config.
 
 ## Constants
 

@@ -4,7 +4,7 @@
 
 **Inherits:** [HBoxContainer](https://docs.godotengine.org/en/stable/classes/class_hboxcontainer.html)
 
-A **Map icon** drop-down: the icons of the map icon catalog (UI settings &gt; Map icons), by group, each with its picture in its colour. The first row is the default (empty: the thing gets the icon its role, tags or definition give it). An id that is not in the catalog any more stays chosen and shows as "(missing)". Used by the NPC, character and interactable editors and by the Unique Object panel.
+A **Map icon** drop-down: the icons of the map icon catalog (UI settings &gt; Map icons), by group, each with its picture in its color. The first row is the default (empty: the thing gets the icon its role, tags or definition give it). An id that is not in the catalog any more stays chosen and shows as "(missing)". Used by the NPC, character and interactable editors and by the Unique Object panel.
 
 ## Variables
 

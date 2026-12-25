@@ -16,7 +16,7 @@ A world scene has no sun, sky or environment of its own, so the 3D viewport show
 
 1. Open the scene of your world (**World > Worlds**, select it, **Open Scene**).
 2. In the 3D toolbar click **Environment**. A bar opens at the top of the viewport and the viewport now has the sun, the sky and the fog of the game.
-3. Drag the **Time** slider. The sun crosses the sky, the colours of the sky and the light follow. Click **Play** and set the speed to `1` to let a day go by.
+3. Drag the **Time** slider. The sun crosses the sky, the colors of the sky and the light follow. Click **Play** and set the speed to `1` to let a day go by.
 
 ## Part 2: the path of the sun
 
@@ -29,8 +29,8 @@ The **Sun** config is only the **path**: where the sun is and when. A world has 
 
 6. Open the **Environment** tab, click **Create New** and name it `Valley mood`.
 7. In **Sun Light** set **Sun max energy** to `1.6`. In **Sun Light Colors** make **Sun dawn color** a deep orange and **Sun day color** a warm cream. Drag the time slider to sunrise: the light is orange and the shadows are long.
-8. In **Fog Settings** set **Fog density** to `0.003` and the **Fog light color** to a pale blue-grey. Leave **Fog sky affect** at `0.2` so the sky stays visible.
-9. Under **Fog Height** type the height of the valley floor plus a few metres (if the floor is at `0`, use `6`) and set **Fog height density** to `0.05`. The ground fills with mist and the hills stay clear. Everything under that height is misty, at any distance.
+8. In **Fog Settings** set **Fog density** to `0.003` and the **Fog light color** to a pale blue-gray. Leave **Fog sky affect** at `0.2` so the sky stays visible.
+9. Under **Fog Height** type the height of the valley floor plus a few meters (if the floor is at `0`, use `6`) and set **Fog height density** to `0.05`. The ground fills with mist and the hills stay clear. Everything under that height is misty, at any distance.
 
 Each change shows in the viewport as you make it.
 
@@ -43,6 +43,6 @@ Each change shows in the viewport as you make it.
 
 | You want | Do this |
 |---|---|
-| **A fog that changes colour with the day** | In **By the Hour** of the Environment give **Fog color by hour** a gradient (dark blue at night, warm at dusk): the Debugger's time slider moves it |
+| **A fog that changes color with the day** | In **By the Hour** of the Environment give **Fog color by hour** a gradient (dark blue at night, warm at dusk): the Debugger's time slider moves it |
 | **A sun that does not move** | In the Sun config untick **Day night cycle** and set **Static rotation**. Its brightness is the **Static Sun Light** group of the Environment |
 | **Another place with another mood** | Make a second Environment (a swamp, a cave) and give it to that [world](/basic/world/worlds#config-overrides), or to a zone when zones can have one |

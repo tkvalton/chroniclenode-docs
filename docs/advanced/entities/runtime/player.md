@@ -159,7 +159,7 @@ The PlayerClassDefinition resource that defines this player's class template
 
 ### int experience = 0 {#var-experience}
 
-Current experience amount for this Player Experience towards the next level (what is left over after the levels it paid for; what a level costs is `get_experience_needed_for_next_level()`)
+Current experience amount for this Player Experience toward the next level (what is left over after the levels it paid for; what a level costs is `get_experience_needed_for_next_level()`)
 
 ### int experience_requirement {#var-experience-requirement}
 

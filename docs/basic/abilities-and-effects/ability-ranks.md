@@ -35,7 +35,7 @@ You can add as many as you like (a shorter cooldown **and** a longer range). The
 |---|---|
 | Each rank cuts half a second from the cooldown | Cooldown, **Subtracted**, Linear `0.5` |
 | Each rank costs 10 % less mana | Cost, **Percent less**, Linear `10` |
-| Each rank adds 2 metres of range | Range, **Added**, Linear `2` |
+| Each rank adds 2 meters of range | Range, **Added**, Linear `2` |
 | From rank 2 on the cooldown is exactly 6 seconds | Cooldown, **Set to the result**, a *Flat* formula of `6` |
 | Each rank is 10 % faster to cast | Cast time, **Multiplied**, Linear `-0.1` (a factor of 1 − 0.1 for each rank, so rank 4 is ×0.7) |
 

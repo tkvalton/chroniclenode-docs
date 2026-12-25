@@ -105,7 +105,7 @@ const basicSystems = [
         items: [
           page('About the tutorials', '/basic/world/tutorials/'),
           page('1. A day in the valley', '/basic/world/tutorials/a-day-in-the-valley'),
-          page('2. Colour grading with a LUT', '/basic/world/tutorials/colour-grading-with-a-lut'),
+          page('2. Color grading with a LUT', '/basic/world/tutorials/colour-grading-with-a-lut'),
           page('3. A scary dungeon', '/basic/world/tutorials/a-scary-dungeon'),
           page('4. Can everyone see your world?', '/basic/world/tutorials/can-everyone-see-your-world'),
           page('5. A mood for each zone', '/basic/world/tutorials/a-mood-for-each-zone'),
@@ -505,7 +505,7 @@ export const sidebar = [
       page('Chat box and messages', '/planned/chat-box'),
       page('Zones', '/planned/zones'),
       page('Spawners', '/planned/spawners'),
-      page('The NPC behaviour tool', '/planned/npc-behaviour-tool'),
+      page('The NPC behavior tool', '/planned/npc-behaviour-tool'),
     ],
   },
 ]

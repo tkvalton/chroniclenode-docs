@@ -20,7 +20,7 @@ Changes are saved as you make them. Every name and every field has a short **too
 
 ### Overrides
 
-An object follows its definition until you change something. A field you changed is shown with an **amber name** and a **reset arrow** at its right (it appears the moment you change the field): click the arrow and the object follows the definition again for that field. A field that follows the definition says what the definition has, in grey: *(definition: 8)*. Settings that belong to this object alone (an NPC being active, its spawn delay, its respawn timer, its encounter) are never marked, and a spawner has settings only.
+An object follows its definition until you change something. A field you changed is shown with an **amber name** and a **reset arrow** at its right (it appears the moment you change the field): click the arrow and the object follows the definition again for that field. A field that follows the definition says what the definition has, in gray: *(definition: 8)*. Settings that belong to this object alone (an NPC being active, its spawn delay, its respawn timer, its encounter) are never marked, and a spawner has settings only.
 
 ### Several objects at once
 
@@ -57,7 +57,7 @@ A **movement volume**, an **audio zone**, a **zone volume** and a **shelter volu
 | Volume | Strip | Pages |
 |---|---|---|
 | **Movement volume** | **Preset** menu (with *Save as preset...*), **Moves as**, **Affects**, **Speed** | Movement, Surface and shallow water, Breath, Effects while inside, [Flying](/basic/world/movement-volumes#where-nobody-may-fly), [Flow](/basic/world/movement-volumes#flow), Look, Camera, [Effects in the game](/basic/world/movement-volumes#effects-of-water-and-rivers), Sound, Editor. See [Movement volumes](/basic/world/movement-volumes) |
-| **Audio zone** | none | **Sound**: the [audio profile](/basic/world/audio-zones#the-audio-profile) in full, with a preset menu. Editor (the colour of the box) |
+| **Audio zone** | none | **Sound**: the [audio profile](/basic/world/audio-zones#the-audio-profile) in full, with a preset menu. Editor (the color of the box) |
 | **Zone volume** | **Zone**, **Priority** | Editor |
 | **Shelter volume** | **Preset** menu (Wooden cabin, Cave, Tent and yours), **Keeps off**, **Stops effects** | **Sound**: the audio profile in full and the list of weather sounds. See [Shelters](/basic/world/shelter) |
 

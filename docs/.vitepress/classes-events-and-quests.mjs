@@ -348,6 +348,11 @@ export const groups = [
         "file": "data_classes/events/event_triggers/interactable_object/object_trap_trigger.gd"
       },
       {
+        "name": "PlatformStopTrigger",
+        "base": "EventTrigger",
+        "file": "data_classes/events/event_triggers/interactable_object/platform_stop_trigger.gd"
+      },
+      {
         "name": "PlayerGatheredTrigger",
         "base": "PlayerEventTrigger",
         "file": "data_classes/events/event_triggers/interactable_object/player_gathered_trigger.gd"
@@ -1059,6 +1064,11 @@ export const groups = [
         "name": "ManipulateCameraAction",
         "base": "EventAction",
         "file": "data_classes/events/event_actions/general/camera_manipulate_action.gd"
+      },
+      {
+        "name": "MovePlatformAction",
+        "base": "EventAction",
+        "file": "data_classes/events/event_actions/general/move_platform_action.gd"
       },
       {
         "name": "RunEventAction",

@@ -63,7 +63,7 @@ A character the player makes in character creation is a *custom character defini
 
 Every member of the party is a player. The one the player controls is the **current player**. The others are **companions**, controlled by AI:
 
-- Out of combat a companion follows the current player, a little farther back for each companion down the line. It runs when it is far and walks when it is close, and is moved next to the player if it falls 40 metres behind (after a loading or a teleport).
+- Out of combat a companion follows the current player, a little farther back for each companion down the line. It runs when it is far and walks when it is close, and is moved next to the player if it falls 40 meters behind (after a loading or a teleport).
 - In combat it joins a fight near any party member, chases the target, attacks with its basic attack and uses its abilities: an ability that targets an enemy is used on the target when it is ready and in range; an ability that targets an ally is used on the most hurt member below 70 % health. Abilities that target the caster, the ground or an aim are not used by the AI yet.
 - When the fight is over it searches for a moment, then follows again.
 

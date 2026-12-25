@@ -49,7 +49,7 @@ The kind of mark
 
 ### float size = 3.0 {#prop-size}
 
-How wide the mark is, in metres
+How wide the mark is, in meters
 
 ### float fade_seconds = 60.0 {#prop-fade-seconds}
 
@@ -57,7 +57,7 @@ How long the mark stays before it fades out, in seconds
 
 ### Color color = Color(0.04, 0.035, 0.03, 0.85) {#prop-color}
 
-The colour of the mark and how strong it is (the alpha)
+The color of the mark and how strong it is (the alpha)
 
 ### Texture2D picture = null {#prop-picture}
 

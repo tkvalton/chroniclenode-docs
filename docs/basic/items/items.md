@@ -2,7 +2,7 @@
 
 <Shot name="items-editor" caption="The Items editor (Items > Items)." />
 
-An **item** definition says what a thing in the bag is: a sword, a potion, a letter, a gem. The list on the left holds every item of the game. **Add** asks for the **kind** of item and makes a new one; the kind decides which section of properties the editor shows. The kind of an item cannot be changed afterwards.
+An **item** definition says what a thing in the bag is: a sword, a potion, a letter, a gem. The list on the left holds every item of the game. **Add** asks for the **kind** of item and makes a new one; the kind decides which section of properties the editor shows. The kind of an item cannot be changed afterward.
 
 ## The kinds
 
@@ -179,7 +179,7 @@ The three `Allows` fields add up: the scroll fits an item if **any** of them say
 | **Max charges** | The most charges the item can hold | `1` |
 | **Starting charges** | Charges a new copy has | `1` |
 | **Charges per use** | Charges one use takes | `1` |
-| **Consume on start** | On: the charges are taken when the use begins (only if it really begins). Off: once, when the ability completes; a cancelled or interrupted cast takes none | on |
+| **Consume on start** | On: the charges are taken when the use begins (only if it really begins). Off: once, when the ability completes; a canceled or interrupted cast takes none | on |
 | **Starts the global cooldown** | On: using the item starts the user's [global cooldown](/basic/keywords#global-cooldown), and the item cannot be used while the global cooldown runs. Off: the item does neither, whatever its ability says | off |
 
 The item is spent when its last charge is used.

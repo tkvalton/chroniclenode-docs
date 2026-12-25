@@ -33,7 +33,7 @@ Core stats are overrides: leave one at `0` and the entity uses the default of th
 | Core stat | What it is | Default |
 |---|---|---|
 | **Weapon damage**, **Weapon variance**, **Weapon speed** | An intrinsic weapon: damage and swing speed with no item. An NPC that bites uses these | `0` |
-| **Movement speed** | Metres per second | `6` |
+| **Movement speed** | Meters per second | `6` |
 | **Attack speed** | A multiplier of the attack rate | `1` |
 | **Global cooldown** | Seconds the [global cooldown](/basic/keywords#global-cooldown) lasts | `1.5` |
 | **Cast speed** | A multiplier: how much faster [casts](/basic/abilities-and-effects/using-an-ability) finish | `1` |

@@ -117,7 +117,7 @@ Emitted when the entity loses sight of the player it was after.
 
 ## Constants
 
-- `float` **PLAYER_DETECTION_RADIUS** = `10.0` - How near the player must come for "Player nearby" reactions (the Behaviour tab draws this circle)
+- `float` **PLAYER_DETECTION_RADIUS** = `10.0` - How near the player must come for "Player nearby" reactions (the Behavior tab draws this circle)
 
 ## Variable descriptions
 
@@ -159,7 +159,7 @@ How far an NPC follows from where it joined its fight, and its way back (null: a
 
 ### int event_behavior_script_id = 0 {#var-event-behavior-script-id}
 
-The behaviour script and the combat script an event gave the entity (their database ids, 0 = its own ones). A save keeps them, and the entity keeps them when it is switched off and on again (finding S14 of the save audit)
+The behavior script and the combat script an event gave the entity (their database ids, 0 = its own ones). A save keeps them, and the entity keeps them when it is switched off and on again (finding S14 of the save audit)
 
 ### int event_combat_script_id = 0 {#var-event-combat-script-id}
 
@@ -369,7 +369,7 @@ Save runtime state for behavior and combat scripts
 
 ### void replace_behavior_script( script: ModularBehaviorScript, system_hub: GameHost.SystemHub, start: bool = true ) {#method-replace-behavior-script}
 
-Gives the entity another behaviour script (SetEntityBehaviorScriptAction, or a load that puts back what an event gave): the old one is paused, the entity gets its own copy of the new one, and it runs when `start` and the entity is active
+Gives the entity another behavior script (SetEntityBehaviorScriptAction, or a load that puts back what an event gave): the old one is paused, the entity gets its own copy of the new one, and it runs when `start` and the entity is active
 
 ### void replace_combat_script( script: ModularCombatScript, system_hub: GameHost.SystemHub, start: bool = true ) {#method-replace-combat-script}
 

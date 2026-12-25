@@ -71,7 +71,7 @@ This is expected. The toolkit starts every new game in a *starting map*, and a n
 
 ## Next
 
-1. [The editor at a glance](/general/editor-tour) shows how the editors are organised.
+1. [The editor at a glance](/general/editor-tour) shows how the editors are organized.
 2. The [Basic guide](/basic/) has a chapter for each part of the editor, including the world editor and the Game Settings you need to choose a starting map.
 3. [Exporting your game](/general/exporting), when you want others to play it.
 

@@ -48,7 +48,7 @@ Right-click a resource in the list of its editor:
 
 | Entry | What it does |
 |---|---|
-| **Delete** | Asks first and names what refers to the resource. It is greyed out for the resources that [every project has](#resources-that-are-already-there) |
+| **Delete** | Asks first and names what refers to the resource. It is grayed out for the resources that [every project has](#resources-that-are-already-there) |
 | **Duplicate** | Makes a copy with an ID of its own, named after the original with *copy* added, and opens it |
 | **Copy Path** | Copies the path of the file, to use in a script or to find the file |
 

@@ -28,7 +28,7 @@ A spawner has `get_slot_count()` slots: one for *Point*, `max_alive` for *Volume
 
 `_fill_slot` rolls `SpawnTableDefinition.roll`; *Nothing* (or an empty roll) sends the slot to **waiting**. The result is a **plan** (`kind`, `target_id`, `count`, `level`, `amount`, `group`, and `place` in the Volume and Painted modes) that `_make(plan, place)` turns into nodes: `ObjectRegistry.spawn_npc(id, position, level)`, `spawn_interactable`, or `LootDispatcher.deliver_to_ground`. Every node gets the meta `spawner_made`. A group (`group` and more than one member) gets a new `EncounterGroup` registered with the registry.
 
-`spawn_npc` takes a **level**: it is kept in `Entity.spawn_level_override` and `NpcLevels.base_level_of` honours it.
+`spawn_npc` takes a **level**: it is kept in `Entity.spawn_level_override` and `NpcLevels.base_level_of` honors it.
 
 ## What is made: SpawnMaker
 
@@ -64,7 +64,7 @@ The *Volume* activation and despawn distances are counted from the **world box o
 
 ## Editor
 
-The Spawners button of the placement tool is `PlacementKinds.Kind.SPAWNER` (three entries: point, volume with a box shape, painted; the ghost is a ball or a box; it goes in the *Spawners* container). The volume and the painted entry give the new node a `UniqueSpawnerData` with the mode, which the record made on entering the scene takes over (with the density, slope and colour).
+The Spawners button of the placement tool is `PlacementKinds.Kind.SPAWNER` (three entries: point, volume with a box shape, painted; the ghost is a ball or a box; it goes in the *Spawners* container). The volume and the painted entry give the new node a `UniqueSpawnerData` with the mode, which the record made on entering the scene takes over (with the density, slope and color).
 
 The terrain tools: `TerrainSpawnerBrush` (extends `TerrainZoneBrush` and works in `TerrainLayers.SPAWNERS` with `settings.spawner_id`; the tool ids are `spawner_paint`, `spawner_fill`, `spawner_erase`, category *Spawners*, icons `spawner_*.svg` in `assets/toolbar_icons/terrain`), `TerrainPaletteBar.Mode.SPAWNERS` (the Spawners bar: the Painted spawners of the world of the scene, each with a swatch of its `paint_color`) and `ChronicleTerrain.overlay_layer` (the layer the overlay of the *Zones* button shows: `TerrainEditorTool._update_palettes` sets it to the spawners while a spawner tool is chosen and back to the zones for a zone tool). `ChronicleTerrain.get_spawner_at(x, z)` reads the paint. The overlay is its own flag in `TerrainOverlaySettings` (`spawners`, which turns `zones` off and the other way round; `apply_to` sets `terrain.overlay_layer` and passes `zones or spawners` to `set_overlay`), with a Spawners button in the view bar and the hotkey action `overlay_spawners`. When a Painted spawner is deleted (`Spawner._on_deleted` in the editor, or `WorldScene` when the scene is saved without it) `Spawner.erase_paint(root, id)` calls `TerrainLayers.clear_value(SPAWNERS, id, record)` on every terrain below the root. The Unique Object panel shows the groups of `UniqueSpawnerData`; the Uniques editor has a **Spawners** type with its own list and info text. The icon is `res://addons/chroniclenode/assets/node_icons/spawner_icon.svg`.
 

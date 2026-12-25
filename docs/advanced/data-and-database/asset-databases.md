@@ -31,7 +31,7 @@ They are what you manage in the **Entity Assets** and **Assets** categories of t
 
 ## Audio and albums
 
-`DatabaseAudio` reads `src/data/audio/`. The folders are described by `SFX_CATEGORIES`, each with a **pattern** that says how its folder is organised:
+`DatabaseAudio` reads `src/data/audio/`. The folders are described by `SFX_CATEGORIES`, each with a **pattern** that says how its folder is organized:
 
 | Pattern | Layout | Used by |
 |---|---|---|

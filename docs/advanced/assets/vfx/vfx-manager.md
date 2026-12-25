@@ -71,8 +71,8 @@ TRACKING:
 
 ## Constants
 
-- `float` **JUMP_SPEED** = `60.0` - Faster than this (metres a second) is no movement: the mover was put there (the frame is skipped)
-- `float` **HEADING_SPEED** = `0.5` - Below this level speed (metres a second) a Travel effect keeps its heading
+- `float` **JUMP_SPEED** = `60.0` - Faster than this (meters a second) is no movement: the mover was put there (the frame is skipped)
+- `float` **HEADING_SPEED** = `0.5` - Below this level speed (meters a second) a Travel effect keeps its heading
 - `int` **MAX_POOL_SIZE** = `500` - The most effects the pool keeps.
 
 ## Variable descriptions

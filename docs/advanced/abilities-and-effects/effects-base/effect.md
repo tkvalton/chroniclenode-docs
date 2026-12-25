@@ -248,7 +248,7 @@ The effect ends after this many uses of abilities by the entity it is on (0 = no
 
 ### UseCount uses_count = UseCount.ANY_ABILITY {#prop-uses-count}
 
-Which uses count towards `max_uses`
+Which uses count toward `max_uses`
 
 ### int uses_filter_id = 0 {#prop-uses-filter-id}
 
@@ -464,5 +464,5 @@ The factor a drawn shot's charge puts on a value: 1 for a fully drawn shot (or a
 
 ### bool counts_as_use( ability: AbilityInstance, abilities: AbilityComponent ) {#method-counts-as-use}
 
-Does this use of an ability count towards `max_uses`?
+Does this use of an ability count toward `max_uses`?
 

@@ -13,7 +13,7 @@ Open **Terrain settings > Navigation** next to the Terrain button (the Terrain m
 
 Under the buttons a line says where you are: **Not baked yet**, **N of M tiles out of date**, or **Up to date**.
 
-While it bakes, the top bar of the 3D view shows a **progress bar** with what is being baked (the tile and the entity size) and a **Cancel** button. The bake runs in the background, so you can keep working; Cancel stops after the mesh being baked. Every finished mesh is saved at once, so a cancelled bake keeps what it did.
+While it bakes, the top bar of the 3D view shows a **progress bar** with what is being baked (the tile and the entity size) and a **Cancel** button. The bake runs in the background, so you can keep working; Cancel stops after the mesh being baked. Every finished mesh is saved at once, so a canceled bake keeps what it did.
 
 ::: tip How long it takes
 Each tile is baked once for every distinct entity size. On hilly ground at the default settings a mesh takes about a third of a second; making the cell size smaller (0.25) takes about five times longer.
@@ -25,7 +25,7 @@ The **foliage** you scatter or paint ([Foliage tools](/basic/world/terrain-folia
 
 ### Out of date
 
-The navigation of a tile goes **out of date** when you change the ground there: sculpting, holes, not-walkable ground. The tiles **next to it** go out of date too, because a bake looks a few metres into its neighbours so that the meshes of two tiles meet exactly at the border. The Navigation panel and the [world check](/basic/world/terrain#the-world-check) say so; bake again before you test the game.
+The navigation of a tile goes **out of date** when you change the ground there: sculpting, holes, not-walkable ground. The tiles **next to it** go out of date too, because a bake looks a few meters into its neighbors so that the meshes of two tiles meet exactly at the border. The Navigation panel and the [world check](/basic/world/terrain#the-world-check) say so; bake again before you test the game.
 
 Undoing an edit does not make the navigation current again. Bake once you are happy with the ground.
 
@@ -98,7 +98,7 @@ In **Game Settings > Terrain Settings > Navigation**:
 |---|---|
 | **Navigation cell size** | How fine the mesh is (0.5 or 0.25 m). Changing it makes the baked navigation out of date |
 | **Navigation max slope** | The steepest ground an entity walks (degrees) |
-| **Navigation max climb** | The highest step an entity climbs without a ramp (metres) |
+| **Navigation max climb** | The highest step an entity climbs without a ramp (meters) |
 | **Navigation tiny / small / normal / large / huge** | Which entity sizes get a mesh. Leave **Normal** ticked: it is the navigation the world's own questions ("can something stand here?") use |
 
 When you change which sizes are ticked and bake, the meshes of sizes you took out are deleted.

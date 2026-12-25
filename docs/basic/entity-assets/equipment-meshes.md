@@ -1,6 +1,6 @@
 # Equipment Meshes
 
-The **mesh library** holds everything that is worn, held or painted onto a character: weapons, the body parts and attachments of armor, facial features, and the materials that colour them. **Entity Assets > Equipment Meshes** shows it as a tree with a search box and a filter, and edits the settings of the selected mesh.
+The **mesh library** holds everything that is worn, held or painted onto a character: weapons, the body parts and attachments of armor, facial features, and the materials that color them. **Entity Assets > Equipment Meshes** shows it as a tree with a search box and a filter, and edits the settings of the selected mesh.
 
 Meshes are model files: `.glb`, `.gltf`, `.fbx` or `.blend` models, `.obj` files, or `.tres` and `.res` mesh resources. A model that Godot imports as a **scene** (`.glb`, `.gltf`, `.fbx`, `.blend`) must hold **one mesh node**: the library takes the mesh of that node. Which format to use, and how to prepare a piece, is on [Supported files and best practice](/basic/assets/file-types); a guided example is the [walkthrough](/basic/assets/walkthrough).
 
@@ -75,7 +75,7 @@ A weapon mesh has three more settings, with fine steps (0.001):
 | **Enchant VFX position** | Where the glow of an enchantment appears on the weapon |
 | **Projectile spawn point** | Where arrows, bolts and shots leave the weapon |
 
-These are set in the **3D view** of the weapon too: it is held in the hand of the figure (a skeleton you choose), and the tools above the view (**Grip**, **Enchant**, **Spawn**) put handles on it. The handle you picked has the **move gizmo**: hold its red X, green Y or blue Z arrow and drag to move it along that axis only (Ctrl: steps of a centimetre; **Local axes** turns the arrows to the weapon's own).
+These are set in the **3D view** of the weapon too: it is held in the hand of the figure (a skeleton you choose), and the tools above the view (**Grip**, **Enchant**, **Spawn**) put handles on it. The handle you picked has the **move gizmo**: hold its red X, green Y or blue Z arrow and drag to move it along that axis only (Ctrl: steps of a centimeter; **Local axes** turns the arrows to the weapon's own).
 
 The weapon is held by the **grip** of the skeleton (set once per skeleton in [Skeletons](/basic/entity-assets/skeletons#the-weapon-grips)), and a weapon's pivot should be its handle. The position and rotation offsets are only for a weapon whose model does not have its pivot at the handle.
 

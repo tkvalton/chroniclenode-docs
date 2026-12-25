@@ -48,7 +48,7 @@ The [Trainers](/basic/behaviors/trainers), [Skill tiers and specializations](/ba
 - **Points** mode: `skill_points_per_craft × factor × (1 + bonus)` plus what was left of the last craft; the whole part goes to `add_experience`.
 - **Skill-ups** mode: with a chance of `factor × (1 + bonus)` (up to 1) `change_skill_level(1)` and the signal `skill_up`; nothing at the cap of the tier or the highest level.
 
-`CraftSchoolDefinition.get_skill_point_cost_for_level(level)` uses `level_cost_formula(level - 1)` when it has one, else the straight price. [`CraftingRecipeDefinition.get_skill_band(level)`](/advanced/items/crafting/crafting-recipe-definition) gives the colour band (`SkillBand`) for the interface.
+`CraftSchoolDefinition.get_skill_point_cost_for_level(level)` uses `level_cost_formula(level - 1)` when it has one, else the straight price. [`CraftingRecipeDefinition.get_skill_band(level)`](/advanced/items/crafting/crafting-recipe-definition) gives the color band (`SkillBand`) for the interface.
 
 ## Tiers and specializations in the trackers
 

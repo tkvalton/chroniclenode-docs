@@ -6,10 +6,10 @@ Some abilities go where the player looks, not at a selected target: a bow, a gun
 
 An entity has an **aim**: where it is aiming from (the muzzle), the direction, the point the aim hits, and the entity under it.
 
-- For the **player in control**, the aim is a ray from the centre of the screen while the mouse is captured for mouse-look, and otherwise a ray under the mouse pointer. So a shoulder-camera shooter and a point-and-click game both shoot where the player is pointing.
+- For the **player in control**, the aim is a ray from the center of the screen while the mouse is captured for mouse-look, and otherwise a ray under the mouse pointer. So a shoulder-camera shooter and a point-and-click game both shoot where the player is pointing.
 - For **NPCs and companions**, the aim is their current target.
 
-The shot flies from the muzzle towards the aimed point, so even with a camera over the shoulder it goes where the camera looks.
+The shot flies from the muzzle toward the aimed point, so even with a camera over the shoulder it goes where the camera looks.
 
 ## The Aimed strategy
 
@@ -53,7 +53,7 @@ The time a shot is held is its **charge**. Effects can use it:
 
 ## Hitscan
 
-A **Hitscan** effect is an instant line from the muzzle towards the target (or the aimed point), up to a maximum range. The effects inside it are applied to the entities the line meets. Nothing flies, so nothing can be dodged. It can pierce a number of entities, and walls stop it unless you say otherwise. Hitscan is an [effect type](/basic/abilities-and-effects/effect-types), described with the other types in the Effects chapter.
+A **Hitscan** effect is an instant line from the muzzle toward the target (or the aimed point), up to a maximum range. The effects inside it are applied to the entities the line meets. Nothing flies, so nothing can be dodged. It can pierce a number of entities, and walls stop it unless you say otherwise. Hitscan is an [effect type](/basic/abilities-and-effects/effect-types), described with the other types in the Effects chapter.
 
 ## In the demo
 

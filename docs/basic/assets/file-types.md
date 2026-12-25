@@ -24,7 +24,7 @@ Godot imports most of these files for you: when you put a `.glb`, a `.png` or a 
 | Format | Use it? | Why |
 |---|---|---|
 | **glTF 2.0** (`.glb`, or `.gltf` with its files) | **Yes, first choice** | It is the format Godot recommends. It carries meshes, skins, bones, animations and materials, and exports well from Blender and most tools. A `.glb` is one file |
-| **FBX** (`.fbx`) | Yes | Many asset packs are sold as FBX. Godot reads it itself. Watch the **scale** (FBX files from some tools are in centimetres, a character 100 times too big) and the **axes**; fix them in the import settings of Godot or in your 3D program |
+| **FBX** (`.fbx`) | Yes | Many asset packs are sold as FBX. Godot reads it itself. Watch the **scale** (FBX files from some tools are in centimeters, a character 100 times too big) and the **axes**; fix them in the import settings of Godot or in your 3D program |
 | **Blender** (`.blend`) | Yes, if your whole team has Blender | Godot asks Blender to convert the file when you import it, so **Blender must be installed** and its path set in the Godot editor settings (*Editor Settings > FileSystem > Import > Blender*). Importing is slower, and a computer without Blender cannot import it. The editor cannot import `.blend` on a phone or in the browser. For a team, exporting a `.glb` is simpler |
 | **OBJ** (`.obj`) | For plain props | It holds a static mesh and no more: no bones, no skin, no animation. Good for a sword or a shield, not for a character part that bends |
 | **Godot mesh resource** (`.tres`, `.res`) | If you already have them | The toolkit keeps the settings of the mesh inside the file. `.tres` is text and easy to read in version control; `.res` is binary and smaller, and is tied to the Godot version |
@@ -93,8 +93,8 @@ The animation library holds Godot `Animation` resources (`.res` or `.anim`), one
 
 ## Naming and folders
 
-- Names in `lower_case_with_underscores`, no spaces. The editor shows them capitalised and reads them from the folder.
-- Let the **folder be the organisation**: the library finds a thing by where it is. Make new categories with the **Settings** menu of each editor, not by hand, so they get all the folders they need.
+- Names in `lower_case_with_underscores`, no spaces. The editor shows them capitalized and reads them from the folder.
+- Let the **folder be the organization**: the library finds a thing by where it is. Make new categories with the **Settings** menu of each editor, not by hand, so they get all the folders they need.
 - Commit the `.import` files and the files in `src/data/`. Do not commit the `.godot/` folder.
 
 ## See also

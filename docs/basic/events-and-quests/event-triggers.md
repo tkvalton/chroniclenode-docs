@@ -185,7 +185,7 @@ The sentence follows your choice. In the table below, `0` means *any* where it s
 | [**Unit Combat State Changed**](/advanced/events-and-quests/triggers-unit/unit-combat-state-trigger) (`UnitCombatStateTrigger`) | Enters or leaves combat |
 | [**Unit Damage Dealt**](/advanced/events-and-quests/triggers-unit/unit-damage-dealt-trigger) (`UnitDamageDealtTrigger`) | Deals damage. A dodged or immune hit does not count |
 | [**Unit Damage Incoming**](/advanced/events-and-quests/triggers-unit/unit-damage-incoming-trigger) (`UnitDamageIncomingTrigger`) | Is about to take damage, before armor, blocks and shields. An amount, and a damage type (`0` = any) |
-| [**Unit Damage Mitigated**](/advanced/events-and-quests/triggers-unit/unit-damage-mitigated-trigger) (`UnitDamageMitigatedTrigger`) | Its defences (armor, block, dodge) take something off a hit. A least amount, and a stat (`0` = any) |
+| [**Unit Damage Mitigated**](/advanced/events-and-quests/triggers-unit/unit-damage-mitigated-trigger) (`UnitDamageMitigatedTrigger`) | Its defenses (armor, block, dodge) take something off a hit. A least amount, and a stat (`0` = any) |
 | [**Unit Damage Taken**](/advanced/events-and-quests/triggers-unit/unit-damage-taken-trigger) (`UnitDamageTakenTrigger`) | Takes damage: the amount of one hit, compared with a number |
 | [**Unit Death**](/advanced/events-and-quests/triggers-unit/unit-death-trigger) (`UnitDeathTrigger`) | Dies. It can count several deaths ("kill 5 wolves") |
 | [**Unit Effect Change**](/advanced/events-and-quests/triggers-unit/unit-effect-trigger) (`UnitEffectTrigger`) | Gains or loses an effect (`0` = any) |

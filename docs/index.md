@@ -11,7 +11,7 @@ This is the documentation of **ChronicleNode**, the RPG toolkit for the Godot en
 New here? Start with [General](/general/): it installs the addon and walks you through the editor.
 :::
 
-## How the documentation is organised
+## How the documentation is organized
 
 | Section | For | What is in it |
 |---|---|---|

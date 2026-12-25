@@ -60,7 +60,7 @@ Off: the effect plays alongside the mark of the terrain
 
 ### float trail_min_speed = 0.0 {#prop-trail-min-speed}
 
-Metres a second below which there is no trail
+Meters a second below which there is no trail
 
 *Jumps and falls*
 
@@ -74,7 +74,7 @@ Metres a second below which there is no trail
 
 ### float landing_min_fall_speed = 5.0 {#prop-landing-min-fall-speed}
 
-The landing plays when it comes down faster than this (metres a second)
+The landing plays when it comes down faster than this (meters a second)
 
 ## Method descriptions
 

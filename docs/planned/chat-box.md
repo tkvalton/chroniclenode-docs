@@ -24,7 +24,7 @@ One manager takes every message of the game. A system **posts** a message to a *
 
 | Part | What it is |
 |---|---|
-| **Channel** | One **kind** of message (channels are flat). A channel has a name, a **colour** (chosen in the editor), a message template and two flags: *also show as a fading message* and *keep in the save*. A channel a player can type into also has a command, a range or a membership (see [Talking channels](#talking-channels)) |
+| **Channel** | One **kind** of message (channels are flat). A channel has a name, a **color** (chosen in the editor), a message template and two flags: *also show as a fading message* and *keep in the save*. A channel a player can type into also has a command, a range or a membership (see [Talking channels](#talking-channels)) |
 | **Message** | A line of text made for a channel, with the data it was made from (the item, the amount, the entity) |
 | **Viewer** | A UI node with a list of channels. The chat box, a toast, the warning label and the loot feed are all viewers |
 
@@ -40,7 +40,7 @@ The channels the toolkit ships with are listed [below](#the-channels-the-toolkit
 
 ### The channels the toolkit ships with
 
-The names, colours and flags are edited on the **Chat** page of the Game Settings, and a game adds its own.
+The names, colors and flags are edited on the **Chat** page of the Game Settings, and a game adds its own.
 
 | Group | Channels |
 |---|---|
@@ -69,7 +69,7 @@ A **listener** for each system turns the signals that exist already into message
 
 - A message is written **as it is shown**. The text is made when the message arrives, in the language of the player at that moment. Lines that are in the box stay in the language they were written in; new lines use the new language.
 - A channel can be marked **also show as a fading message** (a level up probably should). The fading messages that exist today are the same system, so the two are one.
-- A channel's colour is a colour picker in the editor, so the chat, the toasts and the labels agree.
+- A channel's color is a color picker in the editor, so the chat, the toasts and the labels agree.
 - A channel can be marked **keep in the save**, so the lines come back after a load.
 
 ## Combat
@@ -206,7 +206,7 @@ A channel can be one a player **types into**. Such a channel has:
 |---|---|
 | **Command** | `/say` (`/s`), `/yell` (`/y`), `/party` (`/p`), `/guild` (`/g`) ... and an alias list |
 | **Who receives it** | One rule (below) |
-| **Range** | For a proximity channel, the distance in metres |
+| **Range** | For a proximity channel, the distance in meters |
 | **Membership** | Fixed (you are in your party, your guild), or **joined** by the player (a public or private channel) |
 | **Language** | Whether what is said is carried in a [language](#languages) |
 

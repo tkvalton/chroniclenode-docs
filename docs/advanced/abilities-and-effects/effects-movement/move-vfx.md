@@ -27,11 +27,11 @@ Has the effect any of the three slots?
 
 ### void begin( instance: EffectInstance, mover: Entity, direction: Vector3, lasting: bool = true, speed: float = 0.0 ) {#method-begin}
 
-A move starts, the mover still where it was. `direction`: the way of the move. `lasting` false: a move that is over at once (no While moving). `speed`: the metres a second it sets off with (0 when not known)
+A move starts, the mover still where it was. `direction`: the way of the move. `lasting` false: a move that is over at once (no While moving). `speed`: the meters a second it sets off with (0 when not known)
 
 ### void arrive( instance: EffectInstance, mover: Entity, direction: Vector3 = Vector3.ZERO, at: Variant = null ) {#method-arrive}
 
-The move is over where the mover is now (or at `at`): the loop ends through its end animation and On arrival plays. `direction`: the last way it travelled (zero: from where it started to where it ends). Nothing for a move that was not begun, that was taken over, or of a mover that died
+The move is over where the mover is now (or at `at`): the loop ends through its end animation and On arrival plays. `direction`: the last way it traveled (zero: from where it started to where it ends). Nothing for a move that was not begun, that was taken over, or of a mover that died
 
 ### void stop( instance: EffectInstance, mover: Entity = null ) {#method-stop}
 
