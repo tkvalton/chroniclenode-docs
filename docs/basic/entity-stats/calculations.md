@@ -44,7 +44,7 @@ The editor has a tab for each calculation. A tab lists the modifiers in the orde
 | Part | What it does |
 |---|---|
 | **Tab** | Damage Done, Damage Taken, Healing Done, Healing Taken |
-| **List** | Every modifier that affects this calculation: the stat, the calculation type (Addition, Subtraction, Multiplication, Percentage Increase, Percentage Decrease, Set Value), its priority and its place in the order. **Double-click** an entry to open its stat |
+| **List** | Every modifier that affects this calculation, grouped by priority, in the columns **Priority**, **Stat**, **How** (Adds, Takes off, Multiplies, More %, Less %, Sets to) and **What each point does** (for example "+0.5% per point", with the trigger tag or damage type it is limited to). **Double-click** an entry to open its stat |
 | **Info panel** | Click an entry to see its **Execution Order** and a priority field. **Apply Priority** saves the new priority on the effect |
 | **Refresh All** | Reloads the lists from the stats |
 | **Priority Guide** | A short explanation of the priority ranges |

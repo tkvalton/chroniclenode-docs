@@ -65,7 +65,7 @@ An empty **Done** cell: not taken yet.
 | `effect-amount.png` | `/basic/abilities-and-effects/effect-amount` | The Amount section of a Damage effect. Add one part, so that a part shows. | yes |
 | `immunities-editor.png` | `/basic/abilities-and-effects/immunities` | The Immunities editor (Abilities & Effects > Immunities), one entry selected. | yes |
 | `skill-trees-editor.png` | `/basic/abilities-and-effects/skill-trees` | The Skill Trees editor (Abilities & Effects > Skill Trees), one entry selected. | yes |
-| `behavior-scripts-editor.png` | `/basic/behaviors/behavior-scripts` | The Behavior Scripts editor (Behaviors > Behavior Scripts), one entry selected. |  |
+| `behavior-scripts-editor.png` | `/basic/behaviors/behavior-scripts` | The Behavior Scripts editor (Behaviors > Behavior Scripts), one entry selected. | yes |
 | `combat-scripts-editor.png` | `/basic/behaviors/combat-scripts` | The Combat Scripts editor (Behaviors > Combat Scripts), one entry selected. | yes |
 | `conversations-editor.png` | `/basic/behaviors/conversations` | The Conversations editor (Behaviors > Conversations), one entry selected. | yes |
 | `factions-editor.png` | `/basic/behaviors/factions` | The Factions editor (Behaviors > Factions), one entry selected. | yes |
