@@ -8,9 +8,10 @@ The options window of the game (in the main menu and the pause menu) is built fr
 
 The settings are in tabs. Next to every setting is a **checkbox**: ticked means "the player can change this". Hover a setting for its description.
 
+A change is saved by itself and can be undone with **Ctrl+Z**; the other **Game Settings** editors (Gameplay Config, Terrain Settings, Character Creation, UI Settings) do the same.
+
 | Button | What it does |
 |---|---|
-| **Save All** | Saves the defaults and the list of ticked options |
 | **Reset to Defaults** | Puts every setting back to the value it had when the toolkit was installed |
 | **Enable All**, **Disable All** | Ticks or unticks every checkbox |
 | **Clear User Settings** | Deletes your own `settings.cfg` (see below), so you can test the defaults as a new player would see them |
@@ -24,7 +25,7 @@ The settings are in tabs. Next to every setting is a **checkbox**: ticked means 
 | **Text language** | The language of the text of the game: a language of the [Localization](/basic/game-settings/localization) tab. Empty = the language of the computer when the game has it, else the source language. The settings window shows the languages of the game | empty |
 | **Voice language** | The language of the spoken voice lines. Empty = the language of the text. A line with no recording in the language plays in the default recording | empty |
 | **Subtitles enabled** | Show subtitles: the [Subtitles element](/basic/user-interface/hud) of the HUD shows the subtitle of a voice line while it plays, and hides it at once when this is turned off | off |
-| **Auto save** and **Auto save frequency** | Allow autosaves, and the seconds between them (60 to 3600). *Not used yet: nothing reads them. The game autosaves when the player leaves to the menu or quits, whatever these say* | off, 300 |
+| **Auto save** and **Auto save frequency** | Allow autosaves, and the seconds between them (60 to 3600). With it on, an autosave is made every so many seconds of play, besides those made when the player leaves or quits and after a change of map (an autosave that comes during a fight waits until it ends) | off, 300 |
 | **Crouch mode** | **Hold** the key to crouch, or **toggle** | Hold |
 | **Mouse sensitivity** | How fast the camera and character turn with the mouse. `0.01` to `1` (it can never be `0`, or the player could lock themselves out). This is the one slider most games show | `0.22` |
 | **Mouse X / Y axis sensitivity** | Fine-tuning relative to the master: `1` = the same, `0.5` = half as fast. Tick these only if players should set horizontal and vertical apart | `1` |

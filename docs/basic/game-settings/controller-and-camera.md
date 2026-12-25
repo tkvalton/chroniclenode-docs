@@ -55,6 +55,8 @@ Either way an area that follows the direction of its caster (a cone) goes the wa
 | **Target lock rotation speed** | How fast the character turns to the locked target | `10` |
 | **Auto face on attack** | The character turns to its target when attacking | on |
 | **Enable keyboard interact** | The E key interacts | on |
+
+The point-and-click controllers have **Allow Keyboard Interact** (the interact key works as well as the click; off by default), and the single-character one also **Hold To Move** (off by default). Both are in the Controller tab of the [Gameplay Config](/basic/game-settings/gameplay-config).
 | **Fire aimed attack with primary** | With a bow or gun, holding the primary button while looking around fires the aimed attack at the crosshair | on |
 | **Look sensitivity scale** | The feel of this preset relative to the player's setting | `1` |
 | **Block input with window open** | The player ignores the keys and the mouse of the game while a [window](/basic/user-interface/ui-panels#which-windows-are-open-together) is open (the keys that open and close windows still work). All controllers have this option | off |

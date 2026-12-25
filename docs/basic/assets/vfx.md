@@ -28,6 +28,8 @@ The effect you select **plays in a 3D preview** that fills the panel on the righ
 | **Telegraph** | The warning that fills up on the ground, as the game draws it: the shape of the picture you selected (its outline and its fill), a **Size**, a **Colour** (red to begin with) and the **Fill** (or **Auto**, which fills it again and again). The **Shape** menu (circle or square) is for the old telegraphs that have no picture and is off while a picture is shown. The size and colour of a real telegraph come from the ability that uses it |
 | **Material** | The material on a capsule the size of a character, as its material override |
 
+**Move** lets the figure walk with its points and the effect on them, forward, back, to the sides or in a circle, with the camera and the ground going along: see how trails, emitters that follow the speed and the orientation **Travel** behave when their owner moves.
+
 The **Speed** slider (0.1x to 2x) slows the effect down to look at it. The **Scale** slider (0.1x to 4x, **1x** puts it back) shows a loop or a one shot bigger or smaller, as a selection's *Scale* plays it in game (below). The **Offset** boxes beside it (**Side**, **Up**, **Fwd**, in metres) show the effect moved from its point, as a selection's *Offset* plays it. The preview starts the particles and the animations of the scene the way the effect does and places the parts of a beam and a path itself; it does not run the game side of the effect (pools, timers, attaching to a creature).
 
 The same preview is in the **Select VFX** window of an ability or an effect: the effect you click in the list plays next to it.
