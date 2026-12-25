@@ -61,7 +61,7 @@ An empty **Done** cell: not taken yet.
 | `general-editor-layout.png` | `/general/editor-tour` | The list on the left and the fields of the selected item on the right. | yes |
 | `general-project-import.png` | `/general/template` | Importing the template project: pick its project.godot in the Godot Project Manager. | yes |
 | `general-main-menu.png` | `/general/template` | The main menu of the demo. | yes |
-| `general-demo-world.png` | `/general/template` | The demo world: a target dummy and an enemy by the river. | yes |
+| `general-demo-world.png` | `/general/template` | The demo world, The Alder Valley: the view where a new game begins, with village houses and the minimap. | yes |
 | `effect-amount.png` | `/basic/abilities-and-effects/effect-amount` | The Amount section of a Damage effect. Add one part, so that a part shows. |  |
 | `immunities-editor.png` | `/basic/abilities-and-effects/immunities` | The Immunities editor (Abilities & Effects > Immunities), one entry selected. |  |
 | `skill-trees-editor.png` | `/basic/abilities-and-effects/skill-trees` | The Skill Trees editor (Abilities & Effects > Skill Trees), one entry selected. |  |
