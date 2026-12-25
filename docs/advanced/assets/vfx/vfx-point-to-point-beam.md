@@ -76,7 +76,7 @@ Beam animation state
 
 ## Constants
 
-- `float` **ALONG_LENGTH** = `RvfxBeamLayout.ALONG_LENGTH` - (2026-12-01) THE LAYOUT OF A BEAM'S LAYERS is the Rhys VFX Runtime's (RvfxBeamLayout in addons/rhys_vfx, synced from the VFX factory): the same code lays a beam out in the toolkit and in the packs. A particle layer spread along a beam (meta "beam_along") is made for a beam ALONG_LENGTH long: a shorter beam shows a part of its particles (amount_ratio)
+- `float` **ALONG_LENGTH** = `RvfxBeamLayout.ALONG_LENGTH` - (2026-12-01) THE LAYOUT OF A BEAM'S LAYERS is that of the VFX runtime (RvfxBeamLayout), which the effect packs use as well: the same code lays a beam out in the toolkit and in the packs. A particle layer spread along a beam (meta "beam_along") is made for a beam ALONG_LENGTH long: a shorter beam shows a part of its particles (amount_ratio)
 
 ## Property descriptions
 
