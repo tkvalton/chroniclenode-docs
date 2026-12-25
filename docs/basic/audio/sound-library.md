@@ -66,7 +66,7 @@ If a folder with a setting is renamed or deleted outside the editor, the bottom 
 
 ## Choosing a track in the editor
 
-Wherever the editor asks for music or an ambient sound, the **+** (or **...**) button opens the same **track window** of the library: the tracks of a [Music Album](/basic/audio/music-albums), the *Set Music Track* and *Set Ambience Track* event actions, the **Music** and **Ambient sound** of a [zone](/basic/world/zones#music-and-ambient-sound), a [weather](/basic/world/weather#sound), the weather sounds of a [shelter](/basic/world/shelter#the-sound-for-each-kind-of-weather) and the [menu music](/basic/audio/music-albums#menu-music). It shows the music or the ambient sounds (loop and non-loop), you listen to a file with **Preview**, and the files you choose are added.
+Wherever the editor asks for music or an ambient sound, the **+** (or **...**) button opens the same **track window** of the library: the tracks of a [Music Album](/basic/audio/music-albums), the *Set Music Track* and *Set Ambient Track* event actions, the **Music** and **Ambient sound** of a [zone](/basic/world/zones#music-and-ambient-sound), a [weather](/basic/world/weather#sound), the weather sounds of a [shelter](/basic/world/shelter#the-sound-for-each-kind-of-weather) and the [menu music](/basic/audio/music-albums#menu-music). It shows the music or the ambient sounds (loop and non-loop), you listen to a file with **Preview**, and the files you choose are added.
 
 **Import files...** in the window copies sound files into the folder it shows (the **Category** and **Type** at the top) and selects them, so a new track is two clicks. A file outside the library can still be typed in the line next to the button, but it is not offered in the window and the editor does not know it.
 
@@ -74,7 +74,7 @@ Wherever the editor asks for music or an ambient sound, the **+** (or **...**) b
 
 The **ui_sfx** category holds the sounds of the interface. The game looks for them by name: click, hover, confirm, cancel, error_click, panel, navigation, tab_switch, window_open, window_close, loot, purchase_sell_item, inventory_move, equip_item, quest_complete, quest_failed, game_over, character_select, level_up, notification, mail, and the item, crafting and map sounds: item_drop, item_use, money, craft_complete, item_break, item_repair, map_open, map_close, journal_update, achievement, cant_do. The item and crafting sounds are interface sounds, not a separate kind. In the tree of the Audio tab the names the game knows that have no folder yet are listed grayed, **(no sound yet)**: create the folder and import files into it.
 
-An **event** can play any of them with Play SFX Global (choose the *Interface sound* type of sound effect and the name). The interface itself plays them as it is built (the UI work).
+An **event** can play any of them with Play Sfx Global (choose the *Interface sound* type of sound effect and the name). The interface itself plays them as it is built (the UI work).
 
 ## Adding a sound folder
 

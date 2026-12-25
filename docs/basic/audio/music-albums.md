@@ -61,7 +61,7 @@ Which combat music plays is decided like this: the **encounter** the party is fi
 
 ## Loading
 
-When a world starts it looks through its zones, its weather and weather tables, its encounters and the Set Music Track and Set Ambience Track actions of its events, and asks for every track and every album track it finds to be loaded. By default the game goes on while they load; in the [Gameplay Config > Audio](/basic/game-settings/gameplay-config#audio) you can make the loading screen wait for them all (more memory at the start, no pause later). A track the world did not know about is loaded when it is needed.
+When a world starts it looks through its zones, its weather and weather tables, its encounters and the Set Music Track and Set Ambient Track actions of its events, and asks for every track and every album track it finds to be loaded. By default the game goes on while they load; in the [Gameplay Config > Audio](/basic/game-settings/gameplay-config#audio) you can make the loading screen wait for them all (more memory at the start, no pause later). A track the world did not know about is loaded when it is needed.
 
 ## Menu music
 

@@ -6,11 +6,11 @@ An event looks like this in the editor:
 
 ```text
 Event: The mill is haunted
-├─ Triggers     Trigger area Detection Player: The Old Mill, enters
+├─ Triggers     Trigger Area Detection Player: The Old Mill, enters
 ├─ Conditions   Global Variable: mill_cleared is false
 └─ Actions      1. Spawn Entity: Ghost, at the mill door
                 2. Popup: "You hear a cold whisper..." (wait until closed)
-                3. Set Global Variable: mill_haunted = true
+                3. Global Variable Set: mill_haunted = true
 ```
 
 ## The editor
@@ -35,7 +35,7 @@ A trigger is something the game can notice: an NPC dies, the party enters a trig
 
 ## Conditions: if
 
-When a trigger fires, the event checks its **conditions**. They are the same [conditions](/basic/shared-systems/conditions) you use elsewhere: *Is level*, *Quest completed*, *Has item*, *Game time*, *Global variable*, *Player trigger area presence*. **All of them must be true** (use the *Or* condition to say "any of these"). If one is not true, the event does not start, and nothing else happens.
+When a trigger fires, the event checks its **conditions**. They are the same [conditions](/basic/shared-systems/conditions) you use elsewhere: *Is Level*, *Quest Completed*, *Has Item*, *Game Time Task*, *Global Variable*, *Player Trigger Area Presence*. **All of them must be true** (use the *Or* condition to say "any of these"). If one is not true, the event does not start, and nothing else happens.
 
 ## Actions: do
 
@@ -60,24 +60,24 @@ By default an event runs **every time**: when it finishes, it is ready again, an
 
 Tick **Run once** to make it happen one time only. Once the event has **completed**, its triggers no longer start it. An event that *failed* is not used up and can still run. The state is saved with the game, so a loaded game remembers that it is done, and a new game starts it fresh.
 
-An event that is not "run once" can still be made to happen once by a condition that its own actions turn false: a *Global Variable* condition with a flag that one of the actions sets (*Set Global Variable: mill_haunted = true*). A *Game Start* trigger fires once per game on its own.
+An event that is not "run once" can still be made to happen once by a condition that its own actions turn false: a *Global Variable* condition with a flag that one of the actions sets (*Global Variable Set: mill_haunted = true*). A *Game Start* trigger fires once per game on its own.
 
 ## Local variables
 
 Each event has its own **local variables**: named values of type int, float, bool or string, with a starting value. Use them for what the event needs to remember between runs or between its actions: how many times it ran, whether the first wave came. Click **Add Variable** to make one; right-click to edit or delete.
 
-- The *Local Variable* actions set, change or toggle one. The *Local Variable Change* and *Local Variable Reach* triggers fire when one changes.
+- The *Local Variable* actions set, change or toggle one. The *Local Variable Change Trigger* and *Local Variable Reach Trigger* fire when one changes.
 - Local variables are saved with the game and are not visible to other events. For a value that several events, conditions or quests share, use a [global variable](/basic/events-and-quests/global-variables).
 
 ## Examples
 
-**A door that opens when a switch is flipped.** Trigger: *Object Switch State Change* (the switch, turned on). Action: *Control Door* (the door, open). (For small things like this inside one place, the [Local Events](/basic/events-and-quests/local-events) tab makes the same rule with the world open and draws its wires.)
+**A door that opens when a switch is flipped.** Trigger: *Switch State Change* (the switch, turned on). Action: *Control Door* (the door, open). (For small things like this inside one place, the [Local Events](/basic/events-and-quests/local-events) tab makes the same rule with the world open and draws its wires.)
 
-**A trap on the road.** Trigger: *Trigger area Detection Player* (the road, enters). Condition: *Global Variable* `ambush_done` is false. Actions: *Spawn Entity* (three bandits), *Popup* ("Ambush!"), *Set Global Variable* `ambush_done` = true.
+**A trap on the road.** Trigger: *Trigger Area Detection Player* (the road, enters). Condition: *Global Variable* `ambush_done` is false. Actions: *Spawn Entity* (three bandits), *Popup* ("Ambush!"), *Global Variable Set* `ambush_done` = true.
 
-**Hand out a quest at sunrise.** Trigger: *Game Time* 06:00. Action: *Activate Quest* (the daily quest). A quest that is already running is left as it is; one that was done or is on a cooldown starts again, because the event decides.
+**Hand out a quest at sunrise.** Trigger: *Game Time Trigger* 06:00. Action: *Activate Quest* (the daily quest). A quest that is already running is left as it is; one that was done or is on a cooldown starts again, because the event decides.
 
-**The king's death changes the world.** Trigger: *Unit Death* with **Who** *This One* (the king). Actions: *Set Global Variable* `king_dead` = true; *Set Entity [Faction](/basic/behaviors/factions)* (the guards, hostile); *Fail Quest* (Serve the Crown).
+**The king's death changes the world.** Trigger: *Unit Death* with **Who** *This One* (the king). Actions: *Global Variable Set* `king_dead` = true; *Set Entity [Faction](/basic/behaviors/factions)* (the guards, hostile); *Fail Quest* (Serve the Crown).
 
 ## See also
 

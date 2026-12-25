@@ -114,7 +114,7 @@ The tasks *Interact with Object*, *Open Container*, *Use Ladder* and *Use Rabbit
 | Ladder | Walks to the end it climbs from and climbs. On a ladder for one it waits its turn, or fails with **Interrupt If Occupied** |
 | Rabbit hole | Goes through when the other end is in the same world |
 
-Other kinds of object (gathering, traps, books, crafting, shops) cannot be used by NPCs. An NPC with the key uses a locked object and leaves it locked. A fight or a death breaks the use off. The triggers of an object fire for an NPC too, but *Object Interact* for the player does not, and no quest step counts what an NPC did.
+Other kinds of object (gathering, traps, books, crafting, shops) cannot be used by NPCs. An NPC with the key uses a locked object and leaves it locked. A fight or a death breaks the use off. The triggers of an object fire for an NPC too, but *Object Interaction* for the player does not, and no quest step counts what an NPC did.
 
 ## A goal nobody can reach
 

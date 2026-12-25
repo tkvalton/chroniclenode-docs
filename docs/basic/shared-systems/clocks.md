@@ -4,7 +4,7 @@ The game keeps **three clocks**. Anything that waits for hours and has to rememb
 
 | Clock | Counts | Fits |
 |---|---|---|
-| **Game time** (default) | Hours of the game world. It follows the length of the day set in the time config and the *Advance Time* action, and it stops when the game is paused | "Resets at dawn", sleeping through a cooldown, a shop that restocks every game day |
+| **Game time** (default) | Hours of the game world. It follows the length of the day set in the time config and the *Time Advance Time* action, and it stops when the game is paused | "Resets at dawn", sleeping through a cooldown, a shop that restocks every game day |
 | **Play time** | Hours you actually play. Real time, but only while the game runs and is not paused | "After 2 hours of play", unaffected by time skips |
 | **Real time** | The real clock, in UTC. It keeps counting while the game is closed | Real daily and weekly quests, a weekly shop, a server |
 

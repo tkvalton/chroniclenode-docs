@@ -8,7 +8,7 @@ The **world** says what plays by default: its music, its combat music and its am
 | **Zone** | the **Music**, **Combat music** and **Ambient sound** of a [zone](/basic/world/zones#music-and-ambient-sound) | the party is in the zone (a sub-zone takes the sound of the zone above) |
 | **Weather** | the **Sound** container of a [weather](/basic/world/weather#sound) | the weather is on |
 | **Shelter** | the **Weather sounds** of a [shelter](/basic/world/shelter#the-sound-for-each-kind-of-weather) | the camera is in a shelter and a weather the shelter knows is on |
-| **Event** | the actions [Set Music Track](/advanced/events-and-quests/actions-audio/set-music-track-action) and [Set Ambience Track](/advanced/events-and-quests/actions-audio/set-ambient-track-action) | the source plays |
+| **Event** | the actions [Set Music Track](/advanced/events-and-quests/actions-audio/set-music-track-action) and [Set Ambient Track](/advanced/events-and-quests/actions-audio/set-ambient-track-action) | the source plays |
 | **Menu** | the [menu music](/basic/game-settings/gameplay-config#menu-music) of the Gameplay Config | a menu is on: the main menu, character creation, the loading screen, or the pause menu over the game |
 
 The **combat music** has its own, shorter list: the **world**, the **zone** and the **encounter** (the [encounter's](/basic/world/encounters#combat-music) wins). It takes the place of the music while the party is in combat.
@@ -31,7 +31,7 @@ So a storm over a swamp: the swamp zone plays its frogs, the storm puts its rain
 
 ## Events
 
-The [Set Music Track](/advanced/events-and-quests/actions-audio/set-music-track-action) and [Set Ambience Track](/advanced/events-and-quests/actions-audio/set-ambient-track-action) actions take the **event layer**:
+The [Set Music Track](/advanced/events-and-quests/actions-audio/set-music-track-action) and [Set Ambient Track](/advanced/events-and-quests/actions-audio/set-ambient-track-action) actions take the **event layer**:
 
 | Action value | What it does |
 |---|---|

@@ -28,9 +28,9 @@ The **key** is the name you use everywhere; keep it short and without spaces (`k
 
 | Where | How |
 |---|---|
-| **Actions** | *Set Global Variable* sets a value. *Modify Global Variable* changes it: add, subtract, multiply or divide a number, append to text, or toggle a bool |
+| **Actions** | *Global Variable Set* sets a value. *Global Variable Modify* changes it: add, subtract, multiply or divide a number, append to text, or toggle a bool |
 | **Conditions** | *Global Variable* is true when the variable compares the way you say with a value (equal, more than, less than...). The comparison fits the type |
-| **Triggers** | *Global Variable* fires on any change, when the variable reaches a value, when it leaves a value, or when it crosses a number going up or down |
+| **Triggers** | *Global Variable Trigger* fires on any change, when the variable reaches a value, when it leaves a value, or when it crosses a number going up or down |
 | **Code** | [`EventManager`](/advanced/events-and-quests/runtime/event-manager) holds them; see [How events are built](/advanced/events-and-quests/) |
 
 ## The starting value and the saved value

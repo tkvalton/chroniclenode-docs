@@ -17,7 +17,7 @@ The editor warns at the top of the page about what will not work, such as a ques
 
 ### Objectives
 
-Right-click **Objectives** in the tree and **Add Objective**. An objective is a thing the player must do. It is made of an **event trigger** (the same [triggers](/basic/events-and-quests/event-triggers) that start events) and some display settings. "Kill 3 wolves" is a *Unit Death* trigger (**Who** *This Type*) with a count of 3; "Talk to the king" is an *Entity Interact* trigger; "Reach the old mill" is a *Trigger area Detection Player* trigger.
+Right-click **Objectives** in the tree and **Add Objective**. An objective is a thing the player must do. It is made of an **event trigger** (the same [triggers](/basic/events-and-quests/event-triggers) that start events) and some display settings. "Kill 3 wolves" is a *Unit Death* trigger (**Who** *This Type*) with a count of 3; "Talk to the king" is an *NPC Interaction* trigger; "Reach the old mill" is a *Trigger Area Detection Player* trigger.
 
 | Setting | What it does | Default |
 |---|---|---|

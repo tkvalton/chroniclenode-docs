@@ -91,9 +91,9 @@ When a letter arrives, the player gets a line in the [chat](/basic/game-settings
 
 | Kind | Name | What it asks or waits for |
 |---|---|---|
-| [Trigger](/basic/events-and-quests/event-triggers#mail) | **Letter Arrived** | A letter arrives in a mailbox (after its hours on the way) |
-| [Trigger](/basic/events-and-quests/event-triggers#mail) | **Letter Read** | A letter is read for the first time |
-| [Trigger](/basic/events-and-quests/event-triggers#mail) | **Letter Taken** | The last thing was taken out of a letter |
+| [Trigger](/basic/events-and-quests/event-triggers#mail) | **Letter arrived** | A letter arrives in a mailbox (after its hours on the way) |
+| [Trigger](/basic/events-and-quests/event-triggers#mail) | **Letter read** | A letter is read for the first time |
+| [Trigger](/basic/events-and-quests/event-triggers#mail) | **Letter taken** | The last thing was taken out of a letter |
 | [Condition](/basic/shared-systems/conditions) | **Has Letter** | The mailbox of a player |
 
 Each trigger has **Letter Id**: the letter it waits for, or `0` for any letter. They work for events and for [quest objectives](/basic/events-and-quests/quests#objectives) (*Read the letter: ...*).

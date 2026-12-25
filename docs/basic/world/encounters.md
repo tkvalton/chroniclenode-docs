@@ -84,14 +84,14 @@ The encounter conditions are checked on a reaction or on one action. Each can lo
 
 | Condition | True when |
 |---|---|
-| **Combat duration** | The fight has lasted more (or less) than N seconds |
-| **Distance from position** | The group is near a point |
-| **Encounter active state** | The encounter is on (or off) |
-| **Encounter combat state** | It is in the fight state you choose (out of combat, in combat, defeated) |
-| **Encounter entity count** | The number alive or dead compares with a count |
-| **Group health percentage** | The group's average health compares with a percentage |
-| **Group members alive** | The number of members alive compares with a count |
-| **Players in area** | At least N player characters are within a radius |
+| **Combat Duration** | The fight has lasted more (or less) than N seconds |
+| **Distance From Position** | The group is near a point |
+| **Encounter Active State** | The encounter is on (or off) |
+| **Encounter Combat State** | It is in the fight state you choose (out of combat, in combat, defeated) |
+| **Encounter Entity Count** | The number alive or dead compares with a count |
+| **Group Health Percentage** | The group's average health compares with a percentage |
+| **Group Members Alive** | The number of members alive compares with a count |
+| **Players In Area** | At least N player characters are within a radius |
 
 ## Example: a bandit camp
 
@@ -100,7 +100,7 @@ A camp of four bandits and a leader, as an encounter:
 - Auto join combat on, radius 25: when you meet one, you meet all of them.
 - Group behavior **Cautious**, max attackers `2`: they take turns, and the camp feels dangerous but fair.
 - Reaction **Leader's call** on *Group health below percent* 50, one time: *Call reinforcements* (two archers), then *Modify group behavior* to Aggressive.
-- Reaction **Camp cleared** on *Ally died*, condition *Group members alive* is 0: *Trigger event* "Bandit camp cleared", which advances a quest.
+- Reaction **Camp cleared** on *Ally died*, condition *Group Members Alive* is 0: *Trigger event* "Bandit camp cleared", which advances a quest.
 
 ## States
 

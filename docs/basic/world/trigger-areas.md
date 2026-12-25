@@ -30,11 +30,11 @@ A trigger area is **asleep** until something watches it: it does not check for b
 | Watcher | What it does |
 |---|---|
 | **Trigger area triggers** of an [event](/basic/events-and-quests/events) | Fire when something enters or leaves the trigger area. There are four: **any entity**, **a player-controlled entity**, **an entity of a faction**, **one specific placed NPC** |
-| **Conditions** | *Player Trigger area Presence* and *Trigger area Entity Presence* ask who is inside right now. A condition can ask about **any** trigger area at any time, even one nothing watches: it asks the physics directly |
+| **Conditions** | *Player Trigger Area Presence* and *Trigger Area Entity Presence* ask who is inside right now. A condition can ask about **any** trigger area at any time, even one nothing watches: it asks the physics directly |
 
 ### Who counts as "the player"
 
-The *Player Trigger area Presence* condition has a **Player slot** setting:
+The *Player Trigger Area Presence* condition has a **Player slot** setting:
 
 | Choice | True when |
 |---|---|

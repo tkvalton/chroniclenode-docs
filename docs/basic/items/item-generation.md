@@ -116,7 +116,7 @@ A generated item needs a level when it is given. Each way of giving has a settin
 | A [loot rule](/basic/items/loot-rules#where-the-item-level-comes-from) (NPC, chest, destroyed object) | The rule and the loot table: the NPC's level, the player's, the party's, the world's or a fixed number |
 | An [item reward](/basic/shared-systems/rewards#item-reward) | The reward: the level of the player (default), a fixed level, the party or the world, with an offset |
 | A [vendor](/basic/items/vendors#generated-items) | The stock entry (`0` = the level of the buyer) |
-| The **Create Item** effect and the **Add Items to Container** action | Their own *Item level* field (`0` = the level of the one who gets it, or the party) |
+| The **Create Item** effect and the **Add Items To Container** action | Their own *Item level* field (`0` = the level of the one who gets it, or the party) |
 
 ## What players see
 

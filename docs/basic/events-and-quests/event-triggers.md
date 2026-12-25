@@ -26,8 +26,8 @@ An [encounter](/basic/world/encounters) starts or ends a fight.
 
 | Trigger | What it does |
 |---|---|
-| [**Pack Active State Change**](/advanced/events-and-quests/triggers-encounter/pack-active-state-change-trigger) (`PackActiveStateChangeTrigger`) | Triggers when an encounter is activated or deactivated |
-| [**Encounter Combat State Change**](/advanced/events-and-quests/triggers-encounter/encounter-combat-state-change-trigger) (`EncounterCombatStateChangeTrigger`) | Triggers when an Encounter changes state (enters combat, exits combat, or is defeated) |
+| [**Special Encounter Active State Change**](/advanced/events-and-quests/triggers-encounter/pack-active-state-change-trigger) (`PackActiveStateChangeTrigger`) | Triggers when an encounter is activated or deactivated |
+| [**Special Encounter Combat State Change**](/advanced/events-and-quests/triggers-encounter/encounter-combat-state-change-trigger) (`EncounterCombatStateChangeTrigger`) | Triggers when an Encounter changes state (enters combat, exits combat, or is defeated) |
 
 ## Entity
 
@@ -35,8 +35,8 @@ An NPC is talked to, or a group of NPCs is killed. Everything else that happens 
 
 | Trigger | What it does |
 |---|---|
-| [**Entity Death Group**](/advanced/events-and-quests/triggers-entity/entity-death-group-trigger) (`EntityDeathGroupTrigger`) | Triggers when a group of specific unique entities are all killed |
-| [**Entity Interact**](/advanced/events-and-quests/triggers-entity/entity-interact-trigger) (`EntityInteractTrigger`) | Triggers when the player interacts with a specific NPC |
+| [**Entity Group Death**](/advanced/events-and-quests/triggers-entity/entity-death-group-trigger) (`EntityDeathGroupTrigger`) | Triggers when a group of specific unique entities are all killed |
+| [**NPC Interaction**](/advanced/events-and-quests/triggers-entity/entity-interact-trigger) (`EntityInteractTrigger`) | Triggers when the player interacts with a specific NPC |
 
 ## Faction
 
@@ -61,16 +61,16 @@ Something happens to a chest, door, switch, ladder, trap or other [interactable]
 
 | Trigger | What it does |
 |---|---|
-| [**Object Container State Change**](/advanced/events-and-quests/triggers-interactable-object/object-container-state-change-trigger) (`ObjectContainerStateChangeTrigger`) | Triggers when a specific container is opened or closed |
-| [**Object Destructible Damaged**](/advanced/events-and-quests/triggers-interactable-object/object-destructible-damaged-trigger) (`ObjectDestructibleDamagedTrigger`) | Triggers when a specific destructible object takes damage |
-| [**Object Destructible Destroyed**](/advanced/events-and-quests/triggers-interactable-object/object-destructible-destroyed-trigger) (`ObjectDestructibleDestroyedTrigger`) | Triggers when a specific destructible object is destroyed |
-| [**Object Door State Change**](/advanced/events-and-quests/triggers-interactable-object/object-door-state-change-trigger) (`ObjectDoorStateChangeTrigger`) | Triggers when a specific door changes to a target state |
-| [**Object Interact**](/advanced/events-and-quests/triggers-interactable-object/object-interact-trigger) (`ObjectInteractTrigger`) | Triggers when the player interacts with a specific object |
-| [**Object Ladder Climb**](/advanced/events-and-quests/triggers-interactable-object/object-ladder-climb-trigger) (`ObjectLadderClimbTrigger`) | Triggers when an entity interacts with a ladder (starts climbing, finishes, or is interrupted) |
-| [**Object Locked State Change**](/advanced/events-and-quests/triggers-interactable-object/object-locked-state-change-trigger) (`ObjectLockedStateChangeTrigger`) | Triggers when a specific object is locked or unlocked |
-| [**Object Switch State Change**](/advanced/events-and-quests/triggers-interactable-object/object-switch-state-change-trigger) (`ObjectSwitchStateChangeTrigger`) | Triggers when a specific switch changes to a target state |
-| [**Object Teleportation**](/advanced/events-and-quests/triggers-interactable-object/object-teleportation-trigger) (`ObjectTeleportationTrigger`) | Triggers when an entity uses a rabbit hole for teleportation |
-| [**Object Trap**](/advanced/events-and-quests/triggers-interactable-object/object-trap-trigger) (`ObjectTrapTrigger`) | Triggers when a specific trap object is triggered |
+| [**Container State Change**](/advanced/events-and-quests/triggers-interactable-object/object-container-state-change-trigger) (`ObjectContainerStateChangeTrigger`) | Triggers when a specific container is opened or closed |
+| [**Destructible Object Damaged**](/advanced/events-and-quests/triggers-interactable-object/object-destructible-damaged-trigger) (`ObjectDestructibleDamagedTrigger`) | Triggers when a specific destructible object takes damage |
+| [**Destructible Object Destroyed**](/advanced/events-and-quests/triggers-interactable-object/object-destructible-destroyed-trigger) (`ObjectDestructibleDestroyedTrigger`) | Triggers when a specific destructible object is destroyed |
+| [**Door State Change**](/advanced/events-and-quests/triggers-interactable-object/object-door-state-change-trigger) (`ObjectDoorStateChangeTrigger`) | Triggers when a specific door changes to a target state |
+| [**Object Interaction**](/advanced/events-and-quests/triggers-interactable-object/object-interact-trigger) (`ObjectInteractTrigger`) | Triggers when the player interacts with a specific object |
+| [**Ladder Climb Event**](/advanced/events-and-quests/triggers-interactable-object/object-ladder-climb-trigger) (`ObjectLadderClimbTrigger`) | Triggers when an entity interacts with a ladder (starts climbing, finishes, or is interrupted) |
+| [**Object Lock State Change**](/advanced/events-and-quests/triggers-interactable-object/object-locked-state-change-trigger) (`ObjectLockedStateChangeTrigger`) | Triggers when a specific object is locked or unlocked |
+| [**Switch State Change**](/advanced/events-and-quests/triggers-interactable-object/object-switch-state-change-trigger) (`ObjectSwitchStateChangeTrigger`) | Triggers when a specific switch changes to a target state |
+| [**Rabbit Hole Teleportation Event**](/advanced/events-and-quests/triggers-interactable-object/object-teleportation-trigger) (`ObjectTeleportationTrigger`) | Triggers when an entity uses a rabbit hole for teleportation |
+| [**Trap Object Triggered**](/advanced/events-and-quests/triggers-interactable-object/object-trap-trigger) (`ObjectTrapTrigger`) | Triggers when a specific trap object is triggered |
 | [**Platform Reached a Stop**](/advanced/events-and-quests/triggers-interactable-object/platform-stop-trigger) (`PlatformStopTrigger`) | Triggers when a [platform or lift](/basic/world/platforms) arrives at a stop |
 | [**Player Gathered**](/advanced/events-and-quests/triggers-interactable-object/player-gathered-trigger) (`PlayerGatheredTrigger`) | Triggers when the player gathers from a gathering node (a GatherInteraction): any node, or one kind of node, a number of times. |
 
@@ -82,9 +82,9 @@ The party gains, loses, equips or uses an [item](/basic/items/items).
 |---|---|
 | [**Player Equipment Change**](/advanced/events-and-quests/triggers-item/player-equipment-change-trigger) (`PlayerEquipmentChangeTrigger`) | Triggers when a specific player's equipment changes |
 | [**Player Has X Items**](/advanced/events-and-quests/triggers-item/player-has-x-items-trigger) (`PlayerHasXItemsTrigger`) | Triggers when target player(s) have X amount of a specific item |
-| [**Player Item Consumed**](/advanced/events-and-quests/triggers-item/player-item-consumed-trigger) (`PlayerItemConsumedTrigger`) | Triggers when target player(s) consumes an item |
-| [**Player Item Received**](/advanced/events-and-quests/triggers-item/player-item-received-trigger) (`PlayerItemReceivedTrigger`) | Triggers when target player(s) receives an item |
-| [**Player Item Used**](/advanced/events-and-quests/triggers-item/player-item-used-trigger) (`PlayerItemUsedTrigger`) | Triggers when target player(s) uses an item |
+| [**Player ItemConsumed**](/advanced/events-and-quests/triggers-item/player-item-consumed-trigger) (`PlayerItemConsumedTrigger`) | Triggers when target player(s) consumes an item |
+| [**Player ItemReceived**](/advanced/events-and-quests/triggers-item/player-item-received-trigger) (`PlayerItemReceivedTrigger`) | Triggers when target player(s) receives an item |
+| [**Player ItemUsed**](/advanced/events-and-quests/triggers-item/player-item-used-trigger) (`PlayerItemUsedTrigger`) | Triggers when target player(s) uses an item |
 
 ## Mail
 
@@ -92,9 +92,9 @@ A [letter](/basic/events-and-quests/mail) arrives, is read, or is emptied.
 
 | Trigger | What it does |
 |---|---|
-| [**Letter Arrived**](/advanced/events-and-quests/triggers-mail/letter-arrived-trigger) (`LetterArrivedTrigger`) | A letter arrives in a player's mailbox. **Letter Id**: which letter, `0` = any |
-| [**Letter Read**](/advanced/events-and-quests/triggers-mail/letter-read-trigger) (`LetterReadTrigger`) | A letter is read for the first time. **Letter Id**: which letter, `0` = any |
-| [**Letter Taken**](/advanced/events-and-quests/triggers-mail/letter-taken-trigger) (`LetterTakenTrigger`) | The last thing was taken out of a letter. **Letter Id**: which letter, `0` = any |
+| [**Letter arrived**](/advanced/events-and-quests/triggers-mail/letter-arrived-trigger) (`LetterArrivedTrigger`) | A letter arrives in a player's mailbox. **Letter Id**: which letter, `0` = any |
+| [**Letter read**](/advanced/events-and-quests/triggers-mail/letter-read-trigger) (`LetterReadTrigger`) | A letter is read for the first time. **Letter Id**: which letter, `0` = any |
+| [**Letter taken**](/advanced/events-and-quests/triggers-mail/letter-taken-trigger) (`LetterTakenTrigger`) | The last thing was taken out of a letter. **Letter Id**: which letter, `0` = any |
 
 ## Party
 
@@ -157,7 +157,7 @@ A time of day arrives, a timer runs out, the game starts, or the time of the who
 | Trigger | What it does |
 |---|---|
 | [**Game Start**](/advanced/events-and-quests/triggers-time/game-start-trigger) (`GameStartTrigger`) | Triggers when the game starts |
-| [**Game Time**](/advanced/events-and-quests/triggers-time/game-time-trigger) (`GameTimeTrigger`) | Triggers when a specific game time is reached |
+| [**Game Time Trigger**](/advanced/events-and-quests/triggers-time/game-time-trigger) (`GameTimeTrigger`) | Triggers when a specific game time is reached |
 | [**Timer**](/advanced/events-and-quests/triggers-time/timer-trigger) (`TimerTrigger`) | Triggers after a specific time has elapsed |
 | [**Time Scale Changed**](/advanced/events-and-quests/triggers-time/time-scale-changed-trigger) (`TimeScaleChangedTrigger`) | Triggers when a slow motion, a stop or a pause of the whole game starts or ends: a Time Scale action, a Time Scale effect, a hit-stop, a window, the pause. **When**: started, ended or either. **Key**: empty for any, or the Key of a Time Scale action. **Kind**: which kind counts; hit-stops come very often in a fight, so the default, *Any but hit-stops*, leaves them out |
 
@@ -221,9 +221,9 @@ A [global variable](/basic/events-and-quests/global-variables) changes.
 
 | Trigger | What it does |
 |---|---|
-| [**Global Variable**](/advanced/events-and-quests/triggers-variable/global-variable-trigger) (`GlobalVariableTrigger`) | Universal trigger for global variable changes |
-| [**Local Variable Change**](/advanced/events-and-quests/triggers-variable/local-variable-change-trigger) (`LocalVariableChangeTrigger`) | Triggers when a specific local variable changes to any new value |
-| [**Local Variable Reach**](/advanced/events-and-quests/triggers-variable/local-variable-reach-trigger) (`LocalVariableReachTrigger`) | Triggers when a local variable reaches or leaves a specific value |
+| [**Global Variable Trigger**](/advanced/events-and-quests/triggers-variable/global-variable-trigger) (`GlobalVariableTrigger`) | Universal trigger for global variable changes |
+| [**Local Variable Change Trigger**](/advanced/events-and-quests/triggers-variable/local-variable-change-trigger) (`LocalVariableChangeTrigger`) | Triggers when a specific local variable changes to any new value |
+| [**Local Variable Reach Trigger**](/advanced/events-and-quests/triggers-variable/local-variable-reach-trigger) (`LocalVariableReachTrigger`) | Triggers when a local variable reaches or leaves a specific value |
 
 ## See also
 

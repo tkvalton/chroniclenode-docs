@@ -399,7 +399,7 @@ A shape that points somewhere points **forward** (the way the caster faces); tur
 - An [ability](/basic/abilities-and-effects/abilities) or [effect](/basic/abilities-and-effects/effects) picks an effect (and where on the character it plays: head, chest, hands, feet, the ground) with a VFX selection.
 - A [world](/basic/world/worlds#default-weather)'s default weather is a weather effect.
 - Destructibles play a VFX when they are destroyed, [interactables](/basic/entities/interactables) when they are used.
-- An [event](/basic/events-and-quests/event-actions) can create one (*Create VFX*) or change the weather.
+- An [event](/basic/events-and-quests/event-actions) can create one (*Create Vfx*) or change the weather.
 
 ## Deleting an effect, and missing VFX
 

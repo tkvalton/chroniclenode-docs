@@ -18,7 +18,7 @@ That sentence is made of three kinds of block, which the toolkit calls **trigger
 | **Base class** | [`EventTrigger`](/advanced/events-and-quests/bases/event-trigger) | [`Condition`](/advanced/shared-systems/condition-bases/condition) | [`EventAction`](/advanced/events-and-quests/bases/event-action) |
 | **Chosen with** | **Add Trigger** | The add button next to **Conditions** | **Add Action** |
 
-Each kind has its **own fields**. *Unit Death* asks whose death; *Game Time* asks for an hour; *Spawn Entity* asks what and where. Every block also describes itself in one sentence in the editor ("Trigger when This One (that NPC) has died 1 time(s)").
+Each kind has its **own fields**. *Unit Death* asks whose death; *Game Time Trigger* asks for an hour; *Spawn Entity* asks what and where. Every block also describes itself in one sentence in the editor ("Trigger when This One (that NPC) has died 1 time(s)").
 
 ## Where each block is used
 
@@ -109,13 +109,13 @@ The tools above meet the event system through **Trigger Event**: a combat script
 
 ## Examples
 
-**The mill (an event).** Trigger: *Trigger area Detection Player*, the old mill, enters. Condition: *Global Variable* `mill_cleared` is false. Actions: *Spawn Entity* (ghost), *Popup* ("You hear a cold whisper..."), *Set Global Variable* `mill_haunted` = true.
+**The mill (an event).** Trigger: *Trigger Area Detection Player*, the old mill, enters. Condition: *Global Variable* `mill_cleared` is false. Actions: *Spawn Entity* (ghost), *Popup* ("You hear a cold whisper..."), *Global Variable Set* `mill_haunted` = true.
 
 **Kill five wolves (a quest objective).** The objective's trigger is *Unit Death* (This Type, Wolf, 5). It counts, shows `3 / 5`, and completes the objective. The quest's **on complete** action runs *Activate Quest* for the next one.
 
-**Do this or that (If).** Inside an event: *If* the condition *Has item* (the red key) is true, the *true* list runs *Control Door* (open); the *false* list shows a *Popup* ("It is locked").
+**Do this or that (If).** Inside an event: *If* the condition *Has Item* (the red key) is true, the *true* list runs *Control Door* (open); the *false* list shows a *Popup* ("It is locked").
 
-**A boss fight opens a gate (the bridge).** An encounter reaction on *a member dies*, with the condition *Group members alive* is 0, runs *Trigger Event*. The event's actions open the gate and complete an objective.
+**A boss fight opens a gate (the bridge).** An encounter reaction on *a member dies*, with the condition *Group Members Alive* is 0, runs *Trigger Event*. The event's actions open the gate and complete an objective.
 
 ## Making your own
 

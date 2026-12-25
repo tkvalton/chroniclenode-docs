@@ -31,7 +31,7 @@ A quest item can be made to follow its quest:
 Set **Bag space** to **Kept aside** and the item takes **no space**: no slot, no cell of a grid and no weight, in any [inventory style](/basic/shared-systems/inventories#inventory-styles). It lives in a list of its own next to the bag.
 
 - A bag that is **full still takes it**: a quest item never fails to arrive because the player carries too much.
-- It **counts everywhere** an item counts: an objective of collecting it (*Player Has X Items*, with its tally), the *Has item* condition, a requirement, the [hand-in cost](/basic/events-and-quests/quests#hand-in-cost) of a quest, the *Take Items* action. It is saved with the bag, and the shared bag of a [shared party inventory](/basic/entities/shared-inventory) keeps it for the whole party.
+- It **counts everywhere** an item counts: an objective of collecting it (*Player Has X Items*, with its tally), the *Has Item* condition, a requirement, the [hand-in cost](/basic/events-and-quests/quests#hand-in-cost) of a quest, the *Take Items* action. It is saved with the bag, and the shared bag of a [shared party inventory](/basic/entities/shared-inventory) keeps it for the whole party.
 - It stacks as any item does (*Stackable*, *Max stack*): 25 of an item with a stack of 10 are three stacks in the list.
 - It follows the rest of the quest item rules: *Availability*, *Remove on quest complete*, *Auto use on pickup*. It is a key item: it cannot be sold, dropped or deleted.
 
