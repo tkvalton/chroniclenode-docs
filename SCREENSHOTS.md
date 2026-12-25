@@ -55,7 +55,9 @@ An empty **Done** cell: not taken yet.
 | `use-toggle-settings.png` | `/basic/abilities-and-effects/using-an-ability` | The settings of the Toggle strategy, with resource drain. | yes |
 | `general-plugins-enable.png` | `/general/adding-the-addon` | Project Settings > Addons > Plugins, with the ChronicleNode plugin enabled. | yes |
 | `general-database-tab.png` | `/general/adding-the-addon` | The Database tab, next to 2D, 3D, Script, Game and Asset Store. | yes |
-| `general-no-starting-map.png` | `/general/adding-the-addon` | The message in Debugger > Errors when the project has no world yet. | yes |
+| `general-no-starting-map.png` | `/general/adding-the-addon` | Play in a project that has no map yet. | yes |
+| `fences-styles.png` | `/basic/assets/fences-and-walls` | Assets > Fences & Walls, with a style made of simple scenes. | yes |
+| `fences-line.png` | `/basic/assets/fences-and-walls` | A selected line: its corner handles, the handles on its pieces and the bar at the bottom. | yes |
 | `general-top-bar.png` | `/general/editor-tour` | The top bar: category drop-down, tabs, Docs and the version. | yes |
 | `general-category-dropdown.png` | `/general/editor-tour` | The category drop-down. | yes |
 | `general-editor-layout.png` | `/general/editor-tour` | The list on the left and the fields of the selected item on the right. | yes |

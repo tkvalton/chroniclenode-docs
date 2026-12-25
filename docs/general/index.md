@@ -20,7 +20,7 @@ Everything you author is saved as ordinary Godot resource files in your project,
 | **Setup** | None. Open it and press play | Copy a folder and enable a plugin |
 | **You get** | A working game to play, explore and edit | An empty toolkit: you build every part yourself |
 | **Best for** | Learning, with the tutorials, and building on the demo | Starting a game from scratch, or adding the toolkit to an existing project |
-| **Guide** | [Using the template project](/general/template) | [Adding the addon to your project](/general/adding-the-addon) |
+| **Guide** | [Using the template project](/general/template) | [Adding the addon to your project](/general/adding-the-addon), with [your first game](/general/adding-the-addon#your-first-game) |
 
 Not sure? Start with the template. Play the demo for a few minutes, open the editor tab, and look at how the pieces you just played are built.
 

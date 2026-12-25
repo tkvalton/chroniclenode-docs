@@ -1,6 +1,6 @@
 # Adding the addon to your project
 
-This page adds ChronicleNode to a Godot project of your own. It shows the steps, what enabling the plugin does to your project, and what you see the first time you run it.
+This page adds ChronicleNode to a Godot project of your own: the steps, what enabling the plugin does to your project, and [your first game](#your-first-game) from there.
 
 ::: info Before you start
 You need **Godot 4.8** and a 3D project. If you only want to try the toolkit, the [template project](/general/template) needs no setup.
@@ -57,23 +57,26 @@ It does not make any of your game's content: there are no classes, characters, N
 
 Click the **Database** tab. The editor opens on the **World** category, with no worlds yet. Its Time, Sun, Sky, Environment and Weather tabs each hold one record to start from. Use the drop-down at the top left to move between the categories. The [editor tour](/general/editor-tour) explains them.
 
-## What happens when you press Play
+## Your first game
 
-<Shot name="general-no-starting-map" caption="The message in Debugger > Errors when the project has no world yet." />
+These steps take the empty project to a character you can walk.
 
-Press **Play** (**F5**) right away and the game starts, then stops with a message like this in Godot's *Debugger* panel, under *Errors*:
+1. **A map.** In the **World** category, **Worlds** tab, choose **Settings > Create New Map**, type a **Map Name** and press **Create Map**. The scene opens with a *PartySpawn* marker and a flat floor (the node *Floor*, delete it when you build your own ground). The first map of a project with no starting map becomes the starting map, and the window says so.
+2. **A class.** In **Entities > Player Classes** press **New**, type a name and press **Create New Entity**. Then change something on its page, for example write a **Description**: a new class is saved with its stats at its first change, and without them its character cannot move.
+3. **A character.** In **Entities > Playable Character** press **New**, type a name and press **Create**. Choose your class in **Class**.
+4. **The starting party.** In **Game Settings > Gameplay Config**, tab **Party Management**, right-click the list under **Starting Party Composition**, choose **Add Character**, select your character and press **Open**.
+5. **Play.** Press **F5**, then **New Game**. **W A S D** move.
 
-```
-No starting map found (id 5754345). Create a world in the editor (World > Worlds) and
-set it as the Starting Map in Game Settings > Gameplay Config.
-```
+Your character is **invisible**: it has no model yet, and the toolkit does not come with one. To give it a body, bring a model of your own, make a skeleton from it with **Entity Assets > Skeletons > [Create Skeleton](/basic/entity-assets/skeletons#create-skeleton)**, and choose it in the character's **Default skeleton** (**Select Model...**).
 
-This is expected. The toolkit starts every new game in a *starting map*, and a new project does not have a world yet. Once you have created a world and chosen it as the starting map, the game starts at its main menu.
+If something is missing, the game says on the screen what to fill in and where:
+
+<Shot name="general-no-starting-map" caption="Play in a project that has no map yet." />
 
 ## Next
 
 1. [The editor at a glance](/general/editor-tour) shows how the editors are organized.
-2. The [Basic guide](/basic/) has a chapter for each part of the editor, including the world editor and the Game Settings you need to choose a starting map.
+2. The [Basic guide](/basic/) has a chapter for each part of the editor.
 3. [Exporting your game](/general/exporting), when you want others to play it.
 
 ## Turning the plugin off

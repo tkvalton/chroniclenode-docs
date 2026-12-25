@@ -31,9 +31,9 @@ Everything the party meets in a world is placed in the scene and stored as a **u
 
 ## How to build a world
 
-1. **Worlds > Settings > Create New Map.** Give it a name and a category. The scene opens in the 3D viewport with a *PartySpawn* marker: that is where the party appears when nothing says otherwise.
+1. **Worlds > Settings > Create New Map.** Give it a name and a category. The scene opens in the 3D viewport with a flat floor to stand on and a *PartySpawn* marker: that is where the party appears when nothing says otherwise.
 2. **Build the place.** Make the [terrain](/basic/world/terrain) with the Terrain button of the 3D toolbar, then add models and lights: ordinary Godot work. Set the scene's *Terrain provider* if you use another terrain plugin such as Terrain3D (footsteps and surface effects ask it what the ground is).
-3. **Place the inhabitants** with the **placement buttons**: NPCs, interactables, dropped items, volumes. Each one becomes a unique in the database as soon as it is in the scene.
+3. **Place the inhabitants** with the **placement buttons**: NPCs, interactables, dropped items, volumes. Each one becomes a unique in the database as soon as it is in the scene. Draw [fences and walls](/basic/assets/fences-and-walls) with the same row of buttons.
 4. **Change what is different** about a placed object in the **Unique Object** panel: a stronger level 12 wolf, a locked chest, a guard with another patrol.
 5. **Set up the world** in the Worlds editor: music, weather, the light override, persistence.
 6. **Test it** with *Play Test World*, which starts the game in this world without the main menu.

@@ -34,5 +34,6 @@ The **Assets** button of the placement tool lists the scenes of `world_assets/` 
 ## See also
 
 - [Add Object](/basic/world/add-object#assets): placing the assets in a world.
+- [Fences and walls](/basic/assets/fences-and-walls): lines of pieces drawn with clicks, instead of one scene at a time.
 - [Foliage](/basic/assets/foliage): the scenes the terrain paints.
 - [Skeletons](/basic/entity-assets/skeletons) and [Interactable Scenes](/basic/entity-assets/interactable-scenes): the same 3D view for the bodies of creatures and objects.

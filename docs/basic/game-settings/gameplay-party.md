@@ -40,9 +40,9 @@ Choose both before the game starts: a save made with another choice is not conve
 
 | Field | What it does | Default |
 |---|---|---|
-| **Use character creation UI** | The player chooses or makes a character at the start of a new game | on |
+| **Use character creation UI** | The player chooses or makes a character at the start of a new game. With nothing set up in [Character Creation](/basic/game-settings/character-creation), a new game starts with the starting party | on |
 | **Starting party composition** | The [characters](/basic/entities/playable-character) of the starting party | none |
-| **Starting map** | The id of the [world](/basic/world/worlds) a new game starts in | |
+| **Starting map id** | The id of the [world](/basic/world/worlds) a new game starts in. The first map you create sets it | |
 
 ## Action bar
 
