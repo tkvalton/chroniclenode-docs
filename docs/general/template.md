@@ -24,8 +24,6 @@ Press **Play** (**F5**). The project's main scene is the ChronicleNode game root
 
 ### The demo world
 
-<Shot name="general-demo-world" caption="The demo world, The Alder Valley: where a new game begins." />
-
 A new game starts in **The Alder Valley**, on the road west of a village. It is a small game made with the editor, so you can see the systems working together:
 
 | You find | The system it shows |
