@@ -44,17 +44,18 @@ Enabling the plugin prepares your project so the toolkit can run. It never overw
 | **Adds input actions** | Movement (**W A S D**), the mouse actions (primary, secondary, zoom, rotate), interact, jump, crouch, chat, **Take all** (**R**), fly (**F**), twenty panel keys (the first four on **K**, **P**, **L**, **M**: see [Panel keys](/basic/game-settings/panel-keys)), pause, and sixty action bar slots (the first thirty on **1** to **0**, with **Shift** and **Ctrl**; the others have no keys until you bind them: see [Action bars and keybinds](/basic/game-settings/action-bars-and-keybinds)). An action that already has the same name keeps your keys. A project that had the toolkit before an action was added gets it by disabling and enabling the plugin again |
 | **Adds audio buses** | `Music`, `SFX`, `Voice`, `Ambience` and `UI`, saved in the project's audio bus layout so the game's volume settings work |
 | **Adds shader globals** | The [shader globals](/basic/world/shader-globals) of the toolkit (the weather of the ground, the wind, the pictures of the water and of the plants that are pushed aside) |
-| **Creates the data folders** | A `res://src/data/` folder with one subfolder for each kind of content: abilities, effects, items, quests, worlds and so on. They start empty |
-| **Creates the settings files** | Five files in `res://src/data/config_data/` with the default settings: *Settings*, *[Gameplay Config](/basic/game-settings/gameplay-config)*, *UI Settings*, *Character Creation* and *[Collision Layers](/basic/game-settings/collision-layers)*. You edit them in the **Game Settings** editors |
+| **Creates the data folders** | A `res://src/data/` folder with one subfolder for each kind of content: abilities, effects, items, quests, worlds and so on |
+| **Creates the records every project has** | The factions **Player** and **Environmental**, the pools **Health** and **Shield**, ten core stats (Movement Speed, Attack Speed and the others), seven [stat groups](/basic/entity-stats/stat-groups), a [growth profile](/basic/entities/growth-profiles), the **Unarmed** [weapon profile](/basic/entity-assets/weapon-profiles), the **Message** [popup](/basic/events-and-quests/popups), and one record each of [Time](/basic/world/time-config), [Sun](/basic/world/sun-config), [Sky](/basic/world/sky-config), [Environment](/basic/world/environment-config) and [Weather](/basic/world/weather) |
+| **Creates the settings files** | Six files in `res://src/data/config_data/` with the default settings: *Settings*, *[Gameplay Config](/basic/game-settings/gameplay-config)*, *UI Settings*, *Character Creation*, *[Collision Layers](/basic/game-settings/collision-layers)* and *[Terrain Settings](/basic/game-settings/terrain-settings)*. You edit them in the **Game Settings** editors |
 | **Adds the editor tab** | A **Database** tab next to **2D**, **3D**, **Script** and **Asset Store** |
 
-It does not create any content: there are no classes, abilities, items, quests or worlds until you make them.
+It does not make any of your game's content: there are no classes, characters, NPCs, abilities, items, quests or worlds until you make them.
 
 ## 3. Open the editor
 
 <Shot name="general-database-tab" caption="The Database tab, next to 2D, 3D, Script, Game and Asset Store." />
 
-Click the **Database** tab. The editor opens on the **World** category, with nothing in it yet. Use the drop-down at the top left to move between the categories. The [editor tour](/general/editor-tour) explains them.
+Click the **Database** tab. The editor opens on the **World** category, with no worlds yet. Its Time, Sun, Sky, Environment and Weather tabs each hold one record to start from. Use the drop-down at the top left to move between the categories. The [editor tour](/general/editor-tour) explains them.
 
 ## What happens when you press Play
 
