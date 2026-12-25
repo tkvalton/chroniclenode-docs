@@ -143,7 +143,7 @@ A **reaction** runs actions when something happens, at any moment of the fight, 
 | **A boss with a pattern** | **Timeline** logic, or a **phase system** of three phases, each with its own logic, and an *on enter* action that summons adds |
 | **An archer that kites** | **Tactical** logic with a preferred range of `10`, *Keep Distance* and *Retreat* as repositioning actions, *Use Ability: Arrow* as the ranged action |
 | **A turret** | A script that does not use *chasing* |
-| **A pet that follows** | *Uses following* on |
+| **A pet that follows** | Nothing to set: a [summoned creature follows its summoner](/basic/abilities-and-effects/effect-types#following-the-summoner) by itself |
 
 ## See also
 

@@ -181,6 +181,20 @@ A Swap plays them for both entities. A move that is broken off has no arrival: i
 | [**Pet Command Ability**](/advanced/abilities-and-effects/effects-pets-and-summons/pet-command-ability-effect) (`PetCommandAbilityEffect`) | Commands a pet to use a chosen ability |
 | [**Summon Interactable**](/advanced/abilities-and-effects/effects-pets-and-summons/summon-interactable-effect) (`SummonInteractableEffect`) | Summons an object, such as a turret or a totem, for the user |
 
+### Following the summoner
+
+A summoned creature **follows its summoner by itself**. It needs no behavior script for that: it does so without one, and when no schedule of its script fits.
+
+| How far the summoner is | What the creature does |
+|---|---|
+| More than 4 m | Walks after them, to a place of its own (several pets do not stand in each other) |
+| More than 10 m | Runs |
+| More than 15 m, or left behind by a lift or platform | Is put beside them |
+
+- **A task of its own wins.** While a schedule of its [behavior script](/basic/behaviors/behavior-scripts) fits, it does that instead: a patrol, or a **Follow Entity** task with distances of its own.
+- **To make it stay where it was called**, give it a behavior script whose **Fallback type** is **Idle at current**, or tick **Never Moves** on its [NPC definition](/basic/entities/npcs) (a turret).
+- A totem that never moves, and a creature with no movement speed, stay by themselves.
+
 ## Proc effects
 
 A proc effect waits for something to happen to its holder, and then applies its child effects, with a chance (**Chance**, in percent: `25 %`) and its **Chance style** (a [chance style](/basic/types-and-groups/random-styles): none = each roll on its own; *True PRD*, a pity timer or a preset such as *Crit PRD* smooth out streaks).

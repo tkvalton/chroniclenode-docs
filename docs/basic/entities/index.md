@@ -22,7 +22,7 @@ Build [an NPC who talks and sells](/basic/entities/first-npc): an NPC, a shop an
 |---|---|---|
 | **Player** | A [character](/basic/entities/playable-character) of a [class](/basic/entities/player-classes) | Every member of the party is a player. The one you control is *the current player*; the others are companions that fight and follow on their own |
 | **NPC** | An [NPC definition](/basic/entities/npcs) | Placed in the world as a [unique](/basic/world/uniques), spawned by an [event](/basic/events-and-quests/events) or an [encounter](/basic/world/encounters), or summoned |
-| **Pet** | An NPC that was summoned by an [effect](/basic/abilities-and-effects/effect-types) | It has a summoner, follows it in formation and leaves when it dies |
+| **Pet** | An NPC that was summoned by an [effect](/basic/abilities-and-effects/effect-types) | It has a summoner, [follows it](/basic/abilities-and-effects/effect-types#following-the-summoner) in formation and leaves when it dies |
 | **Interactable object** | An [interactable definition](/basic/entities/interactables) | A static body with one *interaction* |
 
 ## What every entity has

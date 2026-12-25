@@ -28,7 +28,7 @@ A **script** has **schedules**. A **schedule** has **tasks**. A **task** is one 
 | **Enabled** | Switch the whole script off | on |
 | **Schedules** (*Add*) | The schedules, **in priority order**: index 0 is the most important | none |
 | **Schedule reactions** (*Add Reaction*) | Events that switch the schedule: see [Reactions](#reactions) | none |
-| **Fallback type** | What to do when no schedule is valid: **Wander** (a wander schedule of the given radius), **Move to spawn** (go to the spawn point, then idle), **Idle at current** (stand still with its idle animations), **Follow nearest ally** (for pets with no orders) | Wander |
+| **Fallback type** | What to do when no schedule is valid: **Wander** (a wander schedule of the given radius), **Move to spawn** (go to the spawn point, then idle), **Idle at current** (stand still with its idle animations), **Follow nearest ally** (for pets with no orders). A [summoned creature](/basic/abilities-and-effects/effect-types#following-the-summoner) follows its summoner with every fallback but **Idle at current** | Wander |
 | **Wander radius** | For the wander fallback | `5` |
 | **Return to spawn** | Go back to the spawn point | on |
 
@@ -83,7 +83,7 @@ The kinds of task:
 | **Move to Point** | Walk or run to a position, optionally face a direction on arrival, with a movement style |
 | **Wander** | Move at random within a radius of a point, pausing between moves |
 | **Patrol** | Walk a list of waypoints: loop, ping-pong, random or once; wait at each |
-| **Follow Entity** | Follow an entity by its unique id, keeping a distance (or its formation spot) |
+| **Follow Entity** | Follow an entity by its unique id, keeping a distance (or its formation spot). For a summoned creature, no id means its summoner |
 | **Perform Animation** | Play a social animation (sit, drink, wave) as often as **Loop Count** says, or for the **Task duration**. The task is done when the clip has played; a missing clip fails it after a second. With **Animation Position** the NPC walks there first, and the **Task duration** counts from its arrival. A fight takes the NPC out of the pose, and it takes it again afterward. See [Animation files and phases](/basic/entity-assets/animations#animation-files-and-phases) |
 | **Say or Emote** | Say a line or do an emote (a guard yawns, a merchant calls out). See [Chat > Lines](/basic/game-settings/chat#lines) |
 | **Use Ability** | Use an ability on the current target |
