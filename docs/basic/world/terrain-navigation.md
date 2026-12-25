@@ -88,7 +88,7 @@ The meshes are saved in a `navigation` folder next to the tile files and are lis
 
 ## Long ways
 
-Someone sent further than one search of the navigation reaches (some 200 m) goes there in pieces, and searches once without a limit when a piece leads nowhere, so it comes out of dead ends.
+Someone sent further than one search of the navigation reaches (4096 polygons, some 200 m in hills) goes there in pieces, and searches once without a limit when a piece leads nowhere, so it comes out of dead ends.
 
 ## Settings
 

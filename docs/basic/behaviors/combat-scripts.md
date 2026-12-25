@@ -81,7 +81,7 @@ The kinds:
 |---|---|
 | **Use Ability** | Uses an [ability](/basic/abilities-and-effects/abilities) on the current target. The most common action |
 | **Use Ability at Point** | Uses a ground-targeted ability at a position |
-| **Combo** | Runs a list of actions in order: slash, delay, sweep, delay, smash. Each step waits until the NPC is free (its cast or channel, a stun, the global cooldown of an ability that has one; 10 s at most), and a walk until it has arrived. An ability that cannot come (on cooldown, no resource, out of range) breaks the combo off |
+| **Combo** | Runs a list of actions in order: slash, delay, sweep, delay, smash. Each step waits until the NPC is free (its cast or channel, a stun, the global cooldown of an ability that has one; 10 s at most), and a walk until it has arrived (20 s at most). An ability that cannot come (on cooldown, no resource, out of range) breaks the combo off |
 | **Delay** | Waits a number of seconds (inside a combo) |
 | **Wait for Condition** | Pauses until a condition is true, `10` s at most unless a timeout of its own is set |
 | **Face Target** | Turns to the target without moving |

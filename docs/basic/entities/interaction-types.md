@@ -106,7 +106,7 @@ The scene of a ladder needs a path with a start marker and an end marker. While 
 
 ### Rabbit hole
 
-A teleporter between two places in the same world, like a staircase or a tunnel. Both ends are rabbit holes.
+A teleporter between two places, like a staircase, a tunnel or a portal. Both ends are rabbit holes. The other end can be in another world: the party is taken there and arrives at it, turned as its **Arrival rotation** says. (NPCs that follow a behavior use rabbit holes within one world only.)
 
 | Field | What it does | Default |
 |---|---|---|
