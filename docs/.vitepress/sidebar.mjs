@@ -167,6 +167,7 @@ const basicSystems = [
     ['Behavior Scripts', 'behavior-scripts', 'modular_behavior_scripts'],
     ['Conversations', 'conversations', 'conversations'],
     ['Trainers', 'trainers', 'trainers'],
+    ['Emotes', 'emotes', 'emotes'],
   ]),
   system('Entity Stats', 'entity-stats', [
     ['Stats', 'stats', 'stats'],

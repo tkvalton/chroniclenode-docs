@@ -9,6 +9,7 @@ Behaviors are what decide what an entity **does by itself**: who it attacks, how
 | [**Behavior Scripts**](/basic/behaviors/behavior-scripts) | What an entity does when nothing is happening: patrols, daily routines, wandering |
 | [**Conversations**](/basic/behaviors/conversations) | What an entity says, what the player can answer, and what comes of it |
 | [**Trainers**](/basic/behaviors/trainers) | Lessons that NPCs teach: abilities, ranks, proficiency levels, professions, tiers, specializations, recipes |
+| [**Emotes**](/basic/behaviors/emotes) | What a character does to be seen: the commands the player types (`/wave`), and the same for NPCs and events |
 
 ## How they meet
 

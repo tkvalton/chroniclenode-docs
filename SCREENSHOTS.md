@@ -70,6 +70,7 @@ An empty **Done** cell: not taken yet.
 | `conversations-editor.png` | `/basic/behaviors/conversations` | The Conversations editor (Behaviors > Conversations), one entry selected. | yes |
 | `factions-editor.png` | `/basic/behaviors/factions` | The Factions editor (Behaviors > Factions), one entry selected. | yes |
 | `trainers-editor.png` | `/basic/behaviors/trainers` | The Trainers editor (Behaviors > Trainers), one entry selected. | yes |
+| `emotes-editor.png` | `/basic/behaviors/emotes` | The Emotes editor (Behaviors > Emotes), one entry selected. | yes |
 | `interactables-editor.png` | `/basic/entities/interactables` | The Interactables editor (Entities > Interactables), one entry selected. | yes |
 | `npcs-editor.png` | `/basic/entities/npcs` | The NPCs editor (Entities > NPCs), one entry selected. | yes |
 | `playable-character-editor.png` | `/basic/entities/playable-character` | The Playable Character editor (Entities > Playable Character), one entry selected. | yes |

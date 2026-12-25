@@ -161,26 +161,7 @@ The speaker plays the animation and the sound whoever hears the line. A line wit
 
 ## Emotes
 
-An **emote** is a definition in the project: the commands a player types (`/wave`) and a library that the lines of NPCs, events and objects can pick from. **Behaviors > Emotes** is the editor.
-
-| Field | What it does |
-|---|---|
-| **Command** | `wave` for `/wave`. **Aliases** are other words for it (a translated game adds its own: `saluer`) |
-| **Animation**, **Sound** | Both optional |
-| **Target** | **None**: never uses a target. **Optional**: the target texts are used when there is a target. **Required**: with no target the player gets *You need a target* |
-| **Target range** | How far the target can be, in meters |
-| **Heard within** | How far the line is heard. `0` = the range of the Emote channel |
-| **Texts** | One for each way the line is read (below) |
-
-| Who reads it | No target | With a target |
-|---|---|---|
-| **Everyone else** | `<user> waves.` | `<user> waves to <target name>.` |
-| **The one who does it** | `You wave.` | `You wave to <target name>.` |
-| **The target** | (none) | `<user> waves to you.` |
-
-The first-person texts are separate because one template cannot turn *waves* into *wave* in every language. An empty text falls back to the third-person one (the target text to the text of everyone else). `<user>` and `<target name>` are the display names of the entities in the language of the player. (`<target>` is taken: it is the number of an objective.)
-
-A line that picks an emote takes its texts, animation and sound from it; the same emote serves `/wave` and *the guard waves at you*. The texts of an emote are translated like the other names. Typing the command is described under [Typing and commands](#typing-and-commands).
+An **emote** is a definition in the project: a command a player types (`/wave`) with an animation, a sound and its texts, which the lines of NPCs, events and objects can pick too. They are made in **Behaviors > Emotes**: see [Emotes](/basic/behaviors/emotes).
 
 ## Speech bubbles
 
