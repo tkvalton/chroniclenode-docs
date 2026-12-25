@@ -62,7 +62,7 @@ Click the **Database** tab. The editor opens on the **World** category, with no 
 These steps take the empty project to a character you can walk.
 
 1. **A map.** In the **World** category, **Worlds** tab, choose **Settings > Create New Map**, type a **Map Name** and press **Create Map**. The scene opens with a *PartySpawn* marker and a flat floor (the node *Floor*, delete it when you build your own ground). The first map of a project with no starting map becomes the starting map, and the window says so.
-2. **A class.** In **Entities > Player Classes** press **New**, type a name and press **Create New Entity**. Then change something on its page, for example write a **Description**: a new class is saved with its stats at its first change, and without them its character cannot move.
+2. **A class.** In **Entities > Player Classes** press **New**, type a name and press **Create New Entity**.
 3. **A character.** In **Entities > Playable Character** press **New**, type a name and press **Create**. Choose your class in **Class**.
 4. **The starting party.** In **Game Settings > Gameplay Config**, tab **Party Management**, right-click the list under **Starting Party Composition**, choose **Add Character**, select your character and press **Open**.
 5. **Play.** Press **F5**, then **New Game**. **W A S D** move.

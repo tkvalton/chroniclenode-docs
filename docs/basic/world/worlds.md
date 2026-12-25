@@ -24,7 +24,7 @@ The demo has three: *Test World*, *Terrain Demo* and *Mount Test Ground*.
 | **Category** | A word that groups worlds in the list (`forest`, `town`, `dungeon`). Empty = *uncategorized* |
 | **Description** | Optional, for you |
 
-**Create Map** makes the world record and a new scene named after its id (`res://src/data/worlds/<id>.tscn`), with a *PartySpawn* marker at the origin and a flat floor (the node *Floor*: delete it when you build your own ground), and opens the scene. The name and category are labels; they do not change the file. If the project has no starting map yet, the new map becomes it, and the window says so (see **Starting map id** in [Gameplay: party](/basic/game-settings/gameplay-party#new-game-rules)).
+**Create Map** makes the world record and a new scene named after its id (`res://src/data/worlds/<id>.tscn`), with a *PartySpawn* marker at the origin and a flat floor (the node *Floor*: delete it when you build your own ground), and opens the scene. The name and category are labels; they do not change the file. If the project has no starting map yet, the new map becomes it, and the window says so (**Game Settings > Gameplay Config > Party Management** tab > **Starting Map Id**, see [Gameplay: party](/basic/game-settings/gameplay-party#new-game-rules)).
 
 ## The world
 

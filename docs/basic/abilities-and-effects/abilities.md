@@ -146,7 +146,7 @@ The ability rolls **once per use and enemy**, before any of its effects apply: a
 
 ## Targeting and use style
 
-An active ability has a **targeting strategy** (who or what it can be aimed at) and a **use strategy** (how it is carried out over time: instant, cast, channel or toggle). Each has its own settings, such as range, cast time and whether it can be interrupted. The use strategies are described in [Using an ability](/basic/abilities-and-effects/using-an-ability).
+An active ability has a **targeting strategy** (who or what it can be aimed at) and a **use strategy** (how it is carried out over time: instant, cast, channel or toggle). Each has its own settings, such as range, cast time and whether it can be interrupted. A new active ability starts with **Enemy** and **Cast** (a new power-up ability with **Instant**). The use strategies are described in [Using an ability](/basic/abilities-and-effects/using-an-ability).
 
 ## Effects
 
