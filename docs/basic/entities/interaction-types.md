@@ -64,6 +64,8 @@ A used-up node can be brought back by an event or later by a [spawner](/planned/
 
 A locked door is a wall to an NPC, except for one that carries its key, who locks it again behind them. A door a player opened stays open. NPCs that should be stopped by doors have **Opens Doors** off ([NPCs](/basic/entities/npcs#movement)).
 
+Characters of every [size](/basic/world/terrain-navigation#entity-sizes) find their way through the doors they fit through; a big one that does not fit looks for another way. For this the toolkit uses the **navigation layers 20 to 32** (body sizes, keys): leave them free in your project.
+
 A closed door blocks the way; an open door does not. A locked door shows its locked animation and plays its locked sound until the key is used.
 
 ### Container

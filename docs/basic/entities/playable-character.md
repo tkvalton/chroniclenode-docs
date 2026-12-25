@@ -45,7 +45,7 @@ Characters are used in three places:
 
 ## Equipment
 
-**Equipment properties** replaces the **starting equipment of the class** for this character. Leave it empty and the character wears what its class says. Put an item in a slot and that is what this character wears instead.
+**Equipment properties** replaces the **starting equipment of the class** for this character. Leave it empty and the character wears what its class says. Put an item in a slot and that is what this character wears instead. A character who joins the party during the game wears this starting gear too.
 
 ## Skill trees
 

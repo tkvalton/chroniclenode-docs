@@ -20,14 +20,14 @@ A world scene has no sun, sky or environment of its own, so the 3D viewport show
 
 ## Part 2: the path of the sun
 
-4. Click **World Configs** in the bar and open the **Sun** tab. Click **Create New** and name it `Valley sun`.
+4. Click **World Configs** in the bar and open the **Sun** tab. Click **New** and name it `Valley sun`.
 5. Change **Sun heading** from `90` to `180` and look at the viewport: the sun now runs north to south. Change **Sun rise hour** to `7`. Put the heading back to `90`.
 
 The **Sun** config is only the **path**: where the sun is and when. A world has one. How the sun *looks* is the Environment's.
 
 ## Part 3: a warm morning and a mist
 
-6. Open the **Environment** tab, click **Create New** and name it `Valley mood`.
+6. Open the **Environment** tab, click **New** and name it `Valley mood`.
 7. In **Sun Light** set **Sun max energy** to `1.6`. In **Sun Light Colors** make **Sun dawn color** a deep orange and **Sun day color** a warm cream. Drag the time slider to sunrise: the light is orange and the shadows are long.
 8. In **Fog Settings** set **Fog density** to `0.003` and the **Fog light color** to a pale blue-gray. Leave **Fog sky affect** at `0.2` so the sky stays visible.
 9. Under **Fog Height** type the height of the valley floor plus a few meters (if the floor is at `0`, use `6`) and set **Fog height density** to `0.05`. The ground fills with mist and the hills stay clear. Everything under that height is misty, at any distance.

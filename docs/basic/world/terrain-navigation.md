@@ -84,6 +84,8 @@ A big creature cannot squeeze through a gap a rat fits through, so the navigatio
 
 The baker rounds the radius up to a whole cell, so shapes whose radius rounds to the same value **share one bake**: at the default cell size of 0.5 the five shapes need only three meshes (Tiny, Small and Normal together; Large; Huge). In the game each entity's navigation agent takes the size of its shape and walks on the navigation made for it. Which shapes are baked is chosen in the [Terrain Settings](/basic/game-settings/terrain-settings#navigation).
 
+A [door](/basic/entities/interaction-types#door) lets through the sizes that fit its opening; the others look for another way. The toolkit uses the **navigation layers 20 to 32** for this and for locked doors: leave them free.
+
 The meshes are saved in a `navigation` folder next to the tile files and are listed in the terrain manifest, so an export includes them.
 
 ## Long ways

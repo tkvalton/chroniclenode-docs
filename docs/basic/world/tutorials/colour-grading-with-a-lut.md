@@ -28,8 +28,8 @@ That is a grade, and it costs nothing: the renderer applies it while it tonemaps
 
 ## Part 3: give it to the world
 
-9. In the Environment config, in **Color Grade**, set **Grade lut** to `evening.png`. The world takes the look at once.
-10. Set **Grade lut strength** to `0.6` to mix the look with the original. Set the numbers of part 1 back to `1` or keep them: the numbers are applied **after** the LUT.
+9. In the Environment config, in **Color Grade**, set **Grade LUT** to `evening.png`. The world takes the look at once.
+10. **Grade LUT strength** appears now that a LUT is chosen. Set it to `0.6` to mix the look with the original. Set the numbers of part 1 back to `1` or keep them: the numbers are applied **after** the LUT.
 11. Click **Use for this world** in the bar, then **Test World**.
 
 ## Good to know

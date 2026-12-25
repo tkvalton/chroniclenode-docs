@@ -12,8 +12,8 @@ In this tutorial a dungeon gets a mood of its own (dark, close, a little cold), 
 
 ## Part 1: no sun, no sky
 
-1. Open **World > World Configs > Sky** and click **Create New**: `Dungeon sky`. Set **Background mode** to **Custom Color** and the **Background color** to near black. There is no sky shader to draw.
-2. Open the **Environment** tab, **Create New**: `Dungeon mood`.
+1. Open **World > World Configs > Sky** and click **New**: `Dungeon sky`. Set **Background mode** to **Color** and the **Background color** to near black. There is no sky shader to draw.
+2. Open the **Environment** tab, **New**: `Dungeon mood`.
 3. In **Sun Light** untick **Sun enabled**. There is no sun underground: no sunlight and no sun shadows, only what you light yourself (the torches, the ambient light below).
 4. In **Ambient Light** set the **Ambient light source** to a color (a dim blue-gray) and **Ambient light energy** to `0.4`.
 5. In **Fog Settings** set **Fog density** to `0.03`, the color dark blue-gray and **Fog sky affect** to `1`.

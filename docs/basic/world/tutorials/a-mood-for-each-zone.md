@@ -12,7 +12,7 @@ In this tutorial a world gets two places with a mood of their own: a **swamp** t
 
 ## Part 1: the two moods
 
-1. Open **World > World Configs > Environment**, **Create New**: `Swamp mood`. Make it green and dim: **Fog density** `0.03`, a green-gray **Fog light color**, **Sun max energy** `0.5`, **Grade saturation** `0.8`.
+1. Open **World > World Configs > Environment**, **New**: `Swamp mood`. Make it green and dim: **Fog density** `0.03`, a green-gray **Fog light color**, **Sun max energy** `0.5`, **Grade saturation** `0.8`.
 2. Create another: `Cave mood`. Untick **Sun enabled** (a cave has no sun), **Ambient light energy** `0.3`, **Fog density** `0.04`.
 3. If you want a different sky for the swamp, make one in the **Sky** tab (`Swamp sky`, grayer colors).
 

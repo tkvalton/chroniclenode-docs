@@ -4,7 +4,7 @@
 Written from the editor's fields and the demo. Not yet checked step by step in the editor.
 :::
 
-In this tutorial you build **Frost Bolt**, a spell that takes two seconds to cast. You will see what happens when the caster moves, when the cast is interrupted, and how to let a caster move while casting.
+In this tutorial you build **Frost Bolt**, a spell that takes three seconds to cast. You will see what happens when the caster moves, when the cast is interrupted, and how to let a caster move while casting.
 
 **Time:** about 15 minutes.
 
@@ -23,7 +23,7 @@ In this tutorial you build **Frost Bolt**, a spell that takes two seconds to cas
 ## Part 2: make it a cast
 
 5. Select **How it is used**. Under **Strategies**, set **Strategy Type** to **Cast**. The settings of the Cast strategy appear:
-   - **Cast Duration** `2` (this is the default);
+   - **Cast Duration** `3` (the default is `2`, which is as long as the [global cooldown](/basic/keywords#global-cooldown), and step 9 needs a longer cast);
    - leave **Immobile During Cast** on, and **Interruptable Cast** on;
    - leave **Speed Source** on **Cast Speed**.
 
@@ -34,8 +34,8 @@ In this tutorial you build **Frost Bolt**, a spell that takes two seconds to cas
 ## Part 3: try it
 
 7. Play, start a new game, and put **Frost Bolt** on an action bar slot (spellbook **P**, then drag).
-8. Target a dummy and use Frost Bolt. The character stops and casts for two seconds. The bolt hits when the cast ends.
-9. Use it again, and use another ability late in the cast, when the short global cooldown is over. The first cast is **canceled**: nothing is spent and no [cooldown](/basic/keywords#cooldown) starts.
+8. Target a dummy and use Frost Bolt. The character stops and casts for three seconds. The bolt hits when the cast ends.
+9. Use it again, and use another ability late in the cast, when the 2-second global cooldown is over. The first cast is **canceled**: nothing is spent and no [cooldown](/basic/keywords#cooldown) starts.
 
 ::: info Canceled is not the same as interrupted
 When the *user* cancels (or the target is lost), the cost is **given back**. When an *effect* interrupts the cast (a stun, an interrupt effect), the cost is **kept** and the cooldown starts. See [Using an ability](/basic/abilities-and-effects/using-an-ability#canceling-and-interrupting).

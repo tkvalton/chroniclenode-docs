@@ -34,7 +34,7 @@ A **LUT** (color lookup table) is a small picture that says what each color beco
 1. Open `addons/chroniclenode/assets/color_grading/neutral_lut_16.png` (a strip of 16 squares of 16 by 16: every color comes out as it went in).
 2. Put a screenshot of your game in an image editor (Krita, GIMP, Photoshop), put the neutral strip next to it in the same image, and grade the whole image (curves, color balance, hue and saturation).
 3. Cut the strip out again and save it as a picture. It must still be a strip of N squares of N by N (256 x 16 for 16 squares).
-4. Give it to **Color Grade > Grade lut** of the Environment config. **Grade lut strength** (`0` to `1`) mixes it with the original.
+4. Give it to **Color Grade > Grade LUT** of the Environment config. **Grade LUT strength** (`0` to `1`) mixes it with the original; it shows once a LUT is chosen.
 
 The grade of the numbers is applied after the LUT. When a world has no grade at all there is no table and no cost. Free LUT packs for other engines work as they are if they are saved as a horizontal strip.
 

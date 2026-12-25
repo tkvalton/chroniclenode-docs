@@ -388,6 +388,11 @@ What the player may save, when the game saves by itself, and how the files are w
 | **Max save slots** | How many saves of their own the player can keep for each character (`0` = no limit). Saving over one is always allowed; autosaves and the quick save do not count | `10` |
 | **Quick save enabled** | Quick save and quick load with a key (the input actions `quick_save` and `quick_load`, F5 and F9 when your project has none). One quick save per character, saved over each time | off |
 
+### A save the project no longer matches
+
+- A save with a character that cannot be made again (its creation profile, or the record of a member or companion, is gone from the project) is **refused**: the running game goes on and the file stays as it is.
+- An **item** whose record is missing stays in the save, and comes back when the record does.
+
 ### Autosaves
 
 | Field | What it does | Default |
