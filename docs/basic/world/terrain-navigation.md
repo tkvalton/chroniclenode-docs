@@ -86,6 +86,10 @@ The baker rounds the radius up to a whole cell, so shapes whose radius rounds to
 
 The meshes are saved in a `navigation` folder next to the tile files and are listed in the terrain manifest, so an export includes them.
 
+## Long ways
+
+Someone sent further than one search of the navigation reaches (some 200 m) goes there in pieces, and searches once without a limit when a piece leads nowhere, so it comes out of dead ends.
+
 ## Settings
 
 In **Game Settings > Terrain Settings > Navigation**:

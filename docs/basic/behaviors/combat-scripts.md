@@ -36,6 +36,7 @@ Crowd control [effects](/basic/abilities-and-effects/crowd-control) put an entit
 | **Auto basic attack** | When the attack logic has nothing to do, use the basic attack | on |
 | **Basic attack interval** | Seconds between basic attacks | `0.5` |
 | **Uses target search / chasing / attacking / following / player command** | Which states the script uses. Switch off *chasing* for a turret that never moves. Switch on *following* for a pet | search, chasing, attacking |
+| **Leash**, **Leash distance** | How far the unit follows before it gives up: **Game setting** (the [Leash Distance](/basic/game-settings/gameplay-combat#threat)), **Own distance** (the distance in the second field, for a boss that walks through its hall) or **Never**. Party members, pets, summoned units and units that never move have no leash | Game setting, `40` |
 | **Attack logic type** | **Simple**, **Priority**, **Timeline** or **Tactical**, below | Simple |
 | **Attack state logic** | The logic itself, whose fields change with the type | |
 | **Phase system** | Optional: boss phases | none |

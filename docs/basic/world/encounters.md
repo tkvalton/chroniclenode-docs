@@ -21,7 +21,7 @@ The group is **where its members are**: its centre is the average position of it
 | **Is active** | Whether the encounter is on. An event or quest can switch it off or on; an inactive encounter hides its members and stops them | on |
 | **Encounter name** | A name for you and the debug tools | *Unnamed Encounter* |
 | **Auto join combat** | When one member enters combat, all the others are forced into it too | on |
-| **Auto join radius** | The members farther than this from the encounter's centre (meters) do not join | `25` |
+| **Auto join radius** | The members farther than this from the encounter's centre (metres) do not join: they come into the fight when they notice for themselves. `0` = no limit | `0` |
 | **Respawns** | The group comes back after it is defeated (see *Respawning* below) | off |
 | **Combat music** | The music of the fight with this encounter: a [sound source](/basic/audio/music-albums#a-sound-source): a track, a Combat Music Album or a [Dynamic Music](/basic/audio/dynamic-music) (a boss fight whose music changes with its phases). It wins over the combat music of the zone and the world while the party fights this encounter. None = the zone's, then the world's | None |
 | **Respawn delay** | Seconds between the defeat of the whole group and its return. Only used when *Respawns* is on | `60` |

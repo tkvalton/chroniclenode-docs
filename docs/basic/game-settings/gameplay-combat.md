@@ -29,6 +29,7 @@ The **Combat** category of the [Gameplay Config](/basic/game-settings/gameplay-c
 | **Threat switch percent** | An enemy leaves its target for someone else only when they have more than this percentage of its target's threat. `100`: as soon as they have more. `110` to `130` stops an enemy from turning back and forth between two characters who do about the same damage. A taunt always turns it at once | `100` |
 | **Heal threat multiplier** | Healing makes threat on the enemies fighting the healed entity: this share of the healing done | `0.5` |
 | **Damage threat multiplier** | A multiplier on the threat a hit makes (damage effects have their own on top) | `1` |
+| **Leash Distance** | How far an enemy follows, in metres from the place where it joined the fight. Farther than that, or with a target it cannot get to for 10 seconds, it gives up: it walks back, cannot be hurt or pulled on its way, and is healthy again. `0` = enemies never give up. A [combat script](/basic/behaviors/combat-scripts#fields) can have its own | `40` |
 
 ### Damage Results
 

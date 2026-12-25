@@ -204,11 +204,13 @@ How the footstep, jump and landing sounds of entities are timed. The sounds them
 
 ### Locomotion
 
-How the walk and run animations follow the speed of an entity.
+How the walk and run animations follow the speed of an entity, and what a character can walk up and duck under.
 
 | Field | What it does | Default |
 |---|---|---|
 | **Locomotion follows speed** | The walk and run animations play at the movement speed: a slowed entity walks slower and a hasted one faster, so the feet slide less. Kept between 0.5x and 1.5x (beyond that the feet slide again); swimming and flying keep their own speed. Off = the walk plays at its own speed whatever the speed. A Time Dilation or a Time Zone (slower or faster) changes the walk either way | on |
+| **Step Height** | The highest step a player or an NPC walks up without a jump, in metres: stairs and kerbs. Down a step of that height a character stays on the ground. Dashes, charges, knockbacks and pulls on the ground go over it too. Walls, steep slopes and other characters are never climbed. `0` = no steps. Mounts have a step height of their own, in their drive logic. NPCs that follow a way of the navigation climb every step it leads over, up to the **Navigation max climb** | `0.35` |
+| **Crouch Height** | How high the body of a crouching character is, as a part of its height: it passes under what is higher and shots go over it. It cannot stand up where there is no room, and stands by itself where there is. `1` = crouching does not lower the body | `0.65` |
 
 ### Time
 

@@ -59,6 +59,10 @@ A used-up node can be brought back by an event or later by a [spawner](/planned/
 | **Auto close**, **Auto close delay** | The door closes by itself after this many seconds | off, `5` |
 | **Animations** | The animations of opening, closing and being locked. Choose them from the scene's animations | open, close, locked |
 | **Sounds** | Open, close, locked, creak | none |
+| **Npcs Use** | Whoever follows a way (villagers, enemies, companions, pets) opens this door and shuts it behind them, and the navigation leads through it. Off: only players, scripts and events move it, and the navigation of the world has to lead through the opening by itself | on |
+| **Npc Reach** | How far in front of the door and behind it the way through begins and ends, in metres. More for a thick wall, less for a narrow corridor | `1.5` |
+
+A locked door is a wall to an NPC, except for one that carries its key, who locks it again behind them. A door a player opened stays open. NPCs that should be stopped by doors have **Opens Doors** off ([NPCs](/basic/entities/npcs#movement)).
 
 A closed door blocks the way; an open door does not. A locked door shows its locked animation and plays its locked sound until the key is used.
 
