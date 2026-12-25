@@ -157,7 +157,7 @@ The speaker plays the animation and the sound whoever hears the line. A line wit
 | **A [Speak interaction](/basic/entities/interaction-types#speak)** of an NPC or an object | Its text is also written in the chat. **Kind** (say, yell or emote), **Emote**, **Audience**, **Range** and **Trigger area** are in its *Chat* group; the default audience is the player who talked to it |
 | **An NPC behavior task**, *Say or Emote* | The NPC says the line while it idles or walks its route: the guard yawns, the merchant calls out his wares. *Wait seconds* keeps the task going while the animation plays |
 | **A combat action**, *Say or Emote* | The NPC says the line in a fight. Put conditions on it (health below 50%) and a cooldown |
-| **An event action**, *Say or Emote* | An NPC (by its unique id) says it, or nobody does and it describes something. A target (for an emote), an origin for the range, and the line |
+| **An event action**, *Say Or Emote* | An NPC (by its unique id) says it, or nobody does and it describes something. A target (for an emote), an origin for the range, and the line |
 
 ## Emotes
 

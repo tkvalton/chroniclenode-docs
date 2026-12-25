@@ -35,7 +35,7 @@ A trigger is something the game can notice: an NPC dies, the party enters a trig
 
 ## Conditions: if
 
-When a trigger fires, the event checks its **conditions**. They are the same [conditions](/basic/shared-systems/conditions) you use elsewhere: *Is Level*, *Quest Completed*, *Has Item*, *Game Time Task*, *Global Variable*, *Player Trigger Area Presence*. **All of them must be true** (use the *Or* condition to say "any of these"). If one is not true, the event does not start, and nothing else happens.
+When a trigger fires, the event checks its **conditions**. They are the same [conditions](/basic/shared-systems/conditions) you use elsewhere: *Is Level*, *Quest Completed*, *Has Item*, *Game Time*, *Global Variable*, *Player Trigger Area Presence*. **All of them must be true** (use the *Or* condition to say "any of these"). If one is not true, the event does not start, and nothing else happens.
 
 ## Actions: do
 
@@ -66,7 +66,7 @@ An event that is not "run once" can still be made to happen once by a condition 
 
 Each event has its own **local variables**: named values of type int, float, bool or string, with a starting value. Use them for what the event needs to remember between runs or between its actions: how many times it ran, whether the first wave came. Click **Add Variable** to make one; right-click to edit or delete.
 
-- The *Local Variable* actions set, change or toggle one. The *Local Variable Change Trigger* and *Local Variable Reach Trigger* fire when one changes.
+- The *Local Variable* actions set, change or toggle one. The *Local Variable Change* and *Local Variable Reach* triggers fire when one changes.
 - Local variables are saved with the game and are not visible to other events. For a value that several events, conditions or quests share, use a [global variable](/basic/events-and-quests/global-variables).
 
 ## Examples
@@ -75,7 +75,7 @@ Each event has its own **local variables**: named values of type int, float, boo
 
 **A trap on the road.** Trigger: *Trigger Area Detection Player* (the road, enters). Condition: *Global Variable* `ambush_done` is false. Actions: *Spawn Entity* (three bandits), *Popup* ("Ambush!"), *Global Variable Set* `ambush_done` = true.
 
-**Hand out a quest at sunrise.** Trigger: *Game Time Trigger* 06:00. Action: *Activate Quest* (the daily quest). A quest that is already running is left as it is; one that was done or is on a cooldown starts again, because the event decides.
+**Hand out a quest at sunrise.** Trigger: *Game Time* 06:00. Action: *Activate Quest* (the daily quest). A quest that is already running is left as it is; one that was done or is on a cooldown starts again, because the event decides.
 
 **The king's death changes the world.** Trigger: *Unit Death* with **Who** *This One* (the king). Actions: *Global Variable Set* `king_dead` = true; *Set Entity [Faction](/basic/behaviors/factions)* (the guards, hostile); *Fail Quest* (Serve the Crown).
 

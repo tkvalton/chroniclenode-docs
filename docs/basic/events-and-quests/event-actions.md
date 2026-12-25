@@ -10,8 +10,8 @@ Play or stop music, ambience and sounds.
 
 | Action | What it does |
 |---|---|
-| [**Play Sfx At Position**](/advanced/events-and-quests/actions-audio/play-sfx-at-position-action) (`PlaySFXAtPositionAction`) | Play a sound effect at a 3D position |
-| [**Play Sfx Global**](/advanced/events-and-quests/actions-audio/play-sfx-global-action) (`PlaySFXGlobalAction`) | Play a sound effect globally (2D audio): any sound, the [interface sounds](/basic/audio/sound-library#interface-sounds) too |
+| [**Play SFX At Position**](/advanced/events-and-quests/actions-audio/play-sfx-at-position-action) (`PlaySFXAtPositionAction`) | Play a sound effect at a 3D position |
+| [**Play SFX Global**](/advanced/events-and-quests/actions-audio/play-sfx-global-action) (`PlaySFXGlobalAction`) | Play a sound effect globally (2D audio): any sound, the [interface sounds](/basic/audio/sound-library#interface-sounds) too |
 | **Play Voice Line** ([`PlayVoiceLineAction`](/advanced/events-and-quests/actions-audio/play-voice-line-action)) | Speak a [voice line](/basic/game-settings/localization#voice-lines-in-other-languages) on the Voice channel, with its subtitle. **Place** chooses where it is heard from: the **Narrator** (from nowhere, 2D: a voice over, a cutscene), an **Entity** (its unique id; the line follows it) or a **Position** of the world (3D). Can wait until the line is over |
 | [**Spawn Sound**](/advanced/events-and-quests/actions-audio/spawn-sound-action) (`SpawnSoundAction`) | Spawn a [3D sound](/basic/world/3d-sounds#from-an-event) at a position, a marker, an entity or an interactable; it can loop and be stopped |
 | [**Stop Sound**](/advanced/events-and-quests/actions-audio/stop-sound-action) (`StopSoundAction`) | Fade out and remove a sound spawned under a name |
@@ -28,9 +28,9 @@ Change what an [encounter](/basic/world/encounters) is doing.
 | Action | What it does |
 |---|---|
 | [**Change Encounter Behavior**](/advanced/events-and-quests/actions-encounter/change-encounter-behavior-action) (`ChangeEncounterBehaviorAction`) | Dynamically change a Encounter's formation and behavior |
-| [**Kill All Encounter Entities Action**](/advanced/events-and-quests/actions-encounter/kill-all-encounter-entities-action) (`KillAllEncounterEntitiesAction`) | Kill all entities in a Encounter |
-| [**Set Encounter State Action**](/advanced/events-and-quests/actions-encounter/set-pack-active-state-action) (`SetPackActiveStateAction`) | Activate or deactivate an encounter (it hides and stops its members while it is off) |
-| [**Force Encounter Combat Action**](/advanced/events-and-quests/actions-encounter/force-encounter-combat-action) (`ForceEncounterCombatAction`) | Force a Encounter into or out of combat |
+| [**Kill All Encounter Entities**](/advanced/events-and-quests/actions-encounter/kill-all-encounter-entities-action) (`KillAllEncounterEntitiesAction`) | Kill all entities in a Encounter |
+| [**Set Encounter State**](/advanced/events-and-quests/actions-encounter/set-pack-active-state-action) (`SetPackActiveStateAction`) | Activate or deactivate an encounter (it hides and stops its members while it is off) |
+| [**Force Encounter Combat**](/advanced/events-and-quests/actions-encounter/force-encounter-combat-action) (`ForceEncounterCombatAction`) | Force a Encounter into or out of combat |
 
 ## Entity
 
@@ -39,9 +39,9 @@ Spawn, move, activate, heal, kill, or change the behavior of NPCs.
 | Action | What it does |
 |---|---|
 | [**Grant Effect To Entity**](/advanced/events-and-quests/actions-entity/grant-effect-to-entity-action) (`GrantEffectToEntityAction`) | Grant an effect to a specific entity |
-| [**Kill Entity Action**](/advanced/events-and-quests/actions-entity/kill-entity-action) (`KillEntityAction`) | Instantly kill a specific entity |
+| [**Kill Entity**](/advanced/events-and-quests/actions-entity/kill-entity-action) (`KillEntityAction`) | Instantly kill a specific entity |
 | [**Remove All Effects From Entity**](/advanced/events-and-quests/actions-entity/remove-all-effects-from-entity-action) (`RemoveAllEffectsFromEntityAction`) | Remove all effects from a specific entity. What worn gear keeps stays, unless the effect has **Dispellable on gear** |
-| [**Remove Effect From Entity Action**](/advanced/events-and-quests/actions-entity/remove-effect-from-entity-action) (`RemoveEffectFromEntityAction`) | Remove an effect from a specific entity |
+| [**Remove Effect From Entity**](/advanced/events-and-quests/actions-entity/remove-effect-from-entity-action) (`RemoveEffectFromEntityAction`) | Remove an effect from a specific entity |
 | [**Set Entity Active**](/advanced/events-and-quests/actions-entity/set-entity-active-state-action) (`SetEntityActiveStateAction`) | Activate or deactivate an entity. An NPC that is deactivated in a fight leaves it, alive: nobody gets experience or loot for it, and the fight ends when it was the last enemy |
 | [**Set Entity Behavior**](/advanced/events-and-quests/actions-entity/set-entity-behavior-script-action) (`SetEntityBehaviorScriptAction`) | Change an entity's behavior script at runtime |
 | [**Set Entity Combat Script**](/advanced/events-and-quests/actions-entity/set-entity-combat-script-action) (`SetEntityCombatScriptAction`) | Change an entity's combat script at runtime |
@@ -50,7 +50,7 @@ Spawn, move, activate, heal, kill, or change the behavior of NPCs.
 | [**Dismount Entity**](/advanced/events-and-quests/actions-entity/dismount-entity-action) (`DismountEntityAction`) | Get a placed NPC off what it rides |
 | [**Set Vehicle Hijackable**](/advanced/events-and-quests/actions-entity/set-vehicle-hijackable-action) (`SetVehicleHijackableAction`) | Open or close a vehicle to being hijacked, for a story step |
 | [**Set Entity Position**](/advanced/events-and-quests/actions-entity/set-entity-position-action) (`SetEntityPositionAction`) | Teleport/move an entity to a specific position |
-| [**Say or Emote**](/advanced/events-and-quests/actions-entity/say-action) (`SayAction`) | Makes an NPC say a line, or describes something with no speaker ("The ground rumbles."): see [Chat > Lines](/basic/game-settings/chat#lines). Click the line in the sentence to write it: its text, emote, animation, sound, language and audience are set in a small window |
+| [**Say Or Emote**](/advanced/events-and-quests/actions-entity/say-action) (`SayAction`) | Makes an NPC say a line, or describes something with no speaker ("The ground rumbles."): see [Chat > Lines](/basic/game-settings/chat#lines). Click the line in the sentence to write it: its text, emote, animation, sound, language and audience are set in a small window |
 | [**Spawn Entity**](/advanced/events-and-quests/actions-entity/spawn-entity-action) (`SpawnEntityAction`) | Spawn a new entity (NPC) at a specific position |
 
 ## Environment
@@ -59,7 +59,7 @@ Change the weather and the time, sun, sky and environment configs, and spawn vis
 
 | Action | What it does |
 |---|---|
-| [**Create Vfx**](/advanced/events-and-quests/actions-environment/create-vfx-action) (`CreateVFXAction`) | Spawn a VFX at a specific position or on a target |
+| [**Create VFX**](/advanced/events-and-quests/actions-environment/create-vfx-action) (`CreateVFXAction`) | Spawn a VFX at a specific position or on a target |
 | [**Set Environment Config**](/advanced/events-and-quests/actions-environment/set-environment-config-action) (`SetEnvironmentConfigAction`) | Change the environment configuration at runtime, at once or blended over seconds (fog, light, sun, color grade, camera, wind slide to the new look), held for a time or until cleared. See [Changing a look over time](/basic/world/world-configs#changing-a-look-over-time) |
 | [**Set Sky Config**](/advanced/events-and-quests/actions-environment/set-sky-config-action) (`SetSkyConfigAction`) | Change the sky configuration at runtime, at once or blended over seconds |
 | [**Clear Environment Look**](/advanced/events-and-quests/actions-environment/clear-environment-look-action) (`ClearEnvironmentLookAction`) | Ends the sky and/or the environment an event set: the look of the zone the party is in (or of the world) comes back over the blend seconds. See [Changing a look over time](/basic/world/world-configs#changing-a-look-over-time) |
@@ -79,9 +79,9 @@ Wait, branch (If and Switch), change world, play cutscenes and cinematics, move 
 |---|---|
 | [**Run Event**](/advanced/events-and-quests/actions-general/run-event-action) (`RunEventAction`) | Runs another event (a global one): the link from a local event to the story. Goes on at once or waits until it is over |
 | [**Run Local Event**](/advanced/events-and-quests/actions-general/run-local-event-action) (`RunLocalEventAction`) | Runs, switches on or off, or resets a [local event](/basic/events-and-quests/local-events) of the world the party is in |
-| [**Await Action**](/advanced/events-and-quests/actions-general/await-action) (`AwaitAction`) | A simple action that introduces a delay in the action execution sequence. |
+| [**Await**](/advanced/events-and-quests/actions-general/await-action) (`AwaitAction`) | A simple action that introduces a delay in the action execution sequence. |
 | [**Camera Manipulate**](/advanced/events-and-quests/actions-general/manipulate-camera-action) (`ManipulateCameraAction`) | Manipulate the game camera through the CameraController. |
-| [**Change World Action**](/advanced/events-and-quests/actions-general/change-world-action) (`ChangeWorldAction`) | Action for changing the current map while preserving game session state. |
+| [**Change World**](/advanced/events-and-quests/actions-general/change-world-action) (`ChangeWorldAction`) | Action for changing the current map while preserving game session state. |
 | [**Cinematic**](/advanced/events-and-quests/actions-general/cinematic-action) (`CinematicAction`) | Play or stop a video cinematic |
 | [**Cutscene**](/advanced/events-and-quests/actions-general/cutscene-action) (`CutsceneAction`) | Play or stop an in-game cutscene |
 | [**Force Game Over**](/advanced/events-and-quests/actions-general/force-game-over-action) (`ForceGameOverAction`) | Ends the game now: the game over screen, whatever the death behavior of the gameplay settings says |
@@ -98,9 +98,9 @@ Open, close, lock, unlock, switch, repair, break or spawn doors, chests, switche
 | [**Add Items To Container**](/advanced/events-and-quests/actions-interactable-objects/add-items-to-interactable-action) (`AddItemsToInteractableAction`) | Add items to a container's inventory |
 | [**Clear Container**](/advanced/events-and-quests/actions-interactable-objects/clear-container-action) (`ClearContainerAction`) | Empty all items and currency from a container |
 | [**Control Door**](/advanced/events-and-quests/actions-interactable-objects/control-door-action) (`ControlDoorAction`) | Open or close a door |
-| [**Destructable Damage**](/advanced/events-and-quests/actions-interactable-objects/damage-interactable-action) (`DamageInteractableAction`) | Deal damage to a destructible object |
-| [**Destructable Destroy**](/advanced/events-and-quests/actions-interactable-objects/destroy-interactable-action) (`DestroyInteractableAction`) | Instantly destroy an object, also one without health |
-| [**Destructable Repair**](/advanced/events-and-quests/actions-interactable-objects/repair-interactable-action) (`RepairInteractableAction`) | Repair/heal a destructible object |
+| [**Destructible Damage**](/advanced/events-and-quests/actions-interactable-objects/damage-interactable-action) (`DamageInteractableAction`) | Deal damage to a destructible object |
+| [**Destructible Destroy**](/advanced/events-and-quests/actions-interactable-objects/destroy-interactable-action) (`DestroyInteractableAction`) | Instantly destroy an object, also one without health |
+| [**Destructible Repair**](/advanced/events-and-quests/actions-interactable-objects/repair-interactable-action) (`RepairInteractableAction`) | Repair/heal a destructible object |
 | [**Force Teleport Entity**](/advanced/events-and-quests/actions-interactable-objects/force-teleport-entity-action) (`ForceTeleportEntityAction`) | Force an entity to teleport through a rabbit hole programmatically |
 | [**Grant Effect To Interactable**](/advanced/events-and-quests/actions-interactable-objects/grant-effect-to-interactable-action) (`GrantEffectToInteractableAction`) | Grant an effect to a specific interactable object |
 | [**Lock Interactable**](/advanced/events-and-quests/actions-interactable-objects/lock-object-action) (`LockObjectAction`) | Lock or unlock an interactable object |

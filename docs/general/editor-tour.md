@@ -50,6 +50,7 @@ Some things you will see again and again:
 - **Hover for help.** Fields have tooltips that say what they do. Fields that take text with special words (such as a player's name) list those words in the tooltip.
 - **Pickers.** Wherever one thing refers to another (an ability that uses an effect, a quest that gives an item) you choose it from a catalog with a search box, not by typing an id.
 - **Every item has an id.** The toolkit assigns it when you create the item, and it is how everything else refers to it. You never need to type one, and changing an item's name does not change its id.
+- **Same names.** A page says under the name field when another record of the same kind has that name, and which one. Nothing is blocked.
 - **Display Name and Description.** Almost everything has a name and a description that the player sees in the game.
 
 ## What the editor tells you

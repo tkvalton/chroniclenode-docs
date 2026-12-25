@@ -18,7 +18,7 @@ That sentence is made of three kinds of block, which the toolkit calls **trigger
 | **Base class** | [`EventTrigger`](/advanced/events-and-quests/bases/event-trigger) | [`Condition`](/advanced/shared-systems/condition-bases/condition) | [`EventAction`](/advanced/events-and-quests/bases/event-action) |
 | **Chosen with** | **Add Trigger** | The add button next to **Conditions** | **Add Action** |
 
-Each kind has its **own fields**. *Unit Death* asks whose death; *Game Time Trigger* asks for an hour; *Spawn Entity* asks what and where. Every block also describes itself in one sentence in the editor ("Trigger when This One (that NPC) has died 1 time(s)").
+Each kind has its **own fields**. *Unit Death* asks whose death; *Game Time* asks for an hour; *Spawn Entity* asks what and where. Every block also describes itself in one sentence in the editor ("Trigger when This One (that NPC) has died 1 time(s)").
 
 ## Where each block is used
 

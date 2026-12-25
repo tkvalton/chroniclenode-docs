@@ -25,7 +25,7 @@ Its settings are in the [Unique Object panel](/basic/world/unique-object-tool).
 | | |
 |---|---|
 | Action [**Move Platform**](/advanced/events-and-quests/actions-general/move-platform-action) | To the next stop, to a stop by its number (`0` is where it stands in the scene, `1` the first marker), switch on, or switch off (it stands where it is) |
-| Trigger [**Platform Reached a Stop**](/advanced/events-and-quests/triggers-interactable-object/platform-stop-trigger) | When it arrives at a stop: one stop, or any |
+| Trigger [**Platform Reached A Stop**](/advanced/events-and-quests/triggers-interactable-object/platform-stop-trigger) | When it arrives at a stop: one stop, or any |
 
 A lever that calls a lift is a [switch](/basic/entities/interaction-types#switch-and-light) with an event: trigger *Switch State Change*, action *Move Platform*.
 
