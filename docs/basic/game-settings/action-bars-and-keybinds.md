@@ -58,7 +58,9 @@ A second, softer lock lives in the **interface**: the action bar scene has an **
 
 ## The plan of a class
 
-A [player class](/basic/entities/player-classes#action-bar) can **plan its bar**: for each slot, the ability that belongs on it and whether it is locked. The plan can name an ability the character **does not know yet**:
+A [player class](/basic/entities/player-classes#starting-action-bar) can **plan its bar** (**Starting action bar**): for each slot, the ability that belongs on it and whether it is locked. The plan can name an ability the character **does not know yet**:
+
+Without a plan, a new character starts with the active abilities of its class on the bar, in the order of the class's list. With a plan, or with the **Fixed** arrangement, only what is planned goes on it.
 
 > Slot 1 is *Slash*, locked. Slot 2 is *Whirlwind*, free. Slot 3 is *Charge*, free. The character starts at level 1 and knows *Slash* only. *Whirlwind* waits on slot 2 and appears there at level 10, when it is learned.
 
@@ -117,7 +119,7 @@ NPCs always keep their basic attack.
 
 ### The classic bar
 
-Leave the defaults. The player drags abilities from the spellbook onto slots 1 to 0, Shift and Ctrl, and uses the keys. Plan nothing, or plan a few starting slots in the class.
+Leave the defaults. The player drags abilities from the spellbook onto slots 1 to 0, Shift and Ctrl, and uses the keys. Plan nothing, and a new character starts with its class's active abilities on the bar; or plan the starting slots in the class.
 
 ### An action game: left and right mouse button are attacks
 
@@ -154,5 +156,5 @@ The bar is saved with the character: what is on every slot (abilities and items 
 ## See also
 
 - [Gameplay Config](/basic/game-settings/gameplay-party#action-bar), [Settings](/basic/game-settings/settings#keybinds), [Controller & Camera](/basic/game-settings/controller-and-camera)
-- [Player classes](/basic/entities/player-classes#action-bar), [Effect types](/basic/abilities-and-effects/effect-types), [Event actions](/basic/events-and-quests/event-actions)
+- [Player classes](/basic/entities/player-classes#starting-action-bar), [Effect types](/basic/abilities-and-effects/effect-types), [Event actions](/basic/events-and-quests/event-actions)
 - [Using an ability](/basic/abilities-and-effects/using-an-ability)

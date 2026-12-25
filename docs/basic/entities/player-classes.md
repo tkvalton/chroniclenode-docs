@@ -51,14 +51,18 @@ Core stats are overrides: leave one at `0` and the entity uses the default of th
 
 More abilities come from [level rewards](#level-rewards) and [skill trees](#skill-trees).
 
-## Action bar
+## Starting action bar
 
-The **Action bar** plan is in the **Abilities** section, under the abilities of the class. It plans the bar of the class: for each **slot** the **ability** that belongs on it and whether the slot is **locked**. *Add a slot* adds a row. The ability can be one the character **does not know yet**:
+A new character starts with the **active abilities of its class on the action bar**, in the order of the class's list, then its other own abilities, in the free slots. Passive abilities do not go on it. With nothing to plan, leave this section empty.
+
+**Starting action bar**, in the **Abilities** section under the abilities of the class, plans the bar yourself: for each **slot** the **ability** that belongs on it and whether the slot is **locked**. *Add a slot* adds a row. **With rows here, only what is listed goes on the bar.** The same is true when the [Action bar arrangement](/basic/game-settings/gameplay-party#action-bar) is **Fixed**. The ability can be one the character **does not know yet**:
 
 - A known ability is on its slot when the character is made.
 - An ability that is not known yet is **reserved**: the slot waits, and the ability goes there the moment it is learned (a level reward, a quest, a trainer, a skill tree). A slot without a lock is used once; a **locked** slot keeps its plan (forget the ability and learn it again and it goes back, and the player cannot use the slot for anything else).
 - A locked slot with no ability is a locked empty slot.
-- Slots that are not listed are the player's.
+- Slots that are not listed are empty, for the player.
+
+The bar is filled only when a character is **made** (companions too). Loading a game never changes it, also not a bar the player has emptied.
 
 See [Action bars and keybinds](/basic/game-settings/action-bars-and-keybinds#the-plan-of-a-class) for what this makes possible (a bar that is planned from level 1, a bar with the mouse buttons as attacks).
 

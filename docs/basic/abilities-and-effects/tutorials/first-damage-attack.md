@@ -51,7 +51,7 @@ An ability does nothing until an entity has it. Here you give it to the class yo
 <Shot name="tutorial1-class-abilities" caption="Spark in the class's active abilities." />
 
 14. Press **Play** (**F5**). From the main menu start a new game with that class.
-15. Find a target dummy in the demo world. Press **P** to open the **spellbook**, and drag **Spark** onto the first slot of the action bar.
+15. Find a target dummy in the demo world. A new character has the active abilities of its class on the action bar already, so **Spark** is there, after the others. To have it on key **1**, press **P** to open the **spellbook** and drag **Spark** onto the first slot of the action bar.
 16. **Left-click** the dummy to target it, then press **1**.
 
 The dummy loses 10 health (it heals about 1 a second, so you may see 9), and the action bar slot starts its 3-second [cooldown](/basic/keywords#cooldown). Press **1** again straight away: nothing happens until the cooldown ends.
