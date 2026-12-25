@@ -70,9 +70,9 @@ An empty **Done** cell: not taken yet.
 | `conversations-editor.png` | `/basic/behaviors/conversations` | The Conversations editor (Behaviors > Conversations), one entry selected. | yes |
 | `factions-editor.png` | `/basic/behaviors/factions` | The Factions editor (Behaviors > Factions), one entry selected. | yes |
 | `trainers-editor.png` | `/basic/behaviors/trainers` | The Trainers editor (Behaviors > Trainers), one entry selected. | yes |
-| `interactables-editor.png` | `/basic/entities/interactables` | The Interactables editor (Entities > Interactables), one entry selected. |  |
+| `interactables-editor.png` | `/basic/entities/interactables` | The Interactables editor (Entities > Interactables), one entry selected. | yes |
 | `npcs-editor.png` | `/basic/entities/npcs` | The NPCs editor (Entities > NPCs), one entry selected. | yes |
-| `playable-character-editor.png` | `/basic/entities/playable-character` | The Playable Character editor (Entities > Playable Character), one entry selected. |  |
+| `playable-character-editor.png` | `/basic/entities/playable-character` | The Playable Character editor (Entities > Playable Character), one entry selected. | yes |
 | `player-classes-editor.png` | `/basic/entities/player-classes` | The Player Classes editor (Entities > Player Classes), one entry selected. | yes |
 | `calculations-editor.png` | `/basic/entity-stats/calculations` | The Calculations editor (Entity Stats > Calculations), one entry selected. | yes |
 | `pool-editor.png` | `/basic/entity-stats/pool` | The Pool editor (Entity Stats > Pool), one entry selected. | yes |
