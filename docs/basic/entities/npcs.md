@@ -148,6 +148,8 @@ With **Never Moves**:
 
 ## How an NPC behaves in a fight
 
+**Healing after a fight.** An NPC that had an opponent (somebody of another side who hit it, or whom it had as its target) is healthy again once the fight is over. One hurt with no opponent, by a trap, a fall or a lava pool, keeps its wound and what was put on it (a trap's poison runs its time), and regains health only as it does outside a fight.
+
 1. It is **hostile** to the factions its own faction says, so it pulls (starts a fight) when one of them comes into its sight range. A **neutral** creature never pulls; it fights only once it was attacked, and is neutral again when the fight ends.
 2. Its **threat table** decides whom it attacks, unless the project turned the [threat system](/basic/game-settings/gameplay-combat#threat) off (it then attacks the nearest).
 3. It follows its [combat script](/basic/behaviors/combat-scripts): search, chase, attack, flee.

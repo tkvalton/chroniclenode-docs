@@ -97,6 +97,9 @@ A texture opts out with its own **Anti-tiling** tick (bricks, tiles and pavement
 | **Rotation** | A master number for the turning of every texture: 0 turns no look | 1 |
 | **Color variation** | How much the brightness of the ground varies over 50 to 270 m | 1 |
 | **Hex tiling for the ORM map too** | Three more reads per texture | off |
+| **Steep ground from the side** | Looked up from above, a texture stretches down a slope. On steep ground it is looked up from the side instead. Only tiles with steep ground pay for it | on |
+| **Steep from** | The steepness, in degrees, at which the look from the side begins (20 to 85) | 50° |
+| **Soft over** | Over how many degrees more the look from the side takes over; a corner between two sides is as soft (1 to 40) | 10° |
 
 ### What a subsurface texture is
 

@@ -95,7 +95,16 @@ A destroyed container that still holds something stays **lootable**, like a corp
 
 A switch raises signals your [events](/basic/events-and-quests/events) can react to: a lever that opens a gate.
 
-A **Light** is a switch that lights something: **Light type** (Omni or Spot), color, energy, shadows, the range and attenuation of each type, the spot angle, and an optional VFX while it is on, played like any effect: with its tint, scale, place and start animation. Turning the light off ends it with its end animation, and a light that goes away takes it along. A colored light is saved with its color.
+A **Light** is a switch that lights something. Who makes the light is chosen with **Lamp**:
+
+| **Lamp** | What shines |
+|---|---|
+| **Own lamp** (default) | The object gets a lamp of its own: **Light type** (Omni or Spot), color, energy, shadows, the range and attenuation of each type and the spot angle |
+| **Only the effect's** | No lamp is made and its fields are hidden. What shines is a lamp inside the effect under **Light Vfx** |
+
+**Light Vfx** is an optional effect while the light is on, played like any effect: with its tint, scale, place and start animation. Turning the light off ends it with its end animation, and a light that goes away takes it along. A note on the page says when both lamps would shine (**Own lamp** with an effect that has a lamp), or nothing would.
+
+A lamp of its own comes on and goes out softly, in 0.3 seconds of the game's time; one that is set up or loaded is simply on or off. A colored light is saved with its color.
 
 ### Ladder
 
@@ -135,6 +144,8 @@ A teleporter between two places, like a staircase, a tunnel or a portal. Both en
 ::: warning A trap set off by walking
 Make the **Detection shape** larger than the solid body of the object itself. A shape inside the body is never reached, so nobody sets the trap off by walking.
 :::
+
+An NPC hurt by a trap with no opponent to fight [keeps its wound](/basic/entities/npcs#how-an-npc-behaves-in-a-fight), so traps can wear it down.
 
 ### Readable
 
