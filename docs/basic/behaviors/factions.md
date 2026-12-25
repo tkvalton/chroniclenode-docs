@@ -48,13 +48,16 @@ An NPC with **no faction** acts as a neutral creature.
 
 Reputation is a number a faction keeps **for each other faction**. The party gains and loses it with [rewards](/basic/shared-systems/rewards) (a [quest](/basic/events-and-quests/quests) that makes the Thieves' Guild like you more) and your own scripts.
 
-The **Faction standings** are the ranks along the number:
+The **Faction standings** are the ranks along the number.
+
+**Whose levels name a standing:** the ones of the faction the standing is **with**. A standing between the player and the Guild is named by the Guild's levels, whichever of the two asks. A faction without levels of its own uses those of the **Player** faction. So give a faction its levels where its own names belong ("Initiate", "Sworn"), and the common ones to the Player faction.
 
 | Field of a standing | What it does |
 |---|---|
 | **Level name** | Revered, Honored, Neutral, Unfriendly, Hostile |
 | **Min reputation** | The standing begins at this number. The levels are sorted by it. A standing lasts until the next one begins |
-| **Description**, **Color**, **Icon** | For the reputation window |
+| **Description** | For your own reputation window |
+| **Color**, **Icon** | Shown round the name of the level in the [entity tooltip](/basic/user-interface/tooltips#the-entity-tooltip) and in the chat line of a new standing. White and no icon show nothing extra |
 | **Relationship** | Hostile, Neutral or Friendly: what this standing means for the fight |
 
 When the standing a reputation puts you in has a relationship, **it wins over the default relationship**: raise your reputation with the Hostile faction enough, and its guards stop attacking you. A change of standing raises a signal the interface can show.
