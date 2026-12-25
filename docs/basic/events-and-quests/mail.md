@@ -78,7 +78,7 @@ The window lists the letters on the left, **unread first**, then the newest firs
 | Button | What it does |
 |---|---|
 | **Take** | Takes one thing |
-| **Take all** | Takes everything there is room for |
+| **Take all** | Takes everything there is room for. Key: the input action `take_all` (**R**) |
 | **Delete** | Removes the letter. A letter that still holds something asks first: what is in it is gone |
 
 A thing is taken whole or not at all: an item stack that does not fit in the bag stays in the letter, and the player is told why. Nothing is lost.

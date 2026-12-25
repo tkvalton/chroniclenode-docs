@@ -156,7 +156,7 @@ A material cannot be used; it is made to be spent by a [recipe](/basic/items/cra
 
 ## Enchant scroll
 
-An enchant scroll puts an effect on a piece of equipment. Using the scroll opens the choice of the item; the effect then works while that item is worn.
+An enchant scroll puts an effect on a piece of equipment; the effect then works while that item is worn. Using the scroll (right-click it) takes it in hand, and a click on a piece in the bag or on the character uses it there. That click does nothing else: it does not wear, take off or drag the piece. **Esc** puts the scroll back.
 
 | Field | What it does | Default |
 |---|---|---|
@@ -170,10 +170,6 @@ An enchant scroll puts an effect on a piece of equipment. Using the scroll opens
 The three `Allows` fields add up: the scroll fits an item if **any** of them says so. With none set, it fits nothing.
 
 **Which enchantments replace each other** is decided by the [groups](/basic/shared-systems/groups) of the effect, not by the scroll. Enchantments whose effects are in no group share **one slot**: a new one replaces the old one. An effect in a group follows the rules of the group (*Max active*, *Scope: Item*, *When full*), so "one weapon coating and one elemental enchant" is two groups. A group that refuses stops the scroll **before** it is spent.
-
-::: info Reserved fields
-The scroll also has **Override effect duration**, **Enchant category** and **Conflicts with category**. Nothing reads them yet: use groups for conflicts.
-:::
 
 ## On-use item
 
@@ -205,6 +201,8 @@ Using the item opens the readable panel at the first page.
 | **Allowed sockets** | **Add Allowed Socket**: the [socket](/basic/types-and-groups/socket) types it fits |
 
 A socketable is the **mod** of a socket system, and gems are only the familiar example: the same item can be a rune, a scope, an armor plate or a chip, whatever the sockets of your equipment take (see [Socket](/basic/types-and-groups/socket#what-you-can-build-with-it)). It cannot be used by itself. Taking a mod out of a worn item takes its effect with it; when an item is displaced its mods and enchantments go with it.
+
+In the game, **Shift + right-click** a piece with sockets, in the bag or worn, to open the socket window beside the bag. Drag a mod from the bag onto a socket of its type; right-click a mod in a socket to take it back into the bag (with a full bag it stays where it is).
 
 ## Dropped item
 

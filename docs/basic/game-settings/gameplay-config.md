@@ -314,6 +314,12 @@ How the bags of characters, NPCs and containers work: slots or no limit, weight,
 | **Character inventory style** | The bag of players and companions | Slots from Bag Slots, no weight |
 | **Container inventory style** | Chests, bodies and other objects. A container can have its own | the same |
 
+### Vendors
+
+| Field | What it does | Default |
+|---|---|---|
+| **Vendor Buy Back Places** | How many things a [vendor](/basic/items/vendors#buying-back) keeps for each character who sold to it, to be bought back at the price that was paid. The oldest falls out. `0` = no buying back | `12` |
+
 ### Items and inventory
 
 | Field | What it does | Default |

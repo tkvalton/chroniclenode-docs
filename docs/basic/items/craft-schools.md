@@ -60,11 +60,7 @@ The headings that the recipes of the school are sorted under: General, Weapons, 
 
 ### Requirements
 
-**Add Requirement** adds [requirements](/basic/shared-systems/requirements) to *learn* the school (a [quest](/basic/events-and-quests/quests), a level). They are stored with the school for your game to use; the crafting window does not check them yet.
-
-::: info Reserved
-The school also has a **Skill tree** field. Nothing uses it yet.
-:::
+**Add Requirement** adds [requirements](/basic/shared-systems/requirements) to *learn* the school (a [quest](/basic/events-and-quests/quests), a level). Every way of learning it asks them: a [trainer's](/basic/behaviors/trainers) lesson is locked and says why, and a **Profession** reward waits with the player until they are met. What was learned stays learned, and a school known from the start is not asked.
 
 ## Skill trees
 
@@ -78,7 +74,7 @@ Choose it before the game starts: a save made with the other choice is not conve
 
 ## How a school is opened
 
-A **crafting station** [interactable](/basic/entities/interactables) has a *Craft school* field: using the station opens the crafting window of that school. All schools exist from the start of a game (the ones that are not [known from the start](#learning-and-how-a-craft-raises-the-skill) wait to be learned); a player's progress in each is part of the save.
+A **crafting station** [interactable](/basic/entities/interactables) has a *Craft school* field: using the station opens the crafting window of that school. Someone who has not learned the school can open it and read the recipes: it says so at the top, and **Craft** is off. All schools exist from the start of a game (the ones that are not [known from the start](#learning-and-how-a-craft-raises-the-skill) wait to be learned); a player's progress in each is part of the save.
 
 ## Gathering and the profession
 

@@ -19,13 +19,17 @@ Money is kept by the same inventories (see [money](#money)).
 
 ### Stacks
 
-An [item](/basic/items/items) is **stackable** or not, with a **max stack size**. Adding a stackable item first fills the stacks of the same item that have room, then opens a new slot. Two stacks join only if they are the same item **with the same roll**: two [generated](/basic/items/item-generation) hoods with different bonuses do not stack. A stack can be **split** into two slots by the player.
+An [item](/basic/items/items) is **stackable** or not, with a **max stack size**. Adding a stackable item first fills the stacks of the same item that have room, then opens a new slot. Two stacks join only if they are the same item **with the same roll**: two [generated](/basic/items/item-generation) hoods with different bonuses do not stack. A stack can be **split** into two slots by the player: **Shift** and drag takes half of it (rounded up).
 
 ### Room
 
 - An item that does not fit stays where it came from, and the giver tells the player ("No room in your inventory"). A stack that fits only in part puts that part in. Things that are given **wait for room** instead of being lost: a [reward](/basic/shared-systems/rewards) of items waits until there is room, a finished craft waits in the school until the bag has room, a quest that would give a reward the bag cannot hold waits to complete.
 - A crafting job needs room for its result before it starts, and an item you take off needs room in the bag (otherwise it stays on).
 - Loot that does not fit is not lost: it stays in the body or the chest.
+
+### Looting
+
+The window of a body or a chest stands beside the bag, with its name and a close button. Right-click or drag takes an item (**Shift** and drag: half a stack), and a right-click on the money takes the money. **Take all** takes the money and everything there is room for, says once what stays, and closes the window when nothing is left. Its key is the input action `take_all` (**R**), shown on the button and rebound in the [keybinds](/basic/game-settings/action-bars-and-keybinds#keys).
 
 ### Taking items out
 

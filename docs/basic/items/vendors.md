@@ -9,7 +9,7 @@ A **vendor** is a shop. It has a list of items it **stocks**, a purse of its own
 | Field | What it does | Default |
 |---|---|---|
 | **Vendor name** | The name in the shop window | |
-| **Faction** | The [faction](/basic/behaviors/factions) of the vendor. Kept for later (reputation prices); nothing reads it yet | none |
+| **Faction** | The [faction](/basic/behaviors/factions) of the vendor. The player's reputation with it can change the prices and close the shop ([below](#prices-by-standing)) | none |
 | **Restock interval** | Hours between restocks, on the clock below. `0` = the vendor never restocks | `24` |
 | **Restock clock** | Which [clock](/basic/shared-systems/clocks) counts the wait: **Game time**, **Play time** or **Real time (UTC)** | Game time |
 
@@ -34,6 +34,15 @@ A vendor can repair the [equipment](/basic/items/durability) the player wears (o
 |---|---|---|
 | **Repairs equipment** | Off: this vendor does not repair | on |
 | **Repair cost multiplier** | What this vendor charges compared with the standard price (the vendor value of the item × the share that is missing × the project's repair cost multiplier). `0.5` = half, `2` = double | `1` |
+
+### Prices by standing
+
+These count only when the vendor has a **Faction**. They are the same settings a [trainer](/basic/behaviors/trainers) has.
+
+| Field | What it does | Default |
+|---|---|---|
+| **Add a price row** | A row has *from reputation* and *prices x*. The row with the highest reputation the player has reached counts; below the lowest row the price is normal. It changes what the player pays for goods and repairs, not what the vendor pays | none |
+| **Refuses to trade below a standing**, **Refuses below reputation** | A player under this reputation is not served: the shop does not open, and a shop that is open refuses every trade | off |
 
 ### Currency
 
@@ -85,9 +94,15 @@ also rounded down and at least `1`. The vendor pays nothing for an item with no 
 
 ## Buying and selling
 
+- Right-click a thing in the shop to buy one, with **Shift** to buy ten of a thing that stacks (or all that is left, if fewer). Right-click an item in the bag to sell one, with **Shift** to sell the whole stack. A refused trade says why.
 - **Buying is all or nothing.** The stock, the price and the room for the whole quantity (more than one [stack](/basic/keywords#stacks) takes several slots) are checked first. A purchase that does not work takes no money and gives nothing.
 - What the player sells is taken by the vendor, which pays from its purse, but it does **not** go into its stock: the shop sells what its lines say. A sale that would take the player over the maximum of the currency is refused.
-- Stock and the vendor's purse are saved.
+- What the player pays for goods and repairs goes into the purse of a vendor with limited money.
+- Stock and the vendor's purse are saved. A vendor that is killed and returns has the stock it had; its body is not a shop.
+
+## Buying back
+
+The shop window has a **Buy Back** list: what this character sold to this vendor, the very items, each at exactly the price that was paid for it. [Gameplay Config > Items & Inventory > Vendors](/basic/game-settings/gameplay-config#vendors) sets how many are kept (**Vendor Buy Back Places**, `12`; `0` = no buying back). The lists last while the game runs; they are not saved. Buying back does not count as getting a new item for quests and events.
 
 ## Restocking
 
