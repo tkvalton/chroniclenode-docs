@@ -42,7 +42,7 @@ A world the party arrives in starts with the ground where its weather is taking 
 
 ### The season
 
-The **ground follows the season**: in summer it is as painted, and in the other seasons it is tinted, most in autumn and winter. A **Ground tint** of your own, with a **Tint strength** above `0`, takes the place of the tint of the season. Snow is not part of the season: it comes with the weather.
+The **ground follows the season**: from late spring through summer it is as painted; in early spring it has a light tint, and in autumn and winter a stronger one. A **Ground tint** of your own, with a **Tint strength** above `0`, takes the place of the tint of the season. Snow is not part of the season: it comes with the weather.
 
 The season changes the ground only. The plants of the toolkit do **not** change with it. A shader of your own can follow it by reading the global `world_season` ([Shader globals](/basic/world/shader-globals)).
 
