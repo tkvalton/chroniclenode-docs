@@ -13,7 +13,7 @@ In this tutorial you build **Marta the herbalist**: a friendly NPC the player ca
 ## Part 1: the NPC
 
 1. Click the **Database** tab. In the category drop-down choose **Entities**, then click the **NPCs** tab.
-2. Click **Add** above the list. In the dialog type the name `Marta` (leave the template on **No Template**) and confirm.
+2. Click **New** above the list. In the dialog type the name `Marta` (leave the template on **No Template**) and confirm.
 3. Under **Basic Properties** set **Default level** to `1`. Choose a **Faction** that is friendly to the player (or leave it empty for a neutral creature that only fights back when attacked). See [Factions](/basic/behaviors/factions).
 4. Under **Visual Properties** choose a **skeleton** (the model) with **Select Skeleton**. Without one she has no body in the world.
 5. Under **Stats Properties** give her a health pool, so she can be targeted and can take a hit. A pool, with the maximum, is enough.
@@ -22,14 +22,14 @@ She has no abilities and no AI script, which is what you want for a shopkeeper: 
 
 ## Part 2: the shop
 
-6. Go to **Items > Vendors**. Click **Add**, name it `Marta's Herbs`.
+6. Go to **Items > Vendors**. Click **New**, name it `Marta's Herbs`.
 7. Set the **Preferred currency** to your currency (the one the player holds). **Vendor start amount** `-1` means she always has the money to buy.
 8. Click **Add Stock Item**, choose an item, and set **Start quantity** to `-1` (the shop never runs out of it). Add two or three more lines. See [Vendors](/basic/items/vendors#stock-items).
 9. Leave **Vendor buys items** on, so the player can sell to her, and keep the **Buy value multiplier** at `0.5`.
 
 ## Part 3: the conversation
 
-10. Go to **Behaviors > Conversations**. Click **Add** and name it `marta_talk`.
+10. Go to **Behaviors > Conversations**. Click **New** and name it `marta_talk`.
 11. Click **Add Chat** and write: *Welcome. Herbs for the sick, roots for the hungry. What do you need?* Click **Create Start** and connect it to the chat.
 12. Click **Add Response** three times and connect them to the chat: `Show me what you have.`, `Who are you?` and `Goodbye.`
 13. Give **Show me what you have.** the action **Trigger new interaction**, and choose the **Vendor** interaction with `Marta's Herbs`. The conversation ends and the shop opens.

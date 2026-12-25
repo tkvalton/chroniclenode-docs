@@ -71,6 +71,7 @@ Something happens to a chest, door, switch, ladder, trap or other [interactable]
 | [**Object Switch State Change**](/advanced/events-and-quests/triggers-interactable-object/object-switch-state-change-trigger) (`ObjectSwitchStateChangeTrigger`) | Triggers when a specific switch changes to a target state |
 | [**Object Teleportation**](/advanced/events-and-quests/triggers-interactable-object/object-teleportation-trigger) (`ObjectTeleportationTrigger`) | Triggers when an entity uses a rabbit hole for teleportation |
 | [**Object Trap**](/advanced/events-and-quests/triggers-interactable-object/object-trap-trigger) (`ObjectTrapTrigger`) | Triggers when a specific trap object is triggered |
+| [**Platform Reached a Stop**](/advanced/events-and-quests/triggers-interactable-object/platform-stop-trigger) (`PlatformStopTrigger`) | Triggers when a [platform or lift](/basic/world/platforms) arrives at a stop |
 | [**Player Gathered**](/advanced/events-and-quests/triggers-interactable-object/player-gathered-trigger) (`PlayerGatheredTrigger`) | Triggers when the player gathers from a gathering node (a GatherInteraction): any node, or one kind of node, a number of times. |
 
 ## Item

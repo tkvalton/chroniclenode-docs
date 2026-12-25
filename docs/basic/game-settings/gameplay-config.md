@@ -285,6 +285,12 @@ How repeated sounds change from play to play: a little higher or lower, a little
 
 Set a row to **Off** to play its sounds exactly as they are. Voice lines, music and ambience are never varied.
 
+### Loading
+
+| Field | What it does | Default |
+|---|---|---|
+| **Load Spawns Ahead** | What the spawners of a world can make (NPCs, objects, items) is read while the world loads, on a thread: the loading takes no longer. Off: each is read when the first of its kind appears, and the game may stand still for a moment. It costs the memory of the kinds that never appear | on |
+
 ### Developer
 
 | Field | What it does | Default |

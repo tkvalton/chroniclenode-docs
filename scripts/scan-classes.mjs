@@ -188,6 +188,8 @@ const SYSTEMS = {
           ['runtime_classes/world/zone_tracker.gd', false],
           ['runtime_classes/world/audio_zone.gd', false],
           ['runtime_classes/world/ambient_sound.gd', false],
+          ['runtime_classes/world/moving_platform.gd', false],
+          ['runtime_classes/world/spawns_ahead.gd', false],
           ['runtime_classes/world/audio_profile_stack.gd', false],
           ['runtime_classes/world/movement_volume_camera.gd', false],
           ['runtime_classes/world/encounter_group.gd', false],

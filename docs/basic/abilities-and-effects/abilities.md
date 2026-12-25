@@ -6,7 +6,7 @@ An ability describes something an entity can do, and when and how it can do it. 
 
 <Shot name="abilities-editor" caption="The Abilities editor with an ability selected." />
 
-The whole ability is one page. On the left is the list of abilities, with a **Filter files** box and the **Add** button (an icon). A selected ability shows as an **outline** in the middle, and on the right the form of whatever is selected in the outline.
+The whole ability is one page. On the left is the list of abilities, with a **Filter files** box and the **New** button. A selected ability shows as an **outline** in the middle, and on the right the form of whatever is selected in the outline.
 
 | Row of the outline | What the right side shows |
 |---|---|
@@ -26,7 +26,7 @@ When you change the **Ability type** (or a strategy of the ability), what both t
 
 ## New abilities and recipes
 
-**Add** opens **Create New Ability**: the **Ability Name**, **Start from** and the **Ability Type**. **Start from** is *Empty ability* or a **recipe**: an ability with its use style, target, numbers and effects already filled in, ready to run. A recipe sets the ability type itself. The effects it makes are ordinary effects, named after the ability, that you can change like any other.
+**New** opens **Create New Ability**: the **Ability Name**, **Start from** and the **Ability Type**. **Start from** is *Empty ability* or a **recipe**: an ability with its use style, target, numbers and effects already filled in, ready to run. A recipe sets the ability type itself. The effects it makes are ordinary effects, named after the ability, that you can change like any other.
 
 | Recipe | What you get |
 |---|---|
@@ -97,7 +97,7 @@ An ability can cost a resource, and can give one back.
 | **Cost pool type** | What the ability spends: *No Cost*, a *Resource Pool* such as mana or rage, or the *Health Pool* |
 | **Cost pool** | Which pool to spend from. You define pools in *[Entity Stats](/basic/entity-stats/) > Pool* |
 | **Cost amount** | How much it spends each use |
-| **Gain pool type**, **Gain pool**, **Gain amount** | The same three fields for a resource the ability gives back when it completes, such as combo points or rage |
+| **Gain pool type**, **Gain pool**, **Gain amount** | The same three fields for a resource the ability gives back when it completes, such as combo points or rage. Here the empty choice reads *No Gain* |
 
 The ability cannot be used if the user cannot pay. The cost is paid when the ability starts.
 

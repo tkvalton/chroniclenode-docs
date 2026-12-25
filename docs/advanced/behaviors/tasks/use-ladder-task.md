@@ -86,7 +86,7 @@ The task fails when the climb takes longer than this many seconds
 
 ### bool interrupt_if_occupied = false {#prop-interrupt-if-occupied}
 
-For a ladder for one climber at a time. On: the task fails when someone is on it. Off: it waits its turn
+For a ladder for one climber at a time. On: the task fails when someone is on it. Off: it waits its turn, no longer than Climb Timeout
 
 ## Variable descriptions
 

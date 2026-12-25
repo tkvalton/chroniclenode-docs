@@ -31,6 +31,10 @@ Ladder interaction - climbing system using Path3D Discovers scene structure by n
 | `void` | [setup_for_interactable_objects](#method-setup-for-interactable-objects)( `interactable: InteractableObject` ) |
 | `bool` | [can_interact](#method-can-interact)( `player: Player` ) |
 | `void` | [start_interaction](#method-start-interaction)( `player: Player` ) |
+| `String` | [get_npc_block_reason](#method-get-npc-block-reason)( `npc: Entity` ) |
+| `void` | [use_by_npc](#method-use-by-npc)( `npc: Entity` ) |
+| `bool` | [is_occupied](#method-is-occupied)() |
+| `Vector3` | [get_foot](#method-get-foot)( `direction: ClimbDirection` ) |
 | `void` | [end_interaction](#method-end-interaction)() |
 | `String` | [get_interaction_prompt](#method-get-interaction-prompt)() |
 | `void` | [start_climbing](#method-start-climbing)( `entity: Entity, direction: ClimbDirection` ) |
@@ -124,6 +128,22 @@ Can the player use the ladder now (in range, the object is not broken, the requi
 ### void start_interaction( player: Player ) {#method-start-interaction}
 
 The player uses the ladder.
+
+### String get_npc_block_reason( npc: Entity ) {#method-get-npc-block-reason}
+
+Why an NPC cannot climb now ("" = it can)
+
+### void use_by_npc( npc: Entity ) {#method-use-by-npc}
+
+An NPC climbs, from the end it stands at to the other.
+
+### bool is_occupied() {#method-is-occupied}
+
+Is somebody on it, and is there no room for another?
+
+### Vector3 get_foot( direction: ClimbDirection ) {#method-get-foot}
+
+Where the climb in this direction starts (global)
 
 ### void end_interaction() {#method-end-interaction}
 

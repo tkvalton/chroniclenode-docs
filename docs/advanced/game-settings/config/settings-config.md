@@ -444,7 +444,7 @@ True flips the up and down of the mouse look.
 
 ### float ui_scale = 1.0 {#prop-ui-scale}
 
-Adjust scale of in game HUD &amp; Panels
+Adjust scale of in game HUD &amp; Panels. 1 is the same part of the screen on every screen (InterfaceScale)
 
 ### float text_size = 1.0 {#prop-text-size}
 

@@ -16,6 +16,7 @@ The base of every window of the interface (the character sheet, the spellbook, t
 | `int` | [panel_keybind](#prop-panel-keybind) | `0` |
 | `float` | [screen_space](#prop-screen-space) | `1.0` |
 | `Texture2D` | [menu_icon](#prop-menu-icon) |  |
+| `StringName` | [menu_icon_name](#prop-menu-icon-name) | `&""` |
 | `String` | [menu_description](#prop-menu-description) | `""` |
 | `bool` | [show_in_mini_menu](#prop-show-in-mini-menu) | `true` |
 | `bool` | [is_draggable](#prop-is-draggable) | `true` |
@@ -39,6 +40,7 @@ The base of every window of the interface (the character sheet, the spellbook, t
 | `void` | [close_panel](#method-close-panel)() |
 | `StringName` | [get_time_key](#method-get-time-key)() |
 | `void` | [on_opened_by_interaction](#method-on-opened-by-interaction)( `_interaction: Interaction, _player: Player` ) |
+| `Texture2D` | [get_menu_icon](#method-get-menu-icon)() |
 
 ## Signals
 
@@ -128,6 +130,10 @@ How much of the screen this window takes, from 0 to 1: 1 = all of it, 0.5 = half
 
 The icon of the mini menu button of this panel
 
+### StringName menu_icon_name = &amp;"" {#prop-menu-icon-name}
+
+Without a Menu Icon: the name of an icon of the Map Icons (UI settings), for example `trainer` (a book) or `map_pin`
+
 ### String menu_description = "" {#prop-menu-description}
 
 The tooltip of the mini menu button of this panel (empty = the name of the panel)
@@ -185,4 +191,8 @@ The key of the request of this window: "window:&lt;panel name&gt;", or the name 
 ### void on_opened_by_interaction( _interaction: Interaction, _player: Player ) {#method-on-opened-by-interaction}
 
 A Show UI Panel interaction opened this panel (a chest-like object, an NPC): override it in a panel of your own to show what that interaction belongs to. Called after the panel is visible. Both can be null when the panel was opened by a script
+
+### Texture2D get_menu_icon() {#method-get-menu-icon}
+
+The icon of the button in the mini menu: Menu Icon, or the map icon that Menu Icon Name says (null without either)
 

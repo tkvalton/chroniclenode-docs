@@ -4,7 +4,7 @@
 
 **Inherits:** [BehaviorTask](/advanced/behaviors/tasks/behavior-task) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-Open a specific container and optionally take/deposit items Enhanced with proper signal-based movement handling
+Open a container, hold the lid open a while and shut it again (or only shut it), and optionally take or put in items. The NPC sees no window and takes nothing by itself: what is in the container stays for the player, and loot that is rolled at the first opening is not rolled
 
 ## Properties
 
@@ -12,6 +12,7 @@ Open a specific container and optionally take/deposit items Enhanced with proper
 |---|---|---|
 | `int` | [container_id](#prop-container-id) | `0` |
 | `bool` | [desired_open_state](#prop-desired-open-state) | `true` |
+| `float` | [open_seconds](#prop-open-seconds) | `2.0` |
 | `bool` | [move_to_container](#prop-move-to-container) | `true` |
 | `float` | [interaction_distance](#prop-interaction-distance) | `2.0` |
 | `int` | [take_item_id](#prop-take-item-id) | `0` |
@@ -25,8 +26,6 @@ Open a specific container and optionally take/deposit items Enhanced with proper
 | | | |
 |---|---|---|
 | `InteractableObject` | [target_container](#var-target-container) | `null` |
-| `bool` | [initial_container_state](#var-initial-container-state) | `false` |
-| `bool` | [container_was_opened_by_us](#var-container-was-opened-by-us) | `false` |
 | `bool` | [items_processed](#var-items-processed) | `false` |
 | `Vector3` | [container_position](#var-container-position) | `Vector3.ZERO` |
 | `float` | [interaction_range](#var-interaction-range) | `2.0` |
@@ -38,6 +37,7 @@ Open a specific container and optionally take/deposit items Enhanced with proper
 | | |
 |---|---|
 | `void` | [execute_task_start](#method-execute-task-start)() |
+| `void` | [execute_task_complete](#method-execute-task-complete)() |
 | `void` | [execute_task_interrupt](#method-execute-task-interrupt)() |
 | `void` | [execute_task_fail](#method-execute-task-fail)() |
 | `InteractableObject` | [get_target_container](#method-get-target-container)() |
@@ -63,7 +63,11 @@ The container in the world
 
 ### bool desired_open_state = true {#prop-desired-open-state}
 
-On: the container is open afterward. Off: it is closed
+On: it opens the container, and shuts it again after Open Seconds. Off: it only shuts one that is open
+
+### float open_seconds = 2.0 {#prop-open-seconds}
+
+How many seconds it holds the container open
 
 ### bool move_to_container = true {#prop-move-to-container}
 
@@ -101,14 +105,6 @@ On: the items it puts in are made new. Off: they come from its bag
 
 The container the entity opens.
 
-### bool initial_container_state = false {#var-initial-container-state}
-
-Whether the container was open when the task began.
-
-### bool container_was_opened_by_us = false {#var-container-was-opened-by-us}
-
-True when the task opened it (so it closes it again).
-
 ### bool items_processed = false {#var-items-processed}
 
 True once the items were taken or put.
@@ -135,9 +131,13 @@ True once the container was used.
 
 Starts the task.
 
+### void execute_task_complete() {#method-execute-task-complete}
+
+Called when the task finishes well.
+
 ### void execute_task_interrupt() {#method-execute-task-interrupt}
 
-Called when something interrupts the task.
+Called when something interrupts the task: the lid falls shut
 
 ### void execute_task_fail() {#method-execute-task-fail}
 

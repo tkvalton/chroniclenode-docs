@@ -4,7 +4,7 @@
 
 An **equipment type** says what kind of thing an item is for the purpose of fitting it: a helm, a chest piece, a ring, a bow. A [slot](/basic/equipment-definitions/equipment-slot) lists the types it accepts, an [item](/basic/items/items#equipment) names one type, and the character model uses it to know which body parts to hide.
 
-This tab holds two kinds of types in one list: **equipment types** (armor and accessories) and **weapon types**. **Add** asks which one to make.
+This tab holds two kinds of types in one list: **equipment types** (armor and accessories) and **weapon types**. **New** asks which one to make.
 
 ## Fields of every type
 

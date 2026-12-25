@@ -13,7 +13,7 @@ In this tutorial you make two things a wolf can drop: a **Wolf Pelt** (a plain m
 ## Part 1: the pelt
 
 1. Click the **Database** tab. In the category drop-down choose **Items**, then click the **Items** tab.
-2. Click **Add** above the list. In the dialog type the name `Wolf Pelt`, choose the kind **Material** and confirm. It opens on the right.
+2. Click **New** above the list. In the dialog type the name `Wolf Pelt`, choose the kind **Material** and confirm. It opens on the right.
 3. Under **Basic properties**: tick **Stackable** and set **Max stack size** to `99`, so the pelts share a slot. Set **Vendor value** to `5` and choose an **Icon**.
 4. Under **Material**, set **Material type** to `leather` (a word that groups materials for recipes).
 
@@ -23,15 +23,15 @@ A material cannot be used. It is something to sell or to craft with. See [Items]
 
 The potion needs an **effect** to apply when it is drunk.
 
-5. Go to **Abilities & Effects > Effects**, click **Add**, name it `Healing Potion Heal`, choose the category **Damage & Healing** and the type **Heal**, and click **Accept**. Leave **Time strategy** on **Immediate**, and under **Specific Properties** set the **Base** of the **Amount** to `40`. See [The amount of an effect](/basic/abilities-and-effects/effect-amount).
-6. Back in **Items > Items**, click **Add**, name it `Healing Potion`, choose the kind **Consumable** and confirm.
+5. Go to **Abilities & Effects > Effects**, click **New**, name it `Healing Potion Heal`, choose the category **Damage & Healing** and the type **Heal**, and click **Accept**. Leave **Time strategy** on **Immediate**, and under **Specific Properties** set the **Base** of the **Amount** to `40`. See [The amount of an effect](/basic/abilities-and-effects/effect-amount).
+6. Back in **Items > Items**, click **New**, name it `Healing Potion`, choose the kind **Consumable** and confirm.
 7. Tick **Stackable** with a **Max stack size** of `20`, and set a **Vendor value**.
 8. Under **Consumable**, set **Effect** to `Healing Potion Heal` (the button opens the catalog).
 9. Tick **Has cooldown** and set **Cooldown duration** to `30`. To make all potions share that cooldown, put the item in a [group](/basic/shared-systems/groups#shared-cooldown) later.
 
 ## Part 3: the loot table
 
-10. Go to **Items > Loot Tables**. Click **Add** and name it `wolf_loot`.
+10. Go to **Items > Loot Tables**. Click **New** and name it `wolf_loot`.
 11. Under the guaranteed entries click **Add Loot Entry**, choose **Wolf Pelt**, and set **Min quantity** `1` and **Max quantity** `2`. A guaranteed entry always drops.
 12. Under the rolled entries, add **Healing Potion** with **Weight** `10`, and add a **Currency** entry with **Weight** `30` (a few coins). The weights are shares: the coins drop three times as often as the potion.
 13. Set **Min items** `0` and **Max items** `1`, and **Nothing weight** `20`. Each wolf then rolls the random list once at most, and often finds nothing.

@@ -88,9 +88,9 @@ The kinds of task:
 | **Say or Emote** | Say a line or do an emote (a guard yawns, a merchant calls out). See [Chat > Lines](/basic/game-settings/chat#lines) |
 | **Use Ability** | Use an ability on the current target |
 | **Use Ability at Point** | Use a ground-targeted ability at a position |
-| **Interact with Object** | Walk to an [interactable](/basic/entities/interactables) and use it |
-| **Open Container** | Open a chest and optionally take an item or put one in |
-| **Use Ladder** | Walk to a ladder and climb it |
+| **Interact with Object** | Walk to an [interactable](/basic/entities/interactables) and use it: turn a switch, open or shut a door ([below](#npcs-that-use-objects)) |
+| **Open Container** | Open a chest for **Open Seconds** (default `2`), then shut it. **Take Item** and **Deposit Item** move items out of it or into it (default: nothing). Off **Desired Open State** it only shuts an open one |
+| **Use Ladder** | Walk to a ladder and climb it, **Climb Direction** up, down or auto |
 | **Use Rabbit Hole** | Walk to a rabbit hole and use it. Same-world teleports only for NPCs |
 | **Equip Item** | Equip or unequip an item from its inventory |
 | **Consume Item** | Use up a consumable from its inventory |
@@ -101,6 +101,30 @@ The kinds of task:
 The window of a task shows the settings its kind uses; the path settings, for instance, appear only for a task that walks, and each setting has a tooltip. A *Say or Emote* task has its line in the window, and *Perform Animation* its animation.
 
 Tasks that point at a placed thing (*Interact with Object*, *Follow Entity*, *Use Ladder*, *Open Container*) let you [pick it by name](/basic/events-and-quests/events#pointing-at-things-in-a-world), or type its unique id.
+
+## NPCs that use objects
+
+The tasks *Interact with Object*, *Open Container*, *Use Ladder* and *Use Rabbit Hole* follow the rules of the object, the same as for a player: switched off, in use, cooldown, lock, requirements and use time. A task that cannot use its object fails.
+
+| Object | What an NPC does |
+|---|---|
+| Switch, light | Turns it |
+| Door | Opens or shuts it, by the rules of the door (who may use it, the key) |
+| Container | Opens it for **Open Seconds**, then shuts it. No window opens, no loot is rolled and nothing is taken unless the task has a **Take Item** or a **Deposit Item**. With **Create New Items** off, what it puts in comes from its bag |
+| Ladder | Walks to the end it climbs from and climbs. On a ladder for one it waits its turn, or fails with **Interrupt If Occupied** |
+| Rabbit hole | Goes through when the other end is in the same world |
+
+Other kinds of object (gathering, traps, books, crafting, shops) cannot be used by NPCs. An NPC with the key uses a locked object and leaves it locked. A fight or a death breaks the use off. The triggers of an object fire for an NPC too, but *Object Interact* for the player does not, and no quest step counts what an NPC did.
+
+## A goal nobody can reach
+
+An NPC whose goal cannot be walked to (inside something, on a roof, behind a locked door) goes as near as it can. There its task hears that there is no way:
+
+- *Move to Point* and the tasks that use an object follow their **Path failure strategy**.
+- A **patrol** goes on to the next point. After a round in which it reached none, it waits 4, 8, 16, then 30 seconds between rounds, so a door that opens later puts it on its way again.
+- Chasing, fleeing and following go as near as they can.
+
+In a debug build a warning names the NPC, the task and the gap, once for each goal.
 
 ## Reactions
 

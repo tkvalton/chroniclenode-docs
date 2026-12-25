@@ -29,6 +29,9 @@ Base class for all entity interactions Provides the foundation for different typ
 | `bool` | [needs_use_time](#method-needs-use-time)( `_entity: Entity` ) |
 | `InteractableObject` | [get_object](#method-get-object)() |
 | `void` | [start_interaction](#method-start-interaction)( `_player: Player` ) |
+| `bool` | [can_be_used_by_npc](#method-can-be-used-by-npc)( `npc: Entity` ) |
+| `String` | [get_npc_block_reason](#method-get-npc-block-reason)( `_npc: Entity` ) |
+| `void` | [use_by_npc](#method-use-by-npc)( `_npc: Entity` ) |
 | `void` | [end_interaction](#method-end-interaction)() |
 | `void` | [end_use](#method-end-use)() |
 | `void` | [watch_use](#method-watch-use)( `user: Entity` ) |
@@ -92,6 +95,18 @@ The object this interaction is on, or null (it is on an NPC): where it tells tha
 ### void start_interaction( _player: Player ) {#method-start-interaction}
 
 Start the interaction with the given player
+
+### bool can_be_used_by_npc( npc: Entity ) {#method-can-be-used-by-npc}
+
+Can this NPC use it now? (its behavior tasks ask: InteractableObject.use_by_npc)
+
+### String get_npc_block_reason( _npc: Entity ) {#method-get-npc-block-reason}
+
+Why an NPC cannot use it now ("" = it can), for the developer (the reason of a task that failed). An interaction that NPCs can use says so here, and does it in use_by_npc: what opens a window or gives something to a player is not for them
+
+### void use_by_npc( _npc: Entity ) {#method-use-by-npc}
+
+An NPC uses it (only called when get_npc_block_reason is empty)
 
 ### void end_interaction() {#method-end-interaction}
 

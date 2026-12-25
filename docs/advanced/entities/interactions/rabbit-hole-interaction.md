@@ -4,7 +4,7 @@
 
 **Inherits:** [InteractableObjectInteraction](/advanced/entities/interactions/interactable-object-interaction) < [Interaction](/advanced/entities/interactions/interaction) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-Rabbit hole teleportation system - supports both local and inter-map teleportation Used by players: local teleportation (same map) and inter-map teleportation (NPCs and pets using a rabbit hole is a future option, through the behavior tasks)
+Rabbit hole teleportation system - supports both local and inter-map teleportation Used by players: local teleportation (same map) and inter-map teleportation NPCs use one that leads to a place in the same world (the Use Rabbit Hole task)
 
 ## Properties
 
@@ -30,6 +30,8 @@ Rabbit hole teleportation system - supports both local and inter-map teleportati
 | `void` | [setup_for_interactable_objects](#method-setup-for-interactable-objects)( `interactable: InteractableObject` ) |
 | `bool` | [can_interact](#method-can-interact)( `player: Player` ) |
 | `void` | [start_interaction](#method-start-interaction)( `player: Player` ) |
+| `String` | [get_npc_block_reason](#method-get-npc-block-reason)( `_npc: Entity` ) |
+| `void` | [use_by_npc](#method-use-by-npc)( `npc: Entity` ) |
 | `void` | [end_interaction](#method-end-interaction)() |
 | `String` | [get_interaction_prompt](#method-get-interaction-prompt)() |
 | `Vector3` | [get_spawn_position](#method-get-spawn-position)() |
@@ -120,6 +122,14 @@ Can the player use the rabbit hole now (in range, the object is not broken, the 
 ### void start_interaction( player: Player ) {#method-start-interaction}
 
 The player uses the rabbit hole.
+
+### String get_npc_block_reason( _npc: Entity ) {#method-get-npc-block-reason}
+
+Why an NPC cannot go through now ("" = it can). NPCs do not leave their world
+
+### void use_by_npc( npc: Entity ) {#method-use-by-npc}
+
+An NPC goes through, and comes out at the other end.
 
 ### void end_interaction() {#method-end-interaction}
 

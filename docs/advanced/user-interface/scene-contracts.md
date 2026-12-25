@@ -1708,6 +1708,7 @@ Script: `ui_scenes/in_game/panels/panel_ui.gd`
 |---|---|---|
 | `panel_name` | `String` | Panel name for for open/close. A Show UI Panel interaction opens the panel by this name |
 | `menu_icon` | `Texture2D` | The icon of the mini menu button of this panel |
+| `menu_icon_name` | `StringName` | Without a Menu Icon: the name of an icon of the Map Icons (UI settings), for example `trainer` (a book) or `map_pin` |
 | `menu_description` | `String` | The tooltip of the mini menu button of this panel (empty = the name of the panel) |
 | `show_in_mini_menu` | `bool` | The mini menu makes a button for this panel (a panel with no key number gets none) |
 | `is_draggable` | `bool` | If the panel can be dragged by the titlebar |
@@ -2343,6 +2344,16 @@ Signals: `new_game_requested(custom_character_def: CustomCharacterDefinition)`, 
 Keeps the pieces of the HUD off each other and inside the window of the game.
 
 Script: `ui_scenes/hud_fit.gd`
+
+It looks for no nodes by name.
+
+### InterfaceScale {#class-interface-scale}
+
+`InterfaceScale` extends `RefCounted`
+
+How big the interface is drawn: the same part of the screen on every screen.
+
+Script: `ui_scenes/interface_scale.gd`
 
 It looks for no nodes by name.
 

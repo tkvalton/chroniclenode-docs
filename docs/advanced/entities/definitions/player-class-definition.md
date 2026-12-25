@@ -57,12 +57,13 @@ PlayerClassDefinition defines the template and progression for player character 
 | `ModularBehaviorScript` | [get_behavior_script](#method-get-behavior-script)() |
 | `ModularCombatScript` | [get_combat_script](#method-get-combat-script)() |
 | `bool` | [is_valid](#method-is-valid)() |
+| `Color` | [get_bar_color](#method-get-bar-color)( `fallback: Color` ) |
 
 ## Property descriptions
 
 ### Color color = Color.WHITE {#prop-color}
 
-Theme color for this class used in UI
+Theme color for this class used in UI. White = no color of its own: its bars take the health color (get_bar_color)
 
 *Starting Equipment*
 
@@ -243,4 +244,8 @@ Get combat script resource
 ### bool is_valid() {#method-is-valid}
 
 Validates that all required class configuration is present
+
+### Color get_bar_color( fallback: Color ) {#method-get-bar-color}
+
+The color of a bar of this class: its own, or `fallback` for a class that was given none (white)
 

@@ -12,9 +12,9 @@ In this tutorial you build **Frost Bolt**, a spell that takes two seconds to cas
 
 ## Part 1: the effect and the ability
 
-1. In **Abilities & Effects > Effects**, click **Add** above the list (the icon). Name the effect `Frost Bolt Hit`, choose the category **Damage & Healing** and the type **Damage**, and click **Accept**.
+1. In **Abilities & Effects > Effects**, click **New** above the list. Name the effect `Frost Bolt Hit`, choose the category **Damage & Healing** and the type **Damage**, and click **Accept**.
 2. Under **Specific Properties**, set the **Base** of the **Amount** to `25`. Leave **Time strategy** on **Immediate**.
-3. In **Abilities & Effects > Abilities**, click **Add** above the list, name the ability `Frost Bolt`, leave **Ability Type** on **Active Ability**, and confirm. Then set, row by row of the outline:
+3. In **Abilities & Effects > Abilities**, click **New** above the list, name the ability `Frost Bolt`, leave **Ability Type** on **Active Ability**, and confirm. Then set, row by row of the outline:
    - the top row: **Description** `Hurls a bolt of frost. <Effect1>`;
    - **How it is used**: **Cooldown duration** `0`, and leave **On global cooldown** on;
    - **Who it hits**: **Strategy Type** **Enemy** and **Max Range** `20`.

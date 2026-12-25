@@ -465,6 +465,11 @@ export const groups = [
         "file": "runtime_classes/world/movement_volume_camera.gd"
       },
       {
+        "name": "MovingPlatform",
+        "base": "AnimatableBody3D",
+        "file": "runtime_classes/world/moving_platform.gd"
+      },
+      {
         "name": "NearGround",
         "base": "RefCounted",
         "file": "runtime_classes/world/navigation/near_ground.gd"
@@ -523,6 +528,11 @@ export const groups = [
         "name": "Spawner",
         "base": "SpaceVolume",
         "file": "runtime_classes/world/spawner.gd"
+      },
+      {
+        "name": "SpawnsAhead",
+        "base": "RefCounted",
+        "file": "runtime_classes/world/spawns_ahead.gd"
       },
       {
         "name": "TerraBrushProvider",

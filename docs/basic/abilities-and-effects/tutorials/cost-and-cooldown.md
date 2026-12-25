@@ -31,7 +31,7 @@ In this tutorial you make **Spark** a *builder*: it gives the user a resource ea
    - **Cost pool type** to **Resource Pool**;
    - **Cost pool** to **Rage**;
    - **Cost amount** to `30`.
-7. Clear the gain: set **Gain pool type** back to **No Cost**. Overload spends rage, it does not give it.
+7. Clear the gain: set **Gain pool type** back to **No Gain**. Overload spends rage, it does not give it.
 8. Set **Cooldown duration** to `8`.
 
 The copy still uses the same effect as Spark, so it would hit just as hard. Give it its own, stronger effect:
@@ -49,7 +49,7 @@ The copy still uses the same effect as Spark, so it would hit just as hard. Give
 13. Press **Play**, start a new game, open the spellbook with **P** and put **Spark** on action bar slot 1 and **Spark Overload** on slot 2.
 14. Target a dummy. Press **2**: nothing happens, because you have no rage. The game shows a warning that the cost cannot be paid.
 15. Press **1** three times (waiting out the 3-second cooldown between uses). Watch the rage bar fill by 10 each time.
-16. With 30 rage, press **2**. The dummy takes 40 damage, the rage drops to 0 and the slot starts its 8-second cooldown.
+16. With 30 rage, press **2**. The dummy takes 40 damage (it heals about 1 a second, so you may see 39), the rage drops to 0 and the slot starts its 8-second cooldown.
 
 ## What you learned
 

@@ -6,7 +6,7 @@ An effect is one thing that happens: damage, a heal, a change to a stat, a stun,
 
 <Shot name="effects-editor" caption="The Effects editor with an effect selected." />
 
-On the left is the list of effects, with a **Filter files** box and the **Add** button (an icon). Select an effect to edit it on the right.
+On the left is the list of effects, with a **Filter files** box and the **New** button. Select an effect to edit it on the right.
 
 The fields at the top are the same for every effect. At the bottom, **Specific Properties** has a **Select Effect Type** button. Choose a type, such as *Damage*, *Heal*, *Stun* or *Projectile*, and the fields of that type appear below. The type decides what the effect actually does. Every type is described in [Effect types](/basic/abilities-and-effects/effect-types).
 

@@ -133,6 +133,7 @@ const basicSystems = [
       page('World map', '/basic/world/world-map'),
       page('Spawners', '/basic/world/spawners'),
       page('Movement volumes', '/basic/world/movement-volumes'),
+      page('Platforms and lifts', '/basic/world/platforms'),
       page('Flying', '/basic/world/flying'),
       page('Camera effects', '/basic/world/camera-effects'),
       page('Your own sky', '/basic/world/your-own-sky'),

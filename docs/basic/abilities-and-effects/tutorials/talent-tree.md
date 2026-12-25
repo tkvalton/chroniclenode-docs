@@ -17,7 +17,7 @@ In this tutorial you build a small **talent tree** for your player class: the pl
 
 ## Part 2: the tree
 
-3. Click **Add** above the list of trees and name it `Warrior Talents`. It opens on the right.
+3. Click **New** above the list of trees and name it `Warrior Talents`. It opens on the right.
 4. Click **Add Node** and choose **Ranked node**. A ranked node can be taken more than once. Name it `Spark`.
 5. In its properties set the **Point pool** to `Talent Points`, **Max ranks** `1` and the **cost** to `1`. Under **Rewards**, select rank 1 and click **Add Reward**: choose **Ability** and pick **Spark**. Unlocking this node gives the ability.
 6. Add a second ranked node, `Spark Mastery`. Point pool `Talent Points`, **Max ranks** `3`, **cost per rank** `1`. Under **Rewards**, select each rank and give it an **Ability Rank** reward for **Spark**: the three ranks make the ability stronger. See [Ability ranks](/basic/abilities-and-effects/ability-ranks#where-ranks-come-from).

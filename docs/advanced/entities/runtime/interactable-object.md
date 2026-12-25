@@ -70,8 +70,11 @@ Unified interactable object class - uses InteractableDefinition + Interactions A
 | `bool` | [has_lootable_remains](#method-has-lootable-remains)() |
 | `void` | [set_away](#method-set-away)( `away: bool` ) |
 | `void` | [process_interaction](#method-process-interaction)( `entity: Entity` ) |
+| `String` | [use_by_npc](#method-use-by-npc)( `npc: Entity` ) |
+| `String` | [get_npc_block_reason](#method-get-npc-block-reason)( `npc: Entity` ) |
 | `String` | [get_requirements_blocker](#method-get-requirements-blocker)( `entity: Entity` ) |
 | `bool` | [is_in_use](#method-is-in-use)() |
+| `bool` | [is_used_by](#method-is-used-by)( `user: Entity` ) |
 | `void` | [cancel_use](#method-cancel-use)() |
 | `bool` | [is_locked](#method-is-locked)() |
 | `Interaction` | [get_interaction_by_type](#method-get-interaction-by-type)( `type_name: String` ) |
@@ -399,6 +402,14 @@ Takes the object out of the world without removing it, or puts it back: hidden, 
 
 Runs the interaction of the object for an entity (checks, then does what the interaction does).
 
+### String use_by_npc( npc: Entity ) {#method-use-by-npc}
+
+An NPC uses the object, by the same rules as a player (switched off, in use, cooldown, lock, requirements, use time). Gives why it cannot ("" = it did, or it began to: is_used_by, then `used` or `use_ended`). An NPC with the key of a locked object uses it and leaves it locked, as it does with doors (DoorWay)
+
+### String get_npc_block_reason( npc: Entity ) {#method-get-npc-block-reason}
+
+Why this NPC cannot use the object now ("" = it can)
+
 ### String get_requirements_blocker( entity: Entity ) {#method-get-requirements-blocker}
 
 Why the user cannot use the object ("" = they can): what the object asks for (see InteractableDefinition.use_requirements)
@@ -406,6 +417,10 @@ Why the user cannot use the object ("" = they can): what the object asks for (se
 ### bool is_in_use() {#method-is-in-use}
 
 Is somebody using the object now (a use that takes time)?
+
+### bool is_used_by( user: Entity ) {#method-is-used-by}
+
+Is this one in the middle of a use that takes time?
 
 ### void cancel_use() {#method-cancel-use}
 

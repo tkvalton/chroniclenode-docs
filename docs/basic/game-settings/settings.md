@@ -35,7 +35,7 @@ A change is saved by itself and can be undone with **Ctrl+Z**; the other **Game 
 
 | Setting | What it does | Default |
 |---|---|---|
-| **UI scale** | Size of the HUD and the panels, `0.5` to `1.5` | `1` |
+| **UI scale** | Size of the HUD and the panels, `0.5` to `1.5`, [on top of the size for the screen](/basic/user-interface/#scaling-and-mouse-clicks) | `1` |
 | **Text size** | Size of the text, `0.5` to `1.5` | `1` |
 | **Nameplates** | Four kinds of nameplate, each on or off and each with its own **only in combat** choice: **player** characters friendly to you (yourself, your party: off by default), **friendly** NPCs (vendors, [quest](/basic/events-and-quests/quests) givers, allies: on, only in combat by default), **enemy** (hostile and neutral NPCs, players against you: on) and **pet**; one more choice puts every kind in combat only (the nameplates of the player's side show while you or they are in combat, an enemy while it is in combat itself); what auras show (none, buffs, debuffs, both); what auras show (none, buffs, debuffs, both); health text (none, current, current and maximum, percent...); resource bar; cast bar; class colors; the maximum distance (`0` = unlimited) | all on, 80 m |
 | **Party Frames** | Health text, resource bars, which debuffs show, class color on the health bar | on |

@@ -15,7 +15,7 @@ You will make two things, because that is how ChronicleNode works: an **effect**
 ## Part 1: the effect
 
 1. Click the **Database** tab at the top of Godot. In the category drop-down choose **Abilities & Effects**, then click the **Effects** tab.
-2. Click **Add** above the list: the button is an icon without words, with the tooltip *Add a new effect*. The [effect type](/basic/abilities-and-effects/effect-types) dialog opens.
+2. Click **New** above the list (its tooltip reads *New effect*). The [effect type](/basic/abilities-and-effects/effect-types) dialog opens.
 3. In **Effect Name** type `Spark Hit`. In **Effect Category** choose **Damage & Healing**, in the **Effect Type** list choose **Damage**, and click **Accept**. The new effect appears in the list and opens on the right, with `Spark Hit` as its **Display name**.
 
 <Shot name="tutorial1-effect-type-dialog" caption="Creating the effect: name, category and type." />
@@ -29,7 +29,7 @@ That is the whole effect. It is saved as soon as you change it.
 
 ## Part 2: the ability
 
-6. Click the **Abilities** tab, then **Add** above the list (the icon, *Add a new ability*). The **Create New Ability** window opens.
+6. Click the **Abilities** tab, then **New** above the list (*New ability*). The **Create New Ability** window opens.
 7. In **Ability Name** type `Spark`. Leave **Start from** on **Empty ability** and **Ability Type** on **Active Ability**, an ability the player uses, and confirm. The new ability opens.
 
 The ability is shown as an **outline**, with the settings of the selected row beside it.
@@ -54,7 +54,7 @@ An ability does nothing until an entity has it. Here you give it to the class yo
 15. Find a target dummy in the demo world. Press **P** to open the **spellbook**, and drag **Spark** onto the first slot of the action bar.
 16. **Left-click** the dummy to target it, then press **1**.
 
-The dummy loses 10 health, and the action bar slot starts its 3-second [cooldown](/basic/keywords#cooldown). Press **1** again straight away: nothing happens until the cooldown ends.
+The dummy loses 10 health (it heals about 1 a second, so you may see 9), and the action bar slot starts its 3-second [cooldown](/basic/keywords#cooldown). Press **1** again straight away: nothing happens until the cooldown ends.
 
 ::: tip If nothing happens
 Make sure the dummy is within 10 meters (the **Max Range** you set) and that you can see it. Out of range, the ability tells you instead of firing. If the ability is not in the spellbook, check step 13 and start a *new* game, because a running game keeps the abilities its character started with.

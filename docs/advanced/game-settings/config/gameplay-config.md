@@ -865,7 +865,7 @@ The developer commands of the chat box (/give, /xp, /level, /money, /addtime, /s
 
 ### bool load_spawns_ahead = true {#prop-load-spawns-ahead}
 
-What the spawners of a world can make (NPCs, objects, items) is read while the world loads, on a thread: the loading takes no longer. Off: each is read when the first of its kind appears, and the game may stand still for a moment (0.05 to 0.15 s for an NPC with new meshes). It costs the memory of the kinds that never appear
+What the spawners of a world can make and its NPCs, encounters and local events can call in (NPCs, objects, items) is read while the world loads, on a thread: the loading takes no longer. Off: each is read when the first of its kind appears, and the game may stand still for a moment (0.05 to 0.15 s for an NPC with new meshes). It costs the memory of the kinds that never appear
 
 *Fog of War*
 

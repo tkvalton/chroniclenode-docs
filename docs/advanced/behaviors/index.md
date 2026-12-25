@@ -103,7 +103,7 @@ Texts, voice lines and display names are arrays with one entry per language.
 | [IdleTask](/advanced/behaviors/tasks/idle-task) | Modern IdleTask focused purely on positioning and waiting behavior. |
 | [InteractWithObjectTask](/advanced/behaviors/tasks/interact-with-object-task) | Make entity interact with a specific interactable object by unique ID Enhanced with proper signal-based movement handling |
 | [MoveToPointTask](/advanced/behaviors/tasks/move-to-point-task) | Complete MoveToPointTask with all Phase 1-3 enhancements. |
-| [OpenContainerTask](/advanced/behaviors/tasks/open-container-task) | Open a specific container and optionally take/deposit items Enhanced with proper signal-based movement handling |
+| [OpenContainerTask](/advanced/behaviors/tasks/open-container-task) | Open a container, hold the lid open a while and shut it again (or only shut it), and optionally take or put in items. |
 | [PatrolTask](/advanced/behaviors/tasks/patrol-task) | Modern PatrolTask for entities that follow patrol routes. |
 | [PerformAnimationTask](/advanced/behaviors/tasks/perform-animation-task) | The NPC plays a social animation (an emote, an action, a random one) and the task is over when it has played. |
 | [SayTask](/advanced/behaviors/tasks/say-task) | The NPC says a line or does an emote: the guard yawns while he idles, the merchant calls out his wares. |

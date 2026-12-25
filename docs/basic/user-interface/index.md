@@ -52,7 +52,8 @@ Every part of the interface is handed the **system hub** when it starts: `initia
 
 ## Scaling and mouse clicks
 
-- **UI scale** (a player's option) scales the HUD elements and the windows. A HUD element can opt out with *Affected by UI scaling*.
+- The interface takes **the same share of every screen**. It is made for a window 1080 pixels high; in a higher or lower one everything (HUD, windows, menus, tooltips, chat, maps, nameplates) is drawn that much bigger or smaller, and the 3D picture keeps every pixel. So a size or a place in your own UI scene is one of a screen 1080 high. A project with its own **Stretch Mode** (Project Settings > Display > Window) is left alone.
+- **UI scale** (a player's option) comes on top of that and scales the HUD elements and the windows. A HUD element can opt out with *Affected by UI scaling*.
 - A control decides if a click reaches the **world** with its **mouse filter**. A window or button that must block the world uses *Stop*; a container or a full-screen layer uses *Ignore* (or *Pass*). A full-screen root left at the default *Stop* swallows every click on the world.
 
 ## See also

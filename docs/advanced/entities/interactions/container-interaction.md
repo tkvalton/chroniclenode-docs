@@ -43,6 +43,8 @@ Container interaction - manages inventory storage in world objects Uses Interact
 | `String` | [get_block_reason](#method-get-block-reason)( `user: Entity` ) |
 | `Dictionary` | [get_block_values](#method-get-block-values)( `user: Entity` ) |
 | `void` | [start_interaction](#method-start-interaction)( `player: Player` ) |
+| `String` | [get_npc_block_reason](#method-get-npc-block-reason)( `npc: Entity` ) |
+| `void` | [use_by_npc](#method-use-by-npc)( `npc: Entity` ) |
 | `void` | [end_interaction](#method-end-interaction)() |
 | `void` | [end_use](#method-end-use)() |
 | `Entity` | [get_current_user](#method-get-current-user)() |
@@ -178,6 +180,14 @@ The values of the &#123;holes&#125; of the block reason (the reason is a key, tr
 ### void start_interaction( player: Player ) {#method-start-interaction}
 
 The player uses the container.
+
+### String get_npc_block_reason( npc: Entity ) {#method-get-npc-block-reason}
+
+Why an NPC cannot open or shut the container now ("" = it can)
+
+### void use_by_npc( npc: Entity ) {#method-use-by-npc}
+
+An NPC opens the lid, or shuts it. It sees no window and takes nothing, and the loot that is rolled at the first opening waits for the first player. The lid falls shut when the NPC walks away, dies or leaves the world
 
 ### void end_interaction() {#method-end-interaction}
 

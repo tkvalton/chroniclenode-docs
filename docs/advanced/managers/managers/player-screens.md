@@ -55,7 +55,7 @@ A message was sent to a player: its kind (warning, yellow, plain), the key and i
 - `StringName` **CONVERSATION** = `&"conversation"` - a conversation: &#123;"conversation": the instance, "chat": the starting chat, "interaction": Interaction&#125;
 - `StringName` **PANEL** = `&"panel"` - a panel of the interface by its name: &#123;"name": String, "interaction": Interaction&#125;
 - `StringName` **READABLE** = `&"readable"` - a sign, a book, a letter: &#123;"title", "pages", "background_texture", "source"&#125;
-- `StringName` **RESPAWN** = `&"respawn"` - the choice to come back after a death: &#123;"point": Marker3D&#125;
+- `StringName` **RESPAWN** = `&"respawn"` - the choice to come back after a death: &#123;"point": Marker3D, "member": Player who fell&#125;
 - `StringName` **WARNING** = `&"warning"` - The kinds of message (how the message area shows them)
 - `StringName` **YELLOW** = `&"yellow"`
 - `StringName` **PLAIN** = `&"plain"`

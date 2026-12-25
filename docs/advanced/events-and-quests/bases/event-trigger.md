@@ -33,6 +33,8 @@ Base class for all "When" conditions that trigger events These represent the ent
 | `bool` | [is_old_form](#method-is-old-form)() |
 | `EventTrigger` | [in_new_form](#method-in-new-form)() |
 | `void` | [emit_triggered](#method-emit-triggered)( `event_data: Dictionary = {}` ) |
+| `bool` | [was_done_by_npc](#method-was-done-by-npc)( `event_data: Dictionary` ) *static* |
+| `bool` | [is_npc_of_its_own](#method-is-npc-of-its-own)( `who: Variant` ) *static* |
 | `String` | [name_in_text](#method-name-in-text)( `category: String, id: int, missing: String` ) *static* |
 | `String` | [generate_objective_description](#method-generate-objective-description)() |
 
@@ -113,6 +115,14 @@ The same trigger in the class that replaced its own (itself, when it is not an o
 ### void emit_triggered( event_data: Dictionary = &#123;&#125; ) {#method-emit-triggered}
 
 Emit the triggered signal with event data
+
+### bool was_done_by_npc( event_data: Dictionary ) {#method-was-done-by-npc}
+
+Did an NPC do this, of its own accord? (`by` in the data: who used the object.) An event hears of it all the same; a step of a quest does not count it (QuestObjective), and "the player used" is not said of it. A summon does it for its owner
+
+### bool is_npc_of_its_own( who: Variant ) {#method-is-npc-of-its-own}
+
+*No description yet.*
 
 ### String name_in_text( category: String, id: int, missing: String ) {#method-name-in-text}
 

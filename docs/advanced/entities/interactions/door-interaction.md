@@ -40,6 +40,8 @@ Door interaction - opens/closes doors with animations Uses available_animations 
 | `void` | [setup_for_interactable_objects](#method-setup-for-interactable-objects)( `interactable: InteractableObject` ) |
 | `bool` | [can_interact](#method-can-interact)( `player: Player` ) |
 | `void` | [start_interaction](#method-start-interaction)( `player: Player` ) |
+| `String` | [get_npc_block_reason](#method-get-npc-block-reason)( `npc: Entity` ) |
+| `void` | [use_by_npc](#method-use-by-npc)( `npc: Entity` ) |
 | `void` | [on_object_destroyed](#method-on-object-destroyed)() |
 | `void` | [on_locked_reaction](#method-on-locked-reaction)() |
 | `bool` | [force_open](#method-force-open)() |
@@ -140,6 +142,14 @@ Can the player use the door now (in range, the object is not broken, the require
 ### void start_interaction( player: Player ) {#method-start-interaction}
 
 The player uses the door.
+
+### String get_npc_block_reason( npc: Entity ) {#method-get-npc-block-reason}
+
+Why an NPC cannot open or shut the door now ("" = it can): the rules of the NPCs that walk through (DoorWay)
+
+### void use_by_npc( npc: Entity ) {#method-use-by-npc}
+
+An NPC opens the door, or shuts it.
 
 ### void on_object_destroyed() {#method-on-object-destroyed}
 

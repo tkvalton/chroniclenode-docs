@@ -15,7 +15,7 @@ Event: The mill is haunted
 
 ## The editor
 
-The list on the left has every event. **Add** makes a new one. The right side has the properties and the tree.
+The list on the left has every event. **New** makes a new one. The right side has the properties and the tree.
 
 | Field | What it does | Default |
 |---|---|---|

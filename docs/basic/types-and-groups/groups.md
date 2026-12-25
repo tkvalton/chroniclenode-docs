@@ -20,7 +20,7 @@ A group does nothing until something is **in** it. Putting something in a group 
 
 ## Example: potions that share a cooldown
 
-1. In **Types & Groups > Groups** click **Add** and name the group `Potion`.
+1. In **Types & Groups > Groups** click **New** and name the group `Potion`.
 2. Turn on **Shares cooldown** and set **Shared cooldown duration** to `30`.
 3. In **Items > Items** open a health potion and a mana potion, and add the group `Potion` to the **Groups** of each.
 4. In play, drinking either potion puts both on a 30 second cooldown.

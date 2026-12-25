@@ -67,6 +67,7 @@ UI behavior and context are handled by the UI layer, not here. For specialized t
 | `bool` | [add_item_at](#method-add-item-at)( `item_instance: ItemInstance, slot: InventorySlotInstance` ) |
 | `bool` | [take_back_item](#method-take-back-item)( `item_instance: ItemInstance` ) |
 | `void` | [keep_item](#method-keep-item)( `item_instance: ItemInstance` ) |
+| `void` | [move_to_empty_slot](#method-move-to-empty-slot)( `from_slot: InventorySlotInstance, to_slot: InventorySlotInstance` ) |
 | `bool` | [try_swap_items](#method-try-swap-items)( `item_instance: ItemInstance, target_slot_index: int` ) |
 | `bool` | [add_item_definition](#method-add-item-definition)( `item_def: ItemDefinition, quantity: int = 1` ) |
 | `bool` | [has_room_for_definition](#method-has-room-for-definition)( `item_def: ItemDefinition, quantity: int` ) |
@@ -318,9 +319,13 @@ Puts an item back that the character sold and buys back: like add_item, but it i
 
 Puts an item in the bag whatever the limits of the bag say: for an item that has nowhere else to be (a load brought back something that can no longer be worn). With no free slot it gets one past the capacity, which goes away when it is emptied. An item a player picks up goes through add_item
 
+### void move_to_empty_slot( from_slot: InventorySlotInstance, to_slot: InventorySlotInstance ) {#method-move-to-empty-slot}
+
+Moves an item to a slot, swapping it with what is there. False when the slot is not valid. The whole stack of a slot of this bag goes to an empty slot (of this bag or another). Neither bag is rearranged in between: with the one emptied first, a list or a bag over its size would drop the empty slot it is going to, and the item with it
+
 ### bool try_swap_items( item_instance: ItemInstance, target_slot_index: int ) {#method-try-swap-items}
 
-Moves an item to a slot, swapping it with what is there. False when the slot is not valid.
+*No description yet.*
 
 ### bool add_item_definition( item_def: ItemDefinition, quantity: int = 1 ) {#method-add-item-definition}
 
