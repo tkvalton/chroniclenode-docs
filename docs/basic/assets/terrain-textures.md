@@ -42,6 +42,7 @@ The settings are in five folding **sections**, so you can keep the ones you are 
 | **Height blend** | How much the height texture shapes the blend: 0 not at all, 1 a lot |
 | **Parallax depth (m)** | How deep the height texture makes the ground **look**, in meters, when you see it at an angle (below). 0 = flat. A few centimeters is plenty: 0.03 for cobbles, 0.08 for rough rock |
 | **Anti-tiling** | Ticked by default. Turn it off for textures whose regular pattern is the point: bricks, floor tiles, paving (see [Detiling](#detiling)) |
+| **Second look** | What the ground far away is mixed with so that the repeats do not line up. **Larger**: the texture 2.7 times as big and turned; it hides the repeats best. **Same size**: only turned. Take **Same size** for a texture with a clear pattern, such as cracks or stones: larger, the pattern jumps in size from about 12 m on | Larger |
 | **Detile strength** | How much of the hex tiling shows for this texture: 0 none (only the second look far away), 1 fully | 1 |
 | **Detile rotation** | How far each look is turned: 0 not at all (a texture with lines, such as planks or a road), 1 any angle | 1 |
 | **Detile contrast** | The contrast ramp of hex tiling for this texture. 0 = the one of the terrain; 0.5 blurs, 0.75 is the recommended one, near 0.99 shows the grid | 0 |
