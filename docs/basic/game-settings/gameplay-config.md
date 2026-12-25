@@ -178,7 +178,7 @@ All off by default. See [Flying](/basic/world/flying).
 | **Flight energy users** | Who uses up energy by flying: **Nobody**, the players and what they ride, or **Everyone** | Nobody |
 | **Flight energy duration** | Seconds one can fly with full energy | `60` |
 | **Flight energy recovery speed** | How fast it comes back on the ground compared with how fast it runs out | `3` |
-| **Flight energy restart** | The share that has to be back before one can fly again after it ran out | `0.25` |
+| **Flight energy restart** | The share that has to be back before one can fly again after it ran out | `25 %` |
 
 ### Falling
 
@@ -186,7 +186,7 @@ All off by default. See [Flying](/basic/world/flying).
 |---|---|---|
 | **Fall damage users** | Who is hurt by a deep fall: **Nobody**, only the players, or **Everyone** | Nobody |
 | **Fall damage safe height** | A fall up to this many meters does nothing | `6` |
-| **Fall damage per meter** | The share of the full health each meter above that takes (`0.05` = 5 %) | `0.05` |
+| **Fall damage per meter** | The share of the full health each meter above that takes (`5 %` for each meter) | `5 %` |
 | **Fall damage after flight** | A fall after a flight that ended in the air hurts too | off |
 
 The height is counted from the highest point. Water, a teleport, a ladder, a dash or a ride end a fall without harm. Fall damage cannot be dodged and is called *Fall* in the combat log.
@@ -344,7 +344,7 @@ Equipment that wears out: see [Durability](/basic/items/durability) for how it w
 |---|---|---|
 | **Durability mode** | **Off**, or **On hits**: weapons lose durability when their wearer deals damage, the rest of the equipment when it takes damage | Off |
 | **Durability loss per hit** | How much a piece loses in a hit (times the loss multiplier of its slot) | `1` |
-| **Durability loss chance** | The chance a piece wears in a hit | `1` |
+| **Durability loss chance** | The chance a piece wears in a hit | `100 %` |
 | **Durability loss chance style** | How that chance is rolled, a [chance style](/basic/types-and-groups/random-styles): none = each piece in each hit on its own; a *Pity timer* = no long run of hits without wear. Each character keeps its own | none |
 | **Durability one piece per hit** | Only one random piece wears when its wearer takes damage | off |
 | **Durability broken behavior** | A piece at 0: **No effect** (stays on, gives nothing until repaired), **Unequip** (into the bag) or **Destroy** | No effect |

@@ -52,6 +52,7 @@ BehaviorReaction represents an event-driven response that can switch behavior sc
 | `void` | [on_player_detection_changed](#method-on-player-detection-changed)( `player_nearby: bool` ) |
 | `bool` | [is_on_cooldown](#method-is-on-cooldown)() |
 | `float` | [get_cooldown_remaining](#method-get-cooldown-remaining)() |
+| `void` | [restore_cooldown](#method-restore-cooldown)( `seconds: float` ) |
 | `bool` | [force_trigger](#method-force-trigger)() |
 | `void` | [cancel_reaction](#method-cancel-reaction)() |
 | `void` | [cleanup](#method-cleanup)() |
@@ -239,6 +240,10 @@ Check if reaction is currently on cooldown
 ### float get_cooldown_remaining() {#method-get-cooldown-remaining}
 
 Get remaining cooldown time
+
+### void restore_cooldown( seconds: float ) {#method-restore-cooldown}
+
+What was left of the cooldown in a save goes on (0 = none)
 
 ### bool force_trigger() {#method-force-trigger}
 

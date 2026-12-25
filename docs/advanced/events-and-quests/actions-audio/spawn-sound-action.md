@@ -27,7 +27,8 @@ Spawns a sound in the world at a place: a bell from a tower, a growl from the da
 | | |
 |---|---|
 | `String` | [get_function_description](#method-get-function-description)() |
-| `void` | [make_sound](#method-make-sound)() |
+| `void` | [make_sound](#method-make-sound)( `source: String = ""` ) |
+| `bool` | [is_at_place_of](#method-is-at-place-of)( `other: SpawnSoundAction` ) |
 | `bool` | [holder_is_there](#method-holder-is-there)() |
 | `Dictionary` | [sound_to_save_data](#method-sound-to-save-data)() |
 | `void` | [make_saved](#method-make-saved)( `hub: GameHost.SystemHub, saved: Dictionary` ) *static* |
@@ -97,9 +98,13 @@ The name of the sound, to stop it with Stop Sound. Spawning a sound with a name 
 
 Return a description of this action with parameter placeholders *(from [EventAction](/advanced/events-and-quests/bases/event-action))*
 
-### void make_sound() {#method-make-sound}
+### void make_sound( source: String = "" ) {#method-make-sound}
 
-Makes the sound (the action's work, and again when a world that remembers it is entered). A looping one is noted for the world's state (WorldChanges)
+Makes the sound (the action's work, and again when a world that remembers it is entered: `source` says then which action it was of). A looping one is noted for the world's state (WorldChanges)
+
+### bool is_at_place_of( other: SpawnSoundAction ) {#method-is-at-place-of}
+
+Is the sound of another action at the same place as this one's, or on the same holder?
 
 ### bool holder_is_there() {#method-holder-is-there}
 

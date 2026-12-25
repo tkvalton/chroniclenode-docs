@@ -28,6 +28,7 @@ Paginated Ability Panel - Displays abilities in a 3x5 grid with page navigation 
 | | |
 |---|---|
 | `void` | [initialize_display](#method-initialize-display)( `system_hub: GameHost.SystemHub` ) |
+| `void` | [stop](#method-stop)() |
 | `void` | [clear_ability_display](#method-clear-ability-display)() |
 | `void` | [goto_page](#method-goto-page)( `page_index: int` ) |
 | `void` | [next_page](#method-next-page)() |
@@ -89,6 +90,10 @@ Ability UI components
 ### void initialize_display( system_hub: GameHost.SystemHub ) {#method-initialize-display}
 
 Initialize the ability panel with current player data
+
+### void stop() {#method-stop}
+
+The window was closed: what is learned is shown when initialize_display is called again
 
 ### void clear_ability_display() {#method-clear-ability-display}
 

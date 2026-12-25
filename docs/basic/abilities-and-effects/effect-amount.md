@@ -27,7 +27,7 @@ Then the effect applies what is its own: its [stacks](/basic/keywords#stacks), i
 | Part | What it adds |
 |---|---|
 | **Stat of the user** | The points of a stat of the user times a multiplier: `1.5 x Attack Power`. Add a **formula** and **diminishing returns** to make it something else than a straight line. A formula can read the levels of the user and the target |
-| **Weapon damage** | A share of the damage of the weapon in hand (`1` = 100 %) |
+| **Weapon damage** | A share of the damage of the weapon in hand (`100 %` = all of it) |
 | **Target max health** | A share of the maximum health of the target: an execute or a "10 % of max health" strike |
 | **Target current health** | A share of the health the target has now |
 | **User max health** | A share of the maximum health of the user |
@@ -46,8 +46,8 @@ The effects of one ability use share a record of what they did: the damage dealt
 
 | You want | Setup |
 |---|---|
-| **A strike that heals you for half the damage it dealt** | A [Composite](/basic/abilities-and-effects/effect-types) effect with two children: a **Damage** effect, then a **Heal** effect that applies to the user with one part, *Damage dealt so far in this cast*, share `0.5` |
-| **An explosion of the damage a shield soaked** | An effect after the shield's hit with the part *Damage absorbed so far*, share `1` |
+| **A strike that heals you for half the damage it dealt** | A [Composite](/basic/abilities-and-effects/effect-types) effect with two children: a **Damage** effect, then a **Heal** effect that applies to the user with one part, *Damage dealt so far in this cast*, share `50 %` |
+| **An explosion of the damage a shield soaked** | An effect after the shield's hit with the part *Damage absorbed so far*, share `100 %` |
 | **A second hit that repeats the first** | A Damage effect with the part *Damage dealt so far*, **Only this effect** set to the first hit |
 | **Healing that matches what a drain took** | A Heal with *Damage dealt so far*, **Only this effect** set to the drain |
 

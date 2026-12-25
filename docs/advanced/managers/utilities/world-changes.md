@@ -22,12 +22,15 @@ They are of the world the party is in: the next world starts without them, as in
 
 The looping effects and the looping sounds events made (Create VFX with a loop, Spawn Sound with Loop) are part of what their world remembers, as its doors are: they are in the world's own state (world_to_save_data / restore_world, WorldContainer), so a Persistent world makes them again when the party comes back and an Instance world starts over without them. What was stopped meanwhile, or whose object or NPC is gone, is not made again.
 
+Each remembers which action of which event made it (source_of). When that action runs again (an event that repeats on every visit) its new one takes the place of the old one, as a sound with a name does. Two actions with the same effect have two, and one at another place is another one.
+
 ## Methods
 
 | | |
 |---|---|
-| `void` | [note_event_vfx](#method-note-event-vfx)( `selection: VFXSelection, position: Vector3, nodes: Array` ) *static* |
-| `void` | [note_event_sound](#method-note-event-sound)( `action: SpawnSoundAction, node: AmbientSound` ) *static* |
+| `void` | [note_event_vfx](#method-note-event-vfx)( `system_hub: GameHost.SystemHub, selection: VFXSelection, position: Vector3, nodes: Array, source: String` ) *static* |
+| `void` | [note_event_sound](#method-note-event-sound)( `action: SpawnSoundAction, node: AmbientSound, source: String` ) *static* |
+| `String` | [source_of](#method-source-of)( `action: EventAction` ) *static* |
 | `void` | [forget_event_vfx](#method-forget-event-vfx)() *static* |
 | `void` | [end_event_vfx](#method-end-event-vfx)( `system_hub: GameHost.SystemHub` ) *static* |
 | `Dictionary` | [world_to_save_data](#method-world-to-save-data)() *static* |
@@ -37,13 +40,17 @@ The looping effects and the looping sounds events made (Create VFX with a loop, 
 
 ## Method descriptions
 
-### void note_event_vfx( selection: VFXSelection, position: Vector3, nodes: Array ) {#method-note-event-vfx}
+### void note_event_vfx( system_hub: GameHost.SystemHub, selection: VFXSelection, position: Vector3, nodes: Array, source: String ) {#method-note-event-vfx}
 
-An event made an effect at a place (CreateVFXAction): a loop that is still there when the game is saved is made again after a load
+An event made an effect at a place (CreateVFXAction): a loop that is still there when the game is saved is made again after a load. The one the same action made there before ends
 
-### void note_event_sound( action: SpawnSoundAction, node: AmbientSound ) {#method-note-event-sound}
+### void note_event_sound( action: SpawnSoundAction, node: AmbientSound, source: String ) {#method-note-event-sound}
 
-An event started a looping sound (SpawnSoundAction)
+An event started a looping sound (SpawnSoundAction). The one the same action started at the same place before ends
+
+### String source_of( action: EventAction ) {#method-source-of}
+
+Which action of which event, quest or quest line this is, in words that hold through a save: "event 12/actions/0", "event -5/..." for the local event 5 of the world. The same action of the same event has the same after a load, when the events are new copies. "" when nobody holds it (an action made by a script): it is then no other's
 
 ### void forget_event_vfx() {#method-forget-event-vfx}
 

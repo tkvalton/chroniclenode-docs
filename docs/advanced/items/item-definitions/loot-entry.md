@@ -84,7 +84,7 @@ The same item can be picked again in the same roll
 
 ### float chance = 1.0 {#prop-chance}
 
-The chance (0 to 1: 0.25 = 25 %) that the entry gives anything once it is picked (a guaranteed entry of 0.5 gives half the time)
+The chance (25 % is stored as 0.25) that the entry gives anything once it is picked (a guaranteed entry of 0.5 gives half the time)
 
 ### ChanceStyle chance_style {#prop-chance-style}
 

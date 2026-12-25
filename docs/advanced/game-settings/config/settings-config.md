@@ -41,6 +41,7 @@ Class representing the game settings
 | `bool` | [enemy_nameplates_cast_bar](#prop-enemy-nameplates-cast-bar) | `true` |
 | `bool` | [pet_nameplates](#prop-pet-nameplates) | `true` |
 | `bool` | [pet_nameplates_in_combat_only](#prop-pet-nameplates-in-combat-only) | `false` |
+| `bool` | [nameplates_through_walls](#prop-nameplates-through-walls) | `false` |
 | `float` | [nameplate_max_distance](#prop-nameplate-max-distance) | `80.0` |
 | `HealthDisplayOption` | [party_frames_health_text](#prop-party-frames-health-text) | `HealthDisplayOption.CURRENT_MAX` |
 | `bool` | [party_frames_resource_bar](#prop-party-frames-resource-bar) | `true` |
@@ -525,6 +526,10 @@ Are pet nameplates currently enabled?
 ### bool pet_nameplates_in_combat_only = false {#prop-pet-nameplates-in-combat-only}
 
 Pet nameplates show only while you or that pet is in combat
+
+### bool nameplates_through_walls = false {#prop-nameplates-through-walls}
+
+Off: the nameplate of somebody behind a wall, the ground or a closed door is hidden (the current target, the party and pets always show). On: nameplates show through everything. A choice of the maker of the game: the player is not asked
 
 ### float nameplate_max_distance = 80.0 {#prop-nameplate-max-distance}
 

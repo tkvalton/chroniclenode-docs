@@ -40,7 +40,7 @@ It is an interception, not a reaction: when an ability is about to apply its eff
 
 ### float reflect_chance = 1.0 {#prop-reflect-chance}
 
-Chance (0 to 1: 0.25 = 25 %) that a qualifying ability is reflected
+Chance (25 % is stored as 0.25) that a qualifying ability is reflected
 
 ### ChanceStyle reflect_chance_style {#prop-reflect-chance-style}
 

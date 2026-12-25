@@ -67,6 +67,7 @@ The Effect class also manages its lifecycle, including initialization, applicati
 | `Variant` | [place_of](#method-place-of)( `what: Variant` ) *static* |
 | `void` | [specific_effect_logic](#method-specific-effect-logic)( `_effect_instance: EffectInstance` ) |
 | `void` | [apply](#method-apply)( `effect_instance: EffectInstance` ) |
+| `int` | [ticks_in](#method-ticks-in)( `seconds: float, first: float, interval: float` ) *static* |
 | `void` | [tick](#method-tick)( `effect_instance: EffectInstance` ) |
 | `void` | [stacks_changed](#method-stacks-changed)( `effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int` ) |
 | `bool` | [holds_state](#method-holds-state)() |
@@ -321,6 +322,10 @@ Applies the specific logic for this effect (should be overridden in child classe
 ### void apply( effect_instance: EffectInstance ) {#method-apply}
 
 The effect starts
+
+### int ticks_in( seconds: float, first: float, interval: float ) {#method-ticks-in}
+
+How many ticks fall into `seconds` when the first comes after `first`: one that falls on the end counts
 
 ### void tick( effect_instance: EffectInstance ) {#method-tick}
 

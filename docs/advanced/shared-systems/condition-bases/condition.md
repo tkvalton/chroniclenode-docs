@@ -21,6 +21,7 @@ Base class for all conditions that evaluate game state. Conditions return true o
 |---|---|
 | `void` | [set_system_hub](#method-set-system-hub)( `p_system_hub: GameHost.SystemHub` ) |
 | `bool` | [evaluate](#method-evaluate)( `argument: Variant = null` ) |
+| `String` | [get_display_name](#method-get-display-name)() |
 | `String` | [get_description](#method-get-description)() |
 | `String` | [get_function_description](#method-get-function-description)() |
 | `bool` | [is_valid](#method-is-valid)() |
@@ -60,6 +61,10 @@ Gives the condition the hub of the game systems.
 ### bool evaluate( argument: Variant = null ) {#method-evaluate}
 
 Evaluate this condition with an optional argument Override this in subclasses to implement specific logic @param argument: Optional data needed for evaluation (Entity, Encounter, etc.) @return: true if condition is met, false otherwise
+
+### String get_display_name() {#method-get-display-name}
+
+What the lists of an event call this condition. A script may give itself another name
 
 ### String get_description() {#method-get-description}
 

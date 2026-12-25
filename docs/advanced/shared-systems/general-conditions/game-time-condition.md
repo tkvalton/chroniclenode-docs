@@ -20,6 +20,7 @@ Checks if the current game time meets specified criteria. Works with ChronoManag
 
 | | |
 |---|---|
+| `String` | [get_display_name](#method-get-display-name)() |
 | `String` | [get_function_description](#method-get-function-description)() |
 | `bool` | [evaluate](#method-evaluate)( `argument: Variant = null` ) |
 | `String` | [get_description](#method-get-description)() |
@@ -61,6 +62,10 @@ End hour for BETWEEN comparison (0-23)
 End minute for BETWEEN comparison (0-59)
 
 ## Method descriptions
+
+### String get_display_name() {#method-get-display-name}
+
+What the lists of an event call this condition. A script may give itself another name *(from [Condition](/advanced/shared-systems/condition-bases/condition))*
 
 ### String get_function_description() {#method-get-function-description}
 

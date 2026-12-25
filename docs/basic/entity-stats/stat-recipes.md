@@ -40,7 +40,7 @@ The value is **hit chance from 0 to 1**, like every chance of the toolkit (`0.00
 | **Accuracy against bosses only** | An Accuracy effect with a [condition](/basic/shared-systems/conditions) on the opponent |
 | **Weapon skill raises the chance to hit** | An Accuracy effect on a [proficiency](/basic/entity-stats/proficiencies). The level of the skill is its points, and it only works while the weapon is held |
 | **The levels decide, as in World of Warcraft** | Not a stat: the **Level gap mode** of the Hit Rules |
-| **A flat 5 % miss for everyone** | Not a stat: the base chances are `0.95` |
+| **A flat 5 % miss for everyone** | Not a stat: the base chances are `95 %` |
 | **An attack that never misses** | **Hit rule: Always hits** on the [ability](/basic/abilities-and-effects/abilities#hit-roll) |
 
 An accuracy above what the chance needs does nothing: the chance never goes above the **maximum hit chance** of the Hit Rules.

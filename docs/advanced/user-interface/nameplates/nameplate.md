@@ -35,6 +35,10 @@ Key features:
 | `bool` | [settings_visible](#var-settings-visible) | `true` |
 | `bool` | [combat_visible](#var-combat-visible) | `true` |
 | `bool` | [lod_visible](#var-lod-visible) | `true` |
+| `float` | [view_fade](#var-view-fade) | `1.0` |
+| `int` | [view_seen](#var-view-seen) | `-1` |
+| `float` | [view_next_ray](#var-view-next-ray) | `0.0` |
+| `bool` | [view_doubt](#var-view-doubt) | `false` |
 | `Array[PoolBarUI]` | [health_pool_bars](#var-health-pool-bars) | `[]` |
 | `PartyManager` | [party_manager](#var-party-manager) |  |
 
@@ -103,6 +107,22 @@ Combat-state visibility flag
 ### bool lod_visible = true {#var-lod-visible}
 
 LOD visibility flag
+
+### float view_fade = 1.0 {#var-view-fade}
+
+How much of it the view reaches (1 = all, 0 = hidden behind a wall): set by the NameplateManager
+
+### int view_seen = -1 {#var-view-seen}
+
+What the rays of the NameplateManager said last: -1 not asked yet, 0 the view does not reach, 1 it does
+
+### float view_next_ray = 0.0 {#var-view-next-ray}
+
+*No description yet.*
+
+### bool view_doubt = false {#var-view-doubt}
+
+*No description yet.*
 
 ### Array[PoolBarUI] health_pool_bars = [] {#var-health-pool-bars}
 

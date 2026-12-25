@@ -485,7 +485,7 @@ Many editors build their controls **in code** by reflecting over the resource's 
 | [BoltBurstRecipe](/advanced/editor/tools/bolt-burst-recipe) |  |
 | [BossStrikesRecipe](/advanced/editor/tools/boss-strikes-recipe) |  |
 | [BuildSizeReport](/advanced/editor/tools/build-size-report) | What the project weighs and where it could weigh less: size by kind of file and by folder, the largest files, files that are there twice, textures that are bigger than they need to be, sounds that could be smaller (stereo where the sound is positional, uncompressed where it is short, WAV where it is long), and the files nothing uses (see UsedAssets). |
-| [ChanceField](/advanced/editor/tools/chance-field) | The one way the editors show a chance: a number from 0 to 1 (0.25 = 25 %) on the one chance step, 0.001 (0.1 %), so 0.5 % and 0.1 % can be typed. |
+| [ChanceField](/advanced/editor/tools/chance-field) | The one way the editors show a chance: a percentage ("25 %"), which is stored 0 to 1 (0.25) and is the `value` of the box, on the one chance step, 0.001 (0.1 %). |
 | [ChargeRecipe](/advanced/editor/tools/charge-recipe) |  |
 | [ComboRecipe](/advanced/editor/tools/combo-recipe) |  |
 | [DatabaseFileActions](/advanced/editor/tools/database-file-actions) | Delete and Duplicate of the lists of the Database: which type a resource is, what uses it, and the copy. |
@@ -531,6 +531,7 @@ Many editors build their controls **in code** by reflecting over the resource's 
 | [RPGShapeUtility](/advanced/editor/tools/rpg-shape-utility) | Unified utility class for creating RPG area effect shapes Supports both directional (origin-based, facing -Z) and centered (point-based) shapes Includes custom mesh shapes and Godot built-in shape wrappers |
 | [SaveSoon](/advanced/editor/tools/save-soon) | Writes what was changed in the editors a moment later. |
 | [ScenePoints](/advanced/editor/tools/scene-points) | THE POINTS OF A SCENE, for the Points tool (2026-11-14): what points a kind of scene has, how to find, make and move them, and how the scene is saved with them. |
+| [ShareSlider](/advanced/editor/tools/share-slider) | The thin slider along the lower edge of a percentage box (KeepBox.with_slider), as the number fields of the Godot editor have one: a drag or a click sets whole percents, the wheel stays the box's. |
 | [SkeletonPoints](/advanced/editor/tools/skeleton-points) | THE POINTS OF A SKELETON (2026-11-14; GeneralSkeleton.POINTS and GRIPS): each point is a Marker3D under the BoneAttachment3D of its bone (one per bone, shared by the points on it), Overhead, Front and Behind are on the skeleton itself, the two foot points at the soles of the foot bones. |
 | [SkeletonSceneConverter](/advanced/editor/tools/skeleton-scene-converter) | Converts existing Skeleton3D scenes into GeneralSkeleton, ModularSkeleton, or CustomSkeleton Adds essential attachment points and weapon meshes based on skeleton type |
 | [StackingBurstRecipe](/advanced/editor/tools/stacking-burst-recipe) |  |

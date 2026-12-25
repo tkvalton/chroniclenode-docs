@@ -23,6 +23,7 @@ Modern action bar button that handles both abilities and items
 | `String` | [slot_keybind](#var-slot-keybind) |  |
 | `bool` | [alert_effect_active](#var-alert-effect-active) | `false` |
 | `bool` | [bar_locked](#var-bar-locked) | `false` |
+| `ActionBarSlotData` | [dragged_data](#var-dragged-data) | `null` |
 | `bool` | [showing_charge_cooldown](#var-showing-charge-cooldown) | `false` |
 | `bool` | [is_showing_cooldown](#var-is-showing-cooldown) | `false` |
 | `Timer` | [long_press_timer](#var-long-press-timer) |  |
@@ -78,6 +79,10 @@ Asks the interface to show a warning.
 
 Asks the interface to start dragging the item of the slot.
 
+### waiting_drag_requested( definition: ItemDefinition ) {#signal-waiting-drag-requested}
+
+Asks the interface to start dragging a slot that waits for its next item (there is no item to carry, only its kind).
+
 ## Property descriptions
 
 ### String slot_number {#prop-slot-number}
@@ -113,6 +118,10 @@ Whether the alert effect animation is currently active
 ### bool bar_locked = false {#var-bar-locked}
 
 Whether the action bar is locked (prevents drag operations)
+
+### ActionBarSlotData dragged_data = null {#var-dragged-data}
+
+What this slot held, only while it asks for that to be dragged: the drag controller remembers the slot then, so two slots can change places
 
 ### bool showing_charge_cooldown = false {#var-showing-charge-cooldown}
 

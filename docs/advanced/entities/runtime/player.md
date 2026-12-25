@@ -53,6 +53,7 @@ Key features:
 | `ProficiencyTracker` | [proficiencies](#var-proficiencies) |  |
 | `int` | [chosen_language_id](#var-chosen-language-id) | `0` |
 | `bool` | [is_reserved](#var-is-reserved) | `false` |
+| `Dictionary` | [saved_camera_view](#var-saved-camera-view) | `{}` |
 
 ## Methods
 
@@ -260,6 +261,10 @@ The language the player has chosen to speak (/language). 0 = the one of the char
 ### bool is_reserved = false {#var-is-reserved}
 
 Is this companion waiting in the reserve of the party (out of the world, not run by anything)?
+
+### Dictionary saved_camera_view =  {#var-saved-camera-view}
+
+How the camera looked in the save this player was loaded from, until the camera takes it (CameraController.camera_process_on)
 
 ## Method descriptions
 

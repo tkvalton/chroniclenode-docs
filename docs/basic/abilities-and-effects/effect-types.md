@@ -100,7 +100,7 @@ A conditional effect applies its child effects only when a condition is true. Th
 | [**Health Conditional**](/advanced/abilities-and-effects/effects-conditional/health-conditional-effect) (`HealthConditionalEffect`) | Depends on the health percentage of the target or the caster |
 | [**Distance Conditional**](/advanced/abilities-and-effects/effects-conditional/distance-conditional-effect) (`DistanceConditionalEffect`) | Depends on the distance between the caster and the target |
 | [**Effect Conditional**](/advanced/abilities-and-effects/effects-conditional/effect-conditional-effect) (`EffectConditionalEffect`) | Depends on whether an entity has an effect, lacks it, or has an exact number of its stacks |
-| [**Random Chance Conditional**](/advanced/abilities-and-effects/effects-conditional/random-chance-conditional-effect) (`RandomChanceConditionalEffect`) | Applies on a chance (0 to 1: `0.25` is 25 %), with an optional [chance style](/basic/types-and-groups/random-styles) (pity timer, True PRD ...) that smooths out long streaks of bad luck |
+| [**Random Chance Conditional**](/advanced/abilities-and-effects/effects-conditional/random-chance-conditional-effect) (`RandomChanceConditionalEffect`) | Applies on a chance (in percent), with an optional [chance style](/basic/types-and-groups/random-styles) (pity timer, True PRD ...) that smooths out long streaks of bad luck |
 
 ## Projectiles and shots
 
@@ -183,7 +183,7 @@ A Swap plays them for both entities. A move that is broken off has no arrival: i
 
 ## Proc effects
 
-A proc effect waits for something to happen to its holder, and then applies its child effects, with a chance (**Chance**, 0 to 1 like every chance of the toolkit: `0.25` is 25 %; it was called *Success chance* before 2026-12-13) and its **Chance style** (a [chance style](/basic/types-and-groups/random-styles): none = each roll on its own; *True PRD*, a pity timer or a preset such as *Crit PRD* smooth out streaks).
+A proc effect waits for something to happen to its holder, and then applies its child effects, with a chance (**Chance**, in percent: `25 %`) and its **Chance style** (a [chance style](/basic/types-and-groups/random-styles): none = each roll on its own; *True PRD*, a pity timer or a preset such as *Crit PRD* smooth out streaks).
 
 | Type | What it triggers on |
 |---|---|

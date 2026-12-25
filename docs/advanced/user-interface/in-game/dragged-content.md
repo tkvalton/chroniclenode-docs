@@ -24,6 +24,7 @@ Unified visual component for dragging both items AND abilities Pure display - NO
 |---|---|
 | `void` | [show_dragged_item](#method-show-dragged-item)( `item: ItemInstance, quantity: int = 1` ) |
 | `void` | [show_dragged_ability](#method-show-dragged-ability)( `ability: AbilityInstance` ) |
+| `void` | [show_dragged_kind](#method-show-dragged-kind)( `definition: ItemDefinition` ) |
 | `void` | [show_enchanting](#method-show-enchanting)( `scroll: ItemInstance` ) |
 | `void` | [hide_drag](#method-hide-drag)() |
 | `void` | [flash_error](#method-flash-error)() |
@@ -87,6 +88,10 @@ Show item being dragged
 ### void show_dragged_ability( ability: AbilityInstance ) {#method-show-dragged-ability}
 
 Show ability being dragged
+
+### void show_dragged_kind( definition: ItemDefinition ) {#method-show-dragged-kind}
+
+Show a kind of item being dragged: a slot of the action bar that waits for its next one
 
 ### void show_enchanting( scroll: ItemInstance ) {#method-show-enchanting}
 

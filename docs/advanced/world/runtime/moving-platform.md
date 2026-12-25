@@ -49,6 +49,7 @@ It carries by itself, in every physics step: characters who stand still, are stu
 | `bool` | [leads_to](#method-leads-to)( `from: int, to: int` ) |
 | `float` | [seconds_between](#method-seconds-between)( `from: int, to: int` ) |
 | `float` | [seconds_for_all](#method-seconds-for-all)() |
+| `Array[Player]` | [players_on](#method-players-on)( `one: CollisionObject3D` ) *static* |
 | `bool` | [carries](#method-carries)( `who: Entity` ) |
 | `Dictionary` | [to_save_data](#method-to-save-data)() |
 | `void` | [from_save_data](#method-from-save-data)( `data: Dictionary` ) |
@@ -191,6 +192,10 @@ How long it needs from one stop to another over the ones between, with its waiti
 ### float seconds_for_all() {#method-seconds-for-all}
 
 There and back over all its stops (seconds)
+
+### Array[Player] players_on( one: CollisionObject3D ) {#method-players-on}
+
+The characters of the party that come along with a rider: itself, or who sits on it (a horse, a cart)
 
 ### bool carries( who: Entity ) {#method-carries}
 

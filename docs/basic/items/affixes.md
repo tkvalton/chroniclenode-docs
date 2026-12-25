@@ -55,7 +55,7 @@ An affix **gives stats** or **gives effects**, not both. The **Gives** switch ch
 |---|---|
 | **Stat** | The stat the affix gives |
 | **Weight** | With *Pick one / Pick N*: how likely this grant is among the grants |
-| **Cap** | The most points this grant can give on one item (`0` = none). A dodge affix capped at `15` never gives more, and what the cap cuts off goes to the other bonuses of the item. For a [chance stat](/basic/entity-stats/stats#chance-stats) the cap is 0 to 1: `0.15` is 15 % (the field shows `0.15 = 15%`) |
+| **Cap** | The most points this grant can give on one item (`0` = none). A dodge affix capped at `15` never gives more, and what the cap cuts off goes to the other bonuses of the item. For a [chance stat](/basic/entity-stats/stats#chance-stats) the cap is a percent: `15 %` |
 
 **Effect grants.** Each grant is an [effect](/basic/abilities-and-effects/effects) worn with the item, with a **budget cost** (what it costs from the budget of the item; an effect that does not fit is not rolled) and a **weight**.
 

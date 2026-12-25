@@ -41,7 +41,7 @@ Base class for all proc effects with shared RNG and consumption logic. The proc 
 
 ### float chance = 1.0 {#prop-chance}
 
-Base chance (0 to 1: 0.25 = 25 %) for the proc to trigger when the event occurs
+Base chance (25 % is stored as 0.25) for the proc to trigger when the event occurs
 
 ### ChanceStyle chance_style {#prop-chance-style}
 

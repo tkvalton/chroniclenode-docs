@@ -20,6 +20,7 @@ Centralized drag-and-drop coordinator Handles all drag logic that was previously
 | | |
 |---|---|
 | `bool` | [request_drag_from_inventory](#method-request-drag-from-inventory)( `item: ItemInstance, quantity: int, slot_data: SlotInstance` ) |
+| `bool` | [request_drag_of_waiting](#method-request-drag-of-waiting)( `definition: ItemDefinition` ) |
 | `bool` | [request_drag_from_equipment](#method-request-drag-from-equipment)( `item: ItemInstance, slot_data: SlotInstance` ) |
 | `bool` | [request_drag_from_action_bar](#method-request-drag-from-action-bar)( `item: ItemInstance, quantity: int` ) |
 | `bool` | [request_drag_ability](#method-request-drag-ability)( `ability: AbilityInstance, source_type: String = "spellbook"` ) |
@@ -76,6 +77,7 @@ The options of content type: none, item, ability.
 - **NONE** = `0`
 - **ITEM** = `1`
 - **ABILITY** = `2`
+- **WAITING** = `3`
 
 ### enum DropTargetType {#enum-droptargettype}
 
@@ -112,6 +114,10 @@ The enchant scroll being used.
 ### bool request_drag_from_inventory( item: ItemInstance, quantity: int, slot_data: SlotInstance ) {#method-request-drag-from-inventory}
 
 Request to start dragging an item from inventory
+
+### bool request_drag_of_waiting( definition: ItemDefinition ) {#method-request-drag-of-waiting}
+
+A slot of an action bar that waits for its next item is dragged: only the bar takes it (anywhere else the slot it came from stays empty)
 
 ### bool request_drag_from_equipment( item: ItemInstance, slot_data: SlotInstance ) {#method-request-drag-from-equipment}
 

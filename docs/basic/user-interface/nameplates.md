@@ -20,7 +20,14 @@ The manager also:
 - **Scales** the plate down with distance (it is full size up to a distance and shrinks to 70% far away).
 - **Orders** the plates by distance: the closer one is drawn on top, and the **target** is always on top.
 - **Hides** the plate of an entity that dies, and shows it again when it is brought back.
+- **Hides** the plate of someone **behind the ground, a building or a closed door**. The current target, the party and one's pets always show, and plants, glass and characters do not hide a plate. See [Through walls](#through-walls).
 - Hides plates by the player's settings (below) and for entities **in the fog of war** (see the *Fog hide nameplates* option of the [Gameplay Config](/basic/game-settings/gameplay-config)).
+
+## Through walls
+
+**Nameplates through walls** in the [Game Settings](/basic/game-settings/settings#ui), off by default, lets nameplates show through everything. It is your choice for the whole game: it is not in the player's menu.
+
+To have a body of your own looked through, give it the metadata `see_through` with the value `true`.
 
 ## What the scene must contain
 

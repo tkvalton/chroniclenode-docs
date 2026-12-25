@@ -32,7 +32,7 @@ Applies child effects based on a chance from 0 to 1 (0.25 = 25 %). Its chance st
 
 ### float chance = 0.25 {#prop-chance}
 
-Base chance (0 to 1: 0.25 = 25 %) for the effect to trigger
+Base chance (25 % is stored as 0.25) for the effect to trigger
 
 ### ChanceStyle chance_style {#prop-chance-style}
 

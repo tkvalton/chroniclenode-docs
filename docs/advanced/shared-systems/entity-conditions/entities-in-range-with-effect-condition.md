@@ -21,6 +21,7 @@ Checks if minimum number of entities in range have/don't have specific effect
 
 | | |
 |---|---|
+| `String` | [get_display_name](#method-get-display-name)() |
 | `String` | [get_entity_function_description](#method-get-entity-function-description)() |
 | `bool` | [evaluate_entity](#method-evaluate-entity)( `entity: Entity` ) |
 | `String` | [get_entity_description](#method-get-entity-description)() |
@@ -62,6 +63,10 @@ Type of entities to search for
 If false, checks for entities WITHOUT the effect
 
 ## Method descriptions
+
+### String get_display_name() {#method-get-display-name}
+
+What the lists of an event call this condition. A script may give itself another name *(from [Condition](/advanced/shared-systems/condition-bases/condition))*
 
 ### String get_entity_function_description() {#method-get-entity-function-description}
 

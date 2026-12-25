@@ -29,11 +29,11 @@ The chance grows by a step after each failure in a row, up to a cap, and goes ba
 
 ### float step = 0.05 {#prop-step}
 
-How much the chance grows after each failure in a row, 0 to 1 (0.05 = 5 percentage points)
+How much the chance grows after each failure in a row (5 percentage points are stored as 0.05)
 
 ### float cap = 1.0 {#prop-cap}
 
-The most the pity raises the chance to, 0 to 1. A cap below the base chance leaves the chance as it is
+The most the pity raises the chance to. A cap below the base chance leaves the chance as it is
 
 ### int guarantee_after = 0 {#prop-guarantee-after}
 

@@ -28,6 +28,7 @@ Base class for all event actions. Actions define behaviors that can be triggered
 |---|---|
 | `void` | [set_system_hub](#method-set-system-hub)( `p_system_hub: GameHost.SystemHub` ) |
 | `String` | [get_display_name](#method-get-display-name)() |
+| `String` | [name_from_file](#method-name-from-file)( `script_path: String` ) *static* |
 | `String` | [get_function_description](#method-get-function-description)() |
 | `Player` | [get_instigator](#method-get-instigator)() |
 | `bool` | [changes_world](#method-changes-world)() |
@@ -110,6 +111,10 @@ Gives the action the hub of the game systems.
 ### String get_display_name() {#method-get-display-name}
 
 Return the display name of this Action
+
+### String name_from_file( script_path: String ) {#method-name-from-file}
+
+The name of an action, condition or trigger whose script gives itself none: its file's name in words, without its kind. The lists of an event use it too, so a warning and a list say the same
 
 ### String get_function_description() {#method-get-function-description}
 

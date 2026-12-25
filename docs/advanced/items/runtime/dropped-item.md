@@ -32,6 +32,7 @@ A dropped item comes from the player (dragging an item out of the bag), from loo
 |---|---|---|
 | `int` | [spawn_id](#var-spawn-id) | `0` |
 | `ItemInstance` | [item_instance](#var-item-instance) | `null` |
+| `Dictionary` | [missing_item_record](#var-missing-item-record) | `{}` |
 | `GameHost.SystemHub` | [system_hub](#var-system-hub) | `null` |
 | `float` | [age](#var-age) | `0.0` |
 | `bool` | [has_landed](#var-has-landed) | `false` |
@@ -155,6 +156,10 @@ The id the object registry gave this item when it was spawned (ObjectRegistry.ge
 ### ItemInstance item_instance = null {#var-item-instance}
 
 The item that lies here (null for a pile of currency)
+
+### Dictionary missing_item_record =  {#var-missing-item-record}
+
+The item of a save whose record the project has not got now: it goes into the next save as it was
 
 ### GameHost.SystemHub system_hub = null {#var-system-hub}
 

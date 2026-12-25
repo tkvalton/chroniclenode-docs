@@ -51,9 +51,9 @@ A placed NPC: what the world keeps about one NPC in one world. It holds the id o
 | `Vector3` | [get_effective_model_scale](#method-get-effective-model-scale)( `definition: EntityDefinition = null` ) |
 | `ModularBehaviorScript` | [get_effective_behavior_script](#method-get-effective-behavior-script)( `definition: EntityDefinition = null` ) |
 | `bool` | [has_behavior_script_override](#method-has-behavior-script-override)() |
-| `ModularCombatScript` | [get_effective_combat_script](#method-get-effective-combat-script)( `definition: EntityDefinition = null` ) |
+| `ModularCombatScript` | [get_effective_combat_script](#method-get-effective-combat-script)( `definition: EntityDefinition = null, character: Variant = null` ) |
 | `bool` | [has_combat_script_override](#method-has-combat-script-override)() |
-| `StatsData` | [get_effective_stats](#method-get-effective-stats)( `definition: EntityDefinition = null` ) |
+| `StatsData` | [get_effective_stats](#method-get-effective-stats)( `definition: EntityDefinition = null, character: Variant = null` ) |
 | `bool` | [has_stats_override](#method-has-stats-override)() |
 | `void` | [set_stats_override_from_definition](#method-set-stats-override-from-definition)( `definition: EntityDefinition = null` ) |
 | `void` | [clear_stats_override](#method-clear-stats-override)() |
@@ -230,7 +230,7 @@ The behavior script: the override, else the one of the definition.
 
 Does this NPC have a behavior script of its own?
 
-### ModularCombatScript get_effective_combat_script( definition: EntityDefinition = null ) {#method-get-effective-combat-script}
+### ModularCombatScript get_effective_combat_script( definition: EntityDefinition = null, character: Variant = null ) {#method-get-effective-combat-script}
 
 The combat script: the override, else the one of the definition.
 
@@ -238,7 +238,7 @@ The combat script: the override, else the one of the definition.
 
 Does this NPC have a combat script of its own?
 
-### StatsData get_effective_stats( definition: EntityDefinition = null ) {#method-get-effective-stats}
+### StatsData get_effective_stats( definition: EntityDefinition = null, character: Variant = null ) {#method-get-effective-stats}
 
 The stats: the override (kept up to date with its definition), else the ones of the definition.
 

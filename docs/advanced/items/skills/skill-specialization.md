@@ -102,7 +102,7 @@ Faster crafting: the craft time is shortened by this percent (20 = a fifth faste
 
 ### float extra_output_chance = 0.0 {#prop-extra-output-chance}
 
-The chance (0 to 1: 0.1 = 10 %) that a craft makes more than it should
+The chance (10 % is stored as 0.1) that a craft makes more than it should
 
 ### ChanceStyle extra_output_chance_style {#prop-extra-output-chance-style}
 
@@ -114,7 +114,7 @@ How many more items an extra output gives
 
 ### float material_save_chance = 0.0 {#prop-material-save-chance}
 
-The chance (0 to 1: 0.1 = 10 %) that a finished craft gives the materials back
+The chance (10 % is stored as 0.1) that a finished craft gives the materials back
 
 ### ChanceStyle material_save_chance_style {#prop-material-save-chance-style}
 

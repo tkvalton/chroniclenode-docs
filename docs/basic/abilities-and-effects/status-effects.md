@@ -14,7 +14,7 @@ A definition has a **Base status type**. The type decides what the entity cannot
 | **Root** | It cannot move, but can still use abilities | no |
 | **Silence** | It cannot use the abilities that silence affects | yes |
 | **Disarm** | It cannot use its weapon | no |
-| **Cripple** | Its movement speed is multiplied (a value of `0.4` leaves 60 % of its speed) and restored exactly when the effect ends | no |
+| **Cripple** | Its movement speed is multiplied (a reduction of `40 %` leaves 60 % of its speed) and restored exactly when the effect ends | no |
 | **Blind** | The entity is blinded | no |
 | **Flee** | The entity runs away | yes |
 | **Disorient** | The entity is disoriented | yes |
@@ -34,7 +34,7 @@ Repeated crowd control on the same target gets shorter, so it cannot be chained 
 | Field | What it does | Default |
 |---|---|---|
 | **Enable diminishing returns** | Repeated applications get shorter | on |
-| **Diminishing return percentage** | Each repeated application is shortened by this fraction | `0.5` |
+| **Diminishing return percentage** | Each repeated application is shortened by this much, in percent | `50` |
 | **Max diminishing applications** | How many times the shortening [stacks](/basic/keywords#stacks) | `3` |
 | **Diminishing reset time** | Seconds without the status before the counter starts over | `10` |
 

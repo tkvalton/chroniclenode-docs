@@ -48,6 +48,10 @@ This class manages the action bar UI, including ability/items slots, resource ba
 
 Asks the interface to start dragging an item out of a slot of the bar.
 
+### waiting_drag_requested( definition: ItemDefinition ) {#signal-waiting-drag-requested}
+
+Asks the interface to start dragging a slot that waits for its next item.
+
 ## Property descriptions
 
 ### bool show_health_bar = true {#prop-show-health-bar}

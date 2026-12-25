@@ -37,6 +37,7 @@ Definition for abilities that execute over time with periodic or continuous effe
 | `void` | [setup_channel_presentation](#method-setup-channel-presentation)( `strategy_instance: UseStrategyInstance, user: Entity, target: Variant` ) |
 | `void` | [play_casting_animation](#method-play-casting-animation)( `strategy_instance: UseStrategyInstance, user: Entity` ) |
 | `void` | [play_casting_sfx](#method-play-casting-sfx)( `strategy_instance: UseStrategyInstance, user: Entity` ) |
+| `Array[float]` | [ticks_before_end](#method-ticks-before-end)( `seconds: float, rate: float` ) *static* |
 | `Variant` | [get_property_value](#method-get-property-value)( `strategy_instance: UseStrategyInstance, property_name: String` ) |
 | `void` | [cleanup_timing_resources](#method-cleanup-timing-resources)( `strategy_instance: UseStrategyInstance, user: Entity` ) |
 | `void` | [cleanup_channel_effects](#method-cleanup-channel-effects)( `strategy_instance: UseStrategyInstance, user: Entity` ) |
@@ -76,7 +77,7 @@ When the ability's cooldown starts: at the start of the channel (default) or whe
 
 ### float channel_tick_rate = 1.0 {#prop-channel-tick-rate}
 
-Time between effect ticks (only used for TICK_CHANNEL mode)
+Time between effect ticks (only used for TICK_CHANNEL mode). The end of a channel that is held to its end is a tick too: 3 s every 1 s gives 3 (after 1, 2 and 3 s)
 
 ### bool immobile_during_cast = true {#prop-immobile-during-cast}
 
@@ -96,7 +97,7 @@ Whether this ability is immune to silence effects (can be channeled while silenc
 
 ### float movement_speed_while_casting = 1.0 {#prop-movement-speed-while-casting}
 
-Movement speed while channeling as a share of the normal speed (1 = unchanged, 0.4 = 40 %). Used when the caster is not immobile during the channel
+Movement speed while channeling as a share of the normal speed (100 % = unchanged; 40 % is stored as 0.4). Used when the caster is not immobile during the channel
 
 ### AnimationSelectionAbility casting_animation {#prop-casting-animation}
 
@@ -151,6 +152,10 @@ Play casting animation
 ### void play_casting_sfx( strategy_instance: UseStrategyInstance, user: Entity ) {#method-play-casting-sfx}
 
 Play casting sound effect
+
+### Array[float] ticks_before_end( seconds: float, rate: float ) {#method-ticks-before-end}
+
+When the ticks of a channel come, in seconds after its start, without the last one: that is the end of the channel itself, which applies the effects once more
 
 ### Variant get_property_value( strategy_instance: UseStrategyInstance, property_name: String ) {#method-get-property-value}
 

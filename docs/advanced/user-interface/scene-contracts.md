@@ -595,7 +595,7 @@ Template scene: `ui_scenes/in_game/HUD/action_bar/buttons/action_bar_button_temp
 |---|---|---|
 | `slot_number` | `String` | The slot number for this action bar button (used for keybinding and identification) |
 
-Signals: `content_changed(slot_number: int, slot_data: ActionBarSlotData)`, `ability_tooltip_requested(ability: AbilityInstance)`, `item_tooltip_requested(item: ItemInstance, definition: ItemDefinition, context: String, additional_data: Dictionary)`, `hide_tooltip(force_hide: bool)`, `warning_message_requested(message: String)`, `ability_drag_requested(ability: AbilityInstance)`, `item_drag_requested(item: ItemInstance)`
+Signals: `content_changed(slot_number: int, slot_data: ActionBarSlotData)`, `ability_tooltip_requested(ability: AbilityInstance)`, `item_tooltip_requested(item: ItemInstance, definition: ItemDefinition, context: String, additional_data: Dictionary)`, `hide_tooltip(force_hide: bool)`, `warning_message_requested(message: String)`, `ability_drag_requested(ability: AbilityInstance)`, `item_drag_requested(item: ItemInstance)`, `waiting_drag_requested(definition: ItemDefinition)`
 
 ### ActionBarUI {#class-action-bar-ui}
 
@@ -632,7 +632,7 @@ Template scene: `ui_scenes/in_game/HUD/action_bar/action_bar_ui_template.tscn`
 | `aura_icon_scene` | `PackedScene` | Aura Icons Scene |
 | `allow_rearranging` | `bool` | The player can drag abilities and items on and off the slots of this bar. Off: this bar only shows (a bar for a game where the slots are filled by the class, the effects and the events). It can only make things stricter: a slot that the project or the plan of the class locks stays locked whatever this says |
 
-Signals: `ability_drag_requested(ability: AbilityInstance)`, `item_drag_requested(item: ItemInstance)`
+Signals: `ability_drag_requested(ability: AbilityInstance)`, `item_drag_requested(item: ItemInstance)`, `waiting_drag_requested(definition: ItemDefinition)`
 
 ### Aura {#class-aura}
 

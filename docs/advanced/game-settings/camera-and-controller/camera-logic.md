@@ -80,6 +80,8 @@ Child classes:
 | `void` | [handle_zoom](#method-handle-zoom)( `steps: int` ) |
 | `void` | [set_target](#method-set-target)( `target: Variant, use_pan: bool = true` ) |
 | `void` | [cleanup](#method-cleanup)() |
+| `Dictionary` | [save_view](#method-save-view)() |
+| `void` | [load_view](#method-load-view)( `view: Dictionary` ) |
 | `Vector3` | [get_camera_position](#method-get-camera-position)() |
 | `Vector3` | [get_camera_rotation](#method-get-camera-rotation)() |
 | `float` | [get_view_yaw](#method-get-view-yaw)() |
@@ -303,6 +305,14 @@ Set camera target - override in child classes
 ### void cleanup() {#method-cleanup}
 
 Cleanup when switching cameras - override in child classes
+
+### Dictionary save_view() {#method-save-view}
+
+Where the player looks, for a save (plain values). The base has how the camera node is turned, how far away the camera is and how it is tilted: what the top-down cameras change. A camera with a state of its own overrides both
+
+### void load_view( view: Dictionary ) {#method-load-view}
+
+Looks again as the save says
 
 ### Vector3 get_camera_position() {#method-get-camera-position}
 

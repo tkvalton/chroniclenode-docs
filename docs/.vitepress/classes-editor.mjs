@@ -2056,6 +2056,11 @@ export const groups = [
         "file": "editor_components/utility/scene_points.gd"
       },
       {
+        "name": "ShareSlider",
+        "base": "Control",
+        "file": "editor_components/utility/share_slider.gd"
+      },
+      {
         "name": "SkeletonPoints",
         "base": "ScenePoints",
         "file": "editor_components/utility/skeleton_points.gd"

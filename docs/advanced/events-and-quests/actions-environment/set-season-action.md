@@ -4,7 +4,7 @@
 
 **Inherits:** [EventAction](/advanced/events-and-quests/bases/event-action) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-Changes the season of the world: the ground takes its tint (unless the world or an event gave it a tint of its own). The year only goes forward: from autumn to spring it passes through winter. Snow is not part of it: that comes with the weather. See docs: World &gt; Ground weather.
+Changes the season of the world: the ground takes its tint (unless the world or an event gave it a tint of its own), and the plants whose shader reads world_season turn with it. The year only goes forward: from autumn to spring it passes through winter. Snow is not part of it: that comes with the weather. See docs: World &gt; Ground weather.
 
 ## Properties
 

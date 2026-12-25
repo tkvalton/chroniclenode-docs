@@ -16,6 +16,7 @@ Action to play a sound effect globally (2D audio) Uses SFXSelection for complete
 
 | | |
 |---|---|
+| `String` | [get_display_name](#method-get-display-name)() |
 | `String` | [get_function_description](#method-get-function-description)() |
 | `Dictionary` | [save](#method-save)() |
 | `void` | [load_data](#method-load-data)( `data: Dictionary` ) |
@@ -28,6 +29,10 @@ Action to play a sound effect globally (2D audio) Uses SFXSelection for complete
 The SFX to play (includes category, type, volume, pitch)
 
 ## Method descriptions
+
+### String get_display_name() {#method-get-display-name}
+
+Return the display name of this Action *(from [EventAction](/advanced/events-and-quests/bases/event-action))*
 
 ### String get_function_description() {#method-get-function-description}
 

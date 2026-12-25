@@ -48,7 +48,7 @@ The status effect (database "status_effect") to apply
 
 ### float movement_speed_reduction = 0.0 {#prop-movement-speed-reduction}
 
-Movement speed reduction amount (for effects like Cripple), 0.3 = 30 % slower
+Movement speed reduction amount (for effects like Cripple), 30 % slower is stored as 0.3
 
 *Animation Settings*
 

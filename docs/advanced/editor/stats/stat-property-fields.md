@@ -74,11 +74,11 @@ A chance from 0 to 1 (the one chance field, ChanceField: 0.001 steps, bounded 0 
 
 ### void fit_stat_spin( spin: SpinBox, stat: StatDefinition, limit: bool = false ) {#method-fit-stat-spin}
 
-Fits a SpinBox that edits a value of `stat` (a default or a limit, a base value, an item bonus, an affix cap). Every editor field holds the value as it is stored: a stat stored 0 to 1 (a chance: StatDefinition.stored_as_fraction) is edited 0 to 1, with 0.0001 steps and the percent it stands for after the number ("0.05 = 5%"), kept up to date as it changes. Any other stat keeps the box as it is. Call it before the value is set (the step rounds the value). `limit`: a negative number means "no limit" (the max value of a stat)
+Fits a SpinBox that edits a value of `stat` (a default or a limit, a base value, an item bonus, an affix cap). Every editor field holds the value as it is stored: a stat stored 0 to 1 (a chance: StatDefinition.stored_as_fraction) is shown and typed in percent ("5 %"), with steps of 0.01 %; the `value` of the box stays 0.05 (KeepBox.percent). Any other stat keeps the box as it is. Call it before the value is set (the step rounds the value). `limit`: a negative number means "no limit" (the max value of a stat)
 
 ### void update_stat_spin_hint( spin: SpinBox ) {#method-update-stat-spin-hint}
 
-Redraws the percent after the number of a box fitted by fit_stat_spin (after set_value_no_signal, which sends no signal)
+Redraws the unit of a box fitted by fit_stat_spin (after set_value_no_signal, which sends no signal)
 
 ### String percent_text( stat: StatDefinition, value: float ) {#method-percent-text}
 

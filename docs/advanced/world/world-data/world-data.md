@@ -292,7 +292,7 @@ Seconds of play the snow takes to melt
 
 ### float season = 1.5 {#prop-season}
 
-The time of the year in this world: 0 spring begins, 1 summer, 2 autumn, 3 winter, 4 spring again (1.5 = the middle of summer). The ground turns with it; an event can change it (Set Season)
+The time of the year in this world: 0 spring begins, 1 summer, 2 autumn, 3 winter, 4 spring again (1.5 = the middle of summer). The ground turns with it, and the plants whose shader reads world_season; an event can change it (Set Season)
 
 ### Color ground_tint = Color(1.0, 0.75, 0.45) {#prop-ground-tint}
 

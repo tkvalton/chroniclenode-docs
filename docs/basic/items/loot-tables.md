@@ -24,7 +24,7 @@ An entry has a **type**: **Item** (**Add Item**), **Currency** (**Add currency**
 
 | Field | What it does | Default |
 |---|---|---|
-| **Chance** | Once the entry is picked, the chance (0 to 1, like every chance) that it gives anything. A guaranteed entry with `0.5` gives half the time | `1` |
+| **Chance** | Once the entry is picked, the chance (in percent) that it gives anything. A guaranteed entry with `50 %` gives half the time | `100 %` |
 | **Chance style** | How the chance is rolled, a [random style](/basic/types-and-groups/random-styles): none = each roll on its own; *Pity timer*, *Streak breaker*, *True PRD* or a preset such as *Rare drop pity* so a rare drop never takes too long. Each looter keeps their own count. Under it, the real average chance | none |
 | **Quantity style** | How the quantity spreads between the least and the most: none = each number as likely; *Bell curve* = mostly the middle; *Dice* | none |
 | **Lowest / highest item level** | The levels of loot the entry drops at (`0` = no limit) ([Level bands](#level-bands)) | `0` |

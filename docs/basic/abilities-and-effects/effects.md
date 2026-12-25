@@ -64,7 +64,7 @@ An effect has a **time strategy**. It decides how long the effect exists and whe
 
 The editor only shows a field for the strategies that use it. **Duration** is not a way to make an effect permanent: a duration of `0` on a temporary effect still ends after 0.1 seconds. An effect that never ends, until something removes it, uses the **Persistent** strategy. An effect that happens once and is gone is **Immediate**.
 
-The first application counts as the first tick. A 10-second poison with a tick rate of 2 hits at once, then every 2 seconds.
+The first application counts as the first tick. A 10-second poison with a tick rate of 2 hits at once, then every 2 seconds, and the last time at its end: 6 times in all (6 seconds would be 4). An effect that is taken off early, used up or ended by a death gives no tick at its end.
 
 An effect ends when its duration runs out, or when something removes it: a dispel, the death of its owner, or the ability that applied it ending.
 

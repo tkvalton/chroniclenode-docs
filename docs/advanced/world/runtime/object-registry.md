@@ -37,6 +37,7 @@ ObjectRegistry - manages all NPCs, Interactables, Trigger areas, and special Enc
 | `Dictionary` | [active_interactions](#var-active-interactions) | `{}` |
 | `WorldScene` | [current_world_scene](#var-current-world-scene) |  |
 | `GameHost.SystemHub` | [system_hub](#var-system-hub) |  |
+| `Array[Dictionary]` | [missing_dropped_items](#var-missing-dropped-items) | `[]` |
 
 ## Methods
 
@@ -231,6 +232,10 @@ Track active interactions across all NPCs
 ### GameHost.SystemHub system_hub {#var-system-hub}
 
 *No description yet.*
+
+### Array[Dictionary] missing_dropped_items = [] {#var-missing-dropped-items}
+
+Saved entries of items on the ground whose record the project has not got now: they go into the next save as they were, and the item lies there again when the record is back
 
 ## Method descriptions
 

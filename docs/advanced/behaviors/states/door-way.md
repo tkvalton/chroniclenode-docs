@@ -31,13 +31,13 @@ The way through a door for everybody who follows a way of the navigation: villag
 | `bool` | [may_use](#method-may-use)( `who: Entity` ) |
 | `bool` | [holds_key](#method-holds-key)( `who: Entity` ) |
 | `bool` | [leads_through](#method-leads-through)( `who: Entity` ) |
-| `int` | [layer_of](#method-layer-of)( `key: int` ) *static* |
+| `int` | [layer_of](#method-layer-of)( `key: int, sizes: Array` ) *static* |
 
 ## Constants
 
-- `int` **FIRST_LOCKED_LAYER** = `24` - The links of locked doors are on the last eight layers of the navigation, by the number of the key: only the agents of those who hold such a key ask for them. (Two keys may share a layer, there are only so many: the holder of one then plans a way through the door of the other too, and is stopped there)
+- `int` **FIRST_LOCKED_LAYER** = `24` - The links of locked doors are on the last eight layers of the navigation, by the number of the key and by who fits through the opening: only the agents of those who hold such a key and fit ask for them. (Two locks may share a layer, there are only so many: who may use one then plans a way through the other too, and is stopped there)
 - `int` **LOCKED_LAYERS** = `8`
-- `StringName` **KEYS_META** = `&"door_keys"` - What an agent remembers: the keys it holds, of all locked doors
+- `StringName` **KEYS_META** = `&"door_keys"` - What an agent remembers: the locks it may use, of all locked doors ([key, sizes that fit]). Doors with the same key and the same sizes are one lock
 - `float` **LOOK_AHEAD** = `1.0` - How far ahead on its way somebody opens a door (meters), beyond the reach of the link
 - `float` **SWING** = `1.0` - The half depth of the place that has to be free before the door shuts (meters)
 - `float` **SHUT_AFTER** = `0.5` - How long nobody may need the door before it shuts (seconds)
@@ -89,7 +89,7 @@ May this one open the door? Not the player's own character (they press the key t
 
 Does the way somebody follows lead through the door, a few steps from here?
 
-### int layer_of( key: int ) {#method-layer-of}
+### int layer_of( key: int, sizes: Array ) {#method-layer-of}
 
-*No description yet.*
+The layer of the links of the doors with this key that these sizes fit through. (A door that is too narrow for some is on another one than a gate with the same key)
 

@@ -62,6 +62,8 @@ Look speed: the player's mouse sensitivity setting x look_sensitivity_scale (see
 | `void` | [handle_look](#method-handle-look)( `kind: LookBinding.Kind, delta_rad: Vector2` ) |
 | `void` | [handle_zoom](#method-handle-zoom)( `steps: int` ) |
 | `void` | [set_target](#method-set-target)( `new_target: Variant, use_pan: bool = true` ) |
+| `Dictionary` | [save_view](#method-save-view)() |
+| `void` | [load_view](#method-load-view)( `view: Dictionary` ) |
 | `void` | [cleanup](#method-cleanup)() |
 | `float` | [get_view_yaw](#method-get-view-yaw)() |
 | `String` | [get_type_display_name](#method-get-type-display-name)() |
@@ -189,6 +191,14 @@ Zooms by the steps of the mouse wheel (positive steps zoom in).
 ### void set_target( new_target: Variant, use_pan: bool = true ) {#method-set-target}
 
 Sets what the camera follows. With pan on, it glides there.
+
+### Dictionary save_view() {#method-save-view}
+
+The angles and the distance the player chose
+
+### void load_view( view: Dictionary ) {#method-load-view}
+
+Looks again as the save says *(from [CameraLogic](/advanced/game-settings/camera-and-controller/camera-logic))*
 
 ### void cleanup() {#method-cleanup}
 

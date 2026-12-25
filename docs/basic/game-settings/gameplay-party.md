@@ -9,7 +9,7 @@ The **Party Management** category of the [Gameplay Config](/basic/game-settings/
 | **Max party size** | How many characters are in the active party | `4` |
 | **Max reserve companions** | How many recruited companions can wait out of the world, besides the active party. `0` = no reserve: a recruit with a full party is turned down | `6` |
 | **Reserve experience enabled** | Companions in the reserve gain experience too | on |
-| **Reserve experience percentage** | The share of every experience grant the reserve gets (`0.5` = half) | `0.5` |
+| **Reserve experience percentage** | The share of every experience grant the reserve gets (`50 %` = half) | `50 %` |
 | **Party experience rule** | Who in the party gets the experience of a defeated NPC: **Everyone** (wherever they are), **Nearby** (the members within the range below of the NPC, and anyone who fought it), or **Fought** (only the members in the fight with it). Experience that is not for a kill (a zone found) goes to everyone; the reserve gets its share either way | Nearby |
 | **Party experience range** | *Nearby*: how far (in meters) from the defeated NPC a member still gets its experience | `60` |
 | **Allow character switching** | The player may take over any living party member. Off: the player only ever controls the first member, and the others are companions (when that member falls, control still passes to a living one) | on |

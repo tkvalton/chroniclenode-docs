@@ -17,6 +17,7 @@ Action to play a sound effect at a 3D position Uses SFXSelection for complete au
 
 | | |
 |---|---|
+| `String` | [get_display_name](#method-get-display-name)() |
 | `String` | [get_function_description](#method-get-function-description)() |
 | `Dictionary` | [save](#method-save)() |
 | `void` | [load_data](#method-load-data)( `data: Dictionary` ) |
@@ -33,6 +34,10 @@ The SFX to play (includes category, type, volume, pitch, and 3D settings)
 Position to play the sound at
 
 ## Method descriptions
+
+### String get_display_name() {#method-get-display-name}
+
+Return the display name of this Action *(from [EventAction](/advanced/events-and-quests/bases/event-action))*
 
 ### String get_function_description() {#method-get-function-description}
 

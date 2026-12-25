@@ -77,7 +77,7 @@ Which stat makes the cast faster: Cast Speed (spells), Attack Speed (the aim and
 
 ### float movement_speed_while_casting = 1.0 {#prop-movement-speed-while-casting}
 
-Movement speed while casting as a share of the normal speed (1 = unchanged, 0.4 = 40 %). Used when the caster is not immobile during the cast
+Movement speed while casting as a share of the normal speed (100 % = unchanged; 40 % is stored as 0.4). Used when the caster is not immobile during the cast
 
 *Draw and Release*
 

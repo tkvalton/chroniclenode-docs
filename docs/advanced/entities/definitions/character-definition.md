@@ -24,6 +24,7 @@ Character Definition - Unique template for creating player characters References
 |---|---|
 | `bool` | [has_class_definition](#method-has-class-definition)() |
 | `PlayerClassDefinition` | [get_class_definition](#method-get-class-definition)() |
+| `PlayerClassDefinition` | [get_class_for](#method-get-class-for)( `character: Variant = null` ) |
 | `void` | [set_class_definition](#method-set-class-definition)( `new_class: int` ) |
 | `String` | [get_class_name](#method-get-class-name)() |
 | `int` | [get_class_id](#method-get-class-id)() |
@@ -33,7 +34,7 @@ Character Definition - Unique template for creating player characters References
 | `void` | [set_character_name](#method-set-character-name)( `new_name: String` ) |
 | `CompressedTexture2D` | [get_character_icon](#method-get-character-icon)() |
 | `void` | [set_character_icon](#method-set-character-icon)( `new_icon: CompressedTexture2D` ) |
-| `String` | [get_effective_display_name](#method-get-effective-display-name)() |
+| `String` | [get_effective_display_name](#method-get-effective-display-name)( `character: Variant = null` ) |
 | `CompressedTexture2D` | [get_effective_icon](#method-get-effective-icon)() |
 | `int` | [get_effective_starting_level](#method-get-effective-starting-level)() |
 | `Dictionary` | [get_effective_starter_equipment](#method-get-effective-starter-equipment)() |
@@ -100,6 +101,10 @@ Check if has class definition
 
 Get class definition
 
+### PlayerClassDefinition get_class_for( character: Variant = null ) {#method-get-class-for}
+
+Which class a character made from this record has: its own (a loaded one has the class of its save, whatever the record names now), else the record's. Everything that asks for the class of somebody in the game asks here
+
 ### void set_class_definition( new_class: int ) {#method-set-class-definition}
 
 Set class definition
@@ -136,7 +141,7 @@ Get character icon
 
 Set character icon
 
-### String get_effective_display_name() {#method-get-effective-display-name}
+### String get_effective_display_name( character: Variant = null ) {#method-get-effective-display-name}
 
 Get effective display name (falls back to class if empty)
 

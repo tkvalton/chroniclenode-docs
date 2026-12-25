@@ -103,8 +103,8 @@ ChronicleNode ships four **Sound** presets, used by the rows of [Sound variation
 ## Example: a rare drop that never takes too long
 
 1. Open the loot table of the boss in **Items > Loot Tables** and open the line of the rare sword.
-2. Set **Chance** to `0.02` (2 %).
-3. In **Chance style** pick **Pity timer**, with **Step** `0.01` and **Guarantee after** `60`.
+2. Set **Chance** to `2 %`.
+3. In **Chance style** pick **Pity timer**, with **Step** `1 %` and **Guarantee after** `60`.
 4. The field shows the real average chance (about 8.8 %) and that no player misses more than 60 times in a row. Each player who loots the boss keeps their own count.
 
 ## Write your own style

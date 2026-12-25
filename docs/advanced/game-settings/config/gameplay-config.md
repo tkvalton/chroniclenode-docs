@@ -1801,7 +1801,7 @@ What happens to the equipment a player who dies wears: kept, taken off and dropp
 
 ### float death_item_loss_chance = 1.0 {#prop-death-item-loss-chance}
 
-What share of the stacks in the bag, and of the pieces of equipment, is lost on death (1 = all of them)
+What share of the stacks in the bag, and of the pieces of equipment, is lost on death (100 % = all of them)
 
 ### ChanceStyle death_item_loss_chance_style {#prop-death-item-loss-chance-style}
 
@@ -1809,7 +1809,7 @@ How the death item loss chance is rolled for each stack and piece: none = each o
 
 ### float death_durability_loss = 0.0 {#prop-death-durability-loss}
 
-The share of its maximum durability that every worn piece loses when the player dies (0 = none, 0.25 = a quarter). Needs durability on
+The share of its maximum durability that every worn piece loses when the player dies (0 = none, 25 % = a quarter). Needs durability on
 
 *Threat*
 

@@ -43,7 +43,7 @@ The effects (Effect ids) put on the target whenever a hit of this damage type la
 
 ### float apply_chance = 1.0 {#prop-apply-chance}
 
-The chance (0 to 1: 0.25 = 25 %) that the effects are applied when a hit lands. 1 = always
+The chance (25 % is stored as 0.25) that the effects are applied when a hit lands. 100 % = always
 
 ### ChanceStyle apply_chance_style {#prop-apply-chance-style}
 

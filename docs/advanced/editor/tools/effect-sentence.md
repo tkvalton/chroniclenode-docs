@@ -13,7 +13,6 @@ What the number of an effect does, in one sentence: "Decrease Armor by 0.5% for 
 | `String` | [of](#method-of)( `effect: Effect` ) *static* |
 | `bool` | [has_number](#method-has-number)( `effect: Effect` ) *static* |
 | `int` | [times](#method-times)( `effect: Effect` ) *static* |
-| `bool` | [last_is_unsure](#method-last-is-unsure)( `effect: Effect` ) *static* |
 
 ## Method descriptions
 
@@ -27,9 +26,5 @@ Effects whose text says what their number does
 
 ### int times( effect: Effect ) {#method-times}
 
-How often at most an effect that ticks is applied until it ends: at its start and at every tick. 0 when it does not tick or has no end
-
-### bool last_is_unsure( effect: Effect ) {#method-last-is-unsure}
-
-Does the last tick fall on the moment the effect ends? Then it comes or it does not: the game runs the two timers in either order
+How often an effect that ticks is applied until it ends: at its start and at every tick. 0 when it does not tick or has no end
 

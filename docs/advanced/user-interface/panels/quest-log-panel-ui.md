@@ -72,7 +72,7 @@ Adds the button of a quest to a list (or gives the one it has).
 
 ### void update_quest_details( quest: Quest ) {#method-update-quest-details}
 
-Shows the name, the text and the objectives of a quest.
+Shows the name, the text and the objectives of a quest. In a closed window it waits until the window is opened
 
 ### void clear_quest_details() {#method-clear-quest-details}
 

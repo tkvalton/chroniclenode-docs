@@ -18,6 +18,7 @@ Active Effects Display UI - Shows all active effects on the current player Gets 
 | | |
 |---|---|
 | `void` | [initialize_display](#method-initialize-display)( `current_player: Player` ) |
+| `void` | [stop](#method-stop)() |
 | `void` | [populate_effects_display](#method-populate-effects-display)( `effects_component: EffectsComponent` ) |
 | `void` | [clear_effect_components](#method-clear-effect-components)() |
 | `void` | [clear_effects_display](#method-clear-effects-display)() |
@@ -53,6 +54,10 @@ effect_instance -&gt; UI component
 ### void initialize_display( current_player: Player ) {#method-initialize-display}
 
 Initialize the effects display with current player data
+
+### void stop() {#method-stop}
+
+The window was closed: no rows for effects that come and go until initialize_display is called again
 
 ### void populate_effects_display( effects_component: EffectsComponent ) {#method-populate-effects-display}
 

@@ -6,6 +6,8 @@ An **interactable** is an object of the world that the player can use or hurt: a
 
 An interactable has **one interaction**: the thing that happens when it is used. The model, the lock, the targeting and the stats are the same for every kind.
 
+The editor warns at the top of the page when an interaction lacks what it cannot work without: a trap without a detection shape or an effect, a ladder whose model lacks its nodes, a vendor, crafting station, trainer, conversation, quest giver or panel with nothing chosen, or an object to speak with that has nothing to say.
+
 ## Template
 
 An interactable can **follow a [template](/basic/entities/templates)** for its stats, pools, immunities and growth: all the *Wooden Crate*s share one template. The **Template** section at the top of the editor chooses it and lists what this object changed on top of it. A template hides the model, sounds, effects, interactions and loot.
@@ -71,7 +73,7 @@ By default an object is scenery. These switches make it a thing that can be atta
 | **Targetable directly** | Single-target [abilities](/basic/abilities-and-effects/abilities) can pick it: a spell on a barrel, a heal on a destructible wall | off |
 | **Targetable by AoE** | Area abilities hit it: a fireball breaks the crates | off |
 | **Object has stats** | Turns on automatically when either switch above is on. The object gets a **stats data** (the same section as a [class](/basic/entities/player-classes#stats)): a health pool, defenses, [immunities](/basic/abilities-and-effects/immunities) | off |
-| **Damage threshold** | The share of health under which the object counts as **damaged** (`0.7` = below 70 % health). It plays the *damaged* sound once, and a door reads it: *Can open when damaged* off keeps a damaged door shut | `0.7` |
+| **Damage threshold** | The share of health under which the object counts as **damaged** (`70 %` = below 70 % health). It plays the *damaged* sound once, and a door reads it: *Can open when damaged* off keeps a damaged door shut | `70 %` |
 
 When the master pool of an object empties, it is **destroyed**: it plays its `destroyed` animation (if the scene has one), its destroyed sound and its destruction VFX, stops being a target, and refuses to be used.
 

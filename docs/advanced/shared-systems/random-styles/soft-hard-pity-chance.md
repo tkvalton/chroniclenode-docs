@@ -33,7 +33,7 @@ The roll (counted since the last success) from which the chance starts to grow
 
 ### float step = 0.06 {#prop-step}
 
-How much the chance grows each roll from the soft start on, 0 to 1
+How much the chance grows each roll from the soft start on (6 percentage points are stored as 0.06)
 
 ### int hard_cap = 90 {#prop-hard-cap}
 

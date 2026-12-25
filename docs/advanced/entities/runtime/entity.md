@@ -334,7 +334,7 @@ Entity is the base class for all characters and creatures in the game world. It 
 | `void` | [finish_waiting_death](#method-finish-waiting-death)() |
 | `void` | [show_death](#method-show-death)() |
 | `void` | [show_life](#method-show-life)() |
-| `void` | [resurrect](#method-resurrect)() |
+| `void` | [resurrect](#method-resurrect)( `health_to_come: float = 0.0` ) |
 | `void` | [set_pointer_over](#method-set-pointer-over)( `over: bool` ) |
 | `void` | [set_current_target_hover](#method-set-current-target-hover)() |
 | `void` | [set_current_target_on](#method-set-current-target-on)() |
@@ -1936,9 +1936,9 @@ Shows the death of an entity that is only shown here: it falls, its effects and 
 
 Shows an entity that is only shown here alive again (a revive, a respawn). Its health and its effects come on their own
 
-### void resurrect() {#method-resurrect}
+### void resurrect( health_to_come: float = 0.0 ) {#method-resurrect}
 
-Brings the dead entity back to life (at full health) and restores its state.
+Brings the dead entity back to life (at full health) and restores its state. `health_to_come`: the health whoever brings it back gives it right after this. A passive that looks at the health when it comes back sees that, not none (nobody is told of it: the health itself comes from the one who gives it)
 
 ### void set_pointer_over( over: bool ) {#method-set-pointer-over}
 

@@ -22,6 +22,7 @@ Action to instantly destroy a destructible object
 
 | | |
 |---|---|
+| `String` | [get_display_name](#method-get-display-name)() |
 | `String` | [get_function_description](#method-get-function-description)() |
 | `InteractableObject` | [find_target_destructible](#method-find-target-destructible)() |
 | `Dictionary` | [save](#method-save)() |
@@ -40,6 +41,10 @@ ID of the destructible object to destroy
 Reference to the target destructible
 
 ## Method descriptions
+
+### String get_display_name() {#method-get-display-name}
+
+Return the display name of this Action *(from [EventAction](/advanced/events-and-quests/bases/event-action))*
 
 ### String get_function_description() {#method-get-function-description}
 

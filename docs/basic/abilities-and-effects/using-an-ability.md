@@ -54,7 +54,7 @@ The ability takes a cast time. The effects apply when the cast finishes.
 |---|---|---|
 | **Cast Duration** | Seconds of casting before the effects apply | `2` |
 | **Immobile During Cast** | The caster cannot move while casting | on |
-| **Movement Speed While Casting** | When the caster *can* move: their speed as a share of normal (`1` is unchanged, `0.4` is 40 %) | `1` |
+| **Movement Speed While Casting** | When the caster *can* move: their speed as a share of normal (`100 %` is unchanged, `40 %` is slower) | `100 %` |
 | **Interruptable Cast** | Damage and interrupt effects can stop the cast | on |
 | **Interrupt Shield Level** | How many interrupt attempts are blocked before the cast can be interrupted | `0` |
 | **Immune To Silence** | The ability can be cast while the caster is silenced | off |
@@ -77,6 +77,8 @@ For a bow or a charged shot, the cast can end with the shot held at full draw un
 
 The ability keeps going for its **Channel Duration**, and its effects apply during that time, until it ends or is interrupted.
 
+A **Tick Channel** of 3 seconds with a tick rate of 1 ticks **3 times**: after 1, 2 and 3 seconds, the last one at its end. None comes at the start, and none after the channel is broken off. Haste makes a channel shorter, so it gives fewer ticks. The cost is paid once, at the start.
+
 | Field | What it does | Default |
 |---|---|---|
 | **Channel Duration** | Seconds the channel lasts | `2` |
@@ -84,7 +86,7 @@ The ability keeps going for its **Channel Duration**, and its effects apply duri
 | **Channel Tick Rate** | Seconds between ticks (Tick Channel only) | `1` |
 | **Cooldown Starts** | The cooldown starts **At Start** of the channel or **At End** of it. The ability cannot be used again during the channel either way | At Start |
 | **Immobile During Cast** | The caster cannot move while channelling | on |
-| **Movement Speed While Casting** | When the caster can move: their speed as a share of normal | `1` |
+| **Movement Speed While Casting** | When the caster can move: their speed as a share of normal | `100 %` |
 | **Interruptable Cast** | Damage and interrupt effects can stop the channel | on |
 | **Interrupt Shield Level** | How many interrupt attempts are blocked first | `0` |
 | **Immune To Silence** | The ability can be channelled while silenced | off |

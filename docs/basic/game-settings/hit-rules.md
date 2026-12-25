@@ -65,14 +65,14 @@ Every field has a tooltip in the editor. These are the fields of **Hit Rules**:
 |---|---|---|
 | **Use hit system** | The master switch. Off: no attack ever misses, whatever the abilities and stats say, except abilities whose *Hit rule* is *Can miss*. On: every ability rolls to hit, except those that *Always hit* | off |
 | **Melee range** | An ability whose **Attack style** is *Automatic* counts as melee when its range is at most this many meters, and as ranged beyond. An ability with no range limit counts as melee | `5` |
-| **Base melee hit chance** | The chance to hit (0 to 1, like every chance) of a melee attack before stats, the level gap and the limits. `0.95` is a flat 5 % chance to miss | `0.95` |
-| **Base ranged hit chance** | The same for ranged attacks. Give ranged attacks a different base if you want ranged and melee to feel different | `0.95` |
-| **Minimum hit chance** | The chance never goes below this, so a target is never untouchable. `0` means an enemy can be impossible to hit | `0.05` |
-| **Maximum hit chance** | The chance never goes above this. `0.95` means even the best attacker misses one time in twenty. `1` means no limit | `1` |
+| **Base melee hit chance** | The chance to hit (in percent) of a melee attack before stats, the level gap and the limits. `95 %` is a flat 5 % chance to miss | `95 %` |
+| **Base ranged hit chance** | The same for ranged attacks. Give ranged attacks a different base if you want ranged and melee to feel different | `95 %` |
+| **Minimum hit chance** | The chance never goes below this, so a target is never untouchable. `0 %` means an enemy can be impossible to hit | `5 %` |
+| **Maximum hit chance** | The chance never goes above this. `95 %` means even the best attacker misses one time in twenty. `100 %` means no limit | `100 %` |
 | **Hit chance style** | How the hit roll is made, a [chance style](/basic/types-and-groups/random-styles): none = each roll on its own; a *Pity timer* or *True PRD* = fewer long runs of misses. Each attacker keeps its own | none |
 | **Level gap mode** | How the levels of attacker and target change the chance: [not at all, points per level, a table, or a formula](#level-gap). Its own fields appear under it | None |
 | **Glancing hits enabled** | A failed roll can still land, weaker. See [Glancing hits](#glancing-hits) | off |
-| **Glancing chance** | The share of the failed rolls that become glancing hits instead of misses, 0 to 1 | `0.3` |
+| **Glancing chance** | The share of the failed rolls that become glancing hits instead of misses | `30 %` |
 | **Glancing chance style** | How the glancing roll is made, a [chance style](/basic/types-and-groups/random-styles): none = each roll on its own. Each attacker keeps its own | none |
 | **Glancing reduction** | How much weaker a glancing hit is: the percent taken off its damage and healing | `40` |
 | **Glancing other effects apply** | Do the statuses, buffs and debuffs of a glancing hit still apply? Off: only damage and healing happen | on |
@@ -98,21 +98,21 @@ The level gap is **a decision of your game**, so the toolkit does not force one.
 | Mode | What it does | Its fields |
 |---|---|---|
 | **None** | The levels never matter | none |
-| **Points per level** | Every level the target is above the attacker takes some chance off (0 to 1: `0.02` is 2 points). Optionally, every level it is below adds some back | **Penalty per level**, **Bonus per level**, **Limit** (the most the gap can change the chance, up or down; `0` = no limit) |
-| **Table** | You write the number for each gap yourself | A list of rows: *a gap of N levels or more changes the chance by X* (0 to 1: `-0.05` is 5 points less) |
+| **Points per level** | Every level the target is above the attacker takes some chance off (`2 %` is 2 points). Optionally, every level it is below adds some back | **Penalty per level**, **Bonus per level**, **Limit** (the most the gap can change the chance, up or down; `0` = no limit) |
+| **Table** | You write the number for each gap yourself | A list of rows: *a gap of N levels or more changes the chance by X* (`-5 %` is 5 points less) |
 | **Formula** | Your own calculation. The formula gets the gap and returns the change | A [formula](/basic/shared-systems/formulas) |
 
-**Points per level**, with a penalty of `0.02`, a bonus of `0` and no limit, against a base chance of `0.95`:
+**Points per level**, with a penalty of `2 %`, a bonus of `0` and no limit, against a base chance of `95 %`:
 
 | Target level against yours | Gap | Change | Chance to hit |
 |---|---|---|---|
-| Equal | `0` | `0` | 95 % |
-| 3 levels above | `+3` | `-0.06` | 89 % |
-| 5 levels above | `+5` | `-0.1` | 85 % |
-| 10 levels above | `+10` | `-0.2` | 75 % |
-| 5 levels below | `-5` | `0` | 95 % |
+| Equal | `0` | `0 %` | 95 % |
+| 3 levels above | `+3` | `-6 %` | 89 % |
+| 5 levels above | `+5` | `-10 %` | 85 % |
+| 10 levels above | `+10` | `-20 %` | 75 % |
+| 5 levels below | `-5` | `0 %` | 95 % |
 
-With a **Bonus per level** of `0.01` the last row becomes `+0.05` (100 %), and a **Limit** of `0.06` stops the table at `-0.06` and `+0.06`.
+With a **Bonus per level** of `1 %` the last row becomes `+5 %` (a chance of 100 %), and a **Limit** of `6 %` stops the table at `-6 %` and `+6 %`.
 
 **Table.** A gap uses the row with the **largest gap that is not above it**. A gap below every row changes nothing. A table like the one World of Warcraft used to have looks like this:
 
@@ -201,13 +201,13 @@ The same hit rule is what ends the old question "should the hit chance be a calc
 | You want | Settings |
 |---|---|
 | **No misses at all** | **Use hit system** off, and no ability with *Can miss* |
-| **A flat 5 % miss chance for everyone** | **Use hit system** on, base chances `0.95`, **Minimum** `0.05`, no stats |
+| **A flat 5 % miss chance for everyone** | **Use hit system** on, base chances `95 %`, **Minimum** `5 %`, no stats |
 | **Spells that never miss, weapons that can** | **Use hit system** on, and **Hit rule** *Always hits* on the spells |
 | **Only a sniper shot can miss** | **Use hit system** off, **Hit rule** *Can miss* on that ability, base ranged chance as you like |
 | **Bows miss more than swords** | **Base melee** `0.95`, **Base ranged** `0.85` |
 | **Higher level enemies are harder to hit, old-school** | **Level gap mode** *Table* or *Points per level* with a penalty |
 | **Gear and skills raise your chance to hit** | Build an **Accuracy** [stat](/basic/entity-stats/stat-recipes#hit-chance). A [proficiency](/basic/entity-stats/proficiencies) can carry one |
-| **Enemies you can never be sure to hit** | **Maximum hit chance** `0.95` |
+| **Enemies you can never be sure to hit** | **Maximum hit chance** `95 %` |
 | **A target nobody can hit** | **Minimum** `0` and an Evasion above the base chance |
 | **Misses that sting less** | **Glancing hits** on |
 

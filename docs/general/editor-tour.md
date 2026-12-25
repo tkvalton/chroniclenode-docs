@@ -57,7 +57,7 @@ Some things you will see again and again:
 
 - **Validate** (conversations, factions, skill trees, worlds, character creation, animation packs, audio files) opens a window **Validate: (name)** with what there is to look at. When there is nothing, a quiet line at the lower edge says *(name) is fine: nothing found.*
 - **Errors** open one window, with a line for each; they also stay in the Output.
-- **The top of an editor page warns** about what will not work in the game: a vendor without a Preferred Currency or with nothing to sell or buy, a quest without an objective, a consumable without an effect, stacks that change nothing, a percentage of a stat that is 0, an effect to consume that nothing puts on, an ability with nothing in it.
+- **The top of an editor page warns** about what will not work in the game: a vendor without a Preferred Currency or with nothing to sell or buy, a quest without an objective, a consumable without an effect, stacks that change nothing, a percentage of a stat that is 0, an effect to consume that nothing puts on, an ability with nothing in it, an interactable that lacks what its interaction needs.
 
 ## Choosing from a list: the tag picker
 

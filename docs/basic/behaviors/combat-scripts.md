@@ -52,14 +52,14 @@ The logic is a small AI. Each kind suits one style of fight.
 | **Priority** | A caster that should use a special ability when something is true | A list of [actions](#combat-actions). Each has a **priority** and **conditions**; the highest-priority action whose conditions hold and that is ready is used. Fields: the **Actions** list, **Min/Max first delay** (`5` to `7` s), **Rest after action** (`0.5` s) |
 | **Timeline** | A scripted boss | The actions run at set times: *0 s fireball, 10 s summon adds, 20 s run to the center*. Fields: **Timeline actions**, **Action times** (one for each action), **Loop timeline** (on), **Retry for** (`5` s: an action that cannot go off yet, the target out of range or the boss busy, is tried again while the timeline waits for it, and given up after this time; `0` skips it at once). Every fight starts the timeline from the beginning |
 | **Tactical** | An action-RPG enemy that moves around | It manages its distance and picks actions by range. See below |
-| **Companion** | A party member the AI controls | Every 0.6 s it uses the first ready active ability that fits: an enemy ability on the target, an ally ability on the most hurt member below 70 % health. Fields: **Decision interval** (`0.6`), **Heal threshold** (`0.7`). Used by companions by default |
+| **Companion** | A party member the AI controls | Every 0.6 s it uses the first ready active ability that fits: an enemy ability on the target, an ally ability on the most hurt member below 70 % health. Fields: **Decision interval** (`0.6`), **Heal threshold** (`70 %`). Used by companions by default |
 
 ### Tactical logic
 
 | Field | What it does | Default |
 |---|---|---|
 | **Preferred range**, **Min range**, **Max range** | The distance it likes to keep. Closer than the minimum it backs off, farther than the maximum it closes in | `6`, `3`, `10` |
-| **Circle probability** | The chance to circle the target when it is at a good range | `0.3` |
+| **Circle probability** | The chance to circle the target when it is at a good range | `30 %` |
 | **Reposition cooldown** | Seconds between thinking about moving | `3` |
 | **Retreat after combo**, **Retreat distance** | Back away after a combo | on, `8` |
 | **Melee actions**, **Ranged actions**, **Repositioning actions** | Actions used within the preferred range, beyond it, and to move (retreat, strafe, keep distance) |  |

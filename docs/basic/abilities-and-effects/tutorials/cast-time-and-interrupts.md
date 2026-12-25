@@ -46,7 +46,7 @@ When the *user* cancels (or the target is lost), the cost is **given back**. Whe
 A caster who is rooted to the spot is easy to hit. You can let them move more slowly instead.
 
 10. Back in **Frost Bolt**, under **How it is used**, switch **Immobile During Cast** **off**.
-11. Set **Movement Speed While Casting** to `0.5`. The caster now walks at half speed while casting.
+11. Set **Movement Speed While Casting** to `50 %`. The caster now walks at half speed while casting.
 12. Try it: you can walk during the cast, at half speed.
 
 ## Part 5: a cast that is hard to interrupt

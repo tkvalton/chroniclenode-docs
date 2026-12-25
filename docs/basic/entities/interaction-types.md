@@ -132,6 +132,10 @@ A teleporter between two places, like a staircase, a tunnel or a portal. Both en
 | **Lifetime** (*enabled*, *duration*, *cancel persistent effects*) | The trap expires after a time and ends the lasting effects it applied | off |
 | **Trigger sound** | | |
 
+::: warning A trap set off by walking
+Make the **Detection shape** larger than the solid body of the object itself. A shape inside the body is never reached, so nobody sets the trap off by walking.
+:::
+
 ### Readable
 
 | Field | What it does |

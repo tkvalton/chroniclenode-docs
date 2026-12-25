@@ -56,6 +56,11 @@ Tooltip signals - route from nameplates to UIManager
 
 Asks the interface to hide the tooltip (force hides it at once).
 
+## Constants
+
+- `float` **VIEW_INTERVAL** = `0.2` - How often the view of a shown nameplate is looked at (seconds). A change is taken when the next look says it too, so a nameplate is this long behind at most twice
+- `float` **VIEW_FADE_TIME** = `0.15` - How long a nameplate takes to fade out or in
+
 ## Variable descriptions
 
 ### Dictionary nameplates =  {#var-nameplates}

@@ -11,12 +11,13 @@ SaveLoadUtil - Manages saving and loading game state Coordinates with SystemHub 
 | | | |
 |---|---|---|
 | `SaveStorage` | [storage](#var-storage) | `SaveStorage.new()` |
-| `Dictionary` | [refused_saves](#var-refused-saves) | `{}` |
 
 ## Methods
 
 | | |
 |---|---|
+| `Array` | [refused_saves](#method-refused-saves)() *static* |
+| `void` | [set_refused](#method-set-refused)( `save_file_name: String, refused: bool` ) *static* |
 | `bool` | [save_game](#method-save-game)( `system_hub: GameHost.SystemHub, save_file_name: String` ) *static* |
 | `Image` | [take_picture](#method-take-picture)( `width: int = 320` ) *static* |
 | `Image` | [picture_of](#method-picture-of)( `image: Image, width: int = 320` ) *static* |
@@ -42,6 +43,7 @@ SaveLoadUtil - Manages saving and loading game state Coordinates with SystemHub 
 | `String` | [character_id_of](#method-character-id-of)( `system_hub: GameHost.SystemHub` ) *static* |
 | `Array[String]` | [autosaves_of](#method-autosaves-of)( `character_id: String` ) *static* |
 | `String` | [quick_save_name](#method-quick-save-name)( `character_id: String` ) *static* |
+| `String` | [newest_quick_save](#method-newest-quick-save)( `character_id: String` ) *static* |
 | `String` | [new_autosave_name](#method-new-autosave-name)( `character_id: String, msec: int = 0` ) *static* |
 | `Dictionary` | [read_header](#method-read-header)( `save_file_name: String` ) *static* |
 | `Array[String]` | [own_saves_of](#method-own-saves-of)( `character_id: String` ) *static* |
@@ -77,6 +79,7 @@ SaveLoadUtil - Manages saving and loading game state Coordinates with SystemHub 
 - `String` **NAME_SIGNS** = `"A name cannot have these signs: / \\ : * ? \" < > |" # Localization.t("A nam...`
 - `String` **NAME_KEPT** = `"This name cannot be used." # Localization.t("This name cannot be used.")`
 - `int` **MAX_NAME_LENGTH** = `60` - The longest name a save can have
+- `String` **REFUSED_KEY** = `"chroniclenode_refused_saves"` - The key of the refused saves in the account data (SaveStorage.load_account): so they are known after a restart too
 
 ## Variable descriptions
 
@@ -84,11 +87,15 @@ SaveLoadUtil - Manages saving and loading game state Coordinates with SystemHub 
 
 Where the saves are kept: local files by default. A team that keeps them elsewhere sets its own class here once at start (see SaveStorage)
 
-### Dictionary refused_saves =  {#var-refused-saves}
-
-The saves a load has refused since the program started (name -&gt; true): the game does not delete or write over one by itself. The rotation of the autosaves passes over it and the quick save takes the next free name. A save written under the name, or a load of it that works, takes it off
-
 ## Method descriptions
+
+### Array refused_saves() {#method-refused-saves}
+
+The names of the saves a load has refused: the game does not delete or write over one by itself. The rotation of the autosaves passes over it, the quick save takes the next free name and the quick load the newest that is not refused. A save written under the name, a load of it that works, or deleting it takes it off
+
+### void set_refused( save_file_name: String, refused: bool ) {#method-set-refused}
+
+Notes that a load refused this save, or takes the note off
 
 ### bool save_game( system_hub: GameHost.SystemHub, save_file_name: String ) {#method-save-game}
 
@@ -189,6 +196,10 @@ The autosaves of a character, oldest first (their names end in the time they wer
 ### String quick_save_name( character_id: String ) {#method-quick-save-name}
 
 The name of the quick save of a character: quicksave_&lt;id&gt;, or quicksave_&lt;id&gt;_2 (and so on) while that one was refused by a load
+
+### String newest_quick_save( character_id: String ) {#method-newest-quick-save}
+
+The quick save of a character that a quick load takes: the newest that no load has refused. When all were refused the first one, which is asked again and says why. "" when there is none
 
 ### String new_autosave_name( character_id: String, msec: int = 0 ) {#method-new-autosave-name}
 
