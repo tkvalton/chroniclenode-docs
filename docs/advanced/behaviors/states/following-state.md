@@ -38,7 +38,7 @@ Key features:
 - `float` **COMPANION_TELEPORT_DISTANCE** = `40.0` - A companion this far from its leader (a loading, a teleport, a fall) is put next to it
 - `float` **RUN_FROM** = `4.0` - A companion starts to run this far behind its distance, and walks again when it is this near it
 - `float` **RUN_UNTIL** = `1.0`
-- `float` **LEFT_BEHIND_SECONDS** = `4.0` - A leader who rode a platform or a lift: a companion that comes no nearer for this long (seconds) is put next to them (no way leads over a lift)
+- `float` **LEFT_BEHIND_SECONDS** = `4.0` - A leader who rode a platform or a lift: a companion that comes no nearer for this long (seconds) is put next to them. Not while it waits for a platform itself or rides one (PlatformWay): that ends by itself after a time
 
 ## Variable descriptions
 

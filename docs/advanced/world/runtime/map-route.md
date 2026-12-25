@@ -27,7 +27,8 @@ A route to the followed target (World map M4): the points of a walkable path on 
 | | |
 |---|---|
 | `MapRoute` | [compute](#method-compute)( `map: RID, from: Vector3, to: Vector3, straight_when_none: bool = true, reach: float = 3.0` ) *static* |
-| `PackedVector3Array` | [whole_path](#method-whole-path)( `map: RID, from: Vector3, to: Vector3` ) *static* |
+| `MapRoute` | [along](#method-along)( `path: PackedVector3Array, from: Vector3, to: Vector3, straight_when_none: bool = true, reach: float = 3.0` ) *static* |
+| `PackedVector3Array` | [whole_path](#method-whole-path)( `map: RID, from: Vector3, to: Vector3, layers: int = WayLinks.USUAL` ) *static* |
 | `bool` | [has_navigation](#method-has-navigation)( `map: RID` ) *static* |
 | `RID` | [navigation_map_of](#method-navigation-map-of)( `node: Node3D` ) *static* |
 | `float` | [length_of](#method-length-of)( `line: PackedVector3Array` ) *static* |
@@ -73,9 +74,13 @@ Where the walkable part ends (the index of the first point of the straight last 
 
 Works out a route on a navigation map from one place to another. `straight_when_none`: a straight line when no path is found (else Kind.NONE). `reach`: how near the end of a path has to come to the target (meters on the ground) to be a whole path
 
-### PackedVector3Array whole_path( map: RID, from: Vector3, to: Vector3 ) {#method-whole-path}
+### MapRoute along( path: PackedVector3Array, from: Vector3, to: Vector3, straight_when_none: bool = true, reach: float = 3.0 ) {#method-along}
 
-The way from one place to another, however far: NavigationServer3D.map_get_path gives up after 4096 polygons (some 200 m in hills) and ends on the way. For single questions, not for every frame: it looks at all the ground there is when there is no way
+The route along a path that was found (empty = none)
+
+### PackedVector3Array whole_path( map: RID, from: Vector3, to: Vector3, layers: int = WayLinks.USUAL ) {#method-whole-path}
+
+The way from one place to another, however far: NavigationServer3D.map_get_path gives up after 4096 polygons (some 200 m in hills) and ends on the way. For single questions, not for every frame: it looks at all the ground there is when there is no way. `layers`: those of the agent it is for (its size, its keys: WayLinks); else those of a person
 
 ### bool has_navigation( map: RID ) {#method-has-navigation}
 

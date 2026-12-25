@@ -35,9 +35,18 @@ In **Worlds > Ground weather** (seconds of play):
 | **Dries in** | Seconds it takes to dry when the rain stops | 240 |
 | **Snow covers in** | Seconds the snow takes to cover the ground | 120 |
 | **Snow melts in** | Seconds the snow takes to melt | 300 |
-| **Season tint** and **Tint strength** | A color the ground of this world is multiplied by (autumn orange, a withered gray) and how much of it shows. This is the **season** of the world: 0 = the ground as painted | none |
+| **Season** | The time of the year in this world: `0` spring begins, `1` summer, `2` autumn, `3` winter, `4` spring again. An event can change it | Summer (`1.5`) |
+| **Ground tint** and **Tint strength** | A color of your own for the ground of this world, in place of the one of the season. It takes that place when the strength is above `0` | strength `0` |
 
 A world the party arrives in starts with the ground where its weather is taking it (it has been raining for a while); the weather itself is not saved, so after loading a game the ground is again at what the weather of the world asks.
+
+### The season
+
+The **ground follows the season**: in summer it is as painted, and in the other seasons it is tinted, most in autumn and winter. A **Ground tint** of your own, with a **Tint strength** above `0`, takes the place of the tint of the season. Snow is not part of the season: it comes with the weather.
+
+The season changes the ground only. The plants of the toolkit do **not** change with it. A shader of your own can follow it by reading the global `world_season` ([Shader globals](/basic/world/shader-globals)).
+
+The event action **Set Season** changes it: **Season** (`2.5`, the middle of autumn, unless set) and **Fade Seconds** (`0` = at once). Over some seconds the year only goes forward, so a change from autumn to spring passes through winter. A tint that an event gave the ground stays. What an event changed is saved with the game.
 
 ### Zones that shelter
 
@@ -47,7 +56,8 @@ A [zone](/basic/world/zones) has **Rain reaches** and **Snow reaches** (0 to 2):
 
 | What | Kind | What it does |
 |---|---|---|
-| **Set Ground Weather** | action | *Set* puts the ground at a wetness and a snow level now or over some seconds, and it then follows the weather again. *Hold* keeps it there until a *Release* (a quest turns the valley to winter and keeps it so). *Release* lets the weather decide again. It can also change the **tint** (a season turns) |
+| **Set Ground Weather** | action | *Set* puts the ground at a wetness and a snow level now or over some seconds, and it then follows the weather again. *Hold* keeps it there until a *Release* (a quest turns the valley to winter and keeps it so). *Release* lets the weather decide again. It can also change the **tint** of the ground |
+| **Set Season** | action | Changes [the season](#the-season) of the world, at once or over some seconds |
 | **Ground Weather** | condition | How wet the ground is or how much snow lies on it, compared with a number: "the snow is at least half" |
 
 A script can do the same: `WeatherSystem.ground` (a `TerrainWeatherDriver`) has `set_levels`, `hold_levels` and `release_levels`, and `TerrainWeather.set_tint(color, strength)`.
@@ -77,7 +87,7 @@ A script can put one anywhere: `weather_system.marks.add_mark(kind, position, no
 
 ## Not built
 
-- **Permanent change**: a burned forest, a plague, winter replacing summer in one place by a quest (alternate layer data of a tile, kept as a difference in the save). The **season tint** and *Hold* are the cheap version of this: they change how the whole ground looks, not what lies where.
+- **Permanent change**: a burned forest, a plague, winter replacing summer in one place by a quest (alternate layer data of a tile, kept as a difference in the save). The **season**, a ground tint and *Hold* are the cheap version of this: they change how the whole ground looks, not what lies where.
 - **Local weather** other than by zone: one ground for the whole terrain, whatever is far away.
 
 ## See also

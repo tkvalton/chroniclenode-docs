@@ -20,7 +20,7 @@ Everything the party meets in a world is placed in the scene and stored as a **u
 | [Zones](/basic/world/zones) | Named places of the map with sub-zones: a banner when the party enters, events, quest objectives and [text tokens](/basic/shared-systems/text-tokens); painted on the terrain, or placed as volumes |
 | [Shelters](/basic/world/shelter) | A cabin, a cave or a tent keeps the weather off the screen and its effects off the party, and sounds like a roof in the rain |
 | [Sound layers](/basic/world/sound-layers) | The zone, the weather, a shelter and an event each play music and ambient sound over the album of the world |
-| [Ground weather](/basic/world/ground-weather) | The ground gets wet and snowy with the weather, takes time to dry, can be sheltered by a zone, and can be tinted as a season |
+| [Ground weather](/basic/world/ground-weather) | The ground gets wet and snowy with the weather, takes time to dry, can be sheltered by a zone, and follows the season |
 | [Terrain streaming](/basic/world/terrain-streaming) | A world of many kilometers: only the tiles round the party are in memory |
 | [Other terrain plugins](/basic/world/terrain-plugins) | Terrain3D, HTerrain, TerraBrush or a voxel terrain: what the toolkit reads from each, and what needs the terrain of the toolkit |
 | [Terrain](/basic/world/terrain) | The ground: make the terrain of a map, add tiles, save, and check it. With [Sculpting](/basic/world/terrain-sculpting) and [Painting](/basic/world/terrain-painting) for the brushes, and [Terrain Textures](/basic/assets/terrain-textures) for the library |

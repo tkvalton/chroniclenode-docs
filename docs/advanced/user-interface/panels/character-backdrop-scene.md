@@ -17,7 +17,13 @@ This class represents the 3D scene setup for displaying character previews in th
 
 | | |
 |---|---|
+| `Camera3D` | [show_player](#method-show-player)( `player: Player` ) |
 | `Array[Camera3D]` | [setup_character_backdrops](#method-setup-character-backdrops)( `system_hub: GameHost.SystemHub` ) |
+
+## Constants
+
+- `float` **FIGURE_ROOM** = `1.15` - One figure in a window: how much higher than the figure the view is, and how narrow it looks (in degrees)
+- `float` **FIGURE_FOV** = `30.0`
 
 ## Variable descriptions
 
@@ -30,6 +36,10 @@ This class represents the 3D scene setup for displaying character previews in th
 The cameras of the preview.
 
 ## Method descriptions
+
+### Camera3D show_player( player: Player ) {#method-show-player}
+
+Shows one player, whoever it is, and gives the camera that looks at them. For a window that shows one figure
 
 ### Array[Camera3D] setup_character_backdrops( system_hub: GameHost.SystemHub ) {#method-setup-character-backdrops}
 

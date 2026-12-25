@@ -17,6 +17,7 @@ Equipment signals for Entity to connect to Emitted when stat bonuses are applied
 | `CombatManager` | [combat_manager](#var-combat-manager) |  |
 | `GearRequirements` | [gear_requirements](#var-gear-requirements) | `null` |
 | `Dictionary` | [active_armor_class_effects](#var-active-armor-class-effects) | `{}` |
+| `Array` | [missing_records](#var-missing-records) | `[]` |
 
 ## Methods
 
@@ -111,6 +112,10 @@ What asks the requirements of the worn items again when something they ask about
 ### Dictionary active_armor_class_effects =  {#var-active-armor-class-effects}
 
 The bonuses of armor classes that are active now: "class id:number of the bonus" -&gt; the effect instances that run
+
+### Array missing_records = [] {#var-missing-records}
+
+Serialize equipment inventory state to dictionary for saving Saved records of worn pieces the project has no definition for (InventoryComponent.missing_records)
 
 ## Method descriptions
 
@@ -224,7 +229,7 @@ Find the slot that currently contains the specified item instance
 
 ### Dictionary to_save_data() {#method-to-save-data}
 
-Serialize equipment inventory state to dictionary for saving
+*No description yet.*
 
 ### Array[ItemInstance] from_save_data( save_data: Dictionary, owner: Entity = null ) {#method-from-save-data}
 

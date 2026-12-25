@@ -14,7 +14,8 @@ Builds the fields of a resource from its exported variables, so a class that som
 
 ## Constants
 
-- `PackedStringArray` **HARD_ENDS** = `["amount_of_effects", "quantity", "max_position_attempts"]` - Adds the fields of `resource` to `container`. `on_changed` is called after every change. `skip` lists variables that the caller draws itself Counts that make objects or run a loop: their ends stay hard (KeepBox)
+- `const` **ShownWords** = `preload("res://addons/chroniclenode/editor_components/utility/shown_words.gd")` - Adds the fields of `resource` to `container`. `on_changed` is called after every change. `skip` lists variables that the caller draws itself
+- `PackedStringArray` **HARD_ENDS** = `["amount_of_effects", "quantity", "max_position_attempts"]` - Counts that make objects or run a loop: their ends stay hard (KeepBox)
 
 ## Method descriptions
 

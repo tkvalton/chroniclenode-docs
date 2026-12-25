@@ -13,7 +13,8 @@ The plugin **adds all of them to your project** every time the editor starts (ne
 | `terrain_cover_color` | vec4 | The cover of the ground: rgb = its color, a = how rough it is (0 a mirror, 1 matte) | The ground weather (the [weather](/basic/world/weather)) |
 | `terrain_cover_stick` | float | How steep the ground can be for the cover to stick: 0 flat ground only (snow), 1 everywhere | The ground weather |
 | `terrain_wet_tint` | vec4 | rgb = the color wet ground is multiplied with, a = how much of it shows on soaked ground | The ground weather |
-| `terrain_tint` | vec4 | rgb = the color the ground is tinted with, a = how much of it shows | The ground weather (the tint of the [world config](/basic/world/worlds)) |
+| `terrain_tint` | vec4 | rgb = the color the ground is tinted with, a = how much of it shows | The ground weather (the [season](/basic/world/ground-weather#the-season), a ground tint of the world, or an event) |
+| `world_season` | float | The time of the year: 0 spring begins, 1 summer, 2 autumn, 3 winter, 4 spring again (1.5 = the middle of summer) | The [season](/basic/world/ground-weather#the-season) of the world |
 | `world_wind` | vec4 | x, y = the direction the wind blows toward on the ground (x, z) as a unit vector, z = how strong (0 still, 1 a breeze, 2 a storm), w = how fast the gusts go | The wind (below) |
 | `world_time` | float | The hour of the day, 0 to 24 (12 for a sun that stays where it is) | The sky of the world (every game minute) |
 | `world_day_factor` | float | How much of the day it is: 0 at night, 1 in daylight, between at sunrise and sunset (the hours of the Sun config) | The sky of the world |

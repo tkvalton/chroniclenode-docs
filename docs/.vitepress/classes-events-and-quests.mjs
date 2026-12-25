@@ -985,6 +985,11 @@ export const groups = [
         "file": "data_classes/events/event_actions/enviromental/set_ground_weather_action.gd"
       },
       {
+        "name": "SetSeasonAction",
+        "base": "EventAction",
+        "file": "data_classes/events/event_actions/enviromental/set_season_action.gd"
+      },
+      {
         "name": "SetSkyConfigAction",
         "base": "EventAction",
         "file": "data_classes/events/event_actions/enviromental/set_sky_config_action.gd"

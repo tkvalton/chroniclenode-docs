@@ -43,6 +43,10 @@ A field that does not match a property of the resource stays as it is (and says 
 
 The person changed the value (the resource already has it)
 
+## Constants
+
+- `const` **ShownWords** = `preload("res://addons/chroniclenode/editor_components/utility/shown_words.gd")`
+
 ## Property descriptions
 
 ### StringName property = &amp;"" {#prop-property}

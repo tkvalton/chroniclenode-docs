@@ -12,6 +12,7 @@ Makes what a line of a spawn table says: an NPC or a group of them, an interacta
 |---|---|
 | `Dictionary` | [plan_of](#method-plan-of)( `entry: SpawnEntry, rng: RandomNumberGenerator` ) *static* |
 | `Array[Node]` | [make](#method-make)( `plan: Dictionary, place: Vector3, system_hub: GameHost.SystemHub, rng: RandomNumberGenerator, rotation: Vector3 = Vector3.ZERO, from_spawner: bool = false` ) *static* |
+| `NPC` | [make_member](#method-make-member)( `plan: Dictionary, place: Vector3, system_hub: GameHost.SystemHub, index: int, keep_out: bool = false` ) *static* |
 | `Vector3` | [ring_spot](#method-ring-spot)( `place: Vector3, index: int, count: int` ) *static* |
 | `Vector3` | [group_spot](#method-group-spot)( `system_hub: GameHost.SystemHub, place: Vector3, index: int, count: int` ) *static* |
 | `Vector3` | [spot_near](#method-spot-near)( `system_hub: GameHost.SystemHub, place: Vector3, offset: Callable, same_side: bool = true` ) *static* |
@@ -39,6 +40,10 @@ The plan of a line that came up: &#123;"kind", "target_id", "count", "level", "a
 ### Array[Node] make( plan: Dictionary, place: Vector3, system_hub: GameHost.SystemHub, rng: RandomNumberGenerator, rotation: Vector3 = Vector3.ZERO, from_spawner: bool = false ) {#method-make}
 
 Makes what a plan says at a place and gives the nodes. `rotation` turns an interactable. With `from_spawner` the nodes get the meta "spawner_made" (the object registry leaves them out of the save: the spawner makes them again).
+
+### NPC make_member( plan: Dictionary, place: Vector3, system_hub: GameHost.SystemHub, index: int, keep_out: bool = false ) {#method-make-member}
+
+Makes the member `index` of the group of a plan. `keep_out`: only built, not in the game yet (NPC.let_in)
 
 ### Vector3 ring_spot( place: Vector3, index: int, count: int ) {#method-ring-spot}
 

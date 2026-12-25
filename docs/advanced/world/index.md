@@ -246,6 +246,7 @@ To follow **one** unit or object, connect to its own signals: the [`Entity`](/ad
 | [TriggerArea](/advanced/world/runtime/trigger-area) | Trigger area node that creates and manages its own TriggerAreaData in the database. |
 | [VolumeLook](/advanced/world/runtime/volume-look) | The look of a movement volume: a mesh made from its box shape (the top, the bottom or all six faces), with the material you give it (a shader, or a texture). |
 | [VoxelTerrainProvider](/advanced/world/runtime/voxel-terrain-provider) | Tells which surface type the ground is at a position on a voxel terrain (Voxel Tools): the voxel type under the position is looked up in `voxel_type_map`, and `default_surface` is used when it has no entry. |
+| [WayLinks](/advanced/world/runtime/way-links) | The links of the navigation that a door (DoorWay) and a platform (PlatformWay) make: on the map of every body size, for the bodies that fit. |
 | [WaypointMarkerSource](/advanced/world/runtime/waypoint-marker-source) | The player's waypoints on the maps (World map M4): a marker (the `map_pin` icon, kind Waypoints) for each waypoint of the world that runs, from MapNavigation (the waypoints are kept there, saved per character). |
 | [WayQueue](/advanced/world/runtime/way-queue) | Whose turn it is to look for a way. |
 | [WeatherExposure](/advanced/world/runtime/weather-exposure) | Gives the exposed effects of the weather (WeatherConfig.exposed_effects) to those who stand in it, and takes them away again. |

@@ -42,6 +42,7 @@ Clean equipment panel using the unified ItemSlotUI system
 | `Array[ItemSlotUI]` | [get_sorted_equipment_slots](#method-get-sorted-equipment-slots)() |
 | `Dictionary` | [get_equipment_summary](#method-get-equipment-summary)() |
 | `void` | [set_panel_player](#method-set-panel-player)( `player: Player` ) |
+| `void` | [add_own_world](#method-add-own-world)( `scene: Node3D` ) |
 | `void` | [set_preview_camera](#method-set-preview-camera)( `camera: Camera3D` ) |
 
 ## Signals
@@ -159,6 +160,10 @@ Get equipment summary by category
 ### void set_panel_player( player: Player ) {#method-set-panel-player}
 
 Whose equipment the panel shows: a right click on a worn item uses it for them, and the experience bar follows them
+
+### void add_own_world( scene: Node3D ) {#method-add-own-world}
+
+A 3D scene in the view of the figure, in a world of its own: its light and its camera do not touch the world of the game
 
 ### void set_preview_camera( camera: Camera3D ) {#method-set-preview-camera}
 

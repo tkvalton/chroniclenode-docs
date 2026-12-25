@@ -33,6 +33,7 @@ UI behavior and context are handled by the UI layer, not here. For specialized t
 | `float` | [extra_capacity](#var-extra-capacity) | `0.0` |
 | `String` | [last_block_reason](#var-last-block-reason) | `""` |
 | `Array[InventorySlotInstance]` | [aside_slots](#var-aside-slots) | `[]` |
+| `Array` | [missing_records](#var-missing-records) | `[]` |
 | `bool` | [is_taking_back](#var-is-taking-back) | `false` |
 
 ## Methods
@@ -201,6 +202,10 @@ Why the last add was held back ("" = it was not): the giver can tell the player
 
 The stacks that are kept aside: items that take no space (no slot, no cell, no weight), see ItemDefinition.is_kept_aside. They are a list outside `slots` that grows and shrinks with what is in it, and they count everywhere else (counts, removal, requirements, triggers, saves)
 
+### Array missing_records = [] {#var-missing-records}
+
+Saved records of items the project has no definition for (a record deleted by mistake, an older branch), as they were read. They take no slot, weigh nothing and are not shown; every save writes them back and every load tries them again, so the item returns when its record does
+
 ### bool is_taking_back = false {#var-is-taking-back}
 
 True while item_added tells of an item the party held before (ItemInstance.was_held): whoever counts new items leaves it out
@@ -321,11 +326,11 @@ Puts an item in the bag whatever the limits of the bag say: for an item that has
 
 ### void move_to_empty_slot( from_slot: InventorySlotInstance, to_slot: InventorySlotInstance ) {#method-move-to-empty-slot}
 
-Moves an item to a slot, swapping it with what is there. False when the slot is not valid. The whole stack of a slot of this bag goes to an empty slot (of this bag or another). Neither bag is rearranged in between: with the one emptied first, a list or a bag over its size would drop the empty slot it is going to, and the item with it
+The whole stack of a slot of this bag goes to an empty slot (of this bag or another). Neither bag is rearranged in between: with the one emptied first, a list or a bag over its size would drop the empty slot it is going to, and the item with it
 
 ### bool try_swap_items( item_instance: ItemInstance, target_slot_index: int ) {#method-try-swap-items}
 
-*No description yet.*
+Moves an item to a slot, swapping it with what is there. False when the slot is not valid.
 
 ### bool add_item_definition( item_def: ItemDefinition, quantity: int = 1 ) {#method-add-item-definition}
 

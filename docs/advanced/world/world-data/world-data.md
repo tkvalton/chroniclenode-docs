@@ -48,6 +48,7 @@ Pure data storage for world information Contains only world metadata, spawn poin
 | `float` | [ground_dry_seconds](#prop-ground-dry-seconds) | `240.0` |
 | `float` | [ground_snow_seconds](#prop-ground-snow-seconds) | `120.0` |
 | `float` | [ground_melt_seconds](#prop-ground-melt-seconds) | `300.0` |
+| `float` | [season](#prop-season) | `1.5` |
 | `Color` | [ground_tint](#prop-ground-tint) | `Color(1.0, 0.75, 0.45)` |
 | `float` | [ground_tint_strength](#prop-ground-tint-strength) | `0.0` |
 | `FlightCeiling` | [flight_ceiling](#prop-flight-ceiling) | `FlightCeiling.NONE` |
@@ -289,13 +290,17 @@ Seconds of play the snow takes to cover the ground
 
 Seconds of play the snow takes to melt
 
+### float season = 1.5 {#prop-season}
+
+The time of the year in this world: 0 spring begins, 1 summer, 2 autumn, 3 winter, 4 spring again (1.5 = the middle of summer). The ground turns with it; an event can change it (Set Season)
+
 ### Color ground_tint = Color(1.0, 0.75, 0.45) {#prop-ground-tint}
 
-A color the ground is tinted with in this world (autumn orange, a withered gray), as a season: the textures are multiplied by it
+A color the ground is tinted with in this world (autumn orange, a withered gray): the textures are multiplied by it. With a strength above 0 it takes the place of the tint of the season
 
 ### float ground_tint_strength = 0.0 {#prop-ground-tint-strength}
 
-How much of the tint shows (0 = none: the ground is as painted)
+How much of the tint shows (0 = none of its own: the ground follows the season)
 
 *Flying*
 

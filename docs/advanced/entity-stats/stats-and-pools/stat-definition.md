@@ -137,11 +137,11 @@ Is the stat in this stat group?
 
 ### String format_display_value( raw_value: float ) {#method-format-display-value}
 
-Format a raw float value according to this stat's display settings. A stat stored 0 to 1 shows value x 100 with the decimals it needs, up to its decimal places (0.05 -&gt; "5%", 0.055 -&gt; "5.5%"); an INTEGER one shows whole percents
+Format a raw float value according to this stat's display settings. A stat stored 0 to 1 shows value x 100 with the decimals it needs, up to its decimal places (0.05 -&gt; "5%", 0.055 -&gt; "5.5%"); an INTEGER one shows whole percents. Any other number too: 6 m/s, 6.5 m/s, never 6.0
 
 ### String format_percent( percent: float, decimals: int ) {#method-format-percent}
 
-A percent with at most `decimals` decimals and no trailing zeros: 5 -&gt; "5", 5.5 -&gt; "5.5", 5.25 at 1 decimal -&gt; "5.3"
+A number with at most `decimals` decimals and no trailing zeros: 5 -&gt; "5", 5.5 -&gt; "5.5", 5.25 at 1 decimal -&gt; "5.3"
 
 ### String get_display_suffix() {#method-get-display-suffix}
 

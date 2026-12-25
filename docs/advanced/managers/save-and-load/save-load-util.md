@@ -11,6 +11,7 @@ SaveLoadUtil - Manages saving and loading game state Coordinates with SystemHub 
 | | | |
 |---|---|---|
 | `SaveStorage` | [storage](#var-storage) | `SaveStorage.new()` |
+| `Dictionary` | [refused_saves](#var-refused-saves) | `{}` |
 
 ## Methods
 
@@ -23,6 +24,7 @@ SaveLoadUtil - Manages saving and loading game state Coordinates with SystemHub 
 | `Image` | [read_picture](#method-read-picture)( `save_file_name: String` ) *static* |
 | `Error` | [write_text_safely](#method-write-text-safely)( `path: String, text: String, is_good: Callable = Callable()` ) *static* |
 | `Dictionary` | [read_save_checked](#method-read-save-checked)( `save_file_name: String, from_backup: bool = false` ) *static* |
+| `String` | [missing_character](#method-missing-character)( `save_data: Dictionary` ) *static* |
 | `Dictionary` | [read_save](#method-read-save)( `save_file_name: String, from_backup: bool = false` ) *static* |
 | `bool` | [has_good_backup](#method-has-good-backup)( `save_file_name: String` ) *static* |
 | `bool` | [create_player_entities_from_save](#method-create-player-entities-from-save)( `system_hub: GameHost.SystemHub, save_file_name: String` ) *static* |
@@ -55,6 +57,7 @@ SaveLoadUtil - Manages saving and loading game state Coordinates with SystemHub 
 - `String` **BACKUP_EXTENSION** = `".bak"` - Added to the path of a file for the last good copy of it, beside it: &lt;name&gt;.json.bak. Saving over a save that can be read keeps that one here
 - `String` **TEMP_EXTENSION** = `".tmp"` - Added to the path of a file while it is written: &lt;name&gt;.json.tmp. It takes the place of the file only once it is whole
 - `String` **SAVE_FAILED** = `"The game could not be saved. Your last save is kept." # Localization.t("The ...` - The texts the player is shown when a save is not written or a save is not loaded. A word of the interface is found by its English text, so that text is the key: show it with Localization.t(text). (The Localization tab reads the scripts for `Localization.t("...")`: the comment behind each one puts it in the table)
+- `String` **CHARACTER_CREATION_SETTINGS** = `"res://src/data/config_data/character_creation_config.tres"`
 - `String` **LOAD_FAILED_TITLE** = `"The game could not be loaded." # Localization.t("The game could not be loade...`
 - `String` **LOAD_FAILED_MISSING** = `"This save does not exist." # Localization.t("This save does not exist.")`
 - `String` **LOAD_FAILED_DAMAGED** = `"This save is damaged and cannot be read." # Localization.t("This save is dam...`
@@ -64,6 +67,7 @@ SaveLoadUtil - Manages saving and loading game state Coordinates with SystemHub 
 - `String` **LOAD_BACKUP_FOUND** = `"A backup copy of this save was found. You can load it instead." # Localizati...`
 - `String` **LOAD_BACKUP_BUTTON** = `"Load the backup copy" # Localization.t("Load the backup copy")`
 - `String` **LOAD_FAILED_EDITED** = `"This save was changed outside the game and cannot be loaded." # Localization...`
+- `String` **LOAD_FAILED_CHARACTER** = `"This save has a character that is not in the game any more. The save was not...`
 - `String` **LOAD_FAILED_NEWER** = `"This save was made with a newer version of the game." # Localization.t("This...`
 - `String` **SAVED** = `"Game saved." # Localization.t("Game saved.")`
 - `String` **QUICK_SAVED** = `"Quick save done." # Localization.t("Quick save done.")`
@@ -79,6 +83,10 @@ SaveLoadUtil - Manages saving and loading game state Coordinates with SystemHub 
 ### SaveStorage storage = SaveStorage.new() {#var-storage}
 
 Where the saves are kept: local files by default. A team that keeps them elsewhere sets its own class here once at start (see SaveStorage)
+
+### Dictionary refused_saves =  {#var-refused-saves}
+
+The saves a load has refused since the program started (name -&gt; true): the game does not delete or write over one by itself. The rotation of the autosaves passes over it and the quick save takes the next free name. A save written under the name, or a load of it that works, takes it off
 
 ## Method descriptions
 
@@ -108,7 +116,11 @@ Writes a text file so that a write cut off halfway never takes the place of the 
 
 ### Dictionary read_save_checked( save_file_name: String, from_backup: bool = false ) {#method-read-save-checked}
 
-Reads a save and checks that it can be loaded, before anything of the running game is touched: &#123;"data": the save, "reason": ""&#125; when it can, else &#123;"data": &#123;&#125;, "reason": one of the LOAD_FAILED_ texts (show it with Localization.t)&#125;. The save must exist, be JSON, be a save (a party with players), not be of a newer game, and its world must be in the database (a save without a world loads in the starting map). A save of an older layout comes back in the layout of now (SaveFormat). `from_backup`: the backup copy of the save (&lt;name&gt;.json.bak)
+Reads a save and checks that it can be loaded, before anything of the running game is touched: &#123;"data": the save, "reason": ""&#125; when it can, else &#123;"data": &#123;&#125;, "reason": one of the LOAD_FAILED_ texts (show it with Localization.t)&#125;. The save must exist, be JSON, be a save (a party with players), not be of a newer game, its world must be in the database (a save without a world loads in the starting map) and every character of the party and the reserve must be one that can be made again, its player class too (else "detail" says which one and what is not there). A save of an older layout comes back in the layout of now (SaveFormat). `from_backup`: the backup copy of the save (&lt;name&gt;.json.bak)
+
+### String missing_character( save_data: Dictionary ) {#method-missing-character}
+
+The first character of a save (a member of the party or a companion in reserve) that cannot be made again, as a line for the developer: a custom character whose creation profile is not there, or a character whose record is not. "" when every one can be made. A load would go on without it, and what it holds would be gone at the next save. A character whose player class is not there is one too: the talents learned in the trees of the class would be gone. A character that never had a class (0) is let through. (A model that is not there gives a warning and no body.)
 
 ### Dictionary read_save( save_file_name: String, from_backup: bool = false ) {#method-read-save}
 
@@ -176,7 +188,7 @@ The autosaves of a character, oldest first (their names end in the time they wer
 
 ### String quick_save_name( character_id: String ) {#method-quick-save-name}
 
-The name of the quick save of a character
+The name of the quick save of a character: quicksave_&lt;id&gt;, or quicksave_&lt;id&gt;_2 (and so on) while that one was refused by a load
 
 ### String new_autosave_name( character_id: String, msec: int = 0 ) {#method-new-autosave-name}
 

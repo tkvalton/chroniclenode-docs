@@ -33,11 +33,15 @@ The options of display mode: stats, active effects.
 - **STATS** = `0`
 - **ACTIVE_EFFECTS** = `1`
 
+## Constants
+
+- `String` **BACKDROP** = `"res://addons/chroniclenode/ui_scenes/in_game/panels/character/character_prev...` - The 3D scene of a panel that was given none
+
 ## Property descriptions
 
 ### CharacterBackdropScene character_backdrop {#prop-character-backdrop}
 
-The 3D scene that shows the character (a CharacterBackdropScene): set it here, or give the panel a child of that kind with the unique name %CharacterBackdrop. None: the window shows no 3D preview of the character
+The 3D scene that shows the character (a CharacterBackdropScene): set it here, or give the panel a child of that kind with the unique name %CharacterBackdrop. None: the window makes one of its own (BACKDROP), in a world of its own and only drawn while the window is open
 
 ## Variable descriptions
 

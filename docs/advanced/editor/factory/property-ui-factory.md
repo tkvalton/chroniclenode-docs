@@ -63,7 +63,7 @@ Factory for creating UI controls with consistent styling and behavior Uses class
 
 ## Constants
 
-- `Dictionary[String, String]` **SHORT_FORMS** = `{` - The short forms in names made from code, as a person writes them
+- `const` **ShownWords** = `preload("res://addons/chroniclenode/editor_components/utility/shown_words.gd")` - The names made from code as they are shown, in a file of its own that needs no class of the editor
 
 ## Variable descriptions
 
@@ -103,11 +103,11 @@ The label of a field that picks by name has no "Id": "Effect Id:" is "Effect:", 
 
 ### String shown_words( text: String ) {#method-shown-words}
 
-A name made from code, as it is shown: the engine writes NPC as "Npc" and DOF as "Dof"
+*No description yet.*
 
 ### String label_words( text: String ) {#method-label-words}
 
-The label in front of a field: the words as they are shown, with a colon (a question keeps its mark)
+The label in front of a field (see ShownWords)
 
 ### OptionButton create_option_button( options: PackedStringArray, initial_index: int = 0, callback: Callable = Callable() ) {#method-create-option-button}
 

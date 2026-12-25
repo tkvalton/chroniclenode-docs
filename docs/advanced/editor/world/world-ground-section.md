@@ -4,7 +4,7 @@
 
 **Inherits:** `FoldableContainer`
 
-The **Ground weather** section of the Worlds editor: how fast the ground of this world gets wet and dries, how fast the snow builds and melts, and the tint of the ground (a season). The weather itself (rain, snow) is chosen above, in the Weather section; this says how the terrain follows it. See docs: World &gt; Ground weather.
+The **Ground weather** section of the Worlds editor: how fast the ground of this world gets wet and dries, how fast the snow builds and melts, the season and the tint of the ground. The weather itself (rain, snow) is chosen above, in the Weather section; this says how the terrain follows it. See docs: World &gt; Ground weather.
 
 ## Variables
 
@@ -15,6 +15,8 @@ The **Ground weather** section of the Worlds editor: how fast the ground of this
 | `SpinBox` | [dry_spin](#var-dry-spin) |  |
 | `SpinBox` | [snow_spin](#var-snow-spin) |  |
 | `SpinBox` | [melt_spin](#var-melt-spin) |  |
+| `HSlider` | [season_slider](#var-season-slider) |  |
+| `Label` | [season_label](#var-season-label) |  |
 | `ColorPickerButton` | [tint_button](#var-tint-button) |  |
 | `HSlider` | [tint_strength_slider](#var-tint-strength-slider) |  |
 
@@ -50,6 +52,14 @@ Something of the world changed: the editor saves the world.
 *No description yet.*
 
 ### SpinBox melt_spin {#var-melt-spin}
+
+*No description yet.*
+
+### HSlider season_slider {#var-season-slider}
+
+*No description yet.*
+
+### Label season_label {#var-season-label}
 
 *No description yet.*
 

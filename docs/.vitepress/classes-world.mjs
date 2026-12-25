@@ -580,6 +580,11 @@ export const groups = [
         "file": "runtime_classes/world/terrain_provider/voxel_tools_provider.gd"
       },
       {
+        "name": "WayLinks",
+        "base": "RefCounted",
+        "file": "runtime_classes/world/navigation/way_links.gd"
+      },
+      {
         "name": "WaypointMarkerSource",
         "base": "MapMarkerSource",
         "file": "runtime_classes/world/map_markers/sources/waypoint_marker_source.gd"

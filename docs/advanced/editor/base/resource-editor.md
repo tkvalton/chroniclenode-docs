@@ -23,6 +23,7 @@ Base resource editor - handles common functionality for all resource types
 | `String` | [delete_confirmation_type](#var-delete-confirmation-type) | `"resource"` |
 | `ResourceHistory` | [history](#var-history) | `null` |
 | `WarningsStrip` | [warnings_strip](#var-warnings-strip) | `null` |
+| `Label` | [same_name_note](#var-same-name-note) | `null` |
 | `PackedStringArray` | [saved_late](#var-saved-late) | `[]` |
 
 ## Methods
@@ -101,6 +102,10 @@ Godot's undo for what this editor changes: every save of the open resource is a 
 ### WarningsStrip warnings_strip = null {#var-warnings-strip}
 
 The strip at the top of the form, made when there is first something to say
+
+### Label same_name_note = null {#var-same-name-note}
+
+Under the name field: another record of this kind is called the same, and which. Records are picked by name from lists, two alike look the same there. It is allowed (two bandits may well share a name): a line to read, nothing is stopped
 
 ### PackedStringArray saved_late = [] {#var-saved-late}
 

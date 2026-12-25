@@ -62,12 +62,14 @@ The path-finding and movement of an NPC: a navigation agent that moves the entit
 | `void` | [process_physics](#method-process-physics)( `delta: float` ) |
 | `void` | [slide_for_effect](#method-slide-for-effect)() |
 | `Vector3` | [get_steer_heading](#method-get-steer-heading)() |
+| `PlatformRide` | [get_ride](#method-get-ride)() |
 | `bool` | [wants_way](#method-wants-way)() |
 | `bool` | [work_out_way](#method-work-out-way)() |
 | `void` | [ask_in_turn](#method-ask-in-turn)( `question: Callable` ) |
 | `Vector2` | [get_gap](#method-get-gap)() |
 | `bool` | [got_there](#method-got-there)() |
 | `bool` | [went_nowhere](#method-went-nowhere)() |
+| `void` | [face_movement](#method-face-movement)( `delta: float` ) |
 | `bool` | [should_ignore_desired_distance_for_los](#method-should-ignore-desired-distance-for-los)() |
 | `bool` | [command_move_to](#method-command-move-to)( `target_pos: Vector3, walk: bool = false, min_distance: float = -1.0` ) |
 | `bool` | [command_move_keep_facing](#method-command-move-keep-facing)( `target_pos: Vector3, walk: bool = false, min_distance: float = -1.0` ) |
@@ -133,6 +135,7 @@ What the controller is doing: stopped, moving to a position, following a target 
 - `float` **CORNER_LOOKAHEAD** = `2.0` - A walk turns for the next point of its path this far before a corner, when the straight way there stays on the mesh (else the body would catch the corner)
 - `float` **WAYPOINT_DISTANCE** = `0.7` - How near the agent has to come to a point of its path to count it as passed. For a walk it is a bit more than the look ahead: a walker that cut a corner the agent did not see passed was off its way for it, and it asked for a new one a few meters on
 - `float` **PASS_DISTANCE** = `0.3` - This near a point is at it, whatever the way on looks like
+- `float` **RIDE_FROM** = `1.5` - This near the place beside a platform it begins to wait for it
 - `float` **CLEAR_WAY_LENGTH** = `4.0` - How far along the straight way is looked at, in what steps, and how far off the mesh a step may be
 - `float` **CLEAR_WAY_STEP** = `0.25`
 - `float` **CLEAR_WAY_SLACK** = `0.15`
@@ -348,6 +351,10 @@ One step of an effect that pushes the body: carried by the water or the wind it 
 
 The flat direction (a unit vector) the navigation wants to go in now: toward the next point of its path, or toward what it follows. Zero when it has nowhere to go. This is what a driver reads when it moves the body itself (steered_externally); reaching the end of the path stops the navigation as usual, so the behavior goes on
 
+### PlatformRide get_ride() {#method-get-ride}
+
+The platform it is waiting for or riding on; null = none
+
 ### bool wants_way() {#method-wants-way}
 
 *No description yet.*
@@ -371,6 +378,10 @@ Did the last walk end where its goal is, or as near as counts (ARRIVED_ACROSS, A
 ### bool went_nowhere() {#method-went-nowhere}
 
 Did the last walk end where it began?
+
+### void face_movement( delta: float ) {#method-face-movement}
+
+*No description yet.*
 
 ### bool should_ignore_desired_distance_for_los() {#method-should-ignore-desired-distance-for-los}
 

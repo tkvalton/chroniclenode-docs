@@ -14,9 +14,24 @@ The words of an effect inside a text: the `<Effect1>` and `<EffectText1>` placeh
 
 | | |
 |---|---|
+| `String` | [number](#method-number)( `value: float, decimals: int = 0` ) *static* |
+| `String` | [fill](#method-fill)( `text: String, values: Array` ) *static* |
+| `String` | [tidy](#method-tidy)( `text: String` ) *static* |
 | `String` | [replace_placeholders](#method-replace-placeholders)( `text: String, effects: Array[Effect]` ) *static* |
 
 ## Method descriptions
+
+### String number( value: float, decimals: int = 0 ) {#method-number}
+
+A number for a text, with `decimals` places, and up to three more when the number would not be told right without them: 0.2 is "0.2" and never "0", 20 stays "20"
+
+### String fill( text: String, values: Array ) {#method-fill}
+
+Puts the values in a text, as `text % values` does, but with the numbers of `number`: "%.0f%%" with 0.2 says "0.2%". The text stays the key of its translation
+
+### String tidy( text: String ) {#method-tidy}
+
+The text of an effect as a player reads it: no decimals that say nothing ("4.0m" is "4m"), no two spaces in a row, no space before a full stop or at the ends
 
 ### String replace_placeholders( text: String, effects: Array[Effect] ) {#method-replace-placeholders}
 

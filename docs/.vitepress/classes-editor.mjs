@@ -1866,6 +1866,11 @@ export const groups = [
         "file": "editor_components/utility/docs_links.gd"
       },
       {
+        "name": "EditorMessages",
+        "base": "RefCounted",
+        "file": "editor_components/utility/editor_messages.gd"
+      },
+      {
         "name": "EditorNavigation",
         "base": "RefCounted",
         "file": "editor_components/utility/editor_navigation.gd"
@@ -1881,9 +1886,24 @@ export const groups = [
         "file": "editor_components/utility/effect_adding.gd"
       },
       {
+        "name": "EffectSentence",
+        "base": "RefCounted",
+        "file": "editor_components/utility/effect_sentence.gd"
+      },
+      {
+        "name": "EffectSentenceLabel",
+        "base": "Label",
+        "file": "editor_components/utility/effect_sentence_label.gd"
+      },
+      {
         "name": "EffectSummary",
         "base": "RefCounted",
         "file": "editor_components/utility/effect_summary.gd"
+      },
+      {
+        "name": "EffectTraps",
+        "base": "RefCounted",
+        "file": "editor_components/utility/effect_traps.gd"
       },
       {
         "name": "EffectTypeInfo",
@@ -1991,9 +2011,19 @@ export const groups = [
         "file": "editor_components/utility/property_selector_registry.gd"
       },
       {
+        "name": "QuietLine",
+        "base": "PanelContainer",
+        "file": "editor_components/utility/quiet_line.gd"
+      },
+      {
         "name": "RangeHint",
         "base": "RefCounted",
         "file": "editor_components/utility/range_hint.gd"
+      },
+      {
+        "name": "RecordMentions",
+        "base": "RefCounted",
+        "file": "editor_components/utility/record_mentions.gd"
       },
       {
         "name": "ResourceHistory",

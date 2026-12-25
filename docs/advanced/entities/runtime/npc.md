@@ -41,6 +41,7 @@ Runtime Mode:
 | `Timer` | [respawn_timer](#var-respawn-timer) | `null` |
 | `Timer` | [despawn_timer](#var-despawn-timer) | `null` |
 | `bool` | [is_waiting_to_spawn](#var-is-waiting-to-spawn) | `false      # During spawn_delay` |
+| `bool` | [is_kept_out](#var-is-kept-out) | `false` |
 | `bool` | [rescale_pending](#var-rescale-pending) | `false` |
 | `bool` | [is_respawning](#var-is-respawning) | `false` |
 | `float` | [respawn_time_remaining](#var-respawn-time-remaining) | `0.0` |
@@ -81,6 +82,8 @@ Runtime Mode:
 | `bool` | [is_going_home](#method-is-going-home)() |
 | `void` | [start_fight_with](#method-start-fight-with)( `who: Entity` ) |
 | `void` | [leave_world](#method-leave-world)() |
+| `void` | [build_outside](#method-build-outside)( `system_hub: GameHost.SystemHub` ) |
+| `void` | [let_in](#method-let-in)( `registry: ObjectRegistry` ) |
 | `void` | [set_active_state](#method-set-active-state)( `system_hub: GameHost.SystemHub, active: bool` ) |
 | `void` | [leave_fight](#method-leave-fight)( `system_hub: GameHost.SystemHub` ) |
 | `void` | [from_save_data](#method-from-save-data)( `save_data: Dictionary, system_hub: GameHost.SystemHub` ) |
@@ -143,6 +146,10 @@ The timer that removes the body after the death.
 ### bool is_waiting_to_spawn = false      # During spawn_delay {#var-is-waiting-to-spawn}
 
 Respawn State Tracking
+
+### bool is_kept_out = false {#var-is-kept-out}
+
+Is it built already, but not in the game yet (a member of a group a spawner still makes)? Hidden, out of the physics, not in the object registry: nobody knows it
 
 ### bool rescale_pending = false {#var-rescale-pending}
 
@@ -285,6 +292,14 @@ Goes for someone, as when they came too near
 ### void leave_world() {#method-leave-world}
 
 Is gone at once, alive: out of its fight, no loot and no experience
+
+### void build_outside( system_hub: GameHost.SystemHub ) {#method-build-outside}
+
+Builds it (its body, stats, bag, abilities) without letting it into the game. let_in does that
+
+### void let_in( registry: ObjectRegistry ) {#method-let-in}
+
+Into the game: from here on it is like any NPC that is spawned
 
 ### void set_active_state( system_hub: GameHost.SystemHub, active: bool ) {#method-set-active-state}
 

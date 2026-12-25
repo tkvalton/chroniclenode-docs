@@ -62,6 +62,7 @@ The corner (or the middle) of the screen a fixed tooltip is placed from
 ## Constants
 
 - `int` **SCREEN_MARGIN** = `4` - Default margin from screen edges
+- `int` **POINTER_ROOM** = `24` - How far below the pointer a tooltip goes that would cover it
 
 ## Property descriptions
 

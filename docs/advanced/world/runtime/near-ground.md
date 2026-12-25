@@ -11,6 +11,7 @@ The nearest place that can be walked on, for questions that are asked often. Nav
 | | |
 |---|---|
 | `Vector3` | [nearest](#method-nearest)( `map: RID, point: Vector3` ) *static* |
+| `Vector3` | [nearest_within](#method-nearest-within)( `map: RID, point: Vector3` ) *static* |
 
 ## Constants
 
@@ -21,4 +22,8 @@ The nearest place that can be walked on, for questions that are asked often. Nav
 ### Vector3 nearest( map: RID, point: Vector3 ) {#method-nearest}
 
 *No description yet.*
+
+### Vector3 nearest_within( map: RID, point: Vector3 ) {#method-nearest-within}
+
+The same, but no further than MARGIN from the point: Vector3.INF when there is nothing so near. It never asks the whole map
 

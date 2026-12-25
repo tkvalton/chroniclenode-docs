@@ -21,6 +21,7 @@ Dynamic property panel for Effect editing Replaces manual property components wi
 | | |
 |---|---|
 | `void` | [load_effect](#method-load-effect)( `effect: Effect, manager: DialogManager, composite_ui: Control = null` ) |
+| `void` | [refresh_sentence](#method-refresh-sentence)() |
 
 ## Signals
 
@@ -60,4 +61,8 @@ Property sections by class (for organizing properties)
 ### void load_effect( effect: Effect, manager: DialogManager, composite_ui: Control = null ) {#method-load-effect}
 
 Setup and load effect properties
+
+### void refresh_sentence() {#method-refresh-sentence}
+
+The effect changed, here or in another part of its page (its time, its stacks)
 

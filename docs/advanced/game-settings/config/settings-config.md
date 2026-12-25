@@ -127,6 +127,7 @@ Class representing the game settings
 | | |
 |---|---|
 | `String` | [get_keybind_label](#method-get-keybind-label)( `action_name: String` ) |
+| `String` | [get_setting_title](#method-get-setting-title)( `property_name: String` ) *static* |
 | `SettingsConfig` | [get_config](#method-get-config)() *static* |
 | `SettingsConfig` | [get_active](#method-get-active)() *static* |
 
@@ -389,6 +390,7 @@ Enumeration of crouch control modes
 - `Dictionary` **COLOUR_BLIND_OPTIONS** = `{` - Dictionary of color blind options for the game's settings
 - `Dictionary` **SCREEN_EFFECT_OPTIONS** = `{` - Dictionary of screen effect options for the game's settings
 - `Dictionary` **COLOUR_BLIND_SAFE_PALETTE** = `{` - The colors of the color-blind safe set: the Okabe-Ito colors (blue, vermillion, yellow, sky blue, orange, reddish purple)
+- `Dictionary[String, String]` **SHORT_FORMS** = `{"Ui": "UI", "Fps": "FPS", "Vsync": "VSync", "Msaa": "MSAA", "Aa": "AA", "Lod...` - Short forms in the names of settings, which are written in capitals
 - `Dictionary` **PROPERTY_ENUM_MAP** = `{` - Central mapping: property name -&gt; enum dictionary Add your enum properties here to make them work in runtime menus automatically
 - `Dictionary` **SETTING_DESCRIPTIONS** = `{` - Dictionary of setting descriptions for tooltips and help text Add descriptions for your settings here - they'll show up in both editor and runtime
 
@@ -853,6 +855,10 @@ Static reference to the currently active settings (runtime instance) This is set
 ### String get_keybind_label( action_name: String ) {#method-get-keybind-label}
 
 The label of an input action for the player: the one the game set, or the action name written out
+
+### String get_setting_title( property_name: String ) {#method-get-setting-title}
+
+The name of a setting as the player reads it in the settings menu: max_fps is "Max FPS"
 
 ### SettingsConfig get_config() {#method-get-config}
 

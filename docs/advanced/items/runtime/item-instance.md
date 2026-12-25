@@ -31,6 +31,7 @@ Runtime instance of an item that references an ItemDefinition for configuration 
 | `AbilityInstance` | [ability_instance](#var-ability-instance) | `null` |
 | `Array[EnchantEntry]` | [enchants](#var-enchants) | `[]` |
 | `Effect` | [current_enchant](#var-current-enchant) |  |
+| `Array` | [missing_gems](#var-missing-gems) | `[]` |
 
 ## Methods
 
@@ -101,6 +102,7 @@ Runtime instance of an item that references an ItemDefinition for configuration 
 | `float` | [get_enchant_time_remaining](#method-get-enchant-time-remaining)( `effect: Effect = null` ) |
 | `Array` | [get_enchant_save_data](#method-get-enchant-save-data)() |
 | `void` | [restore_enchant_from_save](#method-restore-enchant-from-save)( `save_data: Variant` ) |
+| `ItemInstance` | [from_saved_record](#method-from-saved-record)( `record: Dictionary` ) *static* |
 | `Dictionary` | [to_save_data](#method-to-save-data)() |
 | `void` | [from_save_data](#method-from-save-data)( `save_data: Dictionary` ) |
 | `void` | [receive_shared_cooldown](#method-receive-shared-cooldown)( `duration: float` ) |
@@ -245,6 +247,10 @@ The enchants of the item (see the enchant system below)
 ### Effect current_enchant {#var-current-enchant}
 
 The first enchant effect (null if none), kept for older code
+
+### Array missing_gems = [] {#var-missing-gems}
+
+Saved records of gems the project has no definition for, with their socket (InventoryComponent.missing_records)
 
 ## Method descriptions
 
@@ -508,9 +514,13 @@ Enchant save data: one entry per enchant
 
 Restore the enchants from save data (a list, or the single enchant dictionary of older saves)
 
+### ItemInstance from_saved_record( record: Dictionary ) {#method-from-saved-record}
+
+Save instance runtime state The item of a saved record. Null when the project has no item of that number any more: it cannot be brought back, and that is said
+
 ### Dictionary to_save_data() {#method-to-save-data}
 
-Save instance runtime state
+*No description yet.*
 
 ### void from_save_data( save_data: Dictionary ) {#method-from-save-data}
 

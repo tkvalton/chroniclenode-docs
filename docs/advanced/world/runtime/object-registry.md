@@ -83,7 +83,7 @@ ObjectRegistry - manages all NPCs, Interactables, Trigger areas, and special Enc
 | `Array[Vector3]` | [get_detail_places](#method-get-detail-places)() |
 | `void` | [force_lod_update](#method-force-lod-update)( `entity: Entity` ) |
 | `void` | [set_entity_lod_level](#method-set-entity-lod-level)( `entity: Entity, level: GameplayConfig.LODLevel` ) |
-| `NPC` | [spawn_npc](#method-spawn-npc)( `entity_id: int, position: Vector3, level: int = 0` ) |
+| `NPC` | [spawn_npc](#method-spawn-npc)( `entity_id: int, position: Vector3, level: int = 0, keep_out: bool = false` ) |
 | `Pet` | [spawn_pet](#method-spawn-pet)( `entity_id: int, summoner: Entity, position: Vector3, saved_spawn_id: int = 0` ) |
 | `InteractableObject` | [spawn_interactable](#method-spawn-interactable)( `interactable_id: int, position: Vector3, summoner: Entity = null` ) |
 | `Entity` | [spawn_dynamic_entity](#method-spawn-dynamic-entity)( `definition: EntityDefinition, position: Vector3, summoner: Entity = null, saved_spawn_id: int = 0` ) |
@@ -398,9 +398,9 @@ Force LOD update for a specific entity (useful when entity becomes important)
 
 Set LOD level directly for an entity (bypasses distance calculation)
 
-### NPC spawn_npc( entity_id: int, position: Vector3, level: int = 0 ) {#method-spawn-npc}
+### NPC spawn_npc( entity_id: int, position: Vector3, level: int = 0, keep_out: bool = false ) {#method-spawn-npc}
 
-Spawn NPC at specified position (with UniqueEntityData)
+Spawn NPC at specified position (with UniqueEntityData). `keep_out`: only build it; it is not in the game before NPC.let_in
 
 ### Pet spawn_pet( entity_id: int, summoner: Entity, position: Vector3, saved_spawn_id: int = 0 ) {#method-spawn-pet}
 

@@ -412,7 +412,7 @@ Which play of each pooled VFX was kept (instance id -&gt; VFX.play_count)
 
 ### String get_duration_description() {#method-get-duration-description}
 
-Helper method to get duration description from TimeStrategy
+How long and how often, to put behind the text of the effect: " every 1s for 6s" (it starts with a space), or "" for an effect that is over at once
 
 ### String get_effect_description() {#method-get-effect-description}
 

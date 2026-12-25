@@ -1504,13 +1504,13 @@ Template scene: `ui_scenes/in_game/panels/character/character_panel_ui_template.
 
 | Export | Type | What it is |
 |---|---|---|
-| `character_backdrop` | `CharacterBackdropScene` | The 3D scene that shows the character (a CharacterBackdropScene): set it here, or give the panel a child of that kind with the unique name %CharacterBackdrop. None: the window shows no 3D preview of the character |
+| `character_backdrop` | `CharacterBackdropScene` | The 3D scene that shows the character (a CharacterBackdropScene): set it here, or give the panel a child of that kind with the unique name %CharacterBackdrop. None: the window makes one of its own (BACKDROP), in a world of its own and only drawn while the window is open |
 
 ### CharacterPreviewManager {#class-character-preview-manager}
 
 `CharacterPreviewManager` extends `Node3D` ([class page](/advanced/user-interface/panels/character-preview-manager))
 
-Manages a 3D character preview for UI panels Creates a synchronized copy of the entity's skeleton that mirrors visual changes.
+A figure for a window: a second copy of the model of an entity that stands still and looks like the entity does.
 
 Script: `ui_scenes/in_game/panels/character/character_preview_scene/charater_preview_manager.gd`
 

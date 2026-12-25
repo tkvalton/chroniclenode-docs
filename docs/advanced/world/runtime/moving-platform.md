@@ -21,6 +21,8 @@ It carries by itself, in every physics step: characters who stand still, are stu
 | `float` | [speed](#prop-speed) | `2.0` |
 | `float` | [wait_seconds](#prop-wait-seconds) | `2.0` |
 | `bool` | [enabled](#prop-enabled) | `true` |
+| `bool` | [npcs_use](#prop-npcs-use) | `true` |
+| `bool` | [npcs_send](#prop-npcs-send) | `true` |
 
 ## Variables
 
@@ -42,6 +44,12 @@ It carries by itself, in every physics step: characters who stand still, are stu
 | `bool` | [go_to](#method-go-to)( `stop: int` ) |
 | `bool` | [go_on](#method-go-on)() |
 | `void` | [set_enabled](#method-set-enabled)( `value: bool` ) |
+| `void` | [hold](#method-hold)() |
+| `bool` | [is_waiting](#method-is-waiting)() |
+| `bool` | [leads_to](#method-leads-to)( `from: int, to: int` ) |
+| `float` | [seconds_between](#method-seconds-between)( `from: int, to: int` ) |
+| `float` | [seconds_for_all](#method-seconds-for-all)() |
+| `bool` | [carries](#method-carries)( `who: Entity` ) |
 | `Dictionary` | [to_save_data](#method-to-save-data)() |
 | `void` | [from_save_data](#method-from-save-data)( `data: Dictionary` ) |
 | `Array[MovingPlatform]` | [all_in](#method-all-in)( `scene_root: Node` ) *static* |
@@ -108,6 +116,14 @@ How long it stands at each stop
 
 *No description yet.*
 
+### bool npcs_use = true {#prop-npcs-use}
+
+NPCs, enemies and companions whose way leads over it take it by themselves. A stop without ground beside it that they can walk on is left out
+
+### bool npcs_send = true {#prop-npcs-send}
+
+They may send it to where they are, and to where they go (one that goes by itself is not sent). Never while a person who plays stands on it
+
 ## Variable descriptions
 
 ### Array[Vector3] stops = [] {#var-stops}
@@ -155,6 +171,30 @@ Sends it to the stop that is next
 ### void set_enabled( value: bool ) {#method-set-enabled}
 
 *No description yet.*
+
+### void hold() {#method-hold}
+
+It stands here a moment longer (somebody steps on or off)
+
+### bool is_waiting() {#method-is-waiting}
+
+Does it stand and wait before it goes on?
+
+### bool leads_to( from: int, to: int ) {#method-leads-to}
+
+Does it ever get from one stop to the other?
+
+### float seconds_between( from: int, to: int ) {#method-seconds-between}
+
+How long it needs from one stop to another over the ones between, with its waiting (seconds)
+
+### float seconds_for_all() {#method-seconds-for-all}
+
+There and back over all its stops (seconds)
+
+### bool carries( who: Entity ) {#method-carries}
+
+Is somebody on it? (Also before it has looked for its riders: after a load)
 
 ### Dictionary to_save_data() {#method-to-save-data}
 
