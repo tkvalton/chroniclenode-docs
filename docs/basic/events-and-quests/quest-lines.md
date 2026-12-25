@@ -26,11 +26,20 @@ A line also starts by itself when the player takes one of its quests.
 |---|---|
 | **Name**, **Description**, **Icon** | What the player sees in the log |
 | **Add Step** | Adds a new step at the end |
-| **A step** | Right-click a step to **add a quest** to it (a catalog opens) or to remove a quest. A step may hold quests from anywhere: the quest line only refers to them |
+| **A step** | Right-click a step to **add a quest** to it (a catalog opens). A step may hold quests from anywhere: the quest line only refers to them |
 | **Add Completion Reward** | A bonus [reward](/basic/shared-systems/rewards) for finishing the whole line, on top of the rewards of each quest. Right-click to edit, remove, move or clear |
 | **On Start Actions**, **On Complete Actions** | [Event actions](/basic/events-and-quests/event-actions) that run when the line starts and when it completes |
 
 When you create a quest while a step is open, the new quest goes into that step.
+
+### Changing the order
+
+| Right-click | Entries |
+|---|---|
+| **A step** | **Add Quest**, **Rename Step** (its new number: the steps run in the order of their numbers), **Move Step Up**, **Move Step Down**, **Delete Step** |
+| **A quest of a step** | **Edit Quest** (opens it), **Duplicate Quest** (a new quest with its own id, in the same step), **Move Up in Step**, **Move Down in Step**, **Move to Different Step**, **Remove from Step** |
+
+An entry that cannot do anything, such as moving the first step up, is greyed out. Each change can be undone. A saved game remembers the quests of the step the player is in, so renaming or moving a step later does not move the player's place in the line, and a step already done is passed over.
 
 ## Things to know
 

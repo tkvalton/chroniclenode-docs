@@ -32,8 +32,13 @@ An element that extends [`HUDUIElement`](/advanced/user-interface/hud/hudui-elem
 |---|---|
 | **Affected by UI scaling** | The element follows the player's **UI scale** setting. Turn it off for something that must keep its size |
 | **Pivot type** | The point the element grows from when it is scaled: a corner, an edge, the centre, or **Custom** (keep the pivot you set by hand) |
+| **Makes room** | The element keeps off the others and inside the window (see below). On by default; off for the breath bar, the flight energy bar, subtitles and speech bubbles |
 
 Without this class an element still works, but it does not scale with the setting and it is not given the signals below. A node in `HUD` that is not a [`HUDUIElement`](/advanced/user-interface/hud/hudui-element) is reported by the [UI Settings editor](/basic/game-settings/ui-settings#the-interface-at-a-glance).
+
+## Elements keep off each other
+
+In a small window, or at a large UI scale, elements would grow over each other or out of the screen. Instead, each keeps its corner and the larger of two that would overlap is drawn a little smaller, as far as needed (never below 40 %); with more room it gets its size back. So the quest tracker stays under the minimap. What counts is what an element draws: an empty quest tracker takes no room. Two that overlap even at the smallest size are taken to be meant that way and are left alone.
 
 ## Adding your own
 

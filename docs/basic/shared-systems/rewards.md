@@ -16,7 +16,7 @@ A **reward** is something given to the player: experience, currency, an item, an
 
 ## Adding a reward
 
-Click the add button next to the list, choose the **type** of reward in the dialog, fill in its fields and confirm. Every reward has a one-line summary ("Experience: +100") that the lists show.
+Click the add button next to the list, choose the **type** of reward in the dialog, fill in its fields and confirm. Factions, items, recipes, skill trees and the like are picked from lists by name. Every reward has a one-line summary ("Experience: +100") that the lists show.
 
 ## The reward types
 

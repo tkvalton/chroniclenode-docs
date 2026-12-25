@@ -27,7 +27,7 @@ Look for a **Requirements** list in these editors:
 
 1. Click the add button next to the Requirements list (**Add Requirement** in the [Abilities editor](/basic/abilities-and-effects/abilities)). A dialog opens.
 2. Choose the **type** from the list.
-3. Fill in its fields and confirm. Double-click an entry of the list to change it; right-click an entry for the edit and remove choices.
+3. Fill in its fields and confirm. A field that means a definition or a placed thing (a faction, a recipe, a skill tree, an NPC) is picked from a list by name. A part of one (a specialization, a skill node, a response) is picked from a list that follows what it belongs to. Double-click an entry of the list to change it; right-click an entry for the edit and remove choices.
 
 ## The requirement types
 
