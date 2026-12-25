@@ -11,6 +11,14 @@ Editor for UISettingsConfig resource
 | | | |
 |---|---|---|
 | `UISettingsConfig` | [config](#var-config) |  |
+| `float` | [save_rest](#var-save-rest) |  |
+| `Variant` | [history](#var-history) | `ResourceHistory.new()` |
+
+## Methods
+
+| | |
+|---|---|
+| `void` | [save_what_is_left](#method-save-what-is-left)() |
 
 ## Signals
 
@@ -25,4 +33,18 @@ Editor for UISettingsConfig resource
 ### UISettingsConfig config {#var-config}
 
 *No description yet.*
+
+### float save_rest {#var-save-rest}
+
+How long after the last change the file is written (the one wait of all editors)
+
+### history = ResourceHistory.new() {#var-history}
+
+The undo of this tab: one step for each setting
+
+## Method descriptions
+
+### void save_what_is_left() {#method-save-what-is-left}
+
+Called by the plugin too, before a game starts and when Godot saves
 

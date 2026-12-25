@@ -35,6 +35,7 @@ A conditional action that only executes its child actions if all conditions are 
 | `void` | [cleanup](#method-cleanup)() |
 | `void` | [force_complete](#method-force-complete)() |
 | `void` | [reset](#method-reset)() |
+| `void` | [resume](#method-resume)() |
 | `Dictionary` | [save](#method-save)() |
 | `void` | [load_data](#method-load-data)( `data: Dictionary` ) |
 
@@ -103,6 +104,10 @@ Override force_complete to force-complete all child actions
 ### void reset() {#method-reset}
 
 Override reset to reset all child actions
+
+### void resume() {#method-resume}
+
+An action that was running when the game was saved goes on in the branch it had taken. The conditions are not asked again: they were, once, and a load has not put every variable back when the events come
 
 ### Dictionary save() {#method-save}
 

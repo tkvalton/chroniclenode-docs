@@ -32,7 +32,7 @@ Use setup_dialog() to prepare any dialog - it will:
 | `UnifiedResourceDialog` | [show_unified_resource_dialog_edit](#method-show-unified-resource-dialog-edit)( `resource: Resource, callback: Callable, is_single_type: bool = false` ) |
 | `UnifiedResourceDialog` | [show_unified_resource_dialog_single_type](#method-show-unified-resource-dialog-single-type)( `resource_script: Script, display_name: String, callback: Callable` ) |
 | `UnifiedResourceDialog` | [show_encounter_action_dialog](#method-show-encounter-action-dialog)( `callback: Callable` ) |
-| `UnifiedResourceDialog` | [show_combat_action_dialog](#method-show-combat-action-dialog)( `callback: Callable` ) |
+| `UnifiedResourceDialog` | [show_combat_action_dialog](#method-show-combat-action-dialog)( `callback: Callable, pauses: bool = true` ) |
 | `UnifiedResourceDialog` | [show_behavior_task_dialog](#method-show-behavior-task-dialog)( `callback: Callable` ) |
 | `InteractionSelectionDialog` | [show_interaction_dialog_for_interactable](#method-show-interaction-dialog-for-interactable)( `callback: Callable, parent_res: Resource = null` ) |
 | `InteractionSelectionDialog` | [show_interaction_dialog_for_entity](#method-show-interaction-dialog-for-entity)( `callback: Callable, parent_res: Resource = null` ) |
@@ -70,9 +70,9 @@ Show unified resource dialog for creating a new single-type resource (e.g., Comb
 
 Show unified resource dialog for encounter actions
 
-### UnifiedResourceDialog show_combat_action_dialog( callback: Callable ) {#method-show-combat-action-dialog}
+### UnifiedResourceDialog show_combat_action_dialog( callback: Callable, pauses: bool = true ) {#method-show-combat-action-dialog}
 
-Show unified resource dialog for combat actions
+Show unified resource dialog for combat actions. `pauses`: a Delay and a Wait are on offer too (not in a list that chooses one action by priority)
 
 ### UnifiedResourceDialog show_behavior_task_dialog( callback: Callable ) {#method-show-behavior-task-dialog}
 

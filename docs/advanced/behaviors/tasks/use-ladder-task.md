@@ -46,6 +46,7 @@ Climb a ladder (any entity can use) Enhanced with proper signal-based movement h
 | `void` | [set_climb_direction](#method-set-climb-direction)( `direction: int` ) |
 | `void` | [set_interaction_distance](#method-set-interaction-distance)( `distance: float` ) |
 | `void` | [cleanup_timers](#method-cleanup-timers)() |
+| `bool` | [uses_path_recovery](#method-uses-path-recovery)() |
 
 ## Enumerations
 
@@ -63,29 +64,29 @@ The options of climb direction: auto detect, up, down.
 
 ### int ladder_id = 0 {#prop-ladder-id}
 
-The unique ID of the ladder to climb
+The ladder in the world
 
 ### ClimbDirection climb_direction = ClimbDirection.AUTO_DETECT {#prop-climb-direction}
 
-Climb direction (0 = auto-detect, 1 = up, -1 = down)
+Up, down, or auto: from the bottom it goes up, from the top it goes down
 
 ### bool move_to_ladder = true {#prop-move-to-ladder}
 
-Whether to move to ladder before climbing
+On: it walks to the ladder first
 
 ### float interaction_distance = 3.0 {#prop-interaction-distance}
 
-Interaction distance from ladder
+How near it must be, in metres. The ladder's own distance counts when that is shorter
 
 *Behavior*
 
 ### float climb_timeout = 30.0 {#prop-climb-timeout}
 
-Maximum time to wait for climb completion (seconds)
+The task fails when the climb takes longer than this many seconds
 
 ### bool interrupt_if_occupied = false {#prop-interrupt-if-occupied}
 
-Whether to interrupt if ladder becomes occupied (for single-climber ladders)
+For a ladder for one climber at a time. On: the task fails when someone is on it. Off: it waits its turn
 
 ## Variable descriptions
 
@@ -170,4 +171,8 @@ Set interaction distance dynamically
 ### void cleanup_timers() {#method-cleanup-timers}
 
 Frees the timers of the task.
+
+### bool uses_path_recovery() {#method-uses-path-recovery}
+
+It uses the settings for when there is no way
 

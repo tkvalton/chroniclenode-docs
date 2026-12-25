@@ -46,6 +46,7 @@ Make entity interact with a specific interactable object by unique ID Enhanced w
 | `bool` | [is_target_accessible](#method-is-target-accessible)() |
 | `void` | [set_max_interaction_distance](#method-set-max-interaction-distance)( `distance: float` ) |
 | `void` | [cleanup_timers](#method-cleanup-timers)() |
+| `bool` | [uses_path_recovery](#method-uses-path-recovery)() |
 
 ## Property descriptions
 
@@ -53,29 +54,29 @@ Make entity interact with a specific interactable object by unique ID Enhanced w
 
 ### int target_interactable_id = 0 {#prop-target-interactable-id}
 
-The unique ID of the interactable to interact with
+The object in the world to use
 
 ### bool move_to_object = true {#prop-move-to-object}
 
-Whether to move to the object before interacting
+On: it walks to the object first. Off: the task fails when the object is too far away
 
 ### bool force_walking = false {#prop-force-walking}
 
-Whether to force walking instead of running
+On: it walks. Off: it runs
 
 ### float max_interaction_distance = 2.0 {#prop-max-interaction-distance}
 
-Maximum distance to attempt interaction from
+How near it must be, in metres. The object's own distance counts when that is shorter
 
 ### bool face_object = true {#prop-face-object}
 
-Whether to face the object before interacting
+On: it turns to the object first
 
 *Post-Interaction*
 
 ### float wait_time = 0.0 {#prop-wait-time}
 
-Time to wait after interaction before completing (0 = complete immediately)
+Seconds it waits after using the object. 0 = the task is done at once
 
 ## Variable descriptions
 
@@ -160,4 +161,8 @@ Set interaction distance dynamically
 ### void cleanup_timers() {#method-cleanup-timers}
 
 Frees the timers of the task.
+
+### bool uses_path_recovery() {#method-uses-path-recovery}
+
+It uses the settings for when there is no way
 

@@ -23,10 +23,17 @@ Where a sound comes from: one track with its own options, an album, or a Dynamic
 | `float` | [fade_seconds](#prop-fade-seconds) | `-1.0` |
 | `SoundSource` | [night_source](#prop-night-source) | `null` |
 
+## Variables
+
+| | | |
+|---|---|---|
+| `bool` | [once](#var-once) | `false` |
+
 ## Methods
 
 | | |
 |---|---|
+| `SoundSource` | [played_once](#method-played-once)() |
 | `SoundSource` | [of_track](#method-of-track)( `path: String, p_loop: bool = true, p_volume_db: float = 0.0` ) *static* |
 | `SoundSource` | [of_album](#method-of-album)( `p_album_id: int` ) *static* |
 | `SoundSource` | [of_dynamic](#method-of-dynamic)( `p_dynamic_id: int, p_start_state: String = ""` ) *static* |
@@ -103,7 +110,17 @@ The seconds the sound takes to come in when this source starts (-1 = the project
 
 What plays at night instead of this (the day) source: a source of its own (a track, an album or a Dynamic Music with its options). Null = the same all day and all night. The sun decides when it is night (TimeOfDay: between the sunset and the sunrise of the Sun config), and the sound changes over the fade of the source that starts
 
+## Variable descriptions
+
+### bool once = false {#var-once}
+
+Plays once, then goes (set by an event that returns to the music of the place; not saved)
+
 ## Method descriptions
+
+### SoundSource played_once() {#method-played-once}
+
+A copy that plays once (a track) or once through (an album), with its night version
 
 ### SoundSource of_track( path: String, p_loop: bool = true, p_volume_db: float = 0.0 ) {#method-of-track}
 

@@ -39,7 +39,7 @@ How many of the item
 
 ### bool from_inventory = true {#prop-from-inventory}
 
-True takes the item out of the bag of the entity (the task fails when it has none); false makes new ones
+On: the item comes out of the bag of the NPC, and the task fails when it has none. Off: a new one is made
 
 ### int item_level = 0 {#prop-item-level}
 
@@ -47,7 +47,7 @@ The item level a generated item is made at when it is made new (0 = the level of
 
 ### bool launch = false {#prop-launch}
 
-True throws the item up so it falls and bounces (if the Gameplay Config uses physics), false puts it down
+On: the item is thrown up, falls and bounces (if the Gameplay Config uses physics). Off: it is put down
 
 ## Method descriptions
 

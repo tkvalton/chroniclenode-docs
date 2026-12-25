@@ -16,11 +16,11 @@ The combat script owns and manages all action states, making decisions about whe
 |---|---|---|
 | `bool` | [auto_basic_attack](#prop-auto-basic-attack) | `true` |
 | `float` | [basic_attack_interval](#prop-basic-attack-interval) | `0.5` |
+| `LeashRule` | [leash](#prop-leash) | `LeashRule.GAME_SETTING` |
+| `float` | [leash_distance](#prop-leash-distance) | `40.0` |
 | `bool` | [uses_target_search](#prop-uses-target-search) | `true` |
 | `bool` | [uses_chasing](#prop-uses-chasing) | `true` |
 | `bool` | [uses_attacking](#prop-uses-attacking) | `true` |
-| `bool` | [uses_following](#prop-uses-following) | `false` |
-| `bool` | [uses_player_command](#prop-uses-player-command) | `false` |
 | `AttackLogicType` | [attack_logic_type](#prop-attack-logic-type) | `AttackLogicType.SIMPLE` |
 | `AttackStateLogic` | [attack_state_logic](#prop-attack-state-logic) |  |
 | `PhaseSystem` | [phase_system](#prop-phase-system) |  |
@@ -49,6 +49,10 @@ The combat script owns and manages all action states, making decisions about whe
 | `void` | [end_combat](#method-end-combat)() |
 | `void` | [add_fight_add](#method-add-fight-add)( `add: NPC` ) |
 | `void` | [process_combat](#method-process-combat)( `delta: float` ) |
+| `void` | [go_on_with_actions](#method-go-on-with-actions)( `delta: float` ) |
+| `bool` | [keeps_place](#method-keeps-place)() |
+| `bool` | [has_actions_running](#method-has-actions-running)() |
+| `void` | [stop_actions](#method-stop-actions)() |
 | `void` | [change_state](#method-change-state)( `state_name: ActionStateName, from_death: bool = false` ) |
 | `ActionStateName` | [get_current_state_name](#method-get-current-state-name)() |
 | `bool` | [has_state](#method-has-state)( `state_name: ActionStateName` ) |
@@ -84,39 +88,47 @@ Type of attack logic this script uses
 - **TIMELINE** = `2` - Scripted sequence based on time/phases (Scenario 2 - boss)
 - **TACTICAL** = `3` - Complex positioning and action decisions (Scenario 3 - action RPG)
 
+### enum LeashRule {#enum-leashrule}
+
+How far a unit follows (see Leash)
+
+- **GAME_SETTING** = `0`
+- **OWN_DISTANCE** = `1`
+- **NEVER** = `2`
+
 ## Property descriptions
 
 *Script Settings*
 
 ### bool auto_basic_attack = true {#prop-auto-basic-attack}
 
-Whether to perform basic attacks automatically when no other actions available
+Whether the unit uses its basic attack when it has nothing else to do. Off, and with no attack logic, it never attacks
 
 ### float basic_attack_interval = 0.5 {#prop-basic-attack-interval}
 
-Minimum interval between basic attacks (seconds)
+The least time between two basic attacks that the script starts, in seconds. The speed of the weapon counts as well: the longer of the two
+
+### LeashRule leash = LeashRule.GAME_SETTING {#prop-leash}
+
+How far the unit follows from where it joined the fight. Farther than that, or with a target it cannot get to for 10 seconds, it gives up: it walks back to that place, cannot be hurt or pulled on its way, and is healthy again. Game setting: the Leash Distance of Game Settings, Gameplay. Own distance: the one below. Never: it does not give up (a boss in its hall)
+
+### float leash_distance = 40.0 {#prop-leash-distance}
+
+How far it follows, with Own distance. A boss that walks through its hall by its own actions needs more than the size of the hall
 
 *State Configuration*
 
 ### bool uses_target_search = true {#prop-uses-target-search}
 
-Which states this combat script uses (determines valid transitions)
+On: when its target is dead or gone, the unit looks for another enemy of the fight, and leaves the fight when there is none. Off: it does not look for one. It goes on with whoever fights it already (the highest threat), or with the next one that hits it, and stands there until then or until the fight ends
 
 ### bool uses_chasing = true {#prop-uses-chasing}
 
-True when the script has a chasing state.
+On: the unit goes after a target that is out of its reach. Off: it fights from where it stands, and leaves the fight when its target is out of reach
 
 ### bool uses_attacking = true {#prop-uses-attacking}
 
-True when the script has an attacking state.
-
-### bool uses_following = false {#prop-uses-following}
-
-True when the script has a following state (a companion follows its leader).
-
-### bool uses_player_command = false {#prop-uses-player-command}
-
-True when the script has a state where the player gives the orders.
+On: the unit attacks a target in its reach. Off: it goes after its target but does not attack
 
 *Combat Behavior*
 
@@ -195,6 +207,22 @@ Remembers an NPC this entity called into its fight (a Spawn NPC action with Remo
 ### void process_combat( delta: float ) {#method-process-combat}
 
 Called every frame to process combat logic
+
+### void go_on_with_actions( delta: float ) {#method-go-on-with-actions}
+
+One tick of what takes time in the actions of the reactions and the phases: their combos, delays and waits. (Outside a fight it is called on its own: a reaction can come there too.) One that is stunned, confused or flees goes on after it, like the combos of the attack logic
+
+### bool keeps_place() {#method-keeps-place}
+
+Did an action send the entity somewhere, and what it went there for is still to come? Or does it cast, with steps after it? Then it is not made to chase its target meanwhile
+
+### bool has_actions_running() {#method-has-actions-running}
+
+Do actions of a reaction or of a phase still run?
+
+### void stop_actions() {#method-stop-actions}
+
+Ends the actions of the reactions and the phases that still run
 
 ### void change_state( state_name: ActionStateName, from_death: bool = false ) {#method-change-state}
 

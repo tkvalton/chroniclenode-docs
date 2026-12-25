@@ -24,6 +24,7 @@ A task is described by a Dictionary: kind     "route" (points, one after the oth
 | `String` | [fallback_text](#method-fallback-text)( `script: ModularBehaviorScript` ) *static* |
 | `Dictionary` | [script_users](#method-script-users)( `script_id: int` ) *static* |
 | `String` | [trigger_text](#method-trigger-text)( `reaction: BehaviorReaction` ) *static* |
+| `String` | [reaction_task_text](#method-reaction-task-text)( `reaction: BehaviorReaction` ) *static* |
 | `int` | [reaction_target_index](#method-reaction-target-index)( `reaction: BehaviorReaction, script: ModularBehaviorScript` ) *static* |
 | `String` | [reaction_action_text](#method-reaction-action-text)( `reaction: BehaviorReaction, script: ModularBehaviorScript` ) *static* |
 | `String` | [reaction_summary](#method-reaction-summary)( `reaction: BehaviorReaction, script: ModularBehaviorScript` ) *static* |
@@ -39,7 +40,6 @@ A task is described by a Dictionary: kind     "route" (points, one after the oth
 - `float` **MARK** = `0.3` - The size of the mark of a point, in metres
 - `float` **LIFT** = `0.15` - How high over the point the lines are drawn (so they are not inside the ground)
 - `int` **CIRCLE_SEGMENTS** = `40` - The number of segments of the circle of an area
-- `Array[int]` **WORKING_TRIGGERS** = `[` - The triggers that really fire (BehaviorReaction._connect_trigger_signals connects these; the others are in the list of the window but nothing connects them yet)
 
 ## Method descriptions
 
@@ -82,6 +82,10 @@ Who uses a script: &#123;"definitions": [names of the NPC definitions that have 
 ### String trigger_text( reaction: BehaviorReaction ) {#method-trigger-text}
 
 What starts a reaction, as words ("the player comes within 10 m")
+
+### String reaction_task_text( reaction: BehaviorReaction ) {#method-reaction-task-text}
+
+The row of the task a reaction runs
 
 ### int reaction_target_index( reaction: BehaviorReaction, script: ModularBehaviorScript ) {#method-reaction-target-index}
 

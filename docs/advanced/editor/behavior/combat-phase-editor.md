@@ -17,12 +17,13 @@ Editor for managing BossPhase resources in a PhaseSystem
 | `Button` | [add_phase_button](#var-add-phase-button) |  |
 | `ConditionalEditDialog` | [condition_dialog](#var-condition-dialog) |  |
 | `DialogManager` | [dialog_manager](#var-dialog-manager) |  |
+| `CombatActionParts` | [parts](#var-parts) |  |
 
 ## Methods
 
 | | |
 |---|---|
-| `void` | [load_phase_system](#method-load-phase-system)( `p_phase_system: PhaseSystem` ) |
+| `void` | [load_phase_system](#method-load-phase-system)( `p_phase_system: PhaseSystem, script_id: int = -1` ) |
 | `PhaseSystem` | [get_phase_system](#method-get-phase-system)() |
 | `AttackStateLogic` | [get_current_attack_logic](#method-get-current-attack-logic)() |
 | `void` | [copy_attack_logic_to_phase](#method-copy-attack-logic-to-phase)( `attack_logic: AttackStateLogic` ) |
@@ -63,11 +64,15 @@ Editor for managing BossPhase resources in a PhaseSystem
 
 *No description yet.*
 
+### CombatActionParts parts {#var-parts}
+
+The steps of combos, conditions and what a Wait waits for, and the right-click menu of the actions
+
 ## Method descriptions
 
-### void load_phase_system( p_phase_system: PhaseSystem ) {#method-load-phase-system}
+### void load_phase_system( p_phase_system: PhaseSystem, script_id: int = -1 ) {#method-load-phase-system}
 
-*No description yet.*
+Shows the phases of a script. Another script starts at its first phase, the same one stays where it is
 
 ### PhaseSystem get_phase_system() {#method-get-phase-system}
 

@@ -2,9 +2,9 @@
 
 # MainToolbar
 
-**Inherits:** [HBoxContainer](https://docs.godotengine.org/en/stable/classes/class_hboxcontainer.html)
+**Inherits:** `HFlowContainer`
 
-Adaptive toolbar that changes buttons based on current category
+Adaptive toolbar that changes buttons based on current category. Tabs that have no room go on in a next row: they never set how wide the page is
 
 ## Variables
 

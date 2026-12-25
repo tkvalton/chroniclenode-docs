@@ -43,6 +43,8 @@ The Local Events tab: the small events of the world you have open. Each rule is 
 | `Button` | [down_button](#var-down-button) |  |
 | `PopupMenu` | [context_menu](#var-context-menu) |  |
 | `EventTypeManager` | [type_manager](#var-type-manager) | `null` |
+| `AcceptDialog` | [branch_window](#var-branch-window) | `null` |
+| `LocalBranchTree` | [branch_tree](#var-branch-tree) | `null` |
 
 ## Methods
 
@@ -70,6 +72,8 @@ The Local Events tab: the small events of the world you have open. Each rule is 
 | `void` | [remove_row](#method-remove-row)( `rule: LocalEvent, side: int, index: int` ) |
 | `void` | [move_row](#method-move-row)( `rule: LocalEvent, side: int, index: int, delta: int` ) |
 | `void` | [edit_row](#method-edit-row)( `rule: LocalEvent, side: int, index: int` ) |
+| `void` | [edit_branches](#method-edit-branches)( `rule: LocalEvent, index: int` ) |
+| `void` | [close_branches](#method-close-branches)() |
 | `void` | [request_more](#method-request-more)( `side: int` ) |
 | `void` | [start_pick](#method-start-pick)( `rule: LocalEvent, unit: Resource` ) |
 | `void` | [stop_pick](#method-stop-pick)() |
@@ -101,6 +105,7 @@ What the right click menu of a row does
 - **DUPLICATE** = `5`
 - **RENAME** = `6`
 - **ENABLE** = `7`
+- **BRANCHES** = `8`
 
 ## Variable descriptions
 
@@ -236,6 +241,14 @@ The problems of every rule of the scene (LocalEventCheck.check_scene): local_id 
 
 *No description yet.*
 
+### AcceptDialog branch_window = null {#var-branch-window}
+
+*No description yet.*
+
+### LocalBranchTree branch_tree = null {#var-branch-tree}
+
+*No description yet.*
+
 ## Method descriptions
 
 ### void load_scene( root: Node ) {#method-load-scene}
@@ -325,6 +338,14 @@ Adds the row of a palette entry to the chosen rule
 ### void edit_row( rule: LocalEvent, side: int, index: int ) {#method-edit-row}
 
 The window with every setting of a row (the same as the event editor's)
+
+### void edit_branches( rule: LocalEvent, index: int ) {#method-edit-branches}
+
+The branches of an If or a Switch row, in a window with the event editor's tree. Every change in it is one step of Undo
+
+### void close_branches() {#method-close-branches}
+
+*No description yet.*
 
 ### void request_more( side: int ) {#method-request-more}
 

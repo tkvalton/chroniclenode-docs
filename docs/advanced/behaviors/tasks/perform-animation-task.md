@@ -33,6 +33,7 @@ The NPC plays a social animation (an emote, an action, a random one) and the tas
 | `void` | [execute_task_hold](#method-execute-task-hold)() |
 | `void` | [execute_task_interrupt](#method-execute-task-interrupt)() |
 | `void` | [execute_task_fail](#method-execute-task-fail)() |
+| `bool` | [has_places](#method-has-places)() |
 
 ## Constants
 
@@ -46,7 +47,7 @@ The NPC plays a social animation (an emote, an action, a random one) and the tas
 
 ### AnimationSelectionSocial animation_selection {#prop-animation-selection}
 
-The animation selection to play
+The animation it plays
 
 ### int loop_count = 0 {#prop-loop-count}
 
@@ -56,11 +57,11 @@ How many times it plays (0 = once). With a *Task Duration*, a clip that loops go
 
 ### Vector3 facing_direction = Vector3.ZERO {#prop-facing-direction}
 
-Direction to face before starting animation (Vector3.ZERO = no change)
+The way it turns before it starts, as a direction (X, Y, Z). All zeros = it stays turned as it is
 
 ### Vector3 animation_position = Vector3.ZERO {#prop-animation-position}
 
-Position to move to before starting (Vector3.ZERO = where it stands)
+Where it walks to before it starts. All zeros = it stays where it stands
 
 ## Variable descriptions
 
@@ -101,4 +102,8 @@ Called when something interrupts the task.
 ### void execute_task_fail() {#method-execute-task-fail}
 
 Called when the task fails.
+
+### bool has_places() {#method-has-places}
+
+Its places can be distances from where the NPC is placed
 

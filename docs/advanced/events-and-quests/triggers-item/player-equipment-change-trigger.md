@@ -43,7 +43,7 @@ Specific player slot to track
 
 ### int item_id = 0 {#prop-item-id}
 
-Specific item ID to track
+The item (0 = any item)
 
 ### EquipmentChangeType equipment_change_type = EquipmentChangeType.EQUIPPED {#prop-equipment-change-type}
 

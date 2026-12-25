@@ -45,6 +45,10 @@ Emitted when the button is pressed.
 
 Emitted when a template is picked (or the custom character).
 
+## Constants
+
+- `int` **SMALLEST_FONT_SIZE** = `11` - The smallest letters a long name gets.
+
 ## Property descriptions
 
 ### Color text_normal_color = Color(0.8, 0.8, 0.8) {#prop-text-normal-color}

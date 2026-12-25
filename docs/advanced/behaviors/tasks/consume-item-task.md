@@ -45,25 +45,25 @@ Consume consumable items from the entity's inventory
 
 ### int item_id = 0 {#prop-item-id}
 
-The item ID to consume
+The item to use up, from the bag of the NPC
 
 ### int quantity = 1 {#prop-quantity}
 
-How many of the item to consume
+How many of the item
 
 *Behavior*
 
 ### bool fail_if_item_not_found = true {#prop-fail-if-item-not-found}
 
-Whether to fail if the item is not found in inventory
+On: without the item in the bag the task fails. Off: it counts as done
 
 ### bool fail_if_insufficient_quantity = true {#prop-fail-if-insufficient-quantity}
 
-Whether to fail if there isn't enough quantity in inventory
+On: with fewer items than asked for the task fails. Off: it uses what there is
 
 ### bool fail_if_not_consumable = true {#prop-fail-if-not-consumable}
 
-Whether to fail if the item cannot be consumed (not consumable)
+On: an item that cannot be consumed makes the task fail. Off: the task counts as done
 
 ## Variable descriptions
 

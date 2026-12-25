@@ -21,6 +21,7 @@ NPCDefinition extends EntityDefinition with combat stats, AI behavior, and loot 
 | `QuestGiverVFXSet` | [quest_giver_vfx](#prop-quest-giver-vfx) |  |
 | `bool` | [never_moves](#prop-never-moves) | `false` |
 | `bool` | [can_be_pushed](#prop-can-be-pushed) | `false` |
+| `bool` | [opens_doors](#prop-opens-doors) | `true` |
 | `Array[LootRule]` | [loot_rules](#prop-loot-rules) | `[]` |
 | `LootTableLogic` | [loot_table_logic](#prop-loot-table-logic) | `LootTableLogic.NONE` |
 | `int` | [loot_table](#prop-loot-table) | `0` |
@@ -176,6 +177,10 @@ It never leaves its place: a turret, a totem, a plant that bites. It turns, cast
 ### bool can_be_pushed = false {#prop-can-be-pushed}
 
 With Never Moves: pushes, pulls, swaps, water and wind move it all the same, as they move a rooted character. Off = it is fixed to the ground
+
+### bool opens_doors = true {#prop-opens-doors}
+
+It opens the doors its way leads through and shuts them again (DoorInteraction, Npcs Use). Off for animals and the like: a closed door stops it
 
 *Loot Configuration*
 

@@ -31,8 +31,13 @@ UseAbilityTask uses a specific ability on the current target. This is a common b
 | `void` | [execute_task_complete](#method-execute-task-complete)() |
 | `void` | [execute_task_interrupt](#method-execute-task-interrupt)() |
 | `void` | [execute_task_fail](#method-execute-task-fail)() |
+| `void` | [handle_path_failure](#method-handle-path-failure)() |
 | `AbilityInstance` | [get_ability_instance](#method-get-ability-instance)() |
 | `float` | [get_target_distance](#method-get-target-distance)() |
+
+## Constants
+
+- `int` **MAX_WALKS** = `10` - After this many walks it gives up a target that keeps away
 
 ## Property descriptions
 
@@ -40,21 +45,21 @@ UseAbilityTask uses a specific ability on the current target. This is a common b
 
 ### int ability_id = 0 {#prop-ability-id}
 
-The ID of the ability to use
+The ability. The NPC must have it
 
 ### bool face_target = true {#prop-face-target}
 
-Whether to face the target before using ability
+On: it turns to its target first
 
 *Range Check*
 
 ### bool move_into_range = true {#prop-move-into-range}
 
-Whether to move into range if target is too far
+On: it walks nearer when the target is out of range, and uses the ability when it is there. The task fails when there is no way, or the target keeps away. Off: the task fails when the target is out of range
 
 ### float min_distance = 0.5 {#prop-min-distance}
 
-Minimum distance to maintain from target
+It does not go nearer to the target than this, in metres
 
 ## Variable descriptions
 
@@ -87,6 +92,10 @@ Called when something interrupts the task.
 ### void execute_task_fail() {#method-execute-task-fail}
 
 Called when the task fails.
+
+### void handle_path_failure() {#method-handle-path-failure}
+
+There is no way there
 
 ### AbilityInstance get_ability_instance() {#method-get-ability-instance}
 

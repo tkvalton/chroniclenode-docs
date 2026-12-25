@@ -15,17 +15,9 @@ The icons of the mini map: the map marker list (MapMarkerRegistry) drawn as Cont
 - **The player** is the arrow in the middle (the `player` icon, turned to where the player faces).
 - **How often:** the camera points every frame, the markers that follow a node move with the registry (10 times a second); this layer redraws every frame while it is visible.
 - `world_at(point)` gives the place of the world under a point of the layer: a click on the mini map opens the world map there.
-- **Discovery** (M3): markers are drawn as the player knows them (MapMarkerInfo.get_state; hidden ones and creatures in the map fog are left out by the registry), and outdoors the map fog of the
-
-world (MapDiscovery.fog) is drawn under the icons, inside the round edge.
-
-- **Quests and routes** (M4): the areas of the objectives (circles, cut to the edge; a zone an objective asks for is its marker only), the route to the followed target (the part of it outdoors,
-
-or in the interior the player is in; dashed where it is a straight line) and the followed marker with a ring. MapNavigation gives the route; nothing is worked out here.
-
-- **The player's settings** (M6, MapLook): the size of the icons; the route is drawn only while the player wants it; what a marker is to the player as a shape behind it; high contrast darkens the
-
-picture under the icons and puts each on a dark disc with a light edge.
+- **Discovery** (M3): markers are drawn as the player knows them (MapMarkerInfo.get_state; hidden ones and creatures in the map fog are left out by the registry), and outdoors the map fog of the world (MapDiscovery.fog) is drawn under the icons, inside the round edge.
+- **Quests and routes** (M4): the areas of the objectives (circles, cut to the edge; a zone an objective asks for is its marker only), the route to the followed target (the part of it outdoors, or in the interior the player is in; dashed where it is a straight line) and the followed marker with a ring. MapNavigation gives the route; nothing is worked out here.
+- **The player's settings** (M6, MapLook): the size of the icons; the route is drawn only while the player wants it; what a marker is to the player as a shape behind it; high contrast darkens the picture under the icons and puts each on a dark disc with a light edge.
 
 ## Properties
 

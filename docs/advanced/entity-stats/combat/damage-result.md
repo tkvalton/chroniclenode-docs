@@ -51,6 +51,7 @@ Created by CombatManager.apply_damage, completed by each phase (attacker's calcu
 | `void` | [add_step_taken](#method-add-step-taken)( `step: ModifierStep` ) |
 | `void` | [mark_avoided](#method-mark-avoided)( `record: TriggerRecord` ) |
 | `void` | [mark_missed](#method-mark-missed)( `record: TriggerRecord` ) |
+| `void` | [mark_evaded](#method-mark-evaded)() |
 | `void` | [mark_immune](#method-mark-immune)( `p_immunity_id: int = 0` ) |
 | `void` | [mark_negated](#method-mark-negated)() |
 | `void` | [mark_target_dead](#method-mark-target-dead)() |
@@ -227,6 +228,10 @@ An avoid trigger negated the hit: nothing after this point reaches the pools
 ### void mark_missed( record: TriggerRecord ) {#method-mark-missed}
 
 An avoid trigger in the attacker's phase (a miss) ended the hit: the target is never touched
+
+### void mark_evaded() {#method-mark-evaded}
+
+The target gave up its chase and is on its way home (Leash): nothing touches it
 
 ### void mark_immune( p_immunity_id: int = 0 ) {#method-mark-immune}
 

@@ -36,7 +36,9 @@ Two places to extend (multiplayer audit, section 7): `check` looks at every requ
 | `void` | [end_use](#method-end-use)( `player: Entity, interaction: Interaction` ) |
 | `String` | [interact](#method-interact)( `player: Entity, thing: Variant` ) |
 | `bool` | [is_in_reach](#method-is-in-reach)( `player: Entity, thing: Variant` ) *static* |
-| `String` | [take_item](#method-take-item)( `player: Entity, pile: InventoryComponent, item: ItemInstance, quantity: int = -1, source: Variant = null` ) |
+| `String` | [take_item](#method-take-item)( `player: Entity, pile: InventoryComponent, item: ItemInstance, quantity: int = -1, source: Variant = null, onto: InventorySlotInstance = null` ) |
+| `String` | [take_all](#method-take-all)( `player: Entity, pile: InventoryComponent, source: Variant = null` ) |
+| `String` | [take_money](#method-take-money)( `player: Entity, pile: InventoryComponent, source: Variant = null` ) |
 | `String` | [move_item](#method-move-item)( `player: Entity, item: ItemInstance, to_slot: InventorySlotInstance, quantity: int = -1, from_slot_seen: InventorySlotInstance = null` ) |
 | `String` | [equip_to_slot](#method-equip-to-slot)( `player: Entity, item: ItemInstance, slot: EquipmentSlotInstance, wearer: Entity = null` ) |
 | `String` | [unequip_to](#method-unequip-to)( `player: Entity, slot: EquipmentSlotInstance, to_slot: InventorySlotInstance = null, wearer: Entity = null` ) |
@@ -49,6 +51,7 @@ Two places to extend (multiplayer audit, section 7): `check` looks at every requ
 | `String` | [respawn](#method-respawn)( `player: Entity, member: Entity = null` ) |
 | `Dictionary` | [buy](#method-buy)( `player: Entity, vendor: VendorInventoryComponent, item_id: int, quantity: int` ) |
 | `Dictionary` | [sell](#method-sell)( `player: Entity, vendor: VendorInventoryComponent, item: ItemInstance, quantity: int` ) |
+| `Dictionary` | [buy_back](#method-buy-back)( `player: Entity, vendor: VendorInventoryComponent, entry_number: int` ) |
 | `Dictionary` | [repair](#method-repair)( `player: Entity, vendor: VendorInventoryComponent, item: ItemInstance = null` ) |
 | `Dictionary` | [learn](#method-learn)( `player: Entity, trainer: TrainerInteraction, lesson: TrainerLesson` ) |
 | `bool` | [craft](#method-craft)( `player: Entity, station: CraftingInteraction, recipe: CraftingRecipeDefinition, quantity: int = 1` ) |
@@ -80,8 +83,11 @@ A request ran (the system's own function may still have said no: its result is g
 - `StringName` **USE_ITEM** = `&"use_item"` - &#123;"item": ItemInstance, "target", "has_target": bool (false = the user's own target), "aim": as USE_ABILITY&#125;
 - `StringName` **INTERACT** = `&"interact"` - &#123;"thing": an NPC, an object, a dropped item&#125;
 - `StringName` **TAKE_ITEM** = `&"take_item"` - &#123;"pile": InventoryComponent, "item": ItemInstance, "quantity": int, "source": what the pile belongs to&#125;: from a corpse, a chest, a bag that is open
+- `StringName` **TAKE_ALL** = `&"take_all"` - &#123;"pile", "source"&#125;: the money and everything that fits
+- `StringName` **TAKE_MONEY** = `&"take_money"` - &#123;"pile", "source"&#125;: the money alone
 - `StringName` **BUY** = `&"buy"` - &#123;"vendor": VendorInventoryComponent, "item_id": int, "quantity": int&#125;
 - `StringName` **SELL** = `&"sell"` - &#123;"vendor", "item": ItemInstance, "quantity": int&#125;
+- `StringName` **BUY_BACK** = `&"buy_back"` - &#123;"vendor", "entry": the number of the entry (BuyBackLists.Entry.number)&#125;: what the player sold there
 - `StringName` **REPAIR** = `&"repair"` - &#123;"vendor", "item": one piece, or null for everything worn&#125;
 - `StringName` **LEARN** = `&"learn"` - &#123;"trainer": TrainerInteraction, "lesson": TrainerLesson&#125;
 - `StringName` **CRAFT** = `&"craft"` - &#123;"station": CraftingInteraction, "recipe": CraftingRecipeDefinition, "quantity": int&#125;
@@ -174,9 +180,17 @@ The player uses a thing: talks to an NPC, opens a chest, pulls a lever, picks up
 
 Is the thing close enough for the player to use: the interact key found it, or the player is within its use distance (and a little more)
 
-### String take_item( player: Entity, pile: InventoryComponent, item: ItemInstance, quantity: int = -1, source: Variant = null ) {#method-take-item}
+### String take_item( player: Entity, pile: InventoryComponent, item: ItemInstance, quantity: int = -1, source: Variant = null, onto: InventorySlotInstance = null ) {#method-take-item}
 
-The player takes an item (all of `quantity`, or what fits) from a pile that is open to them: a corpse, a chest, a bag. The item must still be in the pile (another player may have taken it: N41), and nobody else may be using the pile (`source`: what the pile belongs to, the corpse or the chest; the pile's owner when not given). It leaves the pile before it goes into the bag, and goes back if the bag refuses it. "" = it was taken (or the part that fits)
+The player takes an item (all of `quantity`, or what fits) from a pile that is open to them: a corpse, a chest, a bag. The item must still be in the pile (another player may have taken it: N41), and nobody else may be using the pile (`source`: what the pile belongs to, the corpse or the chest; the pile's owner when not given). It leaves the pile before it goes into the bag, and goes back if the bag refuses it. "" = it was taken (or the part that fits) `onto`: the slot it was dropped on, of a bag the player may use. It lands there when there is room for it, and in the first free slot of that bag otherwise
+
+### String take_all( player: Entity, pile: InventoryComponent, source: Variant = null ) {#method-take-all}
+
+The player takes the money and everything that fits from a pile that is open to them, each thing by the rules of taking it alone. What is refused stays, and they are told once why (the first reason). With nothing left the pile's window closes and its use ends. "" = everything was taken
+
+### String take_money( player: Entity, pile: InventoryComponent, source: Variant = null ) {#method-take-money}
+
+The player takes the money of a pile that is open to them. "" = all of it was taken
 
 ### String move_item( player: Entity, item: ItemInstance, to_slot: InventorySlotInstance, quantity: int = -1, from_slot_seen: InventorySlotInstance = null ) {#method-move-item}
 
@@ -225,6 +239,10 @@ The player buys from a vendor whose shop they have open. The result is the vendo
 ### Dictionary sell( player: Entity, vendor: VendorInventoryComponent, item: ItemInstance, quantity: int ) {#method-sell}
 
 The player sells an item of their bag (`quantity` of that stack, never more than the stack: N42) to a vendor whose shop they have open. The result is the vendor's (VendorInventoryComponent.buy_item_from_player)
+
+### Dictionary buy_back( player: Entity, vendor: VendorInventoryComponent, entry_number: int ) {#method-buy-back}
+
+The player buys back something they sold to a vendor whose shop they have open: the number of an entry of VendorInventoryComponent.get_buy_back. The result is the vendor's (VendorInventoryComponent.sell_back_to_player)
 
 ### Dictionary repair( player: Entity, vendor: VendorInventoryComponent, item: ItemInstance = null ) {#method-repair}
 

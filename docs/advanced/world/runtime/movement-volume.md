@@ -17,9 +17,7 @@ A space that changes how whoever is in it moves: water to swim in, a room with n
 The presets fill the fields for the usual cases: Water, Weightless, Lava, River and No-fly zone (the Unique Object panel has a menu of them, and *Save as preset* for your own).
 
 - **Flow.** A volume can carry whoever is in it, like a river or a wind: a direction (the way the volume points: turn it) and a speed. It is added to how they move: a strong current sweeps them away, a weak one can be swum against.
-- **The look.** A volume draws nothing by itself. Give it a **look** and it draws the top, the bottom or all six faces of its box shape with a material of yours (a shader, or a texture): the water, the lava,
-
-a cloud. The Water and Lava presets come with a shader of the toolkit.
+- **The look.** A volume draws nothing by itself. Give it a **look** and it draws the top, the bottom or all six faces of its box shape with a material of yours (a shader, or a texture): the water, the lava, a cloud. The Water and Lava presets come with a shader of the toolkit.
 
 ## Properties
 

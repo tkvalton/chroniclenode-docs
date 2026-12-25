@@ -20,6 +20,7 @@ Enhanced faction definition with reputation levels and relationships
 
 | | | |
 |---|---|---|
+| `int` | [player_faction_id](#var-player-faction-id) | `Database.ID_PLAYER_FACTION` |
 | `Dictionary` | [runtime_reputation](#var-runtime-reputation) | `{}` |
 
 ## Methods
@@ -31,8 +32,10 @@ Enhanced faction definition with reputation levels and relationships
 | `int` | [get_reputation](#method-get-reputation)( `other_faction_id: int` ) |
 | `ReputationLevel` | [get_standing_level](#method-get-standing-level)( `other_faction_id: int` ) |
 | `String` | [get_standing_name](#method-get-standing-name)( `other_faction_id: int` ) |
-| `ReputationLevel` | [get_reputation_level_for_value](#method-get-reputation-level-for-value)( `reputation: int` ) |
-| `ReputationLevel` | [get_reputation_level_by_name](#method-get-reputation-level-by-name)( `level_name: String` ) |
+| `Array[ReputationLevel]` | [levels_with](#method-levels-with)( `other_faction_id: int` ) |
+| `Array[ReputationLevel]` | [levels_of](#method-levels-of)( `faction_id: int` ) *static* |
+| `ReputationLevel` | [level_for_value](#method-level-for-value)( `levels: Array[ReputationLevel], reputation: int` ) *static* |
+| `ReputationLevel` | [level_named](#method-level-named)( `levels: Array[ReputationLevel], level_name: String` ) *static* |
 | `void` | [add_reputation_level](#method-add-reputation-level)( `level: ReputationLevel` ) |
 | `bool` | [remove_reputation_level](#method-remove-reputation-level)( `level_name: String` ) |
 | `Array[String]` | [get_reputation_level_names](#method-get-reputation-level-names)() |
@@ -68,7 +71,7 @@ Primary color associated with this faction
 
 ### Array[ReputationLevel] reputation_levels = [] {#prop-reputation-levels}
 
-Reputation levels for this faction (sorted by min_reputation)
+The levels that name a standing with this faction and say whether it is hostile or friendly (sorted by min_reputation). Empty: those of the player's faction
 
 ### Dictionary faction_relationships =  {#prop-faction-relationships}
 
@@ -83,6 +86,10 @@ Whether this faction is a built-in system faction
 Skill trees of this faction (ids of the skill_tree type). They open once the party has met the faction (it has a standing with it) and spend the points of the faction pools (SkillPointPool.scope)
 
 ## Variable descriptions
+
+### int player_faction_id = Database.ID_PLAYER_FACTION {#var-player-faction-id}
+
+The player's faction (the faction manager keeps it): a standing between the player and a faction is named by the levels of that faction, from both sides
 
 ### Dictionary runtime_reputation =  {#var-runtime-reputation}
 
@@ -110,13 +117,21 @@ Get current standing level with another faction
 
 Get standing name with another faction
 
-### ReputationLevel get_reputation_level_for_value( reputation: int ) {#method-get-reputation-level-for-value}
+### Array[ReputationLevel] levels_with( other_faction_id: int ) {#method-levels-with}
 
-Get reputation level that contains a specific reputation value
+THE RULE of whose levels name a standing: those of the faction it is with; when that one has none, those of the player's faction. A standing between the player and a faction is with that faction, whichever of the two asks. Every place that turns a reputation into a level, or the name of a level into a reputation, asks here (or levels_of, when only the faction that is meant is known)
 
-### ReputationLevel get_reputation_level_by_name( level_name: String ) {#method-get-reputation-level-by-name}
+### Array[ReputationLevel] levels_of( faction_id: int ) {#method-levels-of}
 
-Get reputation level by name
+The levels that name a standing with this faction: its own, else those of the player's faction
+
+### ReputationLevel level_for_value( levels: Array[ReputationLevel], reputation: int ) {#method-level-for-value}
+
+The level of these that a reputation has reached (null below the lowest)
+
+### ReputationLevel level_named( levels: Array[ReputationLevel], level_name: String ) {#method-level-named}
+
+The level of these with this name (upper and lower case alike), or null
 
 ### void add_reputation_level( level: ReputationLevel ) {#method-add-reputation-level}
 

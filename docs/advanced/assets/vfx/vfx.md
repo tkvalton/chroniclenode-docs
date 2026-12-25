@@ -57,8 +57,11 @@ Base class for all VFX nodes - handles pooling, lifecycle, and common functional
 | `void` | [deactivate_vfx](#method-deactivate-vfx)() |
 | `void` | [cleanup_vfx](#method-cleanup-vfx)() |
 | `AnimationPlayer` | [own_animation_player](#method-own-animation-player)() |
+| `void` | [stop_emitters](#method-stop-emitters)() |
 | `void` | [attach_to_entity](#method-attach-to-entity)( `target: Variant, location: VFXSelection.VfxLocation, offset: Vector3 = Vector3.ZERO, orientation: VFXSelection.VfxOrientation = VFXSelection.VfxOrientation.POINT` ) |
 | `void` | [apply_orientation](#method-apply-orientation)( `orientation: VFXSelection.VfxOrientation, target: Variant` ) |
+| `Array` | [speed_emitters](#method-speed-emitters)( `effect: Node` ) *static* |
+| `float` | [speed_ratio](#method-speed-ratio)( `speed: float, design: float` ) *static* |
 | `Vector3` | [travel_direction](#method-travel-direction)( `target: Variant` ) *static* |
 | `Basis` | [orientation_basis](#method-orientation-basis)( `orientation: VFXSelection.VfxOrientation, point: Node3D, target: Variant` ) *static* |
 | `LocalTime` | [local_time](#method-local-time)() |
@@ -107,6 +110,7 @@ Emitted when the effect gives back the remote transform it used.
 - `Array[String]` **START_ANIMATION_NAMES** = `["start", "Start", "Init", "init", "BEGIN", "Begin"]` - Animation name variations (constants) - shared across all VFX types
 - `Array[String]` **LOOP_ANIMATION_NAMES** = `["loop", "Loop", "Idle", "idle", "Idle_Loop", "idle_loop", "LOOP"]` - The animation names that count as the loop part of an effect.
 - `Array[String]` **END_ANIMATION_NAMES** = `["end", "End", "Finish", "finish", "Stop", "stop", "EXIT", "Exit"]` - The animation names that count as the end part of an effect.
+- `float` **SPEED_SMOOTHING** = `0.08` - How long the measured speed takes to follow the real one (seconds)
 - `StringName` **FOLLOW_TIME_KEY** = `&"owner"` - The key of the source that comes from what the effect is on
 - `Array[String]` **SCALED_PARTICLE_SETTINGS** = `["scale_min", "scale_max", "gravity", "damping_min", "damping_max", "linear_a...` - What _scale_world_parts multiplies on a world-space emitter's process material (sizes, and the pulls in metres per second per second)
 
@@ -264,6 +268,10 @@ Force cleanup and return to pool
 
 The effect's OWN AnimationPlayer: its direct child first (2026-11-19: an effect can hold another effect whole, as the strikes hold the projectiles, and a search that goes deep first found the inner effect's player), else the first one below it
 
+### void stop_emitters() {#method-stop-emitters}
+
+No emitter throws out anything new; what is in the air lives on
+
 ### void attach_to_entity( target: Variant, location: VFXSelection.VfxLocation, offset: Vector3 = Vector3.ZERO, orientation: VFXSelection.VfxOrientation = VFXSelection.VfxOrientation.POINT ) {#method-attach-to-entity}
 
 Attach VFX to an entity using RemoteTransform. It follows the point's position; `orientation` says where its turn comes from (VFXSelection.VfxOrientation)
@@ -271,6 +279,14 @@ Attach VFX to an entity using RemoteTransform. It follows the point's position; 
 ### void apply_orientation( orientation: VFXSelection.VfxOrientation, target: Variant ) {#method-apply-orientation}
 
 Turns an attached effect as `orientation` says (2026-11-19, the user: shoots on the hands turned with the hand bone): Point keeps the point's turn; Facing takes the model's turn from a second remote on the rig (rotation only); Aim and Upright are set once, now, and the point's remote no longer turns the effect
+
+### Array speed_emitters( effect: Node ) {#method-speed-emitters}
+
+The emitters of an effect whose output follows the speed (vfx_speed_emit)
+
+### float speed_ratio( speed: float, design: float ) {#method-speed-ratio}
+
+How much of its particles such an emitter gives at a speed: all of them at the speed the effect was made for
 
 ### Vector3 travel_direction( target: Variant ) {#method-travel-direction}
 

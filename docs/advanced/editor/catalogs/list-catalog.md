@@ -19,6 +19,7 @@ The catalog that picks one thing out of a list of database resources of any kind
 | | |
 |---|---|
 | `void` | [load_objects](#method-load-objects)( `object_type: String` ) |
+| `bool` | [is_item_type](#method-is-item-type)( `object_type: String` ) *static* |
 | `void` | [open_for_active_ability_selection](#method-open-for-active-ability-selection)() |
 | `void` | [open_for_passive_ability_selection](#method-open-for-passive-ability-selection)() |
 | `void` | [open_for](#method-open-for)( `object_type: String, dialog_title: String = ""` ) |
@@ -93,6 +94,10 @@ The catalog that picks one thing out of a list of database resources of any kind
 - **UNIQUE_ENCOUNTERS** = `57`
 - **UNIQUE_SPAWNERS** = `58`
 
+## Constants
+
+- `Array[String]` **ITEM_TYPES** = `["Item", "Bag", "Ammo", "Weapon", "Equipment", "Consumable", "Material", "Que...` - Every word _get_item_type gives: a page that takes any item asks is_item_type, not a list of its own
+
 ## Variable descriptions
 
 ### Array[Dictionary] all_objects = [] {#var-all-objects}
@@ -112,6 +117,10 @@ The catalog that picks one thing out of a list of database resources of any kind
 ### void load_objects( object_type: String ) {#method-load-objects}
 
 *No description yet.*
+
+### bool is_item_type( object_type: String ) {#method-is-item-type}
+
+Is what the list sent (the third value of selection_made) an item?
 
 ### void open_for_active_ability_selection() {#method-open-for-active-ability-selection}
 

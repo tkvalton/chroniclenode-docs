@@ -25,18 +25,8 @@ Stores all customizable UI settings including:
 | `Texture2D` | [cursor_attack](#prop-cursor-attack) |  |
 | `Texture2D` | [cursor_target](#prop-cursor-target) |  |
 | `Texture2D` | [minimap_entity_marker](#prop-minimap-entity-marker) |  |
-| `Texture2D` | [minimap_current_player_marker](#prop-minimap-current-player-marker) |  |
 | `Texture2D` | [minimap_quest_giver](#prop-minimap-quest-giver) |  |
 | `Texture2D` | [minimap_quest_npc_enemy](#prop-minimap-quest-npc-enemy) |  |
-| `Texture2D` | [minimap_quest_interactable](#prop-minimap-quest-interactable) |  |
-| `Texture2D` | [minimap_interactable_resource](#prop-minimap-interactable-resource) |  |
-| `Texture2D` | [minimap_treasure](#prop-minimap-treasure) |  |
-| `Texture2D` | [minimap_rabbithole](#prop-minimap-rabbithole) |  |
-| `Texture2D` | [tactical_movement](#prop-tactical-movement) |  |
-| `Texture2D` | [tactical_attack](#prop-tactical-attack) |  |
-| `Texture2D` | [tactical_heal](#prop-tactical-heal) |  |
-| `Texture2D` | [tactical_interact](#prop-tactical-interact) |  |
-| `Texture2D` | [tactical_target](#prop-tactical-target) |  |
 | `String` | [ui_scene_main_menu](#prop-ui-scene-main-menu) | `"res://addons/chroniclenode/ui_scenes/menus/main/main_men...` |
 | `String` | [ui_scene_character_creation](#prop-ui-scene-character-creation) | `"res://addons/chroniclenode/ui_scenes/menus/character_cre...` |
 | `String` | [ui_scene_in_game](#prop-ui-scene-in-game) | `"res://addons/chroniclenode/ui_scenes/in_game/in_game_ui_...` |
@@ -94,10 +84,6 @@ Cursor for targeting abilities/spells
 
 Icon for entity markers on minimap
 
-### Texture2D minimap_current_player_marker {#prop-minimap-current-player-marker}
-
-Icon for current player markers on minimap
-
 ### Texture2D minimap_quest_giver {#prop-minimap-quest-giver}
 
 Icon for quest giver NPCs on minimap
@@ -105,44 +91,6 @@ Icon for quest giver NPCs on minimap
 ### Texture2D minimap_quest_npc_enemy {#prop-minimap-quest-npc-enemy}
 
 Icon for enemy NPCs on minimap
-
-### Texture2D minimap_quest_interactable {#prop-minimap-quest-interactable}
-
-Icon for quest interactable objects on minimap
-
-### Texture2D minimap_interactable_resource {#prop-minimap-interactable-resource}
-
-Icon for interactable resource nodes on minimap
-
-### Texture2D minimap_treasure {#prop-minimap-treasure}
-
-Icon for treasure/loot on minimap
-
-### Texture2D minimap_rabbithole {#prop-minimap-rabbithole}
-
-Icon for rabbit holes or similar on minimap
-
-*Tactical Command Icons*
-
-### Texture2D tactical_movement {#prop-tactical-movement}
-
-Icon for movement command
-
-### Texture2D tactical_attack {#prop-tactical-attack}
-
-Icon for attack command
-
-### Texture2D tactical_heal {#prop-tactical-heal}
-
-Icon for heal command
-
-### Texture2D tactical_interact {#prop-tactical-interact}
-
-Icon for interact command
-
-### Texture2D tactical_target {#prop-tactical-target}
-
-Icon for target command
 
 *UI Scene Paths*
 

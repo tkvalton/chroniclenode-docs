@@ -20,6 +20,10 @@ Maintains a specific distance from target by moving closer or farther as needed.
 |---|---|
 | `bool` | [moves_entity](#method-moves-entity)() |
 
+## Constants
+
+- `float` **ARRIVES_WITHIN** = `0.5` - How near to its place a retreat ends
+
 ## Property descriptions
 
 ### float desired_distance = 8.0 {#prop-desired-distance}

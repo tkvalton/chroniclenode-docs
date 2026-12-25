@@ -175,9 +175,12 @@ function clean(text) {
 const cell = text => clean(text).replace(/\|/g, '\\|').replace(/\n/g, ' ')
 const shortValue = v => (v === '{' ? '{ ... }' : v === '[' ? '[ ... ]' : v)
 const code = text => '`' + text.replace(/`/g, "'") + '`'
+// (the numbers of the toolkit's own job board are no use to a reader)
+const noTickets = text => text.replace(/\s*\((?:\d{4}-\d\d-\d\d, )?TASK-\d+\)/g, '')
+
 const inlineCode = text => {
   // `x` spans stay code; the rest is escaped
-  return text.split(/(`[^`]*`)/).map((part, k) => k % 2 ? part : clean(part)).join('')
+  return noTickets(text).split(/(`[^`]*`)/).map((part, k) => k % 2 ? part : clean(part)).join('')
 }
 
 function paragraphs(docLines) {
@@ -194,6 +197,7 @@ function paragraphs(docLines) {
     example = null
   }
   let fence = null // the language of a ``` block of the comment, while we are in one
+  let item = false // the line before was a list item (or the rest of one)
   for (const [k, l] of docLines.entries()) {
     const mark = l.match(/^\s*```(\w*)\s*$/)
     if (fence !== null) {
@@ -221,8 +225,11 @@ function paragraphs(docLines) {
       example = [l.replace(/^\s{2}/, '')]
       continue
     }
-    if (l.trim() === '') { if (current.length) out.push(current.join(' ')); current = []; continue }
-    if (/^\s*[-*]\s/.test(l) || /^\d+\.\s/.test(l)) { if (current.length) out.push(current.join(' ')); current = []; out.push(l.trim()); continue }
+    if (l.trim() === '') { item = false; if (current.length) out.push(current.join(' ')); current = []; continue }
+    // an indented line under a list item is the rest of that item
+    if (item && /^\s+\S/.test(l) && !/^\s*([-*]|\d+\.)\s/.test(l)) { out[out.length - 1] += ' ' + l.trim(); continue }
+    item = false
+    if (/^\s*[-*]\s/.test(l) || /^\d+\.\s/.test(l)) { if (current.length) out.push(current.join(' ')); current = []; out.push(l.trim()); item = true; continue }
     current.push(l.trim())
   }
   if (current.length) out.push(current.join(' '))

@@ -17,13 +17,8 @@ func _ready() -> void:
 ```
 
 - **World** sections go in the world part of the save (under "custom"): what the host keeps for everyone (a farm, a town's state).
-- **Character** sections go in the part of each character (under "custom"), by its id: they come back to the same character, also in another order or
-
-in another party. save is called with each Player of the party and the reserve; load with each one the save has data for.
-
-- **Account** sections are kept apart from the saves, in account.data in the save folder (SaveStorage.load_account): settings or unlocks that go across
-
-games. They are written each time a game is saved, and loaded when they are registered (and with each load of a game).
+- **Character** sections go in the part of each character (under "custom"), by its id: they come back to the same character, also in another order or in another party. save is called with each Player of the party and the reserve; load with each one the save has data for.
+- **Account** sections are kept apart from the saves, in account.data in the save folder (SaveStorage.load_account): settings or unlocks that go across games. They are written each time a game is saved, and loaded when they are registered (and with each load of a game).
 
 The data must be plain JSON values: Dictionaries, Arrays, text, numbers and true/false (no objects or Vector3; SaveValues helps with resources). A whole number comes back as a whole number. A save function that gives null leaves the section out; a section of a save that is not registered now is kept out of the load quietly (it is not lost from the file until the game is saved again). `phase` says when a section loads (Phase); within a phase, in the order they were registered. Register from code that runs before the save and the load (an autoload, or a node of the game that is always there).
 

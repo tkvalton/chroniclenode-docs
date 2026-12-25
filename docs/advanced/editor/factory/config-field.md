@@ -71,7 +71,7 @@ The resource that is open (null before bind)
 
 ### bool belongs_to( owner: Node, field: Node ) {#method-belongs-to}
 
-Is this field one of the fields of `owner` itself, not of a form inside a list in it (a form binds its own fields to its own item)?
+Is this field one of the fields of `owner` itself, not of a form inside a list in it (a form binds its own fields to its own item) and not a part of another field (the pause spread of a sound source: bound to the source)?
 
 ### void bind( p_resource: Resource ) {#method-bind}
 

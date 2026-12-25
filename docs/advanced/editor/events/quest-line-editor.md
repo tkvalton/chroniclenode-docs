@@ -31,6 +31,10 @@ QuestLine Editor using the new ResourceManager and EditorFileList system
 
 ### switch_to_quest_editor( quest_id: int ) {#signal-switch-to-quest-editor}
 
+### quest_copied() {#signal-quest-copied}
+
+A quest was made here (a copy): the list of quests has to show it
+
 ## Enumerations
 
 ### enum RewardContextMenuItem {#enum-rewardcontextmenuitem}

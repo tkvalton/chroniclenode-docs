@@ -33,6 +33,11 @@ The preview of a visual effect (VFX tab): the effect plays in a 3D view you can 
 | `SpinBox` | [fade_time_spin](#var-fade-time-spin) | `null` |
 | `OptionButton` | [fade_style_option](#var-fade-style-option) | `null` |
 | `CheckBox` | [fade_loop_check](#var-fade-loop-check) | `null` |
+| `HBoxContainer` | [move_row](#var-move-row) | `null` |
+| `CheckBox` | [move_check](#var-move-check) | `null` |
+| `OptionButton` | [move_way_option](#var-move-way-option) | `null` |
+| `HSlider` | [move_speed_slider](#var-move-speed-slider) | `null` |
+| `Label` | [move_speed_label](#var-move-speed-label) | `null` |
 | `HBoxContainer` | [eye_row](#var-eye-row) | `null` |
 | `ColorPickerButton` | [eye_color_button](#var-eye-color-button) | `null` |
 | `HSlider` | [eye_glow_slider](#var-eye-glow-slider) | `null` |
@@ -52,6 +57,7 @@ The preview of a visual effect (VFX tab): the effect plays in a 3D view you can 
 - `Array[String]` **PREVIEWED** = `["oneshot", "loop", "enchant", "weather", "beam", "path", "telegraph", "mater...` - The kinds of effect the preview plays
 - `float` **REPEAT_GAP** = `0.6` - The seconds between the end of a one shot and the next play when it repeats
 - `Vector3` **BEAM_START** = `Vector3(0.0, 1.0, 0.0)` - Where a beam starts and a path begins (metres above the ground)
+- `Array[String]` **MOVING** = `["oneshot", "loop", "enchant"]` - THE MOVE: the figure and the effect travel over the ground, to see what an effect leaves behind it, how it turns the way it goes, and how much it gives at a speed
 
 ## Variable descriptions
 
@@ -144,6 +150,26 @@ THE FADE (2026-11-16, the user: see an effect or a material fade on and off): ho
 *No description yet.*
 
 ### CheckBox fade_loop_check = null {#var-fade-loop-check}
+
+*No description yet.*
+
+### HBoxContainer move_row = null {#var-move-row}
+
+*No description yet.*
+
+### CheckBox move_check = null {#var-move-check}
+
+*No description yet.*
+
+### OptionButton move_way_option = null {#var-move-way-option}
+
+*No description yet.*
+
+### HSlider move_speed_slider = null {#var-move-speed-slider}
+
+*No description yet.*
+
+### Label move_speed_label = null {#var-move-speed-label}
 
 *No description yet.*
 

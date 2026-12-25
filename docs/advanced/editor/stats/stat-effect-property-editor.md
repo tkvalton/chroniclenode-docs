@@ -33,6 +33,10 @@ Dynamic property editor for StatEffect instances Creates appropriate UI controls
 
 ### delete_requested() {#signal-delete-requested}
 
+## Constants
+
+- `Dictionary` **FIELD_TIPS** = `{` - What the fields of an effect do, by their label (for those that have no tooltip of their own)
+
 ## Variable descriptions
 
 ### StatEffect current_effect {#var-current-effect}

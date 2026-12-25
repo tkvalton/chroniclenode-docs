@@ -12,7 +12,6 @@ Ladder interaction - climbing system using Path3D Discovers scene structure by n
 |---|---|---|
 | `float` | [climb_speed](#prop-climb-speed) | `3.0` |
 | `bool` | [allow_multiple_climbers](#prop-allow-multiple-climbers) | `false` |
-| `bool` | [lock_entity_controls](#prop-lock-entity-controls) | `true` |
 
 ## Variables
 
@@ -85,10 +84,6 @@ Speed at which entities climb (units per second)
 ### bool allow_multiple_climbers = false {#prop-allow-multiple-climbers}
 
 Whether ladder can be used simultaneously by multiple entities
-
-### bool lock_entity_controls = true {#prop-lock-entity-controls}
-
-(kept for older scenes: the controls of a climbing entity are always locked, the controller ignores input while `is_climbing` is set)
 
 ## Variable descriptions
 

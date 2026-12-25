@@ -16,6 +16,10 @@ The "Generation" section of the equipment editor: what an item rolls when it is 
 
 ### changed() {#signal-changed}
 
+## Constants
+
+- `Dictionary` **TIPS** = `{` - What the fields do, by their label
+
 ## Method descriptions
 
 ### void setup( equipment: ItemDefinitionEquipment ) {#method-setup}

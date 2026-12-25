@@ -14,6 +14,7 @@ Data structure for storing action bar slot content Can reference either abilitie
 | `AbilityInstance` | [ability_instance](#var-ability-instance) | `null` |
 | `ItemInstance` | [item_instance](#var-item-instance) | `null` |
 | `int` | [quantity](#var-quantity) | `1` |
+| `int` | [item_definition_id](#var-item-definition-id) | `0` |
 
 ## Methods
 
@@ -21,6 +22,11 @@ Data structure for storing action bar slot content Can reference either abilitie
 |---|---|
 | `ActionBarSlotData` | [for_ability](#method-for-ability)( `ability: AbilityInstance` ) *static* |
 | `ActionBarSlotData` | [for_item](#method-for-item)( `item: ItemInstance, quantity: int = 1` ) *static* |
+| `ActionBarSlotData` | [for_waiting](#method-for-waiting)( `definition_id: int, amount: int = 1` ) *static* |
+| `bool` | [comes_back](#method-comes-back)( `item: ItemInstance` ) *static* |
+| `bool` | [is_waiting](#method-is-waiting)() |
+| `ItemDefinition` | [get_waiting_definition](#method-get-waiting-definition)() |
+| `ActionBarSlotData` | [settled_for](#method-settled-for)( `player: Player` ) |
 | `Variant` | [get_content](#method-get-content)( `player: Player` ) |
 | `bool` | [is_empty](#method-is-empty)() |
 | `void` | [clear](#method-clear)() |
@@ -60,6 +66,10 @@ For items: direct reference to the item instance
 
 For items that consume multiple per use
 
+### int item_definition_id = 0 {#var-item-definition-id}
+
+The kind of the item (the id of its definition) when the slot waits for the next one after the last is gone (comes_back); 0 for all other content
+
 ## Method descriptions
 
 ### ActionBarSlotData for_ability( ability: AbilityInstance ) {#method-for-ability}
@@ -69,6 +79,26 @@ Create slot data for an ability
 ### ActionBarSlotData for_item( item: ItemInstance, quantity: int = 1 ) {#method-for-item}
 
 Create slot data for an item - now takes direct item instance
+
+### ActionBarSlotData for_waiting( definition_id: int, amount: int = 1 ) {#method-for-waiting}
+
+Slot data that waits for an item of a kind: the slot shows it greyed out, and takes the next one the player gets (Player.validate_action_bar_integrity)
+
+### bool comes_back( item: ItemInstance ) {#method-comes-back}
+
+Is one of this item as good as the next (it stacks or is used up)? A worn thing or one with its own rolls is not: when it is gone, its slot is empty
+
+### bool is_waiting() {#method-is-waiting}
+
+Does the slot wait for the next item of its kind?
+
+### ItemDefinition get_waiting_definition() {#method-get-waiting-definition}
+
+The kind of item the slot waits for (null when it does not wait, or when the kind is gone from the project)
+
+### ActionBarSlotData settled_for( player: Player ) {#method-settled-for}
+
+What the slot of this player holds now: this, another item of the same kind, the wait for one, or nothing
 
 ### Variant get_content( player: Player ) {#method-get-content}
 

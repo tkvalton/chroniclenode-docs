@@ -248,6 +248,11 @@ export const groups = [
     "slug": "runtime",
     "classes": [
       {
+        "name": "BuyBackLists",
+        "base": "RefCounted",
+        "file": "runtime_classes/world/buy_back_lists.gd"
+      },
+      {
         "name": "DroppedItem",
         "base": "RigidBody3D",
         "file": "runtime_classes/entity/components/inventory/dropped_item.gd"

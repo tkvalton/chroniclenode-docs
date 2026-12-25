@@ -117,7 +117,7 @@ const SYSTEMS = {
       { text: 'Vendors', slug: 'vendors', dirs: [['data_classes/vendor', true]] },
       { text: 'Trainers', slug: 'trainers', dirs: [['data_classes/trainer', true]] },
       { text: 'Skills: tiers and specializations', slug: 'skills', dirs: [['data_classes/skills', true]] },
-      { text: 'Inventory and equipment (runtime)', slug: 'runtime', dirs: [['runtime_classes/entity/components/inventory', true]] },
+      { text: 'Inventory and equipment (runtime)', slug: 'runtime', dirs: [['runtime_classes/entity/components/inventory', true], ['runtime_classes/world/buy_back_lists.gd', false]] },
     ],
   },
   'equipment-definitions': {
@@ -231,6 +231,7 @@ const SYSTEMS = {
         slug: 'events',
         dirs: [
           ['data_classes/events/event.gd', false],
+          ['data_classes/events/switch_case.gd', false],
           ['data_classes/events/quest.gd', false],
           ['data_classes/events/quest_line.gd', false],
           ['data_classes/events/event_triggers/quest_objective.gd', false],
@@ -335,7 +336,7 @@ const SYSTEMS = {
       { text: 'Combat scripts', slug: 'combat-scripts', dirs: [['data_classes/entity/behavior_states/modular_combat_script.gd', false], ['data_classes/entity/behavior_states/combat_reaction.gd', false], ['data_classes/entity/behavior_states/attack_state_logic', true], ['data_classes/entity/behavior_states/phase_system', true]] },
       { text: 'Combat actions', slug: 'combat-actions', dirs: [['data_classes/entity/behavior_states/combat_actions', true]] },
       { text: 'Conversations', slug: 'conversations', dirs: [['data_classes/conversation', true], ['runtime_classes/conversation', true]] },
-      { text: 'States (runtime)', slug: 'states', dirs: [['runtime_classes/entity/components/states', true]] },
+      { text: 'States (runtime)', slug: 'states', dirs: [['runtime_classes/entity/components/states', true], ['runtime_classes/entity/door_way.gd', false], ['runtime_classes/entity/step_climb.gd', false]] },
     ],
   },
   'entity-stats': {
@@ -472,7 +473,7 @@ const SYSTEMS = {
       { text: 'Interaction panels', slug: 'interaction-panels', dirs: [['ui_scenes/in_game/panels/interaction_panels', true]] },
       { text: 'UI panels', slug: 'panels', dirs: [['ui_scenes/in_game/panels', true]] },
       { text: 'Tooltips', slug: 'tooltips', dirs: [['ui_scenes/in_game/tooltips', true]] },
-      { text: 'In game: menus, dragging, messages', slug: 'in-game', dirs: [['ui_scenes/in_game/esc_menu', true], ['ui_scenes/in_game/game_over', true], ['ui_scenes/in_game/drag_controller.gd', false], ['ui_scenes/in_game/dragged_content.gd', false], ['ui_scenes/in_game/message_manager.gd', false], ['ui_scenes/in_game/zone_banner.gd', false], ['ui_scenes/in_game/popups', true], ['ui_scenes/in_game/debug', true]] },
+      { text: 'In game: menus, dragging, messages', slug: 'in-game', dirs: [['ui_scenes/in_game/esc_menu', true], ['ui_scenes/in_game/game_over', true], ['ui_scenes/in_game/drag_controller.gd', false], ['ui_scenes/in_game/dragged_content.gd', false], ['ui_scenes/in_game/message_manager.gd', false], ['ui_scenes/in_game/zone_banner.gd', false], ['ui_scenes/in_game/popups', true], ['ui_scenes/in_game/debug', true], ['ui_scenes/hud_fit.gd', false], ['ui_scenes/window_fit.gd', false]] },
       { text: 'Menus', slug: 'menus', dirs: [['ui_scenes/menus', true]] },
     ],
   },

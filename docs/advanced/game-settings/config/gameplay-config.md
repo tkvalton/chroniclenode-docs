@@ -30,6 +30,8 @@ Configuration for gameplay rules and mechanics
 | `float` | [footprint_view_distance](#prop-footprint-view-distance) | `40.0` |
 | `float` | [footstep_swim_interval](#prop-footstep-swim-interval) | `1.3` |
 | `bool` | [locomotion_follows_speed](#prop-locomotion-follows-speed) | `true` |
+| `float` | [step_height](#prop-step-height) | `0.35` |
+| `float` | [crouch_height](#prop-crouch-height) | `0.65` |
 | `PauseStyle` | [pause_style](#prop-pause-style) | `PauseStyle.FULL_PAUSE` |
 | `TimeStyle` | [pause_slow_style](#prop-pause-slow-style) |  |
 | `bool` | [pause_menu_music_keep_running](#prop-pause-menu-music-keep-running) | `false` |
@@ -182,6 +184,7 @@ Configuration for gameplay rules and mechanics
 | `BrokenBehavior` | [durability_broken_behavior](#prop-durability-broken-behavior) | `BrokenBehavior.NO_EFFECT` |
 | `float` | [durability_repair_cost_multiplier](#prop-durability-repair-cost-multiplier) | `0.25` |
 | `bool` | [switch_off_unmet_gear](#prop-switch-off-unmet-gear) | `false` |
+| `int` | [vendor_buy_back_places](#prop-vendor-buy-back-places) | `12` |
 | `InventoryStyle` | [character_inventory_style](#prop-character-inventory-style) | `InventoryStyle.new()` |
 | `InventoryStyle` | [container_inventory_style](#prop-container-inventory-style) | `InventoryStyle.new()` |
 | `CalculationFormula` | [item_budget_formula](#prop-item-budget-formula) |  |
@@ -209,6 +212,10 @@ Configuration for gameplay rules and mechanics
 | `Material` | [selection_outline_material](#prop-selection-outline-material) | `null` |
 | `Texture2D` | [max_distance_circle_marker](#prop-max-distance-circle-marker) | `null` |
 | `Material` | [attack_ribbon_material](#prop-attack-ribbon-material) | `null` |
+| `Color` | [telegraph_enemy_color](#prop-telegraph-enemy-color) | `Color(1.0, 0.0, 0.0)` |
+| `Color` | [telegraph_friendly_color](#prop-telegraph-friendly-color) | `Color(0.2, 0.85, 0.35)` |
+| `Color` | [telegraph_own_color](#prop-telegraph-own-color) | `Color(0.25, 0.6, 1.0)` |
+| `float` | [telegraph_brightness](#prop-telegraph-brightness) | `0.3` |
 | `Material` | [path_material](#prop-path-material) | `null` |
 | `Texture2D` | [destination_material](#prop-destination-material) | `null` |
 | `Array[Resource]` | [ability_target_textures](#prop-ability-target-textures) | `[]` |
@@ -265,6 +272,7 @@ Configuration for gameplay rules and mechanics
 | `float` | [heal_threat_multiplier](#prop-heal-threat-multiplier) | `0.5` |
 | `float` | [damage_threat_multiplier](#prop-damage-threat-multiplier) | `1.0` |
 | `float` | [threat_switch_percent](#prop-threat-switch-percent) | `100.0` |
+| `float` | [leash_distance](#prop-leash-distance) | `40.0` |
 | `DamageResult.DamageBasis` | [threat_basis](#prop-threat-basis) | `DamageResult.DamageBasis.AFTER_TAKEN` |
 | `DamageResult.DamageBasis` | [leech_basis](#prop-leech-basis) | `DamageResult.DamageBasis.HEALTH_ONLY` |
 | `DamageResult.DamageBasis` | [reflect_basis](#prop-reflect-basis) | `DamageResult.DamageBasis.HEALTH_ONLY` |
@@ -762,6 +770,14 @@ The time in seconds between two swim sounds (a stroke) while swimming and moving
 ### bool locomotion_follows_speed = true {#prop-locomotion-follows-speed}
 
 The walk and run animations play at the movement speed: a slowed entity walks slower and a hasted one faster, so the feet slide less. Kept between 0.5x and 1.5x (beyond that the feet slide again); swimming and flying keep their own speed. Off: the walk plays at its own speed whatever the speed. A local time (a Time Dilation, a time zone, slower or faster) changes the walk either way
+
+### float step_height = 0.35 {#prop-step-height}
+
+The highest step a character walks up without a jump, in metres: stairs and kerbs, for the player and for NPCs. Walls, steep slopes and other characters are never climbed. 0 = none (a round body still rolls over about 11 cm). Mounts have a step height of their own (their drive logic)
+
+### float crouch_height = 0.65 {#prop-crouch-height}
+
+How high the body of a crouching character is, as a part of its height (0.65 = 1.17 m of 1.8 m): it passes under what is higher, and shots over it miss. It cannot stand up where there is no room, and stands as soon as there is. 1 = crouching does not make it lower
 
 *Time*
 
@@ -1405,6 +1421,12 @@ What a vendor charges to repair: the vendor value of the item times the share th
 
 On: a worn item whose requirements its wearer no longer meets (an update raised them, or a level, stat, faction standing, proficiency, skill or recipe was lost) is switched off. It stays worn and keeps its look but gives nothing: no stats or effects, no set or armor class count, no enchants or gems, no abilities, no basic attack. It is shown in red with the reason, and switches on again as soon as the wearer meets the requirements. Checked only when something its requirements ask about changes, and once at the end of a load. Players only. Off: worn gear always gives what it gives. Equipping an item still needs its requirements either way
 
+*Vendors*
+
+### int vendor_buy_back_places = 12 {#prop-vendor-buy-back-places}
+
+How many things a vendor keeps for each character who sold to it, to be bought back at the price that was paid (the oldest falls out; 0 = no buying back). The lists last as long as the game runs: they are not in the save
+
 *Inventory Styles*
 
 ### InventoryStyle character_inventory_style = InventoryStyle.new() {#prop-character-inventory-style}
@@ -1528,6 +1550,24 @@ Maximum distance circle marker for ability range
 ### Material attack_ribbon_material = null {#prop-attack-ribbon-material}
 
 Line of sight ribbon material from user to mouse
+
+*Telegraphs*
+
+### Color telegraph_enemy_color = Color(1.0, 0.0, 0.0) {#prop-telegraph-enemy-color}
+
+The color of a telegraph (the shape on the ground that shows where an attack is about to land) of anyone who is not a friend of the player who looks. A telegraph that has a color of its own keeps it
+
+### Color telegraph_friendly_color = Color(0.2, 0.85, 0.35) {#prop-telegraph-friendly-color}
+
+The color of a telegraph of a friend: a party member, a friendly NPC
+
+### Color telegraph_own_color = Color(0.25, 0.6, 1.0) {#prop-telegraph-own-color}
+
+The color of a telegraph of the character the player controls, their pets and what they summoned
+
+### float telegraph_brightness = 0.3 {#prop-telegraph-brightness}
+
+How strongly telegraphs glow. High values wash out the colors of characters in front of a big one. A telegraph that has a brightness of its own keeps it
 
 *Tactical View Visuals*
 
@@ -1780,6 +1820,10 @@ Damage makes threat on the target: this multiplier on the number of the hit chos
 ### float threat_switch_percent = 100.0 {#prop-threat-switch-percent}
 
 An enemy leaves its target for someone else when they have more than this percentage of its target's threat. 100: as soon as they have more. 110: only when they have over a tenth more, so it does not turn back and forth between two who are close. A taunt always works
+
+### float leash_distance = 40.0 {#prop-leash-distance}
+
+How far an enemy follows, in metres from the place where it joined the fight (not from its target). Farther than that it gives up: it walks back, cannot be hurt or pulled on its way, and is healthy again. It also gives up a target it cannot get to for 10 seconds. 0: enemies never give up. A combat script can have its own distance
 
 *Damage Results*
 

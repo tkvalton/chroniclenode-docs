@@ -158,7 +158,7 @@ Get equipment summary by category
 
 ### void set_panel_player( player: Player ) {#method-set-panel-player}
 
-Set the panel player
+Whose equipment the panel shows: a right click on a worn item uses it for them, and the experience bar follows them
 
 ### void set_preview_camera( camera: Camera3D ) {#method-set-preview-camera}
 

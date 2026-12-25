@@ -101,6 +101,9 @@ Entity is the base class for all characters and creatures in the game world. It 
 | `bool` | [only_shown](#method-only-shown)( `unit: Variant` ) *static* |
 | `int` | [get_unique_id](#method-get-unique-id)() |
 | `void` | [initialize_entity](#method-initialize-entity)( `system_hub: GameHost.SystemHub` ) |
+| `void` | [set_crouching](#method-set-crouching)( `wanted: bool` ) |
+| `bool` | [has_room_to_stand](#method-has-room-to-stand)() |
+| `void` | [fit_body_to_crouch](#method-fit-body-to-crouch)() |
 | `void` | [update_movement_tracking](#method-update-movement-tracking)( `delta: float` ) |
 | `bool` | [is_moving](#method-is-moving)() |
 | `void` | [turn_by](#method-turn-by)( `delta_yaw: float` ) |
@@ -201,6 +204,8 @@ Entity is the base class for all characters and creatures in the game world. It 
 | `bool` | [backpedal_to_sync](#method-backpedal-to-sync)( `target_pos: Vector3, should_walk: bool = false, min_distance: float = -1.0` ) |
 | `bool` | [strafe_to_sync](#method-strafe-to-sync)( `target_pos: Vector3, strafe_direction: int, should_walk: bool = false, min_distance: float = -1.0` ) |
 | `void` | [stop_moving](#method-stop-moving)() |
+| `bool` | [is_on_ground](#method-is-on-ground)() |
+| `float` | [get_step_lift](#method-get-step-lift)() |
 | `void` | [jump](#method-jump)() |
 | `bool` | [is_free_moving](#method-is-free-moving)() |
 | `MovementClaim` | [get_active_movement_claim](#method-get-active-movement-claim)() |
@@ -774,7 +779,7 @@ True while the entity is in the air.
 
 ### bool is_crouched = false {#var-is-crouched}
 
-True while the entity is crouched.
+True while the entity is crouched: its body is lower (Gameplay Config &gt; Crouch Height). Whoever plays it asks with `set_crouching`, which leaves it down where it cannot stand up; to set this is to put it up or down whatever is there
 
 ### bool is_swimming {#var-is-swimming}
 
@@ -998,6 +1003,18 @@ The id of the unique record of the entity (its place in the world), or -1 when i
 
 Builds the entity from its definition: resolves its template, makes its components, faction, abilities, bag and equipment, and sets it up. Called once when the entity is made.
 
+### void set_crouching( wanted: bool ) {#method-set-crouching}
+
+Crouches, or stands up again. Under a low roof it stays down, and stands as soon as there is room
+
+### bool has_room_to_stand() {#method-has-room-to-stand}
+
+Is there room over a crouched entity for the body as it stands?
+
+### void fit_body_to_crouch() {#method-fit-body-to-crouch}
+
+Makes the body that collides as high as the entity is now; the feet stay where they are
+
 ### void update_movement_tracking( delta: float ) {#method-update-movement-tracking}
 
 Counts how long the entity has been moving or standing still (called every physics frame)
@@ -1052,7 +1069,7 @@ Sets the facing to follow the direction of travel (NavigationController velocity
 
 ### bool is_switched_off() {#method-is-switched-off}
 
-An NPC that is switched off (an event, its encounter): it takes no part in a fight
+An NPC that takes no part in a fight: it is switched off (an event, its encounter), or gave up a chase and is on its way home (Leash)
 
 ### void set_active_state( system_hub: GameHost.SystemHub, active: bool ) {#method-set-active-state}
 
@@ -1397,6 +1414,14 @@ Synchronous strafe movement - for behavior tasks
 ### void stop_moving() {#method-stop-moving}
 
 Stops the movement of the entity.
+
+### bool is_on_ground() {#method-is-on-ground}
+
+Does it stand or walk on the ground? is_on_floor(), and also on its way over the edge of a step, up or down (StepClimb), where the edge under it is no floor
+
+### float get_step_lift() {#method-get-step-lift}
+
+How far the camera stays behind while the entity takes a step (metres): it follows smoothly
 
 ### void jump() {#method-jump}
 

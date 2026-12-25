@@ -24,7 +24,6 @@ Definition of a crafting school (Blacksmithing, Tailoring, Alchemy, etc.) Contai
 | `Array[SkillTier]` | [tiers](#prop-tiers) | `[]` |
 | `Array[SkillSpecialization]` | [specializations](#prop-specializations) | `[]` |
 | `Array[Requirement]` | [learning_requirements](#prop-learning-requirements) | `[]` |
-| `SkillTree` | [skill_tree](#prop-skill-tree) | `null` |
 | `Array[int]` | [skill_trees](#prop-skill-trees) | `[]` |
 
 ## Methods
@@ -32,6 +31,7 @@ Definition of a crafting school (Blacksmithing, Tailoring, Alchemy, etc.) Contai
 | | |
 |---|---|
 | `String` | [get_category_label](#method-get-category-label)( `category: String` ) |
+| `String` | [get_learn_blocker](#method-get-learn-blocker)( `entity: Entity` ) |
 | `int` | [get_skill_point_cost_for_level](#method-get-skill-point-cost-for-level)( `level: int` ) |
 | `int` | [get_experience_required_for_level](#method-get-experience-required-for-level)( `level: int` ) |
 | `int` | [get_total_experience_for_level](#method-get-total-experience-for-level)( `level: int` ) |
@@ -101,21 +101,21 @@ The choices inside the profession (weaponsmith or armorsmith). A crafter chooses
 
 ### Array[Requirement] learning_requirements = [] {#prop-learning-requirements}
 
-Requirements to learn this craft school (could be quest, level, etc.)
-
-### SkillTree skill_tree = null {#prop-skill-tree}
-
-Optional skill tree for this craft school
+What a character needs to learn this profession (a level, a faction, another profession ...). Every way of learning it asks them: a trainer, a reward, an event. One that starts learned is known without them, and what a character has learned stays learned
 
 ### Array[int] skill_trees = [] {#prop-skill-trees}
 
-Skill trees of this profession (ids of the skill_tree type). They open when the profession is learned and spend the points of the profession pools (SkillPointPool.scope). The older field above is not read
+Skill trees of this profession (ids of the skill_tree type). They open when the profession is learned and spend the points of the profession pools (SkillPointPool.scope).
 
 ## Method descriptions
 
 ### String get_category_label( category: String ) {#method-get-category-label}
 
 The label of a recipe category in the language of the player. The category text is the id the recipes use; the label is the text translated in the Localization tables
+
+### String get_learn_blocker( entity: Entity ) {#method-get-learn-blocker}
+
+Why the character cannot learn the profession now: the first requirement that is not met says it ("" = they can)
 
 ### int get_skill_point_cost_for_level( level: int ) {#method-get-skill-point-cost-for-level}
 

@@ -12,9 +12,21 @@ UseAbilityAction uses a specific ability on the current target. This is the most
 |---|---|---|
 | `int` | [ability_id](#prop-ability-id) | `0` |
 
+## Methods
+
+| | |
+|---|---|
+| `bool` | [must_wait](#method-must-wait)( `entity: Entity` ) |
+
 ## Property descriptions
 
 ### int ability_id = 0 {#prop-ability-id}
 
 The ID of the ability to use
+
+## Method descriptions
+
+### bool must_wait( entity: Entity ) {#method-must-wait}
+
+The global cooldown too, when the ability has it. What does not end by itself (its own cooldown, no resource) is not waited for
 

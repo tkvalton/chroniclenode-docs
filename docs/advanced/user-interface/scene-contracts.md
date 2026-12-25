@@ -238,6 +238,7 @@ Template scene: `ui_scenes/menus/character_creation_menu/character_creation_ui_t
 | `preview_3d_scene` | `CharacterCreation3DScene` | Reference to the CharacterCreation3DScene for 3D preview |
 | `audio_player` | `AudioStreamPlayer` | AudioStreamPlayer for voice preview |
 | `info_box` | `CharacterCreationInfoBox` | Info box for displaying template and class descriptions |
+| `side_panels` | `Array[Control]` | The panel at the left (the templates and the choices) and the one at the right (the texts): drawn smaller when the window is too small for them |
 
 Signals: `customization_changed(definition: CustomCharacterDefinition)`, `class_selected(player_class: PlayerClassDefinition)`, `voice_preview_requested(voice_variant: String)`, `character_confirmed(character_definition: CharacterDefinition)`
 
@@ -797,7 +798,7 @@ Template scene: `ui_scenes/in_game/HUD/damage_meter_ui/damage_bar_template.tscn`
 
 `ExperienceBar` extends `MarginContainer` ([class page](/advanced/user-interface/hud/experience-bar))
 
-The experience bar of the action bar: a progress bar and a label that follow the experience of its player (`experience_changed`).
+The experience bar of the window of the character: a progress bar and a label that follow the experience of its player (`experience_changed`).
 
 Script: `ui_scenes/in_game/HUD/action_bar/buttons/experiance_bar.gd`
 
@@ -846,6 +847,7 @@ Script: `ui_scenes/in_game/HUD/hud_ui_element.gd`
 | Export | Type | What it is |
 |---|---|---|
 | `affected_by_ui_scaling` | `bool` | Whether this HUD element should be affected by UI scaling |
+| `makes_room` | `bool` | Whether this HUD element makes room for the others: where two would lie over each other, the bigger drawn of them gets smaller, down to 0.4 (HudFit). Off for a piece that is meant to lie over others, or that is there only for a moment |
 | `pivot_type` | `PivotPosition` | Pivot position for scaling transformation |
 
 Signals: `ability_tooltip_requested(ability: AbilityInstance)`, `skill_node_tooltip_requested(node: SkillNode)`, `item_tooltip_requested(item: ItemInstance, definition: ItemDefinition, context: String, additional_data: Dictionary)`, `effect_tooltip_requested(effect: EffectInstance)`, `description_tooltip_requested(object_name: String, description: String)`, `entity_tooltip_requested(target: Variant)`, `hide_tooltip(force_hide: bool)`, `message_requested(message: String)`, `warning_message_requested(message: String)`, `ui_sfx_request(sound: AudioManager.UISound, volume_modifier: float)`
@@ -1226,7 +1228,7 @@ Template scene: `ui_scenes/in_game/panels/interaction_panels/crafting_panel/craf
 | `materials_panel` | `MarginContainer` | `%MaterialsPanel` | The materials panel (a MarginContainer) of the scene, found by its unique name %MaterialsPanel. |
 | `crafting_materials_container` | `VBoxContainer` | `%CraftingMaterialsContainer` | The crafting materials container (a VBoxContainer) of the scene, found by its unique name %CraftingMaterialsContainer. |
 | `craft_spin_box` | `SpinBox` | `%CraftSpinBox` | The craft spin box (a SpinBox) of the scene, found by its unique name %CraftSpinBox. |
-| `craft_button` | `Control` | `%CraftButton` | The craft button (a Control) of the scene, found by its unique name %CraftButton. |
+| `craft_button` | `Button` | `%CraftButton` | The craft button of the scene, found by its unique name %CraftButton. |
 | `craft_progress_bar` | `ProgressBar` | `%CraftProgressBar` | The craft progress bar (a ProgressBar) of the scene, found by its unique name %CraftProgressBar. |
 | `progress_label` | `Label` | `%ProgressLabel` | The progress label (a Label) of the scene, found by its unique name %ProgressLabel. |
 
@@ -1425,7 +1427,7 @@ Template scene: `ui_scenes/in_game/panels/interaction_panels/vendor_panel/vendor
 | `currency_icon` | `TextureRect` | `%CurrencyIcon` | The currency icon (a TextureRect) of the scene, found by its unique name %CurrencyIcon. |
 | `cost_label` | `Label` | `%CostLabel` | The cost label (a Label) of the scene, found by its unique name %CostLabel. |
 
-Signals: `purchase_requested(item_id: int, quantity: int)`, `item_tooltip_requested(item: ItemInstance, definition: ItemDefinition, context: String, additional_data: Dictionary)`, `hide_tooltip(force_hide: bool)`, `message_requested(message: String)`, `warning_message_requested(message: String)`, `ui_sfx_request(sound: AudioManager.UISound, volume_modifier: float)`
+Signals: `purchase_requested(item_id: int, quantity: int)`, `buy_back_requested(entry_number: int)`, `item_tooltip_requested(item: ItemInstance, definition: ItemDefinition, context: String, additional_data: Dictionary)`, `hide_tooltip(force_hide: bool)`, `message_requested(message: String)`, `warning_message_requested(message: String)`, `ui_sfx_request(sound: AudioManager.UISound, volume_modifier: float)`
 
 ## UI panels
 
@@ -1667,6 +1669,7 @@ Template scene: `ui_scenes/in_game/panels/inventory/inventory_ui_template.tscn`
 | `show_currency` | `bool` | True shows the currencies. |
 | `allow_drag_and_drop` | `bool` | True lets the player drag items. |
 | `show_kept_aside` | `bool` | Lists the items that are kept aside (quest items that take no space) under the slots, as "Quest items". Off = the window does not show them at all (they stay in the bag) |
+| `show_take_all` | `bool` | Shows the Take all button under what a corpse or a chest holds, and lets its key work |
 | `grid_columns` | `int` | How many slots are in a row. |
 | `inventory_slot_scene` | `PackedScene` | The scene of one slot. |
 | `currency_display_scene` | `PackedScene` | The scene of one currency display. |
@@ -1691,7 +1694,7 @@ Template scene: `ui_scenes/in_game/panels/inventory/item_slot_ui_template.tscn`
 | `cooldown_progress` | `TextureProgressBar` | `%CooldownProgress` | Cooldown UI elements |
 | `cooldown_timer_text` | `Label` | `%CooldownTimerText` | The cooldown timer text (a Label) of the scene, found by its unique name %CooldownTimerText. |
 
-Signals: `item_right_clicked(slot: ItemSlotUI)`, `item_left_clicked(slot: ItemSlotUI)`, `item_double_clicked(slot: ItemSlotUI)`, `item_hovered(slot: ItemSlotUI, is_hovering: bool)`, `socket_panel_requested(equipment_item: ItemInstance, slot: ItemSlotUI)`, `drag_requested(item: ItemInstance, quantity: int, slot_data: SlotInstance, slot_type: String)`, `split_drag_requested(item: ItemInstance, split_amount: int, slot_data: SlotInstance, slot_type: String)`
+Signals: `item_right_clicked(slot: ItemSlotUI)`, `item_left_clicked(slot: ItemSlotUI)`, `item_double_clicked(slot: ItemSlotUI)`, `item_hovered(slot: ItemSlotUI, is_hovering: bool)`, `socket_panel_requested(equipment_item: ItemInstance)`, `drag_requested(item: ItemInstance, quantity: int, slot_data: SlotInstance, slot_type: String)`, `split_drag_requested(item: ItemInstance, split_amount: int, slot_data: SlotInstance, slot_type: String)`
 
 ### PanelUI {#class-panel-ui}
 
@@ -1849,6 +1852,16 @@ Template scene: `ui_scenes/in_game/panels/spellbook/spell_book_panel_ui_template
 | `skill_tree_button` | `Control` | `%SkillTreeButton` | The skill tree button (a Control) of the scene, found by its unique name %SkillTreeButton. |
 | `ability_panel` | `AbilityPanelUI` | `%AbilityPanel` | The ability panel (a AbilityPanelUI) of the scene, found by its unique name %AbilityPanel. |
 | `skill_tree_panel` | `SkillTreePanelUI` | `%SkillTreePanel` | The skill tree panel (a SkillTreePanelUI) of the scene, found by its unique name %SkillTreePanel. |
+
+### TakeAllButton {#class-take-all-button}
+
+`TakeAllButton` extends `Button` ([class page](/advanced/user-interface/panels/take-all-button))
+
+The "Take all" button of a window that gives things (a corpse, a chest, a letter).
+
+Script: `ui_scenes/in_game/panels/shared_panel_components/take_all_button.gd`
+
+It looks for no nodes by name.
 
 ### TitleUI {#class-title-ui}
 
@@ -2322,4 +2335,24 @@ Parent class for current UIs Holds logifc for all possible singals to be connect
 Script: `ui_scenes/current_ui.gd`
 
 Signals: `new_game_requested(custom_character_def: CustomCharacterDefinition)`, `character_creation_requested`, `load_game_requested(save_file_name: String)`, `return_to_main_menu_requested`, `show_ability_tooltip(ability: Variant)`, `show_skill_node_tooltip(node: SkillNode)`, `show_item_tooltip(item: ItemInstance, definition: ItemDefinition, context: String, additional_data: Dictionary)`, `show_effect_tooltip(effect: EffectInstance)`, `show_description_tooltip(object_name: String, description: String)`, `show_entity_tooltip(target: Variant)`, `hide_tooltip(force_hide: bool)`, `message_request(message: String)`, `warning_message_request(message: String)`, `ui_sfx_request(sound: AudioManager.UISound, volume_modifier: float)`
+
+### HudFit {#class-hud-fit}
+
+`HudFit` extends `RefCounted` ([class page](/advanced/user-interface/in-game/hud-fit))
+
+Keeps the pieces of the HUD off each other and inside the window of the game.
+
+Script: `ui_scenes/hud_fit.gd`
+
+It looks for no nodes by name.
+
+### WindowFit {#class-window-fit}
+
+`WindowFit` extends `RefCounted` ([class page](/advanced/user-interface/in-game/window-fit))
+
+Keeps a panel of the interface inside the window of the game.
+
+Script: `ui_scenes/window_fit.gd`
+
+It looks for no nodes by name.
 

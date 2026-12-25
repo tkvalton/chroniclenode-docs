@@ -49,6 +49,10 @@ Note: window_closed signal is now inherited from PanelUI
 
 Emitted when the crafting is cancelled.
 
+## Constants
+
+- `StringName` **PLAIN_STYLE** = `&"plain_style"` - The meta of a recipe's button: how it looks when it is not picked
+
 ## Property descriptions
 
 ### PackedScene craft_material_icon_scene {#prop-craft-material-icon-scene}
@@ -121,9 +125,9 @@ Close the crafting panel - overrides PanelUI's close_panel
 
 ### void on_craft_completed( job: CraftingJob ) {#method-on-craft-completed}
 
-Handle craft completion
+A craft is done: the item is in the bag, and the next one shows
 
 ### void on_craft_cancelled( job: CraftingJob ) {#method-on-craft-cancelled}
 
-Handle craft cancellation
+A craft was cancelled: the materials are back. Another one may follow (a companion left the party with the craft that ran, and the player's is next)
 

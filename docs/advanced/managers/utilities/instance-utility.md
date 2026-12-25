@@ -24,6 +24,7 @@ Utility script to help item/ability creation anywhere.
 | `Array[ItemInstance]` | [create_item_instances](#method-create-item-instances)( `item_id: int, quantity: int` ) *static* |
 | `InventoryComponent` | [get_current_player_inventory](#method-get-current-player-inventory)() *static* |
 | `bool` | [add_item_to_inventory](#method-add-item-to-inventory)( `inventory: InventoryComponent, item_id: int, quantity: int = 1` ) *static* |
+| `bool` | [put_new_items](#method-put-new-items)( `inventory: InventoryComponent, definition: ItemDefinition, quantity: int, item_level: int = 0` ) *static* |
 | `bool` | [remove_item_from_inventory](#method-remove-item-from-inventory)( `inventory: InventoryComponent, item_id: int, quantity: int = 1` ) *static* |
 | `AbilityInstance` | [create_ability_instance](#method-create-ability-instance)( `definition: AbilityDefinition, user: Entity` ) *static* |
 
@@ -66,6 +67,10 @@ The inventory of the current player, or null.
 ### bool add_item_to_inventory( inventory: InventoryComponent, item_id: int, quantity: int = 1 ) {#method-add-item-to-inventory}
 
 Add item by ID to any inventory (creates ItemInstance automatically)
+
+### bool put_new_items( inventory: InventoryComponent, definition: ItemDefinition, quantity: int, item_level: int = 0 ) {#method-put-new-items}
+
+Makes new items and puts them in an inventory: all of them, or none when there is no room for all. The one way items are given out of nothing (a reward, the effect and the task that create an item, the event action that fills a container). An item that is generated gets its roll at `item_level` (0 = its own level)
 
 ### bool remove_item_from_inventory( inventory: InventoryComponent, item_id: int, quantity: int = 1 ) {#method-remove-item-from-inventory}
 

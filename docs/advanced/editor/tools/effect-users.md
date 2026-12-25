@@ -26,7 +26,7 @@ Who uses an effect. Effects are shared: abilities, items, other effects and plac
 
 ### void request( ready: Callable ) {#method-request}
 
-Calls `ready` when what the files say is up to date. Never waits
+Calls `ready` when what the files say is up to date. Never waits. (A change whose file is not written yet: after that)
 
 ### bool busy() {#method-busy}
 

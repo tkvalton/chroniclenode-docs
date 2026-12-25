@@ -4,7 +4,7 @@
 
 **Inherits:** [VBoxContainer](https://docs.godotengine.org/en/stable/classes/class_vboxcontainer.html)
 
-The rows "Never Moves" and "Can Be Pushed" of the NPC editor, with a line that says what a ticked box means for this NPC (NeverMoves).
+The rows "Never Moves", "Can Be Pushed" and "Opens Doors" of the NPC editor, with a line that says what a ticked box means for this NPC (NeverMoves).
 
 ## Variables
 
@@ -15,6 +15,7 @@ The rows "Never Moves" and "Can Be Pushed" of the NPC editor, with a line that s
 | `CheckBox` | [never_moves](#var-never-moves) |  |
 | `CheckBox` | [can_be_pushed](#var-can-be-pushed) |  |
 | `Control` | [pushed_row](#var-pushed-row) |  |
+| `CheckBox` | [opens_doors](#var-opens-doors) |  |
 | `Label` | [note](#var-note) |  |
 
 ## Methods
@@ -48,6 +49,10 @@ The rows "Never Moves" and "Can Be Pushed" of the NPC editor, with a line that s
 *No description yet.*
 
 ### Control pushed_row {#var-pushed-row}
+
+*No description yet.*
+
+### CheckBox opens_doors {#var-opens-doors}
 
 *No description yet.*
 

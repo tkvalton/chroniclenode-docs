@@ -13,6 +13,12 @@ UseAbilityAtPointAction uses a specific ability at a target point. Useful for gr
 | `int` | [ability_id](#prop-ability-id) | `0` |
 | `Vector3` | [point](#prop-point) | `Vector3.ZERO` |
 
+## Methods
+
+| | |
+|---|---|
+| `bool` | [must_wait](#method-must-wait)( `entity: Entity` ) |
+
 ## Property descriptions
 
 ### int ability_id = 0 {#prop-ability-id}
@@ -21,5 +27,11 @@ The ID of the ability to use
 
 ### Vector3 point = Vector3.ZERO {#prop-point}
 
-The world position to target with the ability
+The place in the world it is aimed at. All zeros = no place is set, and the action does nothing
+
+## Method descriptions
+
+### bool must_wait( entity: Entity ) {#method-must-wait}
+
+The global cooldown too, when the ability has it. What does not end by itself (its own cooldown, no resource) is not waited for
 

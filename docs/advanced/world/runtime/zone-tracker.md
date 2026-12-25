@@ -8,24 +8,16 @@ Watches which **zone** the party is in and tells the game when it changes. It lo
 
 ## Description
 
-- `zone_left` for every zone the party is no longer in (the sub-zone first), `zone_entered` for every zone it is newly in (the zone first, then its sub-zone), so an event for the zone *Elderwood* fires
-
-when the party walks into its sub-zone *The Old Mill* from outside, and not when it walks between the two;
-
+- `zone_left` for every zone the party is no longer in (the sub-zone first), `zone_entered` for every zone it is newly in (the zone first, then its sub-zone), so an event for the zone *Elderwood* fires when the party walks into its sub-zone *The Old Mill* from outside, and not when it walks between the two;
 - `banner_requested` with the name for the screen, unless the zone has no banner or the party was in it a moment ago (walking back across a border does not show the banner again).
 
 Which zone is a place in: the zone volumes that contain it (highest priority, then the smallest), else the zone painted on the terrain, else the default zone of the world (WorldData.default_zone_id), else none. The WorldContainer has one (`world_container.zone_tracker`). Event triggers, the condition and the text tokens ask it.
 
 Three views (multiplayer audit G5, N10):
 
-- **this screen**: the character this machine shows (`current_zone_id`, `current_chain`, `zone_entered`, `zone_left`, `zone_changed`, `banner_requested`): the look of
-
-the zone, the banner, the music, the weather on the screen, the map and the discovery of this person;
-
+- **this screen**: the character this machine shows (`current_zone_id`, `current_chain`, `zone_entered`, `zone_left`, `zone_changed`, `banner_requested`): the look of the zone, the banner, the music, the weather on the screen, the map and the discovery of this person;
 - **each person**: every member a person controls is tracked (`member_zone_entered`, `member_zone_left`, `get_chain_of`, `is_member_in_zone`);
-- **the party**: the zones at least one of them is in (`party_zone_entered`, `party_zone_left`, `is_in_zone`). Event triggers and conditions ask this, with the
-
-person who walked in or out. In a single-player game the three are the same: the one in control.
+- **the party**: the zones at least one of them is in (`party_zone_entered`, `party_zone_left`, `is_in_zone`). Event triggers and conditions ask this, with the person who walked in or out. In a single-player game the three are the same: the one in control.
 
 ## Variables
 

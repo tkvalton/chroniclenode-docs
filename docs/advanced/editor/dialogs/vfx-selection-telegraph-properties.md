@@ -10,6 +10,8 @@ Property panel for Telegraph VFX selections
 
 | | | |
 |---|---|---|
+| `Label` | [size_from_label](#var-size-from-label) |  |
+| `OptionButton` | [size_from_option](#var-size-from-option) |  |
 | `Label` | [shape_label](#var-shape-label) |  |
 | `OptionButton` | [shape_option](#var-shape-option) |  |
 | `Label` | [attachment_label](#var-attachment-label) |  |
@@ -18,11 +20,22 @@ Property panel for Telegraph VFX selections
 | `SpinBox` | [size_x_spin](#var-size-x-spin) |  |
 | `SpinBox` | [size_y_spin](#var-size-y-spin) |  |
 | `Label` | [color_label](#var-color-label) |  |
+| `CheckBox` | [own_color_check](#var-own-color-check) |  |
 | `ColorPickerButton` | [color_picker](#var-color-picker) |  |
+| `CheckBox` | [own_brightness_check](#var-own-brightness-check) |  |
+| `SpinBox` | [brightness_spin](#var-brightness-spin) |  |
 | `Label` | [orientation_label](#var-orientation-label) |  |
 | `SpinBox` | [orientation_spin](#var-orientation-spin) |  |
 
 ## Variable descriptions
+
+### Label size_from_label {#var-size-from-label}
+
+*No description yet.*
+
+### OptionButton size_from_option {#var-size-from-option}
+
+*No description yet.*
 
 ### Label shape_label {#var-shape-label}
 
@@ -56,7 +69,19 @@ Property panel for Telegraph VFX selections
 
 *No description yet.*
 
+### CheckBox own_color_check {#var-own-color-check}
+
+*No description yet.*
+
 ### ColorPickerButton color_picker {#var-color-picker}
+
+*No description yet.*
+
+### CheckBox own_brightness_check {#var-own-brightness-check}
+
+*No description yet.*
+
+### SpinBox brightness_spin {#var-brightness-spin}
 
 *No description yet.*
 

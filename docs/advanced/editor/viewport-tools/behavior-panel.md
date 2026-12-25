@@ -92,6 +92,8 @@ The Behaviour tab: what the NPC selected in the 3D viewport does, and the place 
 | `void` | [add_condition_made](#method-add-condition-made)( `condition: EntityCondition, schedule_index: int, task_index: int` ) |
 | `Array` | [problems_of](#method-problems-of)( `schedule_index: int, task_index: int` ) |
 | `void` | [advance_walker](#method-advance-walker)( `seconds: float, round_seconds: float` ) |
+| `void` | [request_reaction_task](#method-request-reaction-task)( `entry: Dictionary` ) |
+| `void` | [set_reaction_task_made](#method-set-reaction-task-made)( `task: BehaviorTask, reaction_index: int` ) |
 | `void` | [request_add_reaction](#method-request-add-reaction)() |
 | `void` | [add_reaction_made](#method-add-reaction-made)( `reaction: BehaviorReaction` ) |
 | `void` | [add_reaction_condition_made](#method-add-reaction-condition-made)( `condition: EntityCondition, reaction_index: int` ) |
@@ -115,6 +117,7 @@ What the items of the right click menu do (the ids of the menus of the Behavior 
 - **MOVE_UP** = `3`
 - **MOVE_DOWN** = `4`
 - **ADD_TASK** = `5`
+- **CHOOSE_TASK** = `6`
 
 ## Constants
 
@@ -431,6 +434,14 @@ The problems found for a schedule (task -1) or for one of its tasks
 ### void advance_walker( seconds: float, round_seconds: float ) {#method-advance-walker}
 
 Moves the walker on by this many seconds of the round (it goes round again at the end)
+
+### void request_reaction_task( entry: Dictionary ) {#method-request-reaction-task}
+
+The task window opens for a reaction: the task that is made is the one it runs
+
+### void set_reaction_task_made( task: BehaviorTask, reaction_index: int ) {#method-set-reaction-task-made}
+
+A task made in the task window is the one the reaction runs
 
 ### void request_add_reaction() {#method-request-add-reaction}
 

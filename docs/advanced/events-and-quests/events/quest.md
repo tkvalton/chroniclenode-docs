@@ -43,6 +43,7 @@ Main quest resource that handles objectives, rewards, and quest state
 |---|---|---|
 | `QuestState` | [state](#var-state) | `QuestState.INACTIVE` |
 | `int` | [completion_count](#var-completion-count) | `0` |
+| `bool` | [was_abandoned](#var-was-abandoned) | `false` |
 | `float` | [cooldown_start_time](#var-cooldown-start-time) | `0.0` |
 | `float` | [cooldown_end_time](#var-cooldown-end-time) | `0.0` |
 | `ChronoManager` | [chrono_manager](#var-chrono-manager) |  |
@@ -294,6 +295,10 @@ Current state of the quest
 ### int completion_count = 0 {#var-completion-count}
 
 Number of times this quest has been completed
+
+### bool was_abandoned = false {#var-was-abandoned}
+
+Given up and not taken again (a load does not start it for a quest line)
 
 ### float cooldown_start_time = 0.0 {#var-cooldown-start-time}
 

@@ -30,6 +30,7 @@ Base class for triggers that monitor player(s). Child classes should override se
 | `void` | [refresh_players](#method-refresh-players)() |
 | `void` | [setup_player_connection](#method-setup-player-connection)( `player: Player` ) |
 | `void` | [cleanup_player_connection](#method-cleanup-player-connection)( `player: Player` ) |
+| `String` | [get_with_player_text](#method-get-with-player-text)() |
 | `String` | [get_player_target_description](#method-get-player-target-description)() |
 
 ## Enumerations
@@ -98,6 +99,10 @@ Override this in child classes to set up signal connections for a player
 ### void cleanup_player_connection( player: Player ) {#method-cleanup-player-connection}
 
 Override this in child classes to clean up signal connections for a player
+
+### String get_with_player_text() {#method-get-with-player-text}
+
+What the text of an objective adds for a player of a certain slot (" with character 2"); nothing for the one in control or for anyone
 
 ### String get_player_target_description() {#method-get-player-target-description}
 

@@ -51,6 +51,7 @@ Open a specific container and optionally take/deposit items Enhanced with proper
 | `void` | [set_take_item](#method-set-take-item)( `item_id: int, quantity: int = 1` ) |
 | `void` | [clear_take_item](#method-clear-take-item)() |
 | `void` | [set_interaction_distance](#method-set-interaction-distance)( `distance: float` ) |
+| `bool` | [uses_path_recovery](#method-uses-path-recovery)() |
 
 ## Property descriptions
 
@@ -58,41 +59,41 @@ Open a specific container and optionally take/deposit items Enhanced with proper
 
 ### int container_id = 0 {#prop-container-id}
 
-The unique ID of the container to interact with
+The container in the world
 
 ### bool desired_open_state = true {#prop-desired-open-state}
 
-Desired container state (true = open, false = close)
+On: the container is open afterwards. Off: it is closed
 
 ### bool move_to_container = true {#prop-move-to-container}
 
-Whether to move to container before interacting
+On: it walks to the container first
 
 ### float interaction_distance = 2.0 {#prop-interaction-distance}
 
-Interaction distance from container
+How near it must be, in metres. The container's own distance counts when that is shorter
 
 *Items*
 
 ### int take_item_id = 0 {#prop-take-item-id}
 
-Item ID to take from container (0 = don't take anything)
+The item it takes out. 0 = nothing
 
 ### int take_quantity = 1 {#prop-take-quantity}
 
-Quantity to take (defaults to 1)
+How many it takes out
 
 ### int deposit_item_id = 0 {#prop-deposit-item-id}
 
-Item ID to deposit into container (0 = don't deposit anything)
+The item it puts in. 0 = nothing
 
 ### int deposit_quantity = 1 {#prop-deposit-quantity}
 
-Quantity to deposit (defaults to 1)
+How many it puts in
 
 ### bool create_new_items = false {#prop-create-new-items}
 
-If true, creates new items instead of taking from entity inventory
+On: the items it puts in are made new. Off: they come from its bag
 
 ## Variable descriptions
 
@@ -185,4 +186,8 @@ Clear take item
 ### void set_interaction_distance( distance: float ) {#method-set-interaction-distance}
 
 Set interaction distance dynamically
+
+### bool uses_path_recovery() {#method-uses-path-recovery}
+
+It uses the settings for when there is no way
 

@@ -33,6 +33,7 @@ A sequence of quests organized into steps that form a complete storyline or miss
 | `void` | [fail](#method-fail)() |
 | `void` | [activate_step](#method-activate-step)( `step_number: int` ) |
 | `void` | [update_current_step](#method-update-current-step)() |
+| `void` | [move_on_if_done](#method-move-on-if-done)() |
 | `int` | [get_next_step](#method-get-next-step)( `current: int` ) |
 | `void` | [on_quest_state_changed](#method-on-quest-state-changed)( `quest: Quest` ) |
 | `void` | [add_completion_reward](#method-add-completion-reward)( `reward: Reward` ) |
@@ -59,6 +60,8 @@ A sequence of quests organized into steps that form a complete storyline or miss
 | `int` | [get_total_quest_count](#method-get-total-quest-count)() |
 | `int` | [create_new_step](#method-create-new-step)() |
 | `bool` | [rename_step](#method-rename-step)( `old_step: int, new_step: int` ) |
+| `bool` | [swap_steps](#method-swap-steps)( `first: int, second: int` ) |
+| `int` | [find_step](#method-find-step)( `saved_step: int, saved_quests: Array` ) |
 | `bool` | [delete_step](#method-delete-step)( `step_number: int` ) |
 | `Array[Dictionary]` | [validate](#method-validate)() |
 | `bool` | [is_valid](#method-is-valid)() |
@@ -156,6 +159,10 @@ Activates all quests in the specified step
 ### void update_current_step() {#method-update-current-step}
 
 Checks if all quests in the current step are completed to advance to next step
+
+### void move_on_if_done() {#method-move-on-if-done}
+
+For a line just loaded: an update may have taken quests out of the step it stands in, or the whole step. It goes on when nothing is left to wait for
 
 ### int get_next_step( current: int ) {#method-get-next-step}
 
@@ -260,6 +267,14 @@ Create a new step with the next available number
 ### bool rename_step( old_step: int, new_step: int ) {#method-rename-step}
 
 Rename a step (change its number)
+
+### bool swap_steps( first: int, second: int ) {#method-swap-steps}
+
+The quests of two steps change places (the step numbers, and so the order of the steps, stay)
+
+### int find_step( saved_step: int, saved_quests: Array ) {#method-find-step}
+
+The step a saved line stands in. It was saved as a number and as the quests of that step: steps may have been moved or given another number since, so the step that has most of those quests now is the one. A save without the quests, or whose quests are all gone, goes by the number
 
 ### bool delete_step( step_number: int ) {#method-delete-step}
 

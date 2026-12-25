@@ -22,7 +22,6 @@ Spawns an interactable during combat at a specific position
 | `float` | [rotation_variance](#prop-rotation-variance) | `0.0` |
 | `bool` | [face_target](#prop-face-target) | `false` |
 | `bool` | [set_as_summoner](#prop-set-as-summoner) | `true` |
-| `bool` | [copy_target_for_traps](#prop-copy-target-for-traps) | `true` |
 
 ## Property descriptions
 
@@ -81,8 +80,4 @@ Face towards entity's target (overrides other rotation settings for applicable i
 ### bool set_as_summoner = true {#prop-set-as-summoner}
 
 Set the spawning entity as the summoner of the interactable
-
-### bool copy_target_for_traps = true {#prop-copy-target-for-traps}
-
-For traps: should they target the entity's current target?
 

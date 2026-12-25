@@ -9,9 +9,9 @@ Loads the mesh of a mesh file of the mesh database, whatever the format. The dat
 ## Description
 
 - a mesh resource (.tres, .res) or an imported mesh (.obj) is a Mesh already and is loaded as it is;
-- a model that Godot imports as a scene (.glb, .gltf, .fbx, .blend) must hold **one mesh node** (a MeshInstance3D): the mesh of that node is the mesh. A file with more than one is a mistake of the
+- a model that Godot imports as a scene (.glb, .gltf, .fbx, .blend) must hold **one mesh node** (a MeshInstance3D): the mesh of that node is the mesh. A file with more than one is a mistake of the file (the first mesh is used, and the mesh editor and the validation say so); split the model into one file for each part, or export each part on its own.
 
-file (the first mesh is used, and the mesh editor and the validation say so); split the model into one file for each part, or export each part on its own. The settings of the mesh (offsets, points, skeleton types, materials, skin) are put on the mesh as metadata when it is loaded: the metadata of a resource file is already there, the settings of the other formats come from `MeshSettings`. A mesh with no skin works: the skeleton classes use a skin only when the mesh has one.
+The settings of the mesh (offsets, points, skeleton types, materials, skin) are put on the mesh as metadata when it is loaded: the metadata of a resource file is already there, the settings of the other formats come from `MeshSettings`. A mesh with no skin works: the skeleton classes use a skin only when the mesh has one.
 
 ## Methods
 

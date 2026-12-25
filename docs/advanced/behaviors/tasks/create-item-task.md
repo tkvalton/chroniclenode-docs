@@ -4,7 +4,7 @@
 
 **Inherits:** [BehaviorTask](/advanced/behaviors/tasks/behavior-task) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-Emit signals for item creation instead of directly creating items Allows external systems to handle item creation logic (inventory, drops, rewards, etc.) Focuses on single item creation with configurable quantity
+The NPC makes an item and puts it in its own bags: a smith who forges a sword, a baker who bakes bread. All of them or none: with no room in the bags the task fails and says so. (The same way a reward and the effect Create Item give items: InstanceUtility.put_new_items)
 
 ## Properties
 
@@ -12,17 +12,8 @@ Emit signals for item creation instead of directly creating items Allows externa
 |---|---|---|
 | `int` | [item_id](#prop-item-id) | `0` |
 | `int` | [quantity](#prop-quantity) | `1` |
-| `bool` | [target_self](#prop-target-self) | `true` |
-| `bool` | [validate_item_exists](#prop-validate-item-exists) | `true` |
+| `int` | [item_level](#prop-item-level) | `0` |
 | `bool` | [fail_on_invalid_item](#prop-fail-on-invalid-item) | `true` |
-
-## Variables
-
-| | | |
-|---|---|---|
-| `bool` | [signal_emitted](#var-signal-emitted) | `false` |
-| `bool` | [item_validated](#var-item-validated) | `false` |
-| `String` | [validation_error](#var-validation-error) | `""` |
 
 ## Methods
 
@@ -36,9 +27,6 @@ Emit signals for item creation instead of directly creating items Allows externa
 | `bool` | [is_item_valid](#method-is-item-valid)() |
 | `String` | [get_item_name](#method-get-item-name)() |
 | `String` | [get_task_description](#method-get-task-description)() |
-| `bool` | [was_signal_emitted](#method-was-signal-emitted)() |
-| `bool` | [was_item_validated](#method-was-item-validated)() |
-| `String` | [get_validation_error](#method-get-validation-error)() |
 | `Dictionary` | [get_configuration](#method-get-configuration)() |
 
 ## Property descriptions
@@ -47,47 +35,27 @@ Emit signals for item creation instead of directly creating items Allows externa
 
 ### int item_id = 0 {#prop-item-id}
 
-Item ID to create (0 = no item)
+The item. 0 = none, and the task is done at once
 
 ### int quantity = 1 {#prop-quantity}
 
-Quantity to create (must be positive)
+How many of the item
 
-*Target*
+### int item_level = 0 {#prop-item-level}
 
-### bool target_self = true {#prop-target-self}
-
-Whether to target the executing entity (true) or emit signal with null entity (false)
+The item level a generated item is made at (it rolls or scales). 0 = the level of the NPC
 
 *Validation*
 
-### bool validate_item_exists = true {#prop-validate-item-exists}
-
-Whether to validate that the item ID exists in the database before emitting signal
-
 ### bool fail_on_invalid_item = true {#prop-fail-on-invalid-item}
 
-Whether to fail the task if item validation fails
-
-## Variable descriptions
-
-### bool signal_emitted = false {#var-signal-emitted}
-
-True once the task emitted its signal.
-
-### bool item_validated = false {#var-item-validated}
-
-True once the item was checked.
-
-### String validation_error = "" {#var-validation-error}
-
-Why the item did not pass the check.
+On: an item that is not in the database makes the task fail. Off: the task is done without it
 
 ## Method descriptions
 
 ### void execute_task_start() {#method-execute-task-start}
 
-Starts the task.
+Makes the items.
 
 ### void execute_task_complete() {#method-execute-task-complete}
 
@@ -116,18 +84,6 @@ Get the item name for display purposes
 ### String get_task_description() {#method-get-task-description}
 
 Get a description of what this task will do
-
-### bool was_signal_emitted() {#method-was-signal-emitted}
-
-Check if signal was emitted in last execution
-
-### bool was_item_validated() {#method-was-item-validated}
-
-Check if item was validated in last execution
-
-### String get_validation_error() {#method-get-validation-error}
-
-Get validation error from last execution
 
 ### Dictionary get_configuration() {#method-get-configuration}
 

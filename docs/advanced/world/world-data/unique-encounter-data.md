@@ -16,7 +16,7 @@ UniqueEncounterData defines both the behavior AND unique instance data for an en
 | `bool` | [is_active](#prop-is-active) | `true` |
 | `String` | [encounter_name](#prop-encounter-name) | `"Unnamed Encounter"` |
 | `bool` | [auto_join_combat](#prop-auto-join-combat) | `true` |
-| `float` | [auto_join_radius](#prop-auto-join-radius) | `25.0` |
+| `float` | [auto_join_radius](#prop-auto-join-radius) | `0.0` |
 | `bool` | [respawns](#prop-respawns) | `false` |
 | `int` | [respawn_delay](#prop-respawn-delay) | `60` |
 | `SoundSource` | [combat_source](#prop-combat-source) |  |
@@ -102,9 +102,9 @@ Display name for this encounter (for debugging/editor)
 
 Whether all children auto-join combat when any member enters combat
 
-### float auto_join_radius = 25.0 {#prop-auto-join-radius}
+### float auto_join_radius = 0.0 {#prop-auto-join-radius}
 
-Maximum distance from encounter center that entities can be and still auto-join
+Members farther than this from the centre of the encounter (metres) do not auto-join: they come into the fight when they notice for themselves (0 = no limit)
 
 ### bool respawns = false {#prop-respawns}
 

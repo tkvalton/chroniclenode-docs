@@ -49,37 +49,37 @@ Follow an entity by unique ID with proper validation and error handling. Uses Ob
 
 ### int target_entity_id = 0 {#prop-target-entity-id}
 
-Unique entity ID of the target to follow
+The NPC in the world that it follows
 
 ### float follow_distance = 3.0 {#prop-follow-distance}
 
-Distance to maintain from target
+How far behind the other it stays, in metres
 
 ### float max_follow_distance = 10.0 {#prop-max-follow-distance}
 
-Maximum distance before moving closer
+Farther away than this it always sets off after the other, in metres
 
 ### bool use_formation_position = false {#prop-use-formation-position}
 
-Whether to use formation positioning (for pets)
+Only for pets: it keeps its own place beside its owner instead of walking behind
 
 ### bool force_walking = false {#prop-force-walking}
 
-Force walking even when far from target
+On: it always walks. Off: it runs
 
 *Behavior*
 
 ### float catch_up_threshold = 15.0 {#prop-catch-up-threshold}
 
-Distance at which to teleport to target (catch-up)
+Farther away than this, in metres, it is put beside the other at once
 
 ### float stop_following_distance = 1.5 {#prop-stop-following-distance}
 
-Distance at which to stop moving closer
+It stops this near to the place it walks to, in metres
 
 ### float update_interval = 0.5 {#prop-update-interval}
 
-How often to update follow position (seconds)
+How often it looks where the other is, in seconds
 
 ## Variable descriptions
 

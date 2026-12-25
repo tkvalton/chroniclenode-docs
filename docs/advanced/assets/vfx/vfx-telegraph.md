@@ -13,6 +13,7 @@ Telegraph VFX - Warning/indicator effects for abilities Uses shader-based approa
 | `Vector2` | [telegraph_size](#prop-telegraph-size) | `Vector2(5.0, 5.0)` |
 | `TelegraphShape` | [telegraph_shape](#prop-telegraph-shape) | `TelegraphShape.CIRCLE` |
 | `Color` | [telegraph_color](#prop-telegraph-color) | `Color.RED` |
+| `float` | [telegraph_brightness](#prop-telegraph-brightness) | `0.3` |
 | `TelegraphAttachment` | [attachment_type](#prop-attachment-type) | `TelegraphAttachment.POINT` |
 | `float` | [orientation_offset](#prop-orientation-offset) | `0.0` |
 
@@ -36,6 +37,10 @@ Telegraph VFX - Warning/indicator effects for abilities Uses shader-based approa
 |---|---|
 | `void` | [setup_from_selection](#method-setup-from-selection)( `selection: VFXSelectionTelegraph` ) |
 | `void` | [set_outline_texture](#method-set-outline-texture)( `texture: Texture2D` ) |
+| `bool` | [matches_ability](#method-matches-ability)() |
+| `void` | [follow_area](#method-follow-area)() |
+| `Color` | [color_for](#method-color-for)( `shown_by: Variant, looking: Variant` ) *static* |
+| `void` | [look_from](#method-look-from)( `looking: Variant` ) |
 | `void` | [start_telegraph](#method-start-telegraph)( `duration: float` ) |
 | `void` | [interrupt_telegraph](#method-interrupt-telegraph)() |
 | `float` | [default_fade_in](#method-default-fade-in)() |
@@ -82,6 +87,10 @@ The shape of the warning.
 ### Color telegraph_color = Color.RED {#prop-telegraph-color}
 
 The color of the warning.
+
+### float telegraph_brightness = 0.3 {#prop-telegraph-brightness}
+
+How strongly it glows
 
 ### TelegraphAttachment attachment_type = TelegraphAttachment.POINT {#prop-attachment-type}
 
@@ -138,6 +147,22 @@ Setup telegraph from selection (called by VFXManager)
 ### void set_outline_texture( texture: Texture2D ) {#method-set-outline-texture}
 
 Set the picture of the shape (the VFXManager picks it by the name of the telegraph; null goes back to the circle and square)
+
+### bool matches_ability() {#method-matches-ability}
+
+Does it take its size and place from what the ability hits?
+
+### void follow_area() {#method-follow-area}
+
+Lies where the area is now (each frame: the caster turns, the target walks). When the caster or the target is gone it stays where it was
+
+### Color color_for( shown_by: Variant, looking: Variant ) {#method-color-for}
+
+The color of a telegraph that `shown_by` shows, for `looking` (the character the player controls): own, friendly, else enemy. What a pet or a summoned object shows counts as its summoner's
+
+### void look_from( looking: Variant ) {#method-look-from}
+
+The player controls another character now: whose friend the caster is, is asked again
 
 ### void start_telegraph( duration: float ) {#method-start-telegraph}
 

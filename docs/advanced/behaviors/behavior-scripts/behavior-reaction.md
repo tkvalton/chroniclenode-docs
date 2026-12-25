@@ -22,6 +22,9 @@ BehaviorReaction represents an event-driven response that can switch behavior sc
 | `int` | [target_hour](#prop-target-hour) | `9` |
 | `int` | [target_minute](#prop-target-minute) | `0` |
 | `float` | [health_threshold_percent](#prop-health-threshold-percent) | `30.0` |
+| `int` | [event_id](#prop-event-id) | `0` |
+| `int` | [quest_id](#prop-quest-id) | `0` |
+| `int` | [item_id](#prop-item-id) | `0` |
 
 ## Variables
 
@@ -45,6 +48,7 @@ BehaviorReaction represents an event-driven response that can switch behavior sc
 | `bool` | [try_trigger](#method-try-trigger)() |
 | `bool` | [execute_reaction](#method-execute-reaction)() |
 | `void` | [return_to_previous_schedule](#method-return-to-previous-schedule)() |
+| `void` | [note_time](#method-note-time)() |
 | `void` | [on_player_detection_changed](#method-on-player-detection-changed)( `player_nearby: bool` ) |
 | `bool` | [is_on_cooldown](#method-is-on-cooldown)() |
 | `float` | [get_cooldown_remaining](#method-get-cooldown-remaining)() |
@@ -91,61 +95,78 @@ Types of reactions that can be performed
 - **PAUSE_BEHAVIOR** = `1` - Temporarily pause all behavior
 - **RESUME_BEHAVIOR** = `2` - Resume paused behavior
 - **RESET_SCHEDULE** = `3` - Reset current schedule to beginning
-- **TRIGGER_TASK** = `4` - Execute a specific task immediately
+- **TRIGGER_TASK** = `4` - Run the task of the reaction once, then go on with the schedule
+
+## Constants
+
+- `int` **MINUTES_PER_HOUR** = `60`
+- `int` **MINUTES_PER_DAY** = `24 * MINUTES_PER_HOUR`
 
 ## Property descriptions
 
 ### String reaction_name = "Unnamed Behavior Reaction" {#prop-reaction-name}
 
-Display name for this reaction (for debugging)
+Its name in the lists
 
 ### TriggerEvent trigger_event = TriggerEvent.PLAYER_NEARBY {#prop-trigger-event}
 
-Event that triggers this reaction
+What has to happen
 
 ### Array[EntityCondition] conditions = [] {#prop-conditions}
 
-Conditions that must be met for reaction to execute (in addition to event trigger)
+It only comes when all of these are met as well
 
 ### float reaction_cooldown = 0.0 {#prop-reaction-cooldown}
 
-Cooldown before this reaction can trigger again (seconds)
+After it came, it does not come again for this many seconds
 
 *Reaction Behavior*
 
 ### ReactionType reaction_type = ReactionType.SWITCH_SCHEDULE {#prop-reaction-type}
 
-Type of reaction this performs
+What it does with the schedules
 
 ### int target_schedule_index = 0 {#prop-target-schedule-index}
 
-Index of schedule to switch to (for SWITCH_SCHEDULE type)
+The place of the schedule in the list, the first is 0. It counts when no name is given, or no schedule has that name
 
 ### String target_schedule_name = "" {#prop-target-schedule-name}
 
-Name of schedule to switch to (alternative to index)
+The name of the schedule. It goes before the number
 
 ### bool return_to_previous = true {#prop-return-to-previous}
 
-Whether to return to previous schedule after trigger ends
+On: the NPC goes back to the schedule it had
 
 ### float return_delay = 2.0 {#prop-return-delay}
 
-Time to wait before returning to previous schedule
+Seconds until it goes back
 
 *Event Settings*
 
 ### int target_hour = 9 {#prop-target-hour}
 
-For TIME_CHANGED: target hour (0-23)
+The hour of the game's clock (0-23)
 
 ### int target_minute = 0 {#prop-target-minute}
 
-For TIME_CHANGED: target minute (0-59)
+The minute of that hour (0-59)
 
 ### float health_threshold_percent = 30.0 {#prop-health-threshold-percent}
 
-For HEALTH_BELOW_PERCENT: health threshold
+It comes when the health is below this part of the full health, in percent
+
+### int event_id = 0 {#prop-event-id}
+
+The event of *Event Started* and *Event Ended*. None = any event
+
+### int quest_id = 0 {#prop-quest-id}
+
+The quest of *Quest Accepted* and *Quest Completed*. None = any quest
+
+### int item_id = 0 {#prop-item-id}
+
+The item of *Item Equipped* and *Item Unequipped*: what the NPC itself puts on or takes off (an Equip Item task, an event). None = any item
 
 ## Variable descriptions
 
@@ -202,6 +223,10 @@ Execute the specific reaction type
 ### void return_to_previous_schedule() {#method-return-to-previous-schedule}
 
 Return to previous schedule
+
+### void note_time() {#method-note-time}
+
+The clock was set to another time (a load): what lies between does not count
 
 ### void on_player_detection_changed( player_nearby: bool ) {#method-on-player-detection-changed}
 

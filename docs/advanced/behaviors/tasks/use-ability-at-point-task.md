@@ -32,9 +32,11 @@ UseAbilityAtPointTask uses a specific ability at a target point. Useful for grou
 | `void` | [execute_task_complete](#method-execute-task-complete)() |
 | `void` | [execute_task_interrupt](#method-execute-task-interrupt)() |
 | `void` | [execute_task_fail](#method-execute-task-fail)() |
+| `void` | [handle_path_failure](#method-handle-path-failure)() |
 | `AbilityInstance` | [get_ability_instance](#method-get-ability-instance)() |
 | `float` | [get_point_distance](#method-get-point-distance)() |
 | `void` | [set_target_point](#method-set-target-point)( `point: Vector3` ) |
+| `bool` | [has_places](#method-has-places)() |
 
 ## Property descriptions
 
@@ -42,25 +44,25 @@ UseAbilityAtPointTask uses a specific ability at a target point. Useful for grou
 
 ### int ability_id = 0 {#prop-ability-id}
 
-The ID of the ability to use
+The ability. The NPC must have it
 
 ### Vector3 target_point = Vector3.ZERO {#prop-target-point}
 
-The world position to target with the ability
+The place in the world it is aimed at. All zeros = no place is set, and the task fails
 
 ### bool face_target_point = true {#prop-face-target-point}
 
-Whether to face the target point before using ability
+On: it turns to the place first
 
 *Range Check*
 
 ### bool move_into_range = true {#prop-move-into-range}
 
-Whether to move into range if point is too far
+On: it walks nearer when the place is out of range, and uses the ability when it is there. The task fails when there is no way. Off: the task fails when the place is out of range
 
 ### float min_distance = 0.5 {#prop-min-distance}
 
-Minimum distance to maintain from target point
+It does not go nearer to the place than this, in metres
 
 ## Variable descriptions
 
@@ -94,6 +96,10 @@ Called when something interrupts the task.
 
 Called when the task fails.
 
+### void handle_path_failure() {#method-handle-path-failure}
+
+There is no way there
+
 ### AbilityInstance get_ability_instance() {#method-get-ability-instance}
 
 The ability the entity uses.
@@ -105,4 +111,8 @@ The distance to the point (-1 when there is no entity).
 ### void set_target_point( point: Vector3 ) {#method-set-target-point}
 
 Set the target point dynamically
+
+### bool has_places() {#method-has-places}
+
+Its places can be distances from where the NPC is placed
 

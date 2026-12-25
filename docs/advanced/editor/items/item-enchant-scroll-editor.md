@@ -15,7 +15,6 @@ Item Enchant Scroll Editor - handles ItemDefinitionEnchantScroll specific proper
 | `DialogManager` | [dialog_manager](#var-dialog-manager) |  |
 | `bool` | [is_loading](#var-is-loading) | `false` |
 | `Array[Dictionary]` | [equipment_type_controls](#var-equipment-type-controls) | `[]` |
-| `Array[String]` | [enchant_category_suggestions](#var-enchant-category-suggestions) | `[ ... ]` |
 
 ## Methods
 
@@ -54,10 +53,6 @@ Item Enchant Scroll Editor - handles ItemDefinitionEnchantScroll specific proper
 *No description yet.*
 
 ### Array[Dictionary] equipment_type_controls = [] {#var-equipment-type-controls}
-
-*No description yet.*
-
-### Array[String] enchant_category_suggestions {#var-enchant-category-suggestions}
 
 *No description yet.*
 

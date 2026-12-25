@@ -56,11 +56,12 @@ A full-screen root Control left at the default STOP swallows every world click. 
 | `String` | [toggle_panel_number](#method-toggle-panel-number)( `number: int` ) |
 | `Array[String]` | [get_panel_number_problems](#method-get-panel-number-problems)() |
 | `void` | [toggle_window](#method-toggle-window)( `window: Control` ) |
-| `void` | [open_window](#method-open-window)( `window: Control` ) |
+| `void` | [open_window](#method-open-window)( `window: Control, opened_from: Control = null` ) |
 | `void` | [close_window](#method-close-window)( `window: Control` ) |
 | `void` | [update_ui_menu_state](#method-update-ui-menu-state)() |
 | `bool` | [has_open_windows](#method-has-open-windows)() |
 | `void` | [close_all_windows](#method-close-all-windows)() |
+| `void` | [close_newest_window](#method-close-newest-window)() |
 | `void` | [close_time_windows](#method-close-time-windows)() |
 | `void` | [toggle_conversation_panel](#method-toggle-conversation-panel)( `conversation: ConversationInstance = null, starting_chat: ConversationChat = null, interaction: ConversationInteraction = null` ) |
 | `void` | [open_vendor_panel](#method-open-vendor-panel)( `vendor_inventory: VendorInventoryComponent, player: Entity` ) |
@@ -70,11 +71,14 @@ A full-screen root Control left at the default STOP swallows every world click. 
 | `void` | [toggle_external_inventory](#method-toggle-external-inventory)( `external_data: InventoryComponent, inventory_owner: Variant, active: bool` ) |
 | `void` | [open_socket_panel](#method-open-socket-panel)( `equipment_item: ItemInstance` ) |
 | `void` | [show_readable_panel](#method-show-readable-panel)( `readable_data: Dictionary` ) |
+| `void` | [close_readable_panel](#method-close-readable-panel)( `source: Variant` ) |
 | `void` | [open_crafting_interface](#method-open-crafting-interface)( `interaction: CraftingInteraction, player: Player, school: CraftSchoolDefinition` ) |
 | `void` | [close_crafting_interface](#method-close-crafting-interface)() |
 | `void` | [update_crafting_progress](#method-update-crafting-progress)( `job: CraftingJob` ) |
 | `bool` | [show_respawn_prompt](#method-show-respawn-prompt)( `player: Player, respawn_point: Marker3D` ) |
 | `void` | [hide_game_over_panel](#method-hide-game-over-panel)() |
+| `bool` | [go_back_in_menu](#method-go-back-in-menu)() |
+| `bool` | [put_back_what_is_in_hand](#method-put-back-what-is-in-hand)() |
 
 ## Constants
 
@@ -177,9 +181,9 @@ Problems with the numbers of the panels (two panels with one key): readable mess
 
 Toggles a specific window
 
-### void open_window( window: Control ) {#method-open-window}
+### void open_window( window: Control, opened_from: Control = null ) {#method-open-window}
 
-Opens a specific window. The windows that do not fit next to it close, the ones opened last first (see PanelUI.screen_space); a window of space 0 closes nothing
+Opens a specific window. The windows that do not fit next to it close, the ones opened last first (see PanelUI.screen_space); a window of space 0 closes nothing. `opened_from`: the window it is opened from (the sockets of a worn piece: the character window). That one closes only when the two alone do not fit
 
 ### void close_window( window: Control ) {#method-close-window}
 
@@ -191,11 +195,15 @@ Update the UI menu state based on open windows. A window of screen space 0 (a ma
 
 ### bool has_open_windows() {#method-has-open-windows}
 
-Is any window open, a window of screen space 0 too? (Esc closes them all)
+Is any window open, a window of screen space 0 too? (Esc closes them, one for each press)
 
 ### void close_all_windows() {#method-close-all-windows}
 
-Closes all open windows (Esc), those of screen space 0 too
+Closes all open windows, those of screen space 0 too
+
+### void close_newest_window() {#method-close-newest-window}
+
+Closes the window that was opened last (Esc: one window for each press)
 
 ### void close_time_windows() {#method-close-time-windows}
 
@@ -233,6 +241,10 @@ Public method for external calls
 
 Show readable panel for books/scrolls/notes
 
+### void close_readable_panel( source: Variant ) {#method-close-readable-panel}
+
+Closes the reading window when it shows the text of `source` (a sign the reader walked away from)
+
 ### void open_crafting_interface( interaction: CraftingInteraction, player: Player, school: CraftSchoolDefinition ) {#method-open-crafting-interface}
 
 Open crafting panel with interaction data
@@ -252,4 +264,12 @@ Offers the one in control of this screen to come back after a death (PartyManage
 ### void hide_game_over_panel() {#method-hide-game-over-panel}
 
 Hide the game over panel
+
+### bool go_back_in_menu() {#method-go-back-in-menu}
+
+Esc: one step back in the menu, from the window with the saves (opened from the menu or from the game over screen), the settings or a question. False: nothing of these is open
+
+### bool put_back_what_is_in_hand() {#method-put-back-what-is-in-hand}
+
+Esc puts back what is in hand (an item that is dragged, a scroll that is about to be used), before it closes a window. False when nothing is
 

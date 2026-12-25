@@ -64,7 +64,7 @@ Opens the reading window with the pages.
 
 ### void end_interaction() {#method-end-interaction}
 
-Does nothing: the reading window closes itself.
+The reader walked away: the reading window closes, if it still shows this text. (A sign that disappears when it is read stays open to read)
 
 ### String get_interaction_prompt() {#method-get-interaction-prompt}
 
@@ -108,5 +108,5 @@ Restores the pages and the title from a save, when they had been changed while p
 
 ### void cleanup() {#method-cleanup}
 
-Does nothing: it has no timers.
+Gives the timer back (the object is going away)
 

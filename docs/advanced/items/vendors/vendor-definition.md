@@ -11,6 +11,9 @@ VendorDefinition serves as a blueprint/template that multiple vendor instances c
 | | | |
 |---|---|---|
 | `int` | [faction_id](#prop-faction-id) | `0` |
+| `Array[ReputationPrice]` | [reputation_prices](#prop-reputation-prices) | `[]` |
+| `bool` | [refuses_below](#prop-refuses-below) | `false` |
+| `int` | [refuse_below_reputation](#prop-refuse-below-reputation) | `-1` |
 | `Array[VendorItemStock]` | [stocked_items](#prop-stocked-items) | `[]` |
 | `float` | [restock_interval_hours](#prop-restock-interval-hours) | `24.0` |
 | `ChronoManager.TimeSource` | [restock_time_source](#prop-restock-time-source) | `ChronoManager.TimeSource.GAME` |
@@ -26,6 +29,8 @@ VendorDefinition serves as a blueprint/template that multiple vendor instances c
 
 | | |
 |---|---|
+| `float` | [get_price_multiplier](#method-get-price-multiplier)( `system_hub: GameHost.SystemHub` ) |
+| `bool` | [refuses](#method-refuses)( `system_hub: GameHost.SystemHub` ) |
 | `bool` | [is_valid](#method-is-valid)() |
 | `Array[Dictionary]` | [validate](#method-validate)() |
 | `CurrencyDefinition` | [get_preferred_currency](#method-get-preferred-currency)() |
@@ -37,7 +42,19 @@ VendorDefinition serves as a blueprint/template that multiple vendor instances c
 
 ### int faction_id = 0 {#prop-faction-id}
 
-Faction this vendor belongs to (for future faction system integration)
+The faction of the vendor: the reputation of the player with it can change the prices and close the shop (the two settings below; 0 = it changes nothing)
+
+### Array[ReputationPrice] reputation_prices = [] {#prop-reputation-prices}
+
+Price multipliers by reputation with that faction: what the player pays for goods and repairs. What the vendor pays, and buying back, stay as they are
+
+### bool refuses_below = false {#prop-refuses-below}
+
+The vendor serves nobody whose reputation is below a limit
+
+### int refuse_below_reputation = -1 {#prop-refuse-below-reputation}
+
+The reputation under which the vendor refuses (when it refuses)
 
 ### Array[VendorItemStock] stocked_items = [] {#prop-stocked-items}
 
@@ -80,6 +97,14 @@ Whether this vendor repairs the worn equipment of the player (when the project u
 What this vendor charges for repairs compared with the standard price (0.5 = half, 2 = double)
 
 ## Method descriptions
+
+### float get_price_multiplier( system_hub: GameHost.SystemHub ) {#method-get-price-multiplier}
+
+What prices are multiplied by for the player, from their standing (the rule of the trainers: ReputationPrice)
+
+### bool refuses( system_hub: GameHost.SystemHub ) {#method-refuses}
+
+Does the vendor refuse to trade with the player?
 
 ### bool is_valid() {#method-is-valid}
 

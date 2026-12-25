@@ -40,7 +40,7 @@ Which enemy to pick (the nearest, the weakest ...).
 
 ### float health_threshold_percent = -1.0 {#prop-health-threshold-percent}
 
--1 = ignore health threshold
+With *Lowest Health*: only an enemy whose health is below this, in percent. With the others: only one whose health is above it. -1 = any health
 
 ### int required_effect_id = 0  # 0 = no effect requirement {#prop-required-effect-id}
 

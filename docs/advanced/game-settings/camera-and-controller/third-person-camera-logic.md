@@ -12,21 +12,13 @@ Authority: the CONTROLLER owns the body's facing, this camera owns yaw/pitch of 
 
 CHARACTER basis (W = the way the character faces):
 
-- Right-drag (CHARACTER_LOOK): the controller turns the body; the camera applies pitch only and
-
-locks its yaw to the body's facing. The camera never writes the body's rotation.
-
-- Left-drag (FREE_LOOK): manual orbit that leaves the body alone (optional, disables the
-
-follow until the player moves)
-
+- Right-drag (CHARACTER_LOOK): the controller turns the body; the camera applies pitch only and locks its yaw to the body's facing. The camera never writes the body's rotation.
+- Left-drag (FREE_LOOK): manual orbit that leaves the body alone (optional, disables the follow until the player moves)
 - Auto-follow: the camera swings back behind the body while the player walks (optional)
 
 CAMERA basis (W = the way the camera faces):
 
-- Right-drag and left-drag both orbit the camera (FREE_LOOK); the body turns to face the way it
-
-moves, so the camera must NOT follow the body while walking (it never does in this basis)
+- Right-drag and left-drag both orbit the camera (FREE_LOOK); the body turns to face the way it moves, so the camera must NOT follow the body while walking (it never does in this basis)
 
 Look speed: the player's mouse sensitivity setting x look_sensitivity_scale (see CameraLogic)
 

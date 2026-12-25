@@ -12,14 +12,8 @@ Feed it presses, motion and releases; it returns a list of events (dictionaries)
 
 Rules:
 
-- A button with a binding starts PENDING on press. If the binding does not require a drag it
-
-becomes ACTIVE immediately, otherwise once the pointer moves past the drag threshold.
-
-- Only the highest-priority ACTIVE gesture receives DELTA events (LookBinding.priority), so
-
-holding both buttons never applies the same motion twice.
-
+- A button with a binding starts PENDING on press. If the binding does not require a drag it becomes ACTIVE immediately, otherwise once the pointer moves past the drag threshold.
+- Only the highest-priority ACTIVE gesture receives DELTA events (LookBinding.priority), so holding both buttons never applies the same motion twice.
 - Releasing a button only ends that button's gesture; other gestures carry on.
 
 ## Methods
@@ -102,13 +96,7 @@ Is a gesture of this kind on?
 
 Merges the controller's and the camera's claims into one binding table. Result: &#123; bindings: Array[LookBinding]  - one per button, to give to set_bindings() controller_kinds: Array       - LookBinding.Kind values the controller should be told about camera_kinds: Array           - LookBinding.Kind values the camera should be told about conflicts: Array[String]      - human-readable problems (dropped claims), for a warning &#125;
 
-- Both sides claiming the SAME button with the SAME kind is the normal shared case (e.g. RMB
-
-CHARACTER_LOOK: the controller turns the body, the camera applies pitch). If either side requires a drag, the shared binding requires it.
-
-- A button the controller lists in `controller_exclusive_buttons` is the controller's own
-
-(e.g. LMB drag-box select): the camera's claim on it is dropped.
-
+- Both sides claiming the SAME button with the SAME kind is the normal shared case (e.g. RMB CHARACTER_LOOK: the controller turns the body, the camera applies pitch). If either side requires a drag, the shared binding requires it.
+- A button the controller lists in `controller_exclusive_buttons` is the controller's own (e.g. LMB drag-box select): the camera's claim on it is dropped.
 - Two different kinds on one button is a conflict: the controller's claim wins.
 

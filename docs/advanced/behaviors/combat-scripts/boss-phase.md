@@ -29,8 +29,8 @@ BossPhase represents a single phase in a boss encounter.
 | | |
 |---|---|
 | `void` | [setup](#method-setup)( `system_hub: GameHost.SystemHub, entity_ref: Entity, script: ModularCombatScript` ) |
-| `void` | [on_enter](#method-on-enter)() |
-| `void` | [on_exit](#method-on-exit)() |
+| `void` | [on_enter](#method-on-enter)( `runner: CombatActionRunner` ) |
+| `void` | [on_exit](#method-on-exit)( `runner: CombatActionRunner` ) |
 | `bool` | [should_transition](#method-should-transition)() |
 | `bool` | [is_start_phase](#method-is-start-phase)() |
 | `void` | [cleanup](#method-cleanup)() |
@@ -83,13 +83,13 @@ Whether this phase has been entered
 
 Setup the phase
 
-### void on_enter() {#method-on-enter}
+### void on_enter( runner: CombatActionRunner ) {#method-on-enter}
 
-Called when entering this phase
+Called when entering this phase: the runner of the phase system does its entry actions
 
-### void on_exit() {#method-on-exit}
+### void on_exit( runner: CombatActionRunner ) {#method-on-exit}
 
-Called when exiting this phase
+Called when exiting this phase: the runner of the phase system does its exit actions
 
 ### bool should_transition() {#method-should-transition}
 

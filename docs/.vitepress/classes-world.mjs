@@ -465,6 +465,11 @@ export const groups = [
         "file": "runtime_classes/world/movement_volume_camera.gd"
       },
       {
+        "name": "NearGround",
+        "base": "RefCounted",
+        "file": "runtime_classes/world/navigation/near_ground.gd"
+      },
+      {
         "name": "ObjectiveMarkerSource",
         "base": "MapMarkerSource",
         "file": "runtime_classes/world/map_markers/sources/objective_marker_source.gd"

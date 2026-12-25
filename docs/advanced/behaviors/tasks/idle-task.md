@@ -43,6 +43,8 @@ FIXES APPLIED:
 | | |
 |---|---|
 | `void` | [execute_task_start](#method-execute-task-start)() |
+| `void` | [execute_task_hold](#method-execute-task-hold)() |
+| `void` | [execute_task_go_on](#method-execute-task-go-on)() |
 | `void` | [execute_task_complete](#method-execute-task-complete)() |
 | `void` | [execute_task_interrupt](#method-execute-task-interrupt)() |
 | `void` | [execute_task_fail](#method-execute-task-fail)() |
@@ -50,6 +52,7 @@ FIXES APPLIED:
 | `void` | [on_player_left](#method-on-player-left)( `player: Player` ) |
 | `void` | [handle_path_failure](#method-handle-path-failure)() |
 | `void` | [cleanup_timers](#method-cleanup-timers)() |
+| `bool` | [has_places](#method-has-places)() |
 
 ## Property descriptions
 
@@ -57,39 +60,39 @@ FIXES APPLIED:
 
 ### Vector3 idle_location = Vector3.ZERO {#prop-idle-location}
 
-Location where the entity should idle (Vector3.ZERO = current position)
+Where it stands. All zeros = where it is when the task starts, each time anew: a guard that was moved to another post stays at the new one
 
 ### bool move_to_location = true {#prop-move-to-location}
 
-Whether to move to the idle location if not already there
+On: it walks to the place first. Off: it stands still where it is
 
 ### float position_threshold = 0.5 {#prop-position-threshold}
 
-Position threshold for considering position reached
+This near to the place, in metres, it has arrived
 
 *Facing*
 
 ### Vector3 face_direction = Vector3.ZERO {#prop-face-direction}
 
-Direction to face while idle (Vector3.ZERO = no specific direction)
+The way it looks, as a direction (X, Y, Z). All zeros = see *Use Default Face Direction*
 
 ### bool use_default_face_direction = true {#prop-use-default-face-direction}
 
-Whether to use entity's default face direction if none specified
+On: without a direction it looks the way it was placed, when it stands where it was placed (a guard is back at its post). Anywhere else, or off: it stays turned as it is
 
 ### float face_delay = 1.0 {#prop-face-delay}
 
-Time to wait after reaching position before starting to face direction
+Seconds between its arrival and the turn
 
 *Behavior*
 
 ### bool look_at_players = false {#prop-look-at-players}
 
-Whether to look at nearby players occasionally (uses Area3D detection in EntityStateComponent)
+On: it sometimes looks at a player who comes near
 
 ### float look_at_player_chance = 0.3 {#prop-look-at-player-chance}
 
-Chance to look at player when they're nearby (0.0-1.0)
+How likely it is to look at a player who comes near. 0 = never, 1 = always
 
 ## Variable descriptions
 
@@ -110,6 +113,14 @@ Timer for face delay
 ### void execute_task_start() {#method-execute-task-start}
 
 Starts the task.
+
+### void execute_task_hold() {#method-execute-task-hold}
+
+Something put it elsewhere while it stood (an event): without a place of its own that is where it stands now
+
+### void execute_task_go_on() {#method-execute-task-go-on}
+
+After a wait (a fight) it goes back to the place of this run
 
 ### void execute_task_complete() {#method-execute-task-complete}
 
@@ -138,4 +149,8 @@ When there is no path to the idle place, the entity idles where it stands.
 ### void cleanup_timers() {#method-cleanup-timers}
 
 Frees the timers of the task.
+
+### bool has_places() {#method-has-places}
+
+Its places can be distances from where the NPC is placed
 

@@ -76,7 +76,7 @@ How the material is combined with the material of the entity (overlay ...).
 
 ### bool auto_cleanup_on_entity_death = true {#prop-auto-cleanup-on-entity-death}
 
-True when the material goes away when the entity dies.
+The material goes when the entity dies (off: it stays on the body until what plays it ends it, or the body goes)
 
 ### bool allow_stacking = true {#prop-allow-stacking}
 

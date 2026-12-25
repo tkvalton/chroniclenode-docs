@@ -4,6 +4,8 @@
 
 **Inherits:** [TreeBuilder](/advanced/editor/events/tree-builder) < `MarginContainer`
 
+**Inherited by:** [LocalBranchTree](/advanced/editor/viewport-tools/local-branch-tree)
+
 Event tree builder with triggers, conditions, and actions
 
 ## Variables
@@ -19,8 +21,6 @@ Event tree builder with triggers, conditions, and actions
 | | |
 |---|---|
 | `bool` | [create_and_add_trigger](#method-create-and-add-trigger)( `type_data: Dictionary, param_values: Dictionary, additional_data: Dictionary = {}` ) |
-| `bool` | [create_and_add_condition](#method-create-and-add-condition)( `type_data: Dictionary, param_values: Dictionary, additional_data: Dictionary = {}` ) |
-| `bool` | [create_and_add_action](#method-create-and-add-action)( `type_data: Dictionary, param_values: Dictionary, additional_data: Dictionary = {}` ) |
 
 ## Variable descriptions
 
@@ -41,12 +41,4 @@ Event tree builder with triggers, conditions, and actions
 ### bool create_and_add_trigger( type_data: Dictionary, param_values: Dictionary, additional_data: Dictionary = &#123;&#125; ) {#method-create-and-add-trigger}
 
 *No description yet.*
-
-### bool create_and_add_condition( type_data: Dictionary, param_values: Dictionary, additional_data: Dictionary = &#123;&#125; ) {#method-create-and-add-condition}
-
-*Overrides this function of [TreeBuilder](/advanced/editor/events/tree-builder).*
-
-### bool create_and_add_action( type_data: Dictionary, param_values: Dictionary, additional_data: Dictionary = &#123;&#125; ) {#method-create-and-add-action}
-
-*Overrides this function of [TreeBuilder](/advanced/editor/events/tree-builder).*
 

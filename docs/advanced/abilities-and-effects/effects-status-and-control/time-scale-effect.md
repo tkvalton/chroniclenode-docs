@@ -8,19 +8,10 @@ TimeScaleEffect slows (or stops) the time of the whole game: bullet time while a
 
 ## Description
 
-- **Mode.** *Once*: a pulse for the style's hold each time the effect is applied, and at each tick of a periodic effect. *While it lasts*: held for as long as
-
-the effect lasts; its duration then counts in **play time** (real seconds that stop while the game is paused), so a 4 s bullet time is 4 seconds of the player's time and not 13 at a scale of 0.3.
-
-- **Who it is for.** By default only when the player is involved (the originator or the target is the character the player controls): an NPC's own bullet time
-
-does not slow your game. *Near the camera* (within a radius of the camera) and *Always* are the other choices.
-
+- **Mode.** *Once*: a pulse for the style's hold each time the effect is applied, and at each tick of a periodic effect. *While it lasts*: held for as long as the effect lasts; its duration then counts in **play time** (real seconds that stop while the game is paused), so a 4 s bullet time is 4 seconds of the player's time and not 13 at a scale of 0.3.
+- **Who it is for.** By default only when the player is involved (the originator or the target is the character the player controls): an NPC's own bullet time does not slow your game. *Near the camera* (within a radius of the camera) and *Always* are the other choices.
 - **Chance** and its **chance style**, rolled for each application (and each pulse of a periodic effect); the style keeps one state per originator.
-- The request's key is per effect instance (`effect:<id>`): two bullet times are two requests, and the slower one wins. It is released when the effect ends or is
-
-taken off (a dispel, death); a map change, a load and the way back to the main menu clear every request anyway. A loaded effect that holds time asks again.
-
+- The request's key is per effect instance (`effect:<id>`): two bullet times are two requests, and the slower one wins. It is released when the effect ends or is taken off (a dispel, death); a map change, a load and the way back to the main menu clear every request anyway. A loaded effect that holds time asks again.
 - Gameplay Config &gt; General &gt; Time &gt; Gameplay slows time off (an online game): the request is refused and the effect does nothing (TimeScale.is_kind_enabled).
 
 ## Properties

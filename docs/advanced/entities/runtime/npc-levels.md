@@ -8,13 +8,10 @@ The level of an NPC and the experience it gives, by the settings of the project 
 
 ## Description
 
-- **Level scaling.** When an NPC is made it takes the level of its definition (or of the placed NPC), and, if the project scales NPC levels, that level is
+- **Level scaling.** When an NPC is made it takes the level of its definition (or of the placed NPC), and, if the project scales NPC levels, that level is moved towards the level of the party (scaled_level). The level is fixed from then on: an NPC does not change level while it lives or when the player switches character; a saved NPC keeps the level it had. The entity types of an NPC (elite, rare, boss) can change how it scales (EntityTagDefinition.level_scaling).
+- **Kill experience.** What a defeated NPC gives: the settings' amount for its (scaled) level, times the multipliers of its definition, of the placed NPC and of its entity types (kill_experience).
 
-moved towards the level of the party (scaled_level). The level is fixed from then on: an NPC does not change level while it lives or when the player switches character; a saved NPC keeps the level it had. The entity types of an NPC (elite, rare, boss) can change how it scales (EntityTagDefinition.level_scaling).
-
-- **Kill experience.** What a defeated NPC gives: the settings' amount for its (scaled) level, times the multipliers of its definition, of the placed NPC and of
-
-its entity types (kill_experience). See section 7 of the entity document in docs/systems.
+See section 7 of the entity document in docs/systems.
 
 ## Methods
 

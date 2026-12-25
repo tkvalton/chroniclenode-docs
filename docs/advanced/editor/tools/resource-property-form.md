@@ -12,9 +12,13 @@ Builds the fields of a resource from its exported variables, so a class that som
 |---|---|
 | `void` | [build](#method-build)( `container: Container, resource: Resource, on_changed: Callable, skip: Array[String] = []` ) *static* |
 
+## Constants
+
+- `PackedStringArray` **HARD_ENDS** = `["amount_of_effects", "quantity", "max_position_attempts"]` - Adds the fields of `resource` to `container`. `on_changed` is called after every change. `skip` lists variables that the caller draws itself Counts that make objects or run a loop: their ends stay hard (KeepBox)
+
 ## Method descriptions
 
 ### void build( container: Container, resource: Resource, on_changed: Callable, skip: Array[String] = [] ) {#method-build}
 
-Adds the fields of `resource` to `container`. `on_changed` is called after every change. `skip` lists variables that the caller draws itself
+*No description yet.*
 

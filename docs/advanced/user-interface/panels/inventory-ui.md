@@ -16,7 +16,8 @@ PLAYER_INVENTORY: Player's inventory
 EXTERNAL_INVENTORY: Loot containers, corpses, etc.
 
 - Drag &amp; Drop: Move items in/out freely (loot &lt;-&gt; inventory)
-- Right-click: Auto-loot item to player inventory
+- Right-click: Auto-loot item to player inventory (the money too)
+- Take all: a button and its key (TakeAllButton)
 
 PLAYER_VENDOR_INVENTORY: Player inventory in shop context
 
@@ -37,6 +38,7 @@ READONLY: Display only, no interactions
 | `bool` | [show_currency](#prop-show-currency) | `true` |
 | `bool` | [allow_drag_and_drop](#prop-allow-drag-and-drop) | `true` |
 | `bool` | [show_kept_aside](#prop-show-kept-aside) | `true` |
+| `bool` | [show_take_all](#prop-show-take-all) | `true` |
 | `int` | [grid_columns](#prop-grid-columns) | `4` |
 | `PackedScene` | [inventory_slot_scene](#prop-inventory-slot-scene) |  |
 | `PackedScene` | [currency_display_scene](#prop-currency-display-scene) |  |
@@ -102,6 +104,10 @@ True lets the player drag items.
 ### bool show_kept_aside = true {#prop-show-kept-aside}
 
 Lists the items that are kept aside (quest items that take no space) under the slots, as "Quest items". Off = the window does not show them at all (they stay in the bag)
+
+### bool show_take_all = true {#prop-show-take-all}
+
+Shows the Take all button under what a corpse or a chest holds, and lets its key work
 
 ### int grid_columns = 4 {#prop-grid-columns}
 

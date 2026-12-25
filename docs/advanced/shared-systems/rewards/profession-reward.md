@@ -21,6 +21,9 @@ A profession that is learned from the start (`CraftSchoolDefinition.starts_learn
 
 | | |
 |---|---|
+| `String` | [get_block_reason](#method-get-block-reason)( `player: Player` ) |
+| `bool` | [waits_for_requirements](#method-waits-for-requirements)() |
+| `Dictionary` | [to_pending_data](#method-to-pending-data)() |
 | `Dictionary` | [apply_to_player](#method-apply-to-player)( `player: Player` ) |
 | `bool` | [unapply_from_player](#method-unapply-from-player)( `player: Player, tracking_data: Dictionary` ) |
 | `bool` | [supports_unapply](#method-supports-unapply)() |
@@ -38,6 +41,18 @@ The profession
 Skill levels to give with it (0 = none)
 
 ## Method descriptions
+
+### String get_block_reason( player: Player ) {#method-get-block-reason}
+
+The learning requirements of the profession that the player does not meet (not asked when the player knows it already: then the reward only gives levels)
+
+### bool waits_for_requirements() {#method-waits-for-requirements}
+
+It waits for what the player has to reach, not for room
+
+### Dictionary to_pending_data() {#method-to-pending-data}
+
+What is saved while it waits
 
 ### Dictionary apply_to_player( player: Player ) {#method-apply-to-player}
 

@@ -28,7 +28,7 @@ Requires entity to have a minimum reputation with a faction
 
 ### int faction_id = 0 {#prop-faction-id}
 
-ID of the faction (leave empty to use FactionDefinition directly)
+The faction whose reputation or standing is asked for
 
 ### int minimum_reputation = 0 {#prop-minimum-reputation}
 

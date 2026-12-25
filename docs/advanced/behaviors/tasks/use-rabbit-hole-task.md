@@ -47,6 +47,7 @@ Use rabbit hole for teleportation Enhanced with proper signal-based movement han
 | `void` | [set_local_teleport_only](#method-set-local-teleport-only)( `local_only: bool` ) |
 | `void` | [set_interaction_distance](#method-set-interaction-distance)( `distance: float` ) |
 | `void` | [cleanup_timers](#method-cleanup-timers)() |
+| `bool` | [uses_path_recovery](#method-uses-path-recovery)() |
 
 ## Property descriptions
 
@@ -54,29 +55,29 @@ Use rabbit hole for teleportation Enhanced with proper signal-based movement han
 
 ### int rabbit_hole_id = 0 {#prop-rabbit-hole-id}
 
-The unique ID of the rabbit hole to use
+The rabbit hole in the world
 
 ### bool local_teleport_only = true {#prop-local-teleport-only}
 
-Whether to only allow local teleportation (NPCs should set this true)
+On: only a rabbit hole that leads to a place in the same map. Leave it on for NPCs
 
 ### bool move_to_rabbit_hole = true {#prop-move-to-rabbit-hole}
 
-Whether to move to rabbit hole before using
+On: it walks to the rabbit hole first
 
 ### float interaction_distance = 2.0 {#prop-interaction-distance}
 
-Interaction distance from rabbit hole
+How near it must be, in metres. The rabbit hole's own distance counts when that is shorter
 
 *Behavior*
 
 ### float teleport_timeout = 10.0 {#prop-teleport-timeout}
 
-Maximum time to wait for teleportation to complete
+The task fails when the travel takes longer than this many seconds
 
 ### bool fail_on_cross_map_for_non_player = true {#prop-fail-on-cross-map-for-non-player}
 
-Whether to fail if rabbit hole leads to different map and entity is not player
+On: an NPC that would leave the map makes the task fail
 
 ## Variable descriptions
 
@@ -165,4 +166,8 @@ Set interaction distance dynamically
 ### void cleanup_timers() {#method-cleanup-timers}
 
 Frees the timers of the task.
+
+### bool uses_path_recovery() {#method-uses-path-recovery}
+
+It uses the settings for when there is no way
 

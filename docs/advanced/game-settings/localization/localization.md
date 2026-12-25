@@ -8,15 +8,12 @@ The translation of the text of the game. The text you write in the editor (names
 
 ## Description
 
-- **Keys.** A translation is found by a key, never by the text: `<type>/<id>/<field>` for a database resource ("item/1204/display_name"), the prefix of the owner for a part inside one
-
-("skill_tree/12/node/5/display_name"). A text that is shown from code (the words of the toolkit's interface) is found by its English text: `Localization.t("Load Game")`.
-
+- **Keys.** A translation is found by a key, never by the text: `<type>/<id>/<field>` for a database resource ("item/1204/display_name"), the prefix of the owner for a part inside one ("skill_tree/12/node/5/display_name"). A text that is shown from code (the words of the toolkit's interface) is found by its English text: `Localization.t("Load Game")`.
 - **Tables.** The translations are kept in tables, one per collection, in `res://src/data/localization/tables/`, made and edited in the Localization tab of the editor.
 - **Never use a shown text as a key.** The stored text is the source text and may be used for lookups; to show a text, read the property.
-- **Saving.** Reading a property while a language is active gives the translated text, so anything that SAVES a resource must read the stored text: the editor always does (it never
+- **Saving.** Reading a property while a language is active gives the translated text, so anything that SAVES a resource must read the stored text: the editor always does (it never translates), and code that saves at run time wraps the save in `Localization.save_raw()`.
 
-translates), and code that saves at run time wraps the save in `Localization.save_raw()`. See docs/systems/localization-audit.md.
+See docs/systems/localization-audit.md.
 
 ## Variables
 

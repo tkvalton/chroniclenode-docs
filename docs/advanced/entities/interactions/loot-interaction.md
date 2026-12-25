@@ -117,7 +117,7 @@ The one using the interaction now (the looter of a corpse, the customer of a sho
 
 ### bool has_loot() {#method-has-loot}
 
-Check if inventory has any items
+Is there an item or money on it?
 
 ### void cleanup() {#method-cleanup}
 

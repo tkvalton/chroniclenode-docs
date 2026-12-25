@@ -1,0 +1,85 @@
+<!-- generated from the code comments by scripts/scan-classes.mjs: change the comments in the code, not this page -->
+
+# DoorWay
+
+**Inherits:** [Node3D](https://docs.godotengine.org/en/stable/classes/class_node3d.html)
+
+The way through a door for everybody who follows a way of the navigation: villagers, enemies, companions, pets. A door (DoorInteraction) makes one for itself in the game.
+
+## Description
+
+- A link of the navigation leads through the door, for the cells of a navigation bake are mostly too coarse for an opening as wide as a door.
+- Whoever's way leads through the closed door opens it. When nobody stands in it or comes through any more, it is shut again if it was opened this way: a door a player opened stays open.
+- One helper a door decides for all who come, so two of them do not fight over it. A player who shuts it in the face of somebody sees it open again a moment later.
+- A locked door is no way, except for those who carry its key (they lock it again behind them).
+
+## Variables
+
+| | | |
+|---|---|---|
+| `DoorInteraction` | [door](#var-door) |  |
+| `InteractableObject` | [object](#var-object) |  |
+| `GameHost.SystemHub` | [hub](#var-hub) |  |
+| `bool` | [shuts_again](#var-shuts-again) | `false` |
+
+## Methods
+
+| | |
+|---|---|
+| `DoorWay` | [make](#method-make)( `of_door: DoorInteraction, of_object: InteractableObject, system_hub: GameHost.SystemHub` ) *static* |
+| `bool` | [may_use](#method-may-use)( `who: Entity` ) |
+| `bool` | [holds_key](#method-holds-key)( `who: Entity` ) |
+| `bool` | [leads_through](#method-leads-through)( `who: Entity` ) |
+| `int` | [layer_of](#method-layer-of)( `key: int` ) *static* |
+
+## Constants
+
+- `int` **FIRST_LOCKED_LAYER** = `24` - The links of locked doors are on the last eight layers of the navigation, by the number of the key: only the agents of those who hold such a key ask for them. (Two keys may share a layer, there are only so many: the holder of one then plans a way through the door of the other too, and is stopped there)
+- `int` **LOCKED_LAYERS** = `8`
+- `StringName` **KEYS_META** = `&"door_keys"` - What an agent remembers: the keys it holds, of all locked doors
+- `float` **LOOK_AHEAD** = `1.0` - How far ahead on its way somebody opens a door (metres), beyond the reach of the link
+- `float` **SWING** = `1.0` - The half depth of the place that has to be free before the door shuts (metres)
+- `float` **SHUT_AFTER** = `0.5` - How long nobody may need the door before it shuts (seconds)
+- `float` **REST** = `0.6` - How long a door that was just shut stays shut, whoever comes (seconds)
+- `float` **KEY_LOOK** = `1.0` - How often a locked door looks for those who hold its key (seconds)
+
+## Variable descriptions
+
+### DoorInteraction door {#var-door}
+
+*No description yet.*
+
+### InteractableObject object {#var-object}
+
+*No description yet.*
+
+### GameHost.SystemHub hub {#var-hub}
+
+*No description yet.*
+
+### bool shuts_again = false {#var-shuts-again}
+
+Did somebody who came through open it, so that it is shut again behind them? (saved with the door)
+
+## Method descriptions
+
+### DoorWay make( of_door: DoorInteraction, of_object: InteractableObject, system_hub: GameHost.SystemHub ) {#method-make}
+
+Makes the way of a door and puts it on its object
+
+### bool may_use( who: Entity ) {#method-may-use}
+
+May this one open the door? Not the player's own character (they press the key themselves), nobody dead or riding, no creature that opens no doors, and a locked door only with its key
+
+### bool holds_key( who: Entity ) {#method-holds-key}
+
+*No description yet.*
+
+### bool leads_through( who: Entity ) {#method-leads-through}
+
+Does the way somebody follows lead through the door, a few steps from here?
+
+### int layer_of( key: int ) {#method-layer-of}
+
+*No description yet.*
+

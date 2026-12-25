@@ -11,6 +11,7 @@ Clean VendorSlotUI that initializes everything in setup_vendor_slot() instead of
 | | | |
 |---|---|---|
 | `ItemDefinition` | [item_definition](#var-item-definition) |  |
+| `BuyBackLists.Entry` | [buy_back_entry](#var-buy-back-entry) | `null` |
 | `VendorInventoryComponent` | [vendor_inventory](#var-vendor-inventory) |  |
 | `Entity` | [player_entity](#var-player-entity) |  |
 | `int` | [item_id](#var-item-id) |  |
@@ -28,6 +29,7 @@ Clean VendorSlotUI that initializes everything in setup_vendor_slot() instead of
 | | |
 |---|---|
 | `void` | [setup_vendor_slot](#method-setup-vendor-slot)( `item_def: ItemDefinition, vendor_inv: VendorInventoryComponent, player: Entity` ) |
+| `void` | [setup_buy_back_slot](#method-setup-buy-back-slot)( `entry: BuyBackLists.Entry, vendor_inv: VendorInventoryComponent, player: Entity` ) |
 | `void` | [refresh_display](#method-refresh-display)() |
 | `String` | [get_vendor_buy_price](#method-get-vendor-buy-price)() |
 | `bool` | [has_item](#method-has-item)() |
@@ -43,6 +45,10 @@ Clean VendorSlotUI that initializes everything in setup_vendor_slot() instead of
 ### purchase_requested( item_id: int, quantity: int ) {#signal-purchase-requested}
 
 Emitted when the player wants to buy: the item and how many.
+
+### buy_back_requested( entry_number: int ) {#signal-buy-back-requested}
+
+Emitted when the player wants to buy back what the slot shows: the number of the entry.
 
 ### item_tooltip_requested( item: ItemInstance, definition: ItemDefinition, context: String, additional_data: Dictionary ) {#signal-item-tooltip-requested}
 
@@ -73,6 +79,10 @@ Audio Request
 ### ItemDefinition item_definition {#var-item-definition}
 
 The item the slot sells.
+
+### BuyBackLists.Entry buy_back_entry = null {#var-buy-back-entry}
+
+What the slot sells back to the player who sold it (null = the slot sells an item of the stock)
 
 ### VendorInventoryComponent vendor_inventory {#var-vendor-inventory}
 
@@ -124,13 +134,17 @@ The color of the background when it is out of stock.
 
 Setup this slot with vendor item data - call this after adding as child
 
+### void setup_buy_back_slot( entry: BuyBackLists.Entry, vendor_inv: VendorInventoryComponent, player: Entity ) {#method-setup-buy-back-slot}
+
+Sets the slot up with something the player sold and can buy back - call this after adding as child
+
 ### void refresh_display() {#method-refresh-display}
 
 Refresh all display elements
 
 ### String get_vendor_buy_price() {#method-get-vendor-buy-price}
 
-Get vendor's buy-back price for this item type
+What the vendor pays for an item of this type
 
 ### bool has_item() {#method-has-item}
 

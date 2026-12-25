@@ -32,6 +32,7 @@ Message type: the three channels the older calls use (ui_manager.message / yello
 ## Constants
 
 - `int` **FONT_SIZE** = `18` - Font size for message labels.
+- `float` **MAX_WIDTH** = `0.8` - How much of the width of the window a message may take; a longer one goes on in the next line.
 - `float` **HOLD_DURATION** = `2.0` - How long the message stays fully visible.
 - `float` **FADE_DURATION** = `1.0` - How long the fade out takes.
 - `Dictionary` **CHANNELS** = `{` - The channel of each message type.

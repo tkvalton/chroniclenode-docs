@@ -17,6 +17,10 @@
 
 ### growth_changed() {#signal-growth-changed}
 
+## Constants
+
+- `Dictionary` **TIPS** = `{`
+
 ## Method descriptions
 
 ### void setup( resource: Resource ) {#method-setup}

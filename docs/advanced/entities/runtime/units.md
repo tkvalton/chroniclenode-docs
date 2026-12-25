@@ -21,6 +21,7 @@ The questions about a thing of the world that can be a character (Entity: a play
 | `bool` | [is_players_target](#method-is-players-target)( `unit: Variant` ) *static* |
 | `void` | [show_hover](#method-show-hover)( `unit: Variant` ) *static* |
 | `void` | [show_as_target](#method-show-as-target)( `unit: Variant, color: Color` ) *static* |
+| `void` | [refresh_marks](#method-refresh-marks)( `unit: Variant, color: Color` ) *static* |
 | `void` | [show_no_mark](#method-show-no-mark)( `unit: Variant` ) *static* |
 | `Color` | [get_relation_color](#method-get-relation-color)( `unit: Variant, hostile: bool` ) *static* |
 | `void` | [load_place](#method-load-place)( `unit: Node3D, save_data: Dictionary` ) *static* |
@@ -71,6 +72,10 @@ The mark of the pointer on a unit (not on the player's target: that one keeps it
 ### void show_as_target( unit: Variant, color: Color ) {#method-show-as-target}
 
 The mark of the player's target on a unit, in a color
+
+### void refresh_marks( unit: Variant, color: Color ) {#method-refresh-marks}
+
+What a unit is to the player changed (a charm, a neutral one that was attacked): the marks it has now get the color of that
 
 ### void show_no_mark( unit: Variant ) {#method-show-no-mark}
 

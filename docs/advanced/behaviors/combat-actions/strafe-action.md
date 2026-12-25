@@ -47,7 +47,7 @@ Arc angle to strafe (degrees) - how far to circle
 
 ### bool should_walk = false {#prop-should-walk}
 
-Whether to walk (true) or run (false)
+On: it walks. Off: it runs
 
 ### float strafe_duration = 0.0 {#prop-strafe-duration}
 

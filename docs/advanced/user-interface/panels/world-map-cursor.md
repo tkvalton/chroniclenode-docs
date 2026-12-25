@@ -8,15 +8,9 @@ The gamepad cursor of the world map window (World map M6): a ring that a stick m
 
 ## Description
 
-- **Markers draw it** (Gameplay Config &gt; Map Look &gt; Cursor snap distance; the player setting Map Cursor Snap turns it off): it is slower over a marker, and when the stick is let go near one it goes
-
-onto it and stays on it while it walks. What the marker says is shown beside the cursor (a gamepad has no mouse to wait over it with).
-
+- **Markers draw it** (Gameplay Config &gt; Map Look &gt; Cursor snap distance; the player setting Map Cursor Snap turns it off): it is slower over a marker, and when the stick is let go near one it goes onto it and stays on it while it walks. What the marker says is shown beside the cursor (a gamepad has no mouse to wait over it with).
 - **Shown** after the first gamepad input of one of its actions while the window is open, hidden again when the mouse moves.
-- **Its actions** (`map_cursor_...`) are made in code when the project has none of that name in its Input Map (`ensure_actions`), so nothing has to be set up; the player rebinds them in the settings
-
-menu as every action. While the window is open they go to the cursor only (the same sticks and buttons move the focus of the interface otherwise).
-
+- **Its actions** (`map_cursor_...`) are made in code when the project has none of that name in its Input Map (`ensure_actions`), so nothing has to be set up; the player rebinds them in the settings menu as every action. While the window is open they go to the cursor only (the same sticks and buttons move the focus of the interface otherwise).
 - Everything runs on real time: the map can be read while the game is stopped or in slow motion.
 
 ## Variables

@@ -19,9 +19,8 @@ UPDATED: Now uses direct process_interaction() calls instead of interact_with_ta
 | `bool` | [hold_to_move](#prop-hold-to-move) | `false` |
 | `bool` | [movement_cancels_cast](#prop-movement-cancels-cast) | `true` |
 | `bool` | [auto_face_on_cast](#prop-auto-face-on-cast) | `true` |
-| `bool` | [soft_targeting](#prop-soft-targeting) | `false` |
 | `bool` | [allow_mouse_interact](#prop-allow-mouse-interact) | `true` |
-| `bool` | [allow_keyboard_interact](#prop-allow-keyboard-interact) | `true` |
+| `bool` | [allow_keyboard_interact](#prop-allow-keyboard-interact) | `false` |
 | `bool` | [auto_attack_on_target](#prop-auto-attack-on-target) | `false` |
 
 ## Variables
@@ -43,7 +42,13 @@ UPDATED: Now uses direct process_interaction() calls instead of interact_with_ta
 | `void` | [on_click_completed](#method-on-click-completed)( `button_index: int, position: Vector2` ) |
 | `Array[Entity]` | [get_selected_units](#method-get-selected-units)() |
 | `void` | [select_single_player](#method-select-single-player)( `player: Entity` ) |
+| `bool` | [can_handle_keyboard_interact](#method-can-handle-keyboard-interact)() |
+| `bool` | [handle_interact_input](#method-handle-interact-input)() |
 | `String` | [get_type_display_name](#method-get-type-display-name)() |
+
+## Constants
+
+- `float` **HOLD_INTERVAL** = `0.15` - How often a held move button gives the next order, in seconds
 
 ## Property descriptions
 
@@ -59,7 +64,7 @@ Click terrain to move there
 
 ### bool hold_to_move = false {#prop-hold-to-move}
 
-Hold to continuous pathfind to cursor
+While the button of a move is held, the character keeps walking to the pointer (off: one click, one order)
 
 ### bool movement_cancels_cast = true {#prop-movement-cancels-cast}
 
@@ -71,19 +76,15 @@ Moving cancels active casts
 
 Face target when casting
 
-### bool soft_targeting = false {#prop-soft-targeting}
-
-Soft targeting (hover = target, doesn't lock)
-
 *Interaction*
 
 ### bool allow_mouse_interact = true {#prop-allow-mouse-interact}
 
 Allow mouse-click interactions
 
-### bool allow_keyboard_interact = true {#prop-allow-keyboard-interact}
+### bool allow_keyboard_interact = false {#prop-allow-keyboard-interact}
 
-Allow keyboard (E/F) interactions
+The interact key (E) uses what the character stands near (off: things are used with the mouse only)
 
 *Combat*
 
@@ -134,6 +135,14 @@ The entities the player has selected.
 ### void select_single_player( player: Entity ) {#method-select-single-player}
 
 Selects one player.
+
+### bool can_handle_keyboard_interact() {#method-can-handle-keyboard-interact}
+
+The interact key uses what is near only when Allow Keyboard Interact is on
+
+### bool handle_interact_input() {#method-handle-interact-input}
+
+The interact key: uses the thing the character stands near (the one with the prompt). True when there was one
 
 ### String get_type_display_name() {#method-get-type-display-name}
 

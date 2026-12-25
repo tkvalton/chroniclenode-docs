@@ -10,7 +10,6 @@ InactiveState represents when an entity is not actively engaged in combat. It ha
 
 Key features:
 
-- Handles leashing logic (exits combat if target too far)
 - Transitions to combat when target present
 - Default idle state for non-combat entities
 

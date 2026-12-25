@@ -409,6 +409,11 @@ export const groups = [
         "file": "ui_scenes/in_game/panels/spellbook/spell_book_panel_ui.gd"
       },
       {
+        "name": "TakeAllButton",
+        "base": "Button",
+        "file": "ui_scenes/in_game/panels/shared_panel_components/take_all_button.gd"
+      },
+      {
         "name": "TitleUI",
         "base": "MarginContainer",
         "file": "ui_scenes/in_game/panels/shared_panel_components/title_ui.gd"
@@ -516,6 +521,11 @@ export const groups = [
         "file": "ui_scenes/in_game/game_over/game_over_ui.gd"
       },
       {
+        "name": "HudFit",
+        "base": "RefCounted",
+        "file": "ui_scenes/hud_fit.gd"
+      },
+      {
         "name": "InGameMenu",
         "base": "Control",
         "file": "ui_scenes/in_game/esc_menu/in_game_menu.gd"
@@ -529,6 +539,11 @@ export const groups = [
         "name": "PopupUI",
         "base": "Control",
         "file": "ui_scenes/in_game/popups/popup_ui.gd"
+      },
+      {
+        "name": "WindowFit",
+        "base": "RefCounted",
+        "file": "ui_scenes/window_fit.gd"
       },
       {
         "name": "ZoneBanner",

@@ -42,8 +42,6 @@ Pack Hunter: preferred_range = 4.0, circle_probability = 0.7 melee_actions: [Bit
 
 | | | |
 |---|---|---|
-| `ComboAction` | [active_combo](#var-active-combo) | `null` |
-| `int` | [combo_action_index](#var-combo-action-index) | `0` |
 | `float` | [last_reposition_time](#var-last-reposition-time) | `0.0` |
 
 ## Methods
@@ -103,14 +101,6 @@ Actions to use when at range (distance &gt; preferred_range)
 Movement actions for repositioning (CircleTarget, Retreat, Strafe, KeepDistance)
 
 ## Variable descriptions
-
-### ComboAction active_combo = null {#var-active-combo}
-
-Current combo being executed
-
-### int combo_action_index = 0 {#var-combo-action-index}
-
-Current step in the combo sequence
 
 ### float last_reposition_time = 0.0 {#var-last-reposition-time}
 

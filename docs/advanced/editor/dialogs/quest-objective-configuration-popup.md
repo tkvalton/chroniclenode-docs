@@ -13,9 +13,7 @@ Uses EventTypeSelector for trigger selection and adds objective-specific UI:
 - Progress display options
 - Hide description toggle
 - Custom description field
-- On the map (World map M4): where the objective is on the map (Auto from its trigger, Not on the map, a place or an area, a zone, an NPC, an object, a spawner) and what the player learns of it
-
-when it starts (map discovery on). Made in code under the custom description.
+- On the map (World map M4): where the objective is on the map (Auto from its trigger, Not on the map, a place or an area, a zone, an NPC, an object, a spawner) and what the player learns of it when it starts (map discovery on). Made in code under the custom description.
 
 ## Variables
 

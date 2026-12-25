@@ -11,7 +11,6 @@ Crafting interaction that opens the crafting interface when activated Can be att
 | | | |
 |---|---|---|
 | `int` | [craft_school_id](#prop-craft-school-id) | `0` |
-| `bool` | [requires_personal_materials](#prop-requires-personal-materials) | `true` |
 | `SFXSelection` | [craft_open_sfx](#prop-craft-open-sfx) |  |
 | `AnimationSelectionSocial` | [craft_interaction_animation](#prop-craft-interaction-animation) |  |
 
@@ -50,10 +49,6 @@ Crafting interaction that opens the crafting interface when activated Can be att
 ### int craft_school_id = 0 {#prop-craft-school-id}
 
 Which craft school is available at this crafting station
-
-### bool requires_personal_materials = true {#prop-requires-personal-materials}
-
-If true, player must have materials in their inventory, if false can access storage
 
 ### SFXSelection craft_open_sfx {#prop-craft-open-sfx}
 
@@ -137,7 +132,7 @@ Check if station is currently in use
 
 ### Dictionary save_state() {#method-save-state}
 
-Give the timer back (the object is going away) What the station remembers for a save: the recipe that was chosen last (the jobs are saved by the crafting manager)
+What the station remembers for a save: the recipe that was chosen last (the jobs are saved by the crafting manager)
 
 ### void load_state( state: Dictionary ) {#method-load-state}
 
@@ -145,5 +140,5 @@ Puts what the station remembered back
 
 ### void cleanup() {#method-cleanup}
 
-*No description yet.*
+Give the timer back (the object is going away)
 

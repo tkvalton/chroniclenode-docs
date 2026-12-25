@@ -19,6 +19,7 @@ All the resources extend DatabaseResource. The database also makes the few resou
 | `Variant` | [REGISTRY](#var-registry) | `{ ... }` |
 | `bool` | [defer_scan](#var-defer-scan) | `false` |
 | `Callable` | [move_to_bin](#var-move-to-bin) | `_move_to_system_bin` |
+| `bool` | [bin_without_screen](#var-bin-without-screen) | `false` |
 
 ## Methods
 
@@ -40,6 +41,7 @@ All the resources extend DatabaseResource. The database also makes the few resou
 | `DatabaseResource` | [create_resource](#method-create-resource)( `type: String, res_name: String, type_override: GDScript = null` ) *static* |
 | `bool` | [save_resource](#method-save-resource)( `type: String, res: DatabaseResource` ) *static* |
 | `DatabaseResource` | [get_resource](#method-get-resource)( `type: String, id: int` ) *static* |
+| `String` | [name_of](#method-name-of)( `type: String, id: int` ) *static* |
 | `bool` | [send_to_bin](#method-send-to-bin)( `path: String` ) *static* |
 | `String` | [bin_refused_text](#method-bin-refused-text)( `what: String` ) *static* |
 | `bool` | [delete_resource](#method-delete-resource)( `type: String, id: int, to_bin: bool = false` ) *static* |
@@ -103,6 +105,10 @@ While this is set the editor's file scan after a save or a delete waits (a batch
 ### Callable move_to_bin = _move_to_system_bin {#var-move-to-bin}
 
 Puts a file or a folder (its whole path) in the recycle bin of the system. A run without a screen (a test, a build server) has nobody who takes it out again and often no bin: there it is removed. A test puts its own in here
+
+### bool bin_without_screen = false {#var-bin-without-screen}
+
+A run without a screen uses the system's bin too: for the test that proves the system's bin gets the file (on a file it made itself)
 
 ## Method descriptions
 
@@ -169,6 +175,10 @@ Writes a resource to `<folder of the type>/<id>.tres`, sets its resource_path an
 ### DatabaseResource get_resource( type: String, id: int ) {#method-get-resource}
 
 The resource of a type with this id, or null. The usual way to follow a reference: `Database.get_resource("effect", child_effect_id)`.
+
+### String name_of( type: String, id: int ) {#method-name-of}
+
+The name of a record for a text. "(none)" when nothing is chosen, or when it was deleted since: a tooltip or a list can ask at any time
 
 ### bool send_to_bin( path: String ) {#method-send-to-bin}
 

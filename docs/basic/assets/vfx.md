@@ -101,7 +101,7 @@ A path repeats one **section** along the line between its points: the children o
 
 ### The weather effects that come with the toolkit
 
-The **weather** folder of the project has five weather effects, each a scene of GPU particles that uses the shader `weather_particles` (`assets/vfx/vfx_shaders`), and the ten **environment** effects of the library (fog, dust, fireflies, pollen, ash, embers, a sandstorm, arcane motes, glow spores, falling petals: see [the effects that come with the toolkit](#the-effects-that-come-with-the-toolkit)), which are made the same way. Use them as they are, or copy one and change its numbers.
+The **weather** folder of the project has five weather effects, each a scene of GPU particles that uses the shader `weather_particles` (`assets/vfx/vfx_shaders`), and the ten **environment** effects of the library (fog, dust, fireflies, pollen, ash, embers, a sandstorm, arcane motes, glow spores, falling petals), which are made the same way. Use them as they are, or copy one and change its numbers.
 
 | Effect | What it is |
 |---|---|

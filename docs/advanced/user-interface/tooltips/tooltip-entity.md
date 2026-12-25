@@ -8,7 +8,7 @@ The tooltip of an entity or an object (an NPC, a pet, a party member, a chest ..
 
 ## Description
 
-**Every part is optional.** The tooltip looks for each node by its unique name and fills it only if the node is in the scene: add the nodes you want to your own copy of the scene, leave out the ones you do not want, nothing else is needed. The names: %EntityNameLabel, %TagsLabel, %EntityTypeLabel, %LevelLabel, %FactionLabel, %StandingLabel, %DescriptionLabel (Labels), %TagArt (a TextureRect), %ObjectivesContainer (any Control, hidden when no objective is about the target) and %ObjectivesLabel (a Label). A part with nothing to show is hidden.
+**Every part is optional.** The tooltip looks for each node by its unique name and fills it only if the node is in the scene: add the nodes you want to your own copy of the scene, leave out the ones you do not want, nothing else is needed. The names: %EntityNameLabel, %TagsLabel, %EntityTypeLabel, %LevelLabel, %FactionLabel, %StandingLabel, %StandingIcon (a TextureRect, the icon of the reputation level), %DescriptionLabel (Labels), %TagArt (a TextureRect), %ObjectivesContainer (any Control, hidden when no objective is about the target) and %ObjectivesLabel (a Label). A part with nothing to show is hidden.
 
 Entity tags can change it: the name takes the color of a tag that asks for it (UITagDefinition.tint_name), the tag names are listed in their color (show_in_tooltip) and the art of a tag (tooltip_art) is shown in %TagArt.
 

@@ -17,10 +17,7 @@ The time scale of the game: the requests that slow or stop time, how they combin
 **Opting out of the time scale.** While nothing slows time, real and play time are the engine's delta, like everything else: a long frame (a load) is cut short the same way (Godot counts at most 8 physics steps of it), so a fade started then does not jump. Only while time is slowed or stopped do the items below ignore the scale (the time scale switches them):
 
 - a tween: `TimeScale.real_tween(node)` (real time) or `TimeScale.play_tween(node)` (play time: it stops while the game is paused)
-- a timer: `ChronoManager.get_timer(name, seconds, one_shot, TimeScale.Clock.REAL)` (or PLAY), a Timer of your own through `TimeScale.real_timer(timer)`,
-
-or a wait: `await TimeScale.wait_real(node, seconds)`
-
+- a timer: `ChronoManager.get_timer(name, seconds, one_shot, TimeScale.Clock.REAL)` (or PLAY), a Timer of your own through `TimeScale.real_timer(timer)`, or a wait: `await TimeScale.wait_real(node, seconds)`
 - a `_process`: `TimeScale.real_delta()` or `TimeScale.play_delta()` instead of `delta`
 - a time stamp: `TimeScale.game_seconds()` / `game_msec()` (game time: it slows and stops with the world) instead of the wall clock
 - a sound: play it on the Music, UI or Voice bus, or outside the group EntitySFX

@@ -57,7 +57,7 @@ Whether to use crossfade when playing (only used for PLAY_TRACK action)
 
 ### bool return_to_map_album = false {#prop-return-to-map-album}
 
-After track finishes, return to map album instead of looping
+Plays the track once, then the ambience of the place comes back
 
 ## Method descriptions
 

@@ -100,7 +100,7 @@ The immunity (ImmunityDefinition id) that is switched on
 
 ### bool hide_weapon_mesh = false {#prop-hide-weapon-mesh}
 
-Hide the weapon while the status lasts
+Hide the weapons while the status lasts (a look alone: they stay equipped, and what they can do comes from the kind of control above)
 
 ### bool breaks_on_damage_taken = false {#prop-breaks-on-damage-taken}
 

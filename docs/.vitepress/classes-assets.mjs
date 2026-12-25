@@ -200,6 +200,11 @@ export const groups = [
     "slug": "vfx",
     "classes": [
       {
+        "name": "FigureMask",
+        "base": "Node",
+        "file": "runtime_classes/vfx/figure_mask.gd"
+      },
+      {
         "name": "MaterialLayers",
         "base": "RefCounted",
         "file": "runtime_classes/vfx/material_layers.gd"
@@ -208,6 +213,11 @@ export const groups = [
         "name": "QuestGiverLooks",
         "base": "Node",
         "file": "runtime_classes/vfx/quest_giver_looks.gd"
+      },
+      {
+        "name": "TelegraphArea",
+        "base": "RefCounted",
+        "file": "runtime_classes/vfx/telegraph_area.gd"
       },
       {
         "name": "VFX",
@@ -299,6 +309,11 @@ export const groups = [
         "name": "AudioComponent",
         "base": "Node3D",
         "file": "runtime_classes/entity/components/audio_component.gd"
+      },
+      {
+        "name": "CorpseTilt",
+        "base": "Node3D",
+        "file": "runtime_classes/entity/components/rig/corpse_tilt.gd"
       },
       {
         "name": "CustomSkeleton",

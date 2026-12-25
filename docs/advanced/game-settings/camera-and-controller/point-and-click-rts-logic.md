@@ -16,10 +16,8 @@ Point-and-click RTS-style controller Left-click: Select units (drag for group se
 | `ControllerLogic.SecondaryActionTrigger` | [secondary_action_trigger](#prop-secondary-action-trigger) | `ControllerLogic.SecondaryActionTrigger.PRESS` |
 | `bool` | [allow_formation_movement](#prop-allow-formation-movement) | `true` |
 | `FormationSystem.FormationType` | [default_formation](#prop-default-formation) | `FormationSystem.FormationType.LINE` |
-| `bool` | [right_click_smart_command](#prop-right-click-smart-command) | `true` |
-| `bool` | [smart_cast_abilities](#prop-smart-cast-abilities) | `true` |
 | `bool` | [allow_mouse_interact](#prop-allow-mouse-interact) | `true` |
-| `bool` | [allow_keyboard_interact](#prop-allow-keyboard-interact) | `true` |
+| `bool` | [allow_keyboard_interact](#prop-allow-keyboard-interact) | `false` |
 | `bool` | [movement_cancels_cast](#prop-movement-cancels-cast) | `true` |
 | `bool` | [auto_face_target_on_attack](#prop-auto-face-target-on-attack) | `true` |
 
@@ -49,6 +47,8 @@ Point-and-click RTS-style controller Left-click: Select units (drag for group se
 | `Entity` | [get_current_player](#method-get-current-player)() |
 | `void` | [select_single_player](#method-select-single-player)( `player: Entity` ) |
 | `void` | [toggle_player_selection](#method-toggle-player-selection)( `player: Entity` ) |
+| `bool` | [can_handle_keyboard_interact](#method-can-handle-keyboard-interact)() |
+| `bool` | [handle_interact_input](#method-handle-interact-input)() |
 | `String` | [get_type_display_name](#method-get-type-display-name)() |
 
 ## Property descriptions
@@ -81,23 +81,15 @@ Enable formation movement for multiple units
 
 Default formation type for group movement
 
-### bool right_click_smart_command = true {#prop-right-click-smart-command}
-
-Right-click intelligently chooses action (attack/move/interact)
-
-### bool smart_cast_abilities = true {#prop-smart-cast-abilities}
-
-Smart cast abilities without entering targeting mode
-
 *Interaction*
 
 ### bool allow_mouse_interact = true {#prop-allow-mouse-interact}
 
 Allow mouse-click interactions
 
-### bool allow_keyboard_interact = true {#prop-allow-keyboard-interact}
+### bool allow_keyboard_interact = false {#prop-allow-keyboard-interact}
 
-Allow keyboard (E/F) interactions
+The interact key (E) uses what the character stands near (off: things are used with the mouse only)
 
 *Movement*
 
@@ -180,6 +172,14 @@ Selects one player.
 ### void toggle_player_selection( player: Entity ) {#method-toggle-player-selection}
 
 Adds the player to the selection, or takes it out.
+
+### bool can_handle_keyboard_interact() {#method-can-handle-keyboard-interact}
+
+The interact key uses what is near only when Allow Keyboard Interact is on
+
+### bool handle_interact_input() {#method-handle-interact-input}
+
+The interact key: uses the thing the character stands near (the one with the prompt). True when there was one
 
 ### String get_type_display_name() {#method-get-type-display-name}
 

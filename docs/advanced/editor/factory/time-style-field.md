@@ -8,14 +8,8 @@ The one field for a time style (TimeStyle) of a property: the Time Scale effect,
 
 ## Description
 
-- A drop-down: **Default** (no style: what the resource says it uses, through `get_style_default(property)` returning &#123;"name", "text"&#125;, such as the Time Scale
-
-effect's Bullet time), **Own style** (a style made here, inline: a sub-resource of what holds it) and every preset of Types &amp; Groups &gt; Time Styles (referred to, not copied: a change of the preset changes every user).
-
-- The settings of an own style (scale, hold, eases, sounds) are drawn from its exported variables (ResourcePropertyForm). A preset shows its numbers and a button
-
-to make an own copy.
-
+- A drop-down: **Default** (no style: what the resource says it uses, through `get_style_default(property)` returning &#123;"name", "text"&#125;, such as the Time Scale effect's Bullet time), **Own style** (a style made here, inline: a sub-resource of what holds it) and every preset of Types &amp; Groups &gt; Time Styles (referred to, not copied: a change of the preset changes every user).
+- The settings of an own style (scale, hold, eases, sounds) are drawn from its exported variables (ResourcePropertyForm). A preset shows its numbers and a button to make an own copy.
 - One line under it says what the style does ("0.30, held, ease 0.2 / 0.3 s, sounds follow").
 
 Use it from a scene (set Property, Label text) or from code with `TimeStyleField.make()` / `for_property()`, then `bind(resource)`.

@@ -8,25 +8,11 @@ LOCAL TIME of one thing in the world: how fast the own time of an entity (or a p
 
 ## Description
 
-- It works ON TOP of the global time scale (TimeScale, which the ChronoManager owns): the engine already slows everything by the global scale, this changes one
-
-thing more. A 0.5 here during a global 0.5 is a quarter of real time. Nothing here writes Engine.time_scale.
-
-- **Sources.** Anything can change the thing's time with a key and a factor (0..MAX_FACTOR), like the global requests: `set_source(&"my_key", 0.5)`,
-
-`remove_source(&"my_key")`. Several make one factor by the rule of LocalTimeBlend: the slowest of the slows times the fastest of the fasts (two slows of 0.5 give 0.5, a slow of 0.5 and a haste of 2 give 1), any 0 stops; a hit-stop holds what it says (the player speed does not count beside it). The Time Dilation effect uses `effect:<instance id>`, a time zone `zone:<instance id>:<count>`.
-
-- **Channels.** A source says what it changes: MOVEMENT (walking, falling, knockbacks, turning), ANIMATION (the whole animation tree), ACTIONS (casts, channels,
-
-the swing timer, a timed use), VFX (the effects on the thing) and TIMERS (the durations and ticks of the effects on it, its cooldowns). Every system reads `factor(channel)`; `factor_changed` tells when one changes.
-
-- **Timers and tweens** are counted in local time with `track_timer` / `start_timer` / `track_tween`: when the factor changes, a running timer keeps how far
-
-along it is (its time left is multiplied by old / new; at 0 it is paused), so a cast or a buff slowed half way slows from that moment and speeds up again when it is released. A timer started while the factor is not 1 starts at its seconds / the factor.
-
-- What stays on world time: the timers of the AI, the internal cooldowns of procs, combo windows and the time effects themselves; any effect can keep world
-
-time with Effect.follows_local_time off.
+- It works ON TOP of the global time scale (TimeScale, which the ChronoManager owns): the engine already slows everything by the global scale, this changes one thing more. A 0.5 here during a global 0.5 is a quarter of real time. Nothing here writes Engine.time_scale.
+- **Sources.** Anything can change the thing's time with a key and a factor (0..MAX_FACTOR), like the global requests: `set_source(&"my_key", 0.5)`, `remove_source(&"my_key")`. Several make one factor by the rule of LocalTimeBlend: the slowest of the slows times the fastest of the fasts (two slows of 0.5 give 0.5, a slow of 0.5 and a haste of 2 give 1), any 0 stops; a hit-stop holds what it says (the player speed does not count beside it). The Time Dilation effect uses `effect:<instance id>`, a time zone `zone:<instance id>:<count>`.
+- **Channels.** A source says what it changes: MOVEMENT (walking, falling, knockbacks, turning), ANIMATION (the whole animation tree), ACTIONS (casts, channels, the swing timer, a timed use), VFX (the effects on the thing) and TIMERS (the durations and ticks of the effects on it, its cooldowns). Every system reads `factor(channel)`; `factor_changed` tells when one changes.
+- **Timers and tweens** are counted in local time with `track_timer` / `start_timer` / `track_tween`: when the factor changes, a running timer keeps how far along it is (its time left is multiplied by old / new; at 0 it is paused), so a cast or a buff slowed half way slows from that moment and speeds up again when it is released. A timer started while the factor is not 1 starts at its seconds / the factor.
+- What stays on world time: the timers of the AI, the internal cooldowns of procs, combo windows and the time effects themselves; any effect can keep world time with Effect.follows_local_time off.
 
 It is per thing, so it works in multiplayer the same way: no global state but the list of time zones (for the projectiles and the effects that are not on an entity) and the rule that blends the sources. Gameplay Config &gt; General &gt; Time &gt; Local time effects (on by default) turns the Time Dilation and Time Zone effects and the hit-stops of Only the fighters (HitStopReactor, sources "hitstop:&lt;number&gt;") off (effects_enabled); a source of your own code still works.
 
@@ -221,5 +207,5 @@ Ends every zone (a map change, a load, the way back to the menu): what they chan
 
 ### bool shape_contains( shape: Shape3D, xform: Transform3D, point: Vector3 ) {#method-shape-contains}
 
-Is a point inside a shape placed at `xform`? Exact for spheres, boxes, cylinders and capsules; other shapes by the box round their debug mesh
+Is a point inside a shape placed at `xform`? Exact for spheres, boxes, cylinders, capsules and the flat shapes of the shape window (AreaShape); other shapes by the box round their debug mesh
 

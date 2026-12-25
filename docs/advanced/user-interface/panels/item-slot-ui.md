@@ -69,7 +69,7 @@ Emitted when the slot is double clicked.
 
 Emitted when the mouse enters or leaves the slot.
 
-### socket_panel_requested( equipment_item: ItemInstance, slot: ItemSlotUI ) {#signal-socket-panel-requested}
+### socket_panel_requested( equipment_item: ItemInstance ) {#signal-socket-panel-requested}
 
 Emitted to open the socket window of the item in the slot.
 

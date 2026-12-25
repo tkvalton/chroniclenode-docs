@@ -22,6 +22,7 @@ Who owns the professions is a project setting (GameplayConfig.professions_scope)
 | `CraftSchoolInstance` | [get_craft_school_instance_by_id](#method-get-craft-school-instance-by-id)( `school_id: int, owner: Entity = null` ) |
 | `Array[CraftSchoolInstance]` | [get_all_craft_school_instances](#method-get-all-craft-school-instances)( `owner: Entity = null` ) |
 | `bool` | [knows_school](#method-knows-school)( `school_definition: CraftSchoolDefinition, owner: Entity = null` ) |
+| `String` | [get_learn_blocker](#method-get-learn-blocker)( `school_definition: CraftSchoolDefinition, owner: Entity = null` ) |
 | `bool` | [learn_school](#method-learn-school)( `school_definition: CraftSchoolDefinition, owner: Entity = null` ) |
 | `bool` | [unlearn_school](#method-unlearn-school)( `school_definition: CraftSchoolDefinition, owner: Entity = null` ) |
 | `bool` | [knows_recipe](#method-knows-recipe)( `recipe: CraftingRecipeDefinition, owner: Entity = null` ) |
@@ -81,9 +82,13 @@ Get all craft school instances of an owner
 
 Has the owner learned this profession?
 
+### String get_learn_blocker( school_definition: CraftSchoolDefinition, owner: Entity = null ) {#method-get-learn-blocker}
+
+Why the owner cannot learn the profession now ("" = they can, or know it already). Nobody given = the player in control
+
 ### bool learn_school( school_definition: CraftSchoolDefinition, owner: Entity = null ) {#method-learn-school}
 
-Teach the owner a profession. False when it is learned already (or does not exist)
+Teach the owner a profession. False when it is learned already (or does not exist), or when its learning requirements are not met (get_learn_blocker says why)
 
 ### bool unlearn_school( school_definition: CraftSchoolDefinition, owner: Entity = null ) {#method-unlearn-school}
 

@@ -8,14 +8,11 @@ The one field for a random style (ChanceStyle, PickStyle, ValueStyle, PlacementS
 
 ## Description
 
-- A drop-down: **Default** (no style: the family's default, or what the resource says it does: a resource with `get_style_default(property)` returning
-
-&#123;"name", "text"&#125; names its own, such as a sound variation row and its preset), every style class of the family that is found (made inline, as a sub-resource of what holds it), and every preset of the family in the database (referred to, not copied).
-
+- A drop-down: **Default** (no style: the family's default, or what the resource says it does: a resource with `get_style_default(property)` returning &#123;"name", "text"&#125; names its own, such as a sound variation row and its preset), every style class of the family that is found (made inline, as a sub-resource of what holds it), and every preset of the family in the database (referred to, not copied).
 - The settings of an inline style are drawn from its exported variables (ResourcePropertyForm). A preset shows its name and a button to make an inline copy.
-- The style's one-line description, and for a chance style the **real average chance** (the long-run share of successes for the chance of the property
+- The style's one-line description, and for a chance style the **real average chance** (the long-run share of successes for the chance of the property `chance_property` of the same resource), with the longest run of failures there can be.
 
-`chance_property` of the same resource), with the longest run of failures there can be. Use it from a scene (set Property, Family, Label text) or from code with `RandomStyleField.make()` / `for_property()`, then `bind(resource)`.
+Use it from a scene (set Property, Family, Label text) or from code with `RandomStyleField.make()` / `for_property()`, then `bind(resource)`.
 
 ## Properties
 

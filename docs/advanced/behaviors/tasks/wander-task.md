@@ -43,6 +43,7 @@ WanderTask provides simple wandering behavior around a central point. Entity wil
 | `void` | [set_wander_center](#method-set-wander-center)( `new_center: Vector3` ) |
 | `Vector3` | [get_wander_center](#method-get-wander-center)() |
 | `float` | [get_wander_radius](#method-get-wander-radius)() |
+| `bool` | [has_places](#method-has-places)() |
 
 ## Property descriptions
 
@@ -50,37 +51,37 @@ WanderTask provides simple wandering behavior around a central point. Entity wil
 
 ### float wander_radius = 5.0 {#prop-wander-radius}
 
-Radius around the center point to wander within
+How far from the center it goes, in metres
 
 ### Vector3 wander_center = Vector3.ZERO {#prop-wander-center}
 
-Center point for wandering (Vector3.ZERO = use entity's start position)
+The middle of the area. All zeros = where it stands when the task starts
 
 ### float min_wander_distance = 2.0 {#prop-min-wander-distance}
 
-Minimum distance to move on each wander step, and of its points from the center (an area smaller than this: half its radius)
+The shortest walk to a next point, and the least distance of a point from the center, in metres. In an area smaller than this: half the radius
 
 ### float max_wander_distance = 5.0 {#prop-max-wander-distance}
 
-Maximum distance to move on each wander step
+The greatest distance of a point from the center, in metres
 
 ### bool use_walk_speed = true {#prop-use-walk-speed}
 
-Whether to use walking speed instead of running
+On: it walks. Off: it runs
 
 *Timing*
 
 ### float min_idle_time = 3.0 {#prop-min-idle-time}
 
-Minimum time to wait at each location before moving again
+The shortest time it stands at a point, in seconds
 
 ### float max_idle_time = 8.0 {#prop-max-idle-time}
 
-Maximum time to wait at each location before moving again
+The longest time it stands at a point, in seconds
 
 ### float max_wander_time = 0.0 {#prop-max-wander-time}
 
-Maximum time to spend wandering (0 = infinite)
+The task is over after this many seconds. 0 = it goes on
 
 ## Variable descriptions
 
@@ -145,4 +146,8 @@ Get current wander center
 ### float get_wander_radius() {#method-get-wander-radius}
 
 Get current wander radius
+
+### bool has_places() {#method-has-places}
+
+Its places can be distances from where the NPC is placed
 

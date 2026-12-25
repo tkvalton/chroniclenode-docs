@@ -13,6 +13,7 @@ Parent class for all HUD UI elements contains useful exports for ui scaling opti
 | | | |
 |---|---|---|
 | `bool` | [affected_by_ui_scaling](#prop-affected-by-ui-scaling) | `true` |
+| `bool` | [makes_room](#prop-makes-room) | `true` |
 | `PivotPosition` | [pivot_type](#prop-pivot-type) | `PivotPosition.CENTER` |
 
 ## Variables
@@ -92,6 +93,10 @@ The options of pivot position: top left, top right, bottom left, bottom right, t
 ### bool affected_by_ui_scaling = true {#prop-affected-by-ui-scaling}
 
 Whether this HUD element should be affected by UI scaling
+
+### bool makes_room = true {#prop-makes-room}
+
+Whether this HUD element makes room for the others: where two would lie over each other, the bigger drawn of them gets smaller, down to 0.4 (HudFit). Off for a piece that is meant to lie over others, or that is there only for a moment
 
 ### PivotPosition pivot_type = PivotPosition.CENTER {#prop-pivot-type}
 

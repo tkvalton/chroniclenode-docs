@@ -14,7 +14,7 @@ Each case consists of a condition and a set of actions. The first condition that
 
 | | | |
 |---|---|---|
-| `Array[Case]` | [cases](#prop-cases) | `[]` |
+| `Array[SwitchCase]` | [cases](#prop-cases) | `[]` |
 | `Array[EventAction]` | [default_actions](#prop-default-actions) | `[]` |
 | `bool` | [wait_for_actions](#prop-wait-for-actions) | `true` |
 
@@ -37,12 +37,17 @@ Each case consists of a condition and a set of actions. The first condition that
 | `void` | [cleanup](#method-cleanup)() |
 | `void` | [force_complete](#method-force-complete)() |
 | `void` | [reset](#method-reset)() |
+| `void` | [resume](#method-resume)() |
 | `Dictionary` | [save](#method-save)() |
 | `void` | [load_data](#method-load-data)( `data: Dictionary` ) |
 
+## Constants
+
+- `const` **Case** = `preload("res://addons/chroniclenode/data_classes/events/switch_case.gd")` - One case of the switch: a condition and its actions. (A class of a file of its own, so a save has it)
+
 ## Property descriptions
 
-### Array[Case] cases = [] {#prop-cases}
+### Array[SwitchCase] cases = [] {#prop-cases}
 
 Array of cases with conditions and actions
 
@@ -97,6 +102,10 @@ Override force_complete to force-complete all child actions
 ### void reset() {#method-reset}
 
 Override reset to reset all child actions
+
+### void resume() {#method-resume}
+
+An action that was running when the game was saved goes on in the branch it had taken. The conditions are not asked again: they were, once, and a load has not put every variable back when the events come
 
 ### Dictionary save() {#method-save}
 

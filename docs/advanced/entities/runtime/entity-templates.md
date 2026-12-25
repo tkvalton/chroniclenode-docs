@@ -12,9 +12,9 @@ The entity keeps its **own full values** as always (so the editors are the edito
 
 - numbers (stat base values, pool maximums, the core stat values): the difference is added
 - lists (abilities, pools, immunities): what the template added is added, what it took away is taken away
-- the growth is the entity's own: its growth profile and its growth entries are chosen on the entity. The template only suggests (an entity that has no profile of its own grows like
+- the growth is the entity's own: its growth profile and its growth entries are chosen on the entity. The template only suggests (an entity that has no profile of its own grows like the profile of its template, and the entries of the template that the entity has no entry for apply too), see `suggest_growth`
 
-the profile of its template, and the entries of the template that the entity has no entry for apply too), see `suggest_growth` The game asks `resolve` for the definition to use, and the editors call `sync` when they open an entity, so what is saved is always up to date.
+The game asks `resolve` for the definition to use, and the editors call `sync` when they open an entity, so what is saved is always up to date.
 
 ## Methods
 
@@ -39,7 +39,7 @@ the profile of its template, and the entries of the template that the entity has
 | `Array[String]` | [sync](#method-sync)( `holder: Resource` ) *static* |
 | `bool` | [is_out_of_date](#method-is-out-of-date)( `holder: Resource` ) *static* |
 | `Array[String]` | [warnings_of](#method-warnings-of)( `holder: Resource` ) *static* |
-| `int` | [sync_users](#method-sync-users)( `template: Resource` ) *static* |
+| `int` | [sync_users](#method-sync-users)( `template: Resource, save: Callable = Callable()` ) *static* |
 | `Array[Dictionary]` | [overrides_of](#method-overrides-of)( `holder: Resource` ) *static* |
 | `void` | [reset_override](#method-reset-override)( `holder: Resource, row: Dictionary` ) *static* |
 | `void` | [suggest_growth](#method-suggest-growth)( `own: StatsData, theirs: StatsData` ) *static* |
@@ -127,9 +127,9 @@ Has the template changed since the entity looked at it? (so that sync would chan
 
 What is wrong, without changing anything (the warnings of a sync)
 
-### int sync_users( template: Resource ) {#method-sync-users}
+### int sync_users( template: Resource, save: Callable = Callable() ) {#method-sync-users}
 
-Brings every entity that follows the template up to date and saves the ones that changed. Returns how many changed
+Brings every entity that follows the template up to date and saves the ones that changed. Returns how many changed. `save` gets each of them instead (an editor that writes the files a moment later)
 
 ### Array[Dictionary] overrides_of( holder: Resource ) {#method-overrides-of}
 

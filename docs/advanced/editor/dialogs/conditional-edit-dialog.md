@@ -10,6 +10,7 @@ Dialog for selecting and configuring all condition types with category organizat
 
 | | |
 |---|---|
+| `void` | [offer_only_entity_conditions](#method-offer-only-entity-conditions)() |
 | `void` | [edit_condition](#method-edit-condition)( `condition: Condition` ) |
 | `void` | [new_condition](#method-new-condition)() |
 | `void` | [edit_existing_condition](#method-edit-existing-condition)( `condition: Condition` ) |
@@ -19,6 +20,10 @@ Dialog for selecting and configuring all condition types with category organizat
 ### condition_confirmed( type_data: Dictionary, param_values: Dictionary, editing_instance: Condition ) {#signal-condition-confirmed}
 
 ## Method descriptions
+
+### void offer_only_entity_conditions() {#method-offer-only-entity-conditions}
+
+The window of an editor whose conditions all look at an entity: another kind would not be kept there, so it is not in the lists
 
 ### void edit_condition( condition: Condition ) {#method-edit-condition}
 

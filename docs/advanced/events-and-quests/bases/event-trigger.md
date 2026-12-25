@@ -33,6 +33,7 @@ Base class for all "When" conditions that trigger events These represent the ent
 | `bool` | [is_old_form](#method-is-old-form)() |
 | `EventTrigger` | [in_new_form](#method-in-new-form)() |
 | `void` | [emit_triggered](#method-emit-triggered)( `event_data: Dictionary = {}` ) |
+| `String` | [name_in_text](#method-name-in-text)( `category: String, id: int, missing: String` ) *static* |
 | `String` | [generate_objective_description](#method-generate-objective-description)() |
 
 ## Signals
@@ -112,6 +113,10 @@ The same trigger in the class that replaced its own (itself, when it is not an o
 ### void emit_triggered( event_data: Dictionary = &#123;&#125; ) {#method-emit-triggered}
 
 Emit the triggered signal with event data
+
+### String name_in_text( category: String, id: int, missing: String ) {#method-name-in-text}
+
+The name of a record as the player reads it, for the text of an objective. A record that is gone: `missing` with its number ("Item %d")
 
 ### String generate_objective_description() {#method-generate-objective-description}
 

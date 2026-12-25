@@ -15,7 +15,6 @@ EncounterAction is the base class for actions that affect the entire encounter g
 | `int` | [priority](#prop-priority) | `0` |
 | `Array[EncounterCondition]` | [conditions](#prop-conditions) | `[]` |
 | `float` | [action_cooldown](#prop-action-cooldown) | `0.0` |
-| `bool` | [can_interrupt](#prop-can-interrupt) | `false` |
 
 ## Variables
 
@@ -52,10 +51,6 @@ Conditions that must be met for this action to execute
 ### float action_cooldown = 0.0 {#prop-action-cooldown}
 
 Cooldown for this specific action (prevents spam)
-
-### bool can_interrupt = false {#prop-can-interrupt}
-
-Whether this action can interrupt current group activities
 
 ## Variable descriptions
 

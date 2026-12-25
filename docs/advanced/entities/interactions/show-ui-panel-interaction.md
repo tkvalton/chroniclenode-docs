@@ -34,10 +34,6 @@ Use it for custom UI panels too: the interaction does not care what the panel sh
 | `void` | [end_interaction](#method-end-interaction)() |
 | `Array[String]` | [find_panel_names](#method-find-panel-names)() *static* |
 
-## Constants
-
-- `float` **DISTANCE_CHECK_INTERVAL** = `0.5` - How often (seconds) the distance of the player is checked
-
 ## Property descriptions
 
 ### String panel_name = "" {#prop-panel-name}

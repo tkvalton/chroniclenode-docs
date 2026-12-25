@@ -4,7 +4,7 @@
 
 **Inherits:** [AbilityStep](/advanced/abilities-and-effects/steps/ability-step) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-Shows something on the target or at a place: an animation of the caster, a sound, a visual, a warning on the ground. It does not hold the list (a Wait does)
+Shows something on the target or at a place: an animation of the caster, a sound, a visual, a telegraph on the ground. It does not hold the list (a Wait does)
 
 ## Properties
 
@@ -43,11 +43,11 @@ Shows something on the target or at a place: an animation of the caster, a sound
 
 ### VFXSelectionTelegraph warning {#prop-warning}
 
-A warning on the ground (a telegraph): where something is about to hit
+The telegraph (a shape on the ground): where something is about to hit
 
 ### float seconds = 1.0 {#prop-seconds}
 
-How long the visual and the warning stay; 0: as long as they last by themselves
+How long the visual and the telegraph stay; 0: as long as they last by themselves
 
 ## Method descriptions
 

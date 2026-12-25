@@ -27,7 +27,7 @@ Distance to retreat (meters)
 
 ### bool should_walk = false {#prop-should-walk}
 
-Whether to walk (true) or run (false) while retreating
+On: it walks. Off: it runs
 
 ## Method descriptions
 

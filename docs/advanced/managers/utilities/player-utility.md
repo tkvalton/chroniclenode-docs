@@ -10,9 +10,7 @@ Holds the player that is in control now (a static variable): `get_current_player
 
 - my character (the screen): get_current_player
 - controlled by a person (the AI): Entity.is_controlled_by_human, PartyManager.get_human_players
-- who caused this (events, rewards): Event.get_instigator, EventAction.get_instigator, PartyManager.get_responsible_player; nobody in
-
-particular: PartyManager.get_lead_player
+- who caused this (events, rewards): Event.get_instigator, EventAction.get_instigator, PartyManager.get_responsible_player; nobody in particular: PartyManager.get_lead_player
 
 ## Variables
 

@@ -10,7 +10,6 @@ PrioritySchedule executes tasks based on priority and conditions using clean sig
 
 | | | |
 |---|---|---|
-| `ExecutionType` | [execution_type](#prop-execution-type) | `ExecutionType.PRIORITY` |
 | `float` | [priority_evaluation_interval](#prop-priority-evaluation-interval) | `1.0` |
 | `bool` | [allow_task_interruption](#prop-allow-task-interruption) | `true` |
 | `int` | [interruption_priority_threshold](#prop-interruption-priority-threshold) | `10` |
@@ -58,31 +57,21 @@ Emitted when a task is interrupted for higher priority
 
 Emitted when no valid tasks are available
 
-## Enumerations
-
-### enum ExecutionType {#enum-executiontype}
-
-The execution strategy for this schedule
-
 ## Property descriptions
-
-### ExecutionType execution_type = ExecutionType.PRIORITY {#prop-execution-type}
-
-Priority: the highest task whose conditions are met runs. When it is over the others that are possible come first; when it is the only one it runs again. When no task is possible, the schedule looks again after a second.
 
 *Priority Settings*
 
 ### float priority_evaluation_interval = 1.0 {#prop-priority-evaluation-interval}
 
-How often to re-evaluate task priorities (seconds)
+How often the NPC looks whether a more important task is possible while one runs (seconds). 0 = never: it only chooses when a task is over
 
 ### bool allow_task_interruption = true {#prop-allow-task-interruption}
 
-Whether to interrupt current task if higher priority task becomes available
+On: a more important task that becomes possible stops the one that runs. Off: the one that runs is finished first
 
 ### int interruption_priority_threshold = 10 {#prop-interruption-priority-threshold}
 
-Minimum priority difference required to interrupt current task
+By how much the priority of another task must be higher before it stops the one that runs
 
 ## Variable descriptions
 

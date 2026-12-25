@@ -13,7 +13,7 @@ Scenario 1 example: Caster NPC
 - Priority 100: Use special ability (if off cooldown, random delay passed)
 - Priority 1: Basic attack (fallback, handled by combat script)
 
-Actions are checked from highest to lowest priority. The first action whose conditions are met gets executed.
+Actions are checked from highest to lowest priority. The first action whose conditions are met and that can be done gets executed.
 
 ## Properties
 
@@ -47,7 +47,7 @@ Actions are checked from highest to lowest priority. The first action whose cond
 
 ### Array[CombatAction] actions = [] {#prop-actions}
 
-List of actions sorted by priority (highest first)
+The actions. The highest Priority that can be done comes; of the same priority the first in the list
 
 ### float min_first_delay = 5.0 {#prop-min-first-delay}
 

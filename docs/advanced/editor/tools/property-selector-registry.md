@@ -10,6 +10,11 @@ Utility class for mapping property names to database/selector types Single sourc
 
 | | |
 |---|---|
+| `void` | [register_part](#method-register-part)( `setting: String, needs: Array, source: Callable` ) *static* |
+| `Array` | [part_needs](#method-part-needs)( `setting: String` ) *static* |
+| `bool` | [is_part](#method-is-part)( `setting: String, settings: Variant` ) *static* |
+| `Dictionary` | [list_part](#method-list-part)( `setting: String, values: Dictionary` ) *static* |
+| `String` | [describe_part](#method-describe-part)( `setting: String, id: Variant, settings: Variant` ) *static* |
 | `String` | [event_selector](#method-event-selector)( `property_name: String` ) *static* |
 | `String` | [describe_definition](#method-describe-definition)( `database: String, id: Variant` ) *static* |
 | `String` | [get_database_for_property](#method-get-database-for-property)( `property_name: String` ) *static* |
@@ -29,6 +34,26 @@ Utility class for mapping property names to database/selector types Single sourc
 - `Dictionary` **EVENT_SELECTORS** = `{` - Names that only events, conditions and triggers use: the definition, or the thing in a world (PlacedThings), that their number or text means. (Kept apart: the effect and Unique Object panels read PROPERTY_SELECTORS)
 
 ## Method descriptions
+
+### void register_part( setting: String, needs: Array, source: Callable ) {#method-register-part}
+
+*No description yet.*
+
+### Array part_needs( setting: String ) {#method-part-needs}
+
+The settings the part of this name depends on (empty: it is no part)
+
+### bool is_part( setting: String, settings: Variant ) {#method-is-part}
+
+Is this setting a part, on a resource (or a Dictionary of settings) that has what it needs?
+
+### Dictionary list_part( setting: String, values: Dictionary ) {#method-list-part}
+
+*No description yet.*
+
+### String describe_part( setting: String, id: Variant, settings: Variant ) {#method-describe-part}
+
+A part by its id, in words; `settings` is the resource (or the Dictionary) that holds the settings it needs
 
 ### String event_selector( property_name: String ) {#method-event-selector}
 

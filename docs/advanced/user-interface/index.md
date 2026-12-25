@@ -110,7 +110,7 @@ The editor needs to know what an interface scene holds (to check the root class 
 | [CompassUI](/advanced/user-interface/hud/compass-ui) | The compass bar (World map M4): a bar at the top of the screen that turns with the camera, with the directions (N, NE, E ...), the followed target with its distance (on the edge of the bar when it is behind), the player's waypoints and the markers near the player. |
 | [DamageMeterUI](/advanced/user-interface/hud/damage-meter-ui) | This class manages the display of detailed combat statistics, including damage and healing done by each entity. |
 | [DamaterBarUI](/advanced/user-interface/hud/damater-bar-ui) | This class represents a details bar in the UI, typically used to display entity-specific information such as damage or healing amounts. |
-| [ExperienceBar](/advanced/user-interface/hud/experience-bar) | The experience bar of the action bar: a progress bar and a label that follow the experience of its player (`experience_changed`). |
+| [ExperienceBar](/advanced/user-interface/hud/experience-bar) | The experience bar of the window of the character: a progress bar and a label that follow the experience of its player (`experience_changed`). |
 | [FlightEnergyBarUI](/advanced/user-interface/hud/flight-energy-bar-ui) | The energy the player has for flying (Gameplay Config &gt; Flying): its own, or the one of the mount it flies on. |
 | [HUDUIElement](/advanced/user-interface/hud/hudui-element) | Parent class for all HUD UI elements contains useful exports for ui scaling options. |
 | [MailMarkUI](/advanced/user-interface/hud/mail-mark-ui) | The mark of unread letters on the HUD: a mailbox with the number of them, hidden when there are none. |
@@ -189,6 +189,7 @@ The editor needs to know what an interface scene holds (to check the root class 
 | [SkillTreePanelUI](/advanced/user-interface/panels/skill-tree-panel-ui) | Main panel for displaying player skill trees with integrated canvas Simple pan controls, no zoom, no grid |
 | [SpellBookAbilityUI](/advanced/user-interface/panels/spell-book-ability-ui) | One ability in the spellbook: its icon and name. |
 | [SpellBookPanelUI](/advanced/user-interface/panels/spell-book-panel-ui) | Spell Book Panel UI - Container for abilities and skill tree Follows the new architecture pattern: setup once, signals handle updates Contains AbilityPanelUI for spells and future SkillTree panel |
+| [TakeAllButton](/advanced/user-interface/panels/take-all-button) | The "Take all" button of a window that gives things (a corpse, a chest, a letter). |
 | [TitleUI](/advanced/user-interface/panels/title-ui) | The title bar of a window: the name of the panel and, when `has_exit_button` is on, a button that closes it (`exit_button_pressed`). |
 | [WorldMapCursor](/advanced/user-interface/panels/world-map-cursor) | The gamepad cursor of the world map window (World map M6): a ring that a stick moves over the map. |
 | [WorldMapLabels](/advanced/user-interface/panels/world-map-labels) | The texts of the world map (World map M6): the names of the zones and the labels the developer wrote on the map (MapLabel in WorldData.map_labels). |
@@ -222,9 +223,11 @@ The editor needs to know what an interface scene holds (to check the root class 
 | [DragController](/advanced/user-interface/in-game/drag-controller) | Centralized drag-and-drop coordinator Handles all drag logic that was previously in DraggedItem Works with signals from UI components to coordinate operations |
 | [DraggedContent](/advanced/user-interface/in-game/dragged-content) | Unified visual component for dragging both items AND abilities Pure display - NO LOGIC Replaces both DraggedItem and DraggedAbility |
 | [GameOverPanelUI](/advanced/user-interface/in-game/game-over-panel-ui) | GameOverPanelUI displays death/game over UI based on the game's death behavior setting. |
+| [HudFit](/advanced/user-interface/in-game/hud-fit) | Keeps the pieces of the HUD off each other and inside the window of the game. |
 | [InGameMenu](/advanced/user-interface/in-game/in-game-menu) | InGameMenu manages the pause menu during gameplay. |
 | [MessagesManager](/advanced/user-interface/in-game/messages-manager) | Displays the short messages that fade at the top of the screen: a viewer of every channel that is marked "also show as a fading message" in the Chat settings (System, Highlight, Warning, Level up, Quest ...). |
 | [PopupUI](/advanced/user-interface/in-game/popup-ui) | The root of a popup scene. |
+| [WindowFit](/advanced/user-interface/in-game/window-fit) | Keeps a panel of the interface inside the window of the game. |
 | [ZoneBanner](/advanced/user-interface/in-game/zone-banner) | The banner that shows the name of a zone when the party enters it: a big line (the zone, "Elderwood") and a small line under it (the sub-zone, or the line of the zone: "Home of the old mill"). |
 <!-- /classes -->
 

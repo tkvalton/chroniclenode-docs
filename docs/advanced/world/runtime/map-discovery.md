@@ -9,10 +9,7 @@ What the player knows of the maps (M3, discovery): which zones are discovered, w
 ## Description
 
 - **Zones:** Hidden (no name, dimmed on the world map), Heard of (faded name) or Discovered. Entering a zone discovers it (an option, with experience and a "Discovered: Goldshire" message).
-- **Markers** with a discovery name (MapMarkerInfo.discovery_key: placed markers "place:&lt;id&gt;", entrances "entrance:&lt;interior id&gt;"): found by walking near them, with their zone, by a viewpoint, a map
-
-item or an event. The registry asks `known_state_of` for each (MapMarkerInfo.known); markers always known (creatures, services ...) are hidden by the map fog where the party has not walked.
-
+- **Markers** with a discovery name (MapMarkerInfo.discovery_key: placed markers "place:&lt;id&gt;", entrances "entrance:&lt;interior id&gt;"): found by walking near them, with their zone, by a viewpoint, a map item or an event. The registry asks `known_state_of` for each (MapMarkerInfo.known); markers always known (creatures, services ...) are hidden by the map fog where the party has not walked.
 - **The map fog** (MapFog): cleared by walking (a circle round each member of the party, outdoors), by viewpoints and map items. The world map and the mini map draw it.
 - **Viewpoints** (MapViewpoint): reached (or used by an event) they show the land round them. **Map items**: the Reveal Map effect. **Events**: Add To Map; the condition Map Discovered asks.
 - **Saved** with the character (WorldContainer's save, "map_discovery"); with "account-wide" it is also kept in a file of its own (user://map_discovery.json) every character shares.

@@ -10,10 +10,7 @@ Gives the exposed effects of the weather (WeatherConfig.exposed_effects) to thos
 
 An entity is exposed when the weather is on (intensity above 0), it is alive, and it is not inside a ShelterVolume that protects from effects. Two ways to give an effect (WeatherEffectEntry.Mode):
 
-- Held: given once when the entity becomes exposed and taken off when it is sheltered, the weather ends or changes into one without the effect. An effect that ended by itself (a duration) is not put back
-
-until the entity has been out of the weather and back in.
-
+- Held: given once when the entity becomes exposed and taken off when it is sheltered, the weather ends or changes into one without the effect. An effect that ended by itself (a duration) is not put back until the entity has been out of the weather and back in.
 - Refreshed: every `interval` seconds the effect is given again; one the entity already has gets its duration renewed (no extra stack). When the entity is sheltered or the weather ends nothing renews it: it runs out by itself.
 
 The effect that is put on is the ordinary effect of the project, from the environment as the originator (like the effects of a movement volume). Each one stands in the weather of its own place (multiplayer audit G5, N11, D15): `update_each` asks the weather system for the weather of every one (the zone it is in), so a member in the desert gets nothing from the blizzard another member stands in. The NPCs are looked at when the weather of a member of the party has an effect for Everyone, each in the weather of its own place.

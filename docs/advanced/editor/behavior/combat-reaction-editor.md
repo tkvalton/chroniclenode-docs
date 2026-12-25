@@ -13,6 +13,7 @@ Editor for managing CombatReaction resources in a Tree view
 | `PopupMenu` | [reactions_popup_menu](#var-reactions-popup-menu) |  |
 | `ConditionalEditDialog` | [condition_dialog](#var-condition-dialog) |  |
 | `DialogManager` | [dialog_manager](#var-dialog-manager) |  |
+| `CombatActionParts` | [parts](#var-parts) |  |
 | `Array[CombatReaction]` | [reactions](#var-reactions) | `[]` |
 | `TreeItem` | [selected_item](#var-selected-item) | `null` |
 | `bool` | [is_loading](#var-is-loading) | `false` |
@@ -65,6 +66,10 @@ Editor for managing CombatReaction resources in a Tree view
 ### DialogManager dialog_manager {#var-dialog-manager}
 
 *No description yet.*
+
+### CombatActionParts parts {#var-parts}
+
+The steps of combos and what a Wait waits for
 
 ### Array[CombatReaction] reactions = [] {#var-reactions}
 

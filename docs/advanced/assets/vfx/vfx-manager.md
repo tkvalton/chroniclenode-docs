@@ -73,7 +73,6 @@ TRACKING:
 
 - `float` **JUMP_SPEED** = `60.0` - Faster than this (metres a second) is no movement: the mover was put there (the frame is skipped)
 - `float` **HEADING_SPEED** = `0.5` - Below this level speed (metres a second) a Travel effect keeps its heading
-- `float` **SPEED_SMOOTHING** = `0.08` - Seconds over which the speed of the emission is smoothed (a move driven by a timer steps unevenly)
 - `int` **MAX_POOL_SIZE** = `500` - The most effects the pool keeps.
 
 ## Variable descriptions

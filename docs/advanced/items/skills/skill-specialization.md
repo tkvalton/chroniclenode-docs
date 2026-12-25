@@ -10,10 +10,7 @@ A choice inside a proficiency or a profession: mastering one aspect of it (Weapo
 
 A character chooses it with a trainer lesson, a quest or an event (SpecializationReward). Choosing one of an **exclusive group** blocks the others of the group (until it is changed, if it can be). What it gives:
 
-- for a **profession**: recipes (single ones and whole recipe categories) that are known while it is chosen, and craft effects: faster crafting, a chance of extra
-
-output, a chance to get the materials back, and a bonus to the chance (or the points) of gaining skill;
-
+- for a **profession**: recipes (single ones and whole recipe categories) that are known while it is chosen, and craft effects: faster crafting, a chance of extra output, a chance to get the materials back, and a bonus to the chance (or the points) of gaining skill;
 - for a **proficiency**: flat bonuses to stats of the character while it is chosen;
 - for both: rewards that are given once when it is chosen (an ability, an item). They are kept when it is changed: they are not taken back.
 

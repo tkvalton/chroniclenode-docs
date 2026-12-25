@@ -239,6 +239,11 @@ export const groups = [
         "file": "data_classes/entity/behavior_states/combat_actions/combat_action.gd"
       },
       {
+        "name": "CombatActionRunner",
+        "base": "RefCounted",
+        "file": "data_classes/entity/behavior_states/combat_actions/combat_action_runner.gd"
+      },
+      {
         "name": "ComboAction",
         "base": "CombatAction",
         "file": "data_classes/entity/behavior_states/combat_actions/types/combo_action.gd"
@@ -471,6 +476,11 @@ export const groups = [
         "file": "runtime_classes/entity/components/states/action_states/state_disoriented.gd"
       },
       {
+        "name": "DoorWay",
+        "base": "Node3D",
+        "file": "runtime_classes/entity/door_way.gd"
+      },
+      {
         "name": "EntityStateComponent",
         "base": "RefCounted",
         "file": "runtime_classes/entity/components/states/entity_state_component.gd"
@@ -511,6 +521,11 @@ export const groups = [
         "file": "runtime_classes/entity/components/states/action_states/state_incapacitated.gd"
       },
       {
+        "name": "Leash",
+        "base": "RefCounted",
+        "file": "runtime_classes/entity/components/states/leash.gd"
+      },
+      {
         "name": "MovementData",
         "base": "RefCounted",
         "file": "runtime_classes/entity/components/states/movement_data.gd"
@@ -544,6 +559,11 @@ export const groups = [
         "name": "PlayerCommandState",
         "base": "ActionState",
         "file": "runtime_classes/entity/components/states/action_states/state_player_command.gd"
+      },
+      {
+        "name": "StepClimb",
+        "base": "RefCounted",
+        "file": "runtime_classes/entity/step_climb.gd"
       },
       {
         "name": "TargetSearchState",

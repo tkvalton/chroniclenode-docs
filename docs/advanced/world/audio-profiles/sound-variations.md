@@ -10,13 +10,11 @@ Where a sound gets its **sound variation** (SoundVariation), and the helpers aro
 
 1. its own setting (SFXSelection.variation, the SFX window),
 
-2. else the setting of its list in the audio library (SoundVariationOverrides, src/data/config_data/sound_variations.tres; Audio &gt; Sound Library and Audio &gt;
+2. else the setting of its list in the audio library (SoundVariationOverrides, src/data/config_data/sound_variations.tres; Audio &gt; Sound Library and Audio &gt; Entity Voices). The lists: "sfx/&lt;category&gt;/&lt;type&gt;", "footsteps/&lt;entity type&gt;/&lt;surface&gt;" (every movement), "voices/&lt;entity type&gt;/&lt;voice&gt;" (every call),
 
-Entity Voices). The lists: "sfx/&lt;category&gt;/&lt;type&gt;", "footsteps/&lt;entity type&gt;/&lt;surface&gt;" (every movement), "voices/&lt;entity type&gt;/&lt;voice&gt;" (every call),
+3. else the row of its kind in Gameplay Config &gt; General &gt; Sound variation (Footsteps and motion, Entity voices, Impacts, Effects and abilities, World, Interface). A row with no style uses its shipped preset (by its id, else by its name; when it is gone, the same numbers built in here).
 
-3. else the row of its kind in Gameplay Config &gt; General &gt; Sound variation (Footsteps and motion, Entity voices, Impacts, Effects and abilities, World,
-
-Interface). A row with no style uses its shipped preset (by its id, else by its name; when it is gone, the same numbers built in here). The kind is a category of the audio library (motion, entity_voices, impact, cast ...: the category of the SFXSelection class or of the library path) or the name of a row. Dialogue (voicelines), music and ambience are never varied, and a sound with neither a kind nor a list (a raw stream played from a script) plays exactly as it is given. See docs/systems/sound-variation.md.
+The kind is a category of the audio library (motion, entity_voices, impact, cast ...: the category of the SFXSelection class or of the library path) or the name of a row. Dialogue (voicelines), music and ambience are never varied, and a sound with neither a kind nor a list (a raw stream played from a script) plays exactly as it is given. See docs/systems/sound-variation.md.
 
 ## Methods
 

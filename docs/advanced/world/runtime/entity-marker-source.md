@@ -20,9 +20,7 @@ The icon of an NPC, the first that applies:
 
 5. its **rank** by entity tag, when it is hostile: `boss`, `elite`, `rare` (enemy_boss, enemy_elite, enemy_rare);
 
-6. its **faction**: hostile = enemy_normal, friendly = npc_friendly, neither = npc_neutral (tinted by the faction colours of the settings). An icon tinted by faction also says what the creature is to
-
-the player (MapMarkerInfo.get_relation: the shape behind it with the player setting Map Marker Shapes).
+6. its **faction**: hostile = enemy_normal, friendly = npc_friendly, neither = npc_neutral (tinted by the faction colours of the settings). An icon tinted by faction also says what the creature is to the player (MapMarkerInfo.get_relation: the shape behind it with the player setting Map Marker Shapes).
 
 An object (InteractableObject) gets a marker only when it has a Map icon, a tag that shows on the map, or a mark set by code. A dead entity, a destroyed object and (when Gameplay settings &gt; Fog of war &gt; Hide map markers is on) an entity in the fog are held back. The pictures of the old UI settings slots (minimap_entity_marker, minimap_quest_giver, minimap_quest_npc_enemy) still win when they are set.
 

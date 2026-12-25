@@ -56,6 +56,7 @@ CORRECTED: Restored proper movement functionality and signal handling
 | `Timer` | [retry_delay_timer](#var-retry-delay-timer) | `null` |
 | `Timer` | [recovery_timer](#var-recovery-timer) | `null` |
 | `Timer` | [progress_update_timer](#var-progress-update-timer) | `null` |
+| `String` | [last_failure](#var-last-failure) | `""` |
 | `bool` | [minimum_runtime_satisfied](#var-minimum-runtime-satisfied) | `false` |
 | `GameHost.SystemHub` | [system_hub](#var-system-hub) |  |
 
@@ -75,6 +76,7 @@ CORRECTED: Restored proper movement functionality and signal handling
 | `void` | [update_progress](#method-update-progress)( `progress: float` ) |
 | `float` | [calculate_task_progress](#method-calculate-task-progress)() |
 | `bool` | [request_movement](#method-request-movement)( `params: Dictionary` ) |
+| `void` | [face](#method-face)( `direction: Vector3, speed: int` ) |
 | `bool` | [is_at_destination](#method-is-at-destination)() |
 | `void` | [stop_movement](#method-stop-movement)() |
 | `void` | [handle_path_failure](#method-handle-path-failure)() |
@@ -82,6 +84,8 @@ CORRECTED: Restored proper movement functionality and signal handling
 | `bool` | [is_held](#method-is-held)() |
 | `bool` | [is_finished](#method-is-finished)() |
 | `bool` | [can_execute](#method-can-execute)() |
+| `bool` | [uses_path_recovery](#method-uses-path-recovery)() |
+| `bool` | [has_places](#method-has-places)() |
 | `void` | [execute_task_start](#method-execute-task-start)() |
 | `void` | [execute_task_complete](#method-execute-task-complete)() |
 | `void` | [execute_task_interrupt](#method-execute-task-interrupt)() |
@@ -146,61 +150,61 @@ Path failure recovery strategies
 
 ### bool interruptible = true {#prop-interruptible}
 
-Whether the task can be interrupted by external events
+Off: another schedule, a reaction or a task with a higher priority waits until this task is done. A fight and a death do not wait. A task without an end (an Idle with no duration) then never makes way
 
 ### int priority = 0 {#prop-priority}
 
-Priority of this task (higher = more important)
+Only a Priority schedule reads it: the task with the highest number that may run goes first
 
 *Timing*
 
 ### CompletionCriteria completion_criteria = CompletionCriteria.ON_TASK_COMPLETE {#prop-completion-criteria}
 
-When to mark the task as complete
+When the task is over: when its work is done, when its *Task Duration* is up, or at the first of the two
 
 ### float task_duration = 0.0 {#prop-task-duration}
 
-Duration after which the task automatically completes (0 = no limit)
+How long the task lasts, in seconds. 0 = no limit
 
 ### float cooldown_time = 0.0 {#prop-cooldown-time}
 
-Cooldown after task completion before it can run again (seconds). Meanwhile the schedule passes over it
+After the task is done, it may not run again for this many seconds. Meanwhile the schedule passes over it
 
 ### float minimum_runtime = 0.0 {#prop-minimum-runtime}
 
-Minimum time this task should run (prevents instant completion)
+The task lasts at least this many seconds, also when its work is done sooner
 
 *Movement*
 
 ### PathFailureStrategy path_failure_strategy = PathFailureStrategy.FIND_NEARBY {#prop-path-failure-strategy}
 
-Strategy for handling path failures
+What the NPC does when it finds no way to where it is going
 
 ### int max_recovery_attempts = 3 {#prop-max-recovery-attempts}
 
-Maximum recovery attempts for path failures
+How many times it tries again to get there before it gives up
 
 ### float recovery_attempt_delay = 1.0 {#prop-recovery-attempt-delay}
 
-Delay between recovery attempts
+Seconds between two tries
 
 ### float nearby_search_radius = 5.0 {#prop-nearby-search-radius}
 
-Search radius for nearby positions during recovery
+How far from the place it was going to, in metres, it looks for another one (Find Nearby)
 
 ### bool allow_teleport_recovery = false {#prop-allow-teleport-recovery}
 
-Whether to allow teleportation as last resort
+On: when all its tries are used up it is put where it was going, and the task goes on there. Players who watch see it jump. Off: the task has failed
 
 *Conditions*
 
 ### Array[EntityCondition] execution_conditions = [] {#prop-execution-conditions}
 
-Conditions that must be met for this task to start. While they are not met the schedule passes over it
+The task only starts while all of these are met. While they are not, the schedule passes over it
 
 ### float max_distance_from_start = -1.0 {#prop-max-distance-from-start}
 
-Maximum distance from start position (-1 = unlimited)
+The task fails when the NPC gets farther than this from where it began, in metres (a follower that is led too far away). On its way back it is let go on. -1 = no limit
 
 *Places*
 
@@ -212,11 +216,11 @@ The places of this task (patrol points, the place to walk to, the centre of a wa
 
 ### int max_retry_attempts = 0 {#prop-max-retry-attempts}
 
-How many times to retry if task fails
+How many times the task starts again after it failed. 0 = the schedule goes on at once
 
 ### float retry_delay = 1.0 {#prop-retry-delay}
 
-Delay between retry attempts
+Seconds before it starts again
 
 ## Variable descriptions
 
@@ -296,6 +300,10 @@ Timer for recovery attempts
 
 Timer for automatic progress updates
 
+### String last_failure = "" {#var-last-failure}
+
+Why the task failed the last time
+
 ### bool minimum_runtime_satisfied = false {#var-minimum-runtime-satisfied}
 
 Whether minimum runtime has been satisfied
@@ -354,6 +362,10 @@ Calculate overall task progress based on completion criteria
 
 Request movement to a position (returns immediately) Request movement through the entity with proper movement type handling
 
+### void face( direction: Vector3, speed: int ) {#method-face}
+
+Turns the entity to a direction (X, Y, Z) - the entity itself is told a place to look at
+
 ### bool is_at_destination() {#method-is-at-destination}
 
 Check if entity is at destination
@@ -381,6 +393,14 @@ Check if the task has completed (successfully or failed)
 ### bool can_execute() {#method-can-execute}
 
 Check if task can be executed (conditions and cooldown)
+
+### bool uses_path_recovery() {#method-uses-path-recovery}
+
+Does the task use the settings for when there is no way (strategy, tries, a place nearby, teleport)? The others never walk, or have their own answer: a patrol goes to its next point
+
+### bool has_places() {#method-has-places}
+
+Has the task places that can be distances from where the NPC is placed (relative_to_spawn)?
 
 ### void execute_task_start() {#method-execute-task-start}
 

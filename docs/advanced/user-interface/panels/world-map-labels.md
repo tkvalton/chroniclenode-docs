@@ -8,18 +8,10 @@ The texts of the world map (World map M6): the names of the zones and the labels
 
 ## Description
 
-- **Where a name stands:** the middle of its zone (ZoneMap.centre_of), or with Gameplay Config &gt; Map Look &gt; Names inside zones the place of the zone farthest from its border
-
-(ZoneMap.name_place_of: never in the hole of a ring or the bay of a C).
-
-- **Room:** the labels are placed one after the other, the highest priority first. One that may move tries the places round its own that clear a marker or a label standing there, the nearest first,
-
-until it covers none; a zone name stays inside its zone if it can. When no place is free it looks closer, between them, and takes the one that covers least of the markers; when it would cover another label it is left out. A label that may not move (the developer's, unless it says so) stays where it was put and the others go round it.
-
+- **Where a name stands:** the middle of its zone (ZoneMap.centre_of), or with Gameplay Config &gt; Map Look &gt; Names inside zones the place of the zone farthest from its border (ZoneMap.name_place_of: never in the hole of a ring or the bay of a C).
+- **Room:** the labels are placed one after the other, the highest priority first. One that may move tries the places round its own that clear a marker or a label standing there, the nearest first, until it covers none; a zone name stays inside its zone if it can. When no place is free it looks closer, between them, and takes the one that covers least of the markers; when it would cover another label it is left out. A label that may not move (the developer's, unless it says so) stays where it was put and the others go round it.
 - **Calm:** a label that moved stays there until the better place is clearly free, so names do not jump while creatures walk past them.
-- **Cost:** the layout is made again only when the part of the map shown, the markers or the labels changed (`layout` says so), not every frame. Markers and placed labels lie in a grid, so a
-
-label reads what is near it once and tries its places against that. On a very full map, where a layout takes longer than `wait_over_ms`, the labels only move with the map while it is dragged or zoomed, and the layout is made now and then (and once the map rests).
+- **Cost:** the layout is made again only when the part of the map shown, the markers or the labels changed (`layout` says so), not every frame. Markers and placed labels lie in a grid, so a label reads what is near it once and tries its places against that. On a very full map, where a layout takes longer than `wait_over_ms`, the labels only move with the map while it is dragged or zoomed, and the layout is made now and then (and once the map rests).
 
 ## Variables
 

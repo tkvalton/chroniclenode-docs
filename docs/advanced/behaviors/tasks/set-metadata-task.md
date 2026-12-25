@@ -72,31 +72,31 @@ The options of value type: auto, string, int, float, bool, array.
 
 ### String metadata_key = "" {#prop-metadata-key}
 
-Metadata key to modify
+The name of the value on the NPC. Conditions and events read it by the same name
 
 *Operation*
 
 ### MetadataOperation operation = MetadataOperation.SET {#prop-operation}
 
-What operation to perform
+What to do with the value
 
 ### String value = "" {#prop-value}
 
-Primary value for the operation
+The value to set, add, take away or multiply by. For *Clamp* and *Random Int*: the lowest number. For *Copy From*: the name of the value to copy
 
 ### String secondary_value = "" {#prop-secondary-value}
 
-Secondary value (for range operations, copy source, etc.)
+Only for *Clamp* and *Random Int*: the highest number
 
 *Type Handling*
 
 ### ValueType force_type = ValueType.AUTO {#prop-force-type}
 
-Force value to be treated as specific type
+What kind of value it becomes. Auto = a number when it looks like one, else a text
 
 ### bool create_if_missing = true {#prop-create-if-missing}
 
-Create key if it doesn't exist
+Only for *Copy From*: on = when there is nothing to copy the value is made empty, off = it stays as it is
 
 ## Method descriptions
 

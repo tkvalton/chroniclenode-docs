@@ -50,7 +50,7 @@ Manages UI layers, scene transitions, and overlay systems. Handles loading scree
 | `void` | [show_entity_tooltip](#method-show-entity-tooltip)( `target: Variant` ) |
 | `void` | [show_skill_node_tooltip](#method-show-skill-node-tooltip)( `skill_node: SkillNode` ) |
 | `void` | [show_choice_tooltip](#method-show-choice-tooltip)( `choice_node: ChoiceSkillNode, choice_index: int` ) |
-| `void` | [hide_tooltip](#method-hide-tooltip)( `force_hide: bool` ) |
+| `void` | [hide_tooltip](#method-hide-tooltip)( `_force_hide: bool = true` ) |
 | `void` | [toggle_panel](#method-toggle-panel)( `panel_name: String` ) |
 | `String` | [toggle_panel_number](#method-toggle-panel-number)( `number: int` ) |
 | `void` | [toggle_external_inventory](#method-toggle-external-inventory)( `inventory_data: InventoryComponent, inventory_owner: Variant, active: bool` ) |
@@ -239,9 +239,9 @@ Show skill node tooltip
 
 Show choice tooltip
 
-### void hide_tooltip( force_hide: bool ) {#method-hide-tooltip}
+### void hide_tooltip( _force_hide: bool = true ) {#method-hide-tooltip}
 
-Hide all tooltips
+Hide all tooltips. (`_force_hide` is what the signals of the interface carry: hidden is hidden, whatever it says)
 
 ### void toggle_panel( panel_name: String ) {#method-toggle-panel}
 

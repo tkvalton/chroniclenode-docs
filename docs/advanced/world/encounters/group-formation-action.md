@@ -12,7 +12,6 @@ Organizes group members into specific formations
 |---|---|---|
 | `UniqueEncounterData.Formation` | [formation_type](#prop-formation-type) | `UniqueEncounterData.Formation.CIRCLE_TARGET` |
 | `float` | [formation_radius](#prop-formation-radius) | `0.0  # 0 = use automatic radius based on group size` |
-| `bool` | [maintain_formation](#prop-maintain-formation) | `true` |
 | `float` | [movement_speed_modifier](#prop-movement-speed-modifier) | `1.0` |
 | `PlacementStyle` | [scatter_style](#prop-scatter-style) |  |
 
@@ -25,10 +24,6 @@ The formation the group takes.
 ### float formation_radius = 0.0  # 0 = use automatic radius based on group size {#prop-formation-radius}
 
 The size of the formation (0 = the default).
-
-### bool maintain_formation = true {#prop-maintain-formation}
-
-Whether to continuously maintain formation
 
 ### float movement_speed_modifier = 1.0 {#prop-movement-speed-modifier}
 

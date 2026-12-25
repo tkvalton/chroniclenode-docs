@@ -41,6 +41,10 @@ A dialog that configures a 3D shape: the player chooses the kind of shape and se
 - **DIAMOND** = `15`
 - **CAPSULE** = `16`
 
+## Constants
+
+- `Dictionary` **SIZE_FIELDS** = `{` - Where the sizes of a shape are typed in: &#123;kind (AreaShape.read): [type, settings, &#123;size: its field&#125;]&#125;
+
 ## Variable descriptions
 
 ### ShapeType current_shape_type = ShapeType.WEDGE {#var-current-shape-type}

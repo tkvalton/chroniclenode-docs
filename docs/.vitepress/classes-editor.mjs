@@ -16,7 +16,7 @@ export const groups = [
       },
       {
         "name": "MainToolbar",
-        "base": "HBoxContainer",
+        "base": "HFlowContainer",
         "file": "editor_components/main/main_toolbar.gd"
       },
       {
@@ -59,11 +59,6 @@ export const groups = [
         "name": "AbilityStepForm",
         "base": "VBoxContainer",
         "file": "editor_components/editors/abilities/ability_page/ability_step_form.gd"
-      },
-      {
-        "name": "ComboStepsEditor",
-        "base": "VBoxContainer",
-        "file": "editor_components/editors/abilities/ability_properties/combo_steps_editor.gd"
       },
       {
         "name": "CompositeEffectProperties",
@@ -134,11 +129,6 @@ export const groups = [
         "name": "TargetStrategyDynamicPanel",
         "base": "VBoxContainer",
         "file": "editor_components/editors/abilities/ability_properties/target_strategy_properties.gd"
-      },
-      {
-        "name": "TierEffectsEditor",
-        "base": "VBoxContainer",
-        "file": "editor_components/editors/abilities/ability_properties/tier_effects_editor.gd"
       },
       {
         "name": "ToggleGroupsResource",
@@ -266,6 +256,11 @@ export const groups = [
         "name": "BaseAttackLogicEditor",
         "base": "VBoxContainer",
         "file": "editor_components/editors/behavior/behavior_trees/attack_logic_editor.gd"
+      },
+      {
+        "name": "CombatActionParts",
+        "base": "Node",
+        "file": "editor_components/editors/behavior/behavior_trees/combat_action_parts.gd"
       },
       {
         "name": "CombatPhaseEditor",
@@ -1127,6 +1122,11 @@ export const groups = [
         "file": "editor_components/3d_scene_tools/behavior/behavior_tool.gd"
       },
       {
+        "name": "ConditionIdInspectorPlugin",
+        "base": "EditorInspectorPlugin",
+        "file": "editor_components/inspector_plugins/condition_id_inspector_plugin.gd"
+      },
+      {
         "name": "EntityDataPropertyEditor",
         "base": "EditorProperty",
         "file": "editor_components/inspector_plugins/entity_data_property_editor.gd"
@@ -1145,6 +1145,11 @@ export const groups = [
         "name": "IdCatalogPropertyEditor",
         "base": "EditorProperty",
         "file": "editor_components/inspector_plugins/id_catalog_property_editor.gd"
+      },
+      {
+        "name": "LocalBranchTree",
+        "base": "EventTreeBuilder",
+        "file": "editor_components/3d_scene_tools/local_events/local_branch_tree.gd"
       },
       {
         "name": "LocalEventCheck",
@@ -1620,6 +1625,11 @@ export const groups = [
         "file": "editor_components/controls/config_fields/file_path_field.gd"
       },
       {
+        "name": "HeldSelectionField",
+        "base": "HBoxContainer",
+        "file": "editor_components/controls/held_selection_field.gd"
+      },
+      {
         "name": "IdMultiSelect",
         "base": "VBoxContainer",
         "file": "editor_components/controls/id_multi_select.gd"
@@ -1675,6 +1685,11 @@ export const groups = [
         "file": "editor_components/controls/pages_editor.gd"
       },
       {
+        "name": "PartPickField",
+        "base": "HBoxContainer",
+        "file": "editor_components/controls/part_pick_field.gd"
+      },
+      {
         "name": "PathListField",
         "base": "ConfigField",
         "file": "editor_components/controls/config_fields/path_list_field.gd"
@@ -1705,14 +1720,34 @@ export const groups = [
         "file": "editor_components/controls/config_fields/resource_field.gd"
       },
       {
+        "name": "ResourceFields",
+        "base": "VBoxContainer",
+        "file": "editor_components/controls/resource_fields.gd"
+      },
+      {
         "name": "SoundSourceField",
         "base": "ConfigField",
         "file": "editor_components/controls/config_fields/sound_source_field.gd"
       },
       {
+        "name": "SpeechLineField",
+        "base": "VBoxContainer",
+        "file": "editor_components/controls/speech_line_field.gd"
+      },
+      {
+        "name": "SpeechLineWindow",
+        "base": "AcceptDialog",
+        "file": "editor_components/controls/speech_line_window.gd"
+      },
+      {
         "name": "SpinDrag",
         "base": "RefCounted",
         "file": "editor_components/factory/spin_drag.gd"
+      },
+      {
+        "name": "TelegraphNote",
+        "base": "Label",
+        "file": "editor_components/controls/telegraph_note.gd"
       },
       {
         "name": "TextField",
@@ -1811,9 +1846,19 @@ export const groups = [
         "file": "editor_components/utility/database_file_actions.gd"
       },
       {
+        "name": "DefinitionParts",
+        "base": "RefCounted",
+        "file": "editor_components/utility/definition_parts.gd"
+      },
+      {
         "name": "DialogManager",
         "base": "Node",
         "file": "editor_components/managers/dialog_manager.gd"
+      },
+      {
+        "name": "DocComments",
+        "base": "RefCounted",
+        "file": "editor_components/utility/doc_comments.gd"
       },
       {
         "name": "DocsLinks",
@@ -1896,9 +1941,19 @@ export const groups = [
         "file": "editor_components/utility/interactable_scene_creator.gd"
       },
       {
+        "name": "KeepBox",
+        "base": "RefCounted",
+        "file": "editor_components/utility/keep_box.gd"
+      },
+      {
         "name": "LeapSlamRecipe",
         "base": "AbilityRecipe",
         "file": "editor_components/utility/recipes/leap_slam_recipe.gd"
+      },
+      {
+        "name": "LongNames",
+        "base": "RefCounted",
+        "file": "editor_components/utility/long_names.gd"
       },
       {
         "name": "ParamFields",
@@ -1961,6 +2016,11 @@ export const groups = [
         "file": "editor_components/utility/rpg_shape_utils.gd"
       },
       {
+        "name": "SaveSoon",
+        "base": "Node",
+        "file": "editor_components/utility/save_soon.gd"
+      },
+      {
         "name": "ScenePoints",
         "base": "RefCounted",
         "file": "editor_components/utility/scene_points.gd"
@@ -1984,6 +2044,11 @@ export const groups = [
         "name": "StanceRecipe",
         "base": "AbilityRecipe",
         "file": "editor_components/utility/recipes/stance_recipe.gd"
+      },
+      {
+        "name": "StandingFields",
+        "base": "RefCounted",
+        "file": "editor_components/utility/standing_fields.gd"
       },
       {
         "name": "SummonRecipe",
@@ -2014,6 +2079,11 @@ export const groups = [
         "name": "TypeChange",
         "base": "RefCounted",
         "file": "editor_components/utility/type_change.gd"
+      },
+      {
+        "name": "UndoKeys",
+        "base": "RefCounted",
+        "file": "editor_components/utility/undo_keys.gd"
       },
       {
         "name": "UsedAssets",

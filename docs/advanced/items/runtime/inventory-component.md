@@ -33,6 +33,7 @@ UI behavior and context are handled by the UI layer, not here. For specialized t
 | `float` | [extra_capacity](#var-extra-capacity) | `0.0` |
 | `String` | [last_block_reason](#var-last-block-reason) | `""` |
 | `Array[InventorySlotInstance]` | [aside_slots](#var-aside-slots) | `[]` |
+| `bool` | [is_taking_back](#var-is-taking-back) | `false` |
 
 ## Methods
 
@@ -63,6 +64,8 @@ UI behavior and context are handled by the UI layer, not here. For specialized t
 | `void` | [initialize_inventory](#method-initialize-inventory)( `slot_count: int = 20` ) |
 | `void` | [setup_inventory](#method-setup-inventory)( `inventory: Dictionary` ) |
 | `bool` | [add_item](#method-add-item)( `item_instance: ItemInstance` ) |
+| `bool` | [add_item_at](#method-add-item-at)( `item_instance: ItemInstance, slot: InventorySlotInstance` ) |
+| `bool` | [take_back_item](#method-take-back-item)( `item_instance: ItemInstance` ) |
 | `void` | [keep_item](#method-keep-item)( `item_instance: ItemInstance` ) |
 | `bool` | [try_swap_items](#method-try-swap-items)( `item_instance: ItemInstance, target_slot_index: int` ) |
 | `bool` | [add_item_definition](#method-add-item-definition)( `item_def: ItemDefinition, quantity: int = 1` ) |
@@ -88,6 +91,8 @@ UI behavior and context are handled by the UI layer, not here. For specialized t
 | `bool` | [is_completely_full](#method-is-completely-full)() |
 | `bool` | [is_full](#method-is-full)() |
 | `bool` | [is_empty](#method-is-empty)() |
+| `bool` | [holds_money](#method-holds-money)() |
+| `bool` | [holds_nothing](#method-holds-nothing)() |
 | `int` | [get_currency_amount](#method-get-currency-amount)( `currency_id: int` ) |
 | `int` | [get_currency_limit](#method-get-currency-limit)( `currency_id: int` ) |
 | `void` | [set_currency_amount](#method-set-currency-amount)( `currency_id: int, amount: int` ) |
@@ -195,6 +200,10 @@ Why the last add was held back ("" = it was not): the giver can tell the player
 
 The stacks that are kept aside: items that take no space (no slot, no cell, no weight), see ItemDefinition.is_kept_aside. They are a list outside `slots` that grows and shrinks with what is in it, and they count everywhere else (counts, removal, requirements, triggers, saves)
 
+### bool is_taking_back = false {#var-is-taking-back}
+
+True while item_added tells of an item the party held before (ItemInstance.was_held): whoever counts new items leaves it out
+
 ## Method descriptions
 
 ### void configure( p_style: InventoryStyle, p_owner: Entity = null, slots_override: int = -1 ) {#method-configure}
@@ -297,6 +306,14 @@ Setup inventory from a dictionary
 
 Add item instance to inventory, returns true if successful
 
+### bool add_item_at( item_instance: ItemInstance, slot: InventorySlotInstance ) {#method-add-item-at}
+
+Puts an item that comes in on this slot when all of it has room there: the slot is free (in a grid: the cells it covers), or holds the same stack. False changes nothing, and add_item finds it a place
+
+### bool take_back_item( item_instance: ItemInstance ) {#method-take-back-item}
+
+Puts an item back that the character sold and buys back: like add_item, but it is not a new item (is_taking_back)
+
 ### void keep_item( item_instance: ItemInstance ) {#method-keep-item}
 
 Puts an item in the bag whatever the limits of the bag say: for an item that has nowhere else to be (a load brought back something that can no longer be worn). With no free slot it gets one past the capacity, which goes away when it is emptied. An item a player picks up goes through add_item
@@ -396,6 +413,14 @@ Check if inventory is full
 ### bool is_empty() {#method-is-empty}
 
 Check if inventory is empty
+
+### bool holds_money() {#method-holds-money}
+
+Is there money of its own in it? (a purse shared with the party is not)
+
+### bool holds_nothing() {#method-holds-nothing}
+
+Is there nothing to take, no item and no money? For a body, a chest, a pocket (is_empty looks at the items alone)
 
 ### int get_currency_amount( currency_id: int ) {#method-get-currency-amount}
 

@@ -10,13 +10,8 @@ InputManager is the single owner of raw gameplay input. It replaces the old spli
 
 Two-phase rule (this is what keeps gestures from getting stuck and the world from stealing UI clicks):
 
-- _input (BEFORE the GUI): handles only RELEASES (mouse buttons, keys) and focus loss. A release is
-
-never swallowed by UI, so a look gesture can always end.
-
-- _unhandled_input (AFTER the GUI): handles presses, motion and everything else. UI gets first
-
-refusal on clicks, so Control.mouse_filter now decides whether a click reaches the world.
+- _input (BEFORE the GUI): handles only RELEASES (mouse buttons, keys) and focus loss. A release is never swallowed by UI, so a look gesture can always end.
+- _unhandled_input (AFTER the GUI): handles presses, motion and everything else. UI gets first refusal on clicks, so Control.mouse_filter now decides whether a click reaches the world.
 
 Mouse look: logics declare the buttons they want (get_look_bindings), the LookGestureTracker turns raw events into start / delta / end / click, and this node converts motion into radians with ONE sensitivity (SettingsConfig) and tells both the controller and the camera logic. It is also the only place that touches Input.mouse_mode.
 

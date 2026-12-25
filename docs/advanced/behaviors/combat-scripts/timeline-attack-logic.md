@@ -42,6 +42,7 @@ Between timeline events, the combat script's auto_basic_attack handles filler.
 | | |
 |---|---|
 | `void` | [setup](#method-setup)( `system_hub: GameHost.SystemHub, entity_ref: Entity, script: ModularCombatScript` ) |
+| `void` | [pass_time](#method-pass-time)( `delta: float` ) |
 | `bool` | [execute](#method-execute)( `delta: float` ) |
 | `void` | [reset_timeline](#method-reset-timeline)() |
 | `void` | [end_combat](#method-end-combat)() |
@@ -98,6 +99,10 @@ How long the next entry has waited since it first failed (seconds)
 ### void setup( system_hub: GameHost.SystemHub, entity_ref: Entity, script: ModularCombatScript ) {#method-setup}
 
 Setup the timeline
+
+### void pass_time( delta: float ) {#method-pass-time}
+
+Called instead of execute while a combo of a reaction or of a phase runs. Override it in a logic with a clock *(from [AttackStateLogic](/advanced/behaviors/combat-scripts/attack-state-logic))*
 
 ### bool execute( delta: float ) {#method-execute}
 

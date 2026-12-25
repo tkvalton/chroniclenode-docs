@@ -54,19 +54,19 @@ Emitted when entity moves outside wander bounds
 
 ### float wander_radius = 5.0: set = _set_wander_radius {#prop-wander-radius}
 
-Radius around spawn point to wander within
+How far from the place it was put the NPC wanders (metres)
 
 ### bool use_walk_speed = true: set = _set_use_walk_speed {#prop-use-walk-speed}
 
-Whether to use walking speed instead of running
+On: it walks. Off: it runs
 
 ### float min_idle_time = 3.0: set = _set_min_idle_time {#prop-min-idle-time}
 
-Minimum time to wait at each location
+The shortest wait at each place (seconds)
 
 ### float max_idle_time = 8.0: set = _set_max_idle_time {#prop-max-idle-time}
 
-Maximum time to wait at each location
+The longest wait at each place (seconds)
 
 ## Method descriptions
 

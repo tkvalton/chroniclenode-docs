@@ -28,6 +28,7 @@ Centralized drag-and-drop coordinator Handles all drag logic that was previously
 | `void` | [cancel_drag](#method-cancel-drag)() |
 | `void` | [exit_enchanting_mode](#method-exit-enchanting-mode)() |
 | `bool` | [can_drop_on_target](#method-can-drop-on-target)( `target_type: DropTargetType, target_slot: SlotInstance = null` ) |
+| `bool` | [is_on_item](#method-is-on-item)( `position: Vector2` ) |
 | `bool` | [is_dragging](#method-is-dragging)() |
 | `bool` | [is_enchanting](#method-is-enchanting)() |
 | `ItemInstance` | [get_current_drag_item](#method-get-current-drag-item)() |
@@ -143,6 +144,10 @@ Exit enchanting mode
 ### bool can_drop_on_target( target_type: DropTargetType, target_slot: SlotInstance = null ) {#method-can-drop-on-target}
 
 Check if item can drop on target
+
+### bool is_on_item( position: Vector2 ) {#method-is-on-item}
+
+Is there a slot with an item under this point (what a scroll in hand can be used on)?
 
 ### bool is_dragging() {#method-is-dragging}
 

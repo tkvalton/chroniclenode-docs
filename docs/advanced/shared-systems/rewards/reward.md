@@ -13,6 +13,7 @@ Base class for all reward types
 | | |
 |---|---|
 | `String` | [get_block_reason](#method-get-block-reason)( `_player: Player` ) |
+| `bool` | [waits_for_requirements](#method-waits-for-requirements)() |
 | `Dictionary` | [to_pending_data](#method-to-pending-data)() |
 | `Dictionary` | [apply_to_player](#method-apply-to-player)( `player: Player` ) |
 | `bool` | [unapply_from_player](#method-unapply-from-player)( `player: Player, tracking_data: Dictionary` ) |
@@ -28,6 +29,10 @@ Base class for all reward types
 ### String get_block_reason( _player: Player ) {#method-get-block-reason}
 
 Why this reward cannot be given right now ("" = it can). A reward that needs room (items) overrides it: whoever grants it keeps it until it can be given (Player.grant_reward), or does not complete what it belongs to (a quest)
+
+### bool waits_for_requirements() {#method-waits-for-requirements}
+
+Does it wait for something the player has to reach (a level, a reputation) and not for room in the bag? Then it does not come by mail and holds no quest up: it waits with the player and is given as soon as nothing blocks it
 
 ### Dictionary to_pending_data() {#method-to-pending-data}
 

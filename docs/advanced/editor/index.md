@@ -44,7 +44,7 @@ Many editors build their controls **in code** by reflecting over the resource's 
 |---|---|
 | [EditorFileList](/advanced/editor/base/editor-file-list) | Universal file list that works with any resource type via ResourceManager Supports both "browse all files" and "open specific files" patterns |
 | [GameEditorMainView](/advanced/editor/base/game-editor-main-view) | Main container for the unified game editor system |
-| [MainToolbar](/advanced/editor/base/main-toolbar) | Adaptive toolbar that changes buttons based on current category |
+| [MainToolbar](/advanced/editor/base/main-toolbar) | Adaptive toolbar that changes buttons based on current category. |
 | [ResourceEditor](/advanced/editor/base/resource-editor) | Base resource editor - handles common functionality for all resource types |
 <!-- /classes -->
 
@@ -61,7 +61,6 @@ Many editors build their controls **in code** by reflecting over the resource's 
 | [AbilityEffectForm](/advanced/editor/abilities/ability-effect-form) | The form of the effect that is selected on the page of an ability: the effect editor itself, without its list, under a line that says whether the effect is shared. |
 | [AbilityOutline](/advanced/editor/abilities/ability-outline) | The outline of one ability: how it is used, who it hits, its effects with their children, the uses of a combo and the tiers of a power-up as branches with effects of their own, and the steps of the list ("Then, step by step"). |
 | [AbilityStepForm](/advanced/editor/abilities/ability-step-form) | The settings of the step of the list that is selected on the page of an ability (ActiveAbilityDefinition.steps): the fields of its kind, Only if and Otherwise. |
-| [ComboStepsEditor](/advanced/editor/abilities/combo-steps-editor) | The editor of the steps of a Combo ability: a tree of steps, each with its own settings, changed with Add Step, Remove Step and a context menu. |
 | [CompositeEffectProperties](/advanced/editor/abilities/composite-effect-properties) | Property panel for CompositeEffect - handles child effects management |
 | [ConnectionCreationDialog](/advanced/editor/abilities/connection-creation-dialog) | Dialog for creating new skill node connections with advanced options and pre-selection support |
 | [EffectDynamicPropertyPanel](/advanced/editor/abilities/effect-dynamic-property-panel) | Dynamic property panel for Effect editing Replaces manual property components with automatic generation Shows properties in titled sections based on inheritance hierarchy |
@@ -76,7 +75,6 @@ Many editors build their controls **in code** by reflecting over the resource's 
 | [SkillTreeCanvas](/advanced/editor/abilities/skill-tree-canvas) | Visual canvas for editing skill trees with visual node components |
 | [SkillTreeEditor](/advanced/editor/abilities/skill-tree-editor) | Skill tree visual editor - creates and edits skill trees with node/connection management |
 | [TargetStrategyDynamicPanel](/advanced/editor/abilities/target-strategy-dynamic-panel) | Dynamic property panel for TargetStrategy editing. |
-| [TierEffectsEditor](/advanced/editor/abilities/tier-effects-editor) | The editor of the tiers of a Power-up (charge) ability: a tree of tiers, each a charge threshold with its effects, changed with Add Tier, Remove Tier and a context menu. |
 | [ToggleGroupsResource](/advanced/editor/abilities/toggle-groups-resource) | Resource class for managing toggle groups used by abilities Provides centralized storage and management of toggle group names |
 | [UseStrategyDynamicPanel](/advanced/editor/abilities/use-strategy-dynamic-panel) | Dynamic property panel for UseStrategy editing. |
 <!-- /classes -->
@@ -114,6 +112,7 @@ Many editors build their controls **in code** by reflecting over the resource's 
 | Class | What it is |
 |---|---|
 | [BaseAttackLogicEditor](/advanced/editor/behavior/base-attack-logic-editor) | Base class for attack logic editors - provides shared functionality |
+| [CombatActionParts](/advanced/editor/behavior/combat-action-parts) | What is inside a combat action, in a list of actions with two columns (the reactions of a combat script, the entry and exit actions of a phase): the steps of a combo, a combo in a combo, the conditions of a step and what a Wait waits for. |
 | [CombatPhaseEditor](/advanced/editor/behavior/combat-phase-editor) | Editor for managing BossPhase resources in a PhaseSystem |
 | [CombatReactionEditor](/advanced/editor/behavior/combat-reaction-editor) | Editor for managing CombatReaction resources in a Tree view |
 | [ConversationChatGraphNode](/advanced/editor/behavior/conversation-chat-graph-node) | GraphNode representation of a ConversationChat Uses DialogManager.setup_dialog() for guaranteed clean connections |
@@ -227,7 +226,7 @@ Many editors build their controls **in code** by reflecting over the resource's 
 | [CharacterCreationConfigEditor](/advanced/editor/settings/character-creation-config-editor) | Editor for CharacterCreationSettings resource with tab-based UI |
 | [ChatEditor](/advanced/editor/settings/chat-editor) | The Chat page of the Game Settings: the channels of the message manager (name, colour, text of a line, flags) and how much it remembers. |
 | [CollisionLayerEditor](/advanced/editor/settings/collision-layer-editor) | Collision Layer Configuration Editor Integrated into the Game Settings category |
-| [ConfigEditor](/advanced/editor/settings/config-editor) | Base class for configuration editors that dynamically build UI from exported properties Provides common functionality for GameplayConfigEditor and SettingsEditor |
+| [ConfigEditor](/advanced/editor/settings/config-editor) | Base class for configuration editors that dynamically build UI from exported properties Provides common functionality for GameplayConfigEditor and SettingsEditor A change saves by itself, writes only its own setting and can be taken back. |
 | [DeathCurrencyLossEditor](/advanced/editor/settings/death-currency-loss-editor) | The editor of the money a player loses on death (Gameplay Config &gt; Combat &gt; Death &amp; Revival): a list of rules, each with a currency (or every currency), how the amount is worked out (a percentage, an amount lost, or the amount that is kept), and whether the money lies on the ground as coins. |
 | [GameplayConfigEditor](/advanced/editor/settings/gameplay-config-editor) | Editor for GameplayConfig resource with tab-based UI |
 | [InterfaceOverviewPanel](/advanced/editor/settings/interface-overview-panel) | Under the UI settings: whether each UI scene has the class its root must have, and what the in-game scene holds at a glance: the HUD elements, the interaction panels and the UI panels with their panel key numbers, with a warning for two panels that have the same key. |
@@ -322,10 +321,12 @@ Many editors build their controls **in code** by reflecting over the resource's 
 | [BehaviorTemplates](/advanced/editor/viewport-tools/behavior-templates) | Starting points for the behaviour of an NPC, and copies of what another NPC does (phase 5 of the Behaviour tab). |
 | [BehaviorTimeStrip](/advanced/editor/viewport-tools/behavior-time-strip) | The day of an NPC in one picture: 24 hours across, one bar per schedule in the colour the viewport draws it, from the hour its Time of Day condition starts to the hour it ends (a schedule with no time is for any time: a faint bar all along). |
 | [BehaviorTool](/advanced/editor/viewport-tools/behavior-tool) | The click tool of the Behaviour tab: while one of its buttons is on (Add patrol points, Add a place, Add a wander area) a left click on the ground of the 3D viewport adds there what the button adds, through BehaviorPanel.add_point_at (one step of Undo). |
+| [ConditionIdInspectorPlugin](/advanced/editor/viewport-tools/condition-id-inspector-plugin) | Godot's Inspector picks the id settings of a condition (an item, an effect, a quest, a placed thing ...) with the field the toolkit's windows use: the number stays and can be typed, the button beside it says what it stands for and opens the list |
 | [EntityDataPropertyEditor](/advanced/editor/viewport-tools/entity-data-property-editor) | Property editor for selecting EntityDefinition using ListCatalog |
 | [EnvironmentBar](/advanced/editor/viewport-tools/environment-bar) | The bar at the top of the 3D viewport while the environment preview is on: which Sun, Sky and Environment config to look at, the hour of the day (a slider, and a clock that runs), whether the default video settings of the project are used, and what to do with the choice: use it for this world, or go back to the configs of the world. |
 | [EnvironmentTool](/advanced/editor/viewport-tools/environment-tool) | The Environment button of the 3D toolbar, shown while a world scene is open: it puts the sun, the sky and the environment of the world into the scene as temporary nodes (EnvironmentPreview: not saved, gone when the button is pressed again) so that the viewport shows what the game shows, with a bar (EnvironmentBar) to try other configs, the hour of the day and the video settings of the project, and to make what is shown the configs of the world. |
 | [IdCatalogPropertyEditor](/advanced/editor/viewport-tools/id-catalog-property-editor) | Property editor for a whole number that is the id of a database entry (an item, a currency): a button that shows its name and opens the searchable catalog, and a clear button (sets 0). |
+| [LocalBranchTree](/advanced/editor/viewport-tools/local-branch-tree) | The event editor's tree for one If or Switch of a Local Events row: the branches, their conditions and actions, with the same right click menus |
 | [LocalEventCheck](/advanced/editor/viewport-tools/local-event-check) | What is wrong with the rules of a world, found without running the game: a rule nothing sets off, a rule that does nothing, a row that is about nothing yet, a row about a thing that is not in the scene (the object was deleted), a row about the wrong kind of thing (a door action pointing at a switch), an event that is not in the database, rules that start each other round and round. |
 | [LocalEventEditing](/advanced/editor/viewport-tools/local-event-editing) | What the Local Events tab does to a world scene, without any editor object (so it can be tested headless): making a rule and putting it in the LocalEvents container, the rows of a rule (its causes, conditions and effects) and what they point at, the things of the scene a row can point at, and the state of a rule for Undo. |
 | [LocalEventGizmoPlugin](/advanced/editor/viewport-tools/local-event-gizmo-plugin) | Draws the wires of a local event in the 3D viewport: a green line with an arrow from each thing that sets the rule off to the rule, a blue line from each thing it checks, an orange line with an arrow from the rule to each thing it does something to (a place of the ground is an orange cross). |
@@ -394,7 +395,7 @@ Many editors build their controls **in code** by reflecting over the resource's 
 | [ReputationLevelDialog](/advanced/editor/dialogs/reputation-level-dialog) | Dialog for creating and editing reputation levels within a faction. |
 | [ResponseStatePopup](/advanced/editor/dialogs/response-state-popup) | A dialog of the conversation editor that works in two modes: choose a response and whether it is turned on or off (the Set response state action), or choose the chat the conversation will start at the next time (the Set starting chat action). |
 | [SaveTemplateDialog](/advanced/editor/dialogs/save-template-dialog) | The window of "Save as template": a name and a line about it. |
-| [ScheduleEditDialog](/advanced/editor/dialogs/schedule-edit-dialog) | Dialog for editing the actual exported properties of TaskSchedule |
+| [ScheduleEditDialog](/advanced/editor/dialogs/schedule-edit-dialog) | The window that edits the settings of a schedule. |
 | [SetBonusSelectionDialog](/advanced/editor/dialogs/set-bonus-selection-dialog) | Minimal set bonus selection dialog to prevent stretching |
 | [SFXSelectionDialog](/advanced/editor/dialogs/sfx-selection-dialog) | Modular SFX selection dialog that works with any SFXSelection class type Uses static DatabaseAudio for all audio data access Now supports SFX type selection and uses ItemLists for better UX |
 | [ShapeConfigDialog](/advanced/editor/dialogs/shape-config-dialog) | A dialog that configures a 3D shape: the player chooses the kind of shape and sets its dimensions, and `selection_made` gives the shape. |
@@ -438,6 +439,7 @@ Many editors build their controls **in code** by reflecting over the resource's 
 | [DynamicDictionaryEditor](/advanced/editor/factory/dynamic-dictionary-editor) | Reusable component for editing dictionaries with add/edit/remove functionality Supports items (id -&gt; quantity) and currency (id -&gt; amount) entries |
 | [ExperiencePerLevelEditor](/advanced/editor/factory/experience-per-level-editor) | Editor for experience_per_level Dictionary in GameplayConfig Displays a list of levels with their XP requirements and allows editing |
 | [FilePathField](/advanced/editor/factory/file-path-field) | The path of one audio track (a String property): chosen with the browse button in the track dialog of the audio library (the same as the albums and the events use), or typed (a file outside the library). |
+| [HeldSelectionField](/advanced/editor/factory/held-selection-field) | The field of a sound or a social animation that a resource holds: a button that says what is picked and opens its picker, and Clear. |
 | [IdMultiSelect](/advanced/editor/factory/id-multi-select) | A list of ids picked from a database type: the picked entries as small tags with an x, and an Add button that opens a searchable list of everything that exists. |
 | [IdPickField](/advanced/editor/factory/id-pick-field) | The field of a setting that holds the id of a definition or of a thing in a world: the id (it can be typed: a thing made by code or by a spawner is in no list) and a button that says what the id stands for and opens the catalog to pick it. |
 | [InteractionFields](/advanced/editor/factory/interaction-fields) | What the two windows that show an interaction share (InteractionEditor, InteractionSelectionDialog): the fields, the lists and what another type keeps. |
@@ -445,18 +447,23 @@ Many editors build their controls **in code** by reflecting over the resource's 
 | [MeshRotationField](/advanced/editor/factory/mesh-rotation-field) | A field for a mesh and the way it is turned: a title, a button with the name of the mesh (it opens the mesh catalog), a button that empties it, and three numbers (the turn in degrees on x, y and z). |
 | [MovementVFXFields](/advanced/editor/factory/movement-vfx-fields) | The Movement VFX set (MovementVFXSet) of what an editor shows: an NPC or a template, a character, a player class, a mount. |
 | [NamePickerField](/advanced/editor/factory/name-picker-field) | A String property chosen from a list of names that the owner gives with set_choices (the parts of a Dynamic Music, its states). |
-| [NeverMovesFields](/advanced/editor/factory/never-moves-fields) | The rows "Never Moves" and "Can Be Pushed" of the NPC editor, with a line that says what a ticked box means for this NPC (NeverMoves). |
+| [NeverMovesFields](/advanced/editor/factory/never-moves-fields) | The rows "Never Moves", "Can Be Pushed" and "Opens Doors" of the NPC editor, with a line that says what a ticked box means for this NPC (NeverMoves). |
 | [NumberField](/advanced/editor/factory/number-field) | A number (a float or an int property) in a SpinBox. |
 | [OptionField](/advanced/editor/factory/option-field) | An enum (or int) property in a drop-down. |
 | [PagesEditor](/advanced/editor/factory/pages-editor) | The pages of a readable thing (a book, a sign): a text box for each with Remove and arrows to move it, Add Page, and a preview with the BBCode applied. |
+| [PartPickField](/advanced/editor/factory/part-pick-field) | The field of a setting that holds the id of a part of a definition (PropertySelectorRegistry.register_part): a list of the parts of what the other settings choose, by name. |
 | [PathListField](/advanced/editor/factory/path-list-field) | A list of tracks (an Array[String] property): the music or the ambient sound of a zone or a weather. |
 | [PropertyFactory](/advanced/editor/factory/property-factory) | Makes the rows of the inspector editors of the toolkit: a label with a check box, a text field, a number, a drop-down, a database drop-down, a slider or a color picker, each as an `EditorProperty` that calls a function when its value changes. |
 | [PropertyUIFactory](/advanced/editor/factory/property-ui-factory) | Factory for creating UI controls with consistent styling and behavior Uses class-based controls for complex components |
 | [QuestGiverVFXFields](/advanced/editor/factory/quest-giver-vfx-fields) | The quest giver loops (QuestGiverVFXSet) of what an editor shows: the Gameplay Config or an NPC. |
 | [RandomStyleField](/advanced/editor/factory/random-style-field) | The one field for a random style (ChanceStyle, PickStyle, ValueStyle, PlacementStyle or SoundVariation) of a property: every place where a style is chosen uses it. |
 | [ResourceField](/advanced/editor/factory/resource-field) | A property that holds a resource (a gradient, a curve, a texture, a sky driver) in a resource picker: pick one from the project, make a new one or clear it. |
+| [ResourceFields](/advanced/editor/factory/resource-fields) | Some settings of a resource, one row each, with their comments as tooltips. |
 | [SoundSourceField](/advanced/editor/factory/sound-source-field) | The field of a SoundSource property (the music, the combat music or the ambience of a world, a zone, a weather or an encounter): None, a Track (chosen in the track window of the audio library, with its loop, the pause between plays, the volume and the fade) or an Album (a Music Album or a Combat Music Album of the project). |
+| [SpeechLineField](/advanced/editor/factory/speech-line-field) | The fields of a spoken line (SpeechLine) in the window of what holds it: a Say task, a Say action of a fight. |
+| [SpeechLineWindow](/advanced/editor/factory/speech-line-window) | A small window for a spoken line (SpeechLineField), for an editor that writes a setting as a link in a sentence: the Say action of an event. |
 | [SpinDrag](/advanced/editor/factory/spin-drag) | Lets the mouse set a SpinBox: press on its field and drag sideways (2026-11-14, the user: the weapon fields of Equipment Meshes could use dragging). |
+| [TelegraphNote](/advanced/editor/factory/telegraph-note) | The line under a telegraph field: what the telegraph matches, why it cannot, or that a size set by hand does not fit what is hit, and how big both are |
 | [TextField](/advanced/editor/factory/text-field) | A text (a String property) in a line. |
 | [TimeStyleField](/advanced/editor/factory/time-style-field) | The one field for a time style (TimeStyle) of a property: the Time Scale effect, the Time Scale event action and any resource with an exported TimeStyle. |
 | [ToggleField](/advanced/editor/factory/toggle-field) | A bool property in a check box. |
@@ -482,7 +489,9 @@ Many editors build their controls **in code** by reflecting over the resource's 
 | [ChargeRecipe](/advanced/editor/tools/charge-recipe) |  |
 | [ComboRecipe](/advanced/editor/tools/combo-recipe) |  |
 | [DatabaseFileActions](/advanced/editor/tools/database-file-actions) | Delete and Duplicate of the lists of the Database: which type a resource is, what uses it, and the copy. |
+| [DefinitionParts](/advanced/editor/tools/definition-parts) | The parts the toolkit knows that live inside a definition: a specialization (of a proficiency or a profession), a node of a skill tree and a response (of the conversation of a placed NPC or object). |
 | [DialogManager](/advanced/editor/tools/dialog-manager) | Centralized dialog management with guaranteed clean connections |
+| [DocComments](/advanced/editor/tools/doc-comments) | The "##" lines over the exported settings of a script, as tooltips. |
 | [DocsLinks](/advanced/editor/tools/docs-links) | Where the online documentation is, and which page belongs to which tab of the Database editor. |
 | [EditorNavigation](/advanced/editor/tools/editor-navigation) | Goes from one editor of the Database to another: opens the definition you clicked in its own editor. |
 | [EditorThemeManager](/advanced/editor/tools/editor-theme-manager) | Centralized theme and icon management for the Event System Provides consistent theming across all UI components and handles editor integration |
@@ -499,7 +508,9 @@ Many editors build their controls **in code** by reflecting over the resource's 
 | [ImportProfilePlan](/advanced/editor/tools/import-profile-plan) | What an Import profile (ImportProfile) would change, and the change itself. |
 | [InteractablePoints](/advanced/editor/tools/interactable-points) | THE POINTS OF AN INTERACTABLE SCENE (2026-11-14): its markers, on the scene itself (InteractableScene): Chest (body_mark: effects on the object), Overhead (top_mark: effects above it) and Nameplate (nameplate_marker: the name over an object that has stats). |
 | [InteractableSceneCreator](/advanced/editor/tools/interactable-scene-creator) | Creates new InteractableScene templates with all essential nodes pre-configured |
+| [KeepBox](/advanced/editor/tools/keep-box) | A number box of the editors never changes a value of the file only because the record was opened and saved. |
 | [LeapSlamRecipe](/advanced/editor/tools/leap-slam-recipe) |  |
+| [LongNames](/advanced/editor/tools/long-names) | A long name never widens a page: a button or drop-down of the Database view whose words need more than MOST pixels is cut with "..." and says the whole in its tooltip (where there is room it is still shown whole), and a label that long goes onto more lines. |
 | [ParamFields](/advanced/editor/tools/param-fields) | The settings fields of the windows that make and edit a condition or an action from its script (ConditionalEditDialog, EncounterConditionEditDialog, EncounterActionEditDialog): one implementation, so the same kind of setting gets the same field in each window. |
 | [PlacedThings](/advanced/editor/tools/placed-things) | The things of the worlds that events mean by a number (or by a short text): placed NPCs and objects, spawners, encounters and trigger areas (records of the database), local events and map markers (nodes of a world scene), travel points and routes (lists of a world). |
 | [PopupLibrary](/advanced/editor/tools/popup-library) | The popups of the game as the editor needs them: the list, making a new one from the template and taking one out of the list. |
@@ -512,17 +523,20 @@ Many editors build their controls **in code** by reflecting over the resource's 
 | [ResourceManager](/advanced/editor/tools/resource-manager) | THE resource manager - handles ALL resource types and operations Live editing - no save logic needed |
 | [ResourcePropertyForm](/advanced/editor/tools/resource-property-form) | Builds the fields of a resource from its exported variables, so a class that someone adds (a TurretSeat, a HoverDrive) is editable without an editor of its own: a switch for a bool, a number box for an int or a float (with the range of the export), a line for a String, a list for an enum, a color button, three boxes for a Vector3. |
 | [RPGShapeUtility](/advanced/editor/tools/rpg-shape-utility) | Unified utility class for creating RPG area effect shapes Supports both directional (origin-based, facing -Z) and centered (point-based) shapes Includes custom mesh shapes and Godot built-in shape wrappers |
+| [SaveSoon](/advanced/editor/tools/save-soon) | Writes what was changed in the editors a moment later. |
 | [ScenePoints](/advanced/editor/tools/scene-points) | THE POINTS OF A SCENE, for the Points tool (2026-11-14): what points a kind of scene has, how to find, make and move them, and how the scene is saved with them. |
 | [SkeletonPoints](/advanced/editor/tools/skeleton-points) | THE POINTS OF A SKELETON (2026-11-14; GeneralSkeleton.POINTS and GRIPS): each point is a Marker3D under the BoneAttachment3D of its bone (one per bone, shared by the points on it), Overhead, Front and Behind are on the skeleton itself, the two foot points at the soles of the foot bones. |
 | [SkeletonSceneConverter](/advanced/editor/tools/skeleton-scene-converter) | Converts existing Skeleton3D scenes into GeneralSkeleton, ModularSkeleton, or CustomSkeleton Adds essential attachment points and weapon meshes based on skeleton type |
 | [StackingBurstRecipe](/advanced/editor/tools/stacking-burst-recipe) |  |
 | [StanceRecipe](/advanced/editor/tools/stance-recipe) |  |
+| [StandingFields](/advanced/editor/tools/standing-fields) | The fields of whoever sells or teaches by standing (a VendorDefinition, a TrainerDefinition): the rows of the price table, and the limit below which they refuse. |
 | [SummonRecipe](/advanced/editor/tools/summon-recipe) |  |
 | [TerrainSourceImports](/advanced/editor/tools/terrain-source-imports) | The imports of the terrain's source textures, fitted to what the terrain uses. |
 | [TextureStreamingScan](/advanced/editor/tools/texture-streaming-scan) | Godot 4.8 texture streaming for the textures of the in-game 3D objects: which textures the characters, equipment, world assets, terrain and VFX use, whether each is imported normally or as *Texture2D Streamed*, how big it is, and the switch between the two (it rewrites the `.import` file; the editor then reimports it). |
 | [TimeStyleDebugger](/advanced/editor/tools/time-style-debugger) | The editor's side of **Try it** in Types &amp; Groups &gt; Time Styles: sends a time style to the game that runs from the editor (F5, F6, Gameplay Config &gt; Test World) over the editor's debugger connection. |
 | [ToolbarIcons](/advanced/editor/tools/toolbar-icons) | Turns an SVG file into the picture of a toolbar button. |
 | [TypeChange](/advanced/editor/tools/type-change) | Changing the type of an ability, an effect or a strategy without losing what was filled in: every field that both types have (the same name and the same kind of value) is kept, and what cannot be kept is named in a window that asks first. |
+| [UndoKeys](/advanced/editor/tools/undo-keys) | Undo and redo by the keyboard on the pages of the toolkit. |
 | [UsedAssets](/advanced/editor/tools/used-assets) | Which files does the project use? |
 | [WarningsStrip](/advanced/editor/tools/warnings-strip) | The warnings of what is open, a line each, at the top of its form. |
 | [WorldSceneValidator](/advanced/editor/tools/world-scene-validator) | Utility class for validating WorldScene context in editor Used by NPC, InteractableObject, and Trigger area to ensure they're in a valid map |

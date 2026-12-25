@@ -23,6 +23,7 @@ Reactions work by connecting to entity signals and checking conditions when even
 |---|---|---|
 | `String` | [reaction_name](#prop-reaction-name) | `"Unnamed Reaction"` |
 | `TriggerEvent` | [trigger_event](#prop-trigger-event) | `TriggerEvent.DAMAGE_TAKEN` |
+| `AbilityUser` | [ability_user](#prop-ability-user) | `AbilityUser.ENEMY` |
 | `Array[EntityCondition]` | [conditions](#prop-conditions) | `[]` |
 | `Array[CombatAction]` | [reaction_actions](#prop-reaction-actions) | `[]` |
 | `float` | [reaction_cooldown](#prop-reaction-cooldown) | `0.0` |
@@ -35,6 +36,7 @@ Reactions work by connecting to entity signals and checking conditions when even
 | `Entity` | [entity](#var-entity) |  |
 | `ModularCombatScript` | [combat_script](#var-combat-script) |  |
 | `float` | [cooldown_remaining](#var-cooldown-remaining) | `0.0` |
+| `CombatActionRunner` | [runner](#var-runner) | `CombatActionRunner.new()` |
 | `CombatSession` | [current_encounter](#var-current-encounter) | `null` |
 | `ChronoManager` | [chrono_manager](#var-chrono-manager) |  |
 | `EventManager` | [event_manager](#var-event-manager) |  |
@@ -47,6 +49,7 @@ Reactions work by connecting to entity signals and checking conditions when even
 | `void` | [set_encounter](#method-set-encounter)( `encounter: CombatSession` ) |
 | `bool` | [should_trigger](#method-should-trigger)() |
 | `void` | [execute_reaction](#method-execute-reaction)() |
+| `void` | [go_on](#method-go-on)( `delta: float` ) |
 | `void` | [process](#method-process)( `delta: float` ) |
 | `void` | [cleanup](#method-cleanup)() |
 
@@ -64,33 +67,45 @@ The options of trigger event: damage taken, damage dealt, health below percent, 
 - **TARGET_CHANGED** = `5` - When target changes
 - **EFFECT_GAINED** = `6` - When this entity gains an effect
 - **EFFECT_LOST** = `7` - When this entity loses an effect
-- **ABILITY_USED** = `8` - When target uses an ability
+- **ABILITY_USED** = `8` - When somebody in the fight uses an ability (ability_user says who)
+
+### enum AbilityUser {#enum-abilityuser}
+
+Whose ability sets Ability Used off: an enemy's, its own, anyone's in the fight.
+
+- **ENEMY** = `0` - An enemy in the fight
+- **ITSELF** = `1` - The entity itself
+- **ANYONE** = `2` - Anyone in the fight, the entity too
 
 ## Property descriptions
 
 ### String reaction_name = "Unnamed Reaction" {#prop-reaction-name}
 
-Display name for debugging
+Its name in the lists
 
 ### TriggerEvent trigger_event = TriggerEvent.DAMAGE_TAKEN {#prop-trigger-event}
 
-Event that triggers this reaction
+What has to happen
+
+### AbilityUser ability_user = AbilityUser.ENEMY {#prop-ability-user}
+
+Whose ability it is: an enemy's in the fight, its own, or anyone's in the fight. It comes when the ability is used (a cast begins). A basic attack is none
 
 ### Array[EntityCondition] conditions = [] {#prop-conditions}
 
-Conditions that must be met for reaction to execute (in addition to event trigger)
+It only comes when all of these are met as well
 
 ### Array[CombatAction] reaction_actions = [] {#prop-reaction-actions}
 
-Actions to execute when reaction triggers
+What the NPC does, in this order
 
 ### float reaction_cooldown = 0.0 {#prop-reaction-cooldown}
 
-Cooldown before this reaction can trigger again (seconds)
+After it came, it does not come again for this many seconds
 
 ### float health_threshold_percent = 30.0 {#prop-health-threshold-percent}
 
-For HEALTH_BELOW_PERCENT trigger
+It comes when the health is below this part of the full health, in percent
 
 ## Variable descriptions
 
@@ -105,6 +120,10 @@ Reference to the combat script
 ### float cooldown_remaining = 0.0 {#var-cooldown-remaining}
 
 Internal cooldown timer
+
+### CombatActionRunner runner = CombatActionRunner.new() {#var-runner}
+
+Does its actions, a combo to its end
 
 ### CombatSession current_encounter = null {#var-current-encounter}
 
@@ -135,6 +154,10 @@ Check if reaction should trigger (called by combat script or signal handlers)
 ### void execute_reaction() {#method-execute-reaction}
 
 Execute the reaction
+
+### void go_on( delta: float ) {#method-go-on}
+
+One tick of what takes time in its actions (called by the combat script)
 
 ### void process( delta: float ) {#method-process}
 

@@ -64,7 +64,7 @@ Additional damage reduction for original target (0-100)
 
 ### int redirect_damage_type = 0 {#prop-redirect-damage-type}
 
-Override damage type for redirected damage (empty = use original)
+The damage type the redirected damage lands as: the resistance of the guardian and the combat text go by it (0 = the type of the hit)
 
 ### bool can_redirect_be_avoided = true {#prop-can-redirect-be-avoided}
 

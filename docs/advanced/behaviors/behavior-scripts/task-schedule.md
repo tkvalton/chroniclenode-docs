@@ -30,6 +30,7 @@ Enhanced TaskSchedule with comprehensive signal-based task management. Clean sig
 | `int` | [execution_count](#var-execution-count) | `0` |
 | `BehaviorTask` | [current_executing_task](#var-current-executing-task) | `null` |
 | `bool` | [held](#var-held) | `false` |
+| `bool` | [gives_way](#var-gives-way) | `false` |
 | `ChronoManager` | [chrono_manager](#var-chrono-manager) |  |
 
 ## Methods
@@ -39,6 +40,8 @@ Enhanced TaskSchedule with comprehensive signal-based task management. Clean sig
 | `void` | [setup_schedule](#method-setup-schedule)( `system_hub: GameHost.SystemHub, entity_ref: Entity` ) |
 | `bool` | [is_task_open](#method-is-task-open)() |
 | `void` | [hold](#method-hold)() |
+| `bool` | [is_looking](#method-is-looking)() |
+| `void` | [stop_giving_way](#method-stop-giving-way)() |
 | `void` | [go_on](#method-go-on)() |
 | `void` | [on_activated](#method-on-activated)() |
 | `void` | [on_deactivated](#method-on-deactivated)() |
@@ -78,6 +81,10 @@ Emitted when a task is interrupted
 
 Emitted when the entire schedule completes
 
+### way_is_free() {#signal-way-is-free}
+
+The task that may not be interrupted is over: what waited for it can take over (see gives_way)
+
 ### schedule_aborted( reason: String ) {#signal-schedule-aborted}
 
 Emitted when the schedule is aborted
@@ -105,7 +112,7 @@ The options of failure handling: skip to next, retry task, restart schedule, abo
 
 ### String schedule_name = "Default Schedule" {#prop-schedule-name}
 
-Display name for this schedule (used for identification and debugging)
+The name of the schedule. Reactions switch to a schedule by its name
 
 ### Array[BehaviorTask] task_sequence = [] {#prop-task-sequence}
 
@@ -113,11 +120,11 @@ The sequence of tasks to execute in order
 
 ### bool loop_sequence = true {#prop-loop-sequence}
 
-Whether to loop through tasks when reaching the end
+On: after the last task it begins again with the first. Off: it is done after the last one
 
 ### float cooldown_time = 0.0 {#prop-cooldown-time}
 
-Minimum time between schedule activations (seconds)
+How long after it was chosen the schedule cannot be chosen again (seconds). 0 = no wait
 
 *Execution Conditions*
 
@@ -127,17 +134,17 @@ Conditions that must be met for this schedule to be selectable
 
 ### bool require_all_conditions = true {#prop-require-all-conditions}
 
-Whether ALL conditions must be met (true) or ANY condition (false)
+On: all conditions of the schedule must be met before it can be chosen. Off: one of them is enough
 
 *Behavior Settings*
 
 ### FailureHandling failure_handling = FailureHandling.SKIP_TO_NEXT {#prop-failure-handling}
 
-How to handle task failures in this schedule
+What happens when a task fails (no way there, the target is gone): go on with the next task, try the same one again, begin again with the first, or stop the schedule
 
 ### bool randomize_order = false {#prop-randomize-order}
 
-Whether to randomize task order within the sequence
+On: the tasks run in a new random order each round
 
 ## Variable descriptions
 
@@ -161,6 +168,10 @@ Currently executing task
 
 True while the behaviour of the entity waits (a fight): the task is held, and one that should start waits for the end
 
+### bool gives_way = false {#var-gives-way}
+
+Something waits for the end of the task that runs, which may not be interrupted (ModularBehaviorScript): no other task starts after it
+
 ### ChronoManager chrono_manager {#var-chrono-manager}
 
 ChronoManager ref
@@ -178,6 +189,14 @@ The task runs or is held
 ### void hold() {#method-hold}
 
 The schedule waits: its task is held and no other one starts until go_on
+
+### bool is_looking() {#method-is-looking}
+
+No task is possible now, and it looks again after a while
+
+### void stop_giving_way() {#method-stop-giving-way}
+
+Nothing waits for the end of its task any more: it goes on by itself
 
 ### void go_on() {#method-go-on}
 

@@ -32,6 +32,7 @@ CharacterCreationUI - Prefab-Driven Character Creation Controller Populates UI c
 | `CharacterCreation3DScene` | [preview_3d_scene](#prop-preview-3d-scene) |  |
 | `AudioStreamPlayer` | [audio_player](#prop-audio-player) |  |
 | `CharacterCreationInfoBox` | [info_box](#prop-info-box) |  |
+| `Array[Control]` | [side_panels](#prop-side-panels) | `[]` |
 
 ## Variables
 
@@ -71,6 +72,10 @@ Emitted when voice preview is requested
 ### character_confirmed( character_definition: CharacterDefinition ) {#signal-character-confirmed}
 
 Emitted when character creation is confirmed (for TransitionManager)
+
+## Constants
+
+- `float` **SIDE_PANELS_WIDTH** = `0.75` - The part of the width of the window the panels at the sides may take together: the figure stands between them
 
 ## Property descriptions
 
@@ -167,6 +172,10 @@ AudioStreamPlayer for voice preview
 ### CharacterCreationInfoBox info_box {#prop-info-box}
 
 Info box for displaying template and class descriptions
+
+### Array[Control] side_panels = [] {#prop-side-panels}
+
+The panel at the left (the templates and the choices) and the one at the right (the texts): drawn smaller when the window is too small for them
 
 ## Variable descriptions
 

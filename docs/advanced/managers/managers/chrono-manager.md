@@ -10,10 +10,7 @@ Centralized timer pool and game time management system. Provides reusable timers
 
 TIMER POOL SYSTEM: Pre-allocates a pool of Timer nodes that can be requested, used, and returned. Eliminates runtime instantiation costs and prevents timer node proliferation.
 
-- get_timer(name, duration, one_shot, clock) - Request timer from pool (clock: TimeScale.Clock.GAME follows the time scale, the default; PLAY and REAL ignore it
-
-while time is slowed or stopped, and a PLAY timer waits while the game is paused)
-
+- get_timer(name, duration, one_shot, clock) - Request timer from pool (clock: TimeScale.Clock.GAME follows the time scale, the default; PLAY and REAL ignore it while time is slowed or stopped, and a PLAY timer waits while the game is paused)
 - return_timer(timer) - Return timer to pool when done
 - Automatic signal disconnection on return
 - Pool size warning when running low

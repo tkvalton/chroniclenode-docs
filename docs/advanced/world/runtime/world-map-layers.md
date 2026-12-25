@@ -8,15 +8,9 @@ The layers of the world map: which zones have a map of their own and how the map
 
 ## Description
 
-- **Has its own map** (ZoneDefinition.map_rule): Own map / On parent's map, or Auto: a zone with no parent (or whose parent is the default zone) and an interior have one; a sub-zone is shown on the map
-
-of its parent. The default zone of the world never has one (its map is the world's).
-
+- **Has its own map** (ZoneDefinition.map_rule): Own map / On parent's map, or Auto: a zone with no parent (or whose parent is the default zone) and an interior have one; a sub-zone is shown on the map of its parent. The default zone of the world never has one (its map is the world's).
 - **Interior**: a zone with zone volumes of its own and no cell of it (or of its sub-zones) painted on the terrain.
-- **Floors**: an interior with a map whose parent is an interior with a map is a FLOOR of it. The floors of an interior are one layer (the interior, the HEAD) with a floor drop-down, ordered by height
-
-(the highest first).
-
+- **Floors**: an interior with a map whose parent is an interior with a map is a FLOOR of it. The floors of an interior are one layer (the interior, the HEAD) with a floor drop-down, ordered by height (the highest first).
 - Every map is a window on the same coordinates (the world's x and z in metres), so the zone a click finds and the marker of the party need no conversion.
 
 No nodes: made from the world, its zone map and its zone volumes, so the rules can be checked without a renderer. See docs: World &gt; World map.

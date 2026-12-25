@@ -86,7 +86,7 @@ Lock-on targeting system
 
 ### bool allow_lock_on_switch = true {#prop-allow-lock-on-switch}
 
-Switch targets while locked on
+While locked on, a click on someone else moves the target there, lock and all (off: the target stays until the lock ends or it dies)
 
 ### float target_lock_rotation_speed = 10.0 {#prop-target-lock-rotation-speed}
 

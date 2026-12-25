@@ -29,6 +29,7 @@ Key features:
 |---|---|
 | `void` | [initialize_ui](#method-initialize-ui)( `p_system_hub: GameHost.SystemHub` ) |
 | `void` | [connect_signals](#method-connect-signals)() |
+| `bool` | [go_back](#method-go-back)() |
 
 ## Signals
 
@@ -59,4 +60,8 @@ Initialize the in-game menu and connect signals
 ### void connect_signals() {#method-connect-signals}
 
 Connect all necessary signals for button interactions
+
+### bool go_back() {#method-go-back}
+
+Esc: one step back inside the menu, from the settings or from the question before leaving a fight. False: the list of the menu shows, so Esc closes the menu
 

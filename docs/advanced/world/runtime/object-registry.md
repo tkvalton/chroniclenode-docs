@@ -30,6 +30,7 @@ ObjectRegistry - manages all NPCs, Interactables, Trigger areas, and special Enc
 | `int` | [next_controller_index](#var-next-controller-index) | `0` |
 | `Dictionary` | [lod_stats](#var-lod-stats) | `{ ... }` |
 | `bool` | [behaviors_initialized](#var-behaviors-initialized) | `false` |
+| `bool` | [is_restoring](#var-is-restoring) | `false` |
 | `Entity` | [current_entity](#var-current-entity) | `null` |
 | `Interaction` | [current_interaction](#var-current-interaction) | `null` |
 | `Dictionary` | [active_interactions](#var-active-interactions) | `{}` |
@@ -199,6 +200,10 @@ Performance monitoring - tracks count per LOD level
 ### bool behaviors_initialized = false {#var-behaviors-initialized}
 
 *No description yet.*
+
+### bool is_restoring = false {#var-is-restoring}
+
+A world whose objects get a saved state is being made: the behaviour of its NPCs starts when that state is there (WorldContainer sets it, settle_local_events ends it)
 
 ### Entity current_entity = null {#var-current-entity}
 

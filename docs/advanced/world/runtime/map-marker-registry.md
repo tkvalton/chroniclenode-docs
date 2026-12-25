@@ -9,13 +9,8 @@ The map marker list: every marker of the world that is loaded (MapMarkerInfo), w
 ## Description
 
 - It is `world_container.map_markers` (and `MapMarkerRegistry.current` while it is in the tree). It starts the sources when a world is loaded and stops them (and empties the list) when it is unloaded.
-- A marker that follows a node takes the node's position `live_interval` times a second (0.1 s, real time) and moves in the grid of cells the mini map asks (`markers_in_rect`); its zone, interior and
-
-floor are worked out again round-robin, `zone_budget` markers each update, for those that moved more than `zone_move_threshold` metres.
-
-- The zone of a place is the zone volumes holding it (highest priority, then the smallest), else the zone painted on the terrain, else the default zone (the rule of ZoneTracker.resolve_at, with the
-
-volumes and the terrain kept from the world load); the interior and floor come from the layers of the world (WorldMapLayers, made from the zone volumes and the zones painted on the terrain).
+- A marker that follows a node takes the node's position `live_interval` times a second (0.1 s, real time) and moves in the grid of cells the mini map asks (`markers_in_rect`); its zone, interior and floor are worked out again round-robin, `zone_budget` markers each update, for those that moved more than `zone_move_threshold` metres.
+- The zone of a place is the zone volumes holding it (highest priority, then the smallest), else the zone painted on the terrain, else the default zone (the rule of ZoneTracker.resolve_at, with the volumes and the terrain kept from the world load); the interior and floor come from the layers of the world (WorldMapLayers, made from the zone volumes and the zones painted on the terrain).
 
 See docs: World &gt; World map &gt; Markers.
 

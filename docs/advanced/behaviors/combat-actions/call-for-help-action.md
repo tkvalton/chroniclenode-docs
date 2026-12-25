@@ -4,7 +4,7 @@
 
 **Inherits:** [CombatAction](/advanced/behaviors/combat-actions/combat-action) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-A combat action: the NPC shouts and calls the allies in range into the fight. `search_scope` says where the allies are looked for (anyone in range, only the encounter of the NPC, or the encounter first), `call_range` how far the shout reaches, and `help_shout_effect_id` is an optional effect applied when it calls.
+A combat action: the NPC shouts and calls the allies in range into the fight. `search_scope` says where the allies are looked for (anyone in range, only the encounter of the NPC, or the encounter first), `call_range` how far the shout reaches, and `help_shout_effect_id` is an optional effect the caller puts on each ally that answers.
 
 ## Properties
 
@@ -36,5 +36,5 @@ Range to search for allies
 
 ### int help_shout_effect_id = 0 {#prop-help-shout-effect-id}
 
-Optional effect to apply when calling for help
+An effect the caller puts on each ally that answers the call (0 = none)
 

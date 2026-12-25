@@ -11,6 +11,7 @@ Picks the tracks of a SoundAlbum one at a time, in the order the album says. It 
 | | | |
 |---|---|---|
 | `bool` | [night](#var-night) | `false` |
+| `bool` | [once](#var-once) | `false` |
 
 ## Methods
 
@@ -25,6 +26,10 @@ Picks the tracks of a SoundAlbum one at a time, in the order the album says. It 
 ### bool night = false {#var-night}
 
 Is it night? The tracks that play by day or by night only are left out of the round when they do not fit (the AudioManager changes it when the sun goes down; the track that plays goes on to its end)
+
+### bool once = false {#var-once}
+
+Every track plays once and the album is over, also an album that loops
 
 ## Method descriptions
 

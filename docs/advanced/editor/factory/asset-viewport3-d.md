@@ -25,11 +25,18 @@ A 3D preview of a scene you can turn around: the scene is shown in a world of it
 | `VBoxContainer` | [overlay_top](#var-overlay-top) | `null` |
 | `VBoxContainer` | [overlay_bottom](#var-overlay-bottom) | `null` |
 | `Node` | [content](#var-content) | `null` |
+| `Node3D` | [mover](#var-mover) | `null` |
+| `bool` | [travelling](#var-travelling) | `false` |
+| `TravelWay` | [travel_way](#var-travel-way) | `TravelWay.FORWARD` |
+| `float` | [travel_speed](#var-travel-speed) | `6.0` |
+| `float` | [travel_time_scale](#var-travel-time-scale) | `1.0` |
+| `Vector3` | [travel_heading](#var-travel-heading) | `Vector3.FORWARD` |
+| `bool` | [turn_by_travel](#var-turn-by-travel) | `false` |
 | `Vector3` | [target](#var-target) | `Vector3(0.0, 1.0, 0.0)` |
 | `float` | [distance](#var-distance) | `5.0` |
 | `float` | [yaw](#var-yaw) | `DEFAULT_YAW` |
 | `float` | [pitch](#var-pitch) | `0.35` |
-| `HBoxContainer` | [figure_row](#var-figure-row) | `null` |
+| `HFlowContainer` | [figure_row](#var-figure-row) | `null` |
 | `OptionButton` | [skeleton_option](#var-skeleton-option) | `null` |
 | `OptionButton` | [animation_set_option](#var-animation-set-option) | `null` |
 | `LineEdit` | [animation_search](#var-animation-search) | `null` |
@@ -76,6 +83,9 @@ A 3D preview of a scene you can turn around: the scene is shown in a world of it
 | `bool` | [is_attached](#method-is-attached)() |
 | `String` | [selected_animation_set](#method-selected-animation-set)() |
 | `Node3D` | [get_figure_point](#method-get-figure-point)( `key: String` ) |
+| `Vector3` | [figure_front](#method-figure-front)() |
+| `void` | [start_travel](#method-start-travel)() |
+| `void` | [stop_travel](#method-stop-travel)() |
 | `AxisGizmo3D` | [add_gizmo](#method-add-gizmo)() |
 | `void` | [remove_gizmo](#method-remove-gizmo)( `gizmo: AxisGizmo3D` ) |
 | `void` | [lock_figure](#method-lock-figure)( `skeleton_name: String` ) |
@@ -94,9 +104,29 @@ The view was emptied
 
 The figure changed (a skeleton was put in, or the stand-in): `skeleton` is the GeneralSkeleton, null for the stand-in
 
+### travelled( delta: float ) {#signal-travelled}
+
+The figure moved this frame
+
+### travel_restarted() {#signal-travel-restarted}
+
+The figure was put back in the middle: what it left behind is somewhere else now
+
 ### hand_twin_changed( twin: Node ) {#signal-hand-twin-changed}
 
 The copy on the left hand was made (the VFX tab plays it, tints it and fades it with the scene)
+
+## Enumerations
+
+### enum TravelWay {#enum-travelway}
+
+The ways the figure can move: ahead, and to its back and sides while it keeps facing ahead (that is where Turn: Travel and Turn: Facing differ), or round in a circle
+
+- **FORWARD** = `0`
+- **BACKWARD** = `1`
+- **LEFT** = `2`
+- **RIGHT** = `3`
+- **CIRCLE** = `4`
 
 ## Constants
 
@@ -107,6 +137,8 @@ The copy on the left hand was made (the VFX tab plays it, tints it and fades it 
 - `String` **STAND_IN** = `"None"` - The first entry of the Skeleton list: the plain 1.8 m figure (2026-11-14, the user: no skeleton and no animation set at first, None in both lists; a set that does not suit the skeleton floods the output with track warnings)
 - `String` **NO_SET** = `"None"`
 - `String` **SETTINGS_SECTION** = `"asset_viewport_figure"` - Where the choices of the figure are kept (per project, per person: the editor's project metadata)
+- `float` **TRAVEL_CIRCLE_RADIUS** = `6.0`
+- `float` **TRAVEL_FARTHEST** = `4000.0` - So far from the middle the numbers get too coarse for small particles: the figure is put back in the middle (travel_restarted)
 - `float` **DEFAULT_YAW** = `0.6 + PI` - The first angle: the camera is in front of a character (a character of Godot faces -Z, so the camera is on the -Z side), a little to its right
 - `float` **DEFAULT_PITCH** = `0.35`
 
@@ -154,6 +186,34 @@ THE OVERLAY (2026-11-19, the user: too much space on smaller screens: the toolba
 
 The scene in the view (null when there is none)
 
+### Node3D mover = null {#var-mover}
+
+THE MOVE (2026-12-24): everything that is shown (the scene, the figure, what is on it) stands under this node, which can travel over the ground (start_travel); the camera, the sun and the ground go with it. It does not turn back at the end of a stretch, so particles left behind stay where they are, as in the game
+
+### bool travelling = false {#var-travelling}
+
+*No description yet.*
+
+### TravelWay travel_way = TravelWay.FORWARD {#var-travel-way}
+
+*No description yet.*
+
+### float travel_speed = 6.0 {#var-travel-speed}
+
+Metres in a second, and how fast time goes (the speed slider of the VFX preview)
+
+### float travel_time_scale = 1.0 {#var-travel-time-scale}
+
+*No description yet.*
+
+### Vector3 travel_heading = Vector3.FORWARD {#var-travel-heading}
+
+The way it goes now (level)
+
+### bool turn_by_travel = false {#var-turn-by-travel}
+
+What is shown is turned the way it goes whatever the Turn list says (a selection with Orientation: Travel)
+
 ### Vector3 target = Vector3(0.0, 1.0, 0.0) {#var-target}
 
 Where the camera looks, how far it is, and the angles it is turned to (radians; the pitch is up positive)
@@ -170,7 +230,7 @@ Where the camera looks, how far it is, and the angles it is turned to (radians; 
 
 *No description yet.*
 
-### HBoxContainer figure_row = null {#var-figure-row}
+### HFlowContainer figure_row = null {#var-figure-row}
 
 THE FIGURE (2026-11-14, the user: a real skeleton playing an animation in place of the 1.8 m stand-in, and what is shown can be put on it) The row under the buttons (shown while Figure is on)
 
@@ -339,6 +399,18 @@ The animation set chosen ("" for None)
 ### Node3D get_figure_point( key: String ) {#method-get-figure-point}
 
 The node of the figure an attach key names (null: none, or the stand-in)
+
+### Vector3 figure_front() {#method-figure-front}
+
+The way the figure faces, level (without a skeleton: ahead, -Z)
+
+### void start_travel() {#method-start-travel}
+
+Lets everything that is shown travel over the ground, the camera beside it
+
+### void stop_travel() {#method-stop-travel}
+
+Puts it back in the middle, standing
 
 ### AxisGizmo3D add_gizmo() {#method-add-gizmo}
 

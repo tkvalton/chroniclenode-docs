@@ -122,7 +122,7 @@ Which panel key opens this panel: 1 to 20 (the input action `panel_keybind_N`). 
 
 ### float screen_space = 1.0 {#prop-screen-space}
 
-How much of the screen this window takes, from 0 to 1: 1 = all of it, 0.5 = half. **Windows that fit together stay open together**: opening a window closes the windows opened last, newest first, until the open ones add up to 1 or less (a character sheet 0.5 and an inventory 0.5 are open together; a spell book 1 closes both). 0 = the window ignores the rule: it never closes another window, nothing closes it to make room, and it does not count as a window being open (a map). The default 1 is the old behaviour: opening it closes every other window
+How much of the screen this window takes, from 0 to 1: 1 = all of it, 0.5 = half. **Windows that fit together stay open together**: opening a window closes the windows opened last, newest first, until the open ones add up to 1 or less (a character sheet 0.5 and an inventory 0.5 are open together; a spell book 1 closes both). 0 = the window ignores the rule: it never closes another window, nothing closes it to make room, and it does not count as a window being open (a map). The default 1 is the old behaviour: opening it closes every other window. Windows that are open together stand beside each other: they move apart where they would overlap. In the shipped interface the character, the loot window, the socket window and the combat report have 0.5
 
 ### Texture2D menu_icon {#prop-menu-icon}
 

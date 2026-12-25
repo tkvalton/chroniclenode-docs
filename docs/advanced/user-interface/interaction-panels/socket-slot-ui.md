@@ -44,7 +44,7 @@ Emitted when the gem was taken out of the socket into the bag of the player.
 
 ### socket_item_refused( socket_index: int, reason: String ) {#signal-socket-item-refused}
 
-Emitted when the gem could not be taken out (no room in the bag): it stays in the socket. The reason is a text to show.
+Emitted when the gem could not be taken out (no room in the bag): it stays in the socket. The request has told the player the reason.
 
 ### socket_item_added( socket_index: int, added_item: ItemInstance ) {#signal-socket-item-added}
 

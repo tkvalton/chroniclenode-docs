@@ -40,7 +40,7 @@ Which ally to pick (the nearest, the weakest ...).
 
 ### float health_threshold_percent = -1.0 {#prop-health-threshold-percent}
 
--1 = ignore health threshold
+Only an ally whose health is below this, in percent. -1 = any health
 
 ### int required_effect_id = 0  # 0 = no effect requirement {#prop-required-effect-id}
 

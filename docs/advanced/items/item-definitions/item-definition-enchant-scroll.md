@@ -12,12 +12,9 @@ Enchantment scrolls that can permanently or temporarily enhance equipment items 
 |---|---|---|
 | `int` | [enchant_effect_id](#prop-enchant-effect-id) |  |
 | `float` | [enchant_duration](#prop-enchant-duration) | `-1.0` |
-| `bool` | [override_effect_duration](#prop-override-effect-duration) | `true` |
 | `Array[int]` | [allowed_equipment_types](#prop-allowed-equipment-types) | `[]` |
 | `bool` | [allows_weapons](#prop-allows-weapons) | `false` |
 | `bool` | [allows_any_equipment](#prop-allows-any-equipment) | `false` |
-| `String` | [enchant_category](#prop-enchant-category) | `"general"` |
-| `bool` | [conflicts_with_category](#prop-conflicts-with-category) | `false` |
 | `bool` | [consume_on_use](#prop-consume-on-use) | `true` |
 
 ## Methods
@@ -47,10 +44,6 @@ The effect applied when this enchantment scroll is used on equipment
 
 Duration override for all effects (-1 = permanent, &gt;0 = temporary in seconds)
 
-### bool override_effect_duration = true {#prop-override-effect-duration}
-
-Whether to override individual effect durations (scroll is king)
-
 *Target Restrictions*
 
 ### Array[int] allowed_equipment_types = [] {#prop-allowed-equipment-types}
@@ -64,16 +57,6 @@ Whether this enchantment can be applied to weapons specifically
 ### bool allows_any_equipment = false {#prop-allows-any-equipment}
 
 Whether this enchantment can be applied to any equipment if no specific types are set
-
-*Enchantment Categories*
-
-### String enchant_category = "general" {#prop-enchant-category}
-
-Category of enchantment for organization and conflict resolution
-
-### bool conflicts_with_category = false {#prop-conflicts-with-category}
-
-Whether this enchantment conflicts with others in the same category
 
 *Consumption*
 

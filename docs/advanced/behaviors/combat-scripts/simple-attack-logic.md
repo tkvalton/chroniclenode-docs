@@ -50,15 +50,15 @@ The system automatically:
 
 ### float min_first_delay = 2.0 {#prop-min-first-delay}
 
-Minimum delay before first ability (seconds)
+The unit waits at least this long in a fight before it uses its first ability, in seconds
 
 ### float max_first_delay = 5.0 {#prop-max-first-delay}
 
-Maximum delay before first ability (seconds)
+And at most this long: the wait is a random time between the two
 
 ### float rest_after_action = 3 {#prop-rest-after-action}
 
-Rest period after successful action execution (seconds)
+Seconds between one ability and the next. The basic attack goes on meanwhile
 
 ## Variable descriptions
 

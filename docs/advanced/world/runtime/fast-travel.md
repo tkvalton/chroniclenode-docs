@@ -8,21 +8,10 @@ Fast travel (World map M5): free travel to the places the player knows and a tra
 
 ## Description
 
-- **Travel points** (TravelPoint nodes): the points of the world that runs are its nodes; the points of the other worlds are what their scenes wrote into WorldData.travel_points. What the
-
-player knows of a point is MapDiscovery's (its Marker Id, like a placed marker; with map discovery off every point is known).
-
-- **Free travel**: to any known point that takes free travel (and, as an option, to a discovered zone of this world), from anywhere or only from a travel point; a cost in a currency (flat or by
-
-the kilometre), a wait before the next free trip, the point's conditions.
-
-- **The network**: routes between points (WorldData.travel_routes, the Worlds editor &gt; Travel), one way or both, each with a cost, a travel time, the way it becomes known (always, with both
-
-points, or by an event: unlocked routes are kept by MapDiscovery as "route:&lt;id&gt;") and an optional ride along a path. The party travels only from a point it stands at, over one route or several (TravelNetwork picks the fastest, the cheapest or the one with the fewest stops).
-
-- **Both**: not in combat, from indoors or mounted (options; mounted: the party gets off), not while dead or travelling. A trip in this world fades the screen (real time), moves the party there
-
-(WorldContainer.position_party_at_spawn), sets the camera behind the leader again and moves the game clock on by its travel time (an option); a trip to another world goes through the world change (TransitionManager). The route of the map (MapNavigation) is worked out again, a destination the player followed is let go, and "Travelled to &lt;name&gt;" goes to the chat.
+- **Travel points** (TravelPoint nodes): the points of the world that runs are its nodes; the points of the other worlds are what their scenes wrote into WorldData.travel_points. What the player knows of a point is MapDiscovery's (its Marker Id, like a placed marker; with map discovery off every point is known).
+- **Free travel**: to any known point that takes free travel (and, as an option, to a discovered zone of this world), from anywhere or only from a travel point; a cost in a currency (flat or by the kilometre), a wait before the next free trip, the point's conditions.
+- **The network**: routes between points (WorldData.travel_routes, the Worlds editor &gt; Travel), one way or both, each with a cost, a travel time, the way it becomes known (always, with both points, or by an event: unlocked routes are kept by MapDiscovery as "route:&lt;id&gt;") and an optional ride along a path. The party travels only from a point it stands at, over one route or several (TravelNetwork picks the fastest, the cheapest or the one with the fewest stops).
+- **Both**: not in combat, from indoors or mounted (options; mounted: the party gets off), not while dead or travelling. A trip in this world fades the screen (real time), moves the party there (WorldContainer.position_party_at_spawn), sets the camera behind the leader again and moves the game clock on by its travel time (an option); a trip to another world goes through the world change (TransitionManager). The route of the map (MapNavigation) is worked out again, a destination the player followed is let go, and "Travelled to &lt;name&gt;" goes to the chat.
 
 A destination is a Dictionary: &#123;"mode": Mode, "kind": &amp;"point" or &amp;"zone", "world", "id" (the point id), "zone", "label", "position", "facing", "costs": &#123;currency id: amount&#125;, "minutes", "legs" (network), "key"&#125;. See docs: World &gt; World map &gt; Fast travel.
 

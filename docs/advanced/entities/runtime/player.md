@@ -247,7 +247,7 @@ The party manager this player belongs to (rewards reach the crafting manager thr
 
 ### Array[Reward] pending_rewards = [] {#var-pending-rewards}
 
-Rewards that could not be given yet (no room for an item): they wait here, are saved, and are given as soon as the bag has room
+Rewards that could not be given yet (no room for an item, a profession whose learning requirements are not met): they wait here, are saved, and are given as soon as the bag has room or the requirements are met
 
 ### ProficiencyTracker proficiencies {#var-proficiencies}
 
@@ -425,7 +425,7 @@ Can the player not change this slot? (the project says the bar is fixed, the pla
 
 ### void validate_action_bar_integrity() {#method-validate-action-bar-integrity}
 
-Validate all action bar slots and clean up invalid references
+Validate all action bar slots: what is gone leaves its slot, a slot whose item stacks or is used up waits for the next one, and takes it when it is there
 
 ### void update_action_bar_slot( slot_index: int, slot_data: ActionBarSlotData, by_system: bool = false ) {#method-update-action-bar-slot}
 

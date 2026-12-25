@@ -48,6 +48,11 @@ export const groups = [
         "name": "Story",
         "base": "RefCounted",
         "file": "data_classes/events/story.gd"
+      },
+      {
+        "name": "SwitchCase",
+        "base": "Resource",
+        "file": "data_classes/events/switch_case.gd"
       }
     ]
   },

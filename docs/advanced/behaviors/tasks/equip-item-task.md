@@ -51,21 +51,21 @@ The options of equip type: equip, unequip.
 
 ### int item_id = 0 {#prop-item-id}
 
-The item ID to equip/unequip
+The item to put on or take off
 
 ### EquipType equip_option = EquipType.EQUIP {#prop-equip-option}
 
-What action to perform with the item
+Put the item on, or take it off
 
 *Behavior*
 
 ### bool fail_if_item_not_found = true {#prop-fail-if-item-not-found}
 
-Whether to fail if the item is not found in inventory (for equip) or not equipped (for unequip)
+On: the task fails when the item is not in the bag (to put on) or not worn (to take off). Off: it counts as done
 
 ### bool fail_on_action_error = true {#prop-fail-on-action-error}
 
-Whether to fail if the action cannot be completed
+On: the task fails when the item cannot be put on or taken off. Off: it counts as done
 
 ## Variable descriptions
 

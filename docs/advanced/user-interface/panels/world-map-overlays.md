@@ -10,10 +10,7 @@ What the overlays of the world map show (World map M6, parts P6 and P7), kept by
 
 - **Night shade:** the picture darker and bluer at night, faded in over the hour round the sunrise and the sunset of the Sun config in use (a sun with no day night cycle: no night).
 - **Weather:** the icon of the weather of each zone beside its name (WeatherConfig.map_icon_id; a weather with no icon, a clear sky or a table that has not picked yet: none).
-- **Faction territory:** each zone held by a faction (ZoneDefinition.map_faction_id, or the faction of the zone it is a part of, or what a Map Overlay event action set since: MapOverlays) is shaded in the colour of its relation to the player
-
-(the Accessibility colours of the settings) with a pattern of its own (friendly: dots, neutral: level lines, hostile: a grid), so it reads without the colour; or in the faction's own colour. The patterns are level and upright on purpose: the stripes of an objective lean one way and the hatch of an undiscovered zone the other.
-
+- **Faction territory:** each zone held by a faction (ZoneDefinition.map_faction_id, or the faction of the zone it is a part of, or what a Map Overlay event action set since: MapOverlays) is shaded in the colour of its relation to the player (the Accessibility colours of the settings) with a pattern of its own (friendly: dots, neutral: level lines, hostile: a grid), so it reads without the colour; or in the faction's own colour. The patterns are level and upright on purpose: the stripes of an objective lean one way and the hatch of an undiscovered zone the other.
 - **Level ranges:** "Lv 10-15" under the name of a zone (ZoneDefinition.level_min, level_max), in the colour of how hard it is for the player; not shown while NPC Level Scaling is on.
 
 The table for the shader is 256 x 1 like the zone colours: the pixel of a zone number holds the colour of its territory (rgb) and its pattern (alpha: Pattern / 8).

@@ -67,6 +67,7 @@ USAGE:
 | `bool` | [is_party_quest](#method-is-party-quest)( `quest: Quest` ) |
 | `bool` | [activate_quest_line](#method-activate-quest-line)( `quest_line_id: int, by: Player = null` ) |
 | `bool` | [activate_quest](#method-activate-quest)( `quest_id: int, forced: bool = false, by: Player = null` ) |
+| `void` | [resume_quest_lines](#method-resume-quest-lines)() |
 | `int` | [get_person_id](#method-get-person-id)( `player: Entity = null` ) |
 | `int` | [get_local_person_id](#method-get-local-person-id)() |
 | `bool` | [track_quest](#method-track-quest)( `quest_id: int, for_player: Player = null` ) |
@@ -106,6 +107,10 @@ USAGE:
 | `void` | [cleanup_event_triggers](#method-cleanup-event-triggers)() |
 
 ## Signals
+
+### event_state_changed( event: Event, new_state: int ) {#signal-event-state-changed}
+
+An event of the world changed its state (Event.EventState): it started, was completed or failed
 
 ### variable_changed( key: String, old_value: Variant, new_value: Variant ) {#signal-variable-changed}
 
@@ -282,6 +287,10 @@ Activates a quest line by ID, returns true if successful Note: Quest requirement
 ### bool activate_quest( quest_id: int, forced: bool = false, by: Player = null ) {#method-activate-quest}
 
 Activates an individual quest by ID, returns true if successful Checks player requirements before activation Automatically activates parent quest line if quest belongs to one `forced` is for the events (the Start quest action): the event decides, so the requirements, the limit of quests, a cooldown and a quest that was done or failed do not stop it `by`: the player who takes it (the quest is for them: they pay its hand-in cost and get its rewards; null = the lead player of the party). It is their story's quest (get_story_for: the party's, unless they have a story of their own)
+
+### void resume_quest_lines() {#method-resume-quest-lines}
+
+After a load, once everybody is back: an update of the game may have put a quest in the step a line stands in, or taken one out. One that was never taken is started as when the step begins, and a line with nothing left to wait for goes on
 
 ### int get_person_id( player: Entity = null ) {#method-get-person-id}
 

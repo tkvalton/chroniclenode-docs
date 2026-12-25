@@ -16,6 +16,7 @@ Runtime instance of an item that references an ItemDefinition for configuration 
 | `CombatManager` | [combat_manager](#var-combat-manager) |  |
 | `int` | [stack_size](#var-stack-size) |  |
 | `Dictionary` | [runtime_data](#var-runtime-data) | `{}` |
+| `bool` | [was_held](#var-was-held) | `false` |
 | `Array[EffectInstance]` | [active_equipment_effects](#var-active-equipment-effects) | `[]` |
 | `GearGifts` | [gifts](#var-gifts) | `GearGifts.new()` |
 | `bool` | [is_equipped](#var-is-equipped) | `false` |
@@ -43,6 +44,7 @@ Runtime instance of an item that references an ItemDefinition for configuration 
 | `bool` | [are_all_sockets_filled](#method-are-all-sockets-filled)() |
 | `bool` | [socket_item_at_index](#method-socket-item-at-index)( `index: int, item: ItemInstance` ) |
 | `ItemInstance` | [unsocket_item_at_index](#method-unsocket-item-at-index)( `index: int` ) |
+| `ItemInstance` | [make_piece](#method-make-piece)( `amount: int` ) |
 | `String` | [unsocket_item_to_bag](#method-unsocket-item-to-bag)( `index: int, taker: Entity` ) |
 | `int` | [find_available_socket_for_item](#method-find-available-socket-for-item)( `item: ItemInstance` ) |
 | `bool` | [auto_socket_item](#method-auto-socket-item)( `item: ItemInstance` ) |
@@ -184,6 +186,10 @@ Current stack size for this item instance
 
 Runtime data storage for item-specific information
 
+### bool was_held = false {#var-was-held}
+
+The party has held this item before: when it comes into a bag of the party again (picked up after a drop, taken off, out of a chest) it is not a new item
+
 ### Array[EffectInstance] active_equipment_effects = [] {#var-active-equipment-effects}
 
 Active effect instances from this equipment (only for ItemDefinitionEquipment)
@@ -273,6 +279,10 @@ Socket an item into a specific socket
 ### ItemInstance unsocket_item_at_index( index: int ) {#method-unsocket-item-at-index}
 
 Remove item from a specific socket
+
+### ItemInstance make_piece( amount: int ) {#method-make-piece}
+
+A new stack of `amount` of this item, for a part of the stack that goes elsewhere (the caller takes the amount off this one). It is as new, or as old, as the stack it is from
 
 ### String unsocket_item_to_bag( index: int, taker: Entity ) {#method-unsocket-item-to-bag}
 

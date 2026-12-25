@@ -16,43 +16,31 @@ Example: Combo: [Slash, Delay(0.5s), Sweep, Delay(0.8s), Smash]
 |---|---|---|
 | `float` | [delay_duration](#prop-delay-duration) | `0.5` |
 
-## Variables
-
-| | | |
-|---|---|---|
-| `Timer` | [delay_timer](#var-delay-timer) |  |
-
 ## Methods
 
 | | |
 |---|---|
-| `bool` | [is_delay_complete](#method-is-delay-complete)() |
-| `void` | [reset](#method-reset)() |
-| `void` | [cleanup](#method-cleanup)() |
+| `bool` | [holds_combo](#method-holds-combo)( `_entity: Entity, delta: float` ) |
+| `bool` | [is_only_a_pause](#method-is-only-a-pause)() |
+| `bool` | [takes_time](#method-takes-time)() |
 
 ## Property descriptions
 
 ### float delay_duration = 0.5 {#prop-delay-duration}
 
-Duration to wait (seconds)
-
-## Variable descriptions
-
-### Timer delay_timer {#var-delay-timer}
-
-Internal timer
+Seconds the combo waits before its next step
 
 ## Method descriptions
 
-### bool is_delay_complete() {#method-is-delay-complete}
+### bool holds_combo( _entity: Entity, delta: float ) {#method-holds-combo}
 
-Check if delay is complete
+An action that takes time (a Delay, a Wait, a walk): true while the combo or the list waits for it. Asked every tick after it was done. A walk is over when the entity has arrived, was stopped or found no way, when something else sent it elsewhere, and after LONGEST_WALK *(from [CombatAction](/advanced/behaviors/combat-actions/combat-action))*
 
-### void reset() {#method-reset}
+### bool is_only_a_pause() {#method-is-only-a-pause}
 
-Reset for next use
+Only a pause (a Delay, a Wait): a list that chooses one action by priority leaves it out, there is nothing after it that could wait *(from [CombatAction](/advanced/behaviors/combat-actions/combat-action))*
 
-### void cleanup() {#method-cleanup}
+### bool takes_time() {#method-takes-time}
 
-Cleanup
+True after an action was done that is not over yet (a Delay, a Wait, a walk, a Combo with steps left): the runner asks holds_combo every tick *(from [CombatAction](/advanced/behaviors/combat-actions/combat-action))*
 

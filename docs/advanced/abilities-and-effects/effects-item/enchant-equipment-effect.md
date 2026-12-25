@@ -13,7 +13,6 @@ Applies an enchant effect to equipment in a specific slot Similar to ItemDefinit
 | `int` | [enchant_effect_id](#prop-enchant-effect-id) |  |
 | `int` | [equipment_slot_id](#prop-equipment-slot-id) |  |
 | `float` | [enchant_duration](#prop-enchant-duration) | `-1.0` |
-| `bool` | [override_effect_duration](#prop-override-effect-duration) | `true` |
 | `bool` | [enchant_all_slots](#prop-enchant-all-slots) | `false` |
 
 ## Methods
@@ -37,10 +36,6 @@ Which equipment slot to enchant
 ### float enchant_duration = -1.0 {#prop-enchant-duration}
 
 Duration override for enchantment (-1 = permanent, &gt;0 = temporary in seconds)
-
-### bool override_effect_duration = true {#prop-override-effect-duration}
-
-Whether to override the effect's own duration
 
 ### bool enchant_all_slots = false {#prop-enchant-all-slots}
 

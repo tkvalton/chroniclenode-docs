@@ -18,6 +18,7 @@ Consolidated EntityStateComponent that manages all entity state systems. Uses cl
 | `ModularCombatScript` | [combat_script](#var-combat-script) |  |
 | `MovementStateComponent` | [movement_state_component](#var-movement-state-component) |  |
 | `NavigationController` | [navigation_controller](#var-navigation-controller) |  |
+| `Leash` | [leash](#var-leash) |  |
 | `int` | [event_behavior_script_id](#var-event-behavior-script-id) | `0` |
 | `int` | [event_combat_script_id](#var-event-combat-script-id) | `0` |
 | `Area3D` | [pull_range_area](#var-pull-range-area) |  |
@@ -41,6 +42,7 @@ Consolidated EntityStateComponent that manages all entity state systems. Uses cl
 | `float` | [get_behavior_update_interval](#method-get-behavior-update-interval)() |
 | `bool` | [are_detection_areas_enabled](#method-are-detection-areas-enabled)() |
 | `void` | [process_physics](#method-process-physics)( `delta: float` ) |
+| `void` | [process_frozen](#method-process-frozen)( `delta: float` ) |
 | `void` | [pause_behavior](#method-pause-behavior)() |
 | `void` | [resume_behavior](#method-resume-behavior)() |
 | `bool` | [activate_schedule_by_name](#method-activate-schedule-by-name)( `schedule_name: String` ) |
@@ -71,6 +73,7 @@ Consolidated EntityStateComponent that manages all entity state systems. Uses cl
 | `void` | [command_stop](#method-command-stop)() |
 | `void` | [set_approach_distance](#method-set-approach-distance)( `distance: float` ) |
 | `void` | [handle_player_command_input](#method-handle-player-command-input)() |
+| `void` | [watch_who_is_near](#method-watch-who-is-near)() |
 | `Array[Player]` | [get_players_detected](#method-get-players-detected)() |
 | `Dictionary` | [to_save_data](#method-to-save-data)() |
 | `void` | [replace_behavior_script](#method-replace-behavior-script)( `script: ModularBehaviorScript, system_hub: GameHost.SystemHub, start: bool = true` ) |
@@ -150,6 +153,10 @@ Movement state component (kept separate as it's more complex)
 
 Navigation controller (kept separate as it's more complex)
 
+### Leash leash {#var-leash}
+
+How far an NPC follows from where it joined its fight, and its way back (null: a member of the party or a pet, which has none)
+
 ### int event_behavior_script_id = 0 {#var-event-behavior-script-id}
 
 The behaviour script and the combat script an event gave the entity (their database ids, 0 = its own ones). A save keeps them, and the entity keeps them when it is switched off and on again (finding S14 of the save audit)
@@ -223,6 +230,10 @@ Check if detection areas are currently enabled
 ### void process_physics( delta: float ) {#method-process-physics}
 
 Called every physics frame to update all systems
+
+### void process_frozen( delta: float ) {#method-process-frozen}
+
+Called instead of process_physics while there is no solid ground under the entity (Entity.ground_locked)
 
 ### void pause_behavior() {#method-pause-behavior}
 
@@ -343,6 +354,10 @@ Set approach distance
 ### void handle_player_command_input() {#method-handle-player-command-input}
 
 Handle player command input
+
+### void watch_who_is_near() {#method-watch-who-is-near}
+
+It is out of a fight with enemies still around it (one that never moves, one that came home from a chase): they come into the area no more, so it looks at them until the fight can start
 
 ### Array[Player] get_players_detected() {#method-get-players-detected}
 

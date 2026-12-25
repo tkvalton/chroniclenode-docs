@@ -25,6 +25,7 @@ Makes what a line of a spawn table says: an NPC or a group of them, an interacta
 ## Constants
 
 - `float` **GROUP_RADIUS** = `1.5` - How far (metres) from the place the members of a group stand.
+- `float` **GROUP_APART** = `0.85` - How far apart the middles of two members of a group are at least: two bodies of the usual radius of 0.4 m, and a little
 - `float` **SPOT_RADIUS** = `0.3` - How much room a thing that is spawned needs (metres, measured a metre above the ground)
 - `float` **SPOT_LIFT** = `0.05` - How far above the ground a spot is (metres): the feet of a character start just over it
 - `int` **SPOT_TRIES** = `12` - How often something that picks a random spot looks for another one when the first is in a wall or has no ground
@@ -45,7 +46,7 @@ Where the member i of a group of count stands: the place itself for one, a ring 
 
 ### Vector3 group_spot( system_hub: GameHost.SystemHub, place: Vector3, index: int, count: int ) {#method-group-spot}
 
-Where that member really stands: the ring, on the ground there. One that would be in a wall, or on the other side of it, stands closer in, or else at the place itself
+Where that member really stands: the ring, on the ground there. One that would be in a wall, or on the other side of it, stands somewhere else round the place: closer in, between the others or further out, never in one of the members before it. The place itself when there is no room anywhere
 
 ### Vector3 spot_near( system_hub: GameHost.SystemHub, place: Vector3, offset: Callable, same_side: bool = true ) {#method-spot-near}
 

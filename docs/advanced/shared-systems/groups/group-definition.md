@@ -8,10 +8,7 @@ A group is a tag that effects, abilities and items can be in (several at once). 
 
 ## Description
 
-- **Exclusive effects**: only `max_active` effects of the group can be active at the same time within the group's scope. A paladin's Seals
-
-(one per paladin), Blessings (one per paladin on each target), Well Fed (one per target), Battle and Guardian Elixir (one each). An effect in several groups needs a free slot in each of them, so a Flask that is in both elixir groups replaces either elixir.
-
+- **Exclusive effects**: only `max_active` effects of the group can be active at the same time within the group's scope. A paladin's Seals (one per paladin), Blessings (one per paladin on each target), Well Fed (one per target), Battle and Guardian Elixir (one each). An effect in several groups needs a free slot in each of them, so a Flask that is in both elixir groups replaces either elixir.
 - **Shared cooldown**: using any ability or consumable of the group puts all the others of the group on cooldown (potions, trinkets).
 - **Matching**: items and abilities can name a group instead of one id (any arrow, any reagent), and an effect that ends after N uses counts the abilities of a group.
 - **Enchant slots**: with the scope *per item* the group is a slot on one item (permanent enchant, temporary coating).

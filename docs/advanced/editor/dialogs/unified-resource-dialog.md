@@ -20,10 +20,10 @@ Uses property name mapping to determine which UI control to create Automatically
 | `bool` | [is_editing](#var-is-editing) | `false` |
 | `Dictionary` | [param_values](#var-param-values) | `{}  # Property name -> current value` |
 | `String` | [current_type_key](#var-current-type-key) | `""` |
-| `String` | [current_class_name](#var-current-class-name) | `""` |
 | `Dictionary` | [current_type_info](#var-current-type-info) | `{}  # Store current type info for single-type mode` |
 | `DialogManager` | [dialog_manager](#var-dialog-manager) |  |
-| `String` | [resource_category](#var-resource-category) | `""  # "reward" or "requirement"` |
+| `String` | [resource_category](#var-resource-category) | `""  # one of TYPE_PATHS` |
+| `ScrollContainer` | [scroll](#var-scroll) |  |
 | `Array[Dictionary]` | [scanned_types](#var-scanned-types) | `[]` |
 
 ## Methods
@@ -31,9 +31,10 @@ Uses property name mapping to determine which UI control to create Automatically
 | | |
 |---|---|
 | `void` | [setup_managers](#method-setup-managers)( `p_dialog_manager: DialogManager` ) |
-| `void` | [setup](#method-setup)( `category: String` ) |
+| `void` | [setup](#method-setup)( `category: String, without: Array[Script] = []` ) |
 | `void` | [setup_single_type](#method-setup-single-type)( `resource_script: Script, display_name: String = ""` ) |
 | `void` | [edit_resource](#method-edit-resource)( `resource: Resource, is_single_type: bool = false` ) |
+| `void` | [explain](#method-explain)( `row: Node, comment: String` ) *static* |
 
 ## Signals
 
@@ -44,6 +45,8 @@ Uses property name mapping to determine which UI control to create Automatically
 - `Dictionary` **TYPE_PATHS** = `{`
 - `Dictionary` **PROJECT_PATHS** = `{` - Where a project keeps its own types of a category (the addon folder is overwritten by updates, these never are). Missing folders are fine
 - `Dictionary` **PROPERTY_SELECTORS** = `{`
+- `Dictionary` **EDITED_ELSEWHERE** = `{` - Settings that are not edited in this window, with the place where they are: the window says so
+- `float` **SCREEN_PART** = `0.8` - The window does not get higher than this part of the screen
 
 ## Variable descriptions
 
@@ -71,10 +74,6 @@ Uses property name mapping to determine which UI control to create Automatically
 
 *No description yet.*
 
-### String current_class_name = "" {#var-current-class-name}
-
-*No description yet.*
-
 ### Dictionary current_type_info =   # Store current type info for single-type mode {#var-current-type-info}
 
 *No description yet.*
@@ -83,9 +82,13 @@ Uses property name mapping to determine which UI control to create Automatically
 
 *No description yet.*
 
-### String resource_category = ""  # "reward" or "requirement" {#var-resource-category}
+### String resource_category = ""  # one of TYPE_PATHS {#var-resource-category}
 
 *No description yet.*
+
+### ScrollContainer scroll {#var-scroll}
+
+The fields are in it: a long list scrolls, the window stays on the screen
 
 ### Array[Dictionary] scanned_types = [] {#var-scanned-types}
 
@@ -97,9 +100,9 @@ Uses property name mapping to determine which UI control to create Automatically
 
 *No description yet.*
 
-### void setup( category: String ) {#method-setup}
+### void setup( category: String, without: Array[Script] = [] ) {#method-setup}
 
-Setup for creating a new resource of a specific category (reward/requirement)
+Setup for creating a new resource of a specific category (reward/requirement) `without`: types that are not on offer
 
 ### void setup_single_type( resource_script: Script, display_name: String = "" ) {#method-setup-single-type}
 
@@ -108,4 +111,8 @@ Setup for creating a new resource of a specific single type (e.g., CombatReactio
 ### void edit_resource( resource: Resource, is_single_type: bool = false ) {#method-edit-resource}
 
 Setup for editing an existing resource
+
+### void explain( row: Node, comment: String ) {#method-explain}
+
+Gives a row the comment of its setting as its tooltip: the label, and each control that says nothing itself
 

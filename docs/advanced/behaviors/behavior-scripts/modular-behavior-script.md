@@ -11,11 +11,11 @@ ModularBehaviorScript coordinates behavior schedules and reactions for entities.
 | | | |
 |---|---|---|
 | `bool` | [enabled](#prop-enabled) | `true` |
+| `float` | [evaluation_interval](#prop-evaluation-interval) | `2.0` |
 | `Array[TaskSchedule]` | [schedules](#prop-schedules) | `[]` |
 | `Array[BehaviorReaction]` | [schedule_reactions](#prop-schedule-reactions) | `[]` |
 | `FallbackBehaviorType` | [fallback_behavior](#prop-fallback-behavior) | `FallbackBehaviorType.WANDER` |
 | `float` | [wander_radius](#prop-wander-radius) | `5.0` |
-| `bool` | [return_to_spawn](#prop-return-to-spawn) | `true` |
 
 ## Variables
 
@@ -26,7 +26,6 @@ ModularBehaviorScript coordinates behavior schedules and reactions for entities.
 | `TaskSchedule` | [fallback_schedule](#var-fallback-schedule) | `null` |
 | `TaskSchedule` | [previous_schedule](#var-previous-schedule) | `null` |
 | `float` | [last_evaluation_time](#var-last-evaluation-time) | `0.0` |
-| `float` | [evaluation_interval](#var-evaluation-interval) | `2.0` |
 
 ## Methods
 
@@ -36,6 +35,7 @@ ModularBehaviorScript coordinates behavior schedules and reactions for entities.
 | `bool` | [is_held_by_reaction](#method-is-held-by-reaction)() |
 | `void` | [reevaluate_now](#method-reevaluate-now)() |
 | `bool` | [set_active_schedule](#method-set-active-schedule)( `new_schedule: TaskSchedule` ) |
+| `bool` | [run_task_once](#method-run-task-once)( `task: BehaviorTask, title: String, system_hub: GameHost.SystemHub` ) |
 | `bool` | [set_active_schedule_by_index](#method-set-active-schedule-by-index)( `index: int` ) |
 | `bool` | [activate_schedule_by_name](#method-activate-schedule-by-name)( `schedule_name: String` ) |
 | `TaskSchedule` | [get_current_schedule](#method-get-current-schedule)() |
@@ -53,6 +53,7 @@ ModularBehaviorScript coordinates behavior schedules and reactions for entities.
 | `void` | [set_id](#method-set-id)( `new_id: int` ) |
 | `Dictionary` | [to_save_data](#method-to-save-data)() |
 | `void` | [from_save_data](#method-from-save-data)( `save_data: Dictionary` ) |
+| `void` | [start_after_restore](#method-start-after-restore)() |
 | `void` | [cleanup](#method-cleanup)() |
 
 ## Signals
@@ -84,6 +85,10 @@ The options of fallback behavior type: wander, move to spawn, idle at current, f
 - **IDLE_AT_CURRENT** = `2` - Single task: idle with animations
 - **FOLLOW_NEAREST_ALLY** = `3` - For pets without orders
 
+## Constants
+
+- `StringName` **ONCE** = `&"runs_once"` - Marks the schedule that is made for the task of a reaction
+
 ## Property descriptions
 
 *Script Settings*
@@ -91,6 +96,10 @@ The options of fallback behavior type: wander, move to spawn, idle at current, f
 ### bool enabled = true {#prop-enabled}
 
 Whether this script is currently enabled
+
+### float evaluation_interval = 2.0 {#prop-evaluation-interval}
+
+How often the NPC looks whether another schedule fits better, in seconds. Shorter = it notices sooner, and costs more
 
 ### Array[TaskSchedule] schedules = [] {#prop-schedules}
 
@@ -109,10 +118,6 @@ What to do when no schedule is valid or available
 ### float wander_radius = 5.0 {#prop-wander-radius}
 
 Radius for wander fallback behavior
-
-### bool return_to_spawn = true {#prop-return-to-spawn}
-
-Whether to return to spawn point for fallback
 
 ## Variable descriptions
 
@@ -136,10 +141,6 @@ Previous schedule (for reaction returns)
 
 Last time we evaluated schedule conditions
 
-### float evaluation_interval = 2.0 {#var-evaluation-interval}
-
-Evaluation interval to prevent excessive checking
-
 ## Method descriptions
 
 ### void setup( system_hub: GameHost.SystemHub, entity_ref: Entity ) {#method-setup}
@@ -157,6 +158,10 @@ Picks the schedule that fits now, without waiting for the next periodic check
 ### bool set_active_schedule( new_schedule: TaskSchedule ) {#method-set-active-schedule}
 
 Set the active schedule with signal emission
+
+### bool run_task_once( task: BehaviorTask, title: String, system_hub: GameHost.SystemHub ) {#method-run-task-once}
+
+Runs a task once, for a reaction: the schedule waits meanwhile and goes on where it was. Like another schedule, it waits for the end of a task that may not be interrupted, and of a fight. False while the same task still runs, or when it is not possible now (its conditions, its cooldown)
 
 ### bool set_active_schedule_by_index( index: int ) {#method-set-active-schedule-by-index}
 
@@ -225,6 +230,10 @@ Save runtime state for persistence
 ### void from_save_data( save_data: Dictionary ) {#method-from-save-data}
 
 Restore runtime state from saved data
+
+### void start_after_restore() {#method-start-after-restore}
+
+The saved state of the world is back: a script that has none starts now (ObjectRegistry.settle_local_events)
 
 ### void cleanup() {#method-cleanup}
 

@@ -27,6 +27,7 @@ UseStrategyDefinition contains all logic for ability usage strategies. Subclasse
 | `void` | [complete_early](#method-complete-early)( `strategy_instance: UseStrategyInstance, user: Entity, target: Variant` ) |
 | `Variant` | [get_property_value](#method-get-property-value)( `strategy_instance: UseStrategyInstance, property_name: String` ) |
 | `bool` | [try_interrupt](#method-try-interrupt)( `strategy_instance: UseStrategyInstance` ) |
+| `bool` | [target_is_gone](#method-target-is-gone)( `target: Variant` ) *static* |
 | `void` | [force_cancel](#method-force-cancel)( `strategy_instance: UseStrategyInstance, user: Entity, target: Variant, reason: String` ) |
 | `void` | [complete_timing_pattern](#method-complete-timing-pattern)( `strategy_instance: UseStrategyInstance, user: Entity, target: Variant` ) |
 | `void` | [cancel_timing_pattern](#method-cancel-timing-pattern)( `strategy_instance: UseStrategyInstance, user: Entity, target: Variant, message: String` ) |
@@ -38,8 +39,8 @@ UseStrategyDefinition contains all logic for ability usage strategies. Subclasse
 | `void` | [handle_initial_presentation](#method-handle-initial-presentation)( `strategy_instance: UseStrategyInstance, user: Entity, target: Variant` ) |
 | `void` | [face_target](#method-face-target)( `user: Entity, target: Variant` ) |
 | `Array[VFX]` | [show_vfx](#method-show-vfx)( `vfx_manager: VFXManager, user: Entity, target: Variant` ) |
-| `Array[VFX]` | [show_telegraph_vfx](#method-show-telegraph-vfx)( `vfx_manager: VFXManager, user: Entity, target: Variant` ) |
-| `Array[VFX]` | [show_telegraph_vfx_with_timer](#method-show-telegraph-vfx-with-timer)( `vfx_manager: VFXManager, user: Entity, target: Variant, timer: Timer = null` ) |
+| `Array[VFX]` | [show_telegraph_vfx](#method-show-telegraph-vfx)( `vfx_manager: VFXManager, user: Entity, target: Variant, ability: AbilityInstance = null` ) |
+| `Array[VFX]` | [show_telegraph_vfx_with_timer](#method-show-telegraph-vfx-with-timer)( `vfx_manager: VFXManager, user: Entity, target: Variant, timer: Timer = null, ability: AbilityInstance = null` ) |
 | `void` | [play_voice_sfx](#method-play-voice-sfx)( `user: Entity` ) |
 | `void` | [play_cast_sfx](#method-play-cast-sfx)( `user: Entity` ) |
 | `void` | [play_ability_animation](#method-play-ability-animation)( `strategy_instance: UseStrategyInstance, user: Entity` ) |
@@ -103,6 +104,10 @@ Virtual method for property getters with runtime override support - override in 
 
 Try to interrupt the strategy execution - respects interrupt shields and settings
 
+### bool target_is_gone( target: Variant ) {#method-target-is-gone}
+
+Was the target freed while the ability was used (it left the world)? A dead one is still there
+
 ### void force_cancel( strategy_instance: UseStrategyInstance, user: Entity, target: Variant, reason: String ) {#method-force-cancel}
 
 Force cancellation regardless of shields or settings
@@ -147,11 +152,11 @@ Face the entity toward the target appropriately
 
 Create and show VFX using VFXSelection
 
-### Array[VFX] show_telegraph_vfx( vfx_manager: VFXManager, user: Entity, target: Variant ) {#method-show-telegraph-vfx}
+### Array[VFX] show_telegraph_vfx( vfx_manager: VFXManager, user: Entity, target: Variant, ability: AbilityInstance = null ) {#method-show-telegraph-vfx}
 
 Create and show telegraph VFX
 
-### Array[VFX] show_telegraph_vfx_with_timer( vfx_manager: VFXManager, user: Entity, target: Variant, timer: Timer = null ) {#method-show-telegraph-vfx-with-timer}
+### Array[VFX] show_telegraph_vfx_with_timer( vfx_manager: VFXManager, user: Entity, target: Variant, timer: Timer = null, ability: AbilityInstance = null ) {#method-show-telegraph-vfx-with-timer}
 
 Create and show telegraph VFX with timer integration
 

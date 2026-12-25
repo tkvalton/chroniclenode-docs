@@ -49,6 +49,7 @@ An **encounter** while the game runs: a group of NPCs that fights as one. It is 
 | `bool` | [is_defeated](#method-is-defeated)() |
 | `bool` | [can_start_combat](#method-can-start-combat)() |
 | `void` | [set_active_state](#method-set-active-state)( `p_system_hub: GameHost.SystemHub, set_active: bool` ) |
+| `bool` | [stays_out](#method-stays-out)( `entity: Entity` ) |
 | `void` | [respawn_group](#method-respawn-group)() |
 | `bool` | [is_entity_allowed_to_attack](#method-is-entity-allowed-to-attack)( `entity: Entity` ) |
 | `void` | [on_behavior_changed](#method-on-behavior-changed)() |
@@ -223,6 +224,10 @@ Check if encounter can start combat
 ### void set_active_state( p_system_hub: GameHost.SystemHub, set_active: bool ) {#method-set-active-state}
 
 Sets the active state of the encounter and all its entities
+
+### bool stays_out( entity: Entity ) {#method-stays-out}
+
+A member farther from the centre of the group than the auto-join radius (0 = no limit) is not pulled into the fight by the others
 
 ### void respawn_group() {#method-respawn-group}
 

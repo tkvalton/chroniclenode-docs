@@ -22,6 +22,8 @@ QuestLine tree builder with quest steps and on start/complete actions
 
 ### switch_to_quest_editor( quest_id: int ) {#signal-switch-to-quest-editor}
 
+### quest_copied( quest: DatabaseResource ) {#signal-quest-copied}
+
 ## Variable descriptions
 
 ### TreeItem quest_steps_item {#var-quest-steps-item}

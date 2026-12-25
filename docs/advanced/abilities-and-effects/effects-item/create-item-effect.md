@@ -4,7 +4,7 @@
 
 **Inherits:** [Effect](/advanced/abilities-and-effects/effects-base/effect) < [DatabaseResource](/advanced/data-and-database/database-classes/database-resource) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-Creates items and adds them to target entity's inventory or drops them in the world
+Creates items and puts them in the inventory of its target: all of them, or none when there is no room for all
 
 ## Properties
 
@@ -58,7 +58,7 @@ What the effect does to its target when it is applied.
 
 ### void create_item( effect_instance: EffectInstance ) {#method-create-item}
 
-Makes the item and puts it in the bag of the target, or drops it in the world.
+Makes the item and puts it in the bag of the target.
 
 ### void stacks_changed( effect_instance: EffectInstance, old_stack_count: int, new_stack_count: int ) {#method-stacks-changed}
 

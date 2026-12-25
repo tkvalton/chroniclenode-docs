@@ -16,6 +16,7 @@ EntityRigComponent manages visual representation and effects for entities. Exten
 
 | | |
 |---|---|
+| `void` | [set_weapons_hidden](#method-set-weapons-hidden)( `reason: StringName, hidden: bool` ) |
 | `void` | [initialize_rig](#method-initialize-rig)( `owner_node: Node3D` ) |
 | `void` | [look_at_object](#method-look-at-object)( `object: Node3D, speed: int = Entity.FaceTargetSpeed.INSTANT` ) |
 | `void` | [apply_equipment](#method-apply-equipment)( `equipment: ItemInstance, slot_definition: EquipmentSlotDefinition = null, is_equipping: bool = true` ) |
@@ -49,6 +50,10 @@ EntityRigComponent manages visual representation and effects for entities. Exten
 The skeleton of the model of the entity.
 
 ## Method descriptions
+
+### void set_weapons_hidden( reason: StringName, hidden: bool ) {#method-set-weapons-hidden}
+
+Puts the weapons out of sight for a reason, or lets that reason go: they show again when none is left. A look alone, they stay equipped
 
 ### void initialize_rig( owner_node: Node3D ) {#method-initialize-rig}
 

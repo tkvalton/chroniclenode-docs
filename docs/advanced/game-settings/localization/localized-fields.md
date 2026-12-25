@@ -21,6 +21,7 @@ A type that is not here has no text for the player (events, conversations (their
 | `Array[String]` | [shown_field_ids](#method-shown-field-ids)() *static* |
 | `bool` | [effect_name_is_shown](#method-effect-name-is-shown)( `effect: Effect, config: LocalizationConfig` ) *static* |
 | `void` | [assign_keys](#method-assign-keys)( `resource: DatabaseResource` ) *static* |
+| `void` | [assign_local_event_keys](#method-assign-local-event-keys)( `world_id: int, local_id: int, event: Event` ) *static* |
 | `void` | [assign_action_keys](#method-assign-action-keys)( `prefix: String, actions: Array` ) *static* |
 | `void` | [assign_config_keys](#method-assign-config-keys)( `config: GameplayConfig` ) *static* |
 | `Array[SpeechLine]` | [find_lines](#method-find-lines)( `resource: Resource` ) *static* |
@@ -49,6 +50,10 @@ Is the name of this effect translated? Only an effect that lasts (a buff, a debu
 ### void assign_keys( resource: DatabaseResource ) {#method-assign-keys}
 
 Gives the parts inside a resource their keys (skill nodes, reputation levels ...): `Localization.key_of` needs the prefix of the owner. Called for every resource when the database loads it, and by the generator.
+
+### void assign_local_event_keys( world_id: int, local_id: int, event: Event ) {#method-assign-local-event-keys}
+
+The event of a local event is saved in the scene of its world, not in the database: its key is the world and the number of the local event
 
 ### void assign_action_keys( prefix: String, actions: Array ) {#method-assign-action-keys}
 

@@ -96,7 +96,7 @@ Texts, voice lines and display names are arrays with one entry per language.
 |---|---|
 | [BehaviorTask](/advanced/behaviors/tasks/behavior-task) | Enhanced BehaviorTask base class with comprehensive features and robust integration. |
 | [ConsumeItemTask](/advanced/behaviors/tasks/consume-item-task) | Consume consumable items from the entity's inventory |
-| [CreateItemTask](/advanced/behaviors/tasks/create-item-task) | Emit signals for item creation instead of directly creating items Allows external systems to handle item creation logic (inventory, drops, rewards, etc.) Focuses on single item creation with configurable quantity |
+| [CreateItemTask](/advanced/behaviors/tasks/create-item-task) | The NPC makes an item and puts it in its own bags: a smith who forges a sword, a baker who bakes bread. |
 | [DropItemTask](/advanced/behaviors/tasks/drop-item-task) | The entity puts an item on the ground where it stands: a farmer who leaves a crate, a thief who drops loot. |
 | [EquipItemTask](/advanced/behaviors/tasks/equip-item-task) | Equip or unequip equipment items from the entity's inventory |
 | [FollowEntityTask](/advanced/behaviors/tasks/follow-entity-task) | Follow an entity by unique ID with proper validation and error handling. |
@@ -140,6 +140,7 @@ Texts, voice lines and display names are arrays with one entry per language.
 | [CallForHelpAction](/advanced/behaviors/combat-actions/call-for-help-action) | A combat action: the NPC shouts and calls the allies in range into the fight. |
 | [ClearTargetAction](/advanced/behaviors/combat-actions/clear-target-action) | Clears the current target |
 | [CombatAction](/advanced/behaviors/combat-actions/combat-action) | CombatAction is the base class for all combat actions. |
+| [CombatActionRunner](/advanced/behaviors/combat-actions/combat-action-runner) | Does combat actions to their end, one after the other: the one runner of the attack logics, the combat reactions and the entry and exit actions of a phase. |
 | [ComboAction](/advanced/behaviors/combat-actions/combo-action) | ComboAction executes a sequence of combat actions in order. |
 | [DelayAction](/advanced/behaviors/combat-actions/delay-action) | DelayAction waits for a specified duration before completing. |
 | [FaceTargetAction](/advanced/behaviors/combat-actions/face-target-action) | FaceTargetAction turns the entity to face their target without moving. |
@@ -198,6 +199,7 @@ Texts, voice lines and display names are arrays with one entry per language.
 | [DeadState](/advanced/behaviors/states/dead-state) | DeadState represents when an entity has been defeated. |
 | [DirectionalMovementState](/advanced/behaviors/states/directional-movement-state) | MovementState for when entity is being moved by MoveDirectionalEffect Handles different movement strategies with blending animations |
 | [DisorientedState](/advanced/behaviors/states/disoriented-state) | DisorientedState represents when an entity is disoriented. |
+| [DoorWay](/advanced/behaviors/states/door-way) | The way through a door for everybody who follows a way of the navigation: villagers, enemies, companions, pets. |
 | [EntityStateComponent](/advanced/behaviors/states/entity-state-component) | Consolidated EntityStateComponent that manages all entity state systems. |
 | [FallingState](/advanced/behaviors/states/falling-state) | FallingState represents the state when an entity is in mid-air, typically after walking off an edge. |
 | [FleeState](/advanced/behaviors/states/flee-state) | FleeState represents when an entity is fleeing from another entity. |
@@ -206,6 +208,7 @@ Texts, voice lines and display names are arrays with one entry per language.
 | [IdleTurningState](/advanced/behaviors/states/idle-turning-state) | Turn-in-place animation while the entity turns without moving. |
 | [InactiveState](/advanced/behaviors/states/inactive-state) | InactiveState represents when an entity is not actively engaged in combat. |
 | [IncapacitatedState](/advanced/behaviors/states/incapacitated-state) | IncapacitatedState represents when an entity is completely stunned/incapacitated. |
+| [Leash](/advanced/behaviors/states/leash) | An NPC gives up a chase. |
 | [MovementData](/advanced/behaviors/states/movement-data) | Container for movement information used to select appropriate animations Works with both navigation-driven and input-driven movement |
 | [MovementState](/advanced/behaviors/states/movement-state) | The base of the movement states of an entity (idle, moving, falling, climbing ...). |
 | [MovementStateComponent](/advanced/behaviors/states/movement-state-component) | MovementStateComponent handles the movement state system for entities. |
@@ -213,5 +216,6 @@ Texts, voice lines and display names are arrays with one entry per language.
 | [NavigationController](/advanced/behaviors/states/navigation-controller) | The path-finding and movement of an NPC: a navigation agent that moves the entity to a position, follows a target, or takes direct movement input. |
 | [NeverMoves](/advanced/behaviors/states/never-moves) | A character that never leaves its place (NPCDefinition.never_moves): a turret, a totem, a plant that bites. |
 | [PlayerCommandState](/advanced/behaviors/states/player-command-state) | PlayerCommandState represents when an entity is executing a player command. |
+| [StepClimb](/advanced/behaviors/states/step-climb) | Walking up and down steps. |
 | [TargetSearchState](/advanced/behaviors/states/target-search-state) | TargetSearchState manages the search for valid targets when entity has none. |
 <!-- /classes -->

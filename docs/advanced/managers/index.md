@@ -81,6 +81,7 @@ Not managers, but used the same way from anywhere: the [`Database`](/advanced/da
 <!-- classes:managers/utilities -->
 | Class | What it is |
 |---|---|
+| [AreaShape](/advanced/managers/utilities/area-shape) | What an area really covers. |
 | [AssetThumbnails](/advanced/managers/utilities/asset-thumbnails) | The pictures of the files of an Assets library (meshes, scenes), kept as PNG files in a folder of their own (named by a hash of the path of the file) and in memory. |
 | [Autosaver](/advanced/managers/utilities/autosaver) | When the game saves by itself (decision D6 of the save audit). |
 | [Durability](/advanced/managers/utilities/durability) | The durability of worn equipment: how it is given, how it wears, how it breaks and how it is repaired. |

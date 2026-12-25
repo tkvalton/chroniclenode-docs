@@ -18,6 +18,7 @@ Stock-based vendor inventory that manages item availability and creates instance
 | `Dictionary` | [vendor_currency_reserves](#var-vendor-currency-reserves) | `{}` |
 | `ChronoManager` | [chrono_manager](#var-chrono-manager) |  |
 | `Interaction` | [shop](#var-shop) | `null` |
+| `BuyBackLists` | [buy_back_lists](#var-buy-back-lists) |  |
 
 ## Methods
 
@@ -43,9 +44,11 @@ Stock-based vendor inventory that manages item availability and creates instance
 | `float` | [get_time_until_restock](#method-get-time-until-restock)() |
 | `Dictionary` | [sell_item_to_player](#method-sell-item-to-player)( `item_id: int, quantity: int, player: Entity` ) |
 | `Dictionary` | [buy_item_from_player](#method-buy-item-from-player)( `item_instance: ItemInstance, quantity: int, player: Entity` ) |
+| `Array[BuyBackLists.Entry]` | [get_buy_back](#method-get-buy-back)( `player: Entity` ) |
+| `Dictionary` | [sell_back_to_player](#method-sell-back-to-player)( `entry_number: int, player: Entity` ) |
 | `int` | [get_item_price](#method-get-item-price)( `item_id: int` ) |
 | `String` | [get_item_display_price](#method-get-item-display-price)( `item_id: int` ) |
-| `String` | [get_buyback_price](#method-get-buyback-price)( `item_instance: ItemInstance` ) |
+| `String` | [get_payment_text](#method-get-payment-text)( `item_instance: ItemInstance` ) |
 | `int` | [calculate_sell_price](#method-calculate-sell-price)( `item_instance: ItemInstance` ) |
 | `int` | [get_repair_cost](#method-get-repair-cost)( `item: ItemInstance` ) |
 | `int` | [get_repair_cost_all](#method-get-repair-cost-all)( `player: Entity` ) |
@@ -118,6 +121,10 @@ The combat system manager
 ### Interaction shop = null {#var-shop}
 
 The interaction that runs this shop: only its customer trades here (PlayerRequests). null = a shop with no interaction (a test, a tool)
+
+### BuyBackLists buy_back_lists {#var-buy-back-lists}
+
+What was sold here and can be bought back: the lists of the game, or of this vendor alone with no game (a test, a tool)
 
 ## Method descriptions
 
@@ -201,6 +208,14 @@ Player buys item from vendor: all or nothing (the stock, the price and the room 
 
 Player sells item to vendor (a key item cannot be sold)
 
+### Array[BuyBackLists.Entry] get_buy_back( player: Entity ) {#method-get-buy-back}
+
+What the player sold here and can buy back, the newest first (BuyBackLists)
+
+### Dictionary sell_back_to_player( entry_number: int, player: Entity ) {#method-sell-back-to-player}
+
+The player buys back something they sold here (the number of an entry of get_buy_back): all of it, the very same item, at exactly the price they got. It is no new item: a quest or an event that waits for an item to be received does not count it
+
 ### int get_item_price( item_id: int ) {#method-get-item-price}
 
 Get the selling price for an item (what player pays to vendor)
@@ -209,9 +224,9 @@ Get the selling price for an item (what player pays to vendor)
 
 Get display price for an item with currency formatting
 
-### String get_buyback_price( item_instance: ItemInstance ) {#method-get-buyback-price}
+### String get_payment_text( item_instance: ItemInstance ) {#method-get-payment-text}
 
-Get buy-back price for an item instance (what vendor will pay player)
+What the vendor pays the player for an item, as text
 
 ### int calculate_sell_price( item_instance: ItemInstance ) {#method-calculate-sell-price}
 

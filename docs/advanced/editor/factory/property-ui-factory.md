@@ -23,6 +23,8 @@ Factory for creating UI controls with consistent styling and behavior Uses class
 | `LineEdit` | [create_line_edit](#method-create-line-edit)( `initial_value: String, placeholder: String = "", callback: Callable = Callable()` ) *static* |
 | `TextEdit` | [create_text_edit](#method-create-text-edit)( `initial_text: String = "", callback: Callable = Callable()` ) *static* |
 | `CheckBox` | [create_checkbox](#method-create-checkbox)( `initial_value: bool, callback: Callable = Callable()` ) *static* |
+| `String` | [shown_words](#method-shown-words)( `text: String` ) *static* |
+| `String` | [label_words](#method-label-words)( `text: String` ) *static* |
 | `OptionButton` | [create_option_button](#method-create-option-button)( `options: PackedStringArray, initial_index: int = 0, callback: Callable = Callable()` ) *static* |
 | `Button` | [create_button](#method-create-button)( `text: String, callback: Callable = Callable()` ) *static* |
 | `DatabaseOptionButton` | [create_database_option_button](#method-create-database-option-button)( `database: String, initial_id: int = 0, callback: Callable = Callable(), options: Dictionary = {}` ) *static* |
@@ -57,6 +59,11 @@ Factory for creating UI controls with consistent styling and behavior Uses class
 | `HBoxContainer` | [create_shape_selection_button_field](#method-create-shape-selection-button-field)( `label_text: String, initial_shape: Shape3D, dialog_manager: DialogManager, tooltip: String, callback: Callable, target_container: Control = null, button_text: String = "Configure Shape", context: String = ""` ) *static* |
 | `HBoxContainer` | [create_animation_selection_button_field](#method-create-animation-selection-button-field)( `label_text: String, initial_selection: AnimationSelection, dialog_manager: DialogManager, tooltip: String, callback: Callable, target_container: Control = null, button_text: String = "Select Animation", selection_class: String = "AnimationSelectionAbility"` ) *static* |
 | `HBoxContainer` | [create_unified_resource_button_field](#method-create-unified-resource-button-field)( `label_text: String, category: String, current_resource: Resource, dialog_manager: DialogManager, tooltip: String, callback: Callable, target_container: Control = null` ) *static* |
+| `String` | [name_of_resource](#method-name-of-resource)( `resource: Resource` ) *static* |
+
+## Constants
+
+- `Dictionary[String, String]` **SHORT_FORMS** = `{` - The short forms in names made from code, as a person writes them
 
 ## Variable descriptions
 
@@ -93,6 +100,14 @@ The label of a field that picks by name has no "Id": "Effect Id:" is "Effect:", 
 ### CheckBox create_checkbox( initial_value: bool, callback: Callable = Callable() ) {#method-create-checkbox}
 
 *No description yet.*
+
+### String shown_words( text: String ) {#method-shown-words}
+
+A name made from code, as it is shown: the engine writes NPC as "Npc" and DOF as "Dof"
+
+### String label_words( text: String ) {#method-label-words}
+
+The label in front of a field: the words as they are shown, with a colon (a question keeps its mark)
 
 ### OptionButton create_option_button( options: PackedStringArray, initial_index: int = 0, callback: Callable = Callable() ) {#method-create-option-button}
 
@@ -229,4 +244,8 @@ Creates a DynamicDictionaryEditor for managing dictionary arrays (items/currency
 ### HBoxContainer create_unified_resource_button_field( label_text: String, category: String, current_resource: Resource, dialog_manager: DialogManager, tooltip: String, callback: Callable, target_container: Control = null ) {#method-create-unified-resource-button-field}
 
 *No description yet.*
+
+### String name_of_resource( resource: Resource ) {#method-name-of-resource}
+
+What a sentence of an event says for a sound, an effect or another resource: what is chosen in it, else its name, its file, its class (get_class() says "Resource" for every class of the project)
 

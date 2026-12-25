@@ -36,6 +36,7 @@ A scene of your own can have a Button %DeleteButton and a ConfirmationDialog %Qu
 | | |
 |---|---|
 | `bool` | [refresh_save_block](#method-refresh-save-block)( `again: bool = false` ) |
+| `void` | [open](#method-open)( `can_save: bool` ) |
 | `void` | [add_save_files_to_list](#method-add-save-files-to-list)() |
 | `Array[Dictionary]` | [save_groups](#method-save-groups)( `save_files: Array[String], first_id: String = ""` ) *static* |
 | `Array[String]` | [get_group_titles](#method-get-group-titles)() |
@@ -47,6 +48,7 @@ A scene of your own can have a Button %DeleteButton and a ConfirmationDialog %Qu
 | `void` | [answer_yes](#method-answer-yes)() |
 | `void` | [answer_no](#method-answer-no)() |
 | `bool` | [is_asking](#method-is-asking)() |
+| `void` | [go_back](#method-go-back)() |
 
 ## Signals
 
@@ -96,6 +98,10 @@ The yes/no question of the menu (overwrite, delete): a ConfirmationDialog of the
 
 Greys out Save and says why while the hub refuses a save (GameHost.SystemHub.save_block_reason). Loading is not affected. Returns true when saving is refused. `again` writes the text again for the same reason (the window opens: the language may have changed)
 
+### void open( can_save: bool ) {#method-open}
+
+Shows the window with the saves. `can_save`: opened from the menu of a running game, where it saves and loads; else it only loads. Its title says which
+
 ### void add_save_files_to_list() {#method-add-save-files-to-list}
 
 Populate the save file list with all available saves: grouped by the character they are of (the character played now first), newest first in each group
@@ -139,4 +145,8 @@ The player said no (or closed the question)
 ### bool is_asking() {#method-is-asking}
 
 Is a question open?
+
+### void go_back() {#method-go-back}
+
+Esc: one step back. An open question is answered with no, the line for a name goes, and with neither the window closes
 

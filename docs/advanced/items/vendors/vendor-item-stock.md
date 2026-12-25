@@ -32,7 +32,7 @@ Defines how a vendor stocks a specific item (template for runtime inventory)
 | `CurrencyDefinition` | [get_effective_currency](#method-get-effective-currency)( `vendor_default: CurrencyDefinition` ) |
 | `int` | [get_base_value](#method-get-base-value)() |
 | `float` | [get_value_weight](#method-get-value-weight)( `vendor_default: float` ) |
-| `int` | [calculate_sell_price](#method-calculate-sell-price)( `vendor_definition: VendorDefinition` ) |
+| `int` | [calculate_sell_price](#method-calculate-sell-price)( `vendor_definition: VendorDefinition, standing: float = 1.0` ) |
 
 ## Property descriptions
 
@@ -110,7 +110,7 @@ Get the base value for pricing calculations
 
 Get the value weight for pricing calculations
 
-### int calculate_sell_price( vendor_definition: VendorDefinition ) {#method-calculate-sell-price}
+### int calculate_sell_price( vendor_definition: VendorDefinition, standing: float = 1.0 ) {#method-calculate-sell-price}
 
-Calculate final sell price for this item
+Calculate final sell price for this item. `standing`: what the reputation of the buyer multiplies it by (VendorDefinition.get_price_multiplier)
 

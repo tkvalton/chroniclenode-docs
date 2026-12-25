@@ -35,6 +35,7 @@ Key features:
 | `void` | [gained_effect](#method-gained-effect)( `effect_instance: EffectInstance` ) |
 | `void` | [lost_effect](#method-lost-effect)( `effect_instance: EffectInstance` ) |
 | `void` | [updated_effect](#method-updated-effect)( `effect_instance: EffectInstance` ) |
+| `bool` | [hides_weapons](#method-hides-weapons)() |
 | `bool` | [has_status_type](#method-has-status-type)( `status_type: String` ) |
 | `bool` | [has_any_cc_effects](#method-has-any-cc-effects)() |
 | `bool` | [has_movement_impairing_effects](#method-has-movement-impairing-effects)() |
@@ -112,6 +113,10 @@ Removes an effect from the entity and emits a signal
 ### void updated_effect( effect_instance: EffectInstance ) {#method-updated-effect}
 
 Updates an existing effect and emits a signal (called when stacks change or duration refreshes)
+
+### bool hides_weapons() {#method-hides-weapons}
+
+True while a status effect that says *Hide the weapon* is on the entity
 
 ### bool has_status_type( status_type: String ) {#method-has-status-type}
 

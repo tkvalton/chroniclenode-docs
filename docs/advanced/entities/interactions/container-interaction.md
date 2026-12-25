@@ -221,7 +221,7 @@ The inventory of the container.
 
 ### bool is_empty() {#method-is-empty}
 
-Is the container empty?
+Is the container empty, with no item and no money in it?
 
 ### void force_open() {#method-force-open}
 

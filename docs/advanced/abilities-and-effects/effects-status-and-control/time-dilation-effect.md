@@ -10,10 +10,7 @@ TimeDilationEffect (Time Dilation; named Time Slow until 2026-12-14, renamed bec
 
 - What it changes can be picked: movement, animation, actions, VFX, timers (all by default).
 - It can ease in and out (seconds of game time).
-- Its own duration is world time (it never follows the time it changes, or a stop at 0 would never end: can_follow_local_time) and it is taken off cleanly when
-
-it ends, is dispelled, on death and when a map change removes it.
-
+- Its own duration is world time (it never follows the time it changes, or a stop at 0 would never end: can_follow_local_time) and it is taken off cleanly when it ends, is dispelled, on death and when a map change removes it.
 - Gameplay Config &gt; General &gt; Time &gt; Local time effects off: it changes no one's time (LocalTime.effects_enabled).
 
 ## Properties

@@ -121,6 +121,7 @@ Instances save the stack, charges, cooldowns, enchantments with their remaining 
 <!-- classes:items/runtime -->
 | Class | What it is |
 |---|---|
+| [BuyBackLists](/advanced/items/runtime/buy-back-lists) | What the characters sold to the vendors, to buy it back at exactly the price they got (Gameplay Config &gt; Items &amp; Inventory &gt; Vendor Buy Back Places; the vendor does the trade: VendorInventoryComponent.sell_back_to_player). |
 | [DroppedItem](/advanced/items/runtime/dropped-item) | An item (or a pile of a currency) that lies in the world, where a character can pick it up. |
 | [EquipmentInventoryComponent](/advanced/items/runtime/equipment-inventory-component) | Equipment signals for Entity to connect to Emitted when stat bonuses are applied/removed from equipment |
 | [EquipmentSlotInstance](/advanced/items/runtime/equipment-slot-instance) | Equipment slot for single-item equipment storage |

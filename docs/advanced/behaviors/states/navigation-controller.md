@@ -35,6 +35,7 @@ The path-finding and movement of an NPC: a navigation agent that moves the entit
 | `bool` | [steered_externally](#var-steered-externally) | `false` |
 | `Vector3` | [previous_position](#var-previous-position) | `Vector3.ZERO` |
 | `bool` | [was_on_floor](#var-was-on-floor) | `true` |
+| `StepClimb` | [steps](#var-steps) | `null` |
 | `bool` | [direction_needs_update](#var-direction-needs-update) | `false` |
 | `int` | [navigation_domain](#var-navigation-domain) | `EntityDefinition.NavigationDomain.AMPHIBIOUS` |
 | `Vector3` | [original_target_position](#var-original-target-position) | `Vector3.ZERO` |
@@ -52,6 +53,8 @@ The path-finding and movement of an NPC: a navigation agent that moves the entit
 | | |
 |---|---|
 | `void` | [initialize_navigation_controller](#method-initialize-navigation-controller)( `entity_ref: Entity` ) |
+| `float` | [get_way_step](#method-get-way-step)() |
+| `Vector3` | [get_way_ahead](#method-get-way-ahead)( `distance: float` ) |
 | `void` | [set_direct_input_mode](#method-set-direct-input-mode)( `enabled: bool` ) |
 | `void` | [set_direct_movement_input](#method-set-direct-movement-input)( `input_vector: Vector2, movement_speed: float, entity_forward: Vector3` ) |
 | `void` | [set_vertical_input](#method-set-vertical-input)( `value: float` ) |
@@ -123,10 +126,16 @@ What the controller is doing: stopped, moving to a position, following a target 
 - `float` **BLOCKED_DISTANCE** = `2.0` - A walk that gets no nearer its end for this long, this near it, is over: something stands on the point (a body, an object the mesh does not know)
 - `float` **BLOCKED_SECONDS** = `0.5`
 - `float` **CORNER_LOOKAHEAD** = `2.0` - A walk turns for the next point of its path this far before a corner, when the straight way there stays on the mesh (else the body would catch the corner)
+- `float` **WAYPOINT_DISTANCE** = `0.7` - How near the agent has to come to a point of its path to count it as passed. For a walk it is a bit more than the look ahead: a walker that cut a corner the agent did not see passed was off its way for it, and it asked for a new one a few metres on
 - `float` **PASS_DISTANCE** = `0.3` - This near a point is at it, whatever the way on looks like
 - `float` **CLEAR_WAY_LENGTH** = `4.0` - How far along the straight way is looked at, in what steps, and how far off the mesh a step may be
 - `float` **CLEAR_WAY_STEP** = `0.25`
 - `float` **CLEAR_WAY_SLACK** = `0.15`
+- `float` **FOLLOW_SLACK** = `0.5` - Who it follows has to be this far from where the way leads before a new way is asked for: metres, or this part of the distance to them when that is more
+- `float` **FOLLOW_SLACK_PART** = `0.1`
+- `float` **PIECE_REACH** = `1.0` - One search looks at so many polygons (path_search_max_polygons) and gives the way to the nearest place it saw. Where such a piece ends the walker asks again from there: it has only arrived when the way ends within PIECE_REACH of its goal. Each piece has to bring it nearer than the best one so far, by as much
+- `float` **SEARCH_PAUSE** = `5.0` - A piece that brings it no nearer (a pocket) is followed by a search of all the ground: one in a frame for all of them together, SEARCH_PAUSE seconds between two of the same walker, and MOST_SEARCHES in a row whose way is no shorter than the best so far. The walker waits for its turn. One that loses its whole way (pushed off it, held up by a body) looks for it again: a usual piece would lead it back into the pocket. A goal that such a search found no way to is not looked for again in that time
+- `int` **MOST_SEARCHES** = `3`
 - `float` **SWIM_WAYPOINT_DISTANCE** = `1.5` - How near (metres across) a swimmer has to be to a point of its path before it heads for the next one. The agent counts the distance in 3D, and a swimmer is up at the surface while the path runs over the bed, so it would never get near enough: the swimmer keeps its own count
 - `float` **STALL_WINDOW** = `1.0` - The seconds between two looks at whether a moving entity has got anywhere, and how much of the distance its speed should have given it counts as having got nowhere
 - `float` **STALL_FRACTION** = `0.2`
@@ -242,6 +251,10 @@ Where the entity was on the last step (to see if it is stuck).
 
 True when the entity was on the floor on the last step.
 
+### StepClimb steps = null {#var-steps}
+
+Walking up and down steps
+
 ### bool direction_needs_update = false {#var-direction-needs-update}
 
 True when the direction of the path must be worked out again.
@@ -291,6 +304,14 @@ The timer that fails the path when the entity takes too long.
 ### void initialize_navigation_controller( entity_ref: Entity ) {#method-initialize-navigation-controller}
 
 Sets the controller up for an entity.
+
+### float get_way_step() {#method-get-way-step}
+
+The highest step it may climb now because the way it follows leads over it: 0 when it follows no way (a player's keys, a push)
+
+### Vector3 get_way_ahead( distance: float ) {#method-get-way-ahead}
+
+The place on its way so far ahead of it (metres over the ground; the height is that of the way). The end of the way when that is nearer
 
 ### void set_direct_input_mode( enabled: bool ) {#method-set-direct-input-mode}
 

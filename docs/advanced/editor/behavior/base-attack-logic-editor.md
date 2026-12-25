@@ -26,12 +26,13 @@ Base class for attack logic editors - provides shared functionality
 | `void` | [setup_tree](#method-setup-tree)( `tree: Tree` ) |
 | `void` | [setup_timeline_tree](#method-setup-timeline-tree)( `tree: Tree` ) |
 | `TreeItem` | [create_condition_item](#method-create-condition-item)( `tree: Tree, parent: TreeItem, condition: Condition, action_index: int, condition_index: int, category: String = ""` ) |
-| `TreeItem` | [create_combo_sequence_item](#method-create-combo-sequence-item)( `tree: Tree, parent: TreeItem, sequence_action: CombatAction, combo_index: int, sequence_index: int, category: String = ""` ) |
+| `TreeItem` | [create_combo_sequence_item](#method-create-combo-sequence-item)( `tree: Tree, parent: TreeItem, steps: Array[CombatAction], combo_index: int, sequence_index: int, category: String = ""` ) |
 | `TreeItem` | [create_wait_condition_item](#method-create-wait-condition-item)( `tree: Tree, parent: TreeItem, wait_condition: Condition, action_index: int, category: String = ""` ) |
 | `void` | [add_combo_sequence_items](#method-add-combo-sequence-items)( `tree: Tree, parent: TreeItem, combo_action: ComboAction, action_index: int, category: String = ""` ) |
 | `void` | [add_wait_condition_items](#method-add-wait-condition-items)( `tree: Tree, parent: TreeItem, wait_action: WaitForConditionAction, action_index: int, category: String = ""` ) |
 | `String` | [get_action_display_name](#method-get-action-display-name)( `action: CombatAction` ) |
 | `String` | [get_action_details](#method-get-action-details)( `action: CombatAction` ) |
+| `void` | [show_details_by_priority](#method-show-details-by-priority)( `item: TreeItem, action: CombatAction` ) |
 | `String` | [get_condition_display_name](#method-get-condition-display-name)( `condition: Condition` ) |
 | `String` | [get_condition_details](#method-get-condition-details)( `condition: Condition` ) |
 | `void` | [setup_tree_signals](#method-setup-tree-signals)( `tree: Tree` ) |
@@ -59,6 +60,8 @@ Base class for attack logic editors - provides shared functionality
 - **REMOVE_COMBO_ACTION** = `10`
 - **SET_WAIT_CONDITION** = `11`
 - **REMOVE_WAIT_CONDITION** = `12`
+- **EDIT_TIME** = `13`
+- **ADD_INTO_STEP** = `14`
 
 ## Constants
 
@@ -67,6 +70,7 @@ Base class for attack logic editors - provides shared functionality
 - `const` **META_ACTION_INDEX** = `"action_index"`
 - `const` **META_RESOURCE** = `"resource"`
 - `const` **META_CATEGORY** = `"category"`
+- `const` **META_LIST** = `"list"` - The list that a step of a combo stands in
 
 ## Variable descriptions
 
@@ -108,7 +112,7 @@ Base class for attack logic editors - provides shared functionality
 
 *No description yet.*
 
-### TreeItem create_combo_sequence_item( tree: Tree, parent: TreeItem, sequence_action: CombatAction, combo_index: int, sequence_index: int, category: String = "" ) {#method-create-combo-sequence-item}
+### TreeItem create_combo_sequence_item( tree: Tree, parent: TreeItem, steps: Array[CombatAction], combo_index: int, sequence_index: int, category: String = "" ) {#method-create-combo-sequence-item}
 
 *No description yet.*
 
@@ -131,6 +135,10 @@ Base class for attack logic editors - provides shared functionality
 ### String get_action_details( action: CombatAction ) {#method-get-action-details}
 
 *No description yet.*
+
+### void show_details_by_priority( item: TreeItem, action: CombatAction ) {#method-show-details-by-priority}
+
+The details of a row in a list that chooses one action by priority: a Delay or a Wait does nothing there
 
 ### String get_condition_display_name( condition: Condition ) {#method-get-condition-display-name}
 

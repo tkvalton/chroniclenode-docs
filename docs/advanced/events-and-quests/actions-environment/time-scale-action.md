@@ -10,10 +10,7 @@ Slows or stops the time of the whole game from an event: a cutscene beat, a boss
 
 Commands:
 
-- **Slow**: holds time at the style's scale for *For* seconds (0 = until it is released). By default it holds off gameplay: while it lives, effects (bullet time)
-
-and hit-stops do not count, so a crit does not cut into the cutscene's slow motion.
-
+- **Slow**: holds time at the style's scale for *For* seconds (0 = until it is released). By default it holds off gameplay: while it lives, effects (bullet time) and hit-stops do not count, so a crit does not cut into the cutscene's slow motion.
 - **Pulse**: a short slow motion that ends by itself (the style's hold, or *For* when it is set). It does not hold off gameplay by default.
 - **Release**: ends the request of the key (it eases back over its own ease out).
 - **Release all from events**: ends every request an event made.

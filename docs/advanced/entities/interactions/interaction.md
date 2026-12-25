@@ -32,8 +32,14 @@ Base class for all entity interactions Provides the foundation for different typ
 | `void` | [end_interaction](#method-end-interaction)() |
 | `void` | [end_use](#method-end-use)() |
 | `void` | [watch_use](#method-watch-use)( `user: Entity` ) |
+| `void` | [watch_distance](#method-watch-distance)( `user: Entity` ) |
 | `void` | [unwatch_use](#method-unwatch-use)() |
 | `void` | [accept_thing_state](#method-accept-thing-state)() |
+
+## Constants
+
+- `float` **WALK_AWAY_SLACK** = `1.0` - How far away the user may go before a use ends that watches them (watch_distance), over the reach of the thing or the place where the use began
+- `float` **WALK_AWAY_INTERVAL** = `0.5` - How often it looks, in seconds
 
 ## Variable descriptions
 
@@ -98,6 +104,10 @@ The one using it closed its window (PlayerRequests.end_use): nobody uses it any 
 ### void watch_use( user: Entity ) {#method-watch-use}
 
 A window is open for `user` on this thing: the use ends when the thing dies, is switched off, hidden or leaves the world, and when the user dies or leaves. A thing that was dead already can be used (a corpse or spirit that talks)
+
+### void watch_distance( user: Entity ) {#method-watch-distance}
+
+The use ends when `user` walks away from the thing. (Only their own steps count: a thing that wanders off from someone who stands still ends nothing)
 
 ### void unwatch_use() {#method-unwatch-use}
 

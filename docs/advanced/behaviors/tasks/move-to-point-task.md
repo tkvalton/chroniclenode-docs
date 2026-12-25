@@ -14,20 +14,17 @@ Complete MoveToPointTask with all Phase 1-3 enhancements. Features robust naviga
 | `float` | [min_distance](#prop-min-distance) | `-1.0` |
 | `bool` | [force_walking](#prop-force-walking) | `true` |
 | `float` | [position_threshold](#prop-position-threshold) | `0.1` |
-| `int` | [max_pathfinding_attempts](#prop-max-pathfinding-attempts) | `3` |
 | `float` | [wait_time](#prop-wait-time) | `0.0` |
 | `bool` | [face_direction_on_arrival](#prop-face-direction-on-arrival) | `false` |
 | `Vector3` | [arrival_face_direction](#prop-arrival-face-direction) | `Vector3.ZERO` |
 | `MovementStyle` | [movement_style](#prop-movement-style) | `MovementStyle.NORMAL` |
 | `bool` | [fail_on_path_failure](#prop-fail-on-path-failure) | `false` |
 | `bool` | [try_alternative_positions](#prop-try-alternative-positions) | `true` |
-| `float` | [alternative_search_radius](#prop-alternative-search-radius) | `3.0` |
 
 ## Variables
 
 | | | |
 |---|---|---|
-| `int` | [current_pathfinding_attempt](#var-current-pathfinding-attempt) | `0` |
 | `Timer` | [wait_timer](#var-wait-timer) | `null` |
 | `Vector3` | [original_target_position](#var-original-target-position) | `Vector3.ZERO` |
 | `bool` | [waiting_at_destination](#var-waiting-at-destination) | `false` |
@@ -40,11 +37,14 @@ Complete MoveToPointTask with all Phase 1-3 enhancements. Features robust naviga
 | `void` | [execute_task_complete](#method-execute-task-complete)() |
 | `void` | [execute_task_interrupt](#method-execute-task-interrupt)() |
 | `void` | [execute_task_fail](#method-execute-task-fail)() |
+| `void` | [handle_path_failure](#method-handle-path-failure)() |
 | `void` | [set_target_position](#method-set-target-position)( `new_position: Vector3` ) |
 | `float` | [get_distance_to_target](#method-get-distance-to-target)() |
 | `bool` | [is_movement_complete](#method-is-movement-complete)() |
 | `void` | [set_simplified_mode](#method-set-simplified-mode)( `enable: bool` ) |
 | `void` | [cleanup_timers](#method-cleanup-timers)() |
+| `bool` | [uses_path_recovery](#method-uses-path-recovery)() |
+| `bool` | [has_places](#method-has-places)() |
 
 ## Enumerations
 
@@ -62,63 +62,51 @@ The options of movement style: normal, keep facing, backpedal.
 
 ### Vector3 target_position = Vector3.ZERO {#prop-target-position}
 
-Target position to move to
+Where it walks to. All zeros = no place is set, and the task fails
 
 ### float min_distance = -1.0 {#prop-min-distance}
 
-Minimum distance to maintain from target (-1 = use navigation default)
+How far from the place it stops, in metres. -1 = as near as it can
 
 ### bool force_walking = true {#prop-force-walking}
 
-Whether to walk instead of run
+On: it walks. Off: it runs
 
 ### float position_threshold = 0.1 {#prop-position-threshold}
 
-Position threshold for considering destination reached
-
-### int max_pathfinding_attempts = 3 {#prop-max-pathfinding-attempts}
-
-Maximum attempts to find a path before giving up
+This near to the place, in metres, it is already there and does not set off
 
 *Destination Behavior*
 
 ### float wait_time = 0.0 {#prop-wait-time}
 
-Time to wait at destination before completing (0 = complete immediately)
+Seconds it waits there. 0 = the task is done at once
 
 ### bool face_direction_on_arrival = false {#prop-face-direction-on-arrival}
 
-Whether to face a specific direction after reaching destination
+On: it turns to the direction below when it is there
 
 ### Vector3 arrival_face_direction = Vector3.ZERO {#prop-arrival-face-direction}
 
-Direction to face after arrival (if face_direction_on_arrival is true)
+The way it looks when it is there, as a direction (X, Y, Z)
 
 *Movement Type*
 
 ### MovementStyle movement_style = MovementStyle.NORMAL {#prop-movement-style}
 
-Type of movement to use
+Walk as usual, keep looking the same way, or walk backwards
 
 *Error Handling*
 
 ### bool fail_on_path_failure = false {#prop-fail-on-path-failure}
 
-Whether to fail task if path cannot be found
+On: the task fails when there is no way to the place. Off: it goes on from where it stands
 
 ### bool try_alternative_positions = true {#prop-try-alternative-positions}
 
-Whether to try alternative nearby positions if exact position fails
-
-### float alternative_search_radius = 3.0 {#prop-alternative-search-radius}
-
-Distance to search for alternative positions
+On: when it cannot get there it tries a place nearby (*Path Failure Strategy* Find Nearby). Off: it has no other place to try
 
 ## Variable descriptions
-
-### int current_pathfinding_attempt = 0 {#var-current-pathfinding-attempt}
-
-Current pathfinding attempt
 
 ### Timer wait_timer = null {#var-wait-timer}
 
@@ -150,6 +138,10 @@ Called when something interrupts the task.
 
 Called when the task fails.
 
+### void handle_path_failure() {#method-handle-path-failure}
+
+Without another place to try, Find Nearby has nothing to do
+
 ### void set_target_position( new_position: Vector3 ) {#method-set-target-position}
 
 Sets the point the entity moves to.
@@ -169,4 +161,12 @@ Check if we can modify this task for simplified behavior (LOD system support)
 ### void cleanup_timers() {#method-cleanup-timers}
 
 Frees the timers of the task.
+
+### bool uses_path_recovery() {#method-uses-path-recovery}
+
+It uses the settings for when there is no way
+
+### bool has_places() {#method-has-places}
+
+Its places can be distances from where the NPC is placed
 

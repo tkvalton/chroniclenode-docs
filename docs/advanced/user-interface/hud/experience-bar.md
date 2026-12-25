@@ -4,7 +4,7 @@
 
 **Inherits:** `MarginContainer`
 
-The experience bar of the action bar: a progress bar and a label that follow the experience of its player (`experience_changed`).
+The experience bar of the window of the character: a progress bar and a label that follow the experience of its player (`experience_changed`).
 
 ## Variables
 
@@ -16,6 +16,7 @@ The experience bar of the action bar: a progress bar and a label that follow the
 
 | | |
 |---|---|
+| `void` | [show_player](#method-show-player)( `player: Player` ) |
 | `void` | [setup](#method-setup)() |
 | `void` | [update_xp](#method-update-xp)( `player: Player, experience: int, experience_requirement: int` ) |
 
@@ -26,6 +27,10 @@ The experience bar of the action bar: a progress bar and a label that follow the
 The player whose experience the bar shows.
 
 ## Method descriptions
+
+### void show_player( player: Player ) {#method-show-player}
+
+Shows the experience of a player, and lets go of the one it showed before.
 
 ### void setup() {#method-setup}
 

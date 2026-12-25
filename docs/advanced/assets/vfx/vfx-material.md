@@ -34,6 +34,7 @@ A MATERIAL EFFECT on an entity: a material put on the meshes its selection targe
 | `void` | [extend_duration](#method-extend-duration)( `additional_time: float` ) |
 | `float` | [get_remaining_time](#method-get-remaining-time)() |
 | `bool` | [is_effect_active](#method-is-effect-active)() |
+| `bool` | [stays_on_the_dead](#method-stays-on-the-dead)() |
 | `void` | [cleanup](#method-cleanup)() |
 | `bool` | [conflicts_with](#method-conflicts-with)( `other: VFXMaterial` ) |
 | `Dictionary` | [get_debug_info](#method-get-debug-info)() |
@@ -117,6 +118,10 @@ Get remaining effect time
 ### bool is_effect_active() {#method-is-effect-active}
 
 Check if effect is still active
+
+### bool stays_on_the_dead() {#method-stays-on-the-dead}
+
+Auto Cleanup On Entity Death off: the material stays on the body until what plays it ends it, or the body goes
 
 ### void cleanup() {#method-cleanup}
 

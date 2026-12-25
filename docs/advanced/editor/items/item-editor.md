@@ -25,6 +25,10 @@ Base Item Data Editor for managing basic item properties with sub-editors
 |---|---|
 | `void` | [setup_managers](#method-setup-managers)( `p_resource_manager: ResourceManager, p_dialog_manager: DialogManager` ) |
 
+## Constants
+
+- `Dictionary[String, String]` **ITEM_TYPE_NAMES** = `{` - What a person calls each kind of item, in the order of the list of the window that makes one
+
 ## Variable descriptions
 
 ### ItemDefinition current_item {#var-current-item}

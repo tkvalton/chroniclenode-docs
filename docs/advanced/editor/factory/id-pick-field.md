@@ -22,6 +22,7 @@ The field of a setting that holds the id of a definition or of a thing in a worl
 |---|---|
 | `Variant` | [get_id](#method-get-id)() |
 | `void` | [set_id](#method-set-id)( `id: Variant` ) |
+| `void` | [set_kind](#method-set-kind)( `p_kind: String` ) |
 | `void` | [open_catalog](#method-open-catalog)() |
 
 ## Signals
@@ -63,6 +64,10 @@ The field of a setting that holds the id of a definition or of a thing in a worl
 ### void set_id( id: Variant ) {#method-set-id}
 
 Shows an id (without telling anyone: the holder gave it)
+
+### void set_kind( p_kind: String ) {#method-set-kind}
+
+Another list for the same number (the setting beside it says which)
 
 ### void open_catalog() {#method-open-catalog}
 

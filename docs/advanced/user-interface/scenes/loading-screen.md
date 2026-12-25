@@ -32,6 +32,7 @@ Key features:
 
 | | |
 |---|---|
+| `void` | [show_picture_of](#method-show-picture-of)( `world: WorldData` ) |
 | `void` | [reset_loading_state](#method-reset-loading-state)() |
 | `void` | [set_total_steps](#method-set-total-steps)( `steps: int` ) |
 | `void` | [update_step_progress](#method-update-step-progress)( `progress: float` ) |
@@ -73,6 +74,10 @@ Current progress within the active step
 Progress bar tween
 
 ## Method descriptions
+
+### void show_picture_of( world: WorldData ) {#method-show-picture-of}
+
+Shows the picture of the world that loads (its Loading Screen Texture Override), or the picture of the scene (no world, or one without it)
 
 ### void reset_loading_state() {#method-reset-loading-state}
 

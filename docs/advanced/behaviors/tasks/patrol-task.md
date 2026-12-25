@@ -51,6 +51,7 @@ FIXES APPLIED:
 | `void` | [insert_waypoint](#method-insert-waypoint)( `index: int, position: Vector3` ) |
 | `void` | [remove_waypoint](#method-remove-waypoint)( `index: int` ) |
 | `void` | [clear_waypoints](#method-clear-waypoints)() |
+| `bool` | [has_places](#method-has-places)() |
 
 ## Enumerations
 
@@ -69,19 +70,19 @@ The options of patrol pattern: loop, ping pong, random, once.
 
 ### Array[Vector3] waypoints = [] {#prop-waypoints}
 
-List of world positions to patrol between
+The points of the route, in the order it walks them
 
 ### PatrolPattern patrol_pattern = PatrolPattern.LOOP {#prop-patrol-pattern}
 
-How to move through the waypoints
+How it goes from point to point
 
 ### bool force_walking = true {#prop-force-walking}
 
-Whether to always walk instead of run
+On: it walks. Off: it runs
 
 ### float wait_time_at_waypoint = 2.0 {#prop-wait-time-at-waypoint}
 
-Time to wait at each waypoint before moving to next
+Seconds it stands at each point
 
 ## Variable descriptions
 
@@ -150,4 +151,8 @@ Removes a waypoint from the route.
 ### void clear_waypoints() {#method-clear-waypoints}
 
 Removes every waypoint.
+
+### bool has_places() {#method-has-places}
+
+Its places can be distances from where the NPC is placed
 

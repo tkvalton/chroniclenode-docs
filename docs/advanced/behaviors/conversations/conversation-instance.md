@@ -65,7 +65,7 @@ Runtime instance of a Conversation resource Keeps the underlying resource immuta
 | `void` | [accept_quest_offer](#method-accept-quest-offer)() |
 | `void` | [decline_quest_offer](#method-decline-quest-offer)() |
 | `bool` | [is_talking_with_other](#method-is-talking-with-other)( `player: Entity` ) |
-| `ConversationChat` | [start_conversation](#method-start-conversation)( `player: Entity, npc: NPC = null` ) |
+| `ConversationChat` | [start_conversation](#method-start-conversation)( `player: Entity, speaker: Node3D = null` ) |
 | `void` | [end_conversation](#method-end-conversation)() |
 | `void` | [proceed_to_chat](#method-proceed-to-chat)( `target_chat: ConversationChat, _player: Entity` ) |
 | `Array[Dictionary]` | [get_response_data_for_current_chat](#method-get-response-data-for-current-chat)() |
@@ -324,9 +324,9 @@ Decline the current quest offer and return to normal conversation
 
 Is the conversation running with someone other than this player (the NPC is busy for them: C20 of the multiplayer audit)? A speaker who is gone frees it
 
-### ConversationChat start_conversation( player: Entity, npc: NPC = null ) {#method-start-conversation}
+### ConversationChat start_conversation( player: Entity, speaker: Node3D = null ) {#method-start-conversation}
 
-Start the conversation with a player
+Start the conversation with a player. `speaker` is who or what talks: an NPC, or an object of the world with a conversation (a statue, a magic mirror)
 
 ### void end_conversation() {#method-end-conversation}
 

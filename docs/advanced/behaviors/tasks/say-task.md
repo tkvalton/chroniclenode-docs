@@ -31,7 +31,7 @@ The line: the kind, the text (or an emote of the library), the animation, the so
 
 ### int target_unique_id = 0 {#prop-target-unique-id}
 
-For an emote with a target: the unique id of whom it is done to. 0 = no target
+For an emote that is done to someone: whom. 0 = nobody
 
 *Timing*
 

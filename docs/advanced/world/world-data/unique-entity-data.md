@@ -38,7 +38,6 @@ A placed NPC: what the world keeps about one NPC in one world. It holds the id o
 | `Vector3` | [world_position](#prop-world-position) | `Vector3.ZERO` |
 | `Vector3` | [world_rotation](#prop-world-rotation) | `Vector3.ZERO` |
 | `Vector3` | [facing_direction](#prop-facing-direction) | `Vector3.FORWARD` |
-| `Vector3` | [default_face_direction](#prop-default-face-direction) | `Vector3.ZERO` |
 
 ## Methods
 
@@ -196,10 +195,6 @@ The rotation of the NPC in the world.
 ### Vector3 facing_direction = Vector3.FORWARD {#prop-facing-direction}
 
 The direction the NPC faces now.
-
-### Vector3 default_face_direction = Vector3.ZERO {#prop-default-face-direction}
-
-The direction the NPC faces when it is idle (zero = it does not turn back).
 
 ## Method descriptions
 

@@ -30,10 +30,22 @@ CombatAction is the base class for all combat actions. Actions represent things 
 |---|---|
 | `void` | [set_system_refs](#method-set-system-refs)( `p_system_hub: GameHost.SystemHub` ) |
 | `bool` | [can_execute](#method-can-execute)( `entity: Entity` ) |
+| `bool` | [conditions_met](#method-conditions-met)( `entity: Entity` ) |
+| `bool` | [holds_combo](#method-holds-combo)( `entity: Entity, delta: float` ) |
+| `bool` | [must_wait](#method-must-wait)( `entity: Entity` ) |
+| `bool` | [is_casting](#method-is-casting)( `entity: Entity` ) *static* |
+| `bool` | [is_only_a_pause](#method-is-only-a-pause)() |
+| `bool` | [takes_time](#method-takes-time)() |
+| `void` | [break_off](#method-break-off)() |
+| `bool` | [keeps_place](#method-keeps-place)() |
 | `bool` | [moves_entity](#method-moves-entity)() |
 | `void` | [process](#method-process)( `_delta: float` ) |
 | `bool` | [execute](#method-execute)( `entity: Entity` ) |
 | `void` | [cleanup](#method-cleanup)() |
+
+## Constants
+
+- `float` **LONGEST_WALK** = `20.0` - The longest that a combo or a list waits for a walk (seconds): one that is held, or cannot get there, is over then
 
 ## Property descriptions
 
@@ -51,7 +63,7 @@ Cooldown for this specific action (independent of ability cooldown)
 
 ### bool interrupt_casting = false {#prop-interrupt-casting}
 
-Whether this action should interrupt current casting
+On: the NPC breaks off a cast to do this
 
 ## Variable descriptions
 
@@ -72,6 +84,38 @@ Gives the action and its conditions the hub of the game systems.
 ### bool can_execute( entity: Entity ) {#method-can-execute}
 
 Check if this action can be executed
+
+### bool conditions_met( entity: Entity ) {#method-conditions-met}
+
+Are all conditions of the action met?
+
+### bool holds_combo( entity: Entity, delta: float ) {#method-holds-combo}
+
+An action that takes time (a Delay, a Wait, a walk): true while the combo or the list waits for it. Asked every tick after it was done. A walk is over when the entity has arrived, was stopped or found no way, when something else sent it elsewhere, and after LONGEST_WALK
+
+### bool must_wait( entity: Entity ) {#method-must-wait}
+
+Does a combo have to wait before it does this step? While the NPC casts or channels (not when the step has Interrupt Casting), stands through a step of an ability, or is stunned
+
+### bool is_casting( entity: Entity ) {#method-is-casting}
+
+Is the entity in the middle of an ability: a cast, a channel, or a step that has it stand?
+
+### bool is_only_a_pause() {#method-is-only-a-pause}
+
+Only a pause (a Delay, a Wait): a list that chooses one action by priority leaves it out, there is nothing after it that could wait
+
+### bool takes_time() {#method-takes-time}
+
+True after an action was done that is not over yet (a Delay, a Wait, a walk, a Combo with steps left): the runner asks holds_combo every tick
+
+### void break_off() {#method-break-off}
+
+An action that takes time ends in the middle
+
+### bool keeps_place() {#method-keeps-place}
+
+Has it sent the entity somewhere, and what it went there for is still to come? The chase does not take it away meanwhile (ModularCombatScript.keeps_place)
 
 ### bool moves_entity() {#method-moves-entity}
 

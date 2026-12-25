@@ -22,7 +22,7 @@ Sets reputation to a specific standing level with a faction
 | `bool` | [supports_unapply](#method-supports-unapply)() |
 | `Variant` | [get_shared_key](#method-get-shared-key)( `player: Player` ) |
 | `String` | [get_summary](#method-get-summary)() |
-| `void` | [set_faction_standing_reward](#method-set-faction-standing-reward)( `faction_def: int, standing_name: String` ) |
+| `void` | [set_faction_standing_reward](#method-set-faction-standing-reward)( `faction_def: int, standing: String` ) |
 | `Array[Dictionary]` | [validate](#method-validate)() |
 
 ## Property descriptions
@@ -57,7 +57,7 @@ Reputation is the faction's, not the player's: every player of that faction shar
 
 A short text about the reward and its settings.
 
-### void set_faction_standing_reward( faction_def: int, standing_name: String ) {#method-set-faction-standing-reward}
+### void set_faction_standing_reward( faction_def: int, standing: String ) {#method-set-faction-standing-reward}
 
 Sets the faction and the standing the reward puts the player at.
 

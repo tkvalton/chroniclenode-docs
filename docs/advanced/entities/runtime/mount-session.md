@@ -8,14 +8,8 @@ One rider on one seat. There are three kinds, and the session does all of them:
 
 ## Description
 
-- **A mount that is a model** (the Mount effect): the model of the mount is added to the rider, the rider sits on its seat and keeps moving by itself, faster or swimming or flying
-
-as the mount says. There is no creature to hurt or steer: this is the mount of a game that wants "mounts" as a speed buff with a look.
-
-- **A mount that is an entity** (a Mount interaction, or `start_mount` with a mount): a creature or a vehicle of the world with seats. The rider is carried on its seat. The rider of a
-
-seat that steers (a Driver seat) gives the keys to the drive logic; the others are carried. The mount keeps its health and stats. Its own behavior waits while it is ridden.
-
+- **A mount that is a model** (the Mount effect): the model of the mount is added to the rider, the rider sits on its seat and keeps moving by itself, faster or swimming or flying as the mount says. There is no creature to hurt or steer: this is the mount of a game that wants "mounts" as a speed buff with a look.
+- **A mount that is an entity** (a Mount interaction, or `start_mount` with a mount): a creature or a vehicle of the world with seats. The rider is carried on its seat. The rider of a seat that steers (a Driver seat) gives the keys to the drive logic; the others are carried. The mount keeps its health and stats. Its own behavior waits while it is ridden.
 - **A crew** (`begin_crew`): nobody sits, but the seat has an AI that runs when the seat is empty (a tank crewed by AI). It has no rider.
 
 Who acts for a seat is decided every frame: the character the player controls, when it sits here, gives the keys; any other rider (a companion, an NPC) and the empty seat of a crew are acted for by the AI of the seat (a SeatAI), if it has one; otherwise nothing acts.

@@ -8,19 +8,13 @@ TimeZoneEffect is a PLACE WHERE TIME RUNS AT ANOTHER SPEED for what is in it, sl
 
 ## Description
 
-- **Entities** in it (as its filter says: everyone, enemies, allies, and *Spares the originator* for "everyone but the caster", a Chronosphere) get a source
-
-of their LocalTime with the key `zone:<instance id>:<count>`: they move, animate, cast and attack at the factor, the effects on them play at it and their effects' durations and ticks and their cooldowns count at it (paused at 0). They go back to normal speed when they leave or the zone ends. With other sources (a Time Dilation, another zone) the slowest slow times the fastest haste counts (LocalTimeBlend).
-
-- **Projectiles** fly at the factor of the zones they are in now (one made in the zone flies at its own speed once it is out). At 0 they hang in the air and
-
-go on when the zone ends. Whose projectiles: the filter, asked about the one who shot them.
-
+- **Entities** in it (as its filter says: everyone, enemies, allies, and *Spares the originator* for "everyone but the caster", a Chronosphere) get a source of their LocalTime with the key `zone:<instance id>:<count>`: they move, animate, cast and attack at the factor, the effects on them play at it and their effects' durations and ticks and their cooldowns count at it (paused at 0). They go back to normal speed when they leave or the zone ends. With other sources (a Time Dilation, another zone) the slowest slow times the fastest haste counts (LocalTimeBlend).
+- **Projectiles** fly at the factor of the zones they are in now (one made in the zone flies at its own speed once it is out). At 0 they hang in the air and go on when the zone ends. Whose projectiles: the filter, asked about the one who shot them.
 - **Effects that play in it** (VFX on no entity and no projectile) play at the factor.
 - The zone's own duration is world time (it never follows the time it changes).
 - The factor goes from 0 (stopped) to 3 (a haste of time, LocalTime.MAX_FACTOR).
 
-The zone's look is the VFX you give it (VFX on applied): the zone does not change its own VFX. It needs a duration (or to be persistent): an immediate area does its children once and has no time to change. A map change, a load and the way back to the menu end every zone (LocalTime.clear_zones). Gameplay Config &gt; General &gt; Time &gt; Local time effects off: the zone changes no one's time and is in no list; it still plays as an area (its look, its children).
+The zone's look is the VFX you give it (VFX on applied): the zone does not change its own VFX. It needs a duration (or to be persistent): an immediate area does its children once and has no time to change. A map change, a load and the way back to the menu end every zone (LocalTime.clear_zones), and the effect that made it with it (left running, it would be saved, and the load of that save would make the zone again). Gameplay Config &gt; General &gt; Time &gt; Local time effects off: the zone changes no one's time and is in no list; it still plays as an area (its look, its children).
 
 ## Properties
 

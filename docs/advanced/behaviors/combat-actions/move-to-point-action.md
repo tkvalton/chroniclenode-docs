@@ -24,11 +24,11 @@ MoveToPointAction commands the entity to move to a specific world position. Usef
 
 ### Vector3 target_position = Vector3.ZERO {#prop-target-position}
 
-Target world position to move to
+The place in the world it goes to. All zeros = no place is set, and the action does nothing
 
 ### bool should_walk = false {#prop-should-walk}
 
-Whether to walk (true) or run (false)
+On: it walks. Off: it runs
 
 ### float min_distance = 0.5 {#prop-min-distance}
 

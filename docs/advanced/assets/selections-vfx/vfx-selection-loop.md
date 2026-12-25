@@ -50,7 +50,7 @@ Which way the effect faces on its point: Point turns with it (a hand turns with 
 
 ### bool auto_stop_on_entity_death = true {#prop-auto-stop-on-entity-death}
 
-Stop loop VFX when attached entity dies
+The effect stops when the entity dies (off: it stays on the body until what plays it ends it, or the body goes)
 
 *Projectile Mesh*
 

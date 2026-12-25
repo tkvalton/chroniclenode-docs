@@ -19,6 +19,7 @@ Quest Editor using the new ResourceManager and EditorFileList system
 | | |
 |---|---|
 | `void` | [setup_managers](#method-setup-managers)( `p_resource_manager: ResourceManager, p_dialog_manager: DialogManager` ) |
+| `void` | [open_quest_by_id](#method-open-quest-by-id)( `quest_id: int` ) |
 | `Quest` | [get_current_quest](#method-get-current-quest)() |
 | `void` | [set_current_quest](#method-set-current-quest)( `quest: Quest` ) |
 | `void` | [refresh_quest_structure](#method-refresh-quest-structure)() |
@@ -56,6 +57,10 @@ Who gets the rewards: the row above the list
 ### void setup_managers( p_resource_manager: ResourceManager, p_dialog_manager: DialogManager ) {#method-setup-managers}
 
 *Overrides this function of [ResourceEditor](/advanced/editor/base/resource-editor).*
+
+### void open_quest_by_id( quest_id: int ) {#method-open-quest-by-id}
+
+Opens a quest by its id (the quest line's "Edit Quest")
 
 ### Quest get_current_quest() {#method-get-current-quest}
 

@@ -34,6 +34,7 @@ Modular VFX selection dialog that works with any VFXSelection class type Uses pr
 | `bool` | [is_loading](#var-is-loading) | `false` |
 | `String` | [force_vfx_type](#var-force-vfx-type) | `""  # When set, locks the VFX type dropdown` |
 | `bool` | [is_type_locked](#var-is-type-locked) | `false  # Whether the type dropdown is disabled` |
+| `String` | [other_kind](#var-other-kind) | `""` |
 | `String` | [suggested_vfx_category](#var-suggested-vfx-category) | `""  # Suggested category (used when lock_to_single_catego...` |
 
 ## Methods
@@ -42,6 +43,8 @@ Modular VFX selection dialog that works with any VFXSelection class type Uses pr
 |---|---|
 | `void` | [edit_vfx_selection](#method-edit-vfx-selection)( `selection: VFXSelection, class_type: String, effect_type: String = "", forced_type: String = "", lock_category: bool = false` ) |
 | `void` | [create_new_vfx_selection](#method-create-new-vfx-selection)( `class_type: String, effect_type: String = "", forced_type: String = "", lock_category: bool = false, suggested_category: String = ""` ) |
+| `String` | [kind_of](#method-kind-of)( `given: String` ) *static* |
+| `String` | [class_for](#method-class-for)( `given: String` ) *static* |
 | `void` | [reset_to_defaults](#method-reset-to-defaults)() |
 | `bool` | [is_configuration_valid](#method-is-configuration-valid)() |
 
@@ -129,6 +132,10 @@ The Theme and Category drop-downs above the list of names (read from the names o
 
 *No description yet.*
 
+### String other_kind = "" {#var-other-kind}
+
+The kind of the effect that is in the field, when it is not the kind the field plays: it stays and is marked, and both kinds can be chosen. "": none
+
 ### String suggested_vfx_category = ""  # Suggested category (used when lock_to_single_category  {#var-suggested-vfx-category}
 
 *No description yet.*
@@ -142,6 +149,14 @@ Configure and show dialog for editing a specific VFX selection lock_category par
 ### void create_new_vfx_selection( class_type: String, effect_type: String = "", forced_type: String = "", lock_category: bool = false, suggested_category: String = "" ) {#method-create-new-vfx-selection}
 
 Create a new VFX selection with optional type forcing and category restriction
+
+### String kind_of( given: String ) {#method-kind-of}
+
+The kind of effect a class of selection holds ("VFXSelectionLoop" or "LoopVFX": "loop"). "": any
+
+### String class_for( given: String ) {#method-class-for}
+
+A caller names the class of the selection, or the kind of effect ("LoopVFX"). "": any, the kind is chosen in the window
 
 ### void reset_to_defaults() {#method-reset-to-defaults}
 

@@ -18,8 +18,7 @@ DelayedEffect applies child effects after a specified delay Can also be configur
 
 | | |
 |---|---|
-| `void` | [process_before_start](#method-process-before-start)( `effect_instance: EffectInstance` ) |
-| `void` | [specific_effect_logic](#method-specific-effect-logic)( `_effect_instance: EffectInstance` ) |
+| `void` | [specific_effect_logic](#method-specific-effect-logic)( `effect_instance: EffectInstance` ) |
 | `void` | [on_apply_finished](#method-on-apply-finished)( `effect_instance: EffectInstance` ) |
 | `void` | [show_look](#method-show-look)( `effect_instance: EffectInstance` ) |
 | `void` | [end_look](#method-end-look)( `effect_instance: EffectInstance` ) |
@@ -51,13 +50,9 @@ Show telegraph even when triggered by cancellation
 
 ## Method descriptions
 
-### void process_before_start( effect_instance: EffectInstance ) {#method-process-before-start}
+### void specific_effect_logic( effect_instance: EffectInstance ) {#method-specific-effect-logic}
 
-Override to handle telegraph VFX when effect starts
-
-### void specific_effect_logic( _effect_instance: EffectInstance ) {#method-specific-effect-logic}
-
-Override Delay Effect instead applies child effects on finished
+The child effects are applied when the delay is over. What starts now is the warning: the timer of the delay runs, so the warning fills in just that time (before the timer was there it took 3 seconds, whatever the delay), and an effect that was refused shows none
 
 ### void on_apply_finished( effect_instance: EffectInstance ) {#method-on-apply-finished}
 

@@ -9,10 +9,7 @@ A group of stats: Primary, Secondary, Offensive, Defensive, Utility ... A stat c
 ## Description
 
 - **Targets**: a StatModifierEffect (or SetStatActiveStateEffect) can name a group instead of one stat, so "all Primary stats +10 %" is one effect.
-- **Layout**: the character sheet and item tooltips put the stats under the headings of their groups, in `sort_order`.
-
-A stat in several groups is listed once, under the first of its visible groups.
-
+- **Layout**: the character sheet and item tooltips put the stats under the headings of their groups, in `sort_order`. A stat in several groups is listed once, under the first of its visible groups.
 - **Hiding**: a stat in a group with `hide_from_sheet` has no row on the character sheet or in tooltips (the weapon stats, internal numbers).
 
 A group changes nothing about how a stat is calculated. See docs/systems/entity-stats.md, section 27.

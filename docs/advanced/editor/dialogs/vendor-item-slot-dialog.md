@@ -32,7 +32,7 @@ Dialog for configuring VendorItemStock entries
 | | |
 |---|---|
 | `void` | [configure_for_item](#method-configure-for-item)( `item_def: ItemDefinition, stock_item: VendorItemStock = null` ) |
-| `void` | [configure_currencies](#method-configure-currencies)( `currencies: Array[CurrencyDefinition]` ) |
+| `void` | [configure_currencies](#method-configure-currencies)( `currencies: Array` ) |
 | `VendorItemSlotDialog` | [create_and_add_to](#method-create-and-add-to)( `parent: Node` ) *static* |
 
 ## Signals
@@ -111,7 +111,7 @@ Dialog for configuring VendorItemStock entries
 
 *No description yet.*
 
-### void configure_currencies( currencies: Array[CurrencyDefinition] ) {#method-configure-currencies}
+### void configure_currencies( currencies: Array ) {#method-configure-currencies}
 
 *No description yet.*
 

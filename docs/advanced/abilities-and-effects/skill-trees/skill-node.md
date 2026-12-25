@@ -91,7 +91,7 @@ Can't have both
 
 ### Color node_color = Color.WHITE {#prop-node-color}
 
-The color of the node in the tree window.
+Tints the node in the skill tree window (white = not tinted)
 
 ## Method descriptions
 

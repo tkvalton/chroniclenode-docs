@@ -158,6 +158,11 @@ export const groups = [
     "slug": "utilities",
     "classes": [
       {
+        "name": "AreaShape",
+        "base": "RefCounted",
+        "file": "runtime_classes/utility/area_shape.gd"
+      },
+      {
         "name": "AssetThumbnails",
         "base": "RefCounted",
         "file": "runtime_classes/utility/asset_thumbnails.gd"

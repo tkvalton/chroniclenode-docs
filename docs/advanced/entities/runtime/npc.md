@@ -78,9 +78,11 @@ Runtime Mode:
 | `Dictionary` | [to_save_data](#method-to-save-data)() |
 | `int` | [run_loot_rules](#method-run-loot-rules)( `trigger: LootRule.Trigger, receiver: Entity = null` ) |
 | `void` | [face_home](#method-face-home)( `yaw: float` ) |
+| `bool` | [is_going_home](#method-is-going-home)() |
 | `void` | [start_fight_with](#method-start-fight-with)( `who: Entity` ) |
 | `void` | [leave_world](#method-leave-world)() |
 | `void` | [set_active_state](#method-set-active-state)( `system_hub: GameHost.SystemHub, active: bool` ) |
+| `void` | [leave_fight](#method-leave-fight)( `system_hub: GameHost.SystemHub` ) |
 | `void` | [from_save_data](#method-from-save-data)( `save_data: Dictionary, system_hub: GameHost.SystemHub` ) |
 
 ## Signals
@@ -272,6 +274,10 @@ Its loot when it dies: what the object it stands in for holds comes with it
 
 Turns it, now and whenever it is back at its home
 
+### bool is_going_home() {#method-is-going-home}
+
+Gave up a chase and is on its way back to where its fight began: nothing hurts it and nobody pulls it until it is there (see Leash)
+
 ### void start_fight_with( who: Entity ) {#method-start-fight-with}
 
 Goes for someone, as when they came too near
@@ -283,6 +289,10 @@ Is gone at once, alive: out of its fight, no loot and no experience
 ### void set_active_state( system_hub: GameHost.SystemHub, active: bool ) {#method-set-active-state}
 
 Switched off (an event, its encounter) an NPC leaves its fight before it goes, as any other way of leaving does
+
+### void leave_fight( system_hub: GameHost.SystemHub ) {#method-leave-fight}
+
+Out of its fight, alive: the combat manager, the fight and the encounter group are told, the party and the others of the fight let it go as their target, and its threat is cleared. No death, so no experience and no loot. The last enemy that leaves ends the fight
 
 ### void from_save_data( save_data: Dictionary, system_hub: GameHost.SystemHub ) {#method-from-save-data}
 

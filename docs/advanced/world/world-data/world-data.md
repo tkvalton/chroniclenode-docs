@@ -241,7 +241,7 @@ The metres of the lowest (x) and highest (y) value of map_height_image
 
 ### Texture loading_screen_texture_override {#prop-loading-screen-texture-override}
 
-Loading screen texture override (null = use default loading screens)
+The picture of the loading screen while this world loads (empty = the picture of the loading screen)
 
 *Audio*
 
