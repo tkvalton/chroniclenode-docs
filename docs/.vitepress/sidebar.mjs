@@ -220,6 +220,7 @@ const basicSystems = [
     ['Icons', 'icons', 'icons'],
     ['World Assets', 'world-assets', 'world_assets'],
     ['Fences & Walls', 'fences-and-walls', 'line_styles'],
+    ['Cliffs', 'cliffs', 'cliff_styles'],
     ['Terrain Textures', 'terrain-textures', 'terrain_textures'],
     ['Foliage', 'foliage', 'foliage'],
     ['Build Size', 'build-size', 'build_size'],

@@ -58,6 +58,8 @@ An empty **Done** cell: not taken yet.
 | `general-no-starting-map.png` | `/general/adding-the-addon` | Play in a project that has no map yet. | yes |
 | `fences-styles.png` | `/basic/assets/fences-and-walls` | Assets > Fences & Walls, with a style made of simple scenes. | yes |
 | `fences-line.png` | `/basic/assets/fences-and-walls` | A selected line: its corner handles, the handles on its pieces and the bar at the bottom. | yes |
+| `cliffs-line.png` | `/basic/assets/cliffs` | A selected cliff: its handles, the bar at the bottom and the raised ground behind it. Made with simple pictures. | yes |
+| `cliffs-styles.png` | `/basic/assets/cliffs` | Assets > Cliffs, with a style made of simple pictures. | yes |
 | `general-top-bar.png` | `/general/editor-tour` | The top bar: category drop-down, tabs, Docs and the version. | yes |
 | `general-category-dropdown.png` | `/general/editor-tour` | The category drop-down. | yes |
 | `general-editor-layout.png` | `/general/editor-tour` | The list on the left and the fields of the selected item on the right. | yes |

@@ -56,7 +56,7 @@ The settings of the style:
 
 ## Draw a line
 
-Open a world scene, press **Fences and walls** among the [placement buttons](/basic/world/add-object) of the 3D view, and pick a style.
+Open a world scene, press **Fences, walls, cliffs** among the [placement buttons](/basic/world/add-object) of the 3D view, and pick a style.
 
 | Do | What happens |
 |---|---|
@@ -119,5 +119,6 @@ NPCs find their way round a line once the navigation is baked. After you draw or
 
 ## See also
 
+- [Cliffs](/basic/assets/cliffs): a wall of rock that raises the ground behind it, drawn the same way.
 - [Placing objects](/basic/world/add-object)
 - [World Assets](/basic/assets/world-assets): the scenes you place one by one.
