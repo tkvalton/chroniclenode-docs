@@ -81,9 +81,9 @@ The kinds:
 |---|---|
 | **Use Ability** | Uses an [ability](/basic/abilities-and-effects/abilities) on the current target. The most common action |
 | **Use Ability at Point** | Uses a ground-targeted ability at a position |
-| **Combo** | Runs a list of actions in order: slash, delay, sweep, delay, smash |
+| **Combo** | Runs a list of actions in order: slash, delay, sweep, delay, smash. Each step waits until the NPC is free (its cast or channel, a stun, the global cooldown of an ability that has one; 10 s at most), and a walk until it has arrived. An ability that cannot come (on cooldown, no resource, out of range) breaks the combo off |
 | **Delay** | Waits a number of seconds (inside a combo) |
-| **Wait for Condition** | Pauses until a condition is true, with an optional timeout |
+| **Wait for Condition** | Pauses until a condition is true, `10` s at most unless a timeout of its own is set |
 | **Face Target** | Turns to the target without moving |
 | **Move to Point** | Runs to a fixed world position (the arena center) |
 | **Move to Ally Position** | Moves to an ally: the nearest, the most hurt, or by another rule |
@@ -94,7 +94,7 @@ The kinds:
 | **Switch to Highest Threat** | Turns to whoever has the most threat, however small the lead (the [threat switch percent](/basic/game-settings/gameplay-combat#threat) does not count here) |
 | **Switch to Enemy**, **Switch to Ally** | Picks another target by criteria: nearest, lowest health, with or without an effect |
 | **Clear Target** | Drops the target and searches again |
-| **Call for Help** | Shouts: allies within a range join the fight, and an optional effect plays |
+| **Call for Help** | Shouts: allies within a range join the fight, and an optional effect is put on each ally that answers |
 | **Spawn NPC** | Spawns a creature at a position or at the caster (adds, reinforcements). It joins the caster's fight on its side. With **Remove when the fight ends** (on) it goes away when the fight ends with the caster alive (a wipe, a leash); when the caster dies it fights on |
 | **Spawn Interactable** | Spawns an [interactable](/basic/entities/interactables) (a totem, a trap) |
 | **Spawn World Effect** | Spawns a ground effect |
@@ -113,6 +113,8 @@ A **phase system** is a list of **phases**. A boss with three phases is the syst
 | **Phase transition** | When the phase ends: a list of [entity conditions](/basic/shared-systems/conditions) (health below 60 %, a time passed, an event) and whether **all** or **any** of them must be true |
 | **On enter actions**, **On exit actions** | Actions run when the phase begins and ends: summon adds, shout, become immune |
 
+The exit actions of a phase are done before the next phase enters, and the attack logic waits meanwhile. A list that chooses by priority passes over an action that cannot be done for the next one.
+
 When the fight ends (a wipe, a leash, the boss's death) the boss goes back to its first phase, and the next fight runs that phase's on enter actions again.
 
 A game that is **saved in the middle of the fight** and loaded again starts out of combat, but the boss keeps its wounds and its phase: the next fight goes on from there and does not repeat the on enter actions of the phases it has already entered.
@@ -124,7 +126,7 @@ A **reaction** runs actions when something happens, at any moment of the fight, 
 | Field | What it does | Default |
 |---|---|---|
 | **Reaction name** | For you | |
-| **Trigger event** | **Damage taken**, **Damage dealt** (not a dodged or immune hit), **Health below percent**, **Ally died**, **Enemy died**, **Target changed**, **Effect gained**, **Effect lost**, **Ability used** (by the target) | Damage taken |
+| **Trigger event** | **Damage taken**, **Damage dealt** (not a dodged or immune hit), **Health below percent**, **Ally died**, **Enemy died**, **Target changed**, **Effect gained**, **Effect lost**, **Ability used** (with **Ability user**: an enemy in the fight, itself or anyone; a basic attack does not count) | Damage taken |
 | **Health threshold percent** | For *Health below percent* | `30` |
 | **Conditions** | Extra [conditions](/basic/shared-systems/conditions) | none |
 | **Reaction actions** | The actions to run | |

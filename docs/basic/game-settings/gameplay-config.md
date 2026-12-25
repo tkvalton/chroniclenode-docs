@@ -15,9 +15,9 @@ The **Gameplay Config** holds the rules of your game that are not about one thin
 | **Combat** | Death & Revival, Threat, Damage Results, Pools, Hit-stop | [Combat](/basic/game-settings/gameplay-combat) |
 | | Hit Rules (what can miss, accuracy and evasion, melee and ranged) | [Hit Rules](/basic/game-settings/hit-rules) |
 | **General** | [Quests](/basic/events-and-quests/quests), Fog of War, Map Discovery, Map Quests and Routes, Fast Travel, Map Look, Mail, Footsteps, Voices, Sound variation, Developer, Breath | [below](#general) |
-| **Items & Inventory** | Item Generation, Inventory Styles, Items and inventory, Durability, Dropped Items | [below](#items-inventory) |
+| **Items & Inventory** | Item Generation, Inventory Styles, Vendors, Items and inventory, Durability, Dropped Items | [below](#items-inventory) |
 | **Saving** | Player Saves, Autosaves, Save Files | [below](#saving) |
-| **Visuals** | Rig Markers, Outline Materials, Targeting Visuals, Tactical View Visuals, Target Textures | [below](#visuals) |
+| **Visuals** | Rig Markers, Outline Materials, Targeting Visuals, Telegraphs, Tactical View Visuals, Target Textures | [below](#visuals) |
 | **Audio** | Music and ambience: how the world loads its tracks, the default fade, the combat music fade and end delay | [below](#audio) |
 | **NPC LOD System** | LOD distance thresholds, Terrain Range, update intervals, batch processing | [below](#npc-lod-system) |
 
@@ -414,6 +414,7 @@ The pictures and materials the game uses to show targeting, selection and the ta
 | **Rig markers** | **Hitbox outline texture**, **Selection marker texture**, **Target marker texture** | The marks drawn under or around an entity |
 | **Outline materials** | **Hover outline material** (the entity under the mouse), **Selection outline material** (the selected entity) | The outline of a highlighted entity |
 | **Targeting visuals** | **Max distance circle marker** (the range of an ability), **Attack ribbon material** (the line from the user to the mouse) | Aiming an ability: the range circle is a ring round the user, as wide as the ability's Max Range, while an ability with a marker is aimed (none when it is empty) |
+| **Telegraphs** | **Telegraph Enemy Color** (red: of anyone who is not a friend of the player who looks), **Telegraph Friendly Color** (green), **Telegraph Own Color** (blue: the controlled character, their pets and summons), **Telegraph Brightness** (`0.30`; high values wash out the colors of characters in front of a big one) | [Telegraphs](/basic/assets/vfx#telegraph-outlines) without a color or brightness of their own |
 | **Tactical view visuals** | **Path material**, **Destination material** | The line and the marker of a click-to-move path. *Not used yet* |
 | **Target textures** | **Ability target textures**: the pictures an ability can choose for its targeting marker | The ability's targeting marker |
 

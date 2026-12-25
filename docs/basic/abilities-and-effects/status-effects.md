@@ -68,7 +68,7 @@ The hit is measured after the target's own reductions and before its shields.
 
 | Field | What it does |
 |---|---|
-| **Hide weapon mesh** | The weapon is hidden while the status lasts |
+| **Hide weapon mesh** | The weapons are out of sight while the status lasts. A look alone: **Disarm** is what stops weapon abilities |
 | **Color** | The color of the status in the interface |
 
 ## See also
