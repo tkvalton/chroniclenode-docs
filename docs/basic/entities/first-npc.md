@@ -29,18 +29,20 @@ She has no abilities and no AI script, which is what you want for a shopkeeper: 
 
 ## Part 3: the conversation
 
-10. Go to **Behaviors > Conversations**. Click **New** and name it `marta_talk`.
-11. Click **Add Chat** and write: *Welcome. Herbs for the sick, roots for the hungry. What do you need?* Click **Create Start** and connect it to the chat.
-12. Click **Add Response** three times and connect them to the chat: `Show me what you have.`, `Who are you?` and `Goodbye.`
+10. Go to **Behaviors > Conversations**. Click **New** and name it `Marta Talk`.
+11. Click **Add Chat** and write: *Welcome. Herbs for the sick, roots for the hungry. What do you need?* On the **Conversation Start** box, which is there already, click **< Add Start >** and drag from the port of the new line to the chat.
+12. On the chat box click **< Add Response >** three times, which gives it three ports. Then click **Add Response** in the toolbar three times, which makes three loose response boxes, and drag from each port to a box. Write `Show me what you have.`, `Who are you?` and `Goodbye.` in them. (**< Add Response >** on the chat gives it a port; **Add Response** in the toolbar makes the box.)
+
+<Shot name="conversations-editor" caption="A start box and two chats. Each line under < Add Response > on a chat has its own port, which leads to a response box." />
 13. Give **Show me what you have.** the action **Trigger new interaction**, and choose the **Vendor** interaction with `Marta's Herbs`. The conversation ends and the shop opens.
-14. Add a second chat for **Who are you?**: *Marta. I have grown these herbs since before the village had a name.* Give the response the action **Proceed to chat** to that chat, and give that chat a response `Back.` that goes to the first chat.
-15. Give **Goodbye.** the action **End chat**.
+14. Add a second chat for **Who are you?**: *Marta. I have grown these herbs since before the village had a name.* Give the response the action **Proceed to chat** to that chat, and give that chat a response `Back.` (a port on the chat and a box, as in step 12) that goes to the first chat.
+15. Give **Goodbye.** the action **End Chat**.
 16. Click **Validate**. See [Conversations](/basic/behaviors/conversations).
 
 ## Part 4: place her
 
 17. Open a **world scene**. In the viewport toolbar click the **NPCs** button and pick **Marta** in the bar at the bottom. She is on your mouse: click where she should stand.
-18. With her selected, open the **Unique Object** panel. Under **Interactions** choose the **Conversation** interaction and set it to `marta_talk`. Save the scene. See [Uniques](/basic/world/uniques).
+18. With her selected, open the **Unique Object** panel. Under **Interactions** choose the **Conversation** interaction and set it to `Marta Talk`. Save the scene. See [Uniques](/basic/world/uniques).
 
 ## Part 5: try it
 

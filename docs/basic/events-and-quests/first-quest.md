@@ -8,7 +8,7 @@ In this tutorial you build **Wolves at the Farm**: a farmer asks the player to k
 
 **Time:** about 20 minutes.
 
-**Before you start:** the [template project](/general/template), or a project with a world scene and a player class. You need an enemy NPC called *Wolf*. If you have none, make a plain one in **Entities > NPCs** (a name and a level are enough, see [NPCs](/basic/entities/npcs)).
+**Before you start:** the [template project](/general/template), or a project with a world scene and a player class. You need an enemy to kill. The template has no *Wolf*, so first make an NPC called `Wolf` in **Entities > NPCs**: click **New**, name it, choose a **skeleton** with **Select Skeleton** under **Visual Properties** (any model will do; without one it has no body), choose a **Faction** that is hostile to the player and give it a health pool under **Stats Properties**, as in [Part 1 of the NPC tutorial](/basic/entities/first-npc#part-1-the-npc).
 
 ## Part 1: the quest
 
@@ -35,21 +35,25 @@ An orange warning under the text says that no conversation takes this quest in. 
 
 ## Part 2: the conversation
 
-10. Go to **Behaviors > Conversations**. Click **New** and name it `farmer_talk`.
+10. Go to **Behaviors > Conversations**. Click **New** and name it `Farmer Talk`.
 11. Click **Add Chat** and write the text: *The wolves keep taking my sheep. Will you drive them off?*
-12. Click **Create Start** and connect it to the chat, so the conversation opens there.
-13. Click **Add Response** twice and connect both to the chat. Write the first `I will deal with them.` and the second `Not now.`
-14. Give the second response the action **End chat**. A response with no action also ends the line, but an explicit action is clearer.
-15. Click **Show Quests**. Right-click in **Offer quests** and add **Wolves at the Farm**. Right-click in **Hand-in quests** and add it there too.
+12. The graph already has its **Conversation Start** box. Click **< Add Start >** on it, then drag from the port of the new line to the chat, so the conversation opens there.
+13. On the chat box click **< Add Response >** twice: that gives the chat two lines, each with a port on its right. Then click **Add Response** in the toolbar twice: that makes two response boxes, which are loose until you connect them. Drag from each port of the chat to one box. Write `I will deal with them.` in the first and `Not now.` in the second.
+
+The two buttons are different: **< Add Response >** on the chat gives it a port, **Add Response** in the toolbar makes the box. In the picture, the chats have their lines and ports:
+
+<Shot name="conversations-editor" caption="A start box and two chats. Each line under < Add Response > on a chat has its own port, which leads to a response box." />
+14. Give the second response the action **End Chat** (the button on the response box that adds an action). A response with no action also ends the line, but an explicit action is clearer.
+15. Click **Show Quests**. Right-click in **Offer Quests** and add **Wolves at the Farm**. Right-click in **Hand In Quests** and add it there too.
 16. Click **Validate**. It should report nothing.
 
 The offer list shows the quest to players who meet its requirements, and the hand-in list is what makes the orange warning go away: go back to the quest and check that the warning is gone. See [Conversations](/basic/behaviors/conversations#quests-in-a-conversation).
 
 ## Part 3: the farmer and the wolves
 
-17. In **Entities > NPCs**, click **New** and make a `Farmer`. A level and a name are enough. Make sure he is not hostile: a faction that is friendly to the player (or none) does it.
+17. In **Entities > NPCs**, click **New** and make a `Farmer`. Give him a level and a **skeleton** (**Select Skeleton** under **Visual Properties**; without one he has no body). Make sure he is not hostile: a faction that is friendly to the player (or none) does it.
 18. Open a **world scene** in the 3D editor. In the viewport toolbar, click the **NPCs** button, pick the **Farmer** in the bar at the bottom and click where you want him. See [Add Object](/basic/world/add-object).
-19. With the farmer selected, open the **Unique Object** panel. Under **Interactions** choose the **Conversation** interaction and set the conversation to `farmer_talk`. See [Uniques](/basic/world/uniques).
+19. With the farmer selected, open the **Unique Object** panel. Under **Interactions** choose the **Conversation** interaction and set the conversation to `Farmer Talk`. See [Uniques](/basic/world/uniques).
 20. Choose the **Wolf** in the NPC bar and click to place three or four **Wolf** NPCs a little way from the farm. Save the scene.
 
 ## Part 4: try it

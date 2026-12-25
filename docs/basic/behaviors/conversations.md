@@ -93,7 +93,7 @@ The toolbar above the graph has:
 
 | Button | What it does |
 |---|---|
-| **Add Chat**, **Add Response**, **Add Dice Roll**, **Create Start** | Add a box of that kind to the graph |
+| **Add Chat**, **Add Response**, **Add Dice Roll** | Add a box of that kind to the graph. The box is loose until you connect it. The **Conversation Start** box is there already: **< Add Start >** on it adds a way in |
 | **Add Requirement** | Adds a requirement box (a gate) to put on a response |
 | **Validate** | Checks the conversation for broken links and empty boxes |
 | **Show Quests** | Shows the **Offer quests** and **Hand-in quests** lists. Right-click in a list to add or remove a quest |

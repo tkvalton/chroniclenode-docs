@@ -20,7 +20,7 @@ A table says *what*. *When* it drops and *at what item level* is said by the [lo
 
 ## The entries
 
-An entry has a **type**: **Item** (**Add Loot Entry**), **Currency** (**Add currency**) or **Table** (**Add table**: the drops of another table, so a boss can have its own table and the common table of its zone). Every entry has these:
+An entry has a **type**: **Item** (**Add Item**), **Currency** (**Add currency**) or **Table** (**Add table**: the drops of another table, so a boss can have its own table and the common table of its zone). Every entry has these:
 
 | Field | What it does | Default |
 |---|---|---|
