@@ -53,6 +53,7 @@ Controls fog, volumetric fog, tonemap, ambient lighting, and wind. These are art
 | `Color` | [sun_night_color](#prop-sun-night-color) | `Color("6f7080")` |
 | `DirectionalLight3D.SkyMode` | [sun_sky_mode](#prop-sun-sky-mode) | `DirectionalLight3D.SKY_MODE_LIGHT_AND_SKY` |
 | `float` | [sun_angular_distance](#prop-sun-angular-distance) | `0.5` |
+| `float` | [sun_shadow_strength](#prop-sun-shadow-strength) | `1.0` |
 | `float` | [sun_indirect_energy](#prop-sun-indirect-energy) | `1.0` |
 | `float` | [sun_volumetric_fog_energy](#prop-sun-volumetric-fog-energy) | `1.0` |
 | `float` | [sun_static_energy](#prop-sun-static-energy) | `2.0` |
@@ -259,6 +260,10 @@ How the light affects the sky: light only (the sky shader does not see it), sky 
 ### float sun_angular_distance = 0.5 {#prop-sun-angular-distance}
 
 Angular size of the sun (the bigger, the softer its shadows)
+
+### float sun_shadow_strength = 1.0 {#prop-sun-shadow-strength}
+
+How dark the shadows of the sun and the moon are, from `0` to `1` (`1` = full). Lower it where a closed roof of leaves makes the ground too dark at noon. It is blended between environments
 
 ### float sun_indirect_energy = 1.0 {#prop-sun-indirect-energy}
 
