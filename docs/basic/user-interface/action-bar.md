@@ -77,7 +77,7 @@ Each slot is a scene with an `ActionBarButton` script. Its parts, by unique name
 
 A slot whose item has run out (the last potion used up, sold, dropped or handed over) keeps the picture grayed out with a red `0`, and fills by itself when that character can use one again. This is for items that stack or are used up; a worn or generated item leaves an empty slot.
 
-**What the player does with a slot**: left-click uses it; right-click uses an item (a potion) directly; **press and hold** (a fifth of a second) picks up what is on it to move it, when the slot can be changed. Dropping on a slot puts the ability or item there; dropping it off the bar takes it off. A slot that is **locked** (by the project, the class plan or an effect) cannot be picked up or filled, and the player gets a message that says so.
+**What the player does with a slot**: left-click uses it; right-click uses an item (a potion) directly; **press and hold** (a fifth of a second) picks up what is on it to move it, when the slot can be changed. Dropping on a slot puts the ability or item there: from another slot, the two [change places](/basic/game-settings/action-bars-and-keybinds#free-or-fixed). Dropping it off the bar takes it off. A slot that is **locked** (by the project, the class plan or an effect) cannot be picked up or filled, and the player gets a message that says so.
 
 ## Making your own bar
 

@@ -52,6 +52,16 @@ When a slot is bound to a mouse button, the press is taken by the slot **first**
 | **Free** (default) | Drag abilities and items on and off the slots, from the spellbook and the bag. Slots that are **locked** (below) cannot be changed |
 | **Fixed** | Nothing. Every slot is locked: only the class plan, effects and events fill the bar |
 
+**What dragging does**, where the slot can be changed:
+
+| The player drags | What happens |
+|---|---|
+| From one slot onto another | The two **change places**, also between rows. Onto an empty slot it simply moves |
+| From the spellbook or a bag onto a full slot | It **replaces** what was there. An ability taken off stays in the spellbook |
+| From a slot off the bar, into the world | The slot **empties**. A worn piece stays worn |
+
+With a locked slot on either side, or a **Fixed** arrangement, nothing moves.
+
 A second, softer lock lives in the **interface**: the action bar scene has an **Allow rearranging** option. Off, that bar only **shows**: the player cannot drag onto or off it. It can only make things stricter. A slot that the project or the class locks stays locked whatever the scene says.
 
 **Learned abilities.** *Action bar auto fill* (off by default): a newly learned ability goes to the first free slot that nothing is planned for. Off, it waits in the [spellbook](/basic/abilities-and-effects/skill-trees) until the player drags it.
