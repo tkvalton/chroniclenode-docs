@@ -50,6 +50,8 @@ These fields work for **every** kind of object, whatever its interaction does: a
 | **Moving interrupts** | Walking away (more than three quarters of a meter) cancels the use | on |
 | **Taking damage interrupts** | Being hurt cancels the use | on |
 | **User animation** | The animation the user plays while the object is used: a [social animation](/basic/entity-assets/animations) of the **actions** kind (kneel, mine, pick). It stops when the use ends | none |
+| **Tool in the hand** | A scene, such as a pickaxe, that the user holds while the object is used. Their weapons are out of sight meanwhile. It only shows for a use that takes time | none |
+| **Hand** | The hand that holds the tool: main hand or off hand | main hand |
 | **Object animation** | The animation of the object's own model that plays when the use starts | none |
 
 What happens when a user tries:
