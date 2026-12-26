@@ -97,6 +97,12 @@ The same cell of ground always gives the same instances, and a lower amount only
 
 **The members of a group** share the places, the patches and the spacing of their group, and take turns on the places: the group has the numbers of *where* and *how much* (density, spacing, slope, height, patchiness, patch size, view distance), each scene has the numbers of *how it looks*.
 
+### Under a house
+
+Nothing grows through a house: grass, bushes and trees keep off its walls, its floor and its steps. A house is a node with a part named `Walls` and one named `Roof`, a saved scene or pieces you put together in the world. Under the overhang of the roof the grass stays. Nothing of your painting changes: move or delete the house and the plants are back.
+
+Characters may still walk around the spot where a tree stood, until you use **Bake all tiles** of the [navigation](/basic/world/terrain-navigation).
+
 ## View and Navigation
 
 | Field | What it does |
