@@ -25,6 +25,14 @@ The scenes and meshes of the [Foliage](/basic/assets/foliage) tab (the trees, bu
 The **Assets** button of the placement tool lists the scenes of `world_assets/` **and the foliage scenes** (category *Foliage*), so either kind can be placed by hand. A foliage scene placed by hand is a normal instance of the scene with all its nodes; the foliage tools of the terrain editor paint the same scene **drawn in bulk** with thousands of others. Choose by what you need: placed by hand to put one tree exactly where you want it, painted to fill a forest.
 :::
 
+## Asset folders
+
+Scenes you keep elsewhere in the project (an environment set, a bought pack) can be listed too. Press **Asset folders...** at the top of the tab and add the folder. Its scenes appear here and under the **Assets** button of the placement tool.
+
+- They are grouped by theme (the folder) and kind (the second word of a file name like `Desert_Prop_Cart_01`). Scenes in an `examples` folder have a category of their own.
+- You place them like any asset, but they are not changed here: **New category** and **Import** still go to `src/data/world_assets/`.
+- Taking a folder off the list leaves its files alone.
+
 ## Good to know
 
 - **Subfolders are categories**, as deep as you like; short lists (*trees*, *rocks*, *buildings*, *props*) are quicker to use than a deep tree.
