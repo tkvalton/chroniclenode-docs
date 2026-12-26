@@ -102,7 +102,8 @@ The same cell of ground always gives the same instances, and a lower amount only
 | Field | What it does |
 |---|---|
 | **View distance** | How far from the camera it is drawn, before the player's view distance scale. 0 = the usual for the kind |
-| **Casts shadows** | Off for ground scatter: many small shadows cost a lot and are hardly seen |
+| **Shadows** | *Off*: best for ground scatter, many small shadows cost a lot and are hardly seen. *On*: every mesh of the scene casts one. *As the scene says*: each mesh follows its own **Cast Shadow** setting (not for ground scatter). *Only near*: like *On*, but only close to the camera |
+| **Shadows up to (m)** | For *Only near*: how close. It is switched in blocks of 32 m. Among trees nothing is missing from about 40 m on; across open land you can see where the shadows end |
 | **Footprint radius** | Foliage: the radius of ground it takes from the [navigation](/basic/world/terrain-navigation#trees-and-other-foliage). 0: from the collision shapes of the scene (no shapes, no footprint) |
 
 ::: tip Wind and bending away from the player
