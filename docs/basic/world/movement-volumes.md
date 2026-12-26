@@ -90,6 +90,10 @@ Drag an **end** of the river onto a lake (or onto another river) and it **joins*
 
 Drag the end away to free it, or press **Free start / Free end** in the bar. If you **move the lake** (or raise or lower it), the river **follows by itself**: its end keeps the height of the water it joins. **Join ends again** only looks again for water under each end (for an end that is over other water now). A tributary joins the middle of another river the same way: both flows act on a swimmer where they meet.
 
+#### Let a free end fade out
+
+An end that joins nothing stops in a straight edge. Select its point and tick **Fades out** in the bar, with the length beside it (0.6 m to begin with): for a river that runs over the lip of a waterfall, or begins at a spring.
+
 #### What it is
 
 The height of the path is the surface: a path that goes down makes a river that runs downhill, and the swimming and wading follow it. **The flow runs along the river** at every bend, at the *Flow strength* of the volume: a swimmer is carried round the bend, and the ripples of the river shader stream along it. The arrows in the viewport follow the course.
