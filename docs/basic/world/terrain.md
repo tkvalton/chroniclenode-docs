@@ -121,7 +121,7 @@ Place the cellar under a house and the ground is open in exactly that rectangle,
 
 - Let the **walls** of the cellar come up to the ground, on a slope a little higher, and let the opening end **inside their thickness**. Outside the walls one would look under the terrain.
 - Keep the node in the scene of the **cellar**. In the scene of the house it would open the ground of a house without a cellar too.
-- For NPCs to find the way, make the stair and the front door at least **2.2 m** wide, with about **3 m** of room above the stair, and **bake** the tile afterwards.
+- For NPCs to find the way, make the stair, doorways and passages at least **2.3 m** wide, with about **3 m** of room above the stair, and **bake** the tile afterwards.
 - On steep ground, level the place first.
 
 A tile can have 32 of these openings.
