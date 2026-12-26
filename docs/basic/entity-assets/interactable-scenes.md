@@ -34,6 +34,16 @@ Pick a marker in the list or click its dot in the view, then **hold an arrow** o
 
 It is saved to `res://src/data/meshes/interactable_models/`, selected, and opened in the editor. Put your meshes under the root, resize the collision and add animations. Any `CollisionShape3D` in the scene counts as collision.
 
+## A door from a mesh
+
+**Door from a mesh...** turns any door model into a working door:
+
+1. Choose the mesh or scene. It is used as it is, never changed.
+2. Check the **opening angle**, which way it **opens**, the **time to open** and the **hinge**: the origin of the mesh, or its left or right edge as seen from the front.
+3. Leave **Ready to place** on to get the interactable with a Door interaction too. The door is then under the **Interactables** button of the placement tool.
+
+It opens, closes, blocks the way when shut, can be locked and is used by NPCs like any other door. The front of a door is its +Z side (+X for a mesh that is wide along Z).
+
 ## See also
 
 - [Interactables](/basic/entities/interactables) for choosing a scene.
