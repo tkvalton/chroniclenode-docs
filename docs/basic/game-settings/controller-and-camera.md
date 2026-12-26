@@ -87,11 +87,15 @@ Both top-down cameras can fade whatever hides the party. It is **off** by defaul
 | **See Through** | Trees, houses and walls between the camera and the party fade, and come back when nobody is behind them. Their shadow and collision stay | off |
 | **See Through Rest** | How much of a faded thing is still drawn (0 = nothing). Less than 0.2 is hardly seen | `0.3` |
 | **See Through Roof** | When somebody of the party is inside a house, every node of the house with this name disappears. Empty: no roof goes | `Roof` |
+| **See Through Light** | A faint light in a house while its roof is away, weaker at night, and gone while the lamps of the house shine. `0` = none | `0.8` |
+| **Rise With Storey** | In a house with more than one floor the camera glides up and down with the floor somebody is on | on |
 
-For your own houses: put the roof, its rafters and the chimney under **one node called `Roof`**, and give the house collision. The room stays as dark as before, so give it a light.
+For your own houses: put the roof, its rafters and the chimney under **one node called `Roof`**, and give the house collision.
+
+**A house with several floors:** put all that belongs to the floor above (its floor, walls, windows and furniture) under nodes called `Upper`, and a third floor under `Upper2`. They may lie anywhere in the house. Whoever is on the ground floor is then seen without the upper floor and the roof, and upstairs only the roof goes. For a cellar, put the boards of the ground floor under `Floor`.
 
 - Hills and the cliffs of the terrain never fade.
-- An upper floor still hides whoever is below it.
+- An upper floor without a node called `Upper` still hides whoever is below it.
 
 ## Pairings
 
