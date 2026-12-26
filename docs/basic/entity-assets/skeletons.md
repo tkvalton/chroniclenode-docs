@@ -12,6 +12,7 @@ Every `.tscn` file in that folder is an entry, named by its file name. NPCs, cha
 | **The line** over the right side | The name and file of the selected skeleton, and **Open in Editor** (Godot's own scene editor) |
 | **Type** | The kind of skeleton: General, Modular or Custom (see below) |
 | **The Points tool** | The points of the skeleton: a list on the left, the skeleton in a 3D view on the right |
+| **Parts** | A second page beside **Points**: what the model has of body parts, face parts and places for equipment |
 
 ## Kinds of skeleton
 
@@ -53,6 +54,11 @@ The two **grips** (**Main hand grip**, **Off hand grip**) are points too: the we
 
 The nodes that hold the meshes of equipment (a helmet, shoulder pads, a cloak) are separate from the points. They are listed by the [equipment types](/basic/equipment-definitions/equipment-type) that use them, and the points tool does not change them.
 
+A skeleton doesn't need all of them. When an item is put on and the model has no node for its place, the model **makes the place by itself** while the game runs; your scene isn't changed:
+
+- A mesh that **bends** (a cloak, a belt with bone weights) follows the skeleton.
+- A **stiff** mesh (a backpack, a quiver) sits on the **point** of its place: back, shoulders, elbows, hips or knees. These points start on their bone, inside the body, so move the **Back** point out once per model. Other places use the bone.
+
 ## The Points tool
 
 The list on the left has every point and grip, with the bone each is on. A point the skeleton does not have yet says **missing** in orange; **Add missing points** makes them all where they start (on their bone) and saves the scene.
@@ -79,6 +85,27 @@ Under the list, for the picked point:
 
 **Every change is saved into the skeleton scene at once**, so the game and Godot's own scene view have it; the line under the list says what was saved. You can also open the scene and move the `Marker3D` nodes by hand.
 
+## Parts
+
+The page **Parts**, beside **Points**, shows what the model has. A click on a part shows it in the 3D view, and **Only what is missing** shortens the list.
+
+| It says | It means |
+|---|---|
+| **there** | The model has the part; the name of its node stands beside it. One mesh for both eyes, or both brows, counts for left and right |
+| **missing** | No mesh for this body or face part |
+| **a mesh without the right name** | A mesh looks like this part, but isn't called so |
+| **made when needed** | A place for equipment that the model makes when an item is put on |
+| **no bone** | A place that can't be made, because the model lacks the bone |
+| **point not moved** | The point of the place is still where it started: a stiff item would sit inside the body |
+
+**Orange** means an [equipment type](/basic/equipment-definitions/equipment-type) of your project needs the part, **grey** that nothing uses it. The line at the top sums it up. A General skeleton has no body parts, so armor that replaces body parts can't be shown on it.
+
+### Name the parts
+
+Armor finds the body parts by the names of their nodes. **Name the parts** looks for meshes that are parts under another name (`Arm_Upper_L`, `LeftForeArm`), by their names or their bone weights, and shows what each would be called and why. Change a line, or leave a mesh as it is.
+
+The scene is written only when you press **Write the names**, and **Ctrl+Z** takes it back. If the meshes belong to an imported file, they can't be named: open the scene, right-click the model, choose **Make Local** (or **Clear Inheritance**), save and try again.
+
 ## Create Skeleton
 
 **Create Skeleton** converts a scene you imported from your 3D program:
@@ -87,7 +114,7 @@ Under the list, for the picked point:
 2. Give it a **name** (`humanoid_warrior`, `beast_wolf`) and choose the **kind**: General, Modular or Custom.
 3. **Convert** finds the skeleton, gives it the script of its kind, the equipment mesh holders, the weapon meshes and every point on its bone, saves it in the skeletons folder and selects it.
 
-Then set the points with the Points tool. The points are made on the right bones, but only you can put them in the palm or the middle of the head.
+Then set the points with the Points tool. The points are made on the right bones, but only you can put them in the palm or the middle of the head. Look at **Parts** too: it shows whether the body parts were found.
 
 ## Pictures
 
