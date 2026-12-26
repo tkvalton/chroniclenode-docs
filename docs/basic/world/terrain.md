@@ -110,6 +110,22 @@ Both can be **undone** (Ctrl+Z). A new tile has no file until you save the scene
 - **Add Object** puts a new NPC, interactable, trigger area or other object on the ground that the middle of the 3D view looks at, so it appears where you are working. If the view looks at the sky or at nothing, it goes to the origin.
 - **Snap selected to the ground** (**Terrain settings > Objects**) puts the nodes you selected in the Scene dock on the terrain: the same place, the height of the ground. **Height above** raises them (a negative number sinks them) and **Tilt to the slope** makes them lean with the hill (their heading is kept). It can be undone. Objects over a hole or off the terrain are left where they are and the message says so. Godot's own *Snap Object to Floor* cannot find this terrain in the editor, so use this one.
 
+## A cellar under a house
+
+A cellar opens the ground by itself: you don't have to cut a hole. In the scene of your cellar:
+
+1. Put a `Node3D` in the middle of the opening and call it **`GroundHole`**.
+2. In the Inspector give it the metadata **`size`**, a `Vector2`: the width and the length of the opening in meters.
+
+Place the cellar under a house and the ground is open in exactly that rectangle, turned with the cellar, in the editor and in the game. Move or delete the cellar and the ground is whole again. The holes you cut with the Terrain mode are not touched.
+
+- Let the **walls** of the cellar come up to the ground, on a slope a little higher, and let the opening end **inside their thickness**. Outside the walls one would look under the terrain.
+- Keep the node in the scene of the **cellar**. In the scene of the house it would open the ground of a house without a cellar too.
+- For NPCs to find the way, make the stair and the front door at least **2.2 m** wide, with about **3 m** of room above the stair, and **bake** the tile afterwards.
+- On steep ground, level the place first.
+
+A tile can have 32 of these openings.
+
 ## Saving
 
 The terrain **always saves with the scene**: Ctrl+S writes the tiles you changed, and only those. The terrain's heights, painting and holes are not in the scene file; they are in the tile files. The top bar says how many tiles are not saved, and the scene shows a `*` from your first edit, so closing the editor asks to save.
