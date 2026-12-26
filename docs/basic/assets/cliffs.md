@@ -8,7 +8,7 @@ The toolkit has no styles to start with. [Make one](#make-a-style) first, then d
 
 <Shot name="cliffs-line" caption="A selected cliff: its handles, the bar at the bottom and the raised ground behind it. Made with simple pictures." />
 
-Open a world scene, press **Fences, walls, cliffs** among the [placement buttons](/basic/world/add-object) of the 3D view, and pick a rock style.
+Open a world scene, press **Fences, cliffs, paths** among the [placement buttons](/basic/world/add-object) of the 3D view, and pick a rock style.
 
 | Do | What happens |
 |---|---|

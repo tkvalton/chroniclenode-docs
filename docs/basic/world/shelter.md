@@ -54,6 +54,14 @@ A weather lists the **kinds of sound** it makes in the **Sound** container of th
 
 If a point is inside several shelters the one that keeps off **most** counts.
 
+### All the houses of a village
+
+One shelter can serve every house. Choose **Shelter: all houses** under **Volumes**: it lands in the *Assets* folder and makes a shelter of every house there, in the shape of its walls and its roof, also of houses that come later. It needs no shape of its own. The rooms and the loft are inside; standing on the roof or in front of the door is not.
+
+A house is a node with a part named `Walls` and one named `Roof`, as for the [lamps](/basic/world/lamps#what-it-lights). All of them share the settings of this shelter. A house that should differ gets its own shelter volume.
+
+With a camera high above the house the weather stays on the screen, because the screen follows the camera. The people inside are protected all the same.
+
 ::: tip A shelter is not a roof
 A shelter volume does not stop rain. Put the volume where a roof or ceiling already is. A volume without a roof over it looks sheltered on the screen and sounds sheltered, but the rain still falls through where there is nothing to catch it.
 :::

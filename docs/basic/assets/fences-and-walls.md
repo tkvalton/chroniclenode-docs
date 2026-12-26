@@ -56,7 +56,7 @@ The settings of the style:
 
 ## Draw a line
 
-Open a world scene, press **Fences, walls, cliffs** among the [placement buttons](/basic/world/add-object) of the 3D view, and pick a style.
+Open a world scene, press **Fences, cliffs, paths** among the [placement buttons](/basic/world/add-object) of the 3D view, and pick a style.
 
 | Do | What happens |
 |---|---|

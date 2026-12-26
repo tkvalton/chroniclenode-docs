@@ -94,6 +94,7 @@ const basicSystems = [
     ['Environment', 'environment-config', 'environment_config'],
     ['Weather', 'weather', 'weather'],
     ['Shelters', 'shelter', 'shelter'],
+    ['Lamps by the hour', 'lamps', 'shelter'],
     ['Weather Tables', 'weather-tables', 'weather_table'],
     ['Uniques', 'uniques', 'uniques'],
   ], {
@@ -221,6 +222,7 @@ const basicSystems = [
     ['World Assets', 'world-assets', 'world_assets'],
     ['Fences & Walls', 'fences-and-walls', 'line_styles'],
     ['Cliffs', 'cliffs', 'cliff_styles'],
+    ['Paths', 'paths', 'terrain_textures'],
     ['Terrain Textures', 'terrain-textures', 'terrain_textures'],
     ['Foliage', 'foliage', 'foliage'],
     ['Build Size', 'build-size', 'build_size'],
