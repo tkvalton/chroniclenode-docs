@@ -19,7 +19,7 @@ The ground is painted when you finish. The first time a world uses a new ground 
 
 ## Change a path
 
-Select a path and its handles and a bar show in the 3D view. Every change is one step of **Undo**.
+Select a path and its handles and a bar show in the 3D view. Every change is one step of **Undo**. **F** shows the whole path.
 
 - **Move a point:** drag its handle.
 - **Add a point:** **Ctrl**+click on the path.
@@ -45,6 +45,12 @@ A square of 16 m of the terrain holds eight textures at most. Where it already h
 
 Paths work on a terrain of the toolkit only.
 
+## Who walks on them
+
+NPCs who go about their day (the [tasks](/basic/behaviors/behavior-scripts) of their behavior) walk along the paths of the world. They keep to the right, change roads at a fork and go round what stands in the way. Where the road is a long way round, they cut straight across.
+
+They leave the paths alone in a fight, on the run, when they follow somebody and when they only wander. For one NPC, turn off **Uses Paths** under [Movement](/basic/entities/npcs#movement).
+
 ## The kinds of path
 
 Each kind is a file in `src/data/path_styles/`. Copy one to make your own, and change it in the Inspector:
@@ -59,6 +65,7 @@ Each kind is a file in `src/data/path_styles/`. Copy one to make your own, and c
 | **Sunk** | How far the path lies below the ground beside it | `0.06 m` |
 | **Worn** | How much deeper its middle is worn. The terrain has a point every meter, so little of it shows on a narrow path | `0 m` |
 | **Shoulder** | Over how many meters the ground beside the path comes back to its own height | `1.6 m` |
+| **Detour** | How many times longer the way along the path may be before NPCs cut across. `1`: nobody goes out of their way for it | `1.4` |
 
 ## See also
 

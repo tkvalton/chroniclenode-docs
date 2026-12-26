@@ -138,6 +138,7 @@ The **Default level** is the level the NPC has when it is made. If the project u
 | **Never Moves** | A turret, a totem, a plant that bites: it turns, casts and fights from where it stands | off |
 | **Can Be Pushed** | With **Never Moves**: pushes, pulls, swaps, water and wind move it all the same | off |
 | **Opens Doors** | It opens the [doors](/basic/entities/interaction-types#door) its way leads through and shuts them again. Off for animals and the like: a closed door stops them | on |
+| **Uses Paths** | Going about its day it walks along the [paths](/basic/assets/paths#who-walks-on-them) of the world. Off for animals and the like | on |
 
 With **Never Moves**:
 
