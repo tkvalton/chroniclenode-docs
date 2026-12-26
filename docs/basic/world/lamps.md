@@ -36,6 +36,20 @@ The light of a **fire** is left alone, because its flame burns by day too. Tick 
 
 After a load, a wait or a change of the hour the lamps are right at once, without a fade.
 
+## Rooms by day
+
+By day the rooms of a house near the player get soft daylight, so they aren't nearly black at noon. It works by itself for every house with the parts `Walls` and `Roof`.
+
+- It fades in the evening, when your lamps take over, and gets weaker in bad weather.
+- The world outside stays as it is.
+- Cellars get none, and neither do places without a sun, such as caves and dungeons.
+
+Set its strength and color under **Rooms by Day** in the [Environment config](/basic/world/environment-config); `0` turns it off.
+
+::: tip Renderers
+It works in Forward+ and Mobile. In Compatibility it is off, because rooms are already bright there.
+:::
+
 ## Switched by hand
 
 A lamp that a player or an event switches stays that way until the next evening or morning, together with the other lamps and windows of its house. A saved game remembers it.
