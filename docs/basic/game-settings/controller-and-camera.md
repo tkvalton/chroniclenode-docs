@@ -78,6 +78,21 @@ Every camera also has the **Automatic Shake** options (shake on a hard landing, 
 
 The top-down cameras have their own zoom, angle and nameplate-scaling options (the camera tilts more steeply as it zooms out, and nameplates shrink with distance).
 
+### See Through: roofs and trees that hide the party
+
+Both top-down cameras can fade whatever hides the party. It is **off** by default.
+
+| Option | What it does | Default |
+|---|---|---|
+| **See Through** | Trees, houses and walls between the camera and the party fade, and come back when nobody is behind them. Their shadow and collision stay | off |
+| **See Through Rest** | How much of a faded thing is still drawn (0 = nothing). Less than 0.2 is hardly seen | `0.3` |
+| **See Through Roof** | When somebody of the party is inside a house, every node of the house with this name disappears. Empty: no roof goes | `Roof` |
+
+For your own houses: put the roof, its rafters and the chimney under **one node called `Roof`**, and give the house collision. The room stays as dark as before, so give it a light.
+
+- Hills and the cliffs of the terrain never fade.
+- An upper floor still hides whoever is below it.
+
 ## Pairings
 
 Not every pair works equally. The **Controller** and **Camera** tabs show **warnings** under the settings for a pair that would ignore something:
