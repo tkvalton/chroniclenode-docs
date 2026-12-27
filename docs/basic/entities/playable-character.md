@@ -12,6 +12,8 @@ Characters are used in three places:
 | **Companions** | A [Join Party interaction](/basic/entities/interaction-types#entity-interactions) on an NPC recruits a character into the party |
 | **Created characters** | A game with [character creation](/basic/game-settings/character-creation) lets the player make a custom character: the game stores it as a custom character definition |
 
+**To try a character** without changing any setting, open it and click **Play as this character**, under the model. The game starts in its starting world with this character alone. The next normal start has your usual party again.
+
 ## Basic properties
 
 | Field | What it does | Default |
