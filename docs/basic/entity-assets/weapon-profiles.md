@@ -76,6 +76,7 @@ Git does not keep empty folders. After a clone, the folders you have not put cli
 - **NPC.** Pick the **Weapon Profile** in the *Animations* section: an archer uses *Bow*, a wolf uses *Unarmed*. An NPC with no profile uses the old tags.
 - **A creature with no weapon** plays the **Unarmed** profile: its attack clips, its stance and its block.
 - **Abilities.** In the animation window of an ability, the category **Weapon** (and **Aim** and **Reload**) with *Auto from equipped* plays the profile of the weapon in hand. *Specific weapon* lists the profiles, and the hand (left, right, random) chooses `attack_left` for a profile with left hand attacks.
+- **Fade In.** In the same window: in how many seconds the animation comes in over what the character did before. All the way to the left it goes **by its kind**: attacks (*Weapon*, *Special Attack*) in 0.05 seconds, so that the first moments of a cut are seen, everything else slowly. It does not change when a hit lands. Casting and aiming loops have no such setting.
 - **Triggers.** A trigger whose animation [depends on the weapon](/basic/entity-stats/trigger-tags#entity-reactions) has a list for each profile in the animation map, and one for *unarmed*.
 - **No stance clip.** A profile whose `stance` folder is empty holds the default combat idle of the animation map.
 
