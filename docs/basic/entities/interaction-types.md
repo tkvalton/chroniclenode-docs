@@ -66,7 +66,7 @@ A locked door is a wall to an NPC, except for one that carries its key, who lock
 
 Characters of every [size](/basic/world/terrain-navigation#entity-sizes) find their way through the doors they fit through; a big one that does not fit looks for another way. For this the toolkit uses the **navigation layers 20 to 32** (body sizes, keys): leave them free in your project.
 
-A closed door blocks the way; an open door does not. A locked door shows its locked animation and plays its locked sound until the key is used.
+A closed door blocks the way; an open door does not. A locked door shows its locked animation and plays its locked sound until the key is used. The interact key shuts an open door again: its prompt hangs at the leaf, and anything else within reach goes first unless the player looks at the door. A door with **Auto close** is not offered to the key while it is open, but a click still shuts it.
 
 ### Container
 
