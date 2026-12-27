@@ -50,6 +50,16 @@ A skeleton without the two foot points plays effects for the feet once, on its b
 
 The two **grips** (**Main hand grip**, **Off hand grip**) are points too: the weapon meshes of the skeleton are under them. A weapon mesh has its **pivot at the handle**, so setting the grip once in the palm makes every weapon sit in the hand. A weapon's own offset, set in [Equipment Meshes](/basic/entity-assets/equipment-meshes) with its Grip tool, is added on top of the grip for one weapon that needs it.
 
+### Weapons at rest
+
+Eight more places say where a weapon hangs when it is put away: **Hip left** and **Hip right** for one-handed weapons, **Back** for two-handed weapons, spears, staffs, bows and shields, and the **Quiver**. A place is where the grip is while the weapon hangs there, so a weapon keeps its own offset.
+
+They are optional. A skeleton without them says **none** in grey, and once no other point is missing the button above the list reads **Add places for weapons at rest**. They start where a person carries them, for the size of the skeleton. Two settings of the skeleton scene, **Rest Over Cloak** and **Rest In Scabbard**, say how far a weapon moves out over a cloak or in its scabbard.
+
+::: info
+The places are there to be set up. Characters do not hang their weapons on them yet.
+:::
+
 ### Equipment mesh holders
 
 The nodes that hold the meshes of equipment (a helmet, shoulder pads, a cloak) are separate from the points. They are listed by the [equipment types](/basic/equipment-definitions/equipment-type) that use them, and the points tool does not change them.
