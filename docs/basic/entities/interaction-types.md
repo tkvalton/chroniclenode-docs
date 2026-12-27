@@ -129,7 +129,7 @@ A teleporter between two places, like a staircase, a tunnel or a portal. Both en
 
 | Field | What it does | Default |
 |---|---|---|
-| **Trap effect** | The [effect](/basic/abilities-and-effects/effects) applied to whoever sets it off | none |
+| **Trap effect** | The [effect](/basic/abilities-and-effects/effects) applied to whoever sets it off. Without one the trap still goes off and harms nobody, such as a tripwire with bells; events can react to it | none |
 | **Trigger mode** | **Proximity** (something walks in), **Interaction** (it is used) or **Event call** (only an [event](/basic/events-and-quests/events) triggers it) | Proximity |
 | **Reusability** | **One time**, **Cooldown** (with *Cooldown duration*) or **Unlimited** | One time |
 | **Visible when armed** | The trap can be seen | on |
