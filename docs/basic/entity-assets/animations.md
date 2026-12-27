@@ -88,6 +88,8 @@ A pack can **inherit** from another. A `humanoid_female` that has no jump animat
 | **Parent Pack** | The pack this one inherits from, or none |
 | **The map** | One drop-down for each animation: pick the file that plays. The groups are Movement (idles, walk, crouch walk, run, sprint, strafe, turn, crouch turn, jump, fall, landing, swim, fly: each fly animation that is empty plays the swimming one, see [Flying](/basic/world/flying#animations-of-flying)), Combat System (dodge and hit, and the old combat idle, block, sheathe and unsheathe lists while a map still has something in them), Death and Interact Object. A set can have several death animations: a character dies with one of them, the same one on every machine and after a load |
 
+**Sprint.** A character that moves much faster than its normal speed can sprint ahead instead of running with faster legs. Set `sprint_pace` on the pack's `animation_map.tres` (in the inspector): how many times the speed of the run your sprint clips are made for, for example 1.5. At 0 the pack only runs, unless its run and sprint clips say their stride in metres (metadata `stride`).
+
 An animation left empty falls back to the parent's. Opening the tab also makes the folders of the weapon profiles in every pack that lacks them.
 
 ## Trigger animations

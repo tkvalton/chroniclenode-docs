@@ -25,7 +25,8 @@ humanoid/
       attack/                     attack clips; one is picked at random each time
       attack_left/                attack clips of the left hand (only with Left hand attacks)
       stance/                     the combat idle held with the weapon (the first clip is used)
-      block/                      block clips; one is picked at random
+      block/  parry/              block and parry clips; one is picked at random
+      carry/                      standing, walking and running with the weapon in hand (optional)
       dodge/  hit/                dodge and being hit with this weapon (optional)
       sheathe/  unsheathe/        putting the weapon away and drawing it
       aim/  reload/               only for a ranged profile
@@ -40,6 +41,8 @@ humanoid/
 | `stance` | The combat idle of the weapon: how the creature stands and moves while it fights with it | While the creature is in combat. The first clip (by name) is used; keep one |
 | `block` | The clips of a block | When a [trigger](/basic/entity-stats/trigger-tags) called *Block* fires. With no clip the old block of the animation map plays |
 | `dodge`, `hit` | The clips of a dodge and of being hit while holding this weapon | When a trigger called *Dodge* or *Hit* fires. With no clip the dodge and hit of the animation map play |
+| `parry` | The clips of a parry | When a trigger called *Parry* fires and the animation map has no clip for it |
+| `carry` | How the creature stands, walks, runs, sprints, crouches and falls with this weapon in hand. The names begin with `idle`, `walk_f`, `run_bl`, `sprint_f`, `crouch_idle`, `crouch_f`, `fall_start`, `fall_loop` or `land` (`run_f_great`) | While the weapon is in the hand. What is missing plays as without a weapon |
 | `sheathe`, `unsheathe` | The clips of putting the weapon away and drawing it | When the fight starts and ends, if **Draw weapons in combat** is on in [Gameplay Config > Combat](/basic/game-settings/gameplay-combat) (a profile with no clip uses the old fixed lists of the animation map) |
 | `aim`, `reload` | The aim and reload clips of a ranged weapon | An ability whose animation is **Aim** or **Reload** |
 
@@ -59,6 +62,9 @@ All the clips of a pack are put in one library by name. Two clips with the same 
 | **Left hand attacks** | Adds the `attack_left` folder |
 | **Ranged weapon** | Adds the `aim` and `reload` folders |
 | **Folders** | The folder name of the profile (made from its name when you made it; it never changes) and what each subfolder is for |
+| **With a shield**, **With a second weapon** | The profile used while the other hand holds something too. It changes the stance, the walk, the block, the hits, the parry and the drawing; the attack stays that of the weapon |
+| **Borrows clips from** | For a kind of clip a pack has none of in this profile, the clips of another one are played |
+| **Main hand**, **Off hand** (Put away) | Where the weapon hangs while it is put away: hip or back, or it stays in the hand. See [below](#drawing-and-putting-away) |
 | **Animation packs** | For every pack, how many clips each folder has. **Green**: every folder has clips. **Orange**: the attack or the stance folder is empty (the other folders are optional) (a pack that has none takes its parent's clips: the count says *(parent)*). **Make the folders in every pack** makes the folders that are missing |
 | **Used by** | The weapon classes and NPCs that use the profile |
 | **From the old tags** | Only shown when the project still has weapon classes or NPCs with the old tags, old animation files or old fixed lists in an animation map. Three buttons, see below |
@@ -79,6 +85,16 @@ Git does not keep empty folders. After a clone, the folders you have not put cli
 - **Fade In.** In the same window: in how many seconds the animation comes in over what the character did before. All the way to the left it goes **by its kind**: attacks (*Weapon*, *Special Attack*) in 0.05 seconds, so that the first moments of a cut are seen, everything else slowly. It does not change when a hit lands. Casting and aiming loops have no such setting.
 - **Triggers.** A trigger whose animation [depends on the weapon](/basic/entity-stats/trigger-tags#entity-reactions) has a list for each profile in the animation map, and one for *unarmed*.
 - **No stance clip.** A profile whose `stance` folder is empty holds the default combat idle of the animation map.
+
+## Drawing and putting away
+
+With **Draw weapons in combat** on in [Gameplay Config > Combat](/basic/game-settings/gameplay-combat), a creature can carry its weapons on hip and back while it is calm:
+
+1. Its model needs **resting places**. Add them to the skeleton with the Points tool, under *Weapons at rest*.
+2. In the profile, under **Put away**, choose where each hand's weapon hangs.
+3. Put a clip in `unsheathe` and one in `sheathe`. The weapon changes over halfway through the clip, or at the seconds you give in the clip's metadata `change`: a dictionary such as `{"Right": 0.17, "Left": 0.2}`.
+
+The weapon is drawn when a fight starts and put away shortly after it ends. A weapon ability outside a fight has it in the hand at once. In the water the hands are empty. A model without resting places keeps its weapon in the hand and only plays the clips.
 
 ## Tutorial: a rifle
 
