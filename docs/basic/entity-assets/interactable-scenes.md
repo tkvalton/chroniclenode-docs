@@ -44,6 +44,19 @@ It is saved to `res://src/data/meshes/interactable_models/`, selected, and opene
 
 It opens, closes, blocks the way when shut, can be locked and is used by NPCs like any other door. The front of a door is its +Z side (+X for a mesh that is wide along Z).
 
+### All doors of a house at once
+
+A house scene can say where its doors hang. Select such a house in a world, and a bar over the 3D view shows **Put the doors in** and how many are in already. The button hangs a working door at every doorway that has none, as one step of Undo. Press it again after you moved the house: it brings the doors along.
+
+To prepare a house of your own, put a **Marker3D** at the hinge of each doorway inside its scene and give it metadata:
+
+| Metadata | What it says |
+|---|---|
+| `door` | The path of the scene of the door leaf |
+| `door_opens` | Optional: how far the leaf turns when it opens, in radians. Minus turns it the other way |
+
+A door made from that leaf must be in the database: make it with **Door from a mesh...** and leave **Ready to place** on.
+
 ## A container from a scene
 
 **Container from a scene...** makes a chest or a cupboard out of a scene whose lid, doors or drawers are loose parts:
