@@ -49,10 +49,16 @@ A **River (follows a path)** is a movement volume whose space is not a box but a
 
 #### Draw it
 
-1. Open the **Volumes** palette and choose **River (follows a path)**. The palette shows **Water above ground**: how high the water goes above the ground where you click (0.5 m to start with). The river is a sheet of water over the ground: sculpt the bed with the [terrain tools](/basic/world/terrain-painting) first, then put the water a little above it.
-2. **Click on the ground** for each point. The river is made at the first click and follows the mouse as you go.
-3. **Drag while you click** to pull the curve of that point. A plain click leaves the curve to the toolkit (**Auto**: a smooth curve through the points around it, nothing to pull).
+1. Open the **Volumes** palette and choose a size: **Brook** (2.5 m wide, can be waded), **Stream** (5 m, can be waded) or **River** (8 m, too deep to wade). On a terrain of the toolkit it digs its own bed, see below. **Water above ground** is how high the water stands against the ground where you click; it starts a little below it (-0.3 m).
+2. **Click on the ground** for each point, **from the source to the mouth**: the water never runs uphill. The river is made at the first click and follows the mouse as you go.
+3. The curve is smooth by itself (**Auto**). Bend it afterwards with the handles.
 4. **Enter** or a **double click** ends the river (one step of Undo). **Backspace** takes the last point back. **Esc** throws the river away; a second **Esc** stops the tool.
+
+#### Its bed
+
+With **Digs its bed** ticked in the bar (a river you draw has it on), the river shapes and paints the ground under it: it cuts through a rise and stands on low banks over a dip. The field beside the tick is how **deep** the bed is in the middle. Move, delete or undo the river and the old ground comes back. A [path](/basic/assets/paths#where-a-path-meets-water) that crosses it becomes a ford or needs a bridge, and the banks come down gently at a ford.
+
+The **Bed** page of the [Unique Object panel](/basic/world/unique-object-tool#volumes) has the rest: the width of the banks, and the ground texture and how far it is painted beside the water. Untick **Digs its bed** for a sheet of water over ground that you [sculpt](/basic/world/terrain-painting) yourself. Rivers from before this stay as they were.
 
 #### Shape it
 
@@ -60,7 +66,7 @@ Select the river: a bar shows over the viewport and every point of the course ge
 
 | Handle | What dragging it does |
 |---|---|
-| **The point** (a dot on the course) | Moves the point. It slides over the ground at the *Water above ground* of the river. Hold **Alt** to move it freely sideways at its own height (to make the water run downhill or level) |
+| **The point** (a dot on the course) | Moves the point. It slides over the ground at the *Water above ground* of the river. Hold **Alt** to move it freely sideways at its own height |
 | **The bank** (a small dot at the side of the river) | Widens or narrows the river **at this point**. Between two points the river changes width smoothly |
 | **The curve** (small dots joined to the point by a line; only on the point you are editing, and only when its curve is not Auto) | Pulls the curve out of the point |
 | **The arrows** (red X, green Y, blue Z, on the point you are editing) | The **move gizmo**: drag the tip of an arrow to move the point along that axis only. Y lifts or lowers it off the ground. Hold **Ctrl** for steps of a centimeter |
@@ -78,6 +84,7 @@ The width set in the **River** page of the [Unique Object panel](/basic/world/un
 The tool marks stretches that will not work, in red on the course and in the warnings of the node:
 
 - **A bend tighter than half the width.** The banks would fold on the inside of the bend. The ribbon narrows there so that it does not fold, but round the bend or narrow the river.
+- **Ground more than 4 m above the water.** The river would have to dig a gorge: lead it round the rise, or draw it from higher up.
 - **A slope steeper than 25 degrees.** A river does not fall, and **waterfalls are not supported**: lower the points gradually.
 
 #### Join it to a lake or another river
