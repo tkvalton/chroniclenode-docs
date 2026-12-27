@@ -63,6 +63,7 @@ A scene can bring clips that show what the object does. All of these are optiona
 | Crafting bench | `work`, `idle` | `work` runs for as long as something started at this bench is being made (let it loop), then `idle` |
 | Trap | `trigger`, `armed`, `disabled` | It strikes, it is ready again, it no longer works |
 | Mailbox | `mail`, `no_mail` | Whether the player has unread mail |
+| Readable | `use` | Each time somebody opens it, such as a page that turns. It must not loop |
 | Gathering node | `grow` | It grows back while a player is near. Its other clips are picked on the interactable |
 | Rabbit hole | `idle`, `disabled`, `broken` | Its state |
 | Switch, lamp | `switch_on`, `switch_off`, `broken`, `locked` | Its state, and trying it while it is locked |
