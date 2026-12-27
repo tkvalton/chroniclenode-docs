@@ -95,6 +95,8 @@ Drag an **end** of the river onto a lake (or onto another river) and it **joins*
 - takes the **width** of the river it joins (for a lake it keeps its own);
 - **fades out** over its last two meters, into the edge of the lake, so there is no seam.
 
+A river that [digs its bed](#its-bed) does more: an end within 1.5 m of the other water runs on into it by itself, no bank closes the mouth, and in a lake the mouth widens and the current dies away. Move the other water and the river digs its way there again, up to about 12 m; farther away a warning says so.
+
 Drag the end away to free it, or press **Free start / Free end** in the bar. If you **move the lake** (or raise or lower it), the river **follows by itself**: its end keeps the height of the water it joins. **Join ends again** only looks again for water under each end (for an end that is over other water now). A tributary joins the middle of another river the same way: both flows act on a swimmer where they meet.
 
 #### Let a free end fade out
