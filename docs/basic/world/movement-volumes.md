@@ -85,7 +85,7 @@ The tool marks stretches that will not work, in red on the course and in the war
 
 - **A bend tighter than half the width.** The banks would fold on the inside of the bend. The ribbon narrows there so that it does not fold, but round the bend or narrow the river.
 - **Ground more than 4 m above the water.** The river would have to dig a gorge: lead it round the rise, or draw it from higher up.
-- **A slope steeper than 25 degrees.** A river does not fall, and **waterfalls are not supported**: lower the points gradually.
+- **A slope steeper than 25 degrees.** Lower the points gradually, or lead the river [over a cliff](#let-it-fall-over-a-cliff) if it should fall.
 
 #### Join it to a lake or another river
 
@@ -118,6 +118,31 @@ The height of the path is the surface: a path that goes down makes a river that 
 Everything else works as for a box: the presets, the look and its shader inputs, *Affects*, breath, the effects inside, the camera and sound, the reflection probe. A probe is one picture from one point, so a river gets **one probe for each stretch** of its course: **Reflection probe length** in the *Reflections* page (40 m by default; at most 24 probes, a very long river gets longer stretches). Click the water in the viewport to select the river.
 
 The river is made of boxes (one for each piece, tipped with the slope) that the game uses to know who is in the water; they are not saved with the scene, and they are made again when you edit the river. What is saved is the **Path** (a `Path3D` child, which you can also edit with the Godot tools) and, on the river, the width and curve mode of each point.
+
+### A lake of any shape
+
+The **Water** tile gives a box. For a pond, a lake or a sea with a shore of its own, the *Volumes* palette has two more tiles:
+
+- **Lake (draw its shore).** Click on the ground round the shore, point by point. Enter or a double click ends it, Backspace takes the last point back. The lake digs its bed into the terrain, shallow at the shore.
+- **Lake (fills a hollow).** Click in a hollow of the terrain, move the mouse up its side to where the shore should be, and click again. The shore finds itself.
+
+Select the lake: every point of the shore gets a handle, and a bar shows over the viewport. **Drag a point** to move it; **Ctrl + click** adds a point to the nearest side. Every change is one step of Undo, the ground included, and deleting the lake gives the old ground back.
+
+| In the bar | What it does |
+|---|---|
+| **Water height** | How high the water stands. You can also drag the lake up and down |
+| **Finds its shore** | The shore follows the ground round the hollow, however high the water stands. Off: you shape it by its points |
+| **Soft shore** | The shore runs in curves through its points. Off: straight from point to point |
+| **Digs its bed** | Digs a bed with a bank round it: **Bed depth** is how deep, **Shallow for** over how many meters it goes down. Off: a sheet of water over the ground as it is |
+| **Paints its bed** | For a lake that does not dig: the ground under the water becomes its bed, so no grass stands in the water. Trees stay. Lower the water and what falls dry has its old ground again |
+| **Open from here** | No shore from this point to the next: the bed stays deep and no bank is made. This is how a lake becomes a **sea** that goes on past the land |
+| **Remove point** | Takes the point away (a lake keeps at least three) |
+
+A shore that crosses itself is told in red: move a point until no two parts cross. A [river](#join-it-to-a-lake-or-another-river) that ends on the lake joins it. In all else it is a volume like any other: the look, swimming, wading, breath, effects and navigation of this page work the same.
+
+::: tip Very large lakes
+A change to a sea of several hundred meters takes the editor a while (13 to 16 seconds for 600 x 600 m on the test computer), because all of its ground is painted again. In the game it costs next to nothing.
+:::
 
 ### The shore and the bed: wet ground and caustics
 
