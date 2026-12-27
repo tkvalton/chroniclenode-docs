@@ -54,6 +54,23 @@ It opens, closes, blocks the way when shut, can be locked and is used by NPCs li
 
 Your scene is used as it is, never changed. The new container is empty: give it [loot rules](/basic/items/loot-rules) to fill it. Leave some room behind a rounded lid, or it opens into the wall.
 
+## Clips the objects play
+
+A scene can bring clips that show what the object does. All of these are optional, and a missing one is simply not played:
+
+| Object | Clips | When |
+|---|---|---|
+| Crafting bench | `work`, `idle` | `work` runs for as long as something started at this bench is being made (let it loop), then `idle` |
+| Trap | `trigger`, `armed`, `disabled` | It strikes, it is ready again, it no longer works |
+| Mailbox | `mail`, `no_mail` | Whether the player has unread mail |
+| Gathering node | `grow` | It grows back while a player is near. Its other clips are picked on the interactable |
+| Rabbit hole | `idle`, `disabled`, `broken` | Its state |
+| Switch, lamp | `switch_on`, `switch_off`, `broken`, `locked` | Its state, and trying it while it is locked |
+
+When a world appears or a game is loaded, each object shows its state at once: nothing swings or flashes. A clip that does not loop stays in its last pose.
+
+**Where a lamp's light stands:** put a marker called `LightPoint` in its scene. Without one, the light stands at the origin of the object.
+
 ## See also
 
 - [Interactables](/basic/entities/interactables) for choosing a scene.
