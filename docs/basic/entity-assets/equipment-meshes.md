@@ -79,6 +79,21 @@ These are set in the **3D view** of the weapon too: it is held in the hand of th
 
 The weapon is held by the **grip** of the skeleton (set once per skeleton in [Skeletons](/basic/entity-assets/skeletons#the-weapon-grips)), and a weapon's pivot should be its handle. The position and rotation offsets are only for a weapon whose model does not have its pivot at the handle.
 
+### Which way a new weapon points
+
+Make all your weapons the same way round, and one grip for each skeleton fits them all. A good rule, with the **middle of the fist at the origin**:
+
+| Weapon | Direction |
+|---|---|
+| Sword, axe, mace, staff, spear | Along **+Z**, out of the fist on the thumb's side. A single edge, or the bit of an axe, looks to **-Y** |
+| Bow | Limbs along **+Z** and **-Z**, the arrow flies to **-Y** |
+| Crossbow, gun | The barrel points to **-Y**, where the knuckles point |
+| Shield | The face looks to **+X**, the strap is at the origin |
+
+Set the **enchant** place of every weapon made this way: without one, the glow stands along **+Y**.
+
+A weapon is **one mesh**: a scene with several parts can't be held. Give the blade, the fittings and the handle a **surface** each, in the same order in all your weapons. An item can then give each surface its own [material](/basic/items/items), so an iron and a steel sword are the same mesh.
+
 ## See also
 
 - [Skeletons](/basic/entity-assets/skeletons) for the skeletons these go on, [Items](/basic/items/items) and [Equipment Type](/basic/equipment-definitions/equipment-type).

@@ -32,7 +32,7 @@ Every item has these.
 | **Display name**, **Description**, **Icon** | What the inventory, tooltips and vendors show | |
 | **Color** | A color for the item in the editor lists | white |
 | **Item model** | The 3D mesh that shows the item in the world | none |
-| **Material override** | Materials that replace the ones of the model | none |
+| **Material override** | Materials that replace the ones of the model, one for each surface: in the hand and on the ground | none |
 | **Quality** | The [quality](/basic/equipment-definitions/quality) of the item (common, rare, epic). The interface uses it for the color of the item's border and name. `None` = no quality. **Randomize** next to it makes a [generated item](/basic/items/item-generation) pick its quality from the qualities you tick below it (the chance of each is its drop weight) | none |
 | **Stackable**, **Max stack size** | Whether several of the item share one slot in the bag, and how many. Consumables and materials start with a maximum of `99` | not stackable, `1` |
 | **Vendor value** | What the item is worth, in the currency of the vendor. A vendor pays a share of it and sells at a multiple of it (see [Vendors](/basic/items/vendors#prices)). An item with a value is always worth at least `1` | `0` |
