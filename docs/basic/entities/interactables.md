@@ -79,6 +79,18 @@ By default an object is scenery. These switches make it a thing that can be atta
 
 When the master pool of an object empties, it is **destroyed**: it plays its `destroyed` animation (if the scene has one), its destroyed sound and its destruction VFX, stops being a target, and refuses to be used.
 
+### Clips for being hit
+
+An object with stats plays a clip of its scene when it is hit. All of them are optional, and a missing one falls back to a simpler one, down to `hit`:
+
+| Clip | Plays |
+|---|---|
+| `hit` | At any hit that has no better clip, and for damage over time |
+| `hit_front`, `hit_back`, `hit_left`, `hit_right` | By the side the blow **comes from**, seen from the object itself: its front is +Z, its left +X. So `hit_front` tips backwards |
+| `hit_heavy` | At a critical hit, or one that takes a quarter or more of the full health. With a side too: `hit_heavy_left` |
+
+Each hit starts its clip again, so keep them short and let them end where the object stands at rest. The hit that destroys the object plays only `destroyed`.
+
 ## Loot
 
 Under the interaction. Any interactable can have [loot rules](/basic/items/loot-rules), not only containers: each is a [loot table](/basic/items/loot-tables) with a trigger. **On Initialize**: the object holds it from the start. **On First Access**: it is rolled the first time the object is opened (a chest), at the item level you choose. **On Destroyed**: it is rolled when the object is destroyed (it needs an object that [can be targeted](#targeting-and-stats), so it has health). What a destroyed object leaves is lootable like a corpse: a destroyed chest can still be opened, and a plain crate with no interaction becomes openable like a container. See [Loot Rules](/basic/items/loot-rules).
