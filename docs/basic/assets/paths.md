@@ -1,10 +1,10 @@
 # Paths
 
-A **path** is a road or a trail that you draw by clicking its points in the 3D view. It is painted on the [terrain](/basic/world/terrain) and evens the ground under it a little; the grass keeps off by itself. It has no mesh, so it costs nothing in the game.
+A **path** is a road or a trail that you draw by clicking its points in the 3D view. It is painted on the [terrain](/basic/world/terrain) and evens the ground under it a little; the grass keeps off by itself. It has no mesh, so it costs nothing in the game; only the wheel ruts of a cart track are a thin strip on it.
 
 ## Draw a path
 
-Open a world scene, press **Fences, cliffs, paths** among the [placement buttons](/basic/world/add-object) of the 3D view, and pick a kind of path: **Cobbles** or **Dirt road**.
+Open a world scene, press **Fences, cliffs, paths** among the [placement buttons](/basic/world/add-object) of the 3D view, and pick a kind of path: **Cobbles**, **Dirt road** or **Cart track** (two wheel ruts with grass left between them).
 
 | Do | What happens |
 |---|---|
@@ -45,6 +45,13 @@ A square of 16 m of the terrain holds eight textures at most. Where it already h
 
 Paths work on a terrain of the toolkit only.
 
+## Where a path meets water
+
+- **Shallow water**, up to the depth a character can wade: the path goes on under it, a ford. Wheel ruts stop at the edge of the water.
+- **Deeper water, or lava:** the path stops at both banks, the place is outlined in orange, and the bar says **Needs a bridge**. Put a bridge there yourself.
+
+Move the water and the path follows, in the same step of **Undo**.
+
 ## Who walks on them
 
 NPCs who go about their day (the [tasks](/basic/behaviors/behavior-scripts) of their behavior) walk along the paths of the world. They keep to the right, change roads at a fork and go round what stands in the way. Where the road is a long way round, they cut straight across.
@@ -66,6 +73,16 @@ Each kind is a file in `src/data/path_styles/`. Copy one to make your own, and c
 | **Worn** | How much deeper its middle is worn. The terrain has a point every meter, so little of it shows on a narrow path | `0 m` |
 | **Shoulder** | Over how many meters the ground beside the path comes back to its own height | `1.6 m` |
 | **Detour** | How many times longer the way along the path may be before NPCs cut across. `1`: nobody goes out of their way for it | `1.4` |
+
+Under **Wheel ruts**:
+
+| Setting | What it does | Default |
+|---|---|---|
+| **Ruts** | Two ruts of cart wheels run along the path | off |
+| **Rut Gauge** | How far apart the two are, from middle to middle | `1.44 m` |
+| **Rut Depth** | How high the earth beside a rut is thrown up | `0.055 m` |
+| **Rut Dark** | How dark it is down in them: `1` is damp earth | `1` |
+| **Ridge** | How much of the grass is left between them: `0` is bare ground | `1` |
 
 ## See also
 
