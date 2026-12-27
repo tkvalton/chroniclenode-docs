@@ -103,6 +103,14 @@ Drag the end away to free it, or press **Free start / Free end** in the bar. If 
 
 An end that joins nothing stops in a straight edge. Select its point and tick **Fades out** in the bar, with the length beside it (0.6 m to begin with): for a river that runs over the lip of a waterfall, or begins at a spring.
 
+#### Let it fall over a cliff
+
+Draw a river from the high side over a cliff made with the cliff tool, and a **waterfall** appears: as wide as the river and as high as the cliff, with stones in the edge and a pool with foam below. It follows when you move the cliff or the river, and one Undo takes it back.
+
+- **Makes Falls** (inspector) is on for new rivers. A river that was there before keeps it off until you tick it.
+- **Fall Style** holds the look of the water and the stones. Clear it to get only the gap in the rock, for a waterfall you place by hand.
+- The bar warns when a fall is wider than 12 m, lower than 1 m or higher than 20 m, or when there is no room for it.
+
 #### What it is
 
 The height of the path is the surface: a path that goes down makes a river that runs downhill, and the swimming and wading follow it. **The flow runs along the river** at every bend, at the *Flow strength* of the volume: a swimmer is carried round the bend, and the ripples of the river shader stream along it. The arrows in the viewport follow the course.
