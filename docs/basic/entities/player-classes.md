@@ -68,7 +68,9 @@ See [Action bars and keybinds](/basic/game-settings/action-bars-and-keybinds#the
 
 ## Starting equipment
 
-The **Equipment Properties** section lists the [items](/basic/items/items) the class is wearing at the start, one for each [slot](/basic/equipment-definitions/equipment-slot) (the key is the slot and its number, such as *Main Hand:0*). A [playable character](/basic/entities/playable-character) can replace the list with its own. Starting gear is put on without checking [requirements](/basic/shared-systems/requirements).
+The **Equipment Properties** section lists the [items](/basic/items/items) the class is wearing at the start, one for each [slot](/basic/equipment-definitions/equipment-slot) (a slot that is there twice, such as a ring finger, has a row for each). A [playable character](/basic/entities/playable-character) can replace the list with its own. Starting gear is put on without checking [requirements](/basic/shared-systems/requirements).
+
+The gear remembers the slot itself, not its name: rename an equipment slot at any time and the gear stays. When a slot is deleted, locked for the class or there fewer times than before, its item stays in the list with a warning until you move or remove it.
 
 ## Locked equipment slots
 

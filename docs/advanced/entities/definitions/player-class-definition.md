@@ -69,7 +69,7 @@ Theme color for this class used in UI. White = no color of its own: its bars tak
 
 ### Dictionary starter_equipment =  {#prop-starter-equipment}
 
-Starting equipment mapped by slot_key (e.g., "MainHand:0") -&gt; item_id
+Starting equipment: the key is "slot id:place" (the place counts from 0), the value the item id. Older records with the name of the slot in the key are read as well
 
 *Progression*
 

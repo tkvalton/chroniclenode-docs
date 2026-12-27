@@ -83,7 +83,7 @@ Starting level for this character (if 0, starts at level 1)
 
 ### Dictionary equipment_override =  {#prop-equipment-override}
 
-Starting equipment override (if empty, uses class starter_equipment) Format: Dictionary[int, int] where key is "SlotName:instance" and value is item_id
+Starting equipment override (if empty, uses class starter_equipment) Format: a dictionary whose key is "slot id:place" (the place counts from 0) and whose value is the item id. Older records with the name of the slot in the key are read as well
 
 *Starting Inventory*
 
