@@ -76,8 +76,11 @@ By default an object is scenery. These switches make it a thing that can be atta
 | **Targetable by AoE** | Area abilities hit it: a fireball breaks the crates | off |
 | **Object has stats** | Turns on automatically when either switch above is on. The object gets a **stats data** (the same section as a [class](/basic/entities/player-classes#stats)): a health pool, defenses, [immunities](/basic/abilities-and-effects/immunities) | off |
 | **Damage threshold** | The share of health under which the object counts as **damaged** (`70 %` = below 70 % health). It plays the *damaged* sound once, and a door reads it: *Can open when damaged* off keeps a damaged door shut | `70 %` |
+| **In the way when destroyed** | Off: once it is destroyed, everybody walks over the pieces, and arrows and sight pass | on |
 
 When the master pool of an object empties, it is **destroyed**: it plays its `destroyed` animation (if the scene has one), its destroyed sound and its destruction VFX, stops being a target, and refuses to be used.
+
+**Stands in the way** (on by default) decides the same for the whole object. Turn it off for what lies flat or is not solid, such as a letter or rings on the water. It is still found with a click and with the interact key. An object that can be attacked is then hit only by what is aimed at it: arrows and areas pass.
 
 ### Clips for being hit
 
