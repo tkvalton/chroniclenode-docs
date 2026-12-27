@@ -44,6 +44,16 @@ It is saved to `res://src/data/meshes/interactable_models/`, selected, and opene
 
 It opens, closes, blocks the way when shut, can be locked and is used by NPCs like any other door. The front of a door is its +Z side (+X for a mesh that is wide along Z).
 
+## A container from a scene
+
+**Container from a scene...** makes a chest or a cupboard out of a scene whose lid, doors or drawers are loose parts:
+
+1. Save your scene **shut**, its front to +Z, and name the loose parts `Lid`, `Door`, `DoorLeft`, `DoorRight`, `Drawer1`, `Drawer2` and so on. The origin of a lid or a door is at its hinge.
+2. Choose the scene. Every part that was found has a row: untick what should stay shut, and set how far it opens.
+3. Leave **Ready to place** on to get the interactable with a Container interaction too. It is then under the **Interactables** button of the placement tool.
+
+Your scene is used as it is, never changed. The new container is empty: give it [loot rules](/basic/items/loot-rules) to fill it. Leave some room behind a rounded lid, or it opens into the wall.
+
 ## See also
 
 - [Interactables](/basic/entities/interactables) for choosing a scene.
