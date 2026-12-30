@@ -43,7 +43,7 @@ The demo has effects of each kind to try the previews with.
 | **Search**, **Refresh** | Filter by name (the search works together with the two lists); read the folders again |
 | **Import** | Copy effect files in; you choose the type |
 | **Settings > Add New VFX Scene** | Makes a new scene of a type, with the right root node, and opens it |
-| **Settings > Validate All VFX** | Checks every scene (root type, required nodes) and lists the failures |
+| **Settings > Validate All VFX** | Checks the name and the root node of every effect and lists what is wrong. **Repair** puts right a root that does not say its kind (or says another one), after showing you every file and the line it would write |
 | **Settings > Find Missing VFX** | Lists every VFX selection in your data that points at an effect no longer in the library, with a button that clears them (see [Deleting an effect](#deleting-an-effect-and-missing-vfx)) |
 | **Settings > Delete Selected VFX** | Deletes the selected effect (to your system's trash); if your data uses it, first shows where and offers to clear those selections |
 | **Open in Editor** | Under the preview: opens the selected scene (a material or an image cannot be opened, the button says so) |
@@ -73,6 +73,8 @@ An **environmental** effect is scenery rather than an ability effect: a campfire
 ## Building an effect scene
 
 **Add New VFX Scene** makes the root node for the type you choose. Then build the effect under it with ordinary Godot nodes: particles, meshes, lights, an `AnimationPlayer`.
+
+The root of an effect is right when it is a `Node3D` and either has **no script** and the metadata `vfx_kind` with the name of its folder (`loop`, `oneshot` ...), or has the **class of its folder** (`VFXLoop` ...), or a script of your own that extends that class. The VFX tab looks at the roots by itself while it is open: a wrong one turns red in the list, and its tooltip says why. Imported scenes are checked at once.
 
 - **How it ends.** A one-shot effect ends when its animation or its particles finish. Give the scene an `AnimationPlayer` with the animations below, or particles that are set to one-shot.
 - **Start, loop and end.** If the scene has an `AnimationPlayer`, the game plays the animation named `start` (or `Start`, `Init`, `Begin`), then `loop` (or `Loop`, `Idle`, `idle_loop`), and when the effect is stopped, `end` (or `End`, `Finish`, `Stop`, `Exit`). A loop with no `end` animation fades out and stops (see [Fading in and out](#fading-in-and-out)).
