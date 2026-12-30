@@ -62,7 +62,7 @@ Every surface (layer) of a mesh can be restricted to some materials, so a player
 |---|---|
 | **Layer** | Which surface of the mesh you are editing ("Surface 0: blade") |
 | **Category filter** | Shows the materials of one category |
-| **Available / Allowed materials** | Move materials between the two lists with **Add Selected** and **Remove Selected**. A surface with no allowed list accepts any material |
+| **Available / Allowed materials** | Move materials between the two lists with **Add Selected** and **Remove Selected**. A surface with no allowed list accepts any material. They are sorted by family: the folder a material is in, or the second word of a shared material's name (`Shared_Metal_Steel_01` is a metal) |
 | **Preferred material** | The one used when nothing else is chosen |
 
 ### Weapons
