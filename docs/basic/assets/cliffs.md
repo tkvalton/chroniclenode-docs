@@ -34,7 +34,7 @@ Select a cliff and its handles and a bar show in the 3D view. Every change is on
 | In the bar | What it does | Default |
 |---|---|---|
 | The style list | What rock the cliff is made of | |
-| **Edit style** | Opens the style in **Assets > Cliffs** | |
+| **Edit style** | Opens the style in **World Builder > Cliffs** | |
 | **Other pieces** | Chooses again among the pieces along the edge and at the foot | |
 | **Closed** | Joins the last point to the first | off |
 | **Ends run out** | Both ends go down into the ground. Off: an end stands as high as its point, for an end against something | on |
@@ -59,9 +59,9 @@ The rock is solid. After you draw or change a cliff, [bake the navigation](/basi
 
 ## Make a style
 
-<Shot name="cliffs-styles" caption="Assets > Cliffs, with a style made of simple pictures." />
+<Shot name="cliffs-styles" caption="World Builder > Cliffs, with a style made of simple pictures." />
 
-Open **Assets > Cliffs** and press **New style**. Type a **Name** and give it pictures. The preview shows a short cliff of the style, with a bend each way and both ends running out. A change to a style shows in the cliffs of the open scene that have it.
+Open **World Builder > Cliffs** and press **New style**. Type a **Name** and give it pictures. The preview shows a short cliff of the style, with a bend each way and both ends running out. A change to a style shows in the cliffs of the open scene that have it.
 
 ### Rock
 

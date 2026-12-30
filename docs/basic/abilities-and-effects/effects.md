@@ -141,7 +141,7 @@ An effect can end after a number of uses of abilities by the entity it is on. Th
 | **Footprints** | While the effect is on a character, each of its steps leaves this. See [How a character moves](/basic/assets/vfx#how-a-character-moves) |
 | **Trail** | While the effect is on a character, this trails behind it as it moves |
 
-Click either button to choose from the libraries in the **Entity Assets**, **Assets** and **Audio** categories. In the Select VFX window, a **Variety** makes the effect show a different visual each time (see [VFX: Variety](/basic/assets/vfx#variety-a-different-effect-each-time)): give a hit a few others, and a crit a few crits.
+Click either button to choose from the libraries in the **Entity Assets**, **World Builder** and **Audio** categories. In the Select VFX window, a **Variety** makes the effect show a different visual each time (see [VFX: Variety](/basic/assets/vfx#variety-a-different-effect-each-time)): give a hit a few others, and a crit a few crits.
 
 ## See also
 

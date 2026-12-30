@@ -1,6 +1,6 @@
 # Foliage
 
-The **foliage library** is everything the terrain scatters over the ground: grass, weeds and pebbles (**ground scatter**), and trees, bushes and big rocks (**foliage**). **Assets > Foliage** shows the files of the library as a tree with a picture of each, and the settings of the one you select. There is **an entry for every file**: you never choose a mesh or a scene by hand, you put the file in the folder.
+The **foliage library** is everything the terrain scatters over the ground: grass, weeds and pebbles (**ground scatter**), and trees, bushes and big rocks (**foliage**). **World Builder > Foliage** shows the files of the library as a tree with a picture of each, and the settings of the one you select. There is **an entry for every file**: you never choose a mesh or a scene by hand, you put the file in the folder.
 
 An entry is a row in the **Ground clutter** list of a [terrain texture](/basic/assets/terrain-textures#ground-clutter) and a thing the **foliage tools** of the [terrain editor](/basic/world/terrain-foliage) paint.
 

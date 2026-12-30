@@ -66,7 +66,7 @@ but do not delete them, because parts of the toolkit expect them.
 
 ## Assets are not in the database
 
-Models, meshes, animations, sounds, visual effects and icons are **files you add to folders**, not resources you make in an editor. The **Entity Assets** and **Assets** categories show them, and the toolkit scans the folders to find what you put there:
+Models, meshes, animations, sounds, visual effects and icons are **files you add to folders**, not resources you make in an editor. The **Entity Assets** and **World Builder** categories show them, and the toolkit scans the folders to find what you put there:
 
 | Editor tab | What it manages |
 |---|---|

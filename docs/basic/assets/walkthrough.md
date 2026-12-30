@@ -1,6 +1,6 @@
 # Walkthrough: from a model on disk to a character in the game
 
-This walkthrough takes you through the **Entity Assets** and **Assets** editors in the order you use them, with one example: a human warrior with a longsword, a plate chest piece, a battle cry, a swing animation and a flame effect. Each step says what you do, what you should see, and which page has the details. Do the steps in your own project; the names are examples.
+This walkthrough takes you through the **Entity Assets** and **World Builder** editors in the order you use them, with one example: a human warrior with a longsword, a plate chest piece, a battle cry, a swing animation and a flame effect. Each step says what you do, what you should see, and which page has the details. Do the steps in your own project; the names are examples.
 
 You need: a model of the warrior (a `.glb` with a skeleton), a model of the sword, a model of the chest plate (made on the same skeleton), a few sounds and an icon. If you are not sure which format to export, see [Supported files and best practice](/basic/assets/file-types).
 
@@ -10,7 +10,7 @@ The **folder is the organization**. Put a file in the right folder (or use **Imp
 
 ## 1. Icons
 
-1. Open **Assets > Icons**.
+1. Open **World Builder > Icons**.
 2. Choose a category (items, abilities, interface) and press **Import**. Pick the image files.
 3. The files are **copied in and numbered** from the first free id. The list shows the new ids.
 
@@ -58,7 +58,7 @@ The plate is made for a **modular** character: it replaces the torso of the body
 
 ## 6. The flame (a visual effect)
 
-1. Open **Assets > VFX**. **Settings > Add New VFX Scene**, choose the type **loop** (an aura that lasts), name it `flame_weapon`.
+1. Open **Entity Assets > VFX**. **Settings > Add New VFX Scene**, choose the type **loop** (an aura that lasts), name it `flame_weapon`.
 2. Build it in the 3D editor with particles under the root. Give it an `AnimationPlayer` with `start`, `loop` and `end` if you want phases.
 3. Back in the editor press **Refresh** and **Validate All VFX**.
 

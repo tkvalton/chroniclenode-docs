@@ -1,19 +1,18 @@
-# Assets
+# World Builder
 
-The **assets** are the art the game is made of: visual effects, icons, terrain textures and foliage, and what the project weighs. (The models, meshes and animations of creatures have a category of their own: [Entity Assets](/basic/entity-assets/). Sound has one too: [Audio](/basic/audio/).) The **Assets** category of the editor is where you see what the project has, add to it, and check that it is in order.
+The **World Builder** is where you find what a world is built from: the scenes you place, fences and walls, cliffs, terrain textures and foliage. The icons and what the project weighs are here too. (The models, meshes and animations of creatures, and the visual effects, are in [Entity Assets](/basic/entity-assets/). Sound is in [Audio](/basic/audio/).) The **World Builder** category of the editor is where you see what the project has, add to it, and check that it is in order.
 
 Unlike the rest of the editor, assets are not `.tres` records with an id. They are **files in folders**, and the folder is the organization: the editor reads `res://src/data/` and lists what it finds. You add an asset by putting a file in the right folder (or with the **Import** and **Create** buttons, which do it for you), and **Refresh** reads the folders again.
 
 | Page | What it holds | Folder |
 |---|---|---|
-| [VFX](/basic/assets/vfx) | Visual effects: bursts, auras, beams, weather, telegraphs, materials | `src/data/vfx/` |
 | [World Assets](/basic/assets/world-assets) | The scenes you place by hand to dress a world (houses, trees, props), in categories, with a 3D preview; the foliage library is listed too | `src/data/world_assets/` |
 | [Fences & Walls](/basic/assets/fences-and-walls) | The styles that fences and walls drawn in the 3D view are made of | `src/data/piece_line_styles/` |
 | [Cliffs](/basic/assets/cliffs) | The rock that cliffs drawn in the 3D view are made of | `src/data/cliff_styles/` |
 | [Paths](/basic/assets/paths) | The kinds of path (cobbles, dirt) that are drawn over the ground in the 3D view | `src/data/path_styles/` |
-| [Icons](/basic/assets/icons) | The pictures of items, abilities and the interface, by number | `src/data/icons/` |
 | [Terrain Textures](/basic/assets/terrain-textures) | The textures the terrain is painted with: maps, tiling, surface types, packs | `src/data/worlds/terrain/textures/` |
 | [Foliage](/basic/assets/foliage) | Ground clutter (grass, weeds, pebbles: a mesh) and foliage (trees, bushes: a scene) that the terrain scatters | `src/data/worlds/foliage/` |
+| [Icons](/basic/assets/icons) | The pictures of items, abilities and the interface, by number | `src/data/icons/` |
 | [Build Size](/basic/assets/build-size) | What the project weighs and where it could weigh less: sizes, duplicates, oversize pictures, sounds, files nothing uses, texture streaming | the whole project |
 
 ## Where to start
@@ -25,7 +24,7 @@ Unlike the rest of the editor, assets are not `.tres` records with an id. They a
 ## How they connect to the rest
 
 ```text
- Entity Assets > model scenes, equipment meshes, animations and weapon profiles: see their own chapter
+ Entity Assets > model scenes, equipment meshes, animations, weapon profiles and VFX: see their own chapter
  VFX ──────────► Abilities, effects, interactables, worlds (weather)
  Audio ────────► Abilities, entities (voice, footsteps), interactables, worlds (through Albums)
  Icons ────────► Items, abilities, anything with an icon picker

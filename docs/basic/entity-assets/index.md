@@ -1,6 +1,6 @@
 # Entity Assets
 
-The **entity assets** are what creatures and their equipment are made of: the **model scenes** (the bodies and their skeletons), the **equipment meshes** (the weapons, the armor pieces and the faces worn on them), the **animations** that play on those bodies, and the **weapon profiles** that say which animations go with which way of fighting. The **Entity Assets** category of the editor is where you see what the project has, add to it and check that it is in order. The other art (effects, icons, terrain, foliage) is in [Assets](/basic/assets/); sound is in [Audio](/basic/audio/).
+The **entity assets** are what creatures and their equipment are made of: the **model scenes** (the bodies and their skeletons), the **equipment meshes** (the weapons, the armor pieces and the faces worn on them), the **animations** that play on those bodies, and the **weapon profiles** that say which animations go with which way of fighting. The **Entity Assets** category of the editor is where you see what the project has, add to it and check that it is in order. The [visual effects](/basic/assets/vfx) are here too. What a world is built from (scenes to place, fences, cliffs, terrain, foliage) and the icons are in the [World Builder](/basic/assets/); sound is in [Audio](/basic/audio/).
 
 Like the other asset libraries, these are not `.tres` records with an id. They are **files in folders**, and the folder is the organization: you add an asset by putting a file in the right folder (or with the **Import** and **Create** buttons), and **Refresh** reads the folders again. The one exception is the **Weapon Profile**, a small record that tells every animation pack which folders to have.
 
@@ -11,6 +11,7 @@ Like the other asset libraries, these are not `.tres` records with an id. They a
 | [Equipment Meshes](/basic/entity-assets/equipment-meshes) | Weapon, armor-piece and facial meshes; materials | `src/data/meshes/` |
 | [Animations](/basic/entity-assets/animations) | An **animation pack** for each [entity type](/basic/types-and-groups/entity-types) | `src/data/animations/` |
 | [Weapon Profiles](/basic/entity-assets/weapon-profiles) | The ways of fighting your game has animations for (One Hand, Bow, Unarmed ...), defined once for every pack | `src/data/items/weapon_profiles/` |
+| [VFX](/basic/assets/vfx) | Visual effects: bursts, auras, beams, weather, telegraphs, materials | `src/data/vfx/` |
 
 ## Words used in these pages
 

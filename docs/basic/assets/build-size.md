@@ -1,6 +1,6 @@
 # Build size
 
-The **Build Size** tab (Assets) tells you what your project weighs and where it could weigh less. **Scan** only **reads** the files: it changes nothing in your project (apart from the *always include* list below). It takes a few seconds. The [Import profiles](#import-profiles) and [Texture streaming](#texture-streaming) pages change import settings, and only when you press their buttons.
+The **Build Size** tab (World Builder) tells you what your project weighs and where it could weigh less. **Scan** only **reads** the files: it changes nothing in your project (apart from the *always include* list below). It takes a few seconds. The [Import profiles](#import-profiles) and [Texture streaming](#texture-streaming) pages change import settings, and only when you press their buttons.
 
 A game is usually big for three reasons: **pictures** that are bigger than they need to be, **asset packs** with hundreds of files the game never uses, and **sounds** kept in a form that is too big. The tab finds all three.
 

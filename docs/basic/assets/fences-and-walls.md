@@ -14,9 +14,9 @@ A piece is any scene with a mesh. For a line to fit together:
 
 ## Make a style
 
-<Shot name="fences-styles" caption="Assets > Fences & Walls, with a style made of simple scenes." />
+<Shot name="fences-styles" caption="World Builder > Fences & Walls, with a style made of simple scenes." />
 
-Open **Assets > Fences & Walls** and press **New style**. Type a **Name**, then fill the lists: **Add scenes...**, or drop scenes from the FileSystem dock onto a list. Only fill what you need: a wall may have no posts, a row of bollards only posts. The preview shows a short line of the style: level, round corners, with its gate, up a slope.
+Open **World Builder > Fences & Walls** and press **New style**. Type a **Name**, then fill the lists: **Add scenes...**, or drop scenes from the FileSystem dock onto a list. Only fill what you need: a wall may have no posts, a row of bollards only posts. The preview shows a short line of the style: level, round corners, with its gate, up a slope.
 
 | List | What stands there |
 |---|---|
@@ -79,7 +79,7 @@ Select a line and a bar opens at the bottom of the 3D view. Every change is one 
 | In the bar | What it does |
 |---|---|
 | The style list | What the line is made of |
-| **Edit style** | Opens the style in **Assets > Fences & Walls** |
+| **Edit style** | Opens the style in **World Builder > Fences & Walls** |
 | **Other pieces** | Chooses again among the pieces of the style. What you put by hand stays |
 | **Closed** | Joins the last corner to the first |
 | **On the ground** | The pieces stand on the ground. Off: they go straight from corner to corner, at the height of the corners |

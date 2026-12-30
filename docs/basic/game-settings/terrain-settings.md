@@ -53,7 +53,7 @@ How far grass, weeds, pebbles, trees, bushes and rocks are drawn. They fade out 
 |---|---|
 | **Default clutter distance** | How far ground scatter is drawn when its entry does not set a distance of its own (40 m at first) |
 | **Default foliage distance** | The same for foliage: trees, bushes, rocks (250 m at first) |
-| **Foliage distance low / medium / high percent** | What the player's **Foliage distance** setting means: the share of those distances (and of the **View distance** of every entry, in [Assets > Foliage](/basic/assets/foliage)) that is drawn on Low, Medium and High (50, 75 and 100 at first) |
+| **Foliage distance low / medium / high percent** | What the player's **Foliage distance** setting means: the share of those distances (and of the **View distance** of every entry, in [World Builder > Foliage](/basic/assets/foliage)) that is drawn on Low, Medium and High (50, 75 and 100 at first) |
 
 An entry's own **View distance** overrides the default of its kind. The player's **View distance scale** scales the result further.
 

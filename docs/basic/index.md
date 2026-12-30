@@ -19,8 +19,8 @@ It has one chapter for each system, in the same order as the editor's categories
 | [Types & Groups](/basic/types-and-groups/) | Damage Types, School Types, Entity Types, Entity Tags, Groups, Sockets, Random Styles, Time Styles |
 | [Items](/basic/items/) | Items, Currency, Loot Tables, Affixes, Craft Recipes, Craft Schools, Vendors |
 | [Equipment Definitions](/basic/equipment-definitions/) | Armor Class, Weapon Class, Equipment Type, Equipment Slot, Quality, Set Bonus |
-| [Entity Assets](/basic/entity-assets/) | Skeletons, Interactable Scenes, Equipment Meshes, Animations, Weapon Profiles |
-| [Assets](/basic/assets/) | VFX, Icons, Terrain Textures, Foliage, Build Size |
+| [Entity Assets](/basic/entity-assets/) | Skeletons, Interactable Scenes, Equipment Meshes, Animations, Weapon Profiles, VFX |
+| [World Builder](/basic/assets/) | World Assets, Fences & Walls, Cliffs, Terrain Textures, Foliage, Icons, Build Size |
 | [Audio](/basic/audio/) | Sound Library, Music Albums, Dynamic Music, Entity Voices |
 | [Game Settings](/basic/game-settings/) | Game Settings, Gameplay Config, Character Creation, Collision Layers, Terrain Settings, Controller & Camera, UI Settings, Localization |
 

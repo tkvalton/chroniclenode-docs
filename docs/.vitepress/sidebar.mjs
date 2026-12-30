@@ -215,16 +215,15 @@ const basicSystems = [
     ['Equipment Meshes', 'equipment-meshes', 'equipment'],
     ['Animations', 'animations', 'animations'],
     ['Weapon Profiles', 'weapon-profiles', 'weapon_profiles'],
-  ]),
-  system('Assets', 'assets', [
-    ['VFX', 'vfx', 'vfx'],
-    ['Icons', 'icons', 'icons'],
+  ], { after: [page('VFX', '/basic/assets/vfx', { view: 'vfx' })] }),
+  system('World Builder', 'assets', [
     ['World Assets', 'world-assets', 'world_assets'],
     ['Fences & Walls', 'fences-and-walls', 'line_styles'],
     ['Cliffs', 'cliffs', 'cliff_styles'],
     ['Paths', 'paths', 'terrain_textures'],
     ['Terrain Textures', 'terrain-textures', 'terrain_textures'],
     ['Foliage', 'foliage', 'foliage'],
+    ['Icons', 'icons', 'icons'],
     ['Build Size', 'build-size', 'build_size'],
   ], { after: [page('Supported files and best practice', '/basic/assets/file-types'), page('Walkthrough: from a model to a character', '/basic/assets/walkthrough')] }),
   system('Audio', 'audio', [
