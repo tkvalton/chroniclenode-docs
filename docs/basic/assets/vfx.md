@@ -66,6 +66,22 @@ vfx_<theme>_<category>_<name>_<nn>        e.g.  vfx_fire_projectile_fireball_01
 
 The type (oneshot, loop ...) is **not** in the name: it is the folder. The **Theme** and **Category** lists of the VFX tab and of the Select VFX window are read from the names, so to add a theme you name an effect with it. The list shows the name for people (`Fireball 01`), the file keeps the full name. **Add New VFX Scene** refuses a name that breaks the rule and **Validate All VFX** lists the effects that do (their theme shows in orange).
 
+## When effects are loaded
+
+You can have thousands of effects in the project: the game loads only those that can be played where you are. Behind the loading screen it looks at the world, the people and objects in it and the party with their abilities and items, follows what those lead to (an ability to its effects, an effect to the next one), and gets these ready so that they do not stutter the first time they show. The loading screen waits for this, up to 8 seconds; whatever is left, and what somebody brings along later, is loaded while the game runs.
+
+An effect that was not ready still plays, with a small hitch. When you run from the editor, the output names it once:
+
+```
+[VFXAhead] oneshot/vfx_fire_explosion_big_01 was played before it was ready
+```
+
+That is normal for an effect that only an event or a quest plays. There is nothing to set.
+
+::: warning Loading an effect yourself
+Do not load an effect scene with `ResourceLoader.load_threaded_request` in your own scripts. Godot 4.8 can crash when an effect is made while a thread reads another effect's scene. A plain `load` is fine.
+:::
+
 ## Environmental effects
 
 An **environmental** effect is scenery rather than an ability effect: a campfire, smoke from a chimney, a shaft of light through a window, a waterfall, birds. It is an ordinary scene **without a VFX script** that plays by itself (its animation has *Autoplay* on), so you can put it in the world like any other asset. It lives in the **World Assets** folder `src/data/world_assets/environmental_vfx/` (the category *environmental_vfx*), not in the VFX library, and follows the same naming rule. Weather is different: weather effects stay in the `weather` type because the weather system plays them.
