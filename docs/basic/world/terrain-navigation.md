@@ -132,6 +132,6 @@ Moving, adding or removing such an object makes the tiles it touches **out of da
 
 - **Water, lava and other movement volumes** do not change the navigation yet. They will be added together with the tools that place them.
 - **Caves.** A cave model placed over a hole, with its collision on the World Terrain layer, is baked together with the ground, so its floor and the ground at its mouth are one mesh. A cave that is a separate scene (reached through a teleport) has its own navigation. No links are needed.
-- **Ladders and the like** are interactables, not navigation: NPCs can be told to use them.
+- **Ladders** need no bake: a placed [ladder](/basic/entities/interaction-types#ladder) joins the ground at its foot and at its top by itself, for everybody who climbs.
 - There is no button to bake **one tile**: *Bake navigation* already bakes only the tiles that changed.
 - If you already bake your own `NavigationRegion3D` for ground that the terrain covers, do not use both: the two meshes would overlap.

@@ -112,8 +112,11 @@ A lamp of its own comes on and goes out softly, in 0.3 seconds of the game's tim
 |---|---|---|
 | **Climb speed** | Meters per second | `3` |
 | **Allow multiple climbers** | More than one entity on the ladder at once | off |
+| **Npcs Use** | Whoever follows a way (villagers, enemies, companions, pets) climbs the ladder by themselves when their way leads over it. Off: only a *Use Ladder* task sends them up | on |
 
-The scene of a ladder needs a path with a start marker and an end marker. While climbing, the controls of the climber are locked.
+The scene of a ladder needs a path with a start marker and an end marker. While climbing, the controls of the climber are locked. Whoever is stunned, pushed or pulled on a ladder lets go and falls.
+
+NPCs take turns: the others wait beside the foot, or go another way when that is quicker. Those who may climb together only do so in the same direction. An enemy or a companion attacks once it is off the ladder. The navigation needs ground within about a metre of both markers, or no way leads over the ladder. Animals should have **Climbs Ladders** off ([NPCs](/basic/entities/npcs#movement)).
 
 ### Rabbit hole
 
