@@ -114,11 +114,25 @@ A lamp of its own comes on and goes out softly, in 0.3 seconds of the game's tim
 
 | Field | What it does | Default |
 |---|---|---|
-| **Climb speed** | Meters per second | `3` |
+| **Climb speed** | Meters per second. The climbing animations are drawn for about 1; on a faster ladder they play faster | `1` |
+| **Slide speed** | How fast a player slides down with the crouch key, meters per second. `0`: nobody slides | `3` |
 | **Allow multiple climbers** | More than one entity on the ladder at once | off |
 | **Npcs Use** | Whoever follows a way (villagers, enemies, companions, pets) climbs the ladder by themselves when their way leads over it. Off: only a *Use Ladder* task sends them up | on |
 
-The scene of a ladder needs a path with a start marker and an end marker. While climbing, the controls of the climber are locked. Whoever is stunned, pushed or pulled on a ladder lets go and falls.
+The scene of a ladder needs a path with a start marker (at the foot) and an end marker (at the top).
+
+**On the ladder.** The character walks up to it, turns to the rungs, puts its weapons away and climbs to the other end by itself. With the keyboard controller the player can take over at any time:
+
+| Key | On a ladder |
+|---|---|
+| Forward, back | Up, down |
+| None, after one of them | Hangs still |
+| Crouch | Slides down |
+| Jump | Lets go and jumps off |
+
+**The rungs.** The animations are drawn for rungs 0.31 m apart. Hands and feet meet the rungs exactly when the path is 1.61 m long plus a multiple of 0.62 m (2.23, 2.85, 3.47 ...). On other lengths the steps become a little longer or shorter. Animations of your own go into the *Climb* slots of the [animation map](/basic/entity-assets/animations).
+
+Whoever is stunned, pushed or pulled on a ladder lets go and falls.
 
 NPCs take turns: the others wait beside the foot, or go another way when that is quicker. Those who may climb together only do so in the same direction. An enemy or a companion attacks once it is off the ladder. The navigation needs ground within about a metre of both markers, or no way leads over the ladder. Animals should have **Climbs Ladders** off ([NPCs](/basic/entities/npcs#movement)).
 
