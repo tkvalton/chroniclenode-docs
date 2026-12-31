@@ -1,6 +1,6 @@
 # Character Creation screen
 
-The **character creation screen** is where the player makes their hero, when the game uses it (*Use character creation UI* in the [Gameplay Config](/basic/game-settings/gameplay-config)). **What the player can choose** is set in the [Character Creation](/basic/game-settings/character-creation) editor: the templates, the profiles (races), the colors, the voices. This page is about the **scene** that shows those choices.
+The **character creation screen** is where the player makes their hero, when the game uses it (*Use character creation UI* in the [Gameplay Config](/basic/game-settings/gameplay-config)). **What the player can choose** is set in the [Character Creation](/basic/game-settings/character-creation) editor: the templates, the races, the colors, the voices. This page is about the **scene** that shows those choices.
 
 | | |
 |---|---|
@@ -27,6 +27,7 @@ On the root node, in two groups:
 | `templates_container` | The template buttons |
 | `customization_panel` | Everything that only a custom character needs; hidden when a template is picked |
 | `class_container` | The class buttons |
+| `race_selector`, `race_icon` | The choice of the race and its picture, shown when there is more than one race. An interface of your own needs both for that |
 | body type, voice and animation selectors | [`ArrowSelectionButton`](/advanced/user-interface/menus/arrow-selection-button)s: *Male / Female*, the voice, the animation set |
 | containers for blend shape sliders, skin, hair and eye colors, facial features | The controls above |
 | the name field, the **Ready** button, the **Back** button | The name of the hero, confirm, and return to the menu |
@@ -36,7 +37,7 @@ A **3D preview** ([`CharacterCreation3DScene`](/advanced/user-interface/menus/ch
 ## What the player does
 
 1. Picks a **template** (the hero as it is) or **Custom Character**.
-2. For a custom character: picks the body type, voice, animations, blend shape sliders, colors and facial features, which all come from the [profile](/basic/game-settings/character-creation#profiles).
+2. For a custom character: picks the race (when there is more than one), body type, head, voice, animations, blend shape sliders, colors and facial features, which all come from the [race](/basic/game-settings/character-creation#races).
 3. Picks a **class**.
 4. Types a **name** and presses **Ready**: the game starts with that hero (`character_confirmed`).
 

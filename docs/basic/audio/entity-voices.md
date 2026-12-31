@@ -80,7 +80,7 @@ Folders of a voice that are not calls of the game appear in **Your own calls**.
 | **Open folder** | Show the folder in the file manager |
 | The selected call | What it is for, its files, **Play** (a double-click plays a file), **Stop** |
 | **What this voice lacks** | The warnings: required calls with no sound, the optional ones that stay silent, folders with an old name |
-| **Used by** | The NPCs, characters and player classes that have this voice, and the character creation profiles that offer it |
+| **Used by** | The NPCs, characters and player classes that have this voice, and the races of character creation that offer it |
 
 The template project has a voice to look at: **humanoid / Mage_Pack**. Its folders are the names of the pack (`hit`, `death`, `crit` match the calls of the game; `attack`, `lightattack`, `laugh` ... are calls of your own for abilities).
 

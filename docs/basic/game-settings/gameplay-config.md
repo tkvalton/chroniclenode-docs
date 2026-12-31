@@ -390,7 +390,7 @@ What the player may save, when the game saves by itself, and how the files are w
 
 ### A save the project no longer matches
 
-- A save with a character that cannot be made again (its creation profile, or the record of a member or companion, is gone from the project) is **refused**: the running game goes on and the file stays as it is.
+- A save with a character that cannot be made again (its race, or the record of a member or companion, is gone from the project) is **refused**: the running game goes on and the file stays as it is.
 - An **item** whose record is missing stays in the save, and comes back when the record does.
 
 ### Autosaves
