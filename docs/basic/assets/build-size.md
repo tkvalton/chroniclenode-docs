@@ -18,6 +18,7 @@ A game is usually big for three reasons: **pictures** that are bigger than they 
 | **Unused** | Files in the asset folders that nothing uses |
 | **Import profiles** | Smaller import settings for many sounds and pictures at once, by kind, with a preview of the saving first ([below](#import-profiles)) |
 | **Texture streaming** | The textures of your in-game 3D objects, and the switch to Godot 4.8's streamed import ([below](#texture-streaming)) |
+| **Missing files** | Files that something uses and that are not there, and who uses a file ([below](#missing-files)) |
 
 **Save as Markdown** writes the whole report to `res://build_size_report.md`.
 
@@ -53,6 +54,17 @@ Before you delete anything: **look at the list, then move the files out of the p
 | Sounds | The changes of the table above |
 
 The [Import profiles](#import-profiles) page applies these settings to many files at once. An export that leaves unused files out is planned.
+
+## Missing files
+
+The **Missing files** page answers two questions. It only reads the project.
+
+- **Find Missing Files** lists every file that something uses and that is not there. Under each file you see who uses it, and who uses those: a bed, the tower it stands in, the world the tower stands in.
+- **Who Uses This?** lists who uses one file, or anything in one folder. Look here before you delete it. You also get here with a right click on a file or folder in the FileSystem panel > **Who Uses This?**
+
+Godot asks before you delete a file that is in use, but only in its FileSystem panel, only about the direct users, and not about a path that is kept as a text (the model of an item). A file deleted outside Godot gives no question at all. So the toolkit shows **one window** when files that others use disappear while the editor is open, with who uses them. Files that nobody uses are not mentioned.
+
+A double click on a row shows the file in the FileSystem panel. Two things do not show here: a path that a script puts together, and what is kept by its name alone, like a visual effect ([its own search](./vfx.md)).
 
 ## Import profiles
 
