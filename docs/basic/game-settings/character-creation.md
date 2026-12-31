@@ -13,6 +13,7 @@ Player picks ─► a template   (a ready-made character, loaded as it is)
                   ├─ a voice            (from the audio library)
                   ├─ an animation set   (from the animation library)
                   ├─ facial features    (which can be edited)
+                  ├─ a height           (a slider in metres)
                   ├─ blend shapes       (sliders: nose width, jaw size)
                   ├─ colors             (skin, hair, eyes)
                   └─ a class            (which classes may be chosen)
@@ -53,9 +54,18 @@ Races differ in what they offer: an elf has other heads than an orc, and an orc'
 |---|---|
 | **Heads** | The heads the player can choose from. They are the meshes in the `body_head` folder of the body's tag. A body offers only the heads in its own folder, so one list works for a man and a woman. Nothing ticked: the head the body has, and no choice. **The body's own head** is an entry of its own |
 | **Hair**, **Facial Hair** and the other active facial features | The meshes the player can choose from. Nothing ticked: all of them. Tick **None** to allow a bald head or no beard |
+| **Height** | **Lowest**, **Start** and **Highest** height of a player in metres. A new race goes from 1.70 to 1.90 and starts at 1.80. Lowest and highest the same: no slider, everybody of this race is that tall |
 | **Limits of the shapes** | **Lowest**, **Start** and **Highest** for a blend shape. If the shape has a slider, the slider stays between the two ends. If it has none, the shape simply stands at its start: this is how every orc gets a broad build |
 
 The colors work the same way: a body whose skin is far from every skin color of the race starts with the nearest one, so an orc on a human body is green from the start.
+
+### Height
+
+The height makes the whole body evenly larger or smaller; nothing is stretched. It is a look: a tall character is as fast as a short one, fits through the same doors and has the same camera. Their steps are longer, so the feet stay on the ground, and they sit in the saddle at the same place. Weapons and clothes grow with the body.
+
+The height goes on top of the **Model Scale** of a character, so a giant can still be a little taller than another giant. It needs a [Custom Skeleton](/basic/entity-assets/skeletons#kinds-of-skeleton), whose **Body Height** says how tall the model is at its own size. Characters from before this setting stay as tall as their model.
+
+### When the race changes
 
 When the player changes to another race, what that race does not allow is replaced by the first thing it does. If you narrow a race later, characters that already exist keep their look.
 
@@ -67,7 +77,7 @@ The names of heads and hairstyles are made readable for the player: `Shared_Hair
 
 ## What happens when the player confirms
 
-The creator builds a **custom character** definition from the choices (the race id, the body type, the head, the colors, the sliders, the voice, the animations, the class), the new game starts with it as the first member of the party, and it is **saved with the game** as that data: when the game loads, the character is rebuilt from the race id and the saved choices. This is why a race id should never be changed once players have used it.
+The creator builds a **custom character** definition from the choices (the race id, the body type, the head, the height, the colors, the sliders, the voice, the animations, the class), the new game starts with it as the first member of the party, and it is **saved with the game** as that data: when the game loads, the character is rebuilt from the race id and the saved choices. This is why a race id should never be changed once players have used it.
 
 ## See also
 
