@@ -38,6 +38,7 @@ humanoid/
 |---|---|---|
 | `attack` | The clips of an attack with this weapon | An ability whose animation is **Weapon** (the weapon in hand) plays one of them at random |
 | `attack_left` | The same for the left hand (a dagger in the off hand) | The same ability, when it is used with the weapon of the left hand. With no clips here the `attack` clips are used for both hands |
+| `swing` | One clip for each way a strike can go. You make this folder yourself; the names begin with `swing_left`, `swing_right`, `swing_rising`, `swing_up`, `swing_down`, `swing_overhead`, `swing_sweep` or `thrust` | An ability whose animation asks for a certain way (**Swing** in its animation window). With no clip for that way, the clip named in the ability or an `attack` clip plays |
 | `stance` | The combat idle of the weapon: how the creature stands and moves while it fights with it | While the creature is in combat. The first clip (by name) is used; keep one |
 | `block` | The clips of a block | When a [trigger](/basic/entity-stats/trigger-tags) called *Block* fires. With no clip the old block of the animation map plays |
 | `dodge`, `hit` | The clips of a dodge and of being hit while holding this weapon | When a trigger called *Dodge* or *Hit* fires. With no clip the dodge and hit of the animation map play |
@@ -62,7 +63,7 @@ All the clips of a pack are put in one library by name. Two clips with the same 
 | **Left hand attacks** | Adds the `attack_left` folder |
 | **Ranged weapon** | Adds the `aim` and `reload` folders |
 | **Folders** | The folder name of the profile (made from its name when you made it; it never changes) and what each subfolder is for |
-| **With a shield**, **With a second weapon** | The profile used while the other hand holds something too. It changes the stance, the walk, the block, the hits, the parry and the drawing; the attack stays that of the weapon |
+| **With a shield**, **With a second weapon** | The profile used while the other hand holds something too. It changes the stance, the walk, the block, the hits, the parry and the drawing. It changes the attack too when it has attack clips of its own (the left arm can then keep the shield out of the way of the blade); without any, the attack stays that of the weapon |
 | **Borrows clips from** | For a kind of clip a pack has none of in this profile, the clips of another one are played |
 | **Main hand**, **Off hand** (Put away) | Where the weapon hangs while it is put away: hip or back, or it stays in the hand. See [below](#drawing-and-putting-away) |
 | **Animation packs** | For every pack, how many clips each folder has. **Green**: every folder has clips. **Orange**: the attack or the stance folder is empty (the other folders are optional) (a pack that has none takes its parent's clips: the count says *(parent)*). **Make the folders in every pack** makes the folders that are missing |
