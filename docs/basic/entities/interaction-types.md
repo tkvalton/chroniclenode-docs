@@ -29,6 +29,7 @@ A **gathering node**: an ore vein, an herb, a tree to chop, a fishing spot. Usin
 | **Skill points** | What one gather gives (Points mode), or the weight of the chance of a skill-up (Skill-ups mode) | `1` |
 | **Skill up from / until** | The skill range the node teaches in, with a **curve** inside it, exactly as a [recipe](/basic/items/craft-recipes#what-a-recipe-teaches) does. From the *until* level the node teaches nothing (gray). `0` = it never stops | `1`, `0` |
 | **Full / Gather / Depleted animation** | Animations of the object's model: when it is full (and comes back), at every gather, when it is used up | none |
+| **User effect** | An effect on whoever uses the node, each time: a shrine that heals, a spring that refreshes. A node with only an effect needs no loot rule | none |
 
 **Where the loot comes from.** Add a [loot rule](/basic/items/loot-rules) to the object with the trigger **On Gathered**. Each gather rolls it again, so a node with a table of three herbs gives one of them each time. A rule can give currency too.
 
@@ -91,9 +92,12 @@ A destroyed container that still holds something stays **lootable**, like a corp
 |---|---|---|
 | **Current state**, **Starts on** | ON, OFF, BROKEN or [COOLDOWN](/basic/keywords#cooldown), and whether it starts on | off |
 | **Cooldown enabled**, **Cooldown duration** | The switch cannot be used again for this long | off, `2` |
+| **Worked by** | **Hand**: it is used like any object. **Standing on it**: on for as long as somebody stands there, a pressure plate. **Stepped on once**: the first step turns it on and it stays on | Hand |
 | **Animations**, **Sounds** | On, off, broken, locked | |
 
 A switch raises signals your [events](/basic/events-and-quests/events) can react to: a lever that opens a gate.
+
+A switch that is **worked by feet** has no prompt, and a click does nothing. Players, NPCs, companions and pets all work it; somebody who jumps over it does not. While it is locked or broken it does not move.
 
 A **Light** is a switch that lights something. Who makes the light is chosen with **Lamp**:
 
@@ -216,6 +220,8 @@ The shop closes if the customer walks away.
 | **Disable after grant** | The interaction is switched off once it has given the quest | on |
 | **Hide if quest started** | The prompt is hidden when the quest is already active or done | on |
 | **Custom interaction name** | The text of the prompt. Empty uses the quest's name | |
+
+**A notice board.** When the model of the object has the animations `quest` and `no_quest`, it plays `quest` while there is a quest to take or to hand in, and `no_quest` when there is none. This also works for an object with a **Conversation** that offers quests.
 
 ### Show UI panel
 
